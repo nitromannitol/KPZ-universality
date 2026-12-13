@@ -8,6 +8,8 @@ This repository contains proofs of convergence to the directed landscape of Dauv
 | [Strong KPZ universality for the planar first-passage percolation](fpp/paper.pdf) | 247 |
 | [Convergence from Burgers equation to the directed landscape](burgers/paper.pdf) | 285 |
 
+These are preliminary versions of the papers, which will be updated.
+
 ## Last-passage percolation
 
 Planar last-passage percolation with independent, identically distributed vertex weights. After a positive affine change, the weights are supported on $[0,1]$, their distribution function is log-concave, and their density lies in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are an example. The passage times, rescaled in each interior direction, converge to the directed landscape. The shape function restricted to the unit simplex has a locally Hölder continuous, strictly negative second derivative in the interior.
