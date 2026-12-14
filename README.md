@@ -21,3 +21,13 @@ First-passage percolation on $\mathbb Z^2$ with independent, identically distrib
 ## Burgers equation
 
 The inviscid Burgers equation with Poisson space-time forcing, in the variational formulation of Bakhtin, Cator and Khanin ([arXiv:1205.6721](https://arxiv.org/abs/1205.6721)). Under the KPZ $1:2:3$ scaling, the optimal score between two points converges to the directed landscape. This holds jointly with the convergence of the global solution of Bakhtin, Cator and Khanin, whose spatial increments converge to Brownian motion. The fluctuation exponents are $1/3$ and $2/3$. These results answer the question of Bakhtin, Cator and Khanin and prove the Brownian behavior of the global solution conjectured by Bakhtin and Khanin.
+
+## History
+
+About a month ago, LZ and ZY began discussing and experimenting with different AI models to derive the KPZ exponents for various SPDEs, with the aim of circumventing the difficulties associated with curvature estimates. ZY first obtained the KPZ exponents $1/3$ and $2/3$, up to logarithmic corrections, for the inviscid Burgers equation with Poisson forcing studied by Bakhtin, Cator, and Khanin. With a newer model, ZY then removed the logarithmic corrections and established full KPZ universality for the same equation. ZY reported this progress to LZ on December 12.
+
+AB visited Caltech from December 2 to 6, 2026. On December 4 and 5, AB and LZ discussed KPZ universality for planar last-passage percolation outside the integrable class and simulated its Busemann function. For light-tailed weights the Busemann increments appeared to converge to Brownian motion, and for heavy tails the threshold for KPZ scaling appeared to be $s^5P(w>s)\to0$. AB then ran AI agents to prove a Brownian Busemann limit for one law outside the integrable class. On December 12, AB told LZ that one of these agents had produced such a proof for uniform weights on $[0,1]$.
+
+Later on December 12, AB, ZY and LZ joined forces. By putting together ZY's Burgers note and AB's Brownian Busemann limit for last-passage percolation, LZ quickly obtained the convergence of last-passage percolation to the directed landscape. After several hours of running, LZ obtained the same convergence for first-passage percolation with exponential edge weights that evening. On December 13, ZY extended it to first-passage percolation with general weights.
+
+We find that the overall strategy and many of the ideas come from the literature developed over the past decades by the KPZ, SPDE, first-passage percolation and integrable probability communities, and the broader probability and mathematical physics community. We are preparing a short expository note that tries to explain the overall strategy and to identify where these ideas come from.
