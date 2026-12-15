@@ -1,6 +1,12 @@
 # KPZ universality
 
-This repository contains proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing, obtained by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang using a combination of AI models.
+This repository contains proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing, obtained by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang using a combination of AI models. The three of us directed the project; AI agents wrote the proofs.
+
+**Every proof here was written by AI agents and has been checked only by AI agents.** No person has yet verified any of them in full. These are preliminary versions of the papers, which will be updated.
+
+The complete record of how these results were found is public in **[KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history)**: every draft, agent log, referee report, failed attempt and simulation, with a [dated history](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md).
+
+## The papers
 
 | Paper | Pages |
 |---|---|
@@ -8,19 +14,27 @@ This repository contains proofs of convergence to the directed landscape of Dauv
 | [Strong KPZ universality for the planar first-passage percolation](fpp/paper.pdf) | 247 |
 | [Convergence from Burgers equation to the directed landscape](burgers/paper.pdf) | 285 |
 
-These are preliminary versions of the papers, which will be updated.
+## Main results
 
-## Last-passage percolation
+### 1. Last-passage percolation
 
 Planar last-passage percolation with independent, identically distributed vertex weights. After a positive affine change, the weights are supported on $[0,1]$, their distribution function is log-concave, and their density lies in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are an example. The passage times, rescaled in each interior direction, converge to the directed landscape. The shape function restricted to the unit simplex has a locally Hölder continuous, strictly negative second derivative in the interior.
 
-## First-passage percolation
+### 2. First-passage percolation
 
 First-passage percolation on $\mathbb Z^2$ with independent, identically distributed edge weights $\tau$ whose law is absolutely continuous. If $E\tau^p<\infty$ for some $p>1$, the time constant $x\mapsto\mu(x,1)$ is $C^{2,\delta}$ on compact intervals with strictly positive second derivative. If $P(\tau>u)=o(u^{-5/4})$, then in each fixed direction the centered and rescaled passage times, as a function of both endpoints and with the sign reversed, converge to the directed landscape. Geodesics may turn back and leave the strip between their endpoints. For uniform weights on $[0,1]$, the passage time $T_n$ from $(0,0)$ to $(0,n)$ satisfies $(mn-T_n)/(\alpha n^{1/3})\Rightarrow$ Tracy–Widom GUE for some constants $m,\alpha>0$, with convergence of all moments.
 
-## Burgers equation
+### 3. The Burgers equation
 
 The inviscid Burgers equation with Poisson space-time forcing, in the variational formulation of Bakhtin, Cator and Khanin ([arXiv:1205.6721](https://arxiv.org/abs/1205.6721)). Under the KPZ $1:2:3$ scaling, the optimal score between two points converges to the directed landscape. This holds jointly with the convergence of the global solution of Bakhtin, Cator and Khanin, whose spatial increments converge to Brownian motion. The fluctuation exponents are $1/3$ and $2/3$. These results answer the question of Bakhtin, Cator and Khanin and prove the Brownian behavior of the global solution conjectured by Bakhtin and Khanin.
+
+## Work in progress
+
+We are looking for the best possible proof: the widest class of models with the simplest argument. Newer drafts in the history repository claim more than the papers above. They have not yet been checked.
+
+- *Random growth and the directed landscape*, a [654-page draft](https://github.com/nitromannitol/KPZ-universality-history/blob/main/unified/kpz-unified-proof.pdf) of 14 December, proposes one argument for several models: vertex last-passage percolation with weights on $[0,1]$ that have a density in $L^{1+\eta}$, without log-concavity; Bernoulli weights at every direction that is not saturated; planar first-passage percolation with a density, under the sharp tail condition for each of three boundary rules; the Burgers equation with Poisson forcing; and directed polymers with log-gamma or bounded nonconstant weights.
+- A [2,682-page draft](https://github.com/nitromannitol/KPZ-universality-history/blob/main/work/zongrui/General%20LPP%20last%20checkpoint.pdf) of 14 December treats last-passage percolation with general weights, with a finite fifth moment of the positive part, at almost every direction. It states that the field which counts the weight at the endpoint converges exactly when $x^5P(\omega<-x)\to0$.
+- An AI agent is working on one general theorem that gives convergence to the directed landscape for all of these models and for others, such as ballistic deposition. Its work is in [agents/astra-universality](https://github.com/nitromannitol/KPZ-universality-history/tree/main/agents/astra-universality).
 
 ## History
 
@@ -31,3 +45,13 @@ AB visited Caltech from December 2 to 6, 2026. On December 4 and 5, AB and LZ di
 Later on December 12, AB, ZY and LZ joined forces. By putting together ZY's Burgers note and AB's Brownian Busemann limit for last-passage percolation, LZ quickly obtained the convergence of last-passage percolation to the directed landscape. After several hours of running, LZ obtained the same convergence for first-passage percolation with exponential edge weights that evening. On December 13, ZY extended it to first-passage percolation with general weights.
 
 We find that the overall strategy and many of the ideas come from the literature developed over the past decades by the KPZ, SPDE, first-passage percolation and integrable probability communities, and the broader probability and mathematical physics community. We are preparing a short expository note that tries to explain the overall strategy and to identify where these ideas come from.
+
+The full record, with every draft and the time each result was found, is in [KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history); its [HISTORY.md](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md) gives the dated account.
+
+## License
+
+Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
+
+## Authors
+
+Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang.
