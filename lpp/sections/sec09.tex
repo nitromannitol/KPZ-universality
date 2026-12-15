@@ -1,0 +1,205 @@
+\section{Two measures at the point of separation}\label{sec:9}
+
+In this section we construct the ordinary stationary evolution and the experiments in \eqref{eq:4.6} on the same probability space. We observe the weights outside successively smaller neighborhoods of the point where two maximizing paths separate. To specify the observations, we need to estimate the positions of the three paths incident to this point. The difficulty is that the location of the point of separation depends on the paths themselves.
+
+Fix an interior label $p$, and write $b=q(p)$ and $d=p-b$ and $v=v_p$. We use the arrival array of Section~\ref{sec:4}, with estimates uniform for $p$ in a compact interval of labels. Let $n,k$ be positive integers, and let $\gamma$ and $\lambda_0$ be constants, with
+\[
+n\le k\le n^2 \quad\text{and}\quad N\coloneqq\lfloor\log_2n\rfloor \quad\text{and}\quad 0<\gamma<\omega/8 \quad\text{and}\quad 0<\lambda_0<1/3,
+\]
+where $\omega$ is given by \eqref{eq:6.22}. We consider the terminals $F$ and $G$ at stations $0$ and $k$, respectively, on layer zero. We continue to write $F(\cdot)$ for the distribution function.
+
+\begin{definition}
+We call the first common vertex of the two ordinary maximizing paths, traced backwards from $F$ and $G$, their \emph{meeting}. We define the age of a vertex to be the negative of its layer. Let $O=(x,-s)$ with $s\ge0$ be a vertex, which we call a \emph{source}. We use the modification \eqref{eq:4.5} with marks
+\[
+u\coloneqq F(W_x(-s)) \quad\text{and}\quad w\coloneqq F(W_{x+1}(-s))
+\]
+in the two distinguished positions, in that order. We call the sites at stations $x$ and $x+1$ on layer $-s$ the children. We call the event that the modified maximizing paths to $F$ and $G$ pass through the respective children a \emph{success} at $O$. By an \emph{option} we mean either the ordinary evolution or the evolution modified at one specified source.
+\end{definition}
+
+The ordinary paths agree before the meeting by uniqueness of the maximizing predecessors. In the modified evolution the two children have a common maximizing parent on layer $-s-1$, since both use the same maximum in \eqref{eq:4.5}. Starting from the children, the two forward segments on a success are ordinary geodesics. We have uniqueness almost surely for all of these choices, by the atomlessness argument following \eqref{eq:4.6} and countability.
+
+We use $w$ for the second mark to distinguish it from the velocity $v$. Since $F(\cdot)$ is continuous and strictly increasing on the support, the two marks are independent uniforms, independent of the remaining weights. When we pin the input profile on an earlier layer, the weights defining the marks occur nowhere else in this option. In particular, we may use the same array for all the options.
+
+\begin{definition}
+At each source $O$ we weight the ordinary array law by $K_F(u,w)$ times the indicator of success at $O$. We define the \emph{displaced measure} by summing these measures over $O$, retaining the source as a coordinate.
+\end{definition}
+
+By the joint distribution of the marks and \eqref{eq:4.6}, we obtain $D_{0k}$ on the output differences under this measure. We frequently use the fact that $K_F(u,w)\le1$. For a finite set of candidate sources we can bound the displaced mass of an exceptional event in the array by its ordinary probability times the number of sources.
+
+\subsection{Deviations on many annuli}\label{sec:9.1}
+We recall that $\mathcal{R}_\lambda$ is the set of record indices in \eqref{eq:6.17}, and $g_\lambda(u)$ gives the distance to the last such index at or before $u$. For a path segment starting from station $i_*$ on layer $t_*$, we write $\pi(t)$ for its station on layer $t$, and parametrize it by the distance $a\ge0$ from $t_*$. We let $e=1$ for an increasing parametrization in time and $e=-1$ for a decreasing one. All the time parameters of the paths are integers.
+
+\begin{lemma}\label{thm:9.1}
+Fix $K>4$ and $D>0$ and $\varepsilon>0$. At an ordinary meeting or a successful source of age at most $n^K$, we consider three oriented segments. The first two go to $F$ and $G$ from the meeting or from their respective children. The third follows the common path for $n$ steps backwards from the meeting or from the common parent. With ordinary probability at least $1-O(n^{-D})$, for each such choice we may exclude at most $\varepsilon N$ indices from $\mathcal{R}_{\lambda_0}\cap[0,\gamma N/2]$. At every remaining index $r$ we have for all three segments
+\begin{equation}\label{eq:9.1}
+\begin{gathered}
+X(a)\coloneqq e\bigl(\pi(t_*+ea)-i_*\bigr)-va \quad\text{and}\\
+|X(a)|\le Cw_{2^r} \quad\text{for } 0\le a\le8\cdot2^r.
+\end{gathered}
+\end{equation}
+The exceptional displaced mass in this age range is $O(n^{-D})$ as well.
+\end{lemma}
+
+\begin{proof}
+Since the two terminals are separated by $k$ stations, a meeting has age at least $k$ and a successful source has age at least $k-1$. Then the length $\tau$ of each of the segments belongs to $[n/4,n^K]$ for large $n$. By the unit step constraint, all the times and stations we need, including the possible starting points, range over sets of polynomial cardinality. We prove the ordinary estimates with any prescribed polynomial rate of decay of the error probability. By the bound on $K_F$ this suffices also for the displaced measure.
+
+\emph{An estimate over the entire segment.} We first show that on the scale of the full length $\tau$ the deviation in \eqref{eq:9.1} is at most $\tau n^{-\gamma}$. We need the comparison with the ordinary stationary height difference also for the paths from the children. At station $l$ the change in the height on modifying one layer is bounded in absolute value by
+\[
+1+\max\{|H_l-H_{l-1}|,|H_{l+1}-H_l|\},
+\]
+where $H$ denotes the ordinary profile just before the modification. Here we used that the two predecessor maxima in \eqref{eq:4.5} are $\max(H_{l-1},H_l)$ and $\max(H_l,H_{l+1})$, and that the arrival term changes by at most one. Since taking maxima is Lipschitz in the supremum norm, in any subsequent ordinary update we may bound the error by its supremum over the corresponding backward cone. By \eqref{eq:4.3} for unit increments and a union bound, we have that this supremum is at most $C\log n$ for all the cones under consideration, except with probability $O(n^{-D'})$ for any fixed $D'>0$, with $C$ depending on $D'$. For a segment from a child, we apply this estimate at both ends. The centered score of the segment then differs from the centered height difference in the ordinary evolution by at most $2C\log n$. For the other segments we have equality. Here we compute both quantities in chronological order.
+
+Let $W=w_\tau$ and $A=A_\tau$, let $R$ denote the centered score of the segment, and let $Y$ denote its largest absolute deviation in stations from the line of speed $v$ through its later endpoint. We claim that with the same probability estimate,
+\[
+-CA(\log n)^C(1+Y/W)^\beta\le R\le A\bigl(C(\log n)^C-cY/W\bigr).
+\]
+Here $\beta<1$ is the exponent of \eqref{eq:5.4}. For the second inequality we use \eqref{eq:7.3} at length $\tau$, with the prescribed later endpoint at moving coordinate zero. To obtain the first inequality, we split the stationary height difference at the site of the earlier layer nearest the line. For the increment from this site to the later endpoint we use \eqref{eq:6.6} and \eqref{eq:5.4}. Its scale is bounded by $CA$, since its number of rows is comparable to $\tau$ and its displacement from the characteristic is bounded. The other increment is transverse and has length $l\le1+Y$. When $l>0$, we find by \eqref{eq:6.7}, \eqref{eq:6.2} and \eqref{eq:6.3} that its scale is at most $\Lambda(l)$ up to a constant, with $\Lambda(l)\le CA(1+Y/W)^\beta$. We obtain the simultaneous bounds by taking the stretched exponential multipliers at all deterministic sites and lengths in the polynomial ranges to be at most a sufficiently large power of $\log n$. This power also absorbs the error $2C\log n$, since $A$ is bounded below.
+
+Comparing the two bounds for $R$, we obtain $Y/W\le C(\log n)^C(1+Y/W)^\beta$. Since $\beta<1$, this implies that $Y/W\le C(\log n)^C$ with a possibly larger exponent. Changing the endpoint through which we draw the line costs at most a factor of two. Using $W\le C\tau^{1-\omega}$ from \eqref{eq:6.22} and $\tau\ge n/4$, we find that
+\[
+\max_{0\le a\le\tau}|X(a)|\le2Y\le\tau n^{-\gamma}
+\]
+for large $n$.
+
+\emph{Comparison with a nearby direction.} The estimate we just proved excludes large slopes of secants of $X$ on the last few dyadic intervals. To use it on a much smaller interval we show that a large slope there forces a large slope on the next interval. For this we test the path against geodesics whose directions vary slightly with the interval.
+
+In this proof we use the notation $T_m\coloneqq2^m$ and $W_m\coloneqq w_{T_m}$ and $R_m\coloneqq W_m/T_m$. Let $0<\lambda<\lambda_0$, to be fixed below. For each $j\in\mathcal{R}_\lambda$ at or above a fixed threshold $j_0$ and each sign $\sigma=\pm1$, we use the sequence of labels in \eqref{eq:6.27} and \eqref{eq:6.28} at height $T_j$. We write the corresponding velocities as $v+\sigma q_l$ for $l\ge1$, suppressing the dependence on $j$ and $\sigma$. Let $\epsilon$ denote the exponent in those estimates. We define $d_l\coloneqq c_02^{-\epsilon l}R_j$ with $c_0>0$ sufficiently small that
+\[
+q_l-d_l>q_{l+1}+d_{l+1} \quad\text{and}\quad cR_j\le q_l-d_l\le q_l+d_l\le CR_j.
+\]
+For the first inequality we use that we can make $d_l+d_{l+1}$ smaller than the lower bound for $q_l-q_{l+1}$ in \eqref{eq:6.27}.
+
+Fix a starting vertex, an orientation, and a large constant $J$. Let $m\ge1$ and $h\coloneqq T_m$. We claim that there exists a random integer $U_m\ge1$, measurable on the layers at distances in $[h/2,4h]$ in this orientation, with
+\[
+\mathbb{P}(U_m>L)\le C\exp(-c2^{\theta L})
+\]
+for some $\theta>0$, such that the following holds. Let $l=m-j\ge U_m$, with $j$ as above, and let $h/2\le a<b\le2h$ with $b\ge h$ and $b-a\ge h/2$. For every ordinary geodesic defined throughout the annulus $[h/2,4h]$ whose moving coordinate satisfies $|X(b)|\le2^{Jl}W_m$, we have
+\begin{equation}\label{eq:9.2}
+\frac{\sigma(X(b)-X(a))}{b-a}\ge q_l+d_l \implies \frac{\sigma(X(4h)-X(b))}{4h-b}>q_l-d_l.
+\end{equation}
+
+To prove the claim we test for geodesics in the annulus staying within $d_lh/32$ of the lines $\sigma X(s)=z+q_ls$. We use a mesh of intercepts $z$ of spacing $d_lh/32$ out to $|z|\le2^{Jl}W_m+ChR_j$, with $C$ sufficiently large. By \eqref{eq:5.4} we have $W_m\le C2^lW_j=ChR_j$, so there are at most $C2^{C(J)l}$ tests for this $l$. At the first layer of the annulus, rounding a station to an integer costs at most one, which we may absorb into half of the tolerance for large $l$ since $d_lh=c_02^{(1-\epsilon)l}W_j$.
+
+For one test we use a recovering path from the rounded station at the tilted label. Following it until its first entrance into the row at distance $4h$ covers the time interval of the test. By \eqref{eq:6.6}, \eqref{eq:5.4} and \eqref{eq:6.28} the deviation scale is bounded by $C2^{-4\epsilon l}hR_j$. In using the row estimate here, a row displacement $x-\rho r$ gives a station displacement $(x-\rho r)/(1+\rho)$ for the corresponding velocity $\rho/(1+\rho)$. We reverse both axes if needed. This preserves geodesics since the endpoint weight correction is common to paths with the same ends. We only use the recovering path to estimate the probability of existence of a finite geodesic on the specified layers. This ensures that each test uses only those layers. Since the ratio of the tolerance to the deviation scale is at least $c2^{3\epsilon l}$, summing the stretched exponential bounds for this $l$ gives a failure probability at most $C\exp(-c2^{\theta l})$. We define $U_m$ to be the larger of a sufficiently large fixed cutoff and one plus the largest $l$ for which a test fails for either sign, with the cutoff alone if there are no failures. Summing over $l$ gives the claimed estimate on $U_m$.
+
+To see the implication \eqref{eq:9.2}, suppose that the first secant has signed slope at least $q_l+d_l$ and the second has signed slope at most $q_l-d_l$. By the bound on $|X(b)|$ and the spacing of the mesh, there exists a tested line below $\sigma X(b)$ by an amount in $[d_lh/8,d_lh/4]$ at $b$. At $a$ the line is above $\sigma X(a)$ by at least $d_l(b-a)-d_lh/4\ge d_lh/4$. At $4h$ it is above $\sigma X(4h)$ by at least $d_l(4h-b)-d_lh/4$, where $4h-b\ge2h$. It follows that these strict orderings persist when we replace the line by the geodesic within $d_lh/32$ of it. The paths must meet on each side of $b$, since the difference of their stations changes by at most one in a step. This contradicts uniqueness between the two meetings and proves the claim.
+
+\emph{Exceptional annuli.} We now choose the indices $r$ that we exclude and show that, with the required probability, there are at most $\varepsilon N$ of them. Let $\kappa$ be as in \eqref{eq:6.20} for the $\lambda_0$ records and fix $0<\xi<\kappa/10$. We retain only those $r$ in the statement of the lemma satisfying
+\begin{align*}
+2\lambda g_\lambda(u)&\le\xi(r-u) \quad\text{for } 0\le u\le r, \quad\text{and}\\
+U_p&\le M+\xi|p-r| \quad\text{for } 1\le p\le\lceil K\log_2n\rceil.
+\end{align*}
+Here and through the end of the proof, $p$ as an index of a scale denotes a dyadic index. We arrange that we lose at most an arbitrarily small prescribed multiple of $N$ indices $r$.
+
+Since $\mathcal{R}_{\lambda_0}\subset\mathcal{R}_\lambda$, every retained candidate $r$ is a $\lambda$ record. On a run of $b$ consecutive nonrecords for $\lambda$, we have $g_\lambda(u)\le b$. A violation of the first inequality due to some $u$ in this run requires that $r$ follow the run by fewer than $2\lambda b/\xi$ indices. Summing this bound over runs, we obtain the desired deterministic estimate by taking $\lambda$ sufficiently small. For the second inequality, we fix $J>4/\xi$ in the preceding construction. For one vertex and orientation, the number of excluded indices is bounded by
+\[
+\sum_{p=1}^{\lceil K\log_2n\rceil}\mathbf{1}_{\{U_p>M\}}(1+2U_p/\xi).
+\]
+For each residue class of $p$ modulo five the summands are independent by disjointness of the annuli. The bound on $U_p$ implies that the exponential moments of these summands at any fixed positive argument tend to one uniformly in $p$ as $M$ increases. For a loss threshold $\delta N$ we use the exponential Markov inequality in each class at threshold $\delta N/5$. We first take the exponential argument large enough to obtain any required polynomial bound after summing over vertices and orientations, since $N=\lfloor\log_2n\rfloor$. We then take $M$ sufficiently large that the product of the moment bounds absorbs at most half the exponent in that estimate. Here $\delta$ is taken sufficiently small to cover the three segments together.
+
+\emph{A bound for the oscillations.} We now prove \eqref{eq:9.1} at a retained index $r$. Fix a retained $r$ and one of the segments. To iterate \eqref{eq:9.2} we still have to verify the bound on $X(b)$ required to use our comparison geodesics. We do this by allowing the choice of $j$ to depend on an initial bound for $X$. We define
+\[
+m_*\coloneqq\max\{p:4T_p\le\tau\} \quad\text{and}\quad B\coloneqq1\vee\max_{0\le p\le m_*}\frac{\max_{0\le s\le2T_p}|X(s)|}{W_r\,2^{\max\{\kappa(p-r)/2,\,2(p-r)\}}}.
+\]
+For $1\le m\le m_*$ we set
+\begin{gather*}
+z\coloneqq\bigl\lceil M+3+J^{-1}\log_2B+2\xi(r-m)_+\bigr\rceil \quad\text{and}\\
+u\coloneqq(\min(m,r)-z)_+ \quad\text{and}\quad j\coloneqq u-g_\lambda(u).
+\end{gather*}
+For $j\ge j_0$ and $m\le p\le m_*$, the truncation in the definition of $u$ is inactive, and
+\[
+p-j\ge p-\min(m,r)+z\ge M+\xi|p-r|\ge U_p.
+\]
+In the middle inequality we used the term $2\xi(r-m)_+$ for $p<r$ and $p-\min(m,r)\ge p-r$ for $p\ge r$. We also have
+\[
+\max_{s\le2T_p}|X(s)|\le2^{J(p-j)}W_p.
+\]
+To check this, we use that $W_r/W_p\le C2^{(r-p)_+}$ by \eqref{eq:5.4}. By the definition of $B$, the logarithm to base two of the ratio of the left side to $W_p$ is at most $\log_2B+2(p-r)_++(r-p)_++\log_2C$. Our choices of $J,M,z$ ensure that $J(p-j)$ dominates this quantity.
+
+Let a secant on $[T_m,2T_m]$ of length at least $T_m/2$ have absolute slope greater than $CR_j$, where $C$ exceeds the constant in the upper bound for $(q_l+d_l)/R_j$. We use the sign of this slope for $\sigma$. By \eqref{eq:9.2} with $l=m-j$, we find that the secant on $[b,4T_m]$ has signed slope greater than $q_l-d_l>q_{l+1}+d_{l+1}$. The pair $(b,4T_m)$ satisfies all the time restrictions on $(a,b)$ at scale $T_{m+1}$. Keeping $j$ fixed and using the bounds just proved at each $p$ up to $m_*$, we find a secant of length at least $T_{m_*}/2$ with signed slope at least $cR_j$ in the final annulus. If $m=m_*$ the original secant already has these properties. Since $T_{m_*}>\tau/8$, our estimate on the entire segment bounds the absolute slope by $32n^{-\gamma}$. On the other hand, by \eqref{eq:4.1} and $j\le r\le\gamma N/2$, we have $R_j\ge c2^{-j/2}\ge c2^{-r/2}\gg n^{-\gamma}$, a contradiction for large $n$.
+
+Comparing each point of $[T_m,2T_m]$ to the farther endpoint, and then the endpoints to each other, we obtain $\operatorname{osc}_{[T_m,2T_m]}X\le CT_mR_j$. For $j<j_0$ the same estimate follows from the step bound and the positive lower bound on $R_j$ in this finite range. By \eqref{eq:6.18} at $u$ and \eqref{eq:6.20} at $r$, we have
+\begin{align*}
+T_mR_j&\le CW_r\,2^{m-u-(\kappa-\xi)(r-u)}\\
+&\le CW_rB^{1/J}\,2^{(m-r)_+-(\kappa-3\xi)(r-m)_+}.
+\end{align*}
+For the first inequality we used the identity $T_mR_j=2^{m-u}W_u(R_j/R_u)$, the bound $R_j/R_u\le C2^{2\lambda g_\lambda(u)}\le C2^{\xi(r-u)}$ and the bound $W_u/W_r\le C2^{-\kappa(r-u)}$. For the second inequality we used $m-u\le(m-r)_++z$ and $r-u\ge(r-m)_+$ and the definition of $z$.
+
+Summing the oscillations through $m=p$ gives a bound on $\max_{0\le s\le2T_p}|X(s)|$. For $p\le r$ the geometric sum is at most $CW_rB^{1/J}2^{-\kappa(r-p)/2}$ since $\kappa-3\xi>\kappa/2$. For $p\ge r$ it is at most $CW_rB^{1/J}2^{p-r}$. Both estimates absorb the first two steps by $W_r\ge c2^{r/2}$. Substituting these bounds into the definition of $B$, we obtain $B\le CB^{1/J}$, so $B$ is uniformly bounded. For large $n$ we have $r+2\le m_*$, and setting $p=r+2$ now gives \eqref{eq:9.1}. The simultaneous probability bounds and the weighting argument at the start of the proof give both conclusions.
+\end{proof}
+
+\subsection{Nested observations and their densities}\label{sec:9.2}
+We now specify what we observe around the point of separation. We use the same observations for the two measures, with the convention that we locate a cell using the meeting in the ordinary evolution and the source in the displaced measure. This convention allows us to compute both densities by integrating over an independent set of weights.
+
+In this section and the next, we call an error \emph{negligible} if it is $O(n^{-10})$ in the specified measure. Let $K_0>4$ be sufficiently large that meetings of age greater than $n^{K_0}$ have negligible ordinary probability and successful sources of such ages have negligible displaced mass. For the first estimate we use \eqref{eq:7.11}. For the second we use the estimate on ages in Proposition~\ref{thm:4.2}, taking $K_0$ large enough to account for $k\le n^2$.
+
+\emph{Levels and cells.} For fixed $\zeta$ we consider the two bands of indices
+\begin{equation}\label{eq:9.3}
+[\gamma N/4,9\gamma N/20] \quad\text{and}\quad [\zeta N,9\zeta N/5] \quad\text{with}\quad 0<\zeta<\gamma/16.
+\end{equation}
+Within each band we retain the largest index in $\mathcal{R}_{\lambda_0}$ in the band, then the largest such index at least $L$ below the last retained one, continuing until none remain. We call the levels in the first band \emph{principal} and those in the second band \emph{fine}. We write $r_i$ for the retained indices in decreasing order, numbering the principal levels $0,\dots,J$ and continuing the enumeration in the fine band. At each selection we discard at most $L-1$ other indices. By \eqref{eq:6.19} each band therefore contains at least $cN$ retained levels for large $n$, with the principal constant independent of $\zeta$.
+
+We use $T_i,W_i,A_i$ for the scales at level $i$, we use $h_i,a_i$ to specify the mesh of the observations, and we use $\ell,\delta_i$ for the resolution of a height difference in raw and rescaled units. More precisely, we set
+\begin{gather*}
+T_i\coloneqq2^{r_i} \quad\text{and}\quad W_i\coloneqq w_{T_i} \quad\text{and}\quad A_i\coloneqq A_{T_i} \quad\text{and}\quad h_i\coloneqq T_i/8 \quad\text{and}\quad a_i\coloneqq2^{\lfloor\log_2W_i\rfloor},\\
+\ell\coloneqq n^{-P_*} \quad\text{and}\quad \delta_i\coloneqq\ell/A_i \quad\text{with}\quad P_*\frac{\eta}{1+\eta}>10+20(K_0+5).
+\end{gather*}
+Here $\eta$ is from the density assumption \eqref{eq:B}. We fix $L$ sufficiently large that both $T_i$ and $W_i$ decrease by a factor of at least eight at each step. For $W_i$ this follows by applying \eqref{eq:6.20} at the larger of two consecutive records with the smaller one as the argument. The gap between the bands is larger than $L$ for large $n$.
+
+For the grid we use a rounded velocity $v_n$, defined as the nearest multiple of $2/h_J$ to $v$. By $W_i\ge c\sqrt{T_i}$, the lower bound on $r_J$ and the upper bound on $r_i$ in \eqref{eq:9.3}, we have
+\[
+|v-v_n|T_i/W_i\le C2^{r_i/2-r_J}\le C2^{-\gamma N/40}.
+\]
+
+\begin{definition}
+We use the coordinates $(t,j-v_nt)$ and a grid anchored at zero. We define the \emph{cells} of level $i$ to be its rectangles of side lengths $h_i$ and $\Lambda_xa_i$. We use half-open intervals, excluding the right endpoint in each coordinate. Here $\Lambda_x$ is a large fixed power of two to be specified below. Let $(t_c,j_c)$ denote the center of a cell $c$ in the original time and station coordinates. On the fine levels, we round this station to the nearest integer. We define the local time $s$, the moving coordinate $X$, and the box $B_c$ of radius $D_i$ by
+\begin{equation}\label{eq:9.4}
+\begin{gathered}
+s\coloneqq t-t_c \quad\text{and}\quad X\coloneqq(j-j_c-vs)/W_i \quad\text{and}\\
+B_c\coloneqq\{(j,t):-2T_i<s\le2T_i\ \text{and}\ |X|\le D_i\}.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+Since each mesh divides the coarser ones, the cells form nested partitions. For a principal cell, $t_c$ is an odd multiple of $h_i/2$, and $v_nt_c$ is integral by the choice of $v_n$. The station $j_c$ is therefore integral without rounding. Translation between the centers of two cells at the same principal level preserves the grid at every principal descendant level. This allows us to identify lattice sites in two different boxes exactly.
+
+By $W_i/2<a_i\le W_i$ and the estimate for $|v-v_n|$, the cell is contained in the set where $|s|\le h_i/2$ and $|X|\le\Lambda_x/2+o(1)$, and contains all the sites with $|s|<h_i/2$ and $|X|\le\Lambda_x/4-o(1)$. For the latter inclusion we may use $2/W_i+2|v-v_n|T_i/W_i$ for the subtracted error. We choose deterministic radii $D_i\ge4\Lambda_x+10$ bounded on each band so that $D_iW_i$ decreases by factors of at least four. With this convention each descendant box, even with its bottom face adjoined, lies in the parent box. Here we use that the descendant center belongs to the parent cell up to one station of rounding, and the time and station radii of the descendant box are at most one eighth and one quarter of the corresponding radii of the parent box.
+
+\emph{Truncation and reports.} We keep all level-zero cells intersecting the set where $n/4\le-t\le n^{K_0}$ and $|j|\le n^{K_0+1}$, and all their descendants. If the meeting is outside the union of these cells, we flag the ordinary outcome. We write $\nu$ for the restriction of the displaced measure to sources in this union. By the age estimates and the step constraint, the losses in both measures are negligible. For large $n$ every retained box lies strictly between layers $-t_0'$ and zero, where $t_0'\coloneqq\lceil n^{K_0+4}\rceil$. To generate the data, we sample the stationary profile at $-t_0'$, pinned at station zero, and then independent weights through layer zero. We may do this by the causality of differences proved in Section~\ref{sec:4}. An ordinary outcome for which the paths have not met by the initial layer is flagged, so the flag can be determined from these data.
+
+\begin{definition}
+For an unflagged outcome, let $c$ be the cell of the meeting or source at level $i$. Let $z\in\ell\mathbb{Z}$ be such that the raw terminal height difference in the order $F,G$ belongs to $[z,z+\ell)$. We call this interval the bin. We define the \emph{report} to consist of the pinned input, the cell $c$, the number $z$ and all weights outside $B_c$ on layers $-t_0'<t\le0$. On a flagged outcome we report the flag and all the ordinary data. We denote the sigma-field of this report by $\mathcal{H}_i$.
+\end{definition}
+
+By nesting of the cells and boxes the sigma-fields $\mathcal{H}_i$ increase. We use counting measure on the cells and bins, multiplied for each cell by the ordinary joint law of the pinned input and the exterior weights, as reference measure on unflagged reports. For a report $h$ let $\mathbb{P}_c$ and $\mathbb{E}_c$ denote probability and expectation under product sampling of the weights in $B_c$ with this exterior and input fixed. We write $H_F,H_G$ for the raw ordinary terminal heights and $H_F^O,H_G^O$ for their analogues in the option with source $O$. We define
+\begin{align}
+a(h)&\coloneqq\mathbb{P}_c\{\text{meeting in }c\text{ and }H_F-H_G\in[z,z+\ell)\},\label{eq:9.5}\\
+b(h)&\coloneqq\sum_{O\in c}\mathbb{E}_c\Bigl[K_F(u,w)\mathbf{1}_{\{\text{success at }O\text{ and }H_F^O-H_G^O\in[z,z+\ell)\}}\Bigr].\label{eq:9.6}
+\end{align}
+Here a sum over the sites of a cell always ranges over its lattice vertices. Integrating a test of the report first over the independent interior weights, before any selection of the cell or bin, shows that $a(h)$ and $b(h)$ are the ordinary and displaced report densities, respectively.
+
+The two marks of each candidate in \eqref{eq:9.6} are resampled since both sites lie strictly inside the box. On success the two heights at the children have a common parent contribution. Subtracting the heights, we find that the terminal difference is $u-w$ plus the difference of the two continuations, which is fixed given all weights other than the two used for the marks. For every fixed $w$ the set of admissible $u$ then has length at most $\ell$. Using $K_F(u,w)\le1$ and the number of sites in $c$, we obtain
+\begin{equation}\label{eq:9.7}
+b(h)\le CT_iW_i\ell\le CT_i^2\ell.
+\end{equation}
+
+\emph{The conditional law of a refinement.} For refinement to any finer level we denote the additional data by $y=(c',\text{weights in }B_c\setminus B_{c'})$, where $c'$ ranges over the descendants of $c$ at that level. Let $M_h$ denote counting measure on these descendants multiplied by the corresponding product laws of the additional weights. We write $a(h,y)$ and $b(h,y)$ for the finer report densities. Partitioning the meeting or source event according to $c'$ in \eqref{eq:9.5} and \eqref{eq:9.6}, and using Fubini's theorem, we obtain
+\begin{equation}\label{eq:9.8}
+(a(h),b(h))=\int(a(h,y),b(h,y))\,dM_h(y).
+\end{equation}
+The same computation holds with a test on the refined data, since the refined report determines the coarser one. For $h$ such that $a(h)>0$, we may thus take $a(h,y)/a(h)$ as the density of the ordinary conditional law of $y$ given $h$ with respect to $M_h$. We keep the displaced law unnormalized.
+
+\subsection{Strict comparisons at the top of a box}\label{sec:9.3}
+We need a comparison which holds for the entire height bin in the report. For a cell $c$ at level $i$, let $L(l,Y)$ be the raw continuation score to $Y\in\{F,G\}$ from station $l$ at layer $t_c+2T_i$, omitting the weight at $l$. We define $\Delta(l)\coloneqq L(l,F)-L(l,G)$ where both terms are finite. Exchanging tails at a crossing implies that $\Delta$ is nonincreasing. Let $l_F$ and $l_G$ denote the stations selected at this cut by the paths in the option giving the report. By planarity and separation of the paths above the cell, we have $l_F<l_G$. When both cross comparisons are finite, uniqueness implies that
+\[
+\Delta(l_F)>\text{raw terminal difference}>\Delta(l_G).
+\]
+Indeed, using the optimal height at $l_F$ followed by its continuation to $G$ gives a strictly smaller height at $G$ than the selected path through $l_G$. Subtracting from the height at $F$ gives the first inequality. Testing $l_G$ for the terminal $F$ gives the second.
+
+We claim that except for negligible errors in either measure, we have simultaneously at every retained level
+\begin{equation}\label{eq:9.9}
+\Delta(l_F)>z+\ell \quad\text{and}\quad \Delta(l_G)<z.
+\end{equation}
+For feasibility of the comparisons we use the estimate over the entire segment in the proof of Lemma~\ref{thm:9.1} with $K=K_0+1$, allowing for cells on the boundary of the retained region. If $\tau$ is the duration remaining after the cut, the displacement from either selected site to either terminal is $v\tau+O(\tau n^{-\gamma}+T_i+1)$. In fact the full segment length differs from $\tau$ by $O(T_i+1)$, and by the step bound since separation the selected stations are within $O(T_i+1)$ of one another. We have $T_i=o(\tau)$ uniformly since separation has age at least $k-1$, and $v$ belongs to a compact subinterval of $(0,1)$. This proves feasibility for large $n$.
+
+To prove the strict slack in \eqref{eq:9.9}, we fix the cell, the two stations and the option, and expose all weights except that at $l_F$ on the cut. The cut is strictly after every candidate source in the cell. On the specified selection event, the raw terminal difference equals the unexposed weight plus a fixed quantity. This follows since the predecessor maxima and both selected continuations are already fixed, and $l_G\ne l_F$. The two values of $\Delta$ are also fixed. By the strict inequalities for the raw difference, a failure of \eqref{eq:9.9} places the unexposed weight within $\ell$ of one of two fixed numbers. This argument requires no sum over bins. By H\"older's inequality, before imposing the selection event this restriction has probability at most $\|f_0\|_{1+\eta}(4\ell)^{\eta/(1+\eta)}$. There are at most $Cn^{20(K_0+5)}$ choices of the levels, cells, stations and options, since the relevant coordinates are bounded by $Cn^{K_0+5}$ and a cell at a fixed level is determined by any of its lattice vertices. Summing and using the choice of $P_*$ and $K_F\le1$, we obtain the claim.

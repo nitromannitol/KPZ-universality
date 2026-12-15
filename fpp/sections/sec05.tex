@@ -1,0 +1,250 @@
+\section{H\"older continuity of the gradient of the time constant}\label{sec:5}
+
+We prove a power lower bound on $w_m/A_m$. By \eqref{eq:4.17} this means that a supporting line approximates the shape well on a velocity interval whose length is large relative to the allowed error. We then use the order of the supporting slopes to obtain a H\"older estimate.
+
+\begin{definition}
+For the concave function $f(x)=-\mu(x,1)$ we denote the set of supporting slopes at $x\in\R$ by $D^+f(x)$. Thus
+\[
+D^+f(x)\coloneqq\{d:f(y)\le f(x)+d(y-x)\text{ for all }y\}.
+\]
+\end{definition}
+
+By the order of secant slopes and the Lipschitz bound with constant $A_*$, the set $D^+f(x)$ is a nonempty closed interval in $[-A_*,A_*]$. For $|d|<A_*$ the condition $d\in D^+f(x)$ means exactly that $x$ is a contact at $d$.
+
+\begin{theorem}\label{st:5.1}
+Under the hypotheses of Proposition~\ref{st:4.1}, $f$ is differentiable on $\R$ for every $M\in[M_0,\infty]$. For each $\rho_*>0$ there exist constants $c,C,\zeta>0$ and $0<\omega\le1$ such that uniformly in these laws
+\[
+w_m/A_m\ge cm^\zeta\qquad\text{and}\qquad|f'(x)-f'(y)|\le C|x-y|^\omega
+\]
+for $m\ge2$, $|d|\le A_*-\rho_*$ and $x,y$ with $|f'(x)|,|f'(y)|\le A_*-\rho_*$. In the first inequality we use the label $d$. The gradients of the norms are uniformly H\"older continuous on the unit circle.
+\end{theorem}
+
+The argument for differentiability in \cite[Part~I]{Ope26b} uses two distinct supports at a putative corner and independent trials in parallel strips. For a qualitative differentiability result under more general distributional hypotheses see also \cite{Arm26}. In proving the power estimate we have to allow the separation of the supports to tend to zero. We choose two supports at nearby velocities, on an interval of scales where both the cost of changing the velocity and the change of support can be computed asymptotically.
+
+\begin{proof}[Proof. Growth of the cost scale]
+We first prove that for some $\eta>0$,
+\begin{equation}\label{eq:5.1}
+A_N/A_m\le C(N/m)^{1-\eta}\qquad(N\ge m\ge2).
+\end{equation}
+Let $b_m^*\coloneqq\E(U_0^m)^-$. Recall from Section~\ref{sec:4.7} that $B_m=m^\xi+e_m+b_m^*$, $B_m\le A_m\le2B_m$, and all three summands of $B_m$ are subadditive. Throughout the argument for the power estimates we take the labels at a fixed positive margin. If for some fixed power of two $K>1$ the supremum of $B_{Km}/(KB_m)$ over all $m$, labels and indices is strictly below one, we choose $\eta\in(0,1)$ such that the supremum is at most $K^{-\eta}$. Iteration up to the last $K^jm\le N$ and the bounded-ratio comparison from Section~\ref{sec:4.7} then prove \eqref{eq:5.1}.
+
+Suppose otherwise. For each power of two $k\to\infty$ we choose $m,d$ and the law with $B_{k^2m}\sim k^2B_m$, using $K=k^2$. Necessarily $m\ge k$ eventually. If $m<k$, we obtain from \eqref{eq:4.1} that $B_{k^2m}=O(k^{3/2}\log^4(2+k))=o(k^2)$, whereas $B_m\ge1$. By \eqref{eq:2.10} the same asymptotic relation holds at the single cap $\min(M,\log^2(2+m))$, admissible at all heights used below for fixed dyadic parameters. We use this law until we have proved \eqref{eq:5.1}.
+
+Let $n\coloneqq km$ and $B\coloneqq kB_m$. We take a subsequence such that $b_m^*/B_m\to b^*$. For any fixed positive dyadic rational $r$ the number $rn$ is eventually an integer multiple of $m$. We write $k^2m$ as $\lfloor k/r\rfloor$ copies of $rn$ and a remainder in units of $m$. Applying subadditivity to this decomposition and to $rn$ in units of $m$ gives, for each sequence $g_h$ among $h^\xi,e_h,b_h^*$,
+\[
+0\le\lfloor k/r\rfloor\bigl(rk\,g_m-g_{rn}\bigr)\le k^2g_m-g_{k^2m}\le k^2B_m-B_{k^2m}=o(kB).
+\]
+It follows that $rkg_m-g_{rn}=o(B)$. For $g_h=h^\xi$ this implies that $m^\xi/B_m\to0$ since $(rn)^\xi/B\le r^\xi k^{\xi-1}\to0$. We also obtain
+\[
+B_{rn}/B\to r,\qquad b_{rn}^*/B\to rb^*\qquad\text{and}\qquad e_{rn}/B\to r(1-b^*).
+\]
+
+We now derive a consequence for the random score. For a fixed power of two $L$, we concatenate free optima in $L$ successive strips of height $rn/L$, each started at the preceding terminal station. Let $Z_L$ denote the sum of their negative parts. The terms are independent by translation invariance and independence of the strips. Since $Z_L\ge(U_0^{rn})^-$, the limits above imply
+\[
+\E|Z_L-(U_0^{rn})^-|=Lb_{rn/L}^*-b_{rn}^*=o(B).
+\]
+By \eqref{eq:4.13} at height $rn/L$, each negative part has second moment at most $CA_{rn/L}^2\le4CB_{rn/L}^2$. Hence
+\[
+\limsup_{k\to\infty}\Var(Z_L/B)\le Cr^2/L\qquad\text{and}\qquad\lim_{k\to\infty}\E[Z_L/B]=rb^*.
+\]
+Applying Markov's inequality to the difference and Chebyshev's inequality to $Z_L$, first letting $k\to\infty$ and then $L\to\infty$, proves $(U_0^{rn})^-/B\to rb^*$ in probability. In fact $U_0^{rn}/B\to-rb^*$ in probability. When $b^*>0$ the score is negative with probability tending to one, and when $b^*=0$ we have $d_{rn}\le2b_{rn}^*=o(B)$.
+
+For every fixed $R$ we also have
+\[
+\max_{|i|\le Rw_n}U_i^n/B\le-b^*+o_{\Pb}(1).
+\]
+To see this, fix $\epsilon>0$ and a dyadic rational $0<\tau<\epsilon/40$. Let $h\coloneqq\tau n$. For an interval of $w_h$ starts we consider the event that the maximum from these starts exceeds $(-b^*+\epsilon)B$. On this event we use an independent lower strip of height $h$ to reach the maximizing start by translating the affordable interval for $A_h$ to the given starts. The conditional expectation of the negative part of the added score is at most $3A_h\le7\tau B$ eventually. With conditional probability at least $1/2$ the concatenation scores above $(-b^*+\epsilon/2)B$. The probability of this last event is bounded by the corresponding upper tail for $U_0^{n+h}$, which tends to zero by the convergence at $r=1+\tau$. Since $w_n\le C\tau^{-1}w_h$ by \eqref{eq:4.18}, a bounded number of these intervals suffices. This proves the display. Then \eqref{eq:4.16} rules out $b^*>0$, since $A_n\asymp B$.
+
+If $b^*=0$, then $d_n=o(B)$. Let $z$ be an integer median of the free displacement at height $n$. By \eqref{eq:4.8} and Markov's inequality, with probability at least $3/4$ the free crossing ends within $Cw_n$ of $j_n$ and scores at least $-8d_n$, for large fixed $C$. The median lies within that range. The event of such a crossing on either specified side of $z$, inclusively, has probability at least $1/4$. As in the proof of \eqref{eq:4.10}, we rotate and reverse the left event about the midpoint of $(0,0)$ and $(z,n)$. We apply positive association with the right event and exchange the paths. With probability at least $1/16$ we obtain
+\[
+R_0^n(z)+\max_{0\le i\le2Cw_n}U_i^n\ge-16d_n.
+\]
+The maximum is bounded above by $o_{\Pb}(B)$ by the preceding paragraph. It follows that $\Pb(R_0^n(z)\ge-\epsilon B)\ge1/32$ eventually for each fixed $\epsilon>0$. By \eqref{eq:4.4} we have $e_n\le C(\epsilon B+d_n+n^\xi)$ with $C$ independent of $\epsilon$. Since $n^\xi=o(B)$, sending $\epsilon$ to zero contradicts $e_n/B\to1$. This establishes \eqref{eq:5.1}.
+
+\paragraph{An interval of scales with nearly linear deficits}
+We now prove the power lower bound on $Q_N^*=w_N/A_N$. If it fails at some fixed label margin, then since $Q_N^*\ge c$, there exist $N\to\infty$, labels and indices with $Q_N^*=N^{o(1)}$. By Section~\ref{sec:4.7} we may use the single cap $\min(M,\log^2(2+N))$ for each $N$, retaining this relation. We use this law until the contradiction. By \eqref{eq:4.18} the upper bound $N^{o(1)}$ persists at all smaller heights. Since $A_N^2w_N=A_N^3Q_N^*$, we obtain $A_N\ge N^{1/3-o(1)}$ from \eqref{eq:4.14}.
+
+Fix a large constant $K$. For each integer $j$ with $N^{1/10}\le K^j\le N^{1/5}$, let $m_j$ be the first power of two at least two with $A_{m_j}\ge K^j$. Such a height exists by the comparison of $A_N$ with the scale at the last power of two below $N$. We have $K^j\le A_{m_j}\le4K^j$ by $A_{2m}\le4A_m$, and $m_j\ge cN^{1/10}$ by \eqref{eq:4.1}. The cap is therefore admissible uniformly at these scales. Also $m_j^\xi=o(A_{m_j})$ uniformly since $\xi<1/10$ and $m_j\le N$. Let $s_h\coloneqq A_h/h$. Estimate \eqref{eq:5.1} gives
+\[
+m_{j+1}/m_j\ge(K/(4C))^{1/(1-\eta)}\qquad\text{and}\qquad s_{m_{j+1}}/s_{m_j}\le C(m_{j+1}/m_j)^{-\eta}\le1/2
+\]
+on fixing $K$ large enough.
+
+By convexity, $\ell_d(s)/s$ is nonincreasing in $s$. The sequence $\log(\ell_d(s_{m_j})/s_{m_j})$ is nondecreasing in $j$ by the decrease of $s_{m_j}$. Let $V_N$ denote its total variation. By \eqref{eq:4.17} and \eqref{eq:4.18}, its arguments before taking logarithms are comparable to $Q_{m_j}^*$ and thus between $c$ and $N^{o(1)}$. It follows that $V_N=o(\log N)$. We choose integers $L_N\to\infty$ with $L_N(1+V_N)=o(\log N)$, and divide the middle half of the indices into consecutive blocks of length $L_N$, discarding a shorter remainder. As there are at least $c\log N/L_N$ blocks, the least variation of a block is $o(1)$. We take a middle index $j_*$ of such a block.
+
+For the rest of this argument we use $W$ for a deterministic sublevel length multiplied by the height. More precisely, we define
+\[
+m\coloneqq m_{j_*},\qquad A\coloneqq A_m,\qquad W\coloneqq m\ell_d(s_m)\qquad\text{and}\qquad\rho_0\coloneqq v(d).
+\]
+We use the same contact throughout this block. By \eqref{eq:4.17} we have $W\asymp w_m$. Also $W/m\to0$. To see this, fix a positive integer $a$ and take $h\coloneqq m_{j_*-a}$. We have $\ell_d(s_h)/s_h\sim W/A$ while $s_h\ge2^as_m$. By coercivity and \eqref{eq:4.1}, all these sublevel lengths are bounded. We conclude that $\limsup W/m\le C2^{-a}$ for every $a$.
+
+\begin{definition}
+For $\sigma\in\{-1,1\}$ and $s\ge0$ let $\ell_\sigma(s)$ be the length of the part of $\{\psi_d\le s\}$ in $\{x:\sigma(x-\rho_0)\ge0\}$. We write $+$ and $-$ for the signs $1$ and $-1$ in subscripts.
+\end{definition}
+
+We take a subsequence on which $\ell_\sigma(s_m)/\ell_d(s_m)\to\alpha_\sigma$ for both signs. Then $\alpha_++\alpha_-=1$. Both functions $\ell_\sigma(s)/s$ are nonincreasing for $s>0$ by contraction toward $\rho_0$, even if the zero set is an interval. For every fixed integer shift $a$ let $h\coloneqq m_{j_*+a}$. For fixed $r>0$ the level $rs_h$ lies between the extreme levels of the block eventually by geometric separation. We have
+\[
+\frac{\ell_\sigma(rs_h)}{rs_h}\,\frac{A}{W}\longrightarrow\alpha_\sigma.
+\]
+To see this, note that the two ratios move in the same direction from their values at $s_m$. By the bound on the variation, their sum changes by $o(1)$. Inverting the two sublevels yields, for $u>0$,
+\begin{equation}\label{eq:5.2}
+\frac{\psi_d(\rho_0+\sigma u(W/A)s_h)}{s_h}\longrightarrow
+\begin{cases}
+u/\alpha_\sigma, & \alpha_\sigma>0,\\
++\infty, & \alpha_\sigma=0.
+\end{cases}
+\end{equation}
+For $r\alpha_\sigma>u$ the point is eventually within the sublevel at $rs_h$ and for $r\alpha_\sigma<u$ it is outside. By comparing with every such $r$ we obtain the assertion, including when $u$ varies with $N$ and tends to a positive constant.
+
+\paragraph{Supporting slopes on the two sides}
+We now choose supporting slopes on the two sides of the contact. For each sign with $\alpha_\sigma>0$ let $x_*\coloneqq\rho_0+\sigma W/m$ and take $e\in D^+f(x_*)$. We suppress the dependence of $e$ on $\sigma,N$. We extend the intercept to these supporting slopes, including $|e|=A_*$, by defining $b(e)\coloneqq f(x_*)-ex_*$. This agrees with the supremum of $f(x)-ex$ over $x$ by the supporting inequality, and it is finite and at most zero by the coordinate norm bound. We have $\mu(x,t)+ex+b(e)t\ge0$ on the whole plane, by homogeneity at $t>0$ and the horizontal bound at $t\le0$. We use the formulas of Sections~\ref{sec:2.1} and~\ref{sec:2.5} for $\psi_e$ and scores at $e$ with this intercept.
+
+We define $G(u)\coloneqq m\psi_d(\rho_0+\sigma uW/m)/A$ for real $u$ and $p_*\coloneqq\sigma(d-e)W/A$. The function $G$ is convex and has subgradient $p_*$ at $u=1$. Its secants from $1$ to $1/2$ and $2$ squeeze $p_*$ to $1/\alpha_\sigma$ by \eqref{eq:5.2} with $h=m$. This is also the limit of $G(1)$. Since $\psi_e(x_*)=0$, we obtain the following limits and score identity, the latter for stations $i,y$ at height difference $l\ge2$,
+\begin{equation}\label{eq:5.3}
+\begin{gathered}
+(d-e)W/A\longrightarrow\sigma/\alpha_\sigma,\qquad m\psi_e(\rho_0)/A=p_*-G(1)\longrightarrow0\qquad\text{and}\\
+R_i^l(y;e)-R_i^l(y;d)=(d-e)(y-i-\rho_0l)-l\psi_e(\rho_0).
+\end{gathered}
+\end{equation}
+For each of these at most two labels we take a further subsequence such that $A_*-|e|$ either stays bounded below by a positive constant or tends to zero.
+
+\subsubsection*{Reaching an interval of stations at slope $e$}
+For any fixed $\epsilon>0$ and deterministic interval of $O(W)$ stations, we claim there exists a fixed site on a lower row from which each of the stations can be reached in the intervening open strip at expected score at least $-2\epsilon A$ at label $e$, for all sufficiently large $N$. The same bound then holds conditionally when independent costs above the row determine which station we use.
+
+First suppose $e$ has a positive margin. Let $h\coloneqq m_{j_*-a}$ for a sufficiently large fixed positive integer $a$. We write $w_h[V](e)$ for the width at budget $V$ and label $e$. We show that
+\begin{equation}\label{eq:5.4}
+A_h(e)\le\epsilon A\qquad\text{and}\qquad w_h[\epsilon A](e)/W\longrightarrow\infty.
+\end{equation}
+We keep the convention that quantities without an indicated label refer to $d$. By \eqref{eq:4.17} with $x=\rho_0$ and $V=A_h$ together with the ratio limits,
+\[
+|j_h-\rho_0h|\le Cw_h\le C'(W/A)A_h.
+\]
+The constants are independent of the fixed shift once $N$ is sufficiently large depending on that shift. By \eqref{eq:5.3} with $(i,y,l)=(0,j_h,h)$ and $\E|R_0^h(j_h;d)|\le e_h+2d_h$, the absolute first moment of $R_0^h(j_h;e)$ is at most $CA_h+o(A)$. This bounds $e_h(e)$ and also $d_h(e)/2$, since $d_h(e)\le2\E(U_0^h(e))^-$ by Section~\ref{sec:4.1}. As $K^{-a}/4\le A_h/A\le4K^{-a}$, we obtain the first part of \eqref{eq:5.4} by taking $a$ large.
+
+For fixed $L>0$ we apply \eqref{eq:5.2} with $u=LA/A_h$ to obtain
+\[
+h\psi_d(\rho_0+\sigma LW/h)=LA/\alpha_\sigma+o(A).
+\]
+Since $A/A_h$ stays in a compact subset of $(0,\infty)$ for fixed $a$, it suffices to apply \eqref{eq:5.2} along convergent subsequences of that ratio. With $x=\rho_0+\sigma LW/h$, the two limits in \eqref{eq:5.3} give
+\[
+h\psi_e(x)=h\psi_d(x)-(d-e)\sigma LW+h\psi_e(\rho_0)=o(A).
+\]
+At $\rho_0$ the same bound holds. By convexity the segment between these points lies in the sublevel of $\psi_e$ at $\epsilon A/h$. Since $A/h\to0$ by \eqref{eq:4.1} and the bounds on $A/A_h$, we obtain from \eqref{eq:4.17} at budget $\epsilon A$ that $w_h[\epsilon A](e)\ge cLW$ eventually, with $c$ independent of $L$. This proves \eqref{eq:5.4} since $L$ was arbitrary. We translate the affordable interval at the new slope to include the specified stations. The initial site of the translated interval has the required property.
+
+It remains to treat $A_*-|e|\to0$. The fixed margin at $d$ and \eqref{eq:5.3} imply $W\le CA$. Also $W\ge cA$. Let $U_*$ denote the cap plus one in the law currently used. This bound on the costs is at most a fixed power of $\log(2+W)$ because $A\ge m^\xi$ and $m\ge cN^{1/10}$. We place the start horizontally so that each horizontal displacement $z$ to the desired interval has sign opposite to $e$ and $W\le|z|\le CW$. Let $r\coloneqq\lceil W^{1/3}\rceil$. We divide the distance into integer intervals of lengths between $r$ and $2r$ by distributing the remainder among $\lfloor|z|/r\rfloor$ intervals. For an interval of length $j$ on a common middle row, we use a plane minimum restricted to a ball of radius $C_1r$ about its initial site. For fixed sufficiently large $C_1$ the mean cost is at most
+\[
+A_*j+CU_*\sqrt r\log^2(2+r)+CU_*re^{-cr/U_*}.
+\]
+Here \eqref{eq:2.3} bounds the bias and the length estimate from its proof bounds the probability of leaving the ball by $Ce^{-cr/U_*}$. On failure the straight trial costs at most $2U_*r$. We use a strip of height $2\lceil C_1r\rceil+4$ so all balls are strictly interior. We join vertically at both ends for an extra $O(U_*r)$ and erase loops. Since there are $O(W/r)$ intervals, the total error in the expected cost is
+\[
+O\bigl(U_*r+WU_*r^{-1/2}\log^2(2+r)+WU_*e^{-cr/U_*}\bigr)=o(W).
+\]
+No independence of these trials is needed. Since $b(e)\le0$, the expected score is at least $-(A_*-|e|)|z|-o(W)=-o(A)$. This proves the conditional connection assertion in both cases.
+
+\paragraph{A linear penalty for transverse displacement}
+Let $m/2\le l\le2m$, fix $R>0$ and let $I$ be an interval of at most $RW$ starting stations. We claim that for some $c_0>0$ independent of $R$,
+\begin{equation}\label{eq:5.5}
+\biggl[\sup_{i\in I,\ y\in\Z}\biggl\{\frac{R_i^l(y;d)}{A}+c_0\frac{|y-i-\rho_0l|}{W}\biggr\}\biggr]^+\longrightarrow0\quad\text{in probability.}
+\end{equation}
+All arguments below hold along arbitrary choices of such heights and intervals. We call $y-i-\rho_0l$ the \emph{transverse displacement} in this proof. We have $A_l\asymp A$ and $w_l\asymp W$ by Section~\ref{sec:4.7}, and $|j_l-\rho_0l|\le Cw_l$ by \eqref{eq:4.17}. We cover $I$ by $O_R(1)$ intervals of length $w_l$ and apply \eqref{eq:4.12} at height $l$ with budget $A_l$ and the centers of these intervals. We obtain an exponential upper tail for the displayed variable even with $2c_0$ in place of $c_0$, for small enough fixed $c_0$. Here we use that the absolute transverse displacement is bounded by the diameter for the coordinate $u(i,t)=i-j_lt/l$ plus $|j_l-\rho_0l|$. In particular a positive contribution to \eqref{eq:5.5} at $|y-i-\rho_0l|>DW$ implies that the variable with $2c_0$ is larger than $c_0D$. The probability of any such contribution tends uniformly to zero as $D\to\infty$.
+
+\subsubsection*{Sides with $\alpha_\sigma>0$}
+We restrict to pairs with absolute transverse displacement at most $DW$ for fixed $D$. For each slope $e$ obtained above we first show
+\[
+\biggl[\sup_{\substack{i\in I,\ y\in\Z\\|y-i-\rho_0l|\le DW}}R_i^l(y;e)/A\biggr]^+\longrightarrow0\quad\text{in probability.}
+\]
+Otherwise some $u,p>0$ give a witness of score at least $uA$ with probability at least $p$ along a subsequence. By \eqref{eq:5.3} its score at $d$ is at least $-C_DA$. Estimate \eqref{eq:4.12} applied to the same starting intervals as above gives, with probability at least $p/2$, such a witness confined to a deterministic band of width $C(R,D,p)W$ about the line of slope $\rho_0$ from the center of $I$. At intermediate heights $0\le t\le l$ we use $|j_l-\rho_0l|t/l=O(W)$ to change the slope.
+
+We test $L$ disjoint horizontal translates of this band with the corresponding translated pair constraints. We choose their spacing to be an integer exceeding the width of the band by at least two and of order $O_{R,D,p}(W)$. These confined tests are independent. On any success we take a witnessing path. On total failure we use a fixed start in the first interval and its optimal crossing of displacement $j_l$. For this last path \eqref{eq:4.13} at $d$ and \eqref{eq:5.3} give an $L^2$ bound of $CA$ for the negative part of the score at $e$. By Cauchy--Schwarz on the failure event, the expected score of the selected path at $e$ is at least
+\[
+uA\bigl(1-(1-p/2)^L\bigr)-CA(1-p/2)^{L/2}>uA/2
+\]
+for fixed $L$ large enough. The selected start lies in an interval of $O(W)$ stations. We prepend the independent crossing just constructed with $\epsilon<u/8$. The resulting rule has positive expected score from a fixed site, contradicting Section~\ref{sec:4.1}. The height is deterministic and displacement and score are integrable at each $N$, also at an extreme supporting slope, since only bounded sets of endpoints are tested. This proves the assertion at $e$. On the side $\sigma(y-i-\rho_0l)\ge0$ we have, by \eqref{eq:5.3},
+\[
+\frac{R_i^l(y;d)}{A}\le\frac{R_i^l(y;e)}{A}-\Bigl(\frac{1}{\alpha_\sigma}+o(1)\Bigr)\frac{|y-i-\rho_0l|}{W}+o(1).
+\]
+We have proved \eqref{eq:5.5} on the restricted range on each side with $\alpha_\sigma>0$, for $c_0$ sufficiently small.
+
+\subsubsection*{A side with $\alpha_\sigma=0$}
+Fix $\epsilon,T>0$. We claim that the probability of any score at least $-TA$ on $\sigma(y-i-\rho_0l)\ge\epsilon W$ tends to zero. Let $z_0$ be an integer nearest $\rho_0l+\sigma\epsilon W/2$. Then
+\[
+a_l(z_0)/A\to\infty\qquad\text{and}\qquad[\sigma(j_l-\rho_0l)]^+/W\to0.
+\]
+We have $a_l(z)\ge l\psi_d(z/l)$ and \eqref{eq:5.2} at $h=m$ applies with $u=\epsilon m/(2l)+O(m/(lW))$, bounded above and away from zero. We use convergent subsequences of this parameter. The second assertion follows from the same argument at any positive limiting displacement on this side, since $|j_l-\rho_0l|\le CW$ and $a_l(j_l)\le CA$.
+
+Let $x$ be the first multiple of $\lfloor\epsilon W/4\rfloor$ at or beyond $i$ in direction $\sigma$, and let $z\coloneqq x+z_0$. The crossing from $i$ to $y$ can be exchanged with that from $x$ to $x+j_l$, since $\sigma(x-i)\ge0$ and $\sigma(y-x-j_l)\ge0$ eventually. We obtain a crossing from $x$ to $y$. We exchange it with the one from $z-j_l$ to $z$, using $\sigma(z-j_l-x)\ge0$ and $\sigma(y-z)\ge0$. The two score inequalities, with the unused outputs bounded by free scores, give
+\[
+R_x^l(z)\ge R_i^l(y)+R_x^l(x+j_l)+R_{z-j_l}^l(z)-U_i^l-U_{z-j_l}^l.
+\]
+There are only $O_{R,\epsilon}(1)$ possible values of $x$. The fixed comparison scores at displacement $j_l$ in units of $A$ are tight by their first moments, and the free scores are uniformly bounded above in probability on the required intervals by \eqref{eq:4.12}. But \eqref{eq:4.4} at height $l$ and displacement $z_0$ excludes $R_x^l(z)\ge-T'A$ with nonvanishing probability for any fixed $T'$, by $a_l(z_0)/A\to\infty$ and $d_l\le CA$. This proves the claim.
+
+For absolute transverse displacements between $\epsilon W$ and $DW$ the claim applies with $T>c_0D$. At smaller displacements we use the positive-part assertion at the opposite slope in \eqref{eq:5.3} to bound the contribution by $C\epsilon+o_{\Pb}(1)$. Letting $\epsilon$ decrease to zero and $D$ increase to infinity proves \eqref{eq:5.5} in all cases.
+
+\paragraph{A negative score on an interval of starts}
+We claim that $\liminf d_m/A>0$. Otherwise we have $d_m=o(A)$ on a subsequence. Repeating the argument with a median $z$ in the proof of \eqref{eq:5.1}, now with \eqref{eq:5.5} at $l=m$ for the upper comparison over $O(w_m)$ starts, yields $\Pb(R_0^m(z)\ge-\epsilon A)\ge1/32$ eventually for each $\epsilon>0$. Applying \eqref{eq:4.4}, we find that $e_m=o(A)$. Since $m^\xi=o(A)$ we obtain a contradiction to the definition of $A$. By \eqref{eq:5.5} with $l=m$ and $I=\{0\}$ together with uniform integrability from \eqref{eq:4.12} we have $\E(U_0^m)^+=o(A)$. It follows that $\E U_0^m=2\E(U_0^m)^+-d_m\le-cA$ eventually.
+
+We choose $h\coloneqq m_{j_*-a}$ with $a$ fixed sufficiently large for $2A_h\le cA/2$ and $h\le m/2$. We have $w_h\ge c(a)W$ by \eqref{eq:4.17}, the ratio limits and $A_h/A\ge K^{-a}/4$. Let $l\coloneqq m-h$. For an interval of $w_h$ consecutive starts let $X$ denote its maximum of $U_i^l$. We prepend an independent strip of height $h$, using the fixed site from which the affordable interval for $A_h$ translates to the chosen interval of starts. The conditional expected score of the crossing to the maximizing station is at least $-2A_h$. Hence
+\[
+\E U_0^m\ge\E X-2A_h\qquad\text{and}\qquad\E X\le-cA/2.
+\]
+By testing one start and applying \eqref{eq:4.13} we have $\|X^-\|_2\le CA$. Since the expectation of $X^-\1_{\{X^-\ge cA/4\}}$ is at least $cA/4$, we obtain by Cauchy--Schwarz a fixed positive lower bound on $\Pb(X\le-cA/4)$. Each interval of at most $RW$ starts can be covered by a bounded number of such intervals. These low score events are increasing in the costs and hence positively associated. Let $b_0\coloneqq c/4$, independent of $R$. For each fixed $R$ there exists a constant $c_R>0$ such that
+\begin{equation}\label{eq:5.6}
+\Pb\Bigl\{\max_{i\in I}U_i^l\le-b_0A\Bigr\}\ge c_R>0\qquad(\#I\le RW,\ I\text{ an interval}).
+\end{equation}
+
+\paragraph{Successive exits and the contradiction}
+We now derive a contradiction from \eqref{eq:5.6} and \eqref{eq:4.15}. We apply \eqref{eq:4.15} at height $l=m-h$ from \eqref{eq:5.6}, with $V=A_l\asymp A$, bin width $w_l\asymp W$ and $j'=\lfloor\rho_0l\rfloor$. This choice satisfies $|j'-j_l|\le Cw_l$ by \eqref{eq:4.17}. We retain the notation $l_i$ for the changes of bin index. Fix $q$ and first restrict the lists by $\sum|l_i|\le H$ for a fixed $H$. In testing total score above $-FV$ with $F>0$ fixed, we use the confinement estimate following \eqref{eq:4.15}. With arbitrarily small error all pieces are confined to fixed enlargements of their starting bins, and only upward exits can pass the test in the limit.
+
+Let $x_{i-1},x_i$ be the actual stations of the $i$th piece and $a_i,b_i$ its extracted stations as in \eqref{eq:4.2}. We define
+\[
+\Gamma\coloneqq\frac{1}{W}\sum_{i=1}^q\bigl(|b_i-a_i-\rho_0l|+|a_i-x_{i-1}|+|b_i-x_i|\bigr).
+\]
+On these paths, \eqref{eq:4.2} and \eqref{eq:5.5} give
+\begin{equation}\label{eq:5.7}
+\frac{R(\pi)}{V}\le-c_1\Gamma+o_{\Pb}(1).
+\end{equation}
+
+The extracted starts lie in finitely many deterministic intervals of width $O(W)$ at these fixed parameters. The term $Ca_0$ in \eqref{eq:4.2} divided by $V$ tends to zero. Since $W\ge cV$ and the coefficient in \eqref{eq:5.5} is independent of the interval size, $c_1>0$ is independent of $q,H,F$ and the confinement enlargement. For fixed parameters the errors are uniform over all qualifying paths. The probability allowed for failure of confinement can then be made arbitrarily small.
+
+If the final bin is $t$, the triangle inequality gives
+\[
+\Gamma\ge W^{-1}\sum_i|x_i-x_{i-1}-\rho_0l|\ge(|t|-1)w_l/W-q/W.
+\]
+Let $\theta,\delta_1$ be as in \eqref{eq:4.15}. For the final row $ql$ and bin $t$, define $E_{q,t}\coloneqq\limsup_{N\to\infty}\E\exp(\theta Y_{q,t}^{[q]})$. We use the bounds
+\[
+E_{q,t}\le Ce^{-c_2|t|}\qquad\text{and}\qquad\sum_tE_{q,t}\ge1,
+\]
+with constants independent of $q$. To justify the limits, for fixed $q,t$ we first take $F$ large enough that $-F$ is below $-c'(|t|-1)^+$, the upper bound from \eqref{eq:5.7} and the bin inequality up to vanishing errors. We let $N\to\infty$ and then decrease the confinement error to zero to obtain this upper bound in probability on the restricted lists. For every other final row the probability of a score above any fixed negative threshold tends to zero.
+
+By the second inequality of \eqref{eq:4.15} we have uniform integrability of each exponential and a bound $C^qe^{-\delta_1H}$ on the second moment for the discarded lists. At fixed $q$ we may therefore remove the cutoff in the expectation. The same weighted bound makes the sum over distant bins uniformly small at fixed $q$ by Cauchy--Schwarz as in Section~\ref{sec:4.6}. Applying the lower bound of \eqref{eq:4.15} first on a finite range with this tail error and then taking the range to infinity proves the sum inequality.
+
+We now fix an arbitrary $F>0$. In the test $R(\pi)>-FV$ the bound \eqref{eq:5.7} forces $\Gamma\le2F/c_1$ up to vanishing probability at fixed $q,H$ after the confinement limit. Telescoping the summands from $x_0$ up to $a_i$ gives
+\[
+|a_i-(i-1)\rho_0l|\le w_l+2FW/c_1.
+\]
+The intervals in this display are deterministic, with lengths in units of $W$ bounded independently of $q,H$. On each of the $q$ consecutive open strips of height $l$ we impose the event of \eqref{eq:5.6} for the corresponding interval. The events are independent and their probabilities are bounded below by some $p_F>0$. On a success the corresponding piece scores at most $-b_0A+Ca_0$ by \eqref{eq:4.2}, while every other piece contributes at most $o_{\Pb}(A)$ by \eqref{eq:5.5} and \eqref{eq:4.2} uniformly at fixed $q$. Since $V\le CA$, we may choose an integer $k_F>2FC/b_0$ independently of $q$ so that the probability of passing the test with at least $k_F$ successes tends to zero. This holds also after removing $H$, since the probability of any discarded list scoring above $-FV$ is at most $e^{2\theta F}C^qe^{-\delta_1H}$.
+
+For fixed $q,t$ the part of the exponential expectation with normalized score above one tends to zero by the upper bound in probability from \eqref{eq:5.7} and uniform integrability. The part with score in $(-F,1]$ is at most $e^\theta$ times the probability of passing the test. Let $\operatorname{Bin}(q,p_F)$ denote a binomial random variable with $q$ trials and success probability $p_F$. By comparison with this variable we have
+\[
+E_{q,t}\le e^{-\theta F}+e^\theta\Pb\{\operatorname{Bin}(q,p_F)<k_F\}.
+\]
+Letting $q\to\infty$ and then $F\to\infty$, we obtain $E_{q,t}\to0$ for each fixed $t$. The summable bound independent of $q$ contradicts $\sum_tE_{q,t}\ge1$. This proves $w_m/A_m\ge cm^\zeta$ for some $\zeta>0$ uniformly at the prescribed margin.
+
+\paragraph{Differentiability and the modulus of continuity}
+We now deduce differentiability and the H\"older bound from the power lower bound on $w_m/A_m$. We return to any of the original indices, including infinity. Suppose $d_i\in D^+f(x_i)$ for $i=1,2$ with $d_1>d_2$, both at the prescribed positive margin. Let
+\[
+d\coloneqq(d_1+d_2)/2,\qquad h\coloneqq\min(h_0,(d_1-d_2)/2)\qquad\text{and}\qquad m\coloneqq\lceil h^{-2/\zeta}\rceil,
+\]
+where $h_0>0$ is sufficiently small and fixed. At label $d$ let $J$ denote the interval spanned by the velocities $y/m$ with $a_m(y)\le2A_m$. It has length $(w_m-1)/m$, and by convexity $0\le\psi_d\le2A_m/m$ throughout $J$. On its middle half each $e\in D^+f(x)$ satisfies
+\[
+|e-d|\le CA_m/w_m\le Ch^2<h,
+\]
+by bounding the subgradient $d-e$ between the secants to the two endpoints. Here $w_m\ge2$ for small $h_0$. All such slopes are strictly between $d_2$ and $d_1$. The order of the supporting slopes shows that the middle half is contained in $(x_1,x_2)$, also excluding equality at either endpoint since \emph{all} slopes there would satisfy the strict inequalities. Hence
+\[
+x_2-x_1\ge cw_m/m\ge c'h^{2/\zeta}.
+\]
+If $D^+f(x)$ were nontrivial it would contain two distinct interior slopes with some common positive margin, contradicting this separation at $x_1=x_2=x$. By monotonicity of secants the one-sided derivatives coincide with the endpoints of $D^+f(x)$. We conclude that $f$ is differentiable everywhere. The same separation estimate and boundedness of slopes give the claimed H\"older exponent $\omega=\zeta/2$, decreasing $\zeta$ if needed.
+
+\subsubsection*{All directions}
+By homogeneity the norm is differentiable for a positive second coordinate, and therefore everywhere off zero by reflections and coordinate interchange. By symmetry the two partial derivatives at $(1,1)$ coincide, and by differentiating along the diagonal we obtain $|f'(1)|=\mu(1,1)/2$. We have $\mu(1,1)<2A_*$. Otherwise the supporting functional at $(1,1)$ would have coefficients $(A_*,A_*)$ and touch also at $(1,0)$, contradicting the zero vertical derivative there from reflection symmetry. The gap is uniform by the compactness of the family of norms in Section~\ref{sec:2.2}. By symmetry and monotonicity all slopes on $|x|\le1$ therefore have a common positive margin. The gradient at $(x,1)$ has components $-f'(x)$ and $-f(x)+xf'(x)$. Both obey a common H\"older modulus on this chart. The parameter $x$ is Lipschitz in direction on the corresponding closed arc of the unit circle. Reflections and coordinate interchange give finitely many such arcs. Splitting a shorter connecting arc at the chart boundaries and comparing its length to chord distance proves the uniform modulus on the circle.
+\end{proof}

@@ -1,0 +1,257 @@
+\section{A criterion for coupling a stationary row to Brownian motion}\label{sec:10}
+
+The purpose of this section is to deduce the Brownian coupling from a comparison of the signed measures in Proposition~\ref{st:9.1}. In particular, it suffices to know this comparison for sums of measures over two intervals of stations. We state the comparison as (A3) below, and prove it in Section~\ref{sec:22}. We first use it with a constant test function to identify the limiting variance. We then obtain an approximate Gaussian integration by parts formula, in the spirit of Stein's method \cite{Ste72}. The order in which we move the observations creates an additional term in this formula. We compute this term explicitly in Section~\ref{sec:10.6}.
+
+\begin{definition}
+For each even integer $n\ge2$, let $T_n\coloneqq\lceil n^B\rceil$, where $B$ is a sufficiently large fixed constant, and let $M=\log^2(2+n)$. We translate the strip so that the observation row has height zero and the launch row has height $-T_n$. We keep the convention $e=-d$. For $i\in\Z$ and a profile $Q$, define
+\[
+J_i\coloneqq H_{i+1}-H_i,\qquad Y_i\coloneqq H_i-H_0-ei\qquad\text{and}\qquad P(Q)\coloneqq\bigl((Q_i-Q_0-ei)/\sqrt n\bigr)_{|i|\le n}.
+\]
+We call subtracting the value at a fixed station \emph{pinning} the profile at that station. We use $\operatorname{Lip}_\infty$ for the Lipschitz constant with respect to the supremum norm on the indicated coordinates.
+\end{definition}
+
+We write $Z_i\coloneqq Z^d(i,0)$ for the centered stationary increment from zero in the original cost law and $Z^{[M],d}(i,0)$ for its counterpart in the modified law. We define $V_d(k)\coloneqq\E Z_k^2$ and $V_d^{[M]}(k)\coloneqq\E[Z^{[M],d}(k,0)^2]$. In this section the absence of an upper index $[M]$ on $V_d$ means that we use the original law. We suppress the dependence of $J_i,Y_i$ and $P$ on $n$. Recall that we use the Busemann function $H^d$ of Proposition~\ref{st:6.2}. Along a calibrated ray read backwards from a distant point to the observation, its increment equals the negative of the passage cost. In computing $H_i$ we add the passage cost. This accounts for the plus sign in the approximation of $Y_i$ by $-Z_i$ in \eqref{eq:10.8}. We take the constants uniformly on a compact interval of interior labels. We allow a slightly larger such interval for the perturbed labels below.
+
+\subsection{Changing the cost in the plane}\label{sec:10.1}
+
+\begin{proposition}\label{st:10.1}
+In the coupling \eqref{eq:2.1}, there exists a constant $C_0$ such that for every $M\ge C_0\log(2+n)$,
+\begin{align}
+&\max_{|i|\le n}\|Z^{[M],d}(i,0)-Z_i\|_2\le C\log(2+n)\quad\text{and}\notag\\
+&\E\max_{|i|\le n}|Z^{[M],d}(i,0)-Z_i|\le Cn^{1/4}\log(2+n).\label{eq:10.1}
+\end{align}
+In particular,
+\begin{equation}\label{eq:10.2}
+V_d(k)\ge k^{1-o(1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{A moment bound.} We begin by showing that the passage cost between two neighbors in the plane has bounded $L^4$ norm uniformly in the cost law. For a horizontal pair, we use the direct edge and the two three-step detours around the incident squares. For a fourth path we go from the left site one step left, two up, three right, two down and one left. The four trials are edge disjoint, and the fourth power of their minimum is at most the product of their costs. Independence and the uniform first moment give the bound. Rotation covers the other direction. By the triangle inequality, the neighbor increments of the Busemann function and of the unrestricted launch minima also have this bound. Their maxima pinned at zero on $[-2n,2n]$ have fourth norm $O(n)$, including after centering.
+
+\emph{A uniform estimate for passage times.} Let $M'$ be any sufficiently large cap, possibly infinity, and let $t\ge1$. Fix $c_1,C_1>0$. We first check that for all $p,q$ in a given box of radius $C_1t$, at separation at least $c_1t$, simultaneously outside an event of probability $O(t^{-1/2})$,
+\begin{equation}\label{eq:10.3}
+|T^{[M']}(p,q)-\mu^{[M']}(q-p)|\le C_2t^{3/4}.
+\end{equation}
+Let $D\coloneqq\min(M',\log^2(2+t))$. For the law capped at $D$ the estimate follows from \eqref{eq:2.8}. If $D<M'$, the cost law change affects the norm term by $o(1)$ by Corollary~\ref{st:2.3}. We couple both modifications using the same underlying original costs and auxiliary uniforms. A changed edge costs at least $D$ in either law and each edge costs at most $\tau+1$.
+
+Except on an event of probability $O(t^{-3})$, both families of winners stay within radius $t^9$ about the box center. Indeed, the probability that a given coordinate trial costs more than $t^8$ is $O(t^{-7})$ by Markov's inequality, and the exponential path count excludes simple paths from the box of length at least $t^9/2$ and cost at most $t^8$. Let $R\coloneqq\lceil C_4\log(2+t)\rceil$. At every site of the enlarged box we require a concentric lattice square of radius in $[R,2R]$ and one in $[4R,8R]$, each with perimeter cost under $\tau+1$ at most $C_3R$. By Markov's inequality each radius has success probability at least $1/2$ for sufficiently large $C_3$. The perimeters for different radii at a fixed site are edge disjoint. Since there are $O(t^{18})$ sites, taking $C_4$ sufficiently large makes the probability that any of these requirements fails $O(t^{-3})$. Both perimeter costs are then below $D$ for large $t$.
+
+If an edge of a winner is farther than $2R+2$ from both terminals, a small square about an endpoint of that edge provides a bypass from the path's entry to its exit costing less than $D$. Such an edge cannot have changed. For a terminal $p$ let $D_p$ be the smallest cost under $\tau+1$ of the four straight radial walks of length $8R$. We have $\E D_p^4\le CR^4$ by the product argument. We retain the path from its last contact with the large square about its start to its next contact with the terminal square. The squares are disjoint for large $t$ and the retained path is unchanged. We connect to each terminal using its radial walk and perimeter, paying at most $D_p+D_q+2C_3R$ in all. Applying the construction to each of the two minimizers bounds both signs of their cost difference. The probability that some $D_p$ exceeds $t^{3/4}$ is at most $Ct^2R^4t^{-3}=O(t^{-1/2})$, proving \eqref{eq:10.3}.
+
+\emph{Approximation by a finite launch row.} For the rest of this proof, we write $L\coloneqq\lceil n^B\rceil$ and define
+\[
+G_i^{[M']}\coloneqq\min_{a\in\Z}\{ea+T^{[M']}((a,-L),(i,0))\}.
+\]
+We next claim that
+\begin{equation}\label{eq:10.4}
+\Bigl\|\max_{|i|\le n}|G_i^{[M']}-G_0^{[M']}-ei+Z^{[M'],d}(i,0)|\Bigr\|_2\le Cn^{-7}.
+\end{equation}
+The minima are attained almost surely by the slope margin, a finite vertical trial and the summable lower tail \eqref{eq:2.5} for sufficiently distant launches. In the window $[-2n,2n]$ the estimate \eqref{eq:10.3} bounds the vertical trials by $CL$ with error $O(L^{-1/2})$. The same lower tail then confines all winning launches to displacement $O(L)$ except with exponentially small additional probability. The path costs excluding the initial price are now at most $CL$, so the uniform path count bounds the lengths by $O(L)$ with the same overall accuracy.
+
+We first estimate the speeds of the rays and of the winning finite paths at depth $L$. We suppress the law index until the comparison of the two laws below. Let $r_*\coloneqq n^{-24}$. We take backward rays from each station with labels $d,d\pm r_*$. We write $(i-tx_t,-t)$ for the first hit of row $-t$ on a ray from $(i,0)$. At $t=2^jL$ with $j\ge0$, the speeds are bounded by Proposition~\ref{st:6.1}, outside a summable exponential error, by the fixed interior margin. We use \eqref{eq:10.3} in boxes of sufficiently large constant times $t$ at these scales, of total failure $O(L^{-1/2})$. We split the path to its first hit at depth $2t$ at its first hit at depth $t$. Both pieces have duration $t$ in forward orientation. We subtract the supporting linear functional of the full chord from all three norms. The two deficits are nonnegative, with sum $O(t^{3/4})$ by path optimality. In particular
+\[
+0\le\mu(x_t,1)-\mu(x_{2t},1)+f'(x_{2t})(x_t-x_{2t})\le Ct^{-1/4}.
+\]
+Let $\omega$ be the common gradient exponent of Theorem~\ref{st:5.1} and let $\kappa\coloneqq\omega/(4+4\omega)$. By \eqref{eq:6.1} we have $|f'(x_t)-f'(x_{2t})|\le Ct^{-\kappa}$. Summing to the limiting gradient, we have an error $O(L^{-\kappa})$ at $L$. For a winning finite path the same error holds relative to $d$. Indeed, we estimate the difference between its cost including price and that of the trial from the nearest integer to $i-Lv(d)$, using \eqref{eq:10.3} for both and allowing $O(1)$ in the norm and price for rounding. The deficit after division by $L$ is again $O(L^{-1/4})$.
+
+We take $B$ large enough that $B\kappa>24$, $B>1+24/\omega$ and $B>220$. We use $H^d$ for the Busemann function of the law currently under consideration. Let $P_i'$ denote either $-G_i$ or $H^d(i,0)$ throughout the window, with the same choice at every station. We claim that for all $-2n\le i<j\le2n$ with $j-i\ge n$,
+\[
+H^{d-r_*}(j,0)-H^{d-r_*}(i,0)\le P_j'-P_i'\le H^{d+r_*}(j,0)-H^{d+r_*}(i,0)
+\]
+outside an event of probability $O(n^{-100})$. To see the upper bound, we relate the ray of label $d+r_*$ from $i$ to the path from $j$ used for $P_j'$. By the preceding derivative estimates, the speed of the former is smaller than that of the latter by at least $cr_*^{1/\omega}$ since $f'$ decreases and is H\"older. Since $Lr_*^{1/\omega}\gg n$, the two stations at depth $L$ occur in the reverse order. Before hitting the lower row, the last visits to the upper row are within $\sqrt n$ of the starting observations. For the finite path the first visit to the lower row from above is also within $\sqrt n$ of its launch. We obtain these assertions by excluding horizontal chords of larger length by Proposition~\ref{st:6.1} from either endpoint. The angular errors are negligible even after summing over the polynomial box. Between these visits we have two arcs crossing the slab in reversed boundary order. They meet at some $z$. By calibration for $H^d$ or by using a trial from the same launch, we have
+\[
+P_j'-P_i'\le T((i,0),z)-T((j,0),z)\le H^{d+r_*}(j,0)-H^{d+r_*}(i,0).
+\]
+The analogous crossing of the ray of label $d-r_*$ from $j$ with the path from $i$ used for $P_i'$ gives the lower bound.
+
+For any subinterval we call the difference between the upper and lower increments in the comparison the \emph{signed width} of that interval. On this event the signed widths on $[-2n,i]$ and $[i,2n]$ for $|i|\le n$ are nonnegative and add to the signed width of $[-2n,2n]$. Its expectation is $8nr_*$ by stationarity. Pinning first at $-2n$ and then at zero bounds the maximum in \eqref{eq:10.4} by twice the full width. The fourth norms of that maximum and width are $O(n)$ by the first argument of this proof. The exceptional set therefore contributes $O(n\cdot n^{-75})$ to their first norms. By interpolation of the resulting $O(n^{-23})$ bound in $L^1$ with the bound $O(n)$ in $L^4$, we obtain $O(n^{-23/3+2/3})$ in $L^2$. This proves \eqref{eq:10.4}.
+
+\emph{Comparison of the two laws.} We now restore the law index and write $G_i$ for $G_i^{[\infty]}$. To estimate the difference of $G_i^{[M]}$ and $G_i$, we use the preceding localization for both and the two perimeter tests with $R\coloneqq\lceil C_5\log(2+L)\rceil$ in that box. We take $C_5$ large so the new failure is $O(L^{-1})$ and then $C_0$ large enough that the tested perimeters cost less than $M$. At the starting end one may move the launch station along the row to a large perimeter contact, paying at most $8R|e|$ in price. We follow the perimeter to the last contact of the minimizer and use the unchanged part of the path. At the other end we pay for the perimeter and the radial trial. In both directions we obtain, outside an event of probability $O(L^{-1/2})$,
+\begin{equation}\label{eq:10.5}
+|G_i^{[M]}-G_i|\le CR+D_{(i,0)}\qquad(|i|\le n).
+\end{equation}
+At any fixed station the right side has fourth norm $O(R)$, and the maximum has first norm $O(n^{1/4}R)$ by summing the fourth moments. We apply the estimate also at zero. On the exceptional set, the contribution of the pinned maximum to its $L^2$ norm is $O(nL^{-1/8})$ by the fourth moment estimate. Now \eqref{eq:10.4} for the two laws proves \eqref{eq:10.1}. In particular when $M=\log^2(2+k)$ the square roots of $V_d^{[M]}(k)$ and $V_d(k)$ differ by at most $C\log(2+k)$. Applying \eqref{eq:7.1}, we obtain \eqref{eq:10.2}.
+\end{proof}
+
+\subsection{The launch motion in the strip}\label{sec:10.2}
+
+\begin{corollary}\label{st:10.2}
+Fix $1\le p<\infty$ and let $B$ be sufficiently large. Let $\phi$ be a Lipschitz function of the coordinates in $[-n,n]$, invariant under addition of a constant. Then
+\begin{gather}
+\Bigl\|\max_{|i|\le n}|Y_i+Z^{[M],d}(i,0)|\Bigr\|_p\le C_{B,p}(M+1)\log(2+n)\quad\text{and}\label{eq:10.6}\\
+|I_j(\phi)-e\E\phi(H)|\le Cn^{-2}\operatorname{Lip}_\infty(\phi)\quad\text{for}\quad|j|\le n.\label{eq:10.7}
+\end{gather}
+The first inequality applies also to every cap admissible at $n$. At $M=\log^2(2+n)$,
+\begin{equation}\label{eq:10.8}
+\max_{|i|\le n}\|Y_i+Z_i\|_2\le C_B\log^3(2+n).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We estimate the difference between the strip minimum and the unrestricted minimum $G_i^{[M]}$ in the same law. By \eqref{eq:9.2} we can restrict to a polynomial box. For any required polynomial accuracy, Proposition~\ref{st:6.1} puts all contacts of its path with the top and launch rows within $R\coloneqq\lceil C_{B,p}\log(2+n)\rceil$ of the respective endpoints, by the bounded speed and the horizontal chord test with sufficiently large constant. We keep the segment from the last launch-row contact to the first subsequent top contact. By shifting the launch and using the top row, $0\le H_i-G_i^{[M]}\le C(M+1)R$ on success. On failure both pinned maxima are bounded by $Cn(M+1)$ by horizontal trials. Theorem~\ref{st:6.3} applied to $-G^{[M]}$ proves \eqref{eq:10.6} and Proposition~\ref{st:10.1} implies \eqref{eq:10.8}.
+
+We now prove \eqref{eq:10.7}. We let $r\coloneqq n^{-4}$ and relate all launch prices differing by at most $|e|$ pointwise from $ea$ to the two affine arrays $(e\pm r)a$. For station $i$ and winning launch $a$ we write $x\coloneqq(i-a)/T_n$. We write $e'$ for $e$ in the perturbed inputs and for the actual slope in the two affine arrays. Let $f_{[M]}$ denote the shape function for the modified law. With any prescribed polynomial accuracy, simultaneously for these inputs,
+\[
+|f_{[M]}'(x)+e'|\le CT_n^{-\kappa},
+\]
+where we use the exponent $\kappa$ from the proof of Proposition~\ref{st:10.1}. Indeed, \eqref{eq:9.2} bounds the displacement simultaneously, using a common trial and the bounded price change. We use unrestricted distances as lower bounds on winning costs. For each affine slope, including $e$, the full-plane trial nearest its characteristic can be trimmed as above. For the perturbations the price difference in the comparison changes by at most $2|e|$. Thus \eqref{eq:2.8} on a common polynomial list and the trimming bound give a deficit relative to the tangent of order $O(T_n^{-1/4})$ after division by $T_n$. The assertion follows from \eqref{eq:6.1}.
+
+We recall that $\omega$ denotes the gradient exponent of Theorem~\ref{st:5.1}. We increase $B$ so that $T_n^{-\kappa}\ll r$ and $T_nr^{1/\omega}\gg n$. The decreasing derivative and its modulus imply that every higher-slope launch is to the left of every perturbed launch and every lower-slope launch to the right. For two ordered outputs, the higher-slope path to the right output and the perturbed path to the left output meet in the strip by their reversed order. Exchanging suffixes shows that the increment for slope $e+r$ dominates the increment for the perturbed prices. Reversing the comparison, we obtain the lower bound. For these launch comparisons we define the signed width of an interval as the price increment for slope $e+r$ minus that for slope $e-r$. On success the width on any subinterval is bounded by the full signed width, whose expectation is $4nr$ by translation of the slope inputs. On failure this width is bounded in absolute value by $Cn(M+1)$ by horizontal trials, and the perturbations change any output by at most $|e|$. The expected maximum change after pinning, throughout the launch motion, is $O(n^{-3})$. It suffices to take the supremum over the countably many motions and their rational times, by continuity. Pinning preserves the value of $\phi$. Since the integrator moves monotonically with total signed displacement $e$, this proves \eqref{eq:10.7}.
+\end{proof}
+
+\subsection{The required comparison}\label{sec:10.3}
+We specify the three inputs for the criterion at a fixed sufficiently large depth power $B$.
+\begin{enumerate}[label=(A\arabic*)]
+\item The sequence $J_i$ is stationary of mean $e$ by translation of the launch prices and integrability from \eqref{eq:9.2}. The $Z_i$ have stationary centered increments. We have
+\[
+\|J_0\|_2+\|Z_1\|_4\le C,\qquad|J_i|\le M+1\qquad\text{and}\qquad\Bigl\|\max_{|i|\le n}(|Y_i|+|Z_i|)\Bigr\|_4\le Cn.
+\]
+Indeed $|J_i|$ is bounded by the lesser of the direct cost and a three-edge detour in the strip. Their product has bounded mean and dominates the square of this minimum. For $Y$, sum horizontal costs over the window. The sum has mean $O(n)$ and centered fourth norm $O(\sqrt n(M+1))$ by expanding the fourth moment using independence. For $Z$ use the four trials above. We weaken \eqref{eq:10.8} to
+\begin{equation}\label{eq:10.9}
+\max_{|i|\le n}\|Y_i+Z_i\|_2\le Cn^{1/8}.
+\end{equation}
+\item We write $A_{\{j,l\}}\coloneqq A_{\min(j,l),\max(j,l)}$ when $j\ne l$. For $0\le q\le1$ we define $Q_l^{j,q}\coloneqq H_l+J_l\1_{\{l<j\}}+qJ_j\1_{\{l=j\}}$. By \eqref{eq:9.4} and \eqref{eq:10.7}, for $|j|\le n$ and any invariant $C^1$ test $\phi$ on this window with bounded first partials,
+\begin{gather}
+\E\Bigl[J_j\int_0^1\phi(Q^{j,q})\,dq\Bigr]-I_j(\phi)=\sum_{l\ne j}\operatorname{sgn}(l-j)A_{\{j,l\}}(\partial_l\phi)\quad\text{and}\notag\\
+|I_j(\phi)-e\E\phi(H)|\le Cn^{-2}\operatorname{Lip}_\infty(\phi).\label{eq:10.10}
+\end{gather}
+The sum is in the window.
+\item For $a<b$ in the window and a bounded Lipschitz function $g$ on $\R^{2n+1}$, define
+\[
+B_{ab}(g)\coloneqq\sum_{j=a}^{b-1}A_{\{j,b\}}(g\circ P)+\sum_{j=a+1}^{b-1}A_{\{a,j\}}(g\circ P).
+\]
+We extend this definition by $B_{ba}\coloneqq B_{ab}$ and $B_{aa}\coloneqq0$. We write $\|g\|_{\mathrm{BL}}\coloneqq\sup|g|+\operatorname{Lip}_\infty(g)$. We assume that there exists a fixed $0<\delta<1/4$ such that for each sufficiently large even radius $n$ there exists a number $q_n=q_n(d)\in\R$ satisfying
+\begin{equation}\label{eq:10.11}
+\bigl|B_{ab}(g)-2q_n|b-a|\,\E g(P(H))\bigr|\le Cn^{1-\delta}\|g\|_{\mathrm{BL}}
+\end{equation}
+simultaneously for all pairs in this window and all such $g$. We impose no condition on the sign of $q_n$ or its variation across radii. We prove this assertion in Theorem~\ref{st:22.1}.
+\end{enumerate}
+
+\begin{theorem}\label{st:10.3}
+Assume (A3) at every sufficiently large even $n$. Then there exists a function $D(d)$, bounded above and away from zero and H\"older of exponent $\delta/3$, such that
+\begin{equation}\label{eq:10.12}
+|V_d(k)/k-D(d)|\le Ck^{-\delta}\quad(k\ge1)\qquad\text{and}\qquad|e^2+2q_n-D(d)|\le Cn^{-\delta}.
+\end{equation}
+These statements need only the constant test in (A3). For $p\coloneqq2+\delta/4$ one has $\|Z_k\|_p\le C\sqrt{|k|}$. For standard two-sided Brownian motion $W$ and $\gamma\coloneqq\delta(1/2-1/p)/20$,
+\begin{equation}\label{eq:10.13}
+\inf_{\text{couplings}}\E\max_{|i|\le N}|Z_i-\sqrt{D(d)}\,W(i)|\le CN^{1/2-\gamma}\qquad(N\ge1).
+\end{equation}
+\end{theorem}
+
+\subsection{Variance and regularity from a constant test}\label{sec:10.4}
+
+\begin{proof}[Proof of Theorem~\ref{st:10.3}]
+For each integer $h$, let $U_n(h)\coloneqq\E Y_h^2$. We define $D_n\coloneqq e^2+2q_n$. In \eqref{eq:10.10} we take $\phi(Q)\coloneqq Q_j-Q_a$ with $a<j$ and $h=j-a$. The top term is
+\[
+\tfrac12\E\bigl[(H_{j+1}-H_{a+1})^2-(H_j-H_{a+1})^2\bigr]=\tfrac12(U_n(h)-U_n(h-1))+(h-1/2)e^2.
+\]
+The bottom term is $he^2+O(n^{-2})$. Since $\partial_a\phi=-1$ and $\operatorname{sgn}(a-j)=-1$, the right hand side is $A_{\{a,j\}}(1)$. For $a<b$ in the window let $k\coloneqq b-a$. In the two sums defining $B_{ab}$ the distances are $1,\dots,k$ and $1,\dots,k-1$. By telescoping we have
+\begin{equation}\label{eq:10.14}
+2B_{ab}(1)=U_n(k)+U_n(k-1)-(2k-1)e^2+O(n^{-1}).
+\end{equation}
+For $n/2\le k\le n$, the adjacent second norm bound and \eqref{eq:10.9} give
+\[
+\biggl|\sqrt{\frac{U_n(k)+U_n(k-1)}{2k}}-\sqrt{V_d(k)/k}\biggr|\le Cn^{-3/8}
+\]
+by comparing the two-component norms with entries $Y_k,Y_{k-1}$ and $-Z_k,-Z_k$. The first radicand differs from $D_n$ by $O(n^{-\delta})$ by \eqref{eq:10.14} and \eqref{eq:10.11}. In particular $D_n\ge-Cn^{-\delta}$. We let $D_n^+\coloneqq\max(D_n,0)$. The Lipschitz bounds for $x\mapsto\sqrt{1+x}$ and $x\mapsto\sqrt{1+x^2}$ on $[0,\infty)$ give
+\begin{equation}\label{eq:10.15}
+\Bigl|\sqrt{1+D_n^+}-\sqrt{1+V_d(k)/k}\Bigr|\le Cn^{-\delta}.
+\end{equation}
+If $n\le n'\le2n$ are even, $k=n$ works at both radii. Along successive doublings followed by a last such comparison the errors sum to $O(n^{-\delta})$. We conclude that $\sqrt{1+D_n^+}$ converges uniformly with this error, with a bounded limit by the estimate at a fixed initial radius from (A1). We define $D(d)$ to be the square of this limit minus one. Squaring back and taking $n=2k$ for arbitrary large $k$ proves \eqref{eq:10.12}. Equation \eqref{eq:10.2} implies that for a fixed large $k$ we have $V_d(k)/k>2Ck^{-\delta}$ throughout the label interval, which proves uniform positivity.
+
+From stationarity, \eqref{eq:10.9} and \eqref{eq:10.12}, splitting at most once for $|h|>n$,
+\begin{equation}\label{eq:10.16}
+\|Y_{i+h}-Y_i\|_2\le C(\sqrt{|h|}+n^{1/8})\qquad(|h|\le2n).
+\end{equation}
+For $e<e'$ in the same strip, write $H_i(e)$ for arrivals and take winners from stations $r,s$ for $(e,i),(e',j)$ with $i<j$. If $r\le s$ then switching prices on these two paths changes their total by $(e'-e)(r-s)\le0$. If $r>s$, their reversed order forces a meeting and we can exchange suffixes. Thus
+\[
+H_i(e)+H_j(e')\ge H_j(e)+H_i(e').
+\]
+The nonnegative difference has mean $(e'-e)(j-i)$. Setting $i=0$, $j=n$ and centering, we have a first norm of at most $2n|e'-e|$ for the difference of the $Y_n$. Interpolating with the $L^4$ bound $O(n)$, we obtain an $L^2$ bound $O(n|e'-e|^{1/3})$. By \eqref{eq:10.16}, the corresponding values of $U_n(n)/n$ differ by at most $C\sqrt n|e'-e|^{1/3}$. Each is within $Cn^{-\delta}$ of its limit by \eqref{eq:10.9}, \eqref{eq:10.12} and \eqref{eq:10.16}. We take even $n\asymp|e'-e|^{-1/3}$ for small differences. This proves the claimed H\"older modulus since $1/6>\delta/3$.
+
+\subsection{Averaging a single spatial increment}\label{sec:10.5}
+Fix $m\ge1$ sites $i_a$ in the window, indexed by $1\le a\le m$. In the remainder of this section we use $X$ for the vector with coordinates $X_a\coloneqq Y_{i_a}/\sqrt n$, in place of the gap notation of Section~\ref{sec:9}. Let $l\in\Z$. If $L:\R^m\to\R$ is smooth with $|L|\le K_0$ and $|\partial_bL|\le K_1$, then
+\begin{equation}\label{eq:10.17}
+|\E[(J_l-e)L(X)]|\le Cn^{-1/4}(K_0+mK_1).
+\end{equation}
+For an integer $h$, we translate the sites and the origin by $h$ and define $X_a^{(h)}\coloneqq(Y_{i_a+h}-Y_h)/\sqrt n$. The expectation is unchanged if $J_l,X$ are replaced by $J_{l+h},X^{(h)}$. We average this identity over $0\le h<r\coloneqq\lfloor\sqrt n\rfloor$. By \eqref{eq:10.16} each coordinate changes by $O(n^{-1/4})$ in second norm, so replacing the translated test by $L(X)$ costs at most $CmK_1n^{-1/4}$ by Cauchy--Schwarz. The average of $J_{l+h}-e$ is $(Y_{l+r}-Y_l)/r$, of second norm $O(n^{-1/4})$ by \eqref{eq:10.16}. This proves \eqref{eq:10.17}.
+
+\subsection{The linear term and its symmetric part}\label{sec:10.6}
+For integer indices $j,l$ and $1\le a,b\le m$, we define
+\[
+\psi_{aj}\coloneqq\1_{\{0\le j<i_a\}}-\1_{\{i_a\le j<0\}},\quad c_{al}\coloneqq\psi_{a,l-1}-\psi_{al}=\1_{\{l=i_a\}}-\1_{\{l=0\}}\quad\text{and}\quad C_{ab}\coloneqq n^{-1}\sum_j\psi_{aj}\psi_{bj}.
+\]
+If $g$ is a real function on $\R^m$, we also denote by $g$ its composition with the projection of a normalized profile to $(i_1,\dots,i_m)$. We define
+\[
+R_{ab}(g)\coloneqq n^{-1}\sum_{j,l:\,l\ne j}\psi_{aj}c_{bl}\operatorname{sgn}(l-j)A_{\{j,l\}}(g\circ P).
+\]
+If $F:\R^m\to\R$ is smooth with absolute bounds $K_1,K_2$ on the first and second partials, then
+\begin{gather}
+\E[X_aF(X)]=e^2\sum_bC_{ab}\E\partial_bF(X)+\sum_bR_{ab}(\partial_bF)+\mathcal{E}_a\quad\text{and}\notag\\
+|\mathcal{E}_a|\le Cn^{-1/4}(mK_1+m^2K_2).\label{eq:10.18}
+\end{gather}
+Indeed, we use $\phi=F\circ P$ in \eqref{eq:10.10}, multiply by $\psi_{aj}/\sqrt n$ and sum. The right side consists of the $R$ terms by the chain rule. During the motion at $j$, coordinate $b$ changes by
+\[
+n^{-1/2}\biggl(\sum_{l<j}c_{bl}J_l+qc_{bj}J_j\biggr),
+\]
+bounded in absolute value by $C(M+1)n^{-1/2}$. Subtracting the main term for the launch motion from the constant term in Taylor's formula, we obtain $\E[X_aF(X)]$. The summed bottom error is $O(mK_1n^{-2})$ since $\operatorname{Lip}_\infty(\phi)\le2mK_1/\sqrt n$. Using $\E|J_j|\le C$ the summed second-order remainder is $O(m^2K_2(M+1)^2n^{-1/2})=O(m^2K_2n^{-1/4})$. The linear term on the left is
+\[
+\frac1n\sum_{b,l}c_{bl}\E\biggl[J_l\partial_bF(X)\biggl(\sum_{j>l}\psi_{aj}J_j+\tfrac12\psi_{al}J_l\biggr)\biggr].
+\]
+The half term is $O(mK_1/n)$ by (A1). Replacing $J_j$ by $e$ in the inner sum costs at most $CmK_1n^{-1/2}$ by Cauchy--Schwarz and \eqref{eq:10.16}, as the centered sum is a single signed increment. We then use \eqref{eq:10.17} with $L=\partial_bF$ to replace $J_l$ by $e$, with error $O(n^{-1/4}(mK_1+m^2K_2))$. We interchange the sums. Since $\sum_{l<j}c_{bl}=-\psi_{b,j-1}$, the result is $-e^2\sum_bC_{ab}\E\partial_bF(X)$ up to $O(mK_1/n)$ from the at most two changes in $\psi_b$. Moving this term to the right proves \eqref{eq:10.18}.
+
+For a fixed bounded Lipschitz test $g$, we have
+\begin{equation}\label{eq:10.19}
+\tfrac12(R_{ab}+R_{ba})(g)=\frac{B_{0i_a}(g)+B_{0i_b}(g)-B_{i_ai_b}(g)}{2n}.
+\end{equation}
+To see this, let $\psi,\varphi$ be any two real functions on $\Z$ supported on $\{-n,\dots,n-1\}$. We define
+\[
+\mathcal{R}_g(\psi,\varphi)\coloneqq\frac1n\sum_{\substack{-n\le j,l\le n\\ l\ne j}}\psi(j)(\varphi(l-1)-\varphi(l))\operatorname{sgn}(l-j)A_{\{j,l\}}(g\circ P).
+\]
+We write $\psi_a(j)\coloneqq\psi_{aj}$ for all $a,j$. The expression is bilinear and $R_{ab}(g)=\mathcal{R}_g(\psi_a,\psi_b)$. For integers $-n\le u<v\le n$ we have
+\[
+\mathcal{R}_g(\1_{[u,v)},\1_{[u,v)})=B_{uv}(g)/n.
+\]
+Indeed, the difference at $l=v$ gives the first sum in $B_{uv}$, and at $l=u$ the two minus signs cancel to give the second sum. Negating the indicator leaves the value unchanged. Each of $\psi_a,\psi_b,\psi_a-\psi_b$ is an interval indicator up to sign, with the empty interval allowed. Applying the polarization identity to these three functions proves \eqref{eq:10.19}. As $2nC_{ab}=|i_a|+|i_b|-|i_a-i_b|$, the bounds \eqref{eq:10.11} and \eqref{eq:10.12} imply
+\begin{equation}\label{eq:10.20}
+\bigl|\tfrac12(R_{ab}+R_{ba})(g)-(D(d)-e^2)C_{ab}\E g(P(H))\bigr|\le Cn^{-\delta}\|g\|_{\mathrm{BL}}.
+\end{equation}
+We use this estimate under symmetric derivative tests.
+
+\subsection{Higher moments and the grid coupling}\label{sec:10.7}
+We first prove the moment estimate. Let $\rho\coloneqq\delta/4$ and $p=2+\rho$. Let $\chi$ be a smooth cutoff taking values in $[0,1]$, equal to one on $[-1,1]$ and zero off $[-2,2]$. We take $m=1$ and $i_1=n$. We write $X=Y_n/\sqrt n$ in this calculation. We define
+\[
+F(x)\coloneqq\int_0^x(1+u^2)^{\rho/2}\chi(u/n^2)\,du.
+\]
+Then $K_1\le Cn^{2\rho}$, $K_2\le C$ and $\E|F'(X)|\le C$ by \eqref{eq:10.16}. Since $2\rho<\delta<1/4$, the estimates \eqref{eq:10.18} and \eqref{eq:10.20} imply that $0\le\E[XF(X)]\le C$. On $|X|\le n^2$ the product dominates $|X|^{2+\rho}/(1+\rho)$, while on the complement the $(2+\rho)$-moment is bounded by $n^{-4+2\rho}\E|X|^4\le Cn^{-2+2\rho}$ by (A1). We conclude that $\|Y_n\|_p\le C\sqrt n$. We interpolate \eqref{eq:10.9} with the fourth norm bound $Cn$. With weight $\theta\coloneqq(2-\rho)/(2+\rho)$ on the second norm, the exponent is $\theta/8+1-\theta<1/2$. This proves $\|Z_n\|_p\le C\sqrt n$. Odd lengths follow by adding one neighbor increment and negative lengths by stationarity.
+
+\emph{Gaussian interpolation.} We now return to general $m$. Let $V$ be a centered Gaussian vector independent of $X$ with covariance $D(d)C$, where $C\coloneqq(C_{ab})_{a,b=1}^m$. This is the law of $(\sqrt{D(d)/n}\,W(i_a))_a$. Let $u:\R^m\to\R$ be one-Lipschitz in the supremum norm. For $s\ge1$, we let $u_s$ denote its convolution with the law of a standard Gaussian vector divided by $s$. The uniform change is at most $Cs^{-1}\sqrt{\log(2m)}$ by integrating the union bound on Gaussian tails. The first, second and third partials are bounded respectively by $1,Cs,Cs^2$. Indeed a first coordinate difference quotient of $u$ is bounded by one. We take up to two further derivatives on the Gaussian density and bound their absolute integrals by $Cs,Cs^2$ by scaling, including repeated indices.
+
+For fixed $z\in\R^m$, $0<t<1$ and $1\le a\le m$ we define
+\[
+F_a(y)\coloneqq(\partial_au_s)(\sqrt t\,y+\sqrt{1-t}\,z).
+\]
+Its derivative bounds are $K_1\le Cs\sqrt t$ and $K_2\le Cs^2t$. We apply \eqref{eq:10.18} with $F=F_a$ and sum over $a$. We have $\partial_bF_a=\partial_aF_b$, and the bounded Lipschitz norm of either function is at most $K_1+mK_2$. By \eqref{eq:10.20} with $g=\partial_bF_a$ we obtain
+\[
+\biggl|\sum_a\E[X_aF_a(X)]-D(d)\sum_{a,b}C_{ab}\E\partial_bF_a(X)\biggr|\le Cn^{-\delta}m^3s^2\sqrt t.
+\]
+We now average over $z=V$. For $0\le t\le1$, define $\mathcal{U}(t)\coloneqq\E u_s(\sqrt t\,X+\sqrt{1-t}\,V)$. In differentiating $\mathcal{U}(t)$ the $X$ term has factor $1/(2\sqrt t)$. For the $V$ term, we write $V$ as a linear image of independent standard normals. Integrating the density of each normal by parts, we obtain
+\[
+\E[V_a(\partial_au_s)(\sqrt t\,X+\sqrt{1-t}\,V)]=D(d)\sqrt{1-t}\sum_bC_{ab}\E(\partial_{ba}u_s)(\sqrt t\,X+\sqrt{1-t}\,V).
+\]
+Since $\partial_bF_a(y)=\sqrt t\,(\partial_{ba}u_s)(\sqrt t\,y+\sqrt{1-t}\,z)$, this cancels the covariance term, including for singular covariance. In particular, $|\mathcal{U}'(t)|\le Cn^{-\delta}m^3s^2$. Differentiation on compact subintervals is justified by the first moments and bounded first derivatives. We integrate the resulting bound and use continuity at both endpoints. We undo the smoothing, use the symmetry of $V$ to reflect $X$, and apply \eqref{eq:10.9} at the $m$ sites. The difference of expectations of $u$ on $(Z_{i_a}/\sqrt n)_a$ and on $V$ is bounded in absolute value by
+\begin{equation}\label{eq:10.21}
+C\Bigl(n^{-\delta}m^3s^2+s^{-1}\sqrt{\log(2m)}+mn^{-3/8}\Bigr).
+\end{equation}
+
+\emph{Coupling on the selected sites.} We use the Kantorovich--Rubinstein formula \cite[Particular Case~5.16]{Vil09} in the following form. The same bound holds for the infimum of the expected supremum distance over couplings of the full processes, with distance measured on these selected coordinates. For completeness we give the finite transport argument. We truncate and round each vector to a common finite grid $S$, with arbitrarily small first norm of the rounding error in each marginal. Let $\alpha,\beta$ be the resulting probability vectors and $d_S$ the supremum metric. The minimum transportation cost exists by compactness of the set of nonnegative tables with these row and column sums. For any $b$ strictly below the minimum, $(\alpha,\beta,b)$ is outside the closed convex cone of pairs of marginal sums of nonnegative tables together with any upper bound on their cost. Closedness follows since bounded marginals bound all entries.
+
+The vector from this exterior point to its nearest point in the cone has nonnegative pairing with the cone and negative pairing with $(\alpha,\beta,b)$, by minimizing along lines to other points of the cone and along the ray through the projection. Its last coefficient is nonnegative, and positive since a table with the prescribed marginals exists. We normalize it to one and write the first two components as $-f,-g$. By testing on tables with mass at a single entry $(x,y)$ we have $f(x)+g(y)\le d_S(x,y)$. The strict inequality at the exterior point implies $\alpha f+\beta g>b$, where we write $\alpha f\coloneqq\sum_x\alpha(x)f(x)$ and similarly for $\beta g$. We define
+\[
+h(x)\coloneqq\min_{y\in S}(\|x-y\|_\infty-g(y)).
+\]
+Then $h$ is one-Lipschitz everywhere with $h\ge f$ and $-h\ge g$ on $S$. Thus the expectation difference of a one-Lipschitz test exceeds $b$. We apply \eqref{eq:10.21} with the two rounding errors. We lift an optimal table by sampling the original processes from their respective conditional laws on the corresponding positive-probability grid cells. This changes the expected distance by at most the same two errors again. Letting those errors tend to zero proves the assertion.
+
+\emph{Extension to the entire window.} We choose $s=n^{\delta/10}$ and $m\asymp s$. For the sites $i_a$ we take the points of a rounded equally spaced grid containing both endpoints. Then \eqref{eq:10.21} is $O(n^{-\delta/20})$. We use a coupling of the full processes within $n^{-1}$ of the infimum. For each grid block of length $r$ we extend the block from the same left endpoint to the next power of two if needed. At dyadic subdivision depth $l$ the maximum adjacent increment of each unnormalized process has $p$-norm at most $C\sqrt r\,2^{-l(1/2-1/p)}$, by summing the $p$th moments and using the moment bound or the normal moments. Each change from the left endpoint to an integer site is bounded by the sum of these maxima down to integer mesh, including level zero. We sum the geometric series and bound the maximum over $O(m)$ blocks by summing $p$th moments. We obtain a first norm of at most $Cm^{-(1/2-1/p)}$ after division by $\sqrt n$. These bounds use only the marginals. Combining them with \eqref{eq:10.21} proves \eqref{eq:10.13} for even radii. For an odd radius we restrict the coupling on the next even window.
+\end{proof}

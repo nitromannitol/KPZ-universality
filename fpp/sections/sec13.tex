@@ -1,0 +1,128 @@
+\section{A gap bound under restrictions on a second optimizer}\label{sec:13}
+
+We estimate the probability that the difference between two optimal scores belongs to a short interval. The two optimizing paths may depend on the same costs. We fix a possible second path and expose the costs it uses before imposing the condition that it be optimal. In the remaining coordinates that condition has a useful convexity property. This argument replaces the use of separated tubes for (Y17) in \cite[Appendix~K.5]{Fro26}. We need only a lower bound on the probability of a small score in a single ordinary slab.
+
+\subsection{Retained pairs in an ordinary band}\label{sec:13.1}
+Throughout this section we write $T$ for a local record height between two fixed positive powers of the outer scale. Once we fix the constants, the heights to which we apply the estimates are bounded above and below by fixed positive multiples of $T$. We apply Lemma~\ref{st:3.6} with $n=T$ on ordinary open rectangles of at most $T^4$ edges, with crossing lengths at least $T^{1/2}$.
+
+\begin{definition}
+We call the observation in Lemma~\ref{st:3.6} the \emph{type data}, and denote it by $\mathcal{I}$. For a pair of hidden edges at an active center, we say that a path obeys the \emph{traversal rule} if it uses both edges together or uses neither edge. For walks we require this at each visit.
+\end{definition}
+
+Given the type data, the active pairs have independent uniform sums on bounded intervals, with individual costs bounded by a fixed $U_0$. When evaluating a path we use the actual individual costs. For a path obeying the traversal rule only the sum at the center in question enters its score.
+
+\subsubsection*{The part of a band used for conditioning} We call a region lying between two levels a \emph{band}. By a \emph{tube} we mean a region specified by an interval of stations at each level of a band. Let $U$ consist of the edges with both endpoints in a prescribed finite tube, with the specified end stations included and the horizontal edges on the two end rows excluded. We call $U$ the \emph{core}. Let $U^+$ be the corresponding set for a tube enlarged laterally by a sufficiently large fixed lattice margin with the same open end rows. We require the costs in $U^+$ to have the ordinary product law independently of the exterior, and require that $U^+$ miss all marked coordinates and altered edges.
+
+We take the margin large enough to contain the neighborhoods needed for local replacements at all centers with a hidden edge in $U$ away from the ends. In the application in Section~\ref{sec:17}, we let $D_i$ denote the radius at level $i$ in units of the local width. We take the radius of $U$ to be $D_i-1$ and choose $U^+$ strictly inside the parent of radius $D_i$. In Section~\ref{sec:15} we take a core of radius $a/2$ for each tube of radius $a$ used to raise the score. We take the enlargements disjoint for distinct tubes in that application. To generate the observation in Lemma~\ref{st:3.6}, we complete $U^+$ to an ordinary open rectangle of the same height by independent costs. We use the added costs only for this conditional calculation. The actual exterior beyond $U^+$ can differ arbitrarily.
+
+We generate the type data in the full rectangle. We call an active pair \emph{retained} if it has an edge in $U$ and its center is farther than a fixed distance $b$ from both ends. We keep hidden only the active pairs just specified. We take $b$ large enough that the corresponding replacement neighborhoods are in $U^+$. We expose every other pair including both individual costs. At a retained center the true optimizer in the actual graph obeys the traversal rule by the local detour in Lemma~\ref{st:3.1} or Lemma~\ref{st:3.3} and loop erasure, since the whole detour is available. The neighborhood need not lie in the core. The retained centers are nonadjacent. For paths required to obey their traversal rules, with endpoints off those centers, the scores are affine nonincreasing in the remaining uniform sums. This also holds for walks with the rule at every occurrence.
+
+We define the \emph{span} on a row to be the number of steps between the first and last visits to it, or zero for a row never visited. We call the sets of rows at distance at most $b+2$ from the two ends the \emph{end collars}. For a given integer $r\ge1$, we consider simple open crossings in the core obeying the traversal rules and having span at most $r$ on each row of either collar. The number of steps touching the collars is then at most $C_b(r+1)$. Additional geometric restrictions, including at internal slice rows, can be imposed at fixed types independently of the hidden variables. In particular, whenever the unrestricted optimizer for a crossing lies in the core and satisfies the geometric restrictions, it belongs to this class. The restricted maximization explicitly imposes the traversal rules.
+
+\subsubsection*{Conditional probability of a low score} We take $\delta>0$ small enough that $T^{2\delta}$ is negligible in all the score units used at $T$ and the fixed-ratio heights, possible by \eqref{eq:8.4}. We assume $r=o(T^{2\delta})$. We call the event that the maximum of the scores, with given endpoint pairs and deterministic additive offsets, is at most a given threshold a \emph{low test}. Suppose the low test in the full rectangle, with all simple open paths allowed, has marginal probability bounded below by a fixed positive number. Let $p_{\mathcal{I}}$ be its conditional probability given $\mathcal{I}$ after enlarging the threshold upwards by $T^{2\delta}$ in the original unscaled score units. By \eqref{eq:3.8}, there exist a type event $\mathcal{H}$ and $\alpha>0$ such that
+\begin{equation}\label{eq:13.1}
+\E[\1_{\mathcal{H}}p_{\mathcal{I}}^{-\alpha}]\le C\quad\text{and}\quad\Pb(\mathcal{H}^c)=O_J(T^{-J})\qquad(J<\infty).
+\end{equation}
+Any fixed positive widening in the score units suffices for large $T$.
+
+For each fixed realization of the exposed pairs, the probability of the corresponding restricted low test with a further allowance $C_b(r+1)U_0$ is at least $p_{\mathcal{I}}$. To see this, we resample all exposed pairs with their joint conditional law given the types, independently of the retained pairs. This realizes the full test with its stated conditional probability. Each restricted candidate in $U$ can have changed only at the end collars, since any exposed pair with an edge in $U$ must be near the ends. On success all the restricted candidates evaluated at the true values satisfy the enlarged threshold. One may delete candidates or reveal further pairs and resample them too, provided none of their hidden edges is used by any remaining candidate. The same conditional lower bound holds for every such exposure. These allowances concern only a low distribution-function test. All high tests, exact comparisons and eventual gap intervals keep their original endpoints.
+
+\subsubsection*{Upper and lower bounds on interval probabilities} Let $X$ denote the maximum of finitely many scores which are convex and coordinatewise nonincreasing in the independent uniform sums. We use the value $-\infty$ for the maximum of an empty family. We fix the other data. Let $\mathcal{C}$ be a convex coordinatewise increasing event of positive probability and define
+\[
+F_{\mathcal{C}}(y)\coloneqq\Pb(X\le y\mid\mathcal{C}).
+\]
+Then $F_{\mathcal{C}}$ is log concave and $F_{\mathcal{C}}(y)\ge\Pb(X\le y)$. For log concavity, we integrate the joint indicator of the product of intervals, $\mathcal{C}$ and the epigraph $\{(x,y):X(x)\le y\}$ by the section argument of Lemma~\ref{st:4.2}. The second assertion follows from the positive association of increasing events under product measures, as in Harris's inequality \cite{Har60}. In one coordinate the covariance of two increasing functions is half the expected product of their differences at two independent samples and hence nonnegative. Conditioning on one coordinate and applying induction proves the assertion for products, as the conditional averages are again increasing.
+
+In this section we use $M$ for a score parameter, independently of the cost cap. Suppose $M\ge1$ and $\Pb(X\le-M-1)\ge p>0$. For a Borel set $D\subset\R$ we write $|D|$ for its Lebesgue measure. Then for $D\subset[-M,\infty)$,
+\begin{equation}\label{eq:13.2}
+\Pb(\mathcal{C},\ X\in D)\le\Pb(\mathcal{C})\log(1/p)\,|D|.
+\end{equation}
+Indeed $\log F_{\mathcal{C}}$ is finite and concave on $(-M-1,\infty)$. On $[-M,\infty)$ its secant slopes lie between zero and $\log(1/p)$ by comparison to the secant from $-M-1$. The exponential is one-Lipschitz on $(-\infty,0]$. The conditional distribution function has the same Lipschitz bound, including continuity from the left at $-M$ by finiteness on the open interval. By the interval bound and Borel extension we obtain \eqref{eq:13.2}. Zero conditioning probability is immediate.
+
+For the lower bound we now allow the other data to be random. Fix $s<r_1<D_0$ and suppose $\Pb(\mathcal{C},\ r_1<X\le D_0)\ge u>0$. We assume also that the probability of $X\le s$ conditional on the data before imposing $\mathcal{C}$ is at least $v>0$ except on a set of data of probability at most $u/4$. Then for all Borel $D\subset[s,r_1]$,
+\begin{equation}\label{eq:13.3}
+\Pb(\mathcal{C},\ X\in D)\ge\frac{u^3v}{16(D_0-s)}\,|D|.
+\end{equation}
+The conditional high mass is at least $u/2$ on a set of data of probability at least $u/2$ by averaging. Intersecting with the set where the low test has probability at least $v$ leaves data of probability at least $u/4$. On them $\Pb(\mathcal{C}\mid\text{data})\ge u/2$. The conditional distribution function given also $\mathcal{C}$ has $F_{\mathcal{C}}(s)\ge v$ by association and gains at least $u/2$ from $r_1$ to $D_0$. Its logarithm gains at least as much since the distribution function is at most one. By concavity, all logarithmic secant slopes in $[s,r_1]$ are at least $u/(2(D_0-s))$. Exponentiating shows that the distribution dominates Lebesgue measure on this interval times $vu/(2(D_0-s))$, allowing also any additional mass at $s$. Multiplying by the lower conditional probability of $\mathcal{C}$ and integrating over the indicated data proves \eqref{eq:13.3}. The needed low hypothesis follows from \eqref{eq:13.1} by Markov's inequality also for a different low test implying $X\le s$.
+
+\subsection{A gap across one band}\label{sec:13.2}
+We translate the band to rows $0,\dots,H$ with $H\ge2$. We call the edges having both ends in this band, other than the horizontal edges of the two boundary rows, its \emph{open edges}. Recall that open crossings touch boundary rows only at their endpoints. We take $U$ and $U^+$ as defined in Section~\ref{sec:13.1}. For a path $\pi$, let $\Delta x(\pi)$ and $\Delta t(\pi)$ denote its horizontal and vertical displacements. Recall the additive score
+\[
+R(\pi)=-\cost(\pi)-d\Delta x(\pi)-b(d)\Delta t(\pi).
+\]
+We fix all costs outside $U^+$ and all launch prices. We take terminals $F$ and $G$ above the band and launches below it. We write $Z_F$ and $Z_G$ for the respective maximum scores, including the initial terms. More precisely, for a launch site $a$ of price $h(a)$ we add $-h(a)-dx(a)-b(d)t(a)$ to $R(\pi)$, where $x(a)$ and $t(a)$ are its coordinates. This makes the total score equal to the negative arrival price minus the linear function of the terminal. We assume attainment and uniqueness for almost all fillings, finite prices for the first-hit and final-departure problems below, and admissibility of the concatenations as trials, with loop erasure allowed. A countable strip is allowed under these conditions. In the product applications \eqref{eq:9.1} guarantees attainment of the required finite prices by comparison to a finite trial, also using zero tilt for fixed endpoints, and the uniqueness statements hold for almost every exterior by Fubini.
+
+Fix finite lower and upper station lists $I$ and $J$. For $i\in I$ and $j\in J$, let $P_i$ denote the maximum score including the initial term up to a first hit at $(i,0)$ and $S_j$ the maximum of $R$ from $(j,H)$ to $F$ staying strictly above the band after leaving. Both quantities depend only on exterior data. We define
+\[
+m\coloneqq\max_{i\in I}P_i+\max_{j\in J}S_j.
+\]
+Fix $A>0$, $M\ge1$ and integer $r\ge1$ with $2r<H$ and $2|d|r\le A$. In an independent ordinary slab of height $H$ let
+\begin{equation}\label{eq:13.4}
+p\coloneqq\Pb\Bigl\{\sup_\pi R(\pi)\le-(M+3)A\Bigr\},
+\end{equation}
+over open crossings starting within $r$ of $I$ and ending anywhere. For $H$ comparable to $T$, lists in bounded windows in $w_T$ units and $A$ comparable to $A_T$, \eqref{eq:8.8} implies that $p$ has a fixed positive lower bound. Indeed $H$ is still a record with a changed constant by \eqref{eq:4.18} and the comparison of $A$ at heights of bounded ratio. Restricting to the full finite rectangle can only increase the probability. The constant in the lower bound may depend on $M$.
+
+\begin{definition}
+Let $\mathcal{B}$ be the intersection of the following three events.
+\begin{enumerate}[label=(\arabic*)]
+\item On the winner to $F$ the segment from the first lower visit to the last upper visit starts in $I$, ends in $J$ and has all open-band edges in $U$. All its visits at or below the lower cut are within the first $r$ steps and all those at or above the upper cut within the last $r$ steps.
+\item The segment satisfies the end collar span restrictions and shares no vertex in the open band with the path to $G$.
+\item $Z_F\ge m-MA$.
+\end{enumerate}
+\end{definition}
+
+For the third condition it suffices to have any trial scoring at least $-MA$ between the stations giving the two price maxima. Concatenation works even if it uses the other path or leaves the tube, since loops have nonnegative cost and zero net centering.
+
+\subsubsection*{The gap estimate} In the polynomial rectangles just specified with $r=o(T^{2\delta})$, $T^{2\delta}=o(A)$, and $p\ge p_0>0$, for every exterior-measurable Borel target $D$ of finite length,
+\begin{equation}\label{eq:13.5}
+\Pb\{\mathcal{B},\ Z_F-Z_G\in D\mid(U^+)^c\}\le C|D|/A+O_J(T^{-J})\qquad(J<\infty).
+\end{equation}
+The same estimate holds if the target also depends measurably on the identity and costs of the second winning path. In that case we use a common upper bound on its Lebesgue measure on the right.
+
+To prove \eqref{eq:13.5}, we condition on the exterior, generate the type data on the enlarged rectangle and expose the pairs outside the retained list as in Section~\ref{sec:13.1}. We first apply \eqref{eq:13.1} to the single complete rectangle test corresponding to \eqref{eq:13.4}, with all end stations of the rectangle. In particular $\mathcal{H}$ and $p_{\mathcal{I}}$ do not depend on any choice of competitor.
+
+\emph{Conditioning on a particular path.} We enumerate all possible simple global paths to $G$ in a deterministic order and retain those that obey the traversal rules at retained centers. No span conditions are imposed on this list. It still contains the actual optimizer by the local replacements. For a fixed listed path $g$ we reveal both entries of every retained pair it uses. Let $\mathcal{D}_g$ be the $\sigma$-algebra generated by these entries and the preceding data. Let $z_g$ denote the score of $g$. Both $z_g$ and the target for $g$ are then fixed. We define $\mathcal{C}_g$ to be the event that each of the remaining competitors has score at most $z_g$. Each competing score is affine and nonincreasing in the still hidden sums. It follows that $\mathcal{C}_g$ is convex and increasing in these independent sums. This exposure is carried out for a deterministic path before testing its victory. The countable family of weak winner comparisons causes no tie problem by marginal uniqueness and Fubini.
+
+\emph{The first path.} Let $V$ denote the maximum of $P_i+R(\pi)+S_j$ over simple middle segments satisfying the first two geometric conditions with $g$ as second path, obeying the traversal rules and using none of the newly revealed retained pairs. The list is fixed at $\mathcal{D}_g$ and finite by the finite core and the bounds on both end excursions. On $\mathcal{B}\cap\mathcal{C}_g$ the true first segment is admitted, since shared use of a retained pair would imply a contact in the interior. We can use every candidate concatenation as a trial. Conversely, the two actual outer pieces score at most $P_i$ and $S_j$. We conclude that $V=Z_F$ on that event, with the empty list impossible there.
+
+We define $X\coloneqq(V-m)/A$. We retain the part of the middle segment from its last lower visit before the first upper hit through that hit. We obtain a simple open crossing in $U$ starting within $r$ of $I$. Each discarded piece has zero net vertical displacement and at most $r$ steps, so the total upper allowance is $2|d|r\le A$. The traversal and span conditions persist on the trimmed crossing. We restore independently all exposed pairs as in the proof of \eqref{eq:13.1}, including those exposed on $g$. The latter have no edges in any retained candidate. Changes on the other exposed pairs along the candidate cost at most $C_b(r+1)U_0$. Since $T^{2\delta}+C_b(r+1)U_0\le A$ for large $T$, the complete low test with its first widening implies $X\le-M-1$ in actual costs. Hence
+\[
+\Pb(X\le-M-1\mid\mathcal{D}_g)\ge p_{\mathcal{I}}
+\]
+for every such exposure before imposing $\mathcal{C}_g$.
+
+On the tested event $X$ belongs to $((D+z_g-m)/A)\cap[-M,\infty)$. On $\mathcal{H}$, we apply \eqref{eq:13.2} with $\mathcal{C}=\mathcal{C}_g$ and $p=p_{\mathcal{I}}$. This bounds its contribution given $\mathcal{D}_g$ by
+\[
+\Pb(\mathcal{C}_g\mid\mathcal{D}_g)\log(1/p_{\mathcal{I}})\,|D|/A.
+\]
+
+\subsubsection*{Summation over the path to $G$} We integrate each expression over the information revealed for that particular path and then sum. With the exterior still fixed, by uniqueness and the tower property we have
+\[
+\sum_g\E\bigl[\Pb(\mathcal{C}_g\mid\mathcal{D}_g)\mid\mathcal{I}\bigr]=\sum_g\Pb(\mathcal{C}_g\mid\mathcal{I})=1.
+\]
+The other factors are common bounds. We integrate $\log(1/p_{\mathcal{I}})$ using \eqref{eq:13.1}, and add the probability of $\mathcal{H}^c$ once. This proves \eqref{eq:13.5}.
+
+The same conclusion holds for two open crossings with prescribed endpoint pairs optimized on a fixed bounded graph containing $U^+$. We require the first winner to lie in $U$ with the specified end spans, require interior disjointness of the two paths and a score at least $-MA$ for the first. The second can range throughout the graph. We use singleton lists for the first crossing with zero outer prices. There are no end excursions. In this variant equality with the core maximum is needed only on the tested event, where the true winner satisfies the traversal and span conditions. The proof just given applies verbatim with the trimming loss zero.
+
+\subsection{Application at a report and a later refinement}\label{sec:13.3}
+We describe the application of \eqref{eq:13.5} which we use in Section~\ref{sec:17}. In the ordinary strip we read the two paths backwards from the observations. Recall that we call their first common vertex the meeting.
+
+\begin{definition}
+Let the candidate meeting vertices be partitioned into disjoint sets, called \emph{cells}. Let a deterministic set of hidden coordinates, called its \emph{box}, be assigned to each cell. We call the uncentered difference of the arrival prices, left minus right, the \emph{raw gap}. For a fixed $\ell>0$, we partition the real line into half-open intervals of length $\ell$, which we call \emph{bins}. We call the cell containing the meeting, the bin containing the raw gap and the costs outside the box of this cell a \emph{report}. When the meeting is absent or is outside the candidate set, we use a separate symbol called a \emph{flag}.
+\end{definition}
+
+Let $\mathcal{H}_i$ denote the report at level $i$, and use the same notation for the $\sigma$-algebra it generates. We use nested partitions. In a \emph{refinement} $\mathcal{H}_{i+l}$ of $\mathcal{H}_i$ we subdivide the cell, retain the bin and reveal more coordinates. We call the original cell the parent of its subdivisions. Once we have used a flag we use it at every subsequent level. For a given report other than a flag, let $a_i$ be the probability that a fresh filling of the parent box produces the specified ordinary cell and bin. We give the density interpretation of $a_i$ in Section~\ref{sec:14.2}.
+
+Suppose the following holds for every parent exterior off a specified exceptional set. Let $E_i$ be measurable at the refinement and false on flags. Fix a band inside the parent at scale $T=T_i$ meeting the hypotheses of \eqref{eq:13.5}, with $U^+$ in the parent, $A=A_i$ and $p\ge p_0>0$ uniformly in \eqref{eq:13.4}. We assume that a fresh filling producing the indicated cell and bin and a refinement in $E_i$ must satisfy $\mathcal{B}$, apart from an event of fresh probability at most $\varepsilon_i$. At every such report with $a_i>0$ we have
+\begin{equation}\label{eq:13.6}
+a_i\Pb(E_i\mid\mathcal{H}_i)\le C_0\ell/A_i+\varepsilon_i+O_J(T_i^{-J}).
+\end{equation}
+Indeed multiplication by $a_i$ restores the fresh product integral of the indicators of the report and the refinement event. We bound the exceptional probability at this stage. We then integrate first outside $U^+$ and apply \eqref{eq:13.5} with the deterministic translation and sign change of the gap. In particular the exception in the implication is measured before any restriction to the bin.
+
+In Section~\ref{sec:17} the band is $[T_i,3T_i/2]$, with core the open edges within the parent radius reduced by one width unit. Confinement in \eqref{eq:17.3}, a meeting below this band and the return tests imply the two geometric conditions of $\mathcal{B}$, with station lists including the short end excursions. The lower bound \eqref{eq:8.27} for all pairs on this band implies the third condition. The low event is \eqref{eq:8.8} in a single ordinary slab with an enlarged bounded starting window. We require the implication for fresh fillings as specified above, even if on a typical old sample the geometry already holds.
+
+\subsubsection*{A frequency estimate} We give the martingale estimate used with \eqref{eq:13.6}. We follow the exponential moment argument of Azuma \cite{Azu67}. For $J\ge l$ levels we set $E_i=\varnothing$ at indices for which the refinement is unavailable. If with probability at least $1-\delta$ at most $\varepsilon J$ events fail, then with probability at least $1-\delta-2l\exp(-\varepsilon^2J/(4l))$ at most $4\varepsilon J$ indices have $\Pb(E_i\mid\mathcal{H}_i)<1/2$. Indeed within each residue class modulo $l$, the variables
+\[
+\1_{E_i^c}-\Pb(E_i^c\mid\mathcal{H}_i)
+\]
+are martingale differences of absolute value at most one. By the chord bound for the exponential on $[-1,1]$, the conditional moment generating function at $t$ is at most $\cosh t\le e^{t^2/2}$. At threshold $\varepsilon J/l$ in a class of size at most $2J/l$, we apply the exponential Markov inequality with $t=\varepsilon/2$ and $t=-\varepsilon/2$. Summing over the classes, we obtain the stated bound. We conclude that the sum of conditional failure probabilities is at most $2\varepsilon J$ off the indicated exception. At any remaining index where \eqref{eq:13.6} holds and $\varepsilon_i\le\ell/A_i$, this yields $a_i\le2(2+C_0)\ell/A_i$, by taking the error order sufficiently large for bins of at least inverse polynomial length.

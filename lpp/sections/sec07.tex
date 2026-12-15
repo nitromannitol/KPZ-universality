@@ -1,0 +1,545 @@
+\section{Passage times in layer coordinates and disjoint geodesics}\label{sec:7}
+
+In this section we estimate the probability that a passage time lies in a small interval when we condition on part of the array of weights. In the application to two geodesics, we need to condition on the weights used by one geodesic and still have sufficiently many independent weights available to estimate the score of the other. We prove the estimate for a passage time in Corollary~\ref{thm:7.3} and the required separation of the geodesics in Corollary~\ref{thm:7.9}.
+
+\subsection{Scores in layer coordinates}\label{sec:7.1}
+We recall the array $W_i(t)$ from Section~\ref{sec:4}. We use station and layer coordinates $(i,t)$, and denote the station of a path $\pi$ on layer $r$ by $\pi(r)$. In these coordinates $\pi(r+1)-\pi(r)\in\{0,1\}$. For an interior row label $p$ we write
+\[
+b\coloneqq q(p),\qquad d\coloneqq p-b,\qquad \rho\coloneqq\rho(p)\quad\text{and}\quad v\coloneqq\rho/(1+\rho).
+\]
+We recall that $v$ stays in a compact subset of $(0,1)$ when $p$ varies in a compact interval of labels.
+
+\begin{definition}
+Let $s<t$ be two layers. For a path $\pi$ from $(i,s)$ to $(j,t)$ we define the centered arrival score $R(\pi)$ and the kernel $K_{s,t}$ by
+\[
+R(\pi)\coloneqq\sum_{r=s+1}^{t}W_{\pi(r)}(r)-d(j-i)-b(t-s)\quad\text{and}\quad K_{s,t}(i,j)\coloneqq\max_{\pi\colon(i,s)\to(j,t)}R(\pi).
+\]
+We say that the two sites communicate if there exists a path between them, and call a path attaining the maximum a geodesic. We use the convention that the empty maximum equals $-\infty$ and that the score of a path consisting of one vertex equals zero. We call the layers in $(s,t]$ the counted layers of the interval $[s,t]$.
+\end{definition}
+
+For each pair of sites that communicate the geodesic is almost surely unique. Indeed, distinct paths between the sites differ at a counted vertex, and the weight at this vertex has a density conditional on all the other weights. There are only countably many comparisons. A condition on the scores of all path segments in $[s,t]$ depends only on the counted layers. Hence such conditions for two intervals with only a common endpoint are independent.
+
+We explain the change in the centering from \eqref{eq:3.3}. We can view the same i.i.d.\ array in row coordinates by assigning $W_i(s)$ to $(i,s-i)$. The number of rows visited from $(i,s)$ to $(j,t)$ in layer coordinates is $t-s-(j-i)+1$. Using $p=d+b$ in \eqref{eq:3.3}, we find that the row score for the same vertices equals
+\[
+\sum_{r=s}^{t}W_{\pi(r)}(r)-p(j-i)-b(t-s-(j-i)+1)=R(\pi)+W_i(s)-b.
+\]
+When we compute the row score between first entrances into two distinct rows, the sum ends one vertex before the second entrance. In this case the arrival score equals the row score plus the weight at the final entrance minus the weight at the initial entrance. These differences telescope when we add the scores on consecutive groups of rows. Under the half-turn $(i,s)\mapsto(-i,-s)$ with the order of the path reversed, the new arrival score minus the old one is the initial weight minus the final weight. All three corrections are uniformly bounded.
+
+\begin{definition}
+Let $T$ be a record as in \eqref{eq:6.8}, with fixed record parameters. Fix a deterministic $c_*\in\mathbb{R}$. We define the moving coordinate $x$, the normalized score $e$, and the diameter $a$ of a path from layer $s$ to layer $t$ by
+\[
+\begin{gathered}
+W\coloneqq w_T,\qquad A\coloneqq A_T,\qquad x(i,s)\coloneqq\frac{i-vs-c_*}{W},\\
+e(\pi)\coloneqq\frac{R(\pi)}{A}\quad\text{and}\quad a(\pi)\coloneqq\operatorname{diam}\{x(\pi(r),r):s\le r\le t\}.
+\end{gathered}
+\]
+We call a layer at which we specify a position a cut. By a window on a cut we mean the set of stations with $x$ in a prescribed interval. Over a time interval we call the set of sites with $|x-z|\le r$ the tube of center $z$ and radius $r$.
+\end{definition}
+
+We keep these conventions through Section~\ref{sec:8}. We abbreviate $e(\pi)$ and $a(\pi)$ by $e$ and $a$ when the path is understood. Throughout these sections we use $X$ to denote a random variable bounded below by one such that, for some $C,c,\theta>0$,
+\[
+\mathbb{P}(X>z)\le C\exp(-cz^\theta)\quad\text{for } z\ge1.
+\]
+The variable may change from line to line. We may decrease the positive exponent $\theta$ and increase the finite positive power $P$ in our bounds. Constants are uniform on compact intervals of labels and for fixed record parameters. We recall from the discussion following \eqref{eq:6.8} that heights comparable to $T$ are also records, with a bounded change in the record parameters.
+
+\subsection{Bounds for paths and spatial increments}\label{sec:7.2}
+
+\begin{proposition}\label{thm:7.1}
+Fix a deterministic interval of $T$ steps. Simultaneously for all path segments in this interval of duration $h>0$, with $x$ denoting the moving coordinate of either endpoint, we have
+\begin{equation}\label{eq:7.1}
+e\le X(h/T)^\theta\log(2+|x|)-c(T/h)^\theta a.
+\end{equation}
+Let $R\ge2$ and $T\ge CR^P$. Every pair $(i,s)$ and $(j,t)$ in this interval with $t-s\ge T/R$ and $|x|\le R$ at both ends communicates. Except on an event of probability at most $C\exp(-cR^\theta)$, for all such pairs and all comparisons of two such pairs at the same cuts, we have
+\begin{equation}\label{eq:7.2}
+\begin{gathered}
+|K_{s,t}(i,j)|\le CR^PA\quad\text{and}\\
+|K_{s,t}(i,j)-K_{s,t}(i',j')|\le CR^PA\left(\frac{|i-i'|+|j-j'|}{W}\right)^{\theta}.
+\end{gathered}
+\end{equation}
+For a prescribed pair the first bound holds with $CR^P$ replaced by $CR^PX$. For fixed $R$ both simultaneous bounds hold with $CR^P$ replaced by $X$, with constants that may depend on $R$. Finally, for fixed $R,D$ we have the following confinement bound: all the geodesics between the indicated sites and all paths between them with $e\ge-D$ stay in $|x|\le X$.
+\end{proposition}
+
+\begin{proof}
+We first prove the upper bound for all paths and the lower bound for a prescribed pair. To obtain a uniform lower bound, we prove the estimate on the spatial increments and vary the endpoints of segments of a single geodesic.
+
+\emph{The upper bound on the score of a path.} We claim that even for a height $T$ which is not a record, we have
+\begin{equation}\label{eq:7.3}
+\mathbb{P}\biggl(\sup_{\pi}(e+ca)>z\biggr)\le Ce^{-cz}\quad\text{for } z\ge0,
+\end{equation}
+where we take the supremum over path segments with one endpoint in $|x|\le1$ and both times in the given interval. We first consider paths starting in this window. Since $W\le CT$, the initial row $(1-v)s-c_*-Wx(i,s)$ varies over an interval of length at most $CT$. The paths take at most $T$ vertical steps. Further, we have
+\[
+i-\rho(s-i)=(1+\rho)\bigl(Wx(i,s)+c_*\bigr).
+\]
+After translating the rows, we may apply \eqref{eq:3.17} with row height $\lceil CT\rceil$ for a sufficiently large $C$. Indeed, by \eqref{eq:5.4} we have $w_{\lceil CT\rceil}\asymp W$ and $A_{\lceil CT\rceil}\asymp A$. By the last display, a bounded number of the strips in \eqref{eq:3.17} cover the possible starts. The diameter of the row residual $i-\rho(s-i)$ is at most twice the maximum distance of this residual from the center of the corresponding strip. Dividing by $(1+\rho)W$, we obtain the bound on $a$. The correction to the score divided by $A$ is bounded since $A\ge c$. For paths ending in the window we apply the same argument after the half-turn, which preserves the product law. This proves \eqref{eq:7.3}.
+
+We now deduce \eqref{eq:7.1} from \eqref{eq:7.3}. Let $u\le T$ be dyadic. There exist at most $CT/u$ intervals of length $3u$ such that every segment with $u\le h<2u$ lies in one of the intervals. For instance, we can space the left endpoints $u$ steps apart. For each integer $l$ we divide the strip $l\le x<l+1$ into strips of width at most $w_{3u}$ in stations. By \eqref{eq:5.4}, we need at most $CT/u$ of these strips. On each resulting space-time region we use \eqref{eq:7.3} at height $3u$ with threshold $Cz\log((2+|l|)^2T/u)$ for $z\ge1$. For sufficiently large $C$, the sum of the failure probabilities over the regions, over $l$ and over $u$ is bounded by
+\[
+C'\sum_{u\le T\text{ dyadic}}(T/u)^2\sum_{l\in\mathbb{Z}}((2+|l|)^2T/u)^{-5z}\le C''e^{-c'z}.
+\]
+
+We now use that $T$ is a record. By \eqref{eq:6.20} for $3u\le T$ and \eqref{eq:5.4} for comparable heights, there exists $\theta>0$ such that
+\[
+\frac{A_{3u}}{A}\le C(u/T)^\theta\quad\text{and}\quad\frac{A_{3u}}{A}\,\frac{W}{w_{3u}}\ge c\left(\frac{W}{w_{3u}}\right)^{1-\beta}\ge c'(T/u)^\theta.
+\]
+In the second bound we also use the width exponent $\beta<1$ in \eqref{eq:5.4}. In units of $w_{3u}$ the diameter equals $aW/w_{3u}$. Multiplying the bound at height $3u$ by $A_{3u}/A$ and using these two inequalities proves \eqref{eq:7.1}, after decreasing $\theta$ to absorb $\log(T/u)$.
+
+\emph{A prescribed pair of sites.} We show that the sites of a prescribed pair communicate and that $|K_{s,t}(i,j)|\le CR^PXA$. Let $z\coloneqq j-i$ and $m\coloneqq t-s-z+1$. Then $|z-v(t-s)|\le2RW$. By \eqref{eq:6.22}, $2RW/(T/R)\le CR^2T^{-\omega}$. Therefore there exist $C,P$ such that for $T\ge CR^P$ this ratio is smaller than half the distance of $v$ from $\{0,1\}$. It follows that $z,m\asymp t-s$ and $0\le z\le t-s$, which proves that the sites communicate. We also have
+\[
+|z-\rho m|\le(1+\rho)|z-v(t-s)|+\rho\le CRW.
+\]
+Using \eqref{eq:6.25} with $h=m$, $y=z$ and $H=2T$, we find $a_m(z)\le CR^PA$, since $2T/m\le CR$ and the two scales at $2T$ are comparable to those at $T$. The row score $R_0^m(z)$ is bounded above by $U_0^m$, and
+\[
+\mathbb{E}|R_0^m(z)|=a_m(z)+2\mathbb{E}(R_0^m(z))^+\le a_m(z)+2d_m\le CR^PA.
+\]
+Here we use $d_m\le A_m\le CA$ by \eqref{eq:5.4}. By the lower tail in \eqref{eq:3.5}, the upper tail in \eqref{eq:7.3} with the origin at the input site, and the bounded correction to the score, we have $|K_{s,t}(i,j)|\le CR^PXA$.
+
+\emph{Stationary increments in the moving coordinate.} For the spatial estimate we relate the kernel to two stationary fields. We first prove the required regularity of a stationary field whose label may differ from $p$. Let $p'$ belong to a fixed compact enlargement of the label interval. We write $b'\coloneqq q(p')$, $d'\coloneqq p'-b'$ and $v'\coloneqq v_{p'}$, and denote the stationary heights for this label in the same array by $H'_i(s)$. Let $U\le T$ be a record at $p'$ with uniform parameters. Suppose that for fixed $C_0,P_1>0$ we have
+\begin{equation}\label{eq:7.4}
+\frac{T}{U}+\frac{W}{w_U(p')}+\frac{w_U(p')}{W}+\frac{A_U(p')}{A}+\frac{|v'-v|T}{W}\le C_0R^{P_1}.
+\end{equation}
+We define $Z'(i,s)\coloneqq(H'_i(s)-d'i-b's)/A$. For two sites $(i,s)$ and $(j,t)$ we denote by $\Delta$ the distance in the coordinates $(s/T,x)$ with the sum norm. We claim that throughout the given time interval and for $|x|\le R$ we have
+\begin{equation}\label{eq:7.5}
+|Z'(i,s)-Z'(j,t)|\le CR^PX\Delta^\theta\quad\text{with}\quad\Delta=\frac{|s-t|}{T}+|x(i,s)-x(j,t)|.
+\end{equation}
+The constants in this estimate may depend on $C_0$ and $P_1$.
+
+We begin with a prescribed pair of sites with $s\le t$. Let $r\coloneqq t-s$, let $j_0$ be the station nearest $i+v'r$ on layer $t$, and write $l\coloneqq|j-j_0|$. We split the difference at $(j_0,t)$, omitting increments of length zero. Before dividing by $A$, the centered increment from $(i,s)$ to $(j_0,t)$ is bounded in absolute value by $XA_r(p')$. Indeed, in the reversed coordinates of the stationary field, the row height $r-(j_0-i)$ is comparable to $r$ for large $r$, and $|(j_0-i)-\rho(p')(r-(j_0-i))|$ is bounded. We can apply \eqref{eq:6.6} and \eqref{eq:5.4}. For bounded $r$ we use \eqref{eq:4.3} along the axes, which also covers row height zero. By \eqref{eq:6.7}, the second centered increment is bounded by $X\Lambda_{p'}(l)$ in absolute value.
+
+For $r\le U$, using \eqref{eq:6.20} at $p'$ and then \eqref{eq:7.4}, we obtain
+\[
+\frac{A_r(p')}{A}\le C(r/U)^\kappa\,\frac{A_U(p')}{A}\le CR^P\Delta^\kappa.
+\]
+For $r>U$ the same estimate follows from \eqref{eq:5.4} and $\Delta\ge U/T\ge cR^{-P_1}$. Further, we have
+\[
+l\le W|x(i,s)-x(j,t)|+|v'-v|r+\mathbf{1}_{\{r>0\}}\quad\text{and}\quad\frac{l}{w_U(p')}\le CR^P(\Delta+\sqrt{\Delta}).
+\]
+For the rounding error we use $W\ge c\sqrt{T}$ and $1/T\le\Delta$ when $r>0$. If $l\le w_U(p')$, we apply \eqref{eq:6.8} to bound $\Lambda_{p'}(l)/A_U(p')$ by a positive power of $l/w_U(p')$ times a constant. If $l>w_U(p')$, we use \eqref{eq:6.2} and \eqref{eq:6.3} with exponent $\beta$ in place of the record exponent. In this case $1\le CR^P(\Delta+\sqrt{\Delta})$. Since also $\Delta\le1+2R$, we obtain \eqref{eq:7.5} for the prescribed pair, with a sufficiently small positive exponent.
+
+For the simultaneous estimate we divide the plane in the coordinates $(s/T,x)$ into half-open dyadic squares of side $2^{-k}$ for $k\ge0$. For each square containing at least one of the sites under consideration we fix a deterministic representative among these sites. At level $k$ we form comparisons between the representatives of neighboring squares, including those meeting at a corner, and between each representative and that of its parent square when $k>0$. We also form comparisons between all pairs at level zero. There are at most $CR^24^k$ comparisons at level $k$. For $z\ge1$, the probability that any of the corresponding multipliers exceeds $zR(1+k)^P$ is at most $Ce^{-cz^{\theta'}}$ after summing over $k$, for $P$ sufficiently large and some $\theta'>0$.
+
+For two different sites with $\Delta\le1$ we start at the scale $2^{-k}\in[\Delta,2\Delta)$. The sites lie in the same square or in neighboring squares. We use the comparison of their representatives at this scale and follow the two sequences of representatives down to singletons. For $\Delta>1$ we start at level zero, using $\Delta\le1+2R$ for the initial comparison. The sum of $(1+j)^P2^{-j\theta}$ over $j\ge k$ is bounded by $C2^{-k\theta/2}$. This proves \eqref{eq:7.5} after decreasing the exponent.
+
+\emph{Choosing the directions for comparison.} For each $\sigma\in\{-1,1\}$ we choose a label $p'$ such that, except on an event of probability at most $C\exp(-cR^\theta)$, every stationary path of label $p'$ traced backwards from the ending window at time $t$ reaches the side of the starting window opposite to $\sigma$ at time $s$. By the characteristic through a site we mean the line of velocity $v$ passing through that site, with $v$ chosen for the slope of the stationary path. We measure deviations in stations on each layer.
+
+We recall that a stationary path traced backwards for $r$ steps deviates from its characteristic by at most $Xw_r$ in stations. In fact, we may follow the path to first entrance at row distance $r$, which takes at least $r$ steps. Equation \eqref{eq:6.6} applies since the row residual divided by $1+\rho$ equals the deviation in stations. For any one label the paths preserve order and coincide after meeting, by uniqueness of the maximizing predecessor.
+
+Fix $\sigma\in\{-1,1\}$. We use \eqref{eq:6.24} at $T$ with $L=(C_1R)^M$ to find a smaller record $U$. Let $l$ be the integer such that $4T\le2^lU<8T$. We take for $p'$ the label $b_l$ corresponding to $\sigma$ in \eqref{eq:6.27}--\eqref{eq:6.28} at height $U$. Writing $q_*\coloneqq\sigma(v'-v)$, we have
+\[
+q_*\asymp w_U/U,\qquad|d'-d|\le CA_U/w_U\le CR^PA/W\quad\text{and}\quad w_{4T}(p')\le CL^{-4\varepsilon}q_*T.
+\]
+For the middle estimate we use the local Lipschitz continuity of $p\mapsto p-q(p)$, together with $A_U/A\le C$ and $W/w_U\le CT/U$ from \eqref{eq:5.4}. For the last inequality we use $2^l\ge4L$ and \eqref{eq:5.4} at $p'$. Equation \eqref{eq:6.24} implies that $q_*T/W\ge cL$ and $T/U\le CL^{P_0}$. Since $U$ remains a record at $p'$ with both scales comparable, \eqref{eq:7.4} follows. We first fix $M$ large enough and then $C_1$ large enough that
+\[
+q_*T/R\ge100R\max\{W,w_{4T}(p')\}.
+\]
+Indeed, it suffices that $cL$ and $cL^{4\varepsilon}$ both exceed $100R^2$. By increasing the power and constant in the lower bound on $T$, we may assume all the preceding choices are valid and that rounding the stations costs at most one unit.
+
+We use mesh times of spacing $\lfloor T/(16R)\rfloor$ in the interval, including the left endpoint and one mesh time beyond the right endpoint. From each such time we follow the stationary path of label $p'$ backwards from the station nearest $Wx=\sigma q_*T/(4R)$. By the preceding path estimate at $r=2T$, \eqref{eq:5.4} and a union bound over $O(R)$ paths, except with probability at most $C\exp(-cR^\theta)$, all the paths stay within $q_*T/(32R)$ of their characteristics for $2T$ steps. Indeed, $q_*T/(32Rw_{2T}(p'))\ge cR$.
+
+For any ending time $t$ let $m$ be the first mesh time at or after $t$. At a time $u\le t$ in the given interval, the signed coordinate $\sigma Wx$ of the path from $m$ differs by at most $1+q_*T/(32R)$ from
+\[
+q_*T/(4R)-q_*(m-u).
+\]
+At $u=t$ we have $m-u\le T/(16R)$, and at $u=s$ we have $m-u\ge T/R$. The path is strictly beyond the window on side $\sigma$ at $t$ and on the opposite side at $s$. Order of the backward paths implies that every path of this field from the ending window reaches the opposite side of the starting window at $s$.
+
+\emph{The spatial estimate.} We prove the second inequality of \eqref{eq:7.2}. Let $j_1<j_2$ be two stations in the ending window. For $\sigma=1$ the stationary path from $j_2$ crosses the geodesic from $i$ to $j_1$. Let $w$ be a meeting vertex. From $w$ to $(j_2,t)$ the stationary height increment equals the sum of the arrival weights along the stationary path. From $w$ to $(j_1,t)$ the corresponding increment dominates the sum along the geodesic. Testing the path from $i$ to $j_2$ which follows the geodesic to $w$ and the stationary path afterwards, we obtain
+\[
+K_{s,t}(i,j_2)-K_{s,t}(i,j_1)\ge H'_{j_2}(t)-H'_{j_1}(t)-d(j_2-j_1).
+\]
+With $\sigma=-1$ the path from $j_1$ crosses the geodesic to $j_2$, and the same comparison bounds the difference from above in terms of this other field. In each case the height difference on the right, including the centering, equals
+\[
+A(Z'(j_2,t)-Z'(j_1,t))+(d'-d)(j_2-j_1).
+\]
+We apply \eqref{eq:7.5} with $X\le R$ and use $|d'-d|\le CR^PA/W$. Since $|j_2-j_1|/W\le2R$, the second term satisfies the desired bound after increasing $P$. This proves the estimate for the output stations. For the input stations we apply the same argument after the half-turn. For distinct input stations the bounded endpoint errors are absorbed by decreasing the exponent, since their distance is at least $1/W$ in moving coordinates and $A\ge cW^\alpha$ by \eqref{eq:6.8} at radius one. Combining the two bounds proves the second inequality of \eqref{eq:7.2}.
+
+\emph{Uniformity over all pairs.} We prove the first inequality of \eqref{eq:7.2} simultaneously for all pairs. We consider a geodesic across the full interval with endpoints nearest $x=0$. By the estimate for a prescribed pair at fixed radius, its score is at least $-RA$ except with probability $C\exp(-cR^\theta)$. On the event in \eqref{eq:7.1} with $X\le R$, this implies that the path stays in $|x|\le C_2R$. Subtracting the upper bounds on the two complementary segments, we find that every segment scores at least $-CRA\log(2+R)$. Each segment is a geodesic between its endpoints. At any pair of cuts $s,t$ with $t-s\ge T/R$, we now use the spatial estimate with radius $(C_2+2)R$ to vary these endpoints over the required windows. This proves the lower bound in \eqref{eq:7.2}, and the upper bound follows from \eqref{eq:7.1}.
+
+Finally, for fixed $R$ and $z\ge1$, if $T\ge C(R+z)^P$ we use \eqref{eq:7.2} at radius $R+z$. Otherwise $T\le C_Rz^P$. On the original windows the sites communicate and we have the deterministic bound $CT$ on the absolute scores and the lower bound $1/W$ on nonzero spatial distances. The required multipliers are then bounded by a polynomial in $z$. These two cases imply the assertion about $X$. The confinement of the geodesics and of the paths with $e\ge-D$ follows by inserting their respective lower bounds into \eqref{eq:7.1}.
+\end{proof}
+
+\subsection{The density with prescribed input and output prices}\label{sec:7.3}
+We use estimates that are uniform in the contributions to a passage time from the layers outside a given interval.
+
+\begin{definition}
+Let $s,t$ be deterministic cuts in the interval of $T$ steps, with $t-s\ge T/R$ and $R\ge2$. In windows contained in $|x|\le R$ on the two cuts, let the lists of input and output stations be nonempty. At each station of the two lists we prescribe a real number, which we call its price. We denote the prices by $p_i$ at the inputs and $q_j$ at the outputs. We define
+\[
+V\coloneqq\max_{i,j}\{p_i+K_{s,t}(i,j)+q_j\},\qquad m\coloneqq\max_ip_i+\max_jq_j\quad\text{and}\quad Y\coloneqq(V-m)/A.
+\]
+The maxima are over the indicated lists. We allow the lists and prices to be random, independent of the weights on the counted layers $(s,t]$.
+\end{definition}
+
+All the probabilities in the next lemma are conditional on these data. Let $k\ge2$ be a fixed integer satisfying $k/(k-1)\le1+\eta$ for the exponent $\eta$ in \eqref{eq:B}. For a Borel set $E\subset\mathbb{R}$ we denote its Lebesgue measure by $|E|$.
+
+\begin{lemma}\label{thm:7.2}
+Suppose that $t-s\ge k$. The restriction of the law of $Y$ to $\mathbb{R}$ has a density bounded by $CR^P$, with no further size condition on $T$. For fixed $R,D\ge2$ and all sufficiently large $T$, this density is bounded below almost everywhere on $[-D,D]$ by $c_{R,D}>0$.
+
+Let the two halves of the counted layers be defined by the cut at the nearest integer to $(s+t)/2$, with ties resolved downwards. For any event $G$ depending on the weights on either half and any Borel set $E\subset[-D,D]$ of positive measure, at these fixed $R,D$ and for all sufficiently large $T$ we have
+\begin{equation}\label{eq:7.6}
+\mathbb{P}(G\mid Y\in E)\le C_{R,D}\mathbb{P}(G)^{1/2}.
+\end{equation}
+For any $\xi,\varepsilon>0$ there exists $\nu=\nu(R,D,\xi,\varepsilon)>0$ such that if both windows have radii at most $\nu$ in the moving coordinate, then with conditional probability at least $1-\varepsilon$ given $Y\in E$,
+\begin{equation}\label{eq:7.7}
+|K_{s,t}(i,j)/A-Y|\le\xi
+\end{equation}
+for every pair in the two windows, including sites omitted from the lists.
+\end{lemma}
+
+\begin{proof}
+We condition on the lists and prices. The weights on the counted layers have their original product law. For estimates involving other layers, we extend these weights by independent copies on all remaining sites. Since the conclusions concern only the counted layers, we can integrate out these copies at the end of the argument.
+
+\emph{A lower bound on the probability of low scores.} We first show that
+\begin{equation}\label{eq:7.8}
+\mathbb{P}\{K_{s,t}(i,j)\le-RA\text{ for all ends in }|x|\le R\}\ge\exp(-CR^P)\quad\text{for } T\ge CR^P.
+\end{equation}
+We use \eqref{eq:7.1} on the interval $[s,t]$, with a deterministic constant in place of $X$ large enough that the inequalities hold with probability at least $1/2$. On this event, the score of any path from the given windows that leaves $|x|\le C_1R$ is at most $-RA$, for $C_1$ sufficiently large. Every segment starting at the initial window or ending at the terminal window has score at most $C_2RA$.
+
+The difference between the earliest ending row and the latest starting row is at least $(1-v)(t-s)-2RW$. By \eqref{eq:6.22}, for $T\ge CR^P$ all the paths cross a common interval of at least $cT/R$ complete rows. We may decrease the length by a bounded number of rows to ensure that each path reaches the first row after this interval. For large constants $M,C_3$ we use \eqref{eq:6.24} at $T$ with $L=(C_3R)^M$ to find a record $H$. We divide part of the common interval into
+\[
+b_*\coloneqq\lfloor cT/(RH)\rfloor
+\]
+successive groups of $H$ rows. In each group we require that the maximum row score with free endpoint be at most $-A_H$ from every start on the initial row with $|x|\le C_1R$. These starts belong to an interval of at most $CRW$ columns, by the relation between the row and layer coordinates. Covering this interval by intervals of $w_H$ columns, we can impose the requirement by using \eqref{eq:6.9} with both fixed parameters equal to one at most $C(1+RW/w_H)$ times per group. The record parameters at $H$ are uniform in $L$. Since $T/H\le CL^{P_0}$ by \eqref{eq:6.24}, we may ensure that $H$ is sufficiently large by increasing the power and constant in the threshold on $T$. Each event then has probability bounded below by a fixed positive constant. By \eqref{eq:5.4}, $W/w_H\le CT/H$, so that the total number of events is bounded by a polynomial in $R$.
+
+All the events, including the first condition from \eqref{eq:7.1}, are decreasing in the independent weights. Their joint probability is bounded below by the product of their probabilities. To see this, for decreasing functions $f_1$ and $f_2$ of a single weight $w$ and an independent copy $w'$ we have
+\[
+\Cov(f_1(w),f_2(w))=\frac12\mathbb{E}[(f_1(w)-f_1(w'))(f_2(w)-f_2(w'))]\ge0.
+\]
+The assertion for finitely many weights follows by conditioning on one weight at a time, since the conditional expectations are again decreasing in the remaining weights. We then iterate over the events. We may approximate conditions on infinitely many paths by decreasing finite intersections.
+
+On the intersection of all the events, we add the row scores over the $b_*$ groups for any path remaining in $|x|\le C_1R$. The endpoint corrections between first entrances telescope, and the two segments outside these groups each score at most $C_2RA$. The total score is at most $2C_2RA-b_*A_H+1$. Using $b_*\ge c'T/(RH)$ and $A/A_H\le C(T/H)^{1-\eta}$ from \eqref{eq:5.4}, we have
+\[
+b_*A_H/A\ge cR^{-1}(T/H)^\eta.
+\]
+Since $T/H\ge(C_3R)^M$, for $M$ and then $C_3$ sufficiently large the right side exceeds $(2C_2+1)R+1/A$. This proves \eqref{eq:7.8}.
+
+\emph{An estimate using a fixed number of layers.} We first prove a bound on the density which may grow with $T$. Fix a block of $k$ consecutive counted layers and condition on all the other weights. For each fixed path segment on the block, the sum of its $k$ arrival weights has a density bounded by $\|f_0\|_{k/(k-1)}^k$, where $f_0$ denotes the density in \eqref{eq:B}. This quantity is finite by the choice of $k$ and bounded support.
+
+For completeness, for nonnegative functions $f,g$ and exponents $p,q,r\ge1$ satisfying $1+1/r=1/p+1/q$, we have $\|f*g\|_r\le\|f\|_p\|g\|_q$. Indeed, for $r<\infty$ we write the integrand $f(u)g(y-u)$ as
+\[
+(f^pg^q)^{1/r}f^{1-p/r}g^{1-q/r}.
+\]
+Applying H\"older's inequality with reciprocal exponents $1/r$, $1/p-1/r$ and $1/q-1/r$ and integrating the $r$th power in $y$ proves the bound. The case $r=\infty$ follows from H\"older's inequality. For the convolution of $j$ copies of $f_0$ the reciprocal exponent is $1-j/k$, which vanishes for $j=k$.
+
+The best contributions to the score before and after each segment are fixed under our conditioning. We discard infeasible segments. Since there are at most $C(T+RW+1)$ possible starting stations and two choices at each step, there are at most $C2^k(T+RW+1)$ segments. A finite $V$ must equal the score of one of these segments plus the corresponding fixed contributions. By a union bound, we obtain
+\[
+\mathbb{P}(V\in E\mid\text{layers off the block})\le C(T+RW+1)|E|.
+\]
+Here and below the constant may depend on $k$. The same argument applies when we restrict paths to a deterministic tube and condition on its exterior. All remaining segments use only the unexposed weights of the tube on this block. For $Y$ we replace $E$ in the bound by $m+AE$, introducing a factor of $A$. Since $A,W\le CT$, this proves the upper bound on the density whenever $T$ is bounded by a fixed polynomial in $R$.
+
+\emph{The uniform upper bound.} It remains to prove the upper bound on the density for large $T$. We may now assume that $T\ge CR^P$ for as large a fixed power and constant as needed. All pairs communicate. Let $G_0(y)\coloneqq\mathbb{P}(Y\le y)$ and $y^-\coloneqq\max\{-y,0\}$. Since $V$ is the maximum of finitely many affine functions with nonnegative weight coefficients, Lemma~\ref{thm:3.2} implies that $G_0$ is log-concave.
+
+For $y^-\le T^\gamma$ with $\gamma>0$ sufficiently small, \eqref{eq:7.8} applies with $R$ replaced by $R+1+y^-$. The event there implies that $V\le m-(R+1+y^-)A$, and in particular $Y\le y-1$. For almost every such $y$, the derivative of $\log G_0$ is at most the slope of the secant from $y-1$ to $y$. Hence
+\[
+\frac{G_0'(y)}{G_0(y)}\le\log G_0(y)-\log G_0(y-1)\le C(R+1+y^-)^P.
+\]
+For any fixed pair of stations attaining $m$, denoted by $(i_0,j_0)$, we have $Y\ge K_{s,t}(i_0,j_0)/A$. By the bound for a prescribed pair in Proposition~\ref{thm:7.1}, we find
+\[
+G_0(y)\le C\exp[-c(y^-/R^P)^\theta].
+\]
+Multiplying these estimates and taking the supremum over $y^-\ge0$ bounds the density in the indicated range by a polynomial in $R$.
+
+For $Y<-T^\gamma$ we consider the path from $i_0$ to $j_0$ formed by concatenating geodesics through the station nearest $x=0$ at the middle cut. At least one of the two scores is less than $-AT^\gamma/2$. Each half has length at least $T/(3R)$ and at least $k$. By increasing the power in the lower bound on $T$, Proposition~\ref{thm:7.1} with radius $3R$ implies that the probability of this event on either specified half is at most $C\exp(-cT^{\theta'})$ for some $\theta'>0$. We condition on that half and apply the preceding $k$-layer estimate in the other half. For $E\subset(-\infty,-T^\gamma)$, summing the two bounds gives
+\[
+\mathbb{P}(Y\in E)\le CA(T+RW+1)\exp(-cT^{\theta'})|E|.
+\]
+The coefficient of $|E|$ is bounded uniformly in $T$. This completes the upper bound.
+
+\emph{The lower bound on a fixed interval.} We prove that the density is bounded below by $c_{R,D}$ almost everywhere on $[-D,D]$. Fix $R,D$. Let $z\coloneqq j_0-i_0$ and $r\coloneqq t-s-z+1$ be the displacement and row height for our pair attaining $m$. As in the proof of Proposition~\ref{thm:7.1}, $r\asymp_RT$. By \eqref{eq:3.4}, \eqref{eq:6.25} at $2T$, and \eqref{eq:5.4}, we have
+\[
+r\psi_p(z/r)\le a_r(z)\le C_RA_r.
+\]
+We may apply \eqref{eq:6.14} with the record height and the number of rows both equal to $r$, and the first parameter equal to $C_R$ enlarged to be at least one. We take the score threshold in units of $A_r$ large enough to exceed $(DA+1+|b|)/A_r$, which is bounded at fixed $R,D$. Accounting for the change from row to arrival score, we find that $1-G_0(D)\ge c>0$.
+
+Since $Y$ is at most the largest normalized kernel entry in the windows, \eqref{eq:7.1} implies that $G_0(L)\ge1-c/2$ for some fixed large $L>D$. Further, $G_0(-D)\ge c'>0$ by \eqref{eq:7.8} at radius $R+D$. Comparing the derivative of $\log G_0$ with the slope of the secant from $y$ to $L$, for almost every $y\in[-D,D]$ we obtain
+\[
+G_0'(y)\ge G_0(y)\,\frac{\log G_0(L)-\log G_0(y)}{L-y}\ge\frac{c'}{L+D}\log\left(\frac{1-c/2}{1-c}\right)>0.
+\]
+
+\emph{Conditioning on the value of the maximum.} We prove \eqref{eq:7.6}. Let $G$ be as in the statement. For $l\in\mathbb{Z}$, we define $Y_l$ in the same way as $Y$, with the additional restriction that at the middle cut the path visits a station with $l\le x<l+1$. We keep the original centering by $m$. When we condition on the half on which $G$ depends, the best scores in this half, including the prices at its outer cut, become fixed prices at the middle cut for the other half. We omit unreachable stations. If the list is empty, then $Y_l=-\infty$. Otherwise we may apply the upper density bound on the other half, with reference height $T$ and radius $C_R(1+|l|)$. The other half has at least $k$ layers, and the upper bound has no further size requirement. Its centering differs from $m$ by a fixed quantity given the first half of the calculation. Translating $E$ accordingly, we obtain
+\[
+\mathbb{P}(G,\ Y_l\in E)\le C_R(1+|l|)^P\mathbb{P}(G)|E|.
+\]
+
+To sum this estimate over $l$, we note that if $|l|$ is sufficiently large and $Y_l\in E$, the inequality in \eqref{eq:7.1} must fail on at least one half with deterministic multiplier $c_1|l|$ for small enough $c_1>0$. Indeed, both segments have an outer endpoint in $|x|\le R$ and diameter at least $|l|-1-R$. If both upper bounds held, their sum in units of $A$ would be less than $-D$, and the prices contribute at most $m$. Each of these failure events uses only the weights on the corresponding half and has probability at most $C\exp(-c|l|^\theta)$. Using each event in place of $G$ in the last display, we obtain
+\[
+\mathbb{P}(Y_l\in E)\le C(1+|l|)^P\exp(-c|l|^\theta)|E|,
+\]
+where we have increased $C$ for bounded $l$. Taking the geometric mean of the last two estimates, summing over $l$, and using that a finite $Y$ equals some $Y_l$, we find
+\[
+\mathbb{P}(G,\ Y\in E)\le C_{R,D}\mathbb{P}(G)^{1/2}|E|.
+\]
+Dividing by the lower bound $c_{R,D}|E|$ for $\mathbb{P}(Y\in E)$ proves \eqref{eq:7.6}.
+
+\emph{The oscillation under the conditional law.} We prove \eqref{eq:7.7}. Equation \eqref{eq:7.6} implies that we may impose any fixed finite number of conditions on individual halves with total conditional failure probability at most $\varepsilon$ if their original failure probabilities are sufficiently small. We first require the absolute bounds of \eqref{eq:7.2} for the connections in the two halves through the station nearest $x=0$ at the middle cut. This gives a common lower bound $-CA$ for the full kernel between the windows. We next require \eqref{eq:7.1} separately on each half with fixed large multipliers. The diameter term and the lower bound imply that every maximizing middle station for every pair lies in a fixed bounded window. We may now require the spatial estimates of \eqref{eq:7.2} on each half for this enlarged window. All these conditions concern only the respective halves, and the choices of the multipliers precede the choice of $\nu$.
+
+For two pairs of endpoints we test the second pair at a maximizing middle station of the first pair. By the two spatial estimates in the halves and then the same argument with the pairs interchanged, the oscillation of $K_{s,t}/A$ is at most $C(4\nu)^\theta$. Since $Y$ is bounded above by the largest entry of this normalized kernel and below by the entry at $(i_0,j_0)$, taking $\nu$ sufficiently small proves \eqref{eq:7.7}.
+\end{proof}
+
+\subsection{A conditional density bound in a tube}\label{sec:7.4}
+
+\begin{corollary}\label{thm:7.3}
+Fix $D_2>\delta>0$. Let $V_{\mathrm{loc}}$ denote the maximum defining $V$ with the paths restricted to $|x|\le D_2$. We condition on the weights exterior to the counted sites of this tube, and allow the lists and prices to be specified by this exterior. For fixed $R$, sufficiently large $T$ and any Borel set $E\subset\mathbb{R}$,
+\begin{equation}\label{eq:7.9}
+\mathbb{P}\bigl\{V_{\mathrm{loc}}\in E\text{ and some optimizer stays in }|x|\le D_2-\delta\bigm|\text{exterior}\bigr\}\le C|E|/A.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Our goal is to replace the restricted kernel on part of the interval by a full kernel, to which we can apply Lemma~\ref{thm:7.2}. The error from an unsuccessful replacement must also be proportional to $|E|$.
+
+We use consecutive blocks of counted layers starting immediately after $s$, with lengths
+\[
+h_i\coloneqq\lfloor2^{-i}(t-s)\rfloor\quad\text{for}\quad1\le i\le J,\quad\text{where}\quad J\coloneqq\lfloor(\log_2T)/2\rfloor.
+\]
+The sum of these lengths is at most $t-s$ and their minimum tends to infinity. In each block we retain the tube weights and sample independent weights of the original law outside the tube. We call a block successful if for all pairs of stations in $|x|\le D_2-\delta$ on its two cuts, the kernel in this extended array agrees with the kernel restricted to the tube. Given the exterior, the extended arrays on the blocks are independent and have their original product laws.
+
+We claim that for each fixed $l>0$ there exists $C_l$ such that the probability that block $i$ fails is at most $C_l2^{-li}$. For this estimate we extend the array on the block to a full i.i.d.\ array. We consider the two stationary paths traced backwards from the output stations nearest $x=\pm(D_2-\delta/2)$. We require each path to stay in the open strip between the corresponding boundaries of $|x|\le D_2-\delta$ and $|x|\le D_2$. The distance available on either side is at least $\delta W/2-1$ in stations. By \eqref{eq:6.20}, $w_{h_i}/W\le C2^{-\kappa i}$. Using \eqref{eq:6.6} at height $h_i$ we find that the probability that either path leaves its strip is at most $C\exp(-c2^{\kappa\theta i})\le C_l2^{-li}$ for some $\theta>0$. A geodesic between the inner windows that leaves the tube must meet one of these paths twice and differ from it in between. Both paths are geodesics between the meetings, which contradicts uniqueness. This proves the claim. We use the stationary extension only to bound the failure probability, and the event defining a successful block depends only on that block.
+
+On the event on the left side of \eqref{eq:7.9}, restricting the stations at both cuts of any block to the inner windows preserves $V_{\mathrm{loc}}$. If block $i$ succeeds, we may also replace the kernel on this block by the full extended kernel. Conditional on everything outside block $i$, the optimal contributions before and after it determine the prices in this new maximum. As before we may omit infeasible sites.
+
+On the event of first success at $i$ we bound the probability that the new maximum belongs to $E$, dropping the condition that block $i$ succeeds. Since $h_i\ge c_R2^{-i}T$ for large $T$, we use Lemma~\ref{thm:7.2} with reference height $T$ and radius $C2^i$. After rescaling the target set by $1/A$, the conditional bound is $C2^{Pi}|E|/A$. For $i>1$ we can retain the failure of block $i-1$ under this conditioning, which gives an additional factor of $C_l2^{-l(i-1)}$ on integration. If no block succeeds we retain only the last failure and use the $k$-layer bound from the proof of Lemma~\ref{thm:7.2} in the first block for the restricted maximum itself. For large $T$ the two blocks are distinct. The resulting bound is $CTC_l2^{-lJ}|E|$. Summing over $i$ with $l>P+6$ and using $A\le CT$ proves \eqref{eq:7.9}.
+\end{proof}
+
+\subsection{Counting disjoint paths and additive rectangles}\label{sec:7.5}
+By translation we may take the interval to be $[0,T]$. Fix $B\ge1$.
+
+\begin{lemma}\label{thm:7.4}
+Each of the following three random integers is bounded by a random variable $X$ with the tail bound in Proposition~\ref{thm:7.1}, uniformly over the records under consideration.
+\begin{enumerate}[label=(\roman*)]
+\item The largest number of vertex-disjoint paths across the interval with both endpoints in $|x|\le B$ and each with $e\ge-B$.
+\item The largest number of vertex-disjoint geodesics across the interval with both endpoints in $|x|\le B$.
+\item The number of distinct time-zero ancestors on stationary backward paths from sites of $|x|\le B$ at time $T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We reduce each of the three bounds to counting paths with a high score on a shorter interval of layers.
+
+\emph{The scores and locations of the paths.} For each of the three counts, we can select a collection of that many vertex-disjoint paths staying in $|x|\le X$, each with score at least $-XA$ and with score at most $XA$ on every segment. In (i) and (ii) this follows from Proposition~\ref{thm:7.1}. We can apply \eqref{eq:7.1} to the segments with their endpoints in the resulting random window, since the bound holds simultaneously for all segments. In (iii) we select one path for each distinct ancestor. Two paths that meet have the same ancestor, and the selected paths lie between the paths from the two extreme output sites. For $z\ge1$, except with probability at most $C\exp(-cz^\theta)$, the latter two paths stay in $|x|\le C_Bz$ by \eqref{eq:6.6}, and \eqref{eq:7.5} holds in this window with $p'=p$, with $U=T$ and with multiplier at most $z$. Since the score of a segment of any of these paths is the corresponding centered stationary increment, we have a bound in absolute value by $A$ times a polynomial in $z$. This proves the assertion after decreasing the tail exponent. For bounded $T$ the required bounds also follow from the path lengths and the number of possible outputs.
+
+\emph{Paths with a high score on a shorter interval.} We now prove the tail estimate for all three counts. We first consider an interval of $W+1$ consecutive output stations on layer $T$, with no restriction on the starting station on layer zero. We claim that with probability at least $c>0$ every path to this interval has score below $-A$, uniformly for large records. We center the moving coordinate at the interval. By \eqref{eq:7.1} with the ending coordinate and a fixed large multiplier, we can exclude paths starting outside $|x|\le R$ for some fixed large $R\ge2$. For all the other paths we impose the event in \eqref{eq:7.8} at this radius. Both events are decreasing and each has probability bounded below. The claim follows by positive association, as in the proof of \eqref{eq:7.8}.
+
+The event that there exists a path of score above $-A$ to this output interval is increasing. Each such path certifies the event by its counted vertices. Equality with $-A$ for any fixed path has probability zero by absolute continuity. Lemma~\ref{thm:3.4} implies that the probability of $k$ vertex-disjoint paths of score at least $-A$ to the interval is at most $(1-c)^k$.
+
+Suppose that one of the three counts is at least $k$ for large $k$. By the number of possible outputs, $T\ge c_Bk$. Fix $\delta>0$ with $\delta P_0<1/10$, where $P_0$ is the exponent in \eqref{eq:6.24}. We use this estimate with $L=k^\delta$ to find a smaller record $H$. Let $M\coloneqq\lfloor T/H\rfloor$, let $u\coloneqq w_H$ and let $F\coloneqq A_H$. Here $F$ denotes the unit of score at height $H$. By \eqref{eq:6.24}, $H\to\infty$ uniformly as $k\to\infty$, and by \eqref{eq:5.4} we have
+\[
+k^\delta/2\le M\le Ck^{1/10} \quad\text{and}\quad W/u\le CM \quad\text{and}\quad A/F\le CM^{1-\eta}.
+\]
+Fix $0<\gamma<\min(\delta\eta/2,1/20)$. Except on an event of probability at most $C\exp(-ck^{\theta'})$ for some $\theta'>0$, we have $X\le k^\gamma$ in the first part of the proof.
+
+We divide the first $MH$ steps into $M$ intervals of length $H$. If one of the selected paths scores below $-F$ on every interval, its score on $[0,T]$ is at most $-MF+k^\gamma A$, where the last term bounds the score on the remaining segment. Since $MF/A\ge cM^\eta>2k^\gamma$ for large $k$, this contradicts the lower bound $-k^\gamma A$. We conclude that each path has an interval on which its score is at least $-F$. At the $M$ ending cuts we can cover the relevant stations by at most
+\[
+CM(1+k^\gamma W/u)\le Ck^\gamma M^2
+\]
+intervals of $u+1$ consecutive stations in total. For each of $k$ selected paths we record one interval of time on which it scores at least $-F$ and one interval of stations containing its output there. Since $Ck^\gamma M^2<\sqrt{k}$ for large $k$, at least $\sqrt{k}$ disjoint paths have the same two intervals. Applying the preceding bound at record $H$ and summing over the intervals, we find that the remaining probability is at most $Ck^\gamma M^2(1-c)^{\lfloor\sqrt{k}\rfloor}$. This proves the desired tail estimate for all three counts.
+\end{proof}
+
+\emph{The time until two stationary paths meet.} For two sites $k$ stations apart on one layer, let $\tau_k$ denote the number of steps until the corresponding stationary paths first meet when traced backwards. We use the value $+\infty$ if they never meet. Then
+\begin{equation}\label{eq:7.10}
+\mathbb{P}(\tau_k>T)\le Ck/W \quad\text{and}\quad \mathbb{P}(\tau_k\le T)\le C\exp[-c(k/W)^\theta].
+\end{equation}
+Indeed, by stationarity the expected number of changes in the ancestor at layer zero as we move through $W+1$ consecutive sites at layer $T$ is $W\mathbb{P}(\tau_1>T)$. Since the ancestors are ordered, the number of changes is bounded by (iii) in Lemma~\ref{thm:7.4} at a fixed radius. Taking expectations and summing over $k$ successive pairs proves the first bound. For a meeting by time $T$, one path must deviate by at least $k/2$ stations from its characteristic. The second bound follows from \eqref{eq:6.6}.
+
+For any $D>0$ and sufficiently large $K$ we have
+\begin{equation}\label{eq:7.11}
+\sup_{n\le k\le n^2}\mathbb{P}(\tau_k>n^K)\le C_Dn^{-D}.
+\end{equation}
+For large $n$ we use \eqref{eq:6.19} to find a dyadic record $T$ between $n^{3(D+3)}$ and $n^{6(D+3)}$. Taking $K\ge6(D+3)$ and using $W\ge c\sqrt{T}$ by \eqref{eq:4.1}, the first bound of \eqref{eq:7.10} is at most $Cn^{2-3(D+3)/2}$ in the indicated range.
+
+\emph{Additivity on a rectangle of stations.}
+
+\begin{definition}
+For nonempty intervals of stations $I,J$ at the two cuts, we say that the kernel $K_{0,T}$ is additive on $I\times J$ if there exist real functions $a$ on $I$ and $b$ on $J$ such that $K_{0,T}(i,j)=a(i)+b(j)$ for all $(i,j)\in I\times J$.
+\end{definition}
+
+Suppose that both intervals are in $|x|\le B$, and let $m\coloneqq\max(\#I,\#J)$. For all sufficiently large records we have
+\begin{equation}\label{eq:7.12}
+\mathbb{P}\{K_{0,T}\text{ cannot be written }a(i)+b(j)\text{ on }I\times J\}\le C_Bm/W.
+\end{equation}
+To see this, we write $K\coloneqq K_{0,T}$. All pairs communicate even if we enlarge $B$ by two. For $i<i'$ and $j<j'$, the paths from $i'$ to $j$ and from $i$ to $j'$ must meet. Exchanging the parts after a meeting, we obtain
+\begin{equation}\label{eq:7.13}
+K(i,j)+K(i',j')\ge K(i',j)+K(i,j') \qquad\text{for } i<i' \text{ and } j<j'.
+\end{equation}
+The difference of the two sides is additive under either horizontal or vertical subdivision of the rectangle $[i,i']\times[j,j']$. If all the differences on $I\times J$ vanish, then for any fixed $(i_0,j_0)$ in this product we have $K(i,j)=K(i,j_0)+K(i_0,j)-K(i_0,j_0)$, which implies additivity.
+
+We translate both intervals by $0,m,\dots,\lfloor W/m\rfloor m$. For each translate on which additivity fails, we select a rectangle with strict inequality in \eqref{eq:7.13} and a geodesic from $i$ to $j$ for its lower indices. For any two such translates the rectangle with opposite corners at the two chosen pairs contains the earlier rectangle, since the translates on each cut are disjoint and ordered. The difference in \eqref{eq:7.13} is strictly positive on this larger rectangle by subdivision. If the two selected geodesics met, exchanging their parts after a meeting would give the opposite inequality there. It follows that all the selected geodesics are disjoint. By translation invariance the expected number selected equals the probability in \eqref{eq:7.12} times $1+\lfloor W/m\rfloor$. It is bounded by the expected value of (ii) at radius $B+2$, proving \eqref{eq:7.12}.
+
+On an additive rectangle, for any prices at the inputs, we have
+\[
+\max_{i\in I}(p_i+K(i,j))=b(j)+\max_{i\in I}(p_i+a(i)).
+\]
+The differences of the output heights depend only on $b$, and if the maximizing input is unique it is the same for all output stations.
+
+\subsection{A strict deficit for prescribed small windows}\label{sec:7.6}
+For the separation estimate we prescribe windows at a collection of cuts and ask whether a path of high score can visit all of them. We first prove a bound on the mean score between two windows. The strict inequality in this bound allows us to sum over possible choices of windows.
+
+\begin{lemma}\label{thm:7.5}
+There exist $a_0\ge1$ and $c>0$ and $\varepsilon_0>0$ such that for every sufficiently large record and any two windows of radii at most $\varepsilon_0W$ in stations on the initial and final cuts, the following holds. We define
+\[
+Y\coloneqq\max\Bigl\{-a_0,\ \max_{i,j\text{ in the windows}}K_{0,T}(i,j)/A\Bigr\}.
+\]
+Then
+\begin{equation}\label{eq:7.14}
+\mathbb{E}Y\le-c \quad\text{and}\quad \mathbb{E}\exp(c|Y|)\le C.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume that at least one pair of stations communicates, since otherwise $Y=-a_0$. We center the moving coordinate at the initial window and first allow radii up to one in this coordinate. The upper tail follows from \eqref{eq:7.3}. Let $D$ denote the distance between the two window centers in the moving coordinate. Each path between them has diameter at least $D-2$. For $D$ sufficiently large, integrating the upper bound in \eqref{eq:7.3} for scores above $-1$ bounds the expectation of the maximum clipped from below at $-1$ by $-1+C\exp(-cD)$. This proves the strict deficit above a fixed distance, uniformly in $a_0\ge1$.
+
+\emph{Two translates of a prescribed pair.} Fix $C_0$ large enough to cover the remaining windows, and consider one pair with displacement $z$ satisfying $|z-vT|\le C_0W$. We denote its kernel divided by $A$ by $U$, and the corresponding quantity for the pair translated by $\lceil LW\rceil$ stations by $U'$. By Proposition~\ref{thm:7.1} the fourth moments are uniformly bounded, using a separate choice of origin for each pair. We claim that for fixed sufficiently large $L$ we have
+\[
+\mathbb{E}(U-U')^2\ge c_0>0.
+\]
+By Lemma~\ref{thm:7.2} with singleton lists and $D=2$, the probabilities of a normalized score above $1$ and below $-1$ are each bounded below. We restrict each kernel to a tube of radius $LW/3$ in stations about the line of speed $v$ through its own initial station. The two restricted values are independent since their tubes are disjoint. By confinement in Proposition~\ref{thm:7.1}, the probability that either score changes under restriction tends to zero uniformly as $L$ increases. In particular, the probability that the first restricted score exceeds $1$ and the second is below $-1$ is bounded below for large $L$. Subtracting the probability of a change under restriction proves the same assertion for $U,U'$, as desired.
+
+\emph{Concatenation and comparison with the stationary field.} We now prove a strictly negative upper bound on $\mathbb{E}U$, uniform over the pairs with $|z-vT|\le C_0W$. We repeat these two pairs on $k$ successive intervals of length $T$, translating by $z$ stations on each successive interval in order that the endpoints agree. Let $U_j,U_j'$ denote the corresponding normalized scores on interval $j$, and define $S_k\coloneqq\sum_{j=1}^k(U_j-U_j')$. The differences are independent centered copies of $U-U'$ since successive intervals have disjoint counted layers. Expanding the second and fourth powers, we have $\mathbb{E}S_k^2\ge c_0k$ and $\mathbb{E}S_k^4\le Ck^2$. By H\"older's inequality,
+\[
+\mathbb{E}|S_k|\ge\frac{(\mathbb{E}S_k^2)^{3/2}}{(\mathbb{E}S_k^4)^{1/2}}\ge c_1\sqrt{k}.
+\]
+We select the path with larger total score among the two concatenated paths. We then attach an interval of length $T$ at each end, using common outer endpoints obtained by extending the untranslated path by displacement $z$ in each direction. For large $T$ both choices of attachments are feasible and, by Proposition~\ref{thm:7.1}, each has expected loss at most $C_L$ in units of $A$. The weights used for the attachments are independent of the choice of path.
+
+Between the fixed outer endpoints the centered passage score is bounded above by the corresponding centered stationary increment, which has mean zero. The maximum of the two normalized totals equals half their sum plus $|S_k|/2$. Comparing with the path we just constructed gives
+\[
+0\ge k\,\mathbb{E}U+\tfrac12\mathbb{E}|S_k|-2C_L\ge k\,\mathbb{E}U+\tfrac12c_1\sqrt{k}-2C_L.
+\]
+Fixing $k$ sufficiently large after $L$, we obtain a strictly negative upper bound on $\mathbb{E}U$, uniform over the indicated pairs. By the fourth moment bound we may clip $U$ below at $-a_0$ for a sufficiently large fixed $a_0$ while retaining a strictly negative upper bound.
+
+Finally, for a product of windows of radii at most $\varepsilon_0$ in moving coordinates, we fix a reference pair in the product. By \eqref{eq:7.2} with its integrable multiplier at fixed radius, the expected oscillation of the kernel divided by $A$ over the product is at most $C\varepsilon_0^\theta$. Clipping is $1$-Lipschitz. Taking $\varepsilon_0$ sufficiently small proves the first bound in \eqref{eq:7.14}. The bounded negative part and the upper tail already proved imply the second.
+\end{proof}
+
+\subsection{Separation of paths}\label{sec:7.7}
+
+\begin{definition}
+We call a path $\pi$ from $(i,0)$ to $(j,T)$ \emph{$\varepsilon$-optimal} if
+\[
+R(\pi)\ge K_{0,T}(i,j)-\varepsilon A.
+\]
+For two paths we define their signed difference at a cut as the difference of their moving coordinates, taken in a fixed order. We say that the paths are $\delta$-close if the absolute value of this difference is at most $\delta$ at every layer.
+\end{definition}
+
+When we state that a probability tends to zero as $T\to\infty$ and one or more positive tolerances decrease to zero, we take the limits jointly, uniformly for the given record parameters. We first bound the number of times that two nearly optimal paths can alternate in order at well-separated cuts. We use this estimate to approximate all nearly optimal paths in one array at a given finite collection of times.
+
+\emph{Alternation at prescribed cuts.}
+
+\begin{lemma}\label{thm:7.6}
+Fix $B\ge1$ and $b_*>0$. Let a deterministic list of cuts in $[0,T]$ have consecutive spacings at least $b_*T$. Let $\theta$ be a spatial exponent in \eqref{eq:7.2}, and let $p_*>2/\theta$ be an integer. Fix $r>0$. The probability that there exist two $\varepsilon$-optimal paths in the same array with endpoints in $|x|\le B$ whose signed differences alternate in sign and have modulus at least $r$ at some $p_*+2$ cuts of the list tends to zero as $T\to\infty$ and $\varepsilon\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+We may assume that $0<\varepsilon\le1$. Except on an event of arbitrarily small probability, all $4$-optimal paths with endpoints in $|x|\le B+1$ stay in a fixed window and satisfy
+\[
+\operatorname{diam}x(\pi|_{[u,u+h]})\le C_*(h/T)^\theta
+\]
+for all segments, possibly with a smaller exponent in this display. Here the left side denotes the diameter in the moving coordinate over the indicated layers. Indeed, we require \eqref{eq:7.1} and the absolute bound in \eqref{eq:7.2} with fixed large multipliers. The score on the whole path is bounded below by $-CA$ by $4$-optimality, which by \eqref{eq:7.1} implies confinement. Subtracting the upper bounds on the two complementary segments gives a lower bound $-C'A$ on the indicated segment. Inserting this bound into \eqref{eq:7.1} proves the diameter estimate. The exponent used to select $p_*$ throughout this proof is the spatial exponent of \eqref{eq:7.2}.
+
+\emph{Exchanging segments between meetings.} We now define maxima restricted to tubes and show that, at the outer endpoints of the first path, each of them lies within $2\varepsilon$ of the normalized unrestricted maximum. Fix the $p_*+2$ cuts at which the differences alternate. Immediately after each of the $p_*$ interior cuts we mark an interval of $\lfloor a_*T\rfloor$ steps, where $0<a_*<b_*/4$ is sufficiently small that the last diameter bound is less than $r/100$ on these intervals. At the beginning of each marked interval we approximate the two positions by points of a fixed finite grid in the confinement window to within $r/100$. We use two tubes of radius $r/4$ with these grid points as centers over the interval. We call them the first and second tubes according to the paths. They are disjoint, since the distance between their centers is at least $r-2r/100$. There are boundedly many possible choices of cuts and tubes, independently of $T$ and $\varepsilon$. We may fix one such choice and sum the resulting bounds at the end.
+
+For two outer endpoints on layers $0$ and $T$, let $V_0$ denote the maximum score in units of $A$ with the following restriction on each marked interval. The path starts that interval within $r/50$ of the first center and stays in the first tube. For $1\le i\le p_*$, let $V_i$ denote the analogous value with this requirement changed to the second center and tube on interval $i$ only.
+
+At the outer endpoints of the first path, $V_0$ is within $\varepsilon$ of the normalized unrestricted maximum. We claim that each $V_i$ for $i>0$ is within $2\varepsilon$ of this maximum. The reversal of order at successive cuts implies that the paths meet between them. They stay separated throughout each marked interval, by the bound on the diameter. Hence we can find one meeting in the gap preceding interval $i$ and another in the gap following it, including for the first and last marked intervals. We follow the second path between these two meetings and the first path elsewhere. This satisfies all the restrictions for $V_i$. If the loss relative to the first path exceeded $\varepsilon A$, replacing the segment of the second path between the meetings by that of the first would improve its score by more than $\varepsilon A$. This contradicts $\varepsilon$-optimality of the second path.
+
+\emph{Approximating the outer endpoints.} The endpoints of the first path may depend on the weights in the tubes. We approximate each outer endpoint by a station of a deterministic net contained in $|x|\le B+1$, covering $|x|\le B$ to within $c_{\mathrm{net}}\varepsilon^{1/\theta}$ for a sufficiently small $c_{\mathrm{net}}>0$. If this accuracy is smaller than the lattice spacing, we include all stations in the window. We need at most $C\varepsilon^{-2/\theta}$ pairs.
+
+We require the spatial estimate of \eqref{eq:7.2} with a fixed large multiplier over the full interval and over the two intervals from the outer cuts to the nearest ends of the marked intervals. Each of the latter has length at least $b_*T/2$. We use windows covering all the endpoints in the preceding construction. Since the number of choices of marked intervals is bounded, the additional failure probability can be made arbitrarily small. For each of our candidate paths we keep its positions at the first and last ends of the marked intervals fixed and maximize over the two outer intervals. Moving the outer endpoints to the nearest net pair changes each of these two maxima in units of $A$ by at most $Cc_{\mathrm{net}}^\theta\varepsilon$. The unrestricted maximum changes by at most $C(2c_{\mathrm{net}})^\theta\varepsilon$. For sufficiently small $c_{\mathrm{net}}$ the deficit of any candidate increases by at most $\varepsilon$.
+
+It follows that at a common net pair all the $V_i$ lie within $3\varepsilon$ of the unrestricted maximum, so that $|V_i-V_0|\le3\varepsilon$ for $1\le i\le p_*$. Every maximizer for $V_i$ is now $4$-optimal with endpoints in the enlarged windows. Since it starts interval $i$ within $r/50$ of the second center and moves by less than $r/100$ there, it stays within half the radius of that tube.
+
+\emph{The conditional probability of the score comparisons.} We now bound the probability of the comparisons $|V_i-V_0|\le3\varepsilon$ for $1\le i\le p_*$. For a fixed net pair we condition on all the weights except the counted sites of the second tubes, leaving the initial cut of each marked interval fixed. Then $V_0$ is known. For $i>0$, a path contributing to $V_i$ stays in the first tube on every marked interval other than $i$. The optimal scores before and after interval $i$, with all the corresponding restrictions, determine fixed prices on its two cuts. We omit infeasible prices, and if a list is empty the event under consideration is impossible.
+
+Under this conditioning $AV_i$ is a restricted maximum in the remaining weights of the second tube on interval $i$. We apply Corollary~\ref{thm:7.3} after translating the origin to its center, with outer radius $r/4$, inner radius $r/8$ and target interval $A[V_0-3\varepsilon,V_0+3\varepsilon]$. The conditional probability of the score comparison together with an interior attainment is at most $C\varepsilon$. These events are conditionally independent for the different $i$, since they involve disjoint sets of unexposed weights. We have dropped the conditions on the diameters and spatial increments before taking the conditional probabilities. Summing over the choices of cuts, tubes, and endpoint pairs, we obtain, in addition to the arbitrarily small exceptional probabilities,
+\[
+C\varepsilon^{-2/\theta}(C\varepsilon)^{p_*}.
+\]
+This tends to zero by the choice of $p_*$, which proves the lemma.
+\end{proof}
+
+\emph{Approximation of nearly optimal paths in one array.}
+
+\begin{lemma}\label{thm:7.7}
+Let $B\ge1$ be fixed. In two independent arrays the probability that there exist $\delta$-close paths across $[0,T]$ with endpoints in $|x|\le B$, the first $\varepsilon$-optimal and the second satisfying $e\ge-B$, tends to zero as $T\to\infty$ and $\delta,\varepsilon\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+Fix a large $L$ for the moment. We use \eqref{eq:6.24} at $T$ with this $L$ to select a smaller record $H$, and again let $M\coloneqq\lfloor T/H\rfloor$, let $u\coloneqq w_H$ and let $F\coloneqq A_H$. By \eqref{eq:5.4} we have
+\[
+L-1\le M\le CL^{P_0} \quad\text{and}\quad W/u\le CM \quad\text{and}\quad A/F\le CM^{1-\eta}.
+\]
+By Proposition~\ref{thm:7.1} all our first paths are confined to $|x|\le B'$ except on an event of arbitrarily small probability, for a fixed $B'$ independent of $L$. For each confined first path we record the list of its moving coordinates at the cuts $0,H,\dots,MH$. Let $a\coloneqq c_2/M$, with $c_2>0$ sufficiently small that $2aW\le\varepsilon_0u$, where $\varepsilon_0$ is the constant in \eqref{eq:7.14}.
+
+We claim that with probability tending to one at fixed $L$ these lists have a net in the maximum norm of radius $a$ and size at most
+\[
+C_{B'}M^{2(p_*+1)}.
+\]
+Here $p_*$ is the integer in Lemma~\ref{thm:7.6}. We may use a deterministic ordering for every selection of paths and lists since the number of paths satisfying the endpoint conditions is finite.
+
+\emph{Counting the elements of the net.} We now prove the claim. We take a maximal family of lists at mutual distances at least $a$. This is a net, and covering the confinement window by intervals of length $a/2$ shows that there are at most $S\coloneqq(2+4B'/a)^{M+1}$ selected lists. To improve this bound we use Lemma~\ref{thm:7.6}. At each cut we consider equally spaced thresholds of spacing $a/2$ with a common shift at that cut, retaining those in $[-B'-a,B'+a]$. We may select the shift so that every value of a selected list at this cut is at distance at least $r\coloneqq a/(10S)$ from all thresholds. In fact, in a period of length $a/2$ the forbidden shifts have total length at most $2Sr<a/2$.
+
+There are at most $C_{B'}M^2$ pairs consisting of a cut and a threshold at that cut. To a list we associate the set of pairs at which its value exceeds the threshold. Distinct selected lists give different sets, since at some cut the difference of the two values has modulus at least $a$. By the trace of such a set on a collection of pairs we mean its intersection with that collection.
+
+Except on an event of probability tending to zero, there exists no collection of $p_*+2$ pairs on which the traces include all subsets. Indeed, thresholds at a common cut give nested conditions. If all cuts are different, the two complementary alternating patterns would yield two first paths alternating in order with differences of modulus at least $2r$. Lemma~\ref{thm:7.6} applies to our deterministic cuts since $H/T$ is bounded below at fixed $L$. The shifts can depend on the paths, since the lemma excludes the alternating paths themselves. Also $M$ takes only finitely many values at fixed $L$, and the margin $r$ is bounded below by a fixed positive number.
+
+We recall the counting lemma of Vapnik and Chervonenkis, Sauer, and Shelah \cite{VC71,Sau72,She72}. If a family of subsets of $n$ points fails to realize all traces on every collection of $q+1$ points, its size is at most $\sum_{j=0}^q\binom{n}{j}$. To prove this, we remove one point and count the distinct projections, and then count once more the projections having both extensions. The first family has the same restriction on $n-1$ points. In the second family all traces cannot occur on any $q$ points, since adjoining the removed point would give all traces on $q+1$ points in the original family. Induction using the binomial recursion proves the bound, with at most one set for $q=0$ and the immediate bound $2^n$ for $q\ge n$. Applying this with $q=p_*+1$ and $n\le C_{B'}M^2$ proves the claim.
+
+\emph{The cost of a prescribed list in the second array.} We now bound the probability of a second path with score at least $-BA$ that is $\delta$-close to a first path covered by a fixed list. We condition on the first array and fix any list in the net. If $\delta\le a$, a second path $\delta$-close to a first path covered by this list has each recorded position within $2a$ of the corresponding value on the list. On each of the $M$ intervals of length $H$, we bound the normalized score in units of $F$ from above by the maximum between the two indicated windows, clipped below as in \eqref{eq:7.14}. This estimate applies at record $H$ since $2aW\le\varepsilon_0u$. The random upper bounds are independent since they use disjoint counted layers. For each such bound $Y$, we have
+\[
+\mathbb{E}e^{tY}\le1-c_3
+\]
+for some fixed $t,c_3>0$. In fact, the coefficient of $t$ is at most $-c$ by \eqref{eq:7.14}, and the remainder is bounded by $t^2\mathbb{E}[Y^2e^{t|Y|}]/2=O(t^2)$ uniformly for small $t$ by the same estimate.
+
+For the remaining interval of length less than $H$ we use the supremum of the normalized scores from the last window, or zero if the interval is empty. This bound is independent of the preceding ones since we restrict the supremum to the remaining layers only. It has bounded exponential moment by \eqref{eq:7.3} at height $H$ centered at the last window, decreasing $t$ if needed. By the exponential Markov inequality, the probability that there exists a second path for this list with score at least $-BA$ is bounded by
+\[
+C\exp(tBA/F)(1-c_3)^M\le C\exp(C_BM^{1-\eta}-c_3M).
+\]
+We sum over the net. First we let $T\to\infty$ and $\varepsilon,\delta\downarrow0$ at fixed $L$, and then let $L\to\infty$. Since $M\ge L-1$, the last bound times the polynomial size of the net tends to zero. The initial probability of a failure of confinement was arbitrary.
+\end{proof}
+
+\emph{Separation assuming a lower bound on both scores.}
+
+\begin{lemma}\label{thm:7.8}
+Fix $B\ge1$. For two independent arrays the probability of $\delta$-close paths across $[0,T]$ with endpoints in $|x|\le B$ and both scores satisfying $e\ge-B$ tends to zero as $T\to\infty$ and $\delta\downarrow0$. The same assertion holds for two vertex-disjoint paths in a single array.
+\end{lemma}
+
+\begin{proof}
+We first work with independent arrays. We use the notation $L,H,M,u,F$ of the proof of Lemma~\ref{thm:7.7}. We apply Lemma~\ref{thm:7.7} on intervals of length $H$. To do so we must control the locations of both paths on the cuts and show that on many intervals their scores are nearly optimal.
+
+\emph{The variation of the recorded positions.} For a first path $\pi$ let
+\[
+b_i\coloneqq\lfloor Wx(\pi(iH),iH)/u\rfloor \qquad\text{for } 0\le i\le M.
+\]
+We claim that there exists a fixed $D_B$ such that except on an event of probability at most $C_Be^{-cM}$, every such path satisfies $\sum_{i<M}|b_{i+1}-b_i|\le D_BM$. For each $i<M$ and each possible integer $b_i$, we apply \eqref{eq:7.3} at height $H$ to paths starting with $Wx/u\in[b_i,b_i+1)$. We denote by $Y_{i,b_i}$ the positive part of the supremum of the score in units of $F$ plus $c$ times the diameter in units of $u$, increased by $c$ to account for rounding. The score on this interval divided by $F$ is then bounded by
+\[
+Y_{i,b_i}-c|b_{i+1}-b_i|.
+\]
+We use the same upper bound without the displacement term for the remaining segment, denoting it by $Y_{M,b_M}$, with value zero if the segment is empty. For any prescribed list these bounds use independent counted layers for distinct $i$ and satisfy $\mathbb{E}e^{tY_{i,b_i}}\le C$ for some fixed small $t>0$.
+
+There are at most $C_BM$ initial indices, since $W/u\le CM$. For a prescribed list of variation greater than $DM$ we apply the exponential Markov inequality to the required score $-BA$ in the preceding bound. We use half of the term $-tc\sum_{i<M}|b_{i+1}-b_i|$ to bound the contribution of the variation by $-tcDM/2$ in the exponent and sum the other half over the possible jumps. Since $A/F\le CM^{1-\eta}$, the resulting bound after summing over the lists is
+\[
+C_BM\exp(C_BM-tcDM/2)\Bigl(\sum_{j\in\mathbb{Z}}e^{-tc|j|/2}\Bigr)^M.
+\]
+Taking $D=D_B$ sufficiently large proves the claim. For variation at most $D_BM$ the product of the same jump weights is at least $\exp(-tcD_BM/2)$. Dividing their total sum by this lower bound shows that the number of possible lists is at most $\exp(C_B'M)$.
+
+\emph{Near optimality on the shorter intervals.} We now prove the assertion for independent arrays. Fix a list of variation at most $D_BM$. At most $M/8$ jumps have modulus greater than $8D_B$. On any remaining interval, if $\delta W\le u$, both paths have their endpoints within a window of fixed radius in units of $u$ about the moving line of the prescribed initial index $b_i$. For example, radius $8D_B+3$ suffices by the definition of the indices and the distance between the paths.
+
+Fix $p_{\mathrm{err}}>0$ sufficiently small that $2e^{C_B'}\sqrt{p_{\mathrm{err}}}<1$. There exist $\varepsilon_1,\delta_1\in(0,1)$ such that for any such interval the probability of two paths with the given endpoint constraints in the two arrays, $\delta_1$-close in units of $u$ and each $\varepsilon_1$-optimal in units of $F$, is at most $p_{\mathrm{err}}$ for sufficiently large $H$. Indeed, by Proposition~\ref{thm:7.1} at $H$, with failure probability at most $p_{\mathrm{err}}/2$ we may bound the second kernel below throughout the window by $-CF$ for a fixed $C$. The second path then scores at least $-(C+1)F$. We apply Lemma~\ref{thm:7.7} with the window and score parameter enlarged to cover both $8D_B+3$ and $C+1$, and take $\varepsilon_1,\delta_1$ sufficiently small for a bound $p_{\mathrm{err}}/2$. The two choices are independent of $L$ since the record parameters at $H$ are uniform.
+
+For either path, replacing all its segments on the $M$ intervals by maximizers between their endpoints improves its score by the sum of the individual deficits. This sum is at most the difference between the full maximum and the actual score. By \eqref{eq:7.1} and $e\ge-B$, except with arbitrarily small probability, the latter difference is at most $C_*A$ simultaneously for both paths, for a sufficiently large fixed $C_*$. Since $A/F\le CM^{1-\eta}$, we may fix $L$ sufficiently large after $C_*$ and $\varepsilon_1$ that
+\[
+2C_*A/(\varepsilon_1F)\le M/8.
+\]
+At most $M/8$ intervals can then fail the near optimality condition for either path. We next take $\delta W\le\delta_1u$, which is possible uniformly for fixed $L$. Accounting also for the large jumps, we find that on at least $M/2$ intervals of some admissible list there must exist a pair of paths as in the preceding paragraph. For each fixed list the corresponding events depend on disjoint counted layers. Summing over the subsets of intervals and the lists, we obtain the bound
+\[
+\exp(C_B'M)2^Mp_{\mathrm{err}}^{M/2}.
+\]
+As in the proof of Lemma~\ref{thm:7.7}, we first let $T\to\infty$ and $\delta\downarrow0$ at fixed $L$, then let $L\to\infty$. The last bound tends to zero by our choice of $p_{\mathrm{err}}$, and the exceptional probability in the choice of $C_*$ can be made arbitrarily small.
+
+\emph{Returning to one array.} We now prove the assertion for two vertex-disjoint paths in a single array. We use the inequality for a union of disjoint occurrences in Lemma~\ref{thm:3.4}. We index the union by the finite collection of pairs of deterministic $\delta$-close paths in the given endpoint windows. For each pair we take as the two increasing events the conditions that the respective scores exceed $-BA$. Equality has probability zero, and vertex-disjoint paths have disjoint sets of counted vertices certifying the two events. The probability on the right side of the inequality of Lemma~\ref{thm:3.4} is precisely the probability in the two independent arrays that we have just bounded.
+\end{proof}
+
+\emph{A deterministic choice of tubes.}
+
+\begin{corollary}\label{thm:7.9}
+Fix $B\ge1$ and a positive error probability. There exist an integer $m$ and a number $r>0$ with the following property for all sufficiently large records. There exists a deterministic list of boundedly many pairs of disjoint tubes of the form $|x-z|\le r$ in $|x|\le B+2$, each pair on an interval between successive cuts $\lfloor iT/m\rfloor$ for $0\le i\le m$. Except with the prescribed error probability, every two vertex-disjoint geodesics across $[0,T]$ staying in $|x|\le B$ lie within half the radii of one listed pair throughout its indicated interval.
+\end{corollary}
+
+\begin{proof}
+We first use Proposition~\ref{thm:7.1} to bound all the endpoint kernel scores below by $-C_BA$ for a sufficiently large fixed $C_B$, with an arbitrarily small probability of failure. Lemma~\ref{thm:7.8} with bound $\max\{B,C_B\}$ implies that for some fixed $\delta\in(0,1)$, except with another arbitrarily small probability, every such pair is separated by more than $\delta$ at some layer. By the estimate on the diameter in the proof of Lemma~\ref{thm:7.6}, we can take $m$ large enough that the oscillation of all these geodesics is less than $\delta/100$ on each of the $m$ intervals with the remaining allowed error. We take $r=\delta/8$ and list all disjoint pairs of tubes in the given window with centers on a grid of spacing $\delta/100$ on each interval. On an interval containing a layer with separation above $\delta$, the grid points nearest the two positions on that layer give the required pair.
+\end{proof}

@@ -1,0 +1,61 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Strong KPZ universality for last-passage percolation},pdfauthor={Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang}}
+
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title{Strong KPZ universality for last-passage percolation}
+\author{Ahmed Bou-Rabee}
+\author{Zongrui Yang}
+\author{Lingfu Zhang}
+
+\begin{abstract}
+We prove that the passage values of planar last-passage percolation with independent, identically distributed vertex weights converge to the directed landscape under the KPZ scaling, jointly in all starting and ending points. In particular, the diagonal passage value has GUE Tracy--Widom fluctuations. We assume that the weights have bounded interval support, a log-concave distribution function and a density in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are included. The curvature of the shape function and the variance per unit length of the Busemann function determine the scaling constants. We also prove that the shape function on the unit simplex has a locally H\"older continuous, strictly negative second derivative in the interior.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/sec01}
+\input{sections/sec02}
+\input{sections/sec03}
+\input{sections/sec04}
+\input{sections/sec05}
+\input{sections/sec06}
+\input{sections/sec07}
+\input{sections/sec08}
+\input{sections/sec09}
+\input{sections/sec10}
+\input{sections/sec11}
+\input{sections/sec12}
+\input{sections/sec13}
+\input{sections/sec14}
+
+\input{bibliography}
+
+\end{document}

@@ -1,0 +1,407 @@
+\section{The variance of the stationary profile and the growth of the scales}\label{sec:5}
+
+We first prove a lower bound on the variance of a stationary increment. By \eqref{eq:4.7}, if the mean $d$ of $J_i$ is bounded away from zero, then we have $V(k)\ge ck$. We need a lower bound that is uniform in a neighborhood of zero. To this end, we estimate the second term on the right side of \eqref{eq:4.7}. We then use the bound on $V(k)$ to study the growth of $A_m$ as a function of $m$ and $w_m$.
+
+Throughout this section we take the label $p$ in a fixed compact subinterval of $(m_0,\infty)$. When varying $p$ or reflecting a label, we use a larger compact subinterval containing the new labels. All the estimates are uniform on the indicated intervals. We write $A_m(p)$ and $w_m[V](p)$ when we wish to indicate the dependence on the label. We recall two estimates that we use in several of the proofs below. For any $y\in\mathbb{Z}_{\ge0}$, we have
+\[
+\mathbb{E}|R_0^m(y)|\le a_m(y)+d_m \quad\text{and}\quad A_m\le 3\,\mathbb{E}|R_0^m(y)|.
+\]
+Indeed, \eqref{eq:3.4} gives $2\mathbb{E}(R_0^m(y))^+\le 2\mathbb{E}(U_0^m)^+\le d_m$. This proves the first inequality since $\mathbb{E}R_0^m(y)=-a_m(y)$. For the second, we use that $e_m\le a_m(y)$ and $d_m\le 2\mathbb{E}(U_0^m)^-\le 2\mathbb{E}(R_0^m(y))^-$.
+
+\subsection{A lower bound for the two-site measure}\label{sec:5.1}
+For $k\ge1$, we denote the mass of $D_{0k}$ by $q_k$. We continue to denote the vertical coefficient of the supporting plane by $q(p)$. In this subsection we show that
+\begin{equation}\label{eq:5.1}
+q_k=D_{0k}(1)\ge c\log^{-18}(2+k)\qquad\text{for } k\ge1,
+\end{equation}
+and
+\begin{equation}\label{eq:5.2}
+c\sqrt{w_m}\,\log^{-27}(2+m)\le A_m\le C\sqrt{w_m}\qquad\text{for } m\ge1.
+\end{equation}
+The power of the logarithm in \eqref{eq:5.2} plays no role in our applications in this section.
+
+Fix $k$, and for $s\ge0$ and $x\in\mathbb{Z}$, let $D_{0k}^{s,x}$ denote the $(s,x)$ summand in \eqref{eq:4.6} for $i=0$ and $j=k$, and with $T=1$. We recall that $P_{sx}(\alpha,\beta)$ in \eqref{eq:4.9} denotes the probability that the ancestors of $0,k$ in layer $-s$ are $x,x+1$, respectively, when in \eqref{eq:4.5} we add $\alpha,\beta$ to two independent weights. For a positive integer $R$ and a constant $c_0>0$, we define
+\[
+a\coloneqq F^{-1}(e^{-R}) \quad\text{and}\quad \theta\coloneqq c_0R^{-9} \quad\text{and}\quad B\coloneqq\theta/8.
+\]
+Here $B$ denotes the size of the interval of integration for each of the two additions. We claim that for $c_0$ sufficiently small and $R$ sufficiently large, uniformly in $k,s,x$ we have
+\begin{equation}\label{eq:5.3}
+\int_{[0,B]^2}P_{sx}(\alpha,\beta)\,d\alpha\,d\beta\le C D_{0k}^{s,x}+CB^2e^{-cR}.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:5.3}]
+A comparison of the two densities in the variables $u,v$ of \eqref{eq:4.5} requires some care. The measure in \eqref{eq:4.6} vanishes when one of the two weights exceeds one, and has arbitrarily small density near the boundary of $(0,1)^2$. We move the two weights into $(0,1)$ by changing the heights in a neighborhood of the two sites. We require that the change preserves the maximizing ancestors, and that the product of the densities at the other sites decreases by at most a bounded factor.
+
+\emph{The density and the height coordinates.} We first bound $F$ and $f_0$ from below along a contraction towards $a$, and we then write both densities in height coordinates. We use the version $f_0=Fg_0$ of the density on $(0,1)$, where we define $g_0\coloneqq(\log F)'_+$. We extend $f_0$ by zero off this interval. Since $F$ is strictly increasing and $\log F$ is concave, the function $g_0$ is positive, finite and nonincreasing on $(0,1)$. In particular, $\log f_0=\log F+\log g_0$ has bounded variation on each compact subinterval of $(0,1)$. We take $R$ large enough that $a\le1/4$. For $a\le w<1$ and $0\le r<1$, let $w'\coloneqq(1-r)w+ra$. We have
+\begin{equation*}
+F(w')\ge F(w)^{1-r}e^{-rR}\ge e^{-rR}F(w) \quad\text{and}\quad f_0(w')\ge e^{-rR}f_0(w).\tag{a}\label{eq:5.3-a}
+\end{equation*}
+In the first inequality, we use the log-concavity of $F$ and $F(a)=e^{-R}$. The last inequality follows from $g_0(w')\ge g_0(w)$.
+
+We work in the station and layer coordinates of \eqref{eq:4.5}. We call the elements of the set
+\[
+M\coloneqq\{(x,-s),(x+1,-s)\}
+\]
+the marked sites. We use the parent sets in \eqref{eq:4.5} at layer $-s$ and the ordinary parent sets at all other layers. In particular, the two marked sites have the same parents. We define a graph on the sites through layer zero by joining each child to both of its parents and the two parents to each other. We regard all the edges as undirected. The lattice lengths of the edges and the degrees of the vertices are bounded by absolute constants.
+
+We condition on the differences of heights on layer $-s-2R-4$ and pin the height at station zero in this layer to zero. By Proposition~\ref{thm:4.1}, the weights in later layers are independent of the differences on the pinned layer. We include the two terminals and all sites at graph distance at most $R+2$ from $M$. We also include all their ancestors back to the pinned layer. It suffices to work on this finite set. For each site $z$ of this set after the pinned layer, we use the height $y_z$ as a coordinate, and define
+\[
+w_z\coloneqq y_z-\max_{z'\text{ parent of }z}y_{z'}.
+\]
+In increasing order of the layers, we change each coordinate by a translation depending only on the preceding coordinates. It follows that the map from increments $w_z$ to heights $y_z$ preserves volume.
+
+We write $p_B$ for the density in these coordinates after integrating the two additions over $[0,B]^2$, before imposing the event concerning the ancestors. Since $\int_0^Bf_0(w-\alpha)\,d\alpha=F(w)-F(w-B)$, we have
+\[
+p_B(y)=\prod_{z\in M}\bigl[F(w_z)-F(w_z-B)\bigr]\prod_{z\notin M}f_0(w_z).
+\]
+We restrict both products to the coordinates after the pinned layer. We denote the corresponding density for $D_{0k}^{s,x}$ by $p_*$. In its expression we replace the first product by $K_F(w_{(x,-s)},w_{(x+1,-s)})$, extended by zero outside $(0,1)^2$. In both integrals, the event that the two ancestors are $x,x+1$ depends only on the choices of maximizing parents. We use the same rule for ties between fixed heights in the pinned layer. By absolute continuity of the height coordinates, the probability of any other tie is zero.
+
+\emph{The neighborhood in which we change the heights.} We define lengths on the edges of the graph and show that two exceptional events have mass at most $CB^2e^{-cR}$ under $p_B$. Fix $\tau\in(0,1/10)$, to be taken sufficiently small below, and let $h\coloneqq R^{-5}$. We consider the closed intervals $[jh,(j+1)h]$ with $j\in\mathbb{Z}$ that meet $[\tau,1-\tau]$. We select an interval if the variation of $\log f_0$ on the interval with the same center and three times its length exceeds $R^{-3}$. We denote the union of the selected intervals by $E$. For all sufficiently large $R$, the enlarged intervals lie in $[\tau/2,1-\tau/2]$. Since their overlap is bounded, the bound on the variation of $\log f_0$ implies that we select at most $C_\tau R^3$ intervals.
+
+We next assign a length in $[0,1]$ to each edge of the graph. We define $\phi(u)\coloneqq\min(1,(u/\tau-1)^+)$. For an edge joining a child and a parent, let $v$ denote the height of the child minus the height of the parent. We assign this edge the length
+\[
+\lambda\coloneqq\min\{\phi(\operatorname{dist}(v,\{0,1\})),\,h^{-1}\operatorname{dist}(v,E)\},
+\]
+with the convention that the distance to the empty set is infinite. For a horizontal edge, we denote the difference of the heights by $v$ and assign the edge length $\phi(|v|)$. In particular, a horizontal edge has length zero when the two parents have heights within $\tau$ of each other.
+
+We exclude two events. The first is that there exists an unmarked site $z$ at graph distance at most $R+1$ from $M$ such that $w_z<a$. The second is that there exists a simple path starting in $M$ such that all of its $R$ edges have length less than one. The mass of the first event under $p_B$ is at most $CB^2R^2e^{-R}$, since there are at most $CR^2$ sites to consider and $F(a)=e^{-R}$.
+
+To bound the probability of the second event, we first fix $\alpha,\beta$ and a simple path as above. We order the vertices by layer and then by station, and orient each of the $R$ edges towards its later vertex. Since at most two edges of the path enter any given vertex, at least $R/2$ vertices have an incoming edge. We select one incoming edge at each of these vertices before sampling any weights. None of the selected vertices belongs to the pinned layer. Conditional on all the earlier heights, the new height is a translate of a fresh weight. For the edge to have length less than one, this height must lie in a set of Lebesgue measure at most $8\tau+C_\tau R^{-2}$. Indeed, the $2\tau$-neighborhood of $\{0,1\}$ has length $8\tau$, and the $h$-neighborhood of $E$ has length at most $3hC_\tau R^3$. For a horizontal edge we only need an interval of length $4\tau$.
+
+By H\"older's inequality the conditional probability of satisfying each of these restrictions is at most
+\[
+\|f_0\|_{1+\eta}\bigl(8\tau+C_\tau R^{-2}\bigr)^{\eta/(1+\eta)},
+\]
+where $\eta$ is as in \eqref{eq:B}. There are at most $2C^R$ possible paths by the degree bound. We take $\tau$ sufficiently small and then $R$ sufficiently large that the last display is at most $(2C)^{-2}$. By successive conditioning and the union bound, the probability of the second event is at most $Ce^{-cR}$. Integrating over $\alpha,\beta$, we find that the mass of the two excluded events under $p_B$ is at most $CB^2e^{-cR}$.
+
+\emph{The change of variables.} We define an injective change of the heights whose Jacobian determinant is bounded below. For each site $z$, let $\chi_z$ be one minus the minimum of one and the sums of lengths along all paths of at most $R$ edges from $M$ to $z$. We take $\chi_z=0$ if there are no such paths. In particular, we have $\chi_z=1$ for all $z\in M$. Let $z_0\coloneqq(x,-s)$ and $[u]_{-4R}^{4R}\coloneqq\max(-4R,\min(u,4R))$. We define a map on the entire space of height coordinates by
+\[
+y_z'\coloneqq y_z+\theta\chi_z\,[y_{z_0}+a(t+s)-y_z]_{-4R}^{4R}\qquad\text{where } z=(i,t).
+\]
+We truncate the second factor to bound the derivative of the map even on the two excluded events.
+
+We denote the Lipschitz constant of $y\mapsto y'-y$ in the supremum norm by $L$. Each edge length is $C_\tau R^5$-Lipschitz, and each path contributing to the minimum has at most $R$ edges. Taking a minimum preserves the common Lipschitz bound $C_\tau R^6$ for the sums of lengths. Using the fact that the second factor in the perturbation is bounded by $4R$ and is $2$-Lipschitz, we obtain $L\le C_\tau\theta R^7$. In particular, we can fix $c_0$ sufficiently small that $L<1/2$. This implies that the map $y\mapsto y'$ is injective and has a Lipschitz inverse on its image.
+
+Only the $O(R^2)$ coordinates at graph distance at most $R$ from $M$ can change. At points of differentiability, all other rows of the derivative matrix agree with the corresponding rows of the identity. We may compute the determinant on the square block indexed by the coordinates that can change. The row sum norm of the derivative of the perturbation on this block is at most $L$, and each eigenvalue of this derivative has modulus at most $L$. We conclude that the absolute value of the Jacobian determinant of $y\mapsto y'$ is at least
+\[
+(1-L)^{CR^2}\ge c>0.
+\]
+In the last inequality we use $L\le C_\tau c_0R^{-2}$. This estimate is independent of the size of the finite set of sites and the heights in the pinned layer. The map is piecewise smooth, since we use only finitely many minima, maxima, distances to intervals and truncations in its definition.
+
+\emph{Preservation of the maximizing parents.} We show that the change of variables preserves the maximizing parents. We now restrict to $\{p_B>0\}$ outside the two excluded events. If $\chi_z>0$, a minimizing path has sum of lengths less than one, and we may remove any loops. The resulting simple path has fewer than $R$ edges by the second exclusion. Appending an edge of length zero to this path does not increase its length and still gives a path of at most $R$ edges. Interchanging the two ends of the appended edge, we find that $\chi_z$ agrees at the two ends of every edge of length zero.
+
+We next check that at any site such that $\chi_z>0$, the truncation in the change of variables has no effect. Indeed, the two marked heights differ by at most $1+B$, since they have the same parents. Across any edge of length less than one the heights differ by at most $1+2\tau$, and we have $a|t+s|\le R/4$ along the minimizing path. The sum of these bounds is less than $4R$. For a horizontal edge of length zero we have the same $t$ and the same $\chi_z$ at its two ends. The new height difference equals the old difference multiplied by $1-\theta\chi_z$. For a horizontal edge of positive length, the old absolute difference exceeds $\tau$, and the change in the difference is at most $8\theta R<\min(h,\tau/2)$ for large $R$. In both cases we preserve the order of the parents, and in particular we preserve the event concerning the ancestors.
+
+\emph{Comparison of densities.} We show that $p_*(y')\ge c\,p_B(y)$. For a given site $z$, we denote by $w,w'$ its old and new increments relative to the maximizing parent. If $z$ is unmarked, the increment can change only within $R+1$ edges of $M$. Suppose first that the edge to the maximizing parent has positive length. Since $0<w<1$, we have $w\in[\tau,1-\tau]\setminus E$. Further, $|w'-w|\le8\theta R<h$. The interval of the mesh containing $w$ was not selected, and the interval with the same center and three times its length contains $w'$. By the definition of $E$ we have $f_0(w')\ge e^{-R^{-3}}f_0(w)$.
+
+If the edge to the maximizing parent has length zero, we define $r\coloneqq\theta\chi_z$. Using equality of the cutoffs and subtracting the new parent height from the new child height, we obtain
+\[
+w'=(1-r)w+ra.
+\]
+For a changed unmarked increment, we have $w\ge a$ by the first exclusion. Using the estimate \eqref{eq:5.3-a} at the beginning of the proof with $r\le\theta$, we find that $f_0(w')\ge e^{-\theta R}f_0(w)$. The total loss in the logarithm of the product over the unmarked sites is at most $CR^2(R^{-3}+\theta R)$, which is bounded uniformly in $R$.
+
+For a marked site we show that each of $F(w')$ and $1-F(w')$ is bounded below by $c[F(w)-F(w-B)]$. If the edge to the maximizing parent has positive length, then $0<w<1+B$ and $\operatorname{dist}(w,\{0,1\})>\tau$ imply that $w'\in[\tau/2,1-\tau/2]$, which proves the claim. If the edge has length zero, we have $r=\theta$ since $z\in M$. In this case
+\[
+0<w'=(1-\theta)w+\theta a\le(1-\theta)(1+B)+\theta/4<1.
+\]
+For $w<a$ we have $w'\ge w$. For $a\le w<1$ we have $F(w')\ge e^{-\theta R}F(w)$, and for $w\ge1$ we have $w'\ge1/2$. This proves the desired bound for $F(w')$. For the other factor, if $w\le1/2$, then $w'\le1/2$. If $w>1/2$, we have $w'\le w-\theta/4\le w-B$, which implies that $1-F(w')\ge F(w)-F(w-B)$.
+
+By \eqref{eq:4.6}, we use $F$ at the smaller of the two updated increments and $1-F$ at the larger. Combining the two bounds with the comparison at the unmarked sites, we obtain $p_*(y')\ge c\,p_B(y)$. By the injective change of variables formula in \cite[\S3.3.3]{EG15}, the integral of $p_B$ over the retained part of the event is bounded by a constant times the integral of $p_*$ over the entire event. Here we use the lower bound on the absolute Jacobian determinant and the preservation of the ancestors. Adding $CB^2e^{-cR}$ for the two excluded events and integrating in the pinned data proves \eqref{eq:5.3}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:5.1} and \eqref{eq:5.2}]
+By the directional representation in Proposition~\ref{thm:4.1} and stationarity, reflection in the diagonal exchanges $p$ and $q(p)$ and replaces $d$ by $-d$, while preserving $V(k)$. Equation \eqref{eq:4.7} implies that this reflection preserves $q_k$ as well. We may assume $d\ge0$.
+
+For an integer $T\ge8k$, we use \eqref{eq:4.9} with $a=B$ and $n=T$. Inserting $V(k)-V(k-1)=d^2+2q_k$, we find that the left side is $dB+B^2/2-q_k$. Each triangle of integration is contained in $[0,B]^2$, and the sum of $D_{0k}^{s,x}$ over the indices on the right side is at most $q_k$. Since the number of summands is at most $CT^2$, by \eqref{eq:5.3} we have
+\[
+B^2/2\le Cq_k+CkT^{-\gamma}+CB^2T^2e^{-cR},
+\]
+where $\gamma$ is as in Proposition~\ref{thm:4.2}. Fix $P>\max(1,3/\gamma)$, and let $T\coloneqq\lceil C_1(2+k)^P\rceil$ and $R\coloneqq\lceil C_2\log T\rceil$. We first take $C_2$ large enough that the last term is at most $B^2/8$. Since $B^2=c_0^2R^{-18}/64$, we may then take $C_1$ large enough that $T\ge8k$ and $CkT^{-\gamma}\le B^2/8$ for every $k\ge1$. This proves \eqref{eq:5.1}.
+
+Summing \eqref{eq:4.7} from $1$ to $k$ and using \eqref{eq:5.1}, we obtain the first of the bounds
+\[
+\|Z_k\|_2\ge c\sqrt{k}\,\log^{-9}(2+k) \quad\text{and}\quad \mathbb{E}|Z_k|\ge\frac{\|Z_k\|_2^3}{\|Z_k\|_4^2}\ge c\sqrt{k}\,\log^{-27}(2+k).
+\]
+For the second, we use interpolation between the first and fourth norms and the estimate $\|Z_k\|_4\le C\sqrt{k}$ from \eqref{eq:4.3}.
+
+When $w_m$ is sufficiently large we take $k=\lfloor c_3w_m\rfloor$ with $c_3>0$ small enough that $k\le m$ and $k+j_k<w_m$. We can do so since $j_k\le Ck$ and $w_m\le Cm$. By stationarity, $\mathbb{E}|Z_k|$ equals the first absolute moment of the centered cocycle between $(0,k)$ and $(k,0)$. We split this increment at $(k+j_k,k)$. By \eqref{eq:3.9}, the first norm of the horizontal increment is at most $12A_m$. The increment from $(k,0)$ to $(k+j_k,k)$ is centered and dominates a translate of $R_0^k(j_k)$. Its first norm equals twice the expectation of its negative part. By the first estimate of this section this norm is at most $2(e_k+d_k)=2A_k$. We conclude by \eqref{eq:3.7} that $\mathbb{E}|Z_k|\le12A_m+2A_k\le CA_m$. Together with the preceding lower bound and $k\asymp w_m$, this implies the lower bound in \eqref{eq:5.2}. For bounded $w_m$ we use $A_m\ge c$. The upper bound follows from \eqref{eq:4.1}. Whenever $V(k)\ge ck$ uniformly for all large $k$, this proof gives \eqref{eq:5.2} without the logarithm.
+\end{proof}
+
+\subsection{The upper support of a maximum of affine functions}\label{sec:5.2}
+We need to exclude a nonconstant limit of rescaled scores whose support is bounded above. For this purpose we prove a statement in which we do not impose any restriction on the number of affine functions in the maximum.
+
+\begin{lemma}\label{thm:5.1}
+Suppose $Y$ is a weak limit of maxima of finitely many affine functions of $N$ independent weights of law $dF$. The dimension and the number of functions may vary along the sequence. Assume that all the linear coefficients belong to $[0,\varepsilon]$, where $\varepsilon\log(2+N)\to0$. If $Y$ is nonconstant, its support is unbounded above.
+\end{lemma}
+
+\begin{proof}
+We write the weights as functions of independent Gaussian random variables. We first show that after this change of variables we can make the maximum convex by adding a quadratic function with a small coefficient. We apply the resulting inequality to a coupling of a Gaussian vector and a vector conditioned on an event of probability bounded away from zero. We need the squared distance in this coupling to be bounded in probability uniformly in the dimension.
+
+\emph{A convexity estimate.} We show that after the change of variables the maximum becomes convex on $(-\infty,R]^N$ when we add a quadratic function with coefficient $C\varepsilon(1+R^2)$. Let $\Phi$ denote the standard normal distribution function. In this proof we define
+\[
+g(z)\coloneqq\log\Phi(z) \quad\text{and}\quad J(y)\coloneqq F^{-1}(e^y)\ \text{for } y<0 \quad\text{and}\quad T(z)\coloneqq J(g(z)).
+\]
+Then $T$ maps the standard normal law to $dF$. We claim that $T''\ge-C(1+R^2)$ on $(-\infty,R)$ in the sense of distributions for $R\ge1$. Indeed, since $\log F$ is increasing and concave, its inverse $J$ is increasing and convex. By comparing the right derivative at $y$ with the slope of the secant to the endpoint $(0,1)$, we find that $0\le J'_+(y)\le1/(-y)$. Differentiating $g$, we have
+\[
+-g''(z)=g'(z)\bigl(z+g'(z)\bigr)\in[0,1].
+\]
+To verify the bounds, we note that by integration the standard normal random variable conditioned to lie below $z$ has mean $-g'(z)$ and variance $1-zg'(z)-g'(z)^2$. Its mean is at most $z$ and its variance is nonnegative.
+
+For $z\ge0$, integrating the Gaussian density over $[z,z+(1+z)^{-1}]$ gives $-g(z)\ge1-\Phi(z)\ge c\Phi'(z)/(1+z)$. Using $g'(z)\le2\Phi'(z)$ for these $z$ in the preceding formula for $g''$, we find that $|g''(z)|\le C(1+z^2)(-g(z))$. For $z<0$ we use $|g''(z)|\le1$ and $-g(z)\ge\log2$. On each compact subinterval of $(-\infty,0)$ we can approximate $J$ locally uniformly by smooth increasing convex functions, by convolution with a nonnegative smooth approximate identity. For sufficiently small convolution radii their derivatives are bounded above by $2/(-y)$ on the compact interval. For each such function $J_0$, we have
+\[
+(J_0\circ g)''=J_0''(g)(g')^2+J_0'(g)g''\ge-2|g''|/(-g)\ge-C(1+R^2)
+\]
+where $g$ takes values in the compact interval and $z<R$. Passing to the limit and exhausting $(-\infty,0)$ by compact intervals proves the claim.
+
+We denote the maximum of the affine functions after replacing the weights by $T(x_i)$ by $Y_N(x)$, suppressing the dependence on the index of the sequence. On $(-\infty,R]^N$ the sum of any one of these functions and $C\varepsilon(1+R^2)|x|^2$ is convex, where $|\cdot|$ denotes the Euclidean norm. Here we use that the coefficients of the $T(x_i)$ belong to $[0,\varepsilon]$. The bound on the second derivative for the $i$th term requires a correction only in $x_i^2$, and therefore the constant does not depend on $N$. The maximum of the corrected functions is convex. For $0<s<1$ and $x,y\in(-\infty,R]^N$ we obtain
+\[
+Y_N((1-s)x+sy)\le(1-s)Y_N(x)+sY_N(y)+C\varepsilon(1+R^2)|x-y|^2.
+\]
+In the last term we use $s(1-s)\le1$.
+
+\emph{Conditioning on a low value of the maximum.} We condition Brownian motion on an event at its terminal time and use the logarithmic gradient of the conditional probability as a drift. This is the construction of F\"ollmer \cite{Fol85}, in the form used in the Gaussian setting by Lehec \cite{Leh13}.
+
+We suppose to the contrary that the support of $Y$ has a finite upper endpoint $q$. Since $Y$ is nonconstant, there exists a continuity point $r<q$ of its distribution function such that $\mathbb{P}(Y\le r)>0$. Under a probability measure $\mathbb{P}_0$, let $W$ denote an $N$-dimensional Brownian motion started at zero and let $(\mathcal{F}_t)$ denote its natural filtration. We define
+\[
+A\coloneqq\{Y_N(W_1)\le r\} \quad\text{and}\quad p\coloneqq\mathbb{P}_0(A) \quad\text{and}\quad \mathbb{P}_A\coloneqq\mathbb{P}_0(\,\cdot\mid A).
+\]
+We write $\mathbb{E}_0$ and $\mathbb{E}_A$ for expectations under $\mathbb{P}_0$ and $\mathbb{P}_A$, respectively. By the portmanteau theorem in \cite[Theorem 5.25]{Kal21}, we have $p\to\mathbb{P}(Y\le r)>0$. We restrict attention to indices sufficiently large that $p$ is bounded away from zero. We use It\^o's formula, the product rule for stochastic integrals, and martingale stopping and convergence as in \cite[Ch.~II, \S\S1--3 and Ch.~IV, \S\S1--3]{RY99}.
+
+For $t<1$, let $L_t\coloneqq\mathbb{P}_0(A\mid\mathcal{F}_t)/p$. If we convolve $\mathbf{1}_{\{Y_N\le r\}}/p$ with the Gaussian density of covariance $(1-t)I$, then $L_t$ equals the value of this convolution at $W_t$. We denote its spatial logarithmic gradient at $W_t$ by $v_t$. The convolution is smooth and strictly positive and satisfies the backward heat equation. It\^o's formula gives $dL_t=L_tv_t\cdot dW_t$. We define
+\[
+B_t\coloneqq W_t-\int_0^tv_u\,du \quad\text{and}\quad D_t\coloneqq\int_0^t|v_u|^2\,du.
+\]
+
+We show that $B$ is Brownian motion under $\mathbb{P}_A$. By the product rule $L_tB_t$ is a local martingale under $\mathbb{P}_0$, since its bracket term $L_tv_t\,dt$ cancels the drift term $-L_tv_t\,dt$. Fix $t_0<1$, and for a positive integer $j$ let $\tau$ be the first time $|B_t|+|v_t|$ reaches $j$, stopped at $t_0$. The product $L_tB_{t\wedge\tau}$ is still a local martingale and is bounded since $L_t\le1/p$. By Bayes' identity, we have for $u\le t\le t_0$ that
+\[
+\mathbb{E}_A[B_{t\wedge\tau}\mid\mathcal{F}_u]=L_u^{-1}\mathbb{E}_0[L_tB_{t\wedge\tau}\mid\mathcal{F}_u]=B_{u\wedge\tau}.
+\]
+On $[0,t_0]$ the paths of $B$ and $v$ are continuous and almost surely bounded. Letting $j$ increase, we find that $B$ is a continuous local martingale under $\mathbb{P}_A$ with bracket matrix $tI$. For each $\xi\in\mathbb{R}^N$ the local martingale $\exp(i\xi\cdot B_t+|\xi|^2t/2)$ is bounded on this interval. Its conditional expectation gives the characteristic function of a centered Gaussian increment of covariance $(t-u)I$ given $\mathcal{F}_u$, for $u<t\le t_0$. This proves the assertion for every $t_0<1$.
+
+Using $dW_t=dB_t+v_t\,dt$ in It\^o's formula for $\log L_t$, under $\mathbb{P}_A$ we have
+\[
+\log L_t=\int_0^tv_u\cdot dB_u+\tfrac12D_t\qquad\text{for } t<1.
+\]
+For $u>0$, at the first time $D_t=u$, the bound $L_t\le1/p$ implies that
+\[
+\exp\Bigl(-\tfrac12\int_0^tv_a\cdot dB_a-\tfrac18D_t\Bigr)=L_t^{-1/2}e^{D_t/8}\ge p^{1/2}e^{u/8}.
+\]
+The exponential on the left is a positive local martingale of initial value one. We define $D_1\coloneqq\lim_{t\uparrow1}D_t$. Applying the maximal inequality up to $t_0$ and then letting $t_0\uparrow1$, we find that
+\[
+\mathbb{P}_A(D_1>u)\le p^{-1/2}e^{-u/8}.
+\]
+By taking the threshold to $u$ from below, we have the same bound for $\mathbb{P}_A(D_1\ge u)$. In particular, $D_1$ is finite almost surely. By Cauchy--Schwarz the drift has a finite integral through time one. The stochastic integral in $\log L_t$ converges as $t\uparrow1$, since upon stopping at a bounded level of $D$ we have a martingale bounded in second moment. Since $W$ is continuous, the event $A$ belongs to $\mathcal{F}_{1-}$. Martingale convergence implies that $L_t\to\mathbf{1}_A/p$ almost surely under $\mathbb{P}_0$, and in particular $L_1=1/p$ under $\mathbb{P}_A$. This extends the preceding formulas to $t=1$.
+
+\emph{The law at an intermediate point.} We next show that a point on the segment between $B_1$ and $W_1$ has the standard Gaussian law under a change of measure whose density has uniformly bounded second moment. Fix $s=1/8$ and define the stochastic exponential
+\[
+Z_t\coloneqq\exp\Bigl(-s\int_0^tv_u\cdot dB_u-\tfrac12s^2D_t\Bigr).
+\]
+For $u>0$ let $\tau_u\coloneqq\inf\{t\le1:D_t\ge u\}\wedge1$, where the infimum of the empty set is infinite. For any stopping time $\tau\le\tau_u$ we have
+\[
+\mathbb{E}_AZ_\tau^2=\mathbb{E}_A\Bigl[\exp\Bigl(-2s\int_0^\tau v_a\cdot dB_a-2s^2D_\tau\Bigr)e^{s^2D_\tau}\Bigr]\le e^{s^2u},
+\]
+since the first factor is a positive local martingale evaluated at $\tau$. This bound also holds for localizing stops before $\tau_u$, and uniform integrability gives $\mathbb{E}_AZ_{\tau_u}=1$. By Cauchy--Schwarz and the tail estimate for $D_1$ we have
+\[
+\mathbb{E}_A[Z_{\tau_u}\mathbf{1}_{\{D_1\ge u\}}]\le p^{-1/4}\exp\bigl((s^2-1/8)u/2\bigr)\longrightarrow0.
+\]
+On the complement of this event we have $\tau_u=1$. Monotone convergence implies that $\mathbb{E}_AZ_1=1$, and since $Z$ is a nonnegative supermartingale starting at one, it is a martingale. Inserting the formula for $\log L_1=\log(1/p)$ into $Z_1$, we obtain
+\[
+Z_1=p^s\exp\bigl(s(1-s)D_1/2\bigr) \quad\text{and}\quad \sup\mathbb{E}_AZ_1^2<\infty.
+\]
+Here the supremum is over the sequence, and we use $s(1-s)<1/8$ in integrating the tail of $D_1$.
+
+Under the law of density $Z_1$ relative to $\mathbb{P}_A$, the process $B+s\int_0^{\cdot}v_u\,du=(1-s)B+sW$ is Brownian motion. Indeed, in the product with $Z$ the bracket contributes $-sZ_tv_t\,dt$ and cancels the drift. As above, after stopping the process at bounded levels, the product is a martingale, now by the second moment bound on $Z$. The bracket matrix of the process is $tI$, and we pass to $t=1$ by continuity.
+
+\emph{Conclusion of the proof.} We now contradict the definition of $q$. We may assume $\varepsilon>0$ by increasing it by $1/(j\log(2+N))$ for the $j$th member of the sequence. We take $R^2=4\log((2+N)/\varepsilon)$. Under $\mathbb{P}_A$, the probability that $B_1$ or $W_1$ has a coordinate above $R$ is at most $(1+p^{-1})Ne^{-R^2/2}=o(1)$, since $B_1$ has the standard Gaussian law and $\mathbb{P}_A$ conditions $W_1$ on an event of probability $p$. Further, $|W_1-B_1|^2\le D_1$ and $\varepsilon(1+R^2)\to0$. The error in the convexity estimate tends to zero in $\mathbb{P}_A$-probability. Since $Y_N(B_1)$ converges in law to $Y$ under $\mathbb{P}_A$ and $Y_N(W_1)\le r$, we have
+\[
+Y_N((1-s)B_1+sW_1)\le(1-s)q+sr+o_{\mathbb{P}_A}(1).
+\]
+By Cauchy--Schwarz and the second moment estimate on $Z_1$, the same upper bound in probability holds under the new laws. Under these laws the left side converges in distribution to $Y$. This implies that the support of $Y$ is bounded above by $(1-s)q+sr<q$, contradicting the definition of $q$.
+\end{proof}
+
+\subsection{Growth with respect to height and width}\label{sec:5.3}
+In \eqref{eq:5.2} we can lose a power of the logarithm of the height. In particular, comparing the two bounds at nearby heights does not give a useful estimate on the ratio of the corresponding scales. We show that we can bound this ratio by a power of the ratio of the widths with exponent strictly less than one. First we obtain an estimate of the same form in terms of the ratio of the heights.
+
+\begin{proposition}\label{thm:5.2}
+There exist $\eta>0$ and $\beta\in(1/2,1)$ such that uniformly in $N\ge m\ge1$ we have
+\begin{equation}\label{eq:5.4}
+c\le\frac{w_N}{w_m}\le C\frac{N}{m} \quad\text{and}\quad c\le\frac{A_N}{A_m}\le C\min\biggl\{\Bigl(\frac{N}{m}\Bigr)^{1-\eta},\Bigl(\frac{w_N}{w_m}\Bigr)^{\beta}\biggr\}.
+\end{equation}
+\end{proposition}
+
+We use $\eta$ and $\beta$ in the estimates on the scales below to denote the exponents in \eqref{eq:5.4}.
+
+\begin{proof}
+For each of the two bounds, we argue by contradiction. In both cases we produce a sequence on which the free score divided by $A_m$ converges in probability to a constant. We first give conditions under which this cannot occur.
+
+\emph{A consequence of the mean shape theorem.} We first show that there cannot exist a sequence of labels in the fixed compact interval and heights $m$, and a number $b>0$, such that for every fixed $0<L<\infty$ we have
+\[
+\mathbb{P}\Bigl\{\max_{|i|\le Lw_m}U_i^m\le-bA_m\Bigr\}\longrightarrow1.
+\]
+There is a difficulty in using the mean shape theorem directly to rule this out. The paths realizing a large score in many successive slabs can choose where they enter each slab, depending on all the weights. We sum over deterministic lists of intervals containing their entrances.
+
+We divide the rows into slabs of height $m$. On row $rm$ we define the intervals
+\[
+I_{r,i}\coloneqq\bigl(rj_m+[iw_m,(i+1)w_m)\bigr)\cap\mathbb{Z}\qquad\text{for } i\in\mathbb{Z}.
+\]
+For $q\ge1$ and $l\in\mathbb{Z}$, let $T_{q,l}$ be the maximum score divided by $A_m$ of a path from $I_{0,0}$ to first entrance in row $qm$ at a station in $I_{q,l}$. We use the convention that an empty maximum equals $-\infty$. We claim that for sufficiently small $\theta,\delta>0$ we have
+\[
+\sum_le^{\delta|l|}\,\mathbb{E}e^{2\theta T_{q,l}}\le C^q \quad\text{and}\quad \sum_l\mathbb{E}e^{\theta T_{q,l}}\ge1.
+\]
+
+For the first inequality at $q=1$, fix any contact $\rho$ of $p$. A path reaching $I_{1,l}$ has transverse displacement from the line $x=\rho r$ of at least $(|l|-C)w_m$ in absolute value on its last counted row, since $|j_m-\rho m|\le Cw_m$ by \eqref{eq:3.15}. Using \eqref{eq:3.17} with $A=A_m$ and $b_0=0$, we have $\mathbb{E}e^{2\theta T_{1,l}}\le Ce^{-c\theta|l|}$ for $\theta$ sufficiently small. Taking $\delta<c\theta$ proves the bound. For general $q$ we fix a list $i_0=0,i_1,\dots,i_q=l$ of interval indices. By translation invariance and independence of the successive slabs, the $q$ maxima on this list in units of $A_m$ are independent with the laws of $T_{1,i_r-i_{r-1}}$ for $1\le r\le q$. The score on the list is bounded by their sum. Using $|l|\le\sum_{r=1}^q|i_r-i_{r-1}|$, exponentiating and summing over the lists, we obtain the bound $C^q$. In fact we have proved this bound with the weight $\exp(\delta\sum_{r=1}^q|i_r-i_{r-1}|)$ for the sum over lists.
+
+For the second inequality, suppose the sum were $\tau<1$. By grouping $r$ consecutive blocks of $q$ slabs each and summing over the indices of the intervals at the ends of the blocks, we would have
+\[
+\exp\bigl(\theta\,\mathbb{E}U_0^{rqm}/A_m\bigr)\le\mathbb{E}\exp\bigl(\theta U_0^{rqm}/A_m\bigr)\le\tau^r.
+\]
+In the first inequality we use Jensen's inequality, and in the second we allow any starting point in $I_{0,0}$. However, at each fixed label we have $\mathbb{E}U_0^h/h\to0$. The upper bound follows from \eqref{eq:3.4}, and for the lower bound we use the mean shape theorem at a displacement nearest $\rho h$. Taking logarithms, dividing by $r$ and letting $r\to\infty$ with $q,m$ fixed gives a contradiction.
+
+We now suppose that there exists a sequence satisfying the convergence at the beginning of the proof, and fix $q$. By the weighted sum over lists, the probability that some list with $\sum_{r=1}^q|i_r-i_{r-1}|>D$ has normalized score greater than $-bq$ is at most $C^qe^{2\theta bq-\delta D}$. Every other list uses intervals with indices in $[-D,D]$. All the possible starts in its $(r+1)$st slab are within $(D+1)w_m$ of $rj_m$. Applying the assumed convergence with $L=D+1$ after this translation, and taking a union bound over $r$, we find that with probability tending to one every such list has normalized score at most $-bq$. We first pass to the limit along the sequence and then let $D\to\infty$. It follows that the probability of a path with normalized score greater than $-bq$ tends to zero.
+
+For each fixed $l$, the first exponential bound gives uniform integrability of $e^{\theta T_{q,l}}$, and we conclude that $\limsup\mathbb{E}e^{\theta T_{q,l}}\le e^{-\theta bq}$. By Cauchy--Schwarz the sum over $|l|>Lq$ is at most $C'C^{q/2}e^{-\delta Lq/2}$. Inserting both estimates in the second exponential bound, we obtain
+\[
+1\le(2Lq+1)e^{-\theta bq}+C'C^{q/2}e^{-\delta Lq/2}.
+\]
+Taking $L$ sufficiently large and then $q$ large gives a contradiction.
+
+\emph{Connecting to a prescribed set of starting points.} For $V\ge A_h$ and an interval of at most $w_h[V]$ consecutive starting points in row zero, there exists a deterministic point in row $-h$ from which the mean cost of a connection to any point of the interval is at most $2V$. Indeed, the displacements counted by $w_h[V]$ form an interval of integers. If we choose a starting point using only the rows at heights at least zero, the preceding $h$ rows are independent of this choice. By the first moment bound at the beginning of this section the conditional expected negative part of the optimal score to the chosen point is at most $2V+d_h\le3V$. For $V=A_h$ the conditional probability that this score is below $-6A_h$ is at most $1/2$.
+
+In particular, for an interval $I$ of at most $w_h$ consecutive starting points, we can choose a point of $I$ maximizing $U_i^l$, and attach the path from row $-h$ to this point. By translation invariance, for $t\in\mathbb{R}$ we have
+\begin{equation}\label{eq:5.5}
+\mathbb{P}\Bigl\{\max_{i\in I}U_i^l>t+6A_h\Bigr\}\le2\,\mathbb{P}\{U_0^{l+h}>t\}.
+\end{equation}
+
+We next rule out a collection of conditions that arise in the proofs of both power bounds. Let $A\coloneqq A_m$ along a sequence of labels and heights, and suppose that $U_0^m/A\to-b$ in probability for some $b\ge0$. Suppose also that for each fixed $\varepsilon>0$ there exist heights $h$ along this sequence such that
+\[
+1\le h\le m/2 \quad\text{and}\quad A_h\le\varepsilon A \quad\text{and}\quad w_h\ge c_\varepsilon w_m \quad\text{and}\quad (U_0^{m+h})^+/A\longrightarrow0\ \text{ in probability}.
+\]
+We claim that these conditions are inconsistent.
+
+If $b>0$, we fix $\varepsilon<b/24$ and apply \eqref{eq:5.5} at $l=m-h$ and $t=-3bA/4$. The right side tends to zero, and $t+6A_h\le-bA/2$. By \eqref{eq:3.7} we have $A_l\le CA$. Since $l\ge m/2$, by \eqref{eq:3.15} we have $w_l\le Cw_m$. Here we use that $\ell_p(Cs)\le C\ell_p(s)$ for $C\ge1$, by contracting the sublevel towards a contact. For any fixed $L$, a bounded number of intervals of at most $w_h$ consecutive starts cover $[-Lw_l,Lw_l]\cap\mathbb{Z}$, where the bound can depend on $\varepsilon$ and $L$. With probability tending to one the maximum over these starts is at most $-bA/2\le-cbA_l$. This contradicts the consequence of the mean shape theorem proved above.
+
+If $b=0$, the negative tail in \eqref{eq:3.5} and the positive tail in \eqref{eq:3.17} imply uniform integrability of $U_0^m/A$, which gives $d_m=o(A)$. We now apply \eqref{eq:5.5} with $l=m$ and $t=\varepsilon A$. By the convergence of $(U_0^{m+h})^+/A$ and the same covering argument, for each fixed $\varepsilon>0$ the probability that the maximum in \eqref{eq:3.13} exceeds $7\varepsilon A$ tends to zero. In particular, its positive part is $o_{\mathbb{P}}(A)$. For the endpoint $y$ in \eqref{eq:3.13} we have
+\[
+\mathbb{P}\{R_0^m(y)\ge-16d_m-7\varepsilon A\}\ge1/32
+\]
+for all sufficiently large indices. Taking $h=16d_m+7\varepsilon A$ and $\eta=1/32$ in \eqref{eq:3.6}, we find that $e_m\le a_m(y)\le C(d_m+\varepsilon A)$. Dividing by $A$ and then letting $\varepsilon$ tend to zero contradicts $A=e_m+d_m$.
+
+\emph{Growth in the height.} We prove the bound $A_N/A_m\le C(N/m)^{1-\eta}$ in \eqref{eq:5.4}. For each $j\ge1$ we define
+\[
+b_j\coloneqq\mathbb{E}(U_0^j)^- \quad\text{and}\quad B_j\coloneqq e_j+b_j \quad\text{and}\quad M_j\coloneqq\max_{1\le l\le j}B_l.
+\]
+By concatenating paths at fixed displacements that minimize mean cost we have subadditivity of $e_j$. For $b_j$ we concatenate free optimizers, starting the second path at the maximizing displacement of the first. Since the next slab is independent of this displacement and $(x+y)^-\le x^-+y^-$, the sequence $b_j$ is subadditive. This implies subadditivity of $B_j$. For $M_{j+k}$ we split the maximizing index at $j$ if it exceeds $j$, and find that $M_{j+k}\le M_j+M_k$. By $b_j\le d_j\le2b_j$ and \eqref{eq:3.7}, we have
+\[
+A_j/2\le M_j\le CA_j.
+\]
+If there exist an integer $K\ge2$ and $1<\lambda<K$ such that $M_{Kj}\le\lambda M_j$ uniformly in $j$ and the label, iteration up to the first $K^am\ge N$ gives $M_N\le\lambda^aM_m\le\lambda(N/m)^{\log_K\lambda}M_m$. This proves the power bound in the height with $1-\eta=\log_K\lambda$.
+
+We assume to the contrary that no such $K,\lambda$ exist. Taking $K=k^2$ along powers of two $k\to\infty$ and $\lambda/K$ tending to one from below, we can find labels and integers $a\ge1$ such that
+\[
+M_{k^2a}\ge(1-o(1))k^2M_a.
+\]
+Let $m\coloneqq ka$ and $D\coloneqq kM_a$. For each fixed positive dyadic rational $r$, the height $rm$ is eventually an integer multiple of $a$, and $M_{rm}\le rD$. The index attaining $M_{k^2a}$ splits into at most $k/r$ full pieces of height $rm$ and a remainder of height less than $rm$. By subadditivity of $B$ and the bound on $M_{rm}$ we have
+\[
+(1-o(1))kD\le M_{k^2a}\le(k/r)B_{rm}+rD \quad\text{and}\quad B_{rm}/D\longrightarrow r.
+\]
+We pass to a subsequence such that $b_m/D\to u\in[0,1]$. For any fixed positive integer $L$ the two differences $Lb_{rm}-b_{Lrm}$ and $Le_{rm}-e_{Lrm}$ are nonnegative and their sum is $LB_{rm}-B_{Lrm}=o(D)$. First taking $r=2^{-j}$ and $L=2^j$, we obtain $b_{2^{-j}m}/D\to2^{-j}u$. Then using arbitrary positive integer multiples of $2^{-j}$, we obtain $b_{rm}/D\to ru$ for every positive dyadic rational $r$.
+
+For a fixed power of two $L$, we concatenate free optimizers through $L$ successive slabs of height $rm/L$. Their scores are independent copies of $U_0^{rm/L}$, by independence of each new slab from the previous choices and translation invariance. The sum of their negative parts dominates $(U_0^{rm})^-$, and its expected excess equals $Lb_{rm/L}-b_{rm}=o(D)$. By \eqref{eq:3.5}, the variance of this sum is at most
+\[
+CLd_{rm/L}^2\le Cr^2D^2/L,
+\]
+where we use $d_{rm/L}\le2M_{rm/L}\le2rD/L$. Applying Chebyshev's inequality to the sum and Markov's inequality to the excess, first along the sequence and then as $L\to\infty$, we obtain $(U_0^{rm})^-/D\to ru$ in probability. When $u>0$, this implies that $U_0^{rm}<0$ with probability tending to one. When $u=0$, we have $d_{rm}\le2b_{rm}=o(D)$. In both cases $U_0^{rm}/D\to-ru$ in probability.
+
+Since $B_m/D\to1$ and $M_m\le D$, we have $A_m\asymp D$ and we may pass to a subsequence on which $A_m/D$ tends to a positive limit. For $h=2^{-j}m$ and $j$ fixed and large, we have $A_h\le2^{1-j}D$ and eventually $A_h\ge B_h\ge2^{-j-1}D$. It follows that $A_h/h\asymp A_m/m$. By \eqref{eq:3.15} and convexity of $\psi_p$ we have $w_h\ge c_jw_m$. For each $\varepsilon>0$ we can take $j$ large enough that $A_h\le\varepsilon A_m$. Applying the convergence of the scores at $r=1$ and $r=1+2^{-j}$, we find precisely the conditions we ruled out following \eqref{eq:5.5}. This proves the power bound in the height.
+
+\emph{Growth in the width.} We first prove the bounds on $w_N/w_m$ in \eqref{eq:5.4}. For $j\ge1$ we define $s_j\coloneqq A_j/j$ and $Q_j\coloneqq w_j/A_j$. For $0<s<t$, contracting the sublevel at $t$ towards a contact by the factor $s/t$ gives a subset of the sublevel at $s$. In particular, $\ell_p(t)/t$ is nonincreasing in $t>0$. For $N\ge m$, we have $s_N\le Cs_m$ by the bound in the height. Using \eqref{eq:3.15}, we find that
+\[
+Q_N\ge cQ_m \quad\text{and}\quad cw_m\le w_N\le C(N/m)w_m.
+\]
+For the first bound we use $\ell_p(s_N)/s_N\ge\ell_p(Cs_m)/(Cs_m)\ge\ell_p(s_m)/(Cs_m)$. For the lower bound on $w_N$ we also use $A_N\ge cA_m$ from \eqref{eq:3.7}, and for the upper bound we use $\ell_p(s_N)\le C\ell_p(s_m)$.
+
+We show that $Q_N/Q_a$ must become large when $A_N/A_a$ becomes large. Suppose to the contrary that along a sequence of labels and heights $N\ge a$ we have $A_N/A_a\to\infty$ and $Q_N/Q_a\le C_0$. Fix a large number $K$. We denote by $J$ the largest integer satisfying $K^JA_a\le c_0A_N$, where $c_0>0$ is small enough that the first dyadic multiple of $a$ at least $N$ has scale at least $c_0A_N$ by \eqref{eq:3.7}. For $1\le j\le J$ we define $m_j$ to be the first of $a,2a,4a,\dots$ for which $A_{m_j}\ge K^jA_a$. Then $m_j\le2N$ and $J\to\infty$. By \eqref{eq:3.10} and the bound in the height, we have
+\[
+K^jA_a\le A_{m_j}\le4K^jA_a \quad\text{and}\quad m_{j+1}/m_j\ge(K/(4C))^{1/(1-\eta)}.
+\]
+Indeed, we may apply \eqref{eq:3.10} at $m_j/2$ with multiplier two. It follows that the ratio $s_{m_{j+1}}/s_{m_j}$ is at most $4K(4C/K)^{1/(1-\eta)}$, and we fix $K$ large enough that this upper bound is at most $1/2$.
+
+\emph{The shape on a sequence of sublevels.} We choose a height at which the normalized lengths of the sublevels of $\psi_p$ vary little over many levels, and we determine the shape of $\psi_p$ near a contact on these levels. At these heights we have $\ell_p(s_{m_j})/s_{m_j}\asymp Q_a$, since $Q_{m_j}\ge cQ_a$ and $Q_{m_j}\le CQ_{2N}\le C'Q_N$. The logarithms of these ratios are nondecreasing in $j$ and their total variation is bounded uniformly along the sequence. We divide the middle half of the indices into consecutive blocks of lengths comparable to $\sqrt{J}$. Let $j_*$ denote a middle index of a block of least variation. Since the number of blocks tends to infinity, the variation on this block tends to zero. We define
+\[
+m\coloneqq m_{j_*} \quad\text{and}\quad A\coloneqq A_m \quad\text{and}\quad W\coloneqq m\ell_p(s_m).
+\]
+In particular, $W\asymp w_m$ by \eqref{eq:3.15}.
+
+Let $\rho$ be any contact of the current label. For $\sigma\in\{-1,1\}$, we denote by $\ell_\sigma(t)$ the length of the part of the sublevel $\{\psi_p\le t\}$ on the side $\sigma(x-\rho)\ge0$. Each function $t\mapsto\ell_\sigma(t)/t$ is nonincreasing. Passing to a subsequence on which the normalized ratios at $s_m$ converge, we claim that for each fixed integer $i$, with $h\coloneqq m_{j_*+i}$, and each fixed $r>0$ we have
+\[
+\frac{\ell_\sigma(rs_h)A}{rs_hW}\longrightarrow a_\sigma \quad\text{with}\quad a_\sigma\ge0 \quad\text{and}\quad a_++a_-=1.
+\]
+Here we denote the limits at $s_m$ by $a_+$ and $a_-$ for $\sigma=1$ and $\sigma=-1$, respectively. To verify the claim, we note that $rs_h$ eventually lies between the two extreme levels of the chosen block, by their geometric separation. At $s_m$ the sum of the two normalized ratios equals one. Since the variation of the logarithm of the sum tends to zero on the block, the sum varies by $o(1)$ throughout this interval of levels. The two summands vary in the same direction, which implies that each varies by $o(1)$.
+
+We have $A,m\to\infty$ by the choice of $j_*$, and $A/W\to0$ by \eqref{eq:4.1}. By the bound in the height, $s_h\le Ch^{-\eta}\to0$ for each fixed $i$. We also have $\ell_p(s_h)\to0$. Indeed, for each fixed $r>1$, the preceding limits give $\ell_p(rs_h)/\ell_p(s_h)\to r$. By compactness of the interval of labels, the lengths $\ell_p(rs_h)$ are bounded by a common constant as soon as $rs_h$ is small enough. Letting $r$ tend to infinity proves the assertion.
+
+By inverting the limits on each side of $\rho$, we obtain
+\begin{equation}\label{eq:5.6}
+\frac{\psi_p(\rho+\sigma ts_hW/A)}{s_h}\longrightarrow\frac{t}{a_\sigma}\qquad\text{for } t>0,
+\end{equation}
+where the right side is interpreted as $+\infty$ if $a_\sigma=0$. Indeed, $s_hW/A\sim\ell_p(s_h)\to0$, and the contacts stay in a compact subinterval of $(0,\infty)$, so the arguments lie in the interior. If $ra_\sigma<t$, then eventually $\ell_\sigma(rs_h)<ts_hW/A$ and the left side exceeds $r$. If $ra_\sigma>t$, the left side is eventually at most $r$. The same argument proves \eqref{eq:5.6} when $t$ varies and converges to a strictly positive number.
+
+\emph{Changing the label on a side with positive limiting length.} We prove that for any heights $l$ with $m/2\le l\le2m$ we have
+\[
+(U_0^l)^+/A\longrightarrow0\ \text{ in probability}.
+\]
+For all these $l$ we have $A_l\asymp A$ and $w_l\asymp W$ by the bounds already proved. We first show that at a nearby label we can connect to an arbitrarily large fixed multiple of $W$ possible starting points at a small cost relative to $A$.
+
+Fix $\sigma$ with $a_\sigma>0$, and let $p'\coloneqq G'(\rho+\sigma W/m)$. By Proposition~\ref{thm:4.1} the function $G$ is differentiable in the interior. The convex functions of $t$ on the left of \eqref{eq:5.6} with $h=m$ converge to $t/a_\sigma$ on $t>0$. At $t=1$ the derivative is $\sigma(p-p')W/A$ and lies between the slopes of the two secants to $1\pm\delta$, for any fixed $\delta\in(0,1)$. Both secant slopes tend to $1/a_\sigma$. We obtain
+\[
+(p-p')W/A\longrightarrow\sigma/a_\sigma \quad\text{and}\quad \psi_{p'}(\rho)=o(s_m).
+\]
+For the second assertion, we subtract the tangent to $\psi_p$ at $\rho+\sigma W/m$ and evaluate at $\rho$. This gives
+\[
+\frac{\psi_{p'}(\rho)}{s_m}=-\frac{\psi_p(\rho+\sigma W/m)}{s_m}+\sigma(p-p')W/A\longrightarrow0.
+\]
+Since $A/W\to0$, the new label belongs to the enlarged compact interval. For a path of height $h$ and displacement $y$, the change of its score from $p$ to $p'$ equals
+\[
+(p-p')(y-\rho h)-h\psi_{p'}(\rho).
+\]
+Here we use that $G(\rho)=p\rho+q(p)$.
+
+Fix $\varepsilon>0$. For $h=m_{j_*-i}$ and $i$ a sufficiently large fixed positive integer, we claim that
+\[
+A_h(p')\le\varepsilon A \quad\text{and}\quad w_h[\varepsilon A](p')/W\longrightarrow\infty.
+\]
+We have $A_h/A\asymp K^{-i}$ and $w_h\le C(W/A)A_h$, with constants independent of $i$ by the bounds on the block. At $y=j_h(p)$ the change of the score is $O(A_h)$, since $|j_h(p)-\rho h|\le Cw_h$ and $|p-p'|\le CA/W$ and $s_m\le s_h$. By the estimates at the beginning of this section we have $A_h(p')\le3\,\mathbb{E}|R_0^h(j_h(p))|$ with the score evaluated at $p'$. The right side is bounded by $CA_h(p)$ by the bound on the change of the score. Taking $i$ sufficiently large gives the first assertion.
+
+For any fixed $L>0$ we use \eqref{eq:5.6} with $t=LA/A_h$. Since $i$ is fixed, $t$ belongs to a compact subinterval of $(0,\infty)$ and we may pass to convergent subsequences. We have $ts_hW/A=LW/h$. Multiplying \eqref{eq:5.6} by $hs_h=A_h$, we obtain
+\[
+h\psi_p(\rho+\sigma LW/h)=LA/a_\sigma+o(A).
+\]
+At $p'$ the corresponding expression equals the last display minus $\sigma(p-p')LW$ plus $h\psi_{p'}(\rho)$. The first two leading terms cancel and $h\psi_{p'}(\rho)=o(A)$, which gives $h\psi_{p'}(\rho+\sigma LW/h)=o(A)$. By convexity the interval between $\rho$ and $\rho+\sigma LW/h$ lies in the sublevel of $\psi_{p'}$ at $\varepsilon A/h$ for all sufficiently large indices. Inserting $V=\varepsilon A$ into the width comparison \eqref{eq:3.15} at $p'$, we find that $w_h[\varepsilon A](p')\ge cLW$. The constant is independent of $L$, which proves the claim.
+
+\emph{Excluding positive scores.} We now prove that $(U_0^l)^+/A\to0$ in probability. Suppose along a subsequence that with probability bounded away from zero a path from zero of height $l$ has score greater than $uA$, for some fixed $u>0$. By \eqref{eq:3.17}, we can further require that the path lie within $MW$ of the line of slope $\rho$ from zero, for a sufficiently large fixed $M$. We claim that along a further subsequence, for one fixed $\sigma$ with $a_\sigma>0$, the probability that a path in this tube scores above $uA/2$ at the corresponding label $p'$ is bounded away from zero.
+
+For an endpoint on the side $\sigma(y-\rho l)\ge0$ with $a_\sigma>0$, the change of score is at least $-l\psi_{p'}(\rho)=-o(A)$, by the sign of $p-p'$. This proves the claim if both sides have positive limiting length, by taking a union over the two sides and then a subsequence. If $a_\sigma=0$ for one side, we use the label from the other side also for endpoints within $\delta W$ of $\rho l$. In this case the loss is at most $C\delta A+o(A)$, which is less than $uA/2$ if $\delta>0$ is sufficiently small. It remains to exclude more distant endpoints on the side with $a_\sigma=0$.
+
+For this side let $z$ be an integer nearest $\rho l+\sigma\delta W/2$. Passing to subsequences with $l/m$ convergent, we can use \eqref{eq:5.6} at $h=m$ with $t=m|z/l-\rho|/W$, whose limit is positive. We find that $l\psi_p(z/l)/A\to\infty$. By \eqref{eq:3.4} we have $a_l(z)/A\to\infty$, and \eqref{eq:3.6} with $d_l\le CA$ implies that $R_0^l(z)/A\to-\infty$ in probability. Since $l\psi_p(j_l/l)\le A_l\le CA$, convexity from $\rho$ implies $\sigma(z-j_l)>0$. A path from zero reaching an endpoint with $\sigma(y-\rho l)>\delta W$ must meet the maximizing path from $z-j_l$ to $z$ by the reversed order of the endpoints. If the first path scores above $uA$, exchanging the tails of the two paths gives
+\[
+R_0^l(z)\ge uA+R_{z-j_l}^l(z)-U_{z-j_l}^l.
+\]
+The right side divided by $A$ is tight by the first moment bounds at the minimizing displacement $j_l$. Since the left side divided by $A$ tends to $-\infty$ in probability, the probability of such a path tends to zero. This proves the claim.
+
+We now consider $J_0$ spatial translates of the event of a path in the tube with score greater than $uA/2$ at $p'$, where $J_0$ is a large fixed integer. We take disjoint translates of the tubes, with starting points including zero and spanning an interval of length $O_{J_0,M}(W)$. The events are independent because each uses only weights in its own tube. On the union of the events we select a path realizing one of them. On the complement we use the original optimizing path from zero at displacement $j_l(p)$, evaluated at $p'$. By \eqref{eq:3.5} and the bound on the change of score at $j_l(p)$, the negative part of this last score has second norm at most $CA$. If each event has probability at least $c>0$, then by Cauchy--Schwarz the expected contribution of the negative part on the complement is at most $CA(1-c)^{J_0/2}$. We conclude that the expected score of the selected path is at least
+\[
+(uA/2)\bigl(1-(1-c)^{J_0}\bigr)-CA(1-c)^{J_0/2}\ge uA/4
+\]
+for $J_0$ sufficiently large.
+
+We take $\varepsilon<u/8$ and the height $h$ constructed for this $\varepsilon$. Since $w_h[\varepsilon A](p')/W\to\infty$, we can reach all the possible starting points from one deterministic point by prepending $h$ independent rows. Conditional on the selected path, the expected score for the connection is at least $-2\varepsilon A$. Adding this to $uA/4$ gives a positive expected score through $h+l$ rows at $p'$, contradicting \eqref{eq:3.4}. This proves the convergence of $(U_0^l)^+/A$ to zero in probability.
+
+\emph{Using Lemma~\ref{thm:5.1}.} We show that $A_N/A_a$ cannot tend to infinity while $Q_N/Q_a$ remains bounded. The laws of $U_0^m/A$ are tight since $d_m\le A$. By \cite[Theorem 23.2]{Kal21}, they have subsequential weak limits, all supported on $(-\infty,0]$ by the preceding convergence. We restrict the free maximum to displacements at most $Cm$. For $C$ sufficiently large the probability that this changes the maximum tends to zero, by the long path estimate in Section~\ref{sec:3} and the deterministic lower bound from the vertical path. The restricted maximum divided by $A$ is a maximum of affine functions of $O(m^2)$ weights with coefficients in $[0,1/A]$. By \eqref{eq:4.1} and \eqref{eq:5.2} we have $A\ge cm^{1/4}\log^{-27}(2+m)$, which implies that $\log(2+m)/A\to0$. Lemma~\ref{thm:5.1} implies that every subsequential limit is constant.
+
+Passing to a subsequence, we have $U_0^m/A\to-b$ in probability for some $b\ge0$. For each fixed $i\ge1$, at $h=m_{j_*-i}$ we have $A_h/A\asymp K^{-i}$ and $w_h/W\asymp K^{-i}$. Further, $h\le m/2$, and we proved that the positive part at $l=m+h$ is negligible relative to $A$. For each $\varepsilon>0$, taking $i$ sufficiently large gives the conditions ruled out following \eqref{eq:5.5}. This contradiction proves that $A_N/A_a$ cannot tend to infinity while $Q_N/Q_a$ remains bounded.
+
+\emph{Iteration.} We now prove the bound $A_N/A_m\le C(w_N/w_m)^\beta$ in \eqref{eq:5.4}. There exists a uniform $L>1$ such that for $N\ge a$ the bound $A_N\ge LA_a$ implies $Q_N\ge2Q_a$. Starting at $a$, we successively select the first height up to $N$ for which $A$ has increased by a factor of at least $L$ over its last selected value. The bound in the height controls the ratio of $A$ at consecutive heights by a constant, so each increase is by a factor at most $CL$. Let $j$ denote the number of increases, and define $x\coloneqq A_N/A_a$. Since $Q_N$ is at least a constant times the last selected ratio, we have
+\[
+x\le L(CL)^j \quad\text{and}\quad (w_N/w_a)/x=Q_N/Q_a\ge c2^j.
+\]
+The first inequality implies $2^j\ge(x/L)^{\log2/\log(CL)}$. Inserting this in the second, we obtain $x\le C(w_N/w_a)^\beta$ with $\beta=(1+\log2/\log(CL))^{-1}<1$. We may increase $\beta$ towards one if needed, since $w_N/w_a\ge c$. This proves \eqref{eq:5.4}.
+\end{proof}

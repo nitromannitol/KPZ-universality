@@ -1,0 +1,214 @@
+\section{Moving origins and lattice coordinates}\label{sec:29}
+
+Theorem~\ref{st:27.1} concerns lines through the origin. With distinct origins, observations in nearly parallel directions can have independent limits if the distance between the lines is sufficiently large. We give a criterion that includes this case and compute the changes of coordinates relating all the other limits.
+
+\subsection{Scale constants for parallel directions}\label{sec:29.1}
+
+\begin{definition}
+We now allow a \emph{frame} to have a lattice origin $o\in\Z^2$, an orthogonal lattice map $A$ and a slope $v\in\R$. We call the map $(i,\ell)\mapsto o+A(i,\ell)$ its lattice chart. Define
+\[
+E\coloneqq A(1,0),\qquad H\coloneqq A(v,1)\qquad\text{and}\qquad U\coloneqq H/|H|.
+\]
+We write $H$ without a superscript for the direction vector and $H^d$ with a superscript for a potential. We call the line through $o$ parallel to $H$ the central line. We define the physical location of the scaled point $(s,x)$ to be
+\[
+o+NsH+\beta(v)N^{2/3}xE.
+\]
+We normalize each potential to vanish at its own frame origin.
+\end{definition}
+
+The linear form subtracted from the negative passage time in the definition of the field equals $-\nabla\mu(H)$ applied to the physical displacement. Indeed, by lattice symmetry and homogeneity its values on $E$ and $H$ equal $d_v=f'(v)$ and $f(v)$, respectively. For two frames we denote the data in the second one by primes. In this section we abbreviate $D\coloneqq D(d_v)$, $\lambda\coloneqq\lambda(v)$, $\alpha\coloneqq\alpha(v)$ and $\beta\coloneqq\beta(v)$, and use the same convention with primes in the second frame.
+
+\begin{lemma}\label{st:29.1}
+Suppose $H'=\tau H$ with $\tau\ne0$, and write $E'=\rho E+\sigma H$. Then
+\begin{gather*}
+|\rho|=|\tau|^{-1},\qquad\lambda'=|\tau|^{-3}\lambda,\qquad D'=|\tau|^{-1}D,\\
+\alpha'=|\tau|^{1/3}\alpha\qquad\text{and}\qquad\beta'=|\tau|^{5/3}\beta.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+The determinants of the two ordered bases have absolute value one, which implies $|\rho\tau|=1$. By symmetry and homogeneity we have for all $u$ sufficiently close to zero that
+\[
+f(v'+u)=-\mu(H'+uE')=|\tau+u\sigma|f\left(v+\frac{\rho u}{\tau+u\sigma}\right).
+\]
+The constant and linear terms in the Taylor expansion of $f$ at $v$ contribute only affine functions of $u$ after multiplication by $|\tau+u\sigma|$. Comparing the quadratic terms gives $\lambda'=\rho^2\lambda/|\tau|$.
+
+The comparison of the two variances requires some care. The increments whose variances define $D$ and $D'$ may lie on different lattice rows. We relate them using a displacement along $H$, on which the fluctuations have smaller order than the row fluctuations. By stationarity we may take both origins to be zero. Replacing $A'$ by $-A'$ if necessary, we may also assume that $\tau>0$. This changes neither $v'$ nor its scale constants.
+
+For $n\in\N$ let $M\coloneqq\log^2(2+n)$. We define the modified labels $e_M\coloneqq(f^{[M]})'(v)$ and $e'_M\coloneqq(f^{[M]})'(v')$, where the prime on $f^{[M]}$ denotes differentiation. Each label now specifies the same physical backward direction. By Proposition~\ref{st:6.2} and strict convexity the corresponding modified potentials agree at all physical sites. Their tangent forms also agree. By the secant estimate at the end of Section~\ref{sec:2.2} and local Lipschitz continuity of $f'$, the modified labels differ from $d_v$ and $d_{v'}$, respectively, by $O(e^{-cM})$. In particular they lie in a fixed compact subinterval of the admissible label interval.
+
+Let $V_M$ denote the common modified potential minus its mean. The displacement from $\lfloor n\rho\rfloor E$ to $nE'$ equals
+\[
+n\sigma H+(n\rho-\lfloor n\rho\rfloor)E.
+\]
+In the first chart the level difference is $n\sigma$, and the transverse displacement at velocity $v$ is less than one. Changing the velocity to $v(e_M)$ costs $O(ne^{-cM})$ by \eqref{eq:23.16}, since $v^{[M]}(e_M)=v$. Applying \eqref{eq:23.5} with $(e,p,\varepsilon)=(e_M,2,1/4)$ and using \eqref{eq:23.2} for the change of intercept, we obtain
+\[
+\|V_M(nE')-V_M(\lfloor n\rho\rfloor E)\|_2\le C(1+n^{1/3}).
+\]
+To evaluate each norm separately, we use the chart in which the point lies at height zero. The centering then uses only the corresponding label. By the first inequality of \eqref{eq:10.1}, replacing either variable by the centered row value for the original law at the same label costs $O(\log(2+n))$ in $L^2$. Using \eqref{eq:1.1}, the continuity of $D(\cdot)$ and stationarity of increments, including for negative horizontal positions, we find
+\[
+\frac{\|V_M(nE')\|_2}{\sqrt n}\to\sqrt{D'}\qquad\text{and}\qquad\frac{\|V_M(\lfloor n\rho\rfloor E)\|_2}{\sqrt n}\to\sqrt{|\rho|D}.
+\]
+The difference of the two norms divided by $\sqrt n$ tends to zero, which proves $D'=|\rho|D$. The remaining identities follow from $\beta^3=2D/\lambda^2$ and $\alpha=\lambda\beta^2/2$.
+\end{proof}
+
+\subsection{Joint limits for a family of frames}\label{sec:29.2}
+
+\begin{definition}
+For a standard directed landscape $\mathcal{L}$, write $K(s,x;t,y)\coloneqq\mathcal{L}(x,s;y,t)$. We call $K$ a standard landscape in time-first notation. For any continuous field $K$ on $s<t$ in these coordinates and $b\in\R$, we define the reversal and shear operators by
+\begin{align*}
+(\mathcal{R}K)(s,x;t,y)&\coloneqq K(-t,-y;-s,-x)\quad\text{and}\\
+(\mathcal{S}_bK)(s,x;t,y)&\coloneqq K(s,x+bs;t,y+bt)+2b(y-x)+b^2(t-s).
+\end{align*}
+For $\tau>0$, $\chi\in\{-1,1\}$ and $c,q,a\in\R$, define the transformed field $G$ by
+\begin{equation}\label{eq:29.1}
+\begin{split}
+G(s,x;t,y)\coloneqq\tau^{-1/3}\bigl\{&K(c+\tau s,q+\chi\tau^{2/3}x+a\tau s;\ c+\tau t,q+\chi\tau^{2/3}y+a\tau t)\\
+&\quad+2a\chi\tau^{2/3}(y-x)+a^2\tau(t-s)\bigr\}.
+\end{split}
+\end{equation}
+\end{definition}
+
+Let a finite or countable family of deterministic frames vary with $N$ in one physical environment, with slopes in a common compact interval. For ease of notation we suppress the dependence of the frame data on $N$. For frames $i,j$ write $p\coloneqq o_j-o_i$. We measure their separation by the quantity
+\begin{equation}\label{eq:29.2}
+\frac{|p|}{N}+\frac{|\det(p,U_i)|+|\det(p,U_j)|}{N^{2/3}}+N^{1/3}|\det(U_i,U_j)|.
+\end{equation}
+The three terms measure displacement on the time scale, the two transverse displacements on the space scale, and the sine of the angle on the scale $N^{-1/3}$, respectively.
+
+For the statement of the theorem we describe the data associated to a pair for which \eqref{eq:29.2} stays bounded. We use unprimed data for the first frame and primed data for the second. For all sufficiently large $N$, let $\epsilon\in\{-1,1\}$ be the sign for which $\epsilon H'$ has positive inner product with $H$. Define the coefficients by
+\begin{gather*}
+o'-o=Nc_NH+\beta N^{2/3}q_NE,\\
+\epsilon H'=\tau_NH+\kappa_NE,\qquad\epsilon E'=\rho_NE+\sigma_NH\qquad\text{and}\qquad a_N\coloneqq\frac{N^{1/3}\kappa_N}{\beta\tau_N}.
+\end{gather*}
+Let $\chi\coloneqq\operatorname{sgn}(\rho_N-\sigma_N\kappa_N/\tau_N)$. Both signs may initially depend on $N$.
+
+\begin{theorem}\label{st:29.2}
+Every subsequence has a further subsequence on which \eqref{eq:29.2} stays bounded or tends to infinity for each pair. Boundedness defines an equivalence relation on this subsequence. Fix a representative of each class, and use its frame as the first frame in the preceding definitions for each member of the class. We may pass to a further subsequence on which, for each member, both signs are eventually constant and
+\[
+(c_N,q_N,\tau_N,a_N)\to(c,q,\tau,a)\qquad\text{with}\qquad\tau>0.
+\]
+For a representative we have $c=q=a=0$ and $\tau=\epsilon=\chi=1$.
+
+On every sequence satisfying these alternatives and parameter limits, the fields converge jointly in law in the product of the local uniform topologies. To describe their law, let the representatives have independent standard landscapes $K$ in time-first notation. For a member of a class, let $G$ denote \eqref{eq:29.1} applied to its representative's field with the parameters of this member. Define
+\[
+K'\coloneqq\begin{cases}G&\text{if }\epsilon=1,\\\mathcal{R}G&\text{if }\epsilon=-1,\end{cases}
+\]
+using the eventual signs. The field in this frame converges to $K'$. Each marginal has standard law. All included boundary restrictions have the same limit as the unrestricted field in their frame. The convergence includes the local slope parameter $b$ in \eqref{eq:27.2}, locally uniformly also in $b$, with limit $\mathcal{S}_bK'$.
+
+In particular, if \eqref{eq:29.2} tends to infinity for all distinct pairs, then the fields converge along the full sequence to independent landscapes.
+\end{theorem}
+
+\begin{proof}
+By successive extraction in $[0,\infty]$ and diagonalization we obtain the alternatives in the first assertion. If \eqref{eq:29.2} is bounded, up to a sign the two unit directions are within $O(N^{-1/3})$ of one another. Indeed their distance after choosing the acute angle is at most twice the absolute determinant. For two successive bounded pairs we have the same estimate up to sign between any two of the three unit vectors. Each origin displacement has length $O(N)$. Replacing either unit direction in an absolute determinant with a displacement by any of the three changes the value by $O(N^{2/3})$. Adding the displacements proves transitivity. Reflexivity and symmetry follow directly from \eqref{eq:29.2}.
+
+We next obtain the parameter limits. The matrices of the bases and their inverses are uniformly bounded. Taking determinants with $H$ in the definitions of the coefficients gives $\kappa_N=O(N^{-1/3})$ and $q_N=O(1)$. The remaining coefficients $c_N,\tau_N,\rho_N,\sigma_N$ are bounded. Since $|H'|\ge1$ and $\epsilon H'$ has positive inner product with $H$, the coefficient $\tau_N$ is positive and bounded away from zero for large $N$. In particular $a_N$ stays bounded. The determinant identity $|\tau_N\rho_N-\sigma_N\kappa_N|=1$ implies that $\chi$ is well defined. Compactness and diagonal extraction give all the asserted parameter limits.
+
+\emph{Independence of representatives.} We first consider finitely many representatives and the modified unrestricted fields. Translation invariance gives convergence in each frame. In any joint subsequential limit, we may refine the subsequence so that for each pair the last term of \eqref{eq:29.2} converges in $[0,\infty]$. For a pair with infinite limit the central lines intersect for all sufficiently large $N$. Define $r_{ij,N}$ to be the time of this intersection in frame $i$, so its location is $o_i+Nr_{ij,N}H_i$. By passing to a further subsequence we may assume that each $r_{ij,N}$ has a limit in $[-\infty,\infty]$.
+
+In frame $i$ we remove the finite limiting intersection times from the time axis. We test the field at finitely many pairs of points, requiring the two times of each pair to lie in the same component of the remaining axis. Different pairs may use different components. For each pair we choose a compact interval in that component containing both times in its interior. Let $R\ge1$. We restrict the search to sites $x$ whose time in frame $i$ belongs to this interval and which satisfy
+\[
+|\det(x-o_i,U_i)|\le RN^{2/3}.
+\]
+We assign zero to any infeasible entry. By \eqref{eq:I5} with the translated and rescaled boxes of Section~\ref{sec:27}, the limsup of the probability of changing any of the evaluations tends to zero as $R\to\infty$, including the neighboring sites used in interpolation. Figure~\ref{fig:12} illustrates the restriction for two intersecting central lines.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.8cm,
+  navy/.style={color={rgb,255:red,22;green,59;blue,89}},
+  rust/.style={color={rgb,255:red,152;green,63;blue,37}},
+  navyfill/.style={fill={rgb,255:red,234;green,237;blue,240}},
+  rustfill/.style={fill={rgb,255:red,245;green,236;blue,233}}]
+
+  \filldraw[navy,navyfill,line width=0.7pt] (-0.47,0.91) rectangle (0.46,2.5);
+  \filldraw[navy,navyfill,line width=0.7pt] (-0.47,-2.52) rectangle (0.46,-0.94);
+
+  \filldraw[rust,rustfill,line width=0.7pt] (-5.29,-2.027) -- (-1.46,-0.842) -- (-1.46,-0.062) -- (-5.29,-1.247) -- cycle;
+  \filldraw[rust,rustfill,line width=0.7pt] (1.45,0.059) -- (5.28,1.244) -- (5.28,2.024) -- (1.45,0.839) -- cycle;
+
+  \draw[navy,line width=0.9pt,-{Stealth[length=2.6mm]}] (0,-2.97) -- (0,2.98);
+  \node[navy] at (0,3.33) {$H_i$};
+  \draw[rust,line width=0.9pt,-{Stealth[length=2.6mm]}] (-5.92,-1.832) -- (5.91,1.829);
+  \node[rust,right] at (5.95,1.84) {$H_j$};
+
+  \fill[navy] (0,-2.1) circle (2.2pt);
+  \node[navy] at (-0.8,-2.07) {$o_i$};
+  \fill[rust] (-4.30,-1.33) circle (2.2pt);
+  \node[rust] at (-4.32,-0.62) {$o_j$};
+
+  \fill (0,0) circle (2.2pt);
+  \draw[line width=0.5pt] (0.1,-0.07) -- (1.23,-0.84);
+  \node[anchor=west,align=left] at (1.33,-0.85) {intersection at time $r_{ij,N}$\\in frame $i$};
+\end{tikzpicture}
+\caption{Two frames with different origins. The shaded regions are the sets in which we compute restricted passage times on fixed time intervals away from the intersection. We recover passages across the removed time by composition in each limiting landscape.}\label{fig:12}
+\end{figure}
+
+We show that these regions are eventually disjoint for different representatives. For fixed $R$, a site in two of these regions would have representations
+\[
+x=o_i+NsH_i+O_R(N^{2/3})=o_j+NtH_j+O_R(N^{2/3})
+\]
+for bounded $s,t$ in the respective time intervals. In particular $|p|=O_R(N)$. If $N^{1/3}|\det(U_i,U_j)|$ stays bounded, then taking determinants with $U_i$ and $U_j$ gives
+\[
+|\det(p,U_i)|+|\det(p,U_j)|=O_R(N^{2/3}).
+\]
+This contradicts divergence of \eqref{eq:29.2} for distinct classes if the regions intersect infinitely often. If the scaled determinant tends to infinity, we subtract the representations of the intersection point on the two lines and take the determinant with $U_j$, obtaining
+\[
+N|s-r_{ij,N}|\,|\det(H_i,U_j)|\le C_RN^{2/3}.
+\]
+It follows that $s-r_{ij,N}\to0$, which is impossible on the chosen compact interval, including when $r_{ij,N}$ tends to infinity in absolute value. Thus the regions for different representatives are eventually disjoint.
+
+Applying the bounded product test argument of Theorem~\ref{st:27.1} and sending $N$ and then $R$ to infinity proves independence of the restricted families of evaluations in the limit. A countable dense set of arguments determines the restriction to each component. By continuity we also recover all pairs of positive duration in its closure. For a pair crossing one or more removed times, we compose at each strictly interior removed time in increasing order. The simultaneous identity \eqref{eq:I6} and continuity allow suprema over rational spatial coordinates. In this way we recover each entire field measurably. The additional limits of the times $r_{ij,N}$ do not enter the resulting product law. This identifies every joint subsequential limit for distinct representatives.
+
+\emph{Coordinates within one class.} We work first with the aligned chart given by $\epsilon A'$ at the same origin $o'$. In the representative's coordinates define
+\[
+w_N\coloneqq v+\kappa_N/\tau_N=v+\beta a_NN^{-1/3}\qquad\text{and}\qquad H(w_N)\coloneqq H+(\kappa_N/\tau_N)E.
+\]
+Then $\epsilon H'=\tau_NH(w_N)$. In the basis $E,H(w_N)$ the coefficient of $E$ in $\epsilon E'$ equals $\rho_N-\sigma_N\kappa_N/\tau_N=\chi/\tau_N$, and that of $H(w_N)$ equals $\sigma_N$. Applying Lemma~\ref{st:29.1} to the frames $(o,A,w_N)$ and $(o',\epsilon A',v')$ gives
+\[
+\alpha'=\tau_N^{1/3}\alpha(w_N)\qquad\text{and}\qquad\beta'=\tau_N^{5/3}\beta(w_N).
+\]
+In this same basis the coefficients of $o'-o$ are $\beta N^{2/3}(q_N-a_Nc_N)$ and $Nc_N$. Define $s^*_N,x^*_N$ to be the coordinates in the representative's $w_N$ frame of the point $(s,x)$ in the aligned chart. Substituting the coefficients just computed into the physical location formula, we obtain
+\[
+s^*_N=c_N+\tau_Ns+\beta'\sigma_NN^{-1/3}x\qquad\text{and}\qquad x^*_N=\frac{\beta}{\beta(w_N)}(q_N-a_Nc_N)+\chi\tau_N^{2/3}x.
+\]
+We use the same transformation with $(t,y)$ in place of $(s,x)$ at the other endpoint.
+
+For endpoints in a compact set of positive durations, the transformed times are strictly ordered for large $N$, including at all vertices used for interpolation, since $\tau_N\to\tau>0$. The two charts differ by an integer translation and a signed permutation of lattice coordinates. In particular the corresponding vertices have identical interpolation weights. The two tangent forms agree by homogeneity because their directions are positively parallel. This proves that the unrestricted field in the aligned frame equals exactly $\tau_N^{-1/3}$ times the unrestricted field at $w_N$ evaluated at the transformed arguments. This remains true for modified costs with the original centering.
+
+By the deterministic change of slope in Theorem~\ref{st:27.1}, applied jointly to the representatives with $a_N\to a$, we obtain the shear with parameter $a$. At the first point,
+\[
+x^*_N+a_Ns^*_N\longrightarrow q-ac+\chi\tau^{2/3}x+a(c+\tau s)=q+\chi\tau^{2/3}x+a\tau s.
+\]
+The differences entering the affine correction converge to $\chi\tau^{2/3}(y-x)$ and $\tau(t-s)$. Substitution gives \eqref{eq:29.1}. When $\epsilon=-1$, we undo the alignment by reversing the endpoint order and negating both coordinate pairs. By undirectedness this gives $\mathcal{R}G$. Finally applying the change of slope in the original member's chart gives $\mathcal{S}_bK'$, jointly and locally uniformly also in $b$.
+
+For each finite family Theorem~\ref{st:25.1} in the individual charts implies that the modified fields for the two boundary restrictions differ from the modified unrestricted fields by quantities tending locally uniformly to zero in probability. Here we relate passage rules only within one chart, since distinct charts may impose restrictions along different axes. The comparison with the original costs from Section~\ref{sec:27} applies separately at every origin. Finite restrictions and product tightness give the countable assertion.
+
+For completeness, \eqref{eq:29.1} preserves the standard law for all parameters in the stated range. Translation, reversal, shear and dilation are symmetries by \cite[Lemma~10.2]{DOV22}. We can also see each symmetry and the spatial reflection from convergence of the lattice fields. For translation we round the lattice displacements and use tightness to remove the rounding error. Reversal follows by central inversion, and reflection follows by reflecting the chart $v=0$ in its spatial coordinate and using $f'(0)=0$. Convergence of the individual fields in \eqref{eq:27.2} gives the shear symmetry. For dilation we let $N'\coloneqq\lfloor\tau N\rfloor$ at fixed velocity. The field at $N'$ equals the field at $N$ with time dilated by $N'/N$, space by $(N'/N)^{2/3}$, and values multiplied by $(N'/N)^{-1/3}$. Taking the limit on compact sets proves the dilation symmetry. Translating by $(c,q)$, applying the shear $a$, and then using the spatial sign $\chi$ and dilation $\tau$ gives \eqref{eq:29.1}.
+\end{proof}
+
+\subsection{Transformation of the stationary surfaces}\label{sec:29.3}
+
+\begin{corollary}\label{st:29.3}
+Under the hypotheses of Theorem~\ref{st:29.2}, the stationary surfaces normalized at the respective frame origins converge jointly with the fields for every list and in the integrated topologies of Theorem~\ref{st:28.1}. The limit in each frame is the directional limit \eqref{eq:28.2} in the corresponding field $K'$.
+\end{corollary}
+
+\begin{proof}
+By translation invariance and Theorem~\ref{st:28.1} we have joint convergence of the surfaces and field in each chart, and hence product tightness. In every joint limit the surface coordinates are measurable functions of their own field, by \eqref{eq:28.2} and the measurable version in Section~\ref{sec:28} for the integrated coordinates. Theorem~\ref{st:29.2} then determines the joint law.
+
+We give the explicit formulas to distinguish the two possible orientations. For $b\in\R$, denote the limit \eqref{eq:28.2} in time-first notation by $Z_K^{b,-}$ and define
+\[
+Z_K^{b,+}(s,x)\coloneqq\lim_{T\to\infty}\{K(s,x;T,z_T)-K(0,0;T,z_T)\}\qquad(z_T/T\to b).
+\]
+Applying \eqref{eq:28.2} to $\mathcal{R}K$ and reversing coordinates proves existence of the latter limit for every such choice at a prescribed $b$. With $K$ denoting the representative's field, define
+\[
+\theta\coloneqq a+\chi\tau^{-1/3}b\qquad\text{and}\qquad P(s,x)\coloneqq(c+\tau s,q+\chi\tau^{2/3}x+a\tau s).
+\]
+For $\epsilon=1$ the member's surface at local slope $b$ equals
+\[
+\tau^{-1/3}\{Z_K^{\theta,-}(P(s,x))-Z_K^{\theta,-}(P(0,0))+2a\chi\tau^{2/3}x+a^2\tau s\}.
+\]
+For $\epsilon=-1$ it equals
+\[
+\tau^{-1/3}\{Z_K^{\theta,+}(P(-s,-x))-Z_K^{\theta,+}(P(0,0))+2a\chi\tau^{2/3}x+a^2\tau s\}.
+\]
+Indeed a source $(-T,z_T)$ with $z_T/T\to-b$ transforms in the aligned case to time $c-\tau T$ and space $q+\chi\tau^{2/3}z_T-a\tau T$. In the reversed case it becomes a target at time $c+\tau T$ and space $q-\chi\tau^{2/3}z_T+a\tau T$. The ratios to the positive depths tend to $-\theta$ and $\theta$, respectively. Subtracting the expression at the member's origin cancels the terms involving the distant point. Reversing the endpoint order and negating both coordinates leaves the signs of the affine corrections unchanged. The identities hold almost surely for each prescribed countable list, and by joint measurability and Fubini for almost every $b$ almost surely.
+\end{proof}

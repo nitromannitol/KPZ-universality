@@ -1,0 +1,720 @@
+\section{Localization of recovering paths and estimates at record heights}\label{sec:6}
+
+In this section we study the size of a stationary increment over an interval of given length. When the interval has length $w_m$, we show that the increment is of order at most $A_m$, with stretched exponential tails. One application locates the first entrance of a recovering path into row $m$. We then use this localization to relate the growth of $A_m$ to that of $w_m$ at a collection of heights which we call records. Throughout the section, we use the convention on compact intervals of labels from Section~\ref{sec:5}.
+
+\subsection{Stationary increments and the width of a slab}\label{sec:6.1}
+
+\begin{definition}
+Let $n\ge1$ be a real width and let $p$ be a row label. We define the first dyadic height with width at least $n$ and its scale by
+\begin{equation}\label{eq:6.1}
+m(n,p)\coloneqq\min\{2^j : j\in\mathbb{Z}_{\ge0} \text{ and } w_{2^j}(p)\ge n\} \quad\text{and}\quad \Lambda_p(n)\coloneqq A_{m(n,p)}(p).
+\end{equation}
+\end{definition}
+
+We omit the subscript $p$ on $\Lambda_p$ when the label is clear. By \eqref{eq:4.1} there exists a dyadic height of order at most $Cn^2$ with width at least $n$. In particular, $m(n,p)\le Cn^2$. We also have $w_{m(n,p)}\asymp n$. For the upper bound, if $m(n,p)>1$ we use \eqref{eq:5.4} at $m(n,p)/2$, where the width is less than $n$. Otherwise we use the uniform bound on $w_1$. Since $m(n,p)$ is nondecreasing in $n$, we obtain from \eqref{eq:5.2} and \eqref{eq:5.4} that
+\begin{equation}\label{eq:6.2}
+c\le\frac{\Lambda(N)}{\Lambda(n)}\le C(N/n)^\beta \quad\text{for } N\ge n\ge1, \quad\text{and}\quad \frac{c\sqrt n}{\log^{27}(2+n)}\le\Lambda(n)\le C\sqrt n.
+\end{equation}
+In the second pair of inequalities we use $\log(2+m(n,p))\le C\log(2+n)$. For any height $h$, the widths at $h$ and $m(w_h,p)$ are comparable. Applying the bound in terms of the widths in \eqref{eq:5.4} with these two heights in increasing order, we find that
+\begin{equation}\label{eq:6.3}
+A_h\asymp\Lambda(w_h).
+\end{equation}
+
+\emph{Comparison at nearby labels.}
+
+\begin{lemma}\label{thm:6.1}
+Let $b$ and $p$ be row labels in the compact interval under consideration. We write $A\coloneqq A_m(b)$ and $W\coloneqq w_m(b)$. There exists a uniform $\varepsilon_0>0$ such that
+\begin{equation}\label{eq:6.4}
+|p-b|W\le\varepsilon_0A \quad\Longrightarrow\quad w_m(p)\asymp W \quad\text{and}\quad A_m(p)\asymp A.
+\end{equation}
+For every $r\ge1$ we have $\Lambda_b(r)\le C(\Lambda_p(r)+|p-b|r)$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho_p,\rho_b$ be any contacts of the two labels, and define $L\coloneqq\psi_p-\psi_b$. The function $L$ is affine with slope $p-b$, and $L(\rho_p)\le0\le L(\rho_b)$. In particular it has a zero between the contacts and $\psi_b(\rho_p)\le|p-b|\,|\rho_p-\rho_b|$. Under the assumption of \eqref{eq:6.4}, we have by \eqref{eq:3.15} and \eqref{eq:3.16} at $b$ that
+\[
+m|\rho_p-\rho_b|\le CW\bigl(1+m\psi_b(\rho_p)/A\bigr)\le CW+C\varepsilon_0m|\rho_p-\rho_b|.
+\]
+Taking $\varepsilon_0$ sufficiently small gives $m|\rho_p-\rho_b|\le CW$. For any $x\ge0$ we bound the distance to the same zero of $L$ by $|x-\rho_b|+|\rho_b-\rho_p|$. By \eqref{eq:3.16} this implies that
+\[
+m|L(x)|\le C\varepsilon_0(A+m\psi_b(x)).
+\]
+
+At displacement $y$, the score at $p$ equals the score at $b$ minus $mL(y/m)$. We first take $y=j_m(b)$. Since $m\psi_b(j_m(b)/m)\le A$, the first moment estimates at the beginning of Section~\ref{sec:5} imply that $A_m(p)\le3(A+C\varepsilon_0A)\le CA$. We now take $y=j_m(p)$. Then $m\psi_p(y/m)\le CA$. Using $\psi_b\le\psi_p+|L|$ and the bound on $m|L|$, and decreasing $\varepsilon_0$ if necessary, we obtain $m\psi_b(y/m)\le C'A$. Testing this displacement at $b$ gives $A\le CA_m(p)+C\varepsilon_0A$. Another decrease of $\varepsilon_0$ proves the comparability of the scales.
+
+If $m\psi_b(x)\le A$, the bound on $m|L(x)|$ now implies $m\psi_p(x)\le CA_m(p)$. Conversely, if $m\psi_p(x)\le A_m(p)$, the same absorption as at $j_m(p)/m$ implies $m\psi_b(x)\le CA$. Using $\ell_z(Cs)\le C\ell_z(s)$ for $C\ge1$ at both labels $z$, we conclude from \eqref{eq:3.15} that $w_m(p)\asymp W$.
+
+Finally, let $m=m(r,b)$. If the hypothesis of \eqref{eq:6.4} holds, we have $w_m(p)\asymp r$ and $A_m(p)\asymp\Lambda_p(r)$ by \eqref{eq:6.2} and \eqref{eq:6.3} at $p$. Then $\Lambda_b(r)=A_m(b)\le C\Lambda_p(r)$. If the hypothesis fails, $\Lambda_b(r)<|p-b|w_m(b)/\varepsilon_0\le C|p-b|r$.
+\end{proof}
+
+\emph{A maximal inequality along a row.} We first control a one-sided maximum. The sign in this estimate agrees with the sign of the term on the last row in the recovery formula \eqref{eq:4.4}.
+
+\begin{lemma}\label{thm:6.2}
+Let $S_1(i)\coloneqq S(0,ie_1)$. Uniformly for integers $n\ge1$, the random variables
+\begin{equation}\label{eq:6.5}
+\frac{|S_1(n)|+\max_{|i|\le n}(-S_1(i))}{\Lambda(n)}
+\end{equation}
+satisfy \eqref{eq:3.1}.
+\end{lemma}
+
+\begin{proof}
+We show that if the average increment of the cocycle over an interval differs too much from its mean, then, except on an event of small probability, there exists a longer interval in a later row on which the average increment still differs from its mean. The argument requires that one endpoint of the longer interval be specified in advance.
+
+\emph{Comparison of increments on two rows.} We show that a large centered increment on one row, together with bounds on finitely many scores, produces on a later row a longer interval with a large average increment and with one endpoint translated by a deterministic amount. On a row we take to be row zero, let $S(x;k)$ denote the centered increment at label $p$ from station $x$ to station $x+k$, where $k>0$. On row $m$, we denote the analogous centered increment by $S_{\mathrm{top}}(x;k)$. For an auxiliary label $b$, we define
+\[
+P(y)\coloneqq B((y,m),(0,m))+by \quad\text{and}\quad F_i\coloneqq\max_{y\ge i}\{R_i^m(y;b)+P(y)\}.
+\]
+Here the score uses the plane of $b$, and the cocycle $B$ is the one at $p$. The terms $-by$ and $by$ in the maximum cancel. By recovery we have $F_i=B((i,0),(0,m))+bi-mq(b)$. We let $Y_i$ denote the entrance into row $m$ of a recovering path from $i$, which attains the maximum defining $F_i$. Subtracting these expressions at two stations and using additivity, we obtain
+\begin{align*}
+F_x-F_{x+k}&=S(x;k)-(b-p)k \quad\text{and}\\
+P(y)-P(y+k)&=S_{\mathrm{top}}(y;k)-(b-p)k.
+\end{align*}
+Fix displacements $h_-<h_+$ with $a_m(h_\pm;b)\le2A_m(b)$. Exchanging the tails of two paths with reversed endpoints shows that the difference $R_x^m(y;b)-R_{x+k}^m(y;b)$ is nonincreasing in $y$ on $[x+k,\infty)\cap\mathbb{Z}$.
+
+Suppose that $F_x-F_{x+k}>2z$, that $U_x^m(b)\le z$ and that both scores from $x+k$ with displacements $h_\pm$ are at least $-z$. If $Y_x\ge x+k+h_-$, then testing the point $Y_x$ from $x+k$ gives
+\begin{align*}
+F_x-F_{x+k}&\le R_x^m(Y_x;b)-R_{x+k}^m(Y_x;b)\\
+&\le R_x^m(x+k+h_-;b)-R_{x+k}^m(x+k+h_-;b)\le2z,
+\end{align*}
+a contradiction. Thus $Y_x<x+k+h_-$. Testing the displacement $h_+$ from $x+k$, we also have
+\[
+P(Y_x)\ge F_x-z>F_{x+k}+z\ge P(x+k+h_+).
+\]
+It follows that the interval $[Y_x,x+k+h_+]$ on row $m$ has length greater than $h_+-h_-$ and uncentered increment per unit length greater than $b$. Its right endpoint is the old right endpoint translated by the deterministic amount $h_+$.
+
+For $F_x-F_{x+k}<-2z$, suppose that $U_{x+k}^m(b)\le z$ and that the two scores from $x$ at displacements $h_\pm$ are at least $-z$. If $Y_{x+k}\le x+h_+$, then $x+h_+$ belongs to the common domain of the two scores. By testing $Y_{x+k}$ from $x$ and using the same monotonicity, we have
+\begin{align*}
+F_x-F_{x+k}&\ge R_x^m(Y_{x+k};b)-R_{x+k}^m(Y_{x+k};b)\\
+&\ge R_x^m(x+h_+;b)-R_{x+k}^m(x+h_+;b)\ge-2z.
+\end{align*}
+We conclude that $Y_{x+k}>x+h_+$ and
+\[
+P(x+h_-)\le F_x+z<F_{x+k}-z\le P(Y_{x+k}).
+\]
+The interval $[x+h_-,Y_{x+k}]$ on row $m$ has length greater than $h_+-h_-$ and uncentered increment per unit length less than $b$. Its left endpoint is translated by the deterministic amount $h_-$.
+
+\emph{Choice of the lengths and labels.} We choose the lengths, labels and score thresholds of the iteration and bound the probability that the required score bounds fail. Fix a sign $\sigma\in\{-1,1\}$. We specify the right endpoint when $\sigma=1$ and the left endpoint when $\sigma=-1$. For constants $u_0\ge1$ and $c_*>0$ to be fixed, we first consider
+\[
+u_0\le u\le c_*n/\Lambda(n) \quad\text{and}\quad t\coloneqq u\Lambda(n)/n.
+\]
+By \eqref{eq:6.2}, we may take $c_*$ small enough that $u\le n$ and all labels $b$ such that $|b-p|\le t$ lie in a fixed compact enlargement. Let $r_j\coloneqq2^jn$ for $j\ge0$. We group the positive lengths less than $2n$ into class zero, and the lengths in $[r_j,2r_j)$ into class $j$ for $j\ge1$. For $|b-p|\le t$ we have
+\[
+\Lambda_b(\lceil n/u\rceil)\le C\Lambda(n) \quad\text{and}\quad \Lambda_b(16r_j)\le C(2^ju)^\beta\Lambda(n).
+\]
+For the first bound we use Lemma~\ref{thm:6.1} and $t\lceil n/u\rceil\le2\Lambda(n)$. For the second, we use \eqref{eq:6.2} at $b$ with the two arguments $\lceil n/u\rceil$ and $16r_j$.
+
+For a constant $C_1>0$, we define $\chi\coloneqq(1-\beta)/2$ and
+\[
+z_j\coloneqq C_1(u^\chi+j)(2^ju)^\beta\Lambda(n) \quad\text{and}\quad t_j\coloneqq t/4+\sum_{l\ge j}4z_l/r_l.
+\]
+Since $\beta<1$, we obtain by summation that
+\[
+\frac1t\sum_{l\ge0}4z_l/r_l=4C_1u^{\beta-1}\sum_{l\ge0}(u^\chi+l)2^{-l(1-\beta)}\le CC_1u^{-\chi}.
+\]
+We take $C_1$ sufficiently large and then $u_0$ sufficiently large that $t_0\le t/2$.
+
+At a class $j$ we use $b=p+\sigma t_{j+1}$ and $m=m(16r_j,b)$. Let $h_-,h_+$ denote the two extreme displacements counted by $w_m(b)$. Their distance is at least $16r_j-1\ge8r_j$. We impose the two lower bounds $-z_j$ on the scores at the specified endpoint, and the upper bound $z_j$ on the free scores at every possible other endpoint. For each specified endpoint the first absolute moment at either fixed displacement is at most $3A_m(b)$. By \eqref{eq:3.5}, the probability that either lower bound fails is at most $Ce^{-4(u^\chi+j)}$ for $C_1$ sufficiently large, since $A_m(b)=\Lambda_b(16r_j)\le C(2^ju)^\beta\Lambda(n)$. For the other endpoint, all possible starts lie in an interval of at most $2r_j$ stations. As $w_m(b)\ge16r_j$, we can use \eqref{eq:3.17} at $b$ on the entire interval. After increasing $C_1$ if needed, the probability that any upper bound fails is at most $Ce^{-4(u^\chi+j)}$ as well. These bounds hold at each deterministic location, without conditioning on any of the preceding comparisons.
+
+\emph{Iteration and summation of the probabilities.} We bound the probability that the numerator in \eqref{eq:6.5} exceeds $2u\Lambda(n)$ for $u$ in the range just fixed. Suppose initially that $k\le n$ and $\sigma S(x;k)>u\Lambda(n)$. Then
+\[
+\sigma(F_x-F_{x+k})>u\Lambda(n)-kt_1>2z_0
+\]
+by $t_0\le t/2$ and $t_0-t_1=4z_0/n$. At a subsequent class $j\ge1$, if $\sigma S(x;k)>kt_j$, then
+\[
+\sigma(F_x-F_{x+k})>k(t_j-t_{j+1})\ge4z_j.
+\]
+Whenever the score bounds hold, the comparison on two rows gives an interval of length greater than $8r_j$ in a class $j'>j$ on which the signed centered increment per unit length exceeds $t_{j+1}\ge t_{j'}$.
+
+For a fixed initial endpoint and sign, the subset of the smaller classes already visited determines the specified endpoint and the row at a given class $j$. Indeed, each visited class determines the height $m$ and the displacement $h_+$ or $h_-$ of the specified endpoint. There are at most $2^j$ possible locations at class $j$, even when we consider every initial length at most $n$. The probability of any failure of the score bounds is at most
+\[
+C\sum_{j\ge0}2^je^{-4(u^\chi+j)}\le C'e^{-4u^\chi}.
+\]
+The probability of an infinite iteration is zero. To see this, for fixed $u,n$ we have at most $2^j\cdot2r_j$ candidate intervals at class $j\ge1$. On each interval, \eqref{eq:3.2} with $r=6$ bounds the probability that the absolute centered increment per unit length exceeds $t/4$ by $Ct^{-6}r_j^{-3}$. The sum over the intervals and classes is finite, since $r_j=2^jn$. With probability one only finitely many classes can contain a qualifying interval.
+
+We apply the negative sign with left endpoint zero for the positive indices in the running maximum in \eqref{eq:6.5}, and the positive sign with right endpoint zero for the negative indices. The positive sign with right endpoint $n$ controls the remaining tail of $S_1(n)$. These three bounds control the probability that the numerator in \eqref{eq:6.5} exceeds $2u\Lambda(n)$ in the indicated range.
+
+Finally, suppose $u>c_*n/\Lambda(n)$. If $n/\Lambda(n)\ge\sqrt u$, we use the preceding estimate at $c_*n/\Lambda(n)\ge c_*\sqrt u$. We include a bounded range of $u$ by increasing the tail constant. Otherwise $n/\Lambda(n)<\sqrt u$ implies $n\le Cu$ by \eqref{eq:6.2}. If a sum of at most $n$ increments exceeds $u\Lambda(n)$ in absolute value, some increment exceeds $u\Lambda(n)/n>\sqrt u$ in absolute value. By \eqref{eq:3.2} with $k=1$, the individual increments have exponential tails, as follows by taking the moment order proportional to the threshold. A union bound over $2n$ increments proves \eqref{eq:6.5}.
+\end{proof}
+
+\emph{Localization through a row.}
+
+\begin{lemma}\label{thm:6.3}
+Let $w\coloneqq w_m$ and $A\coloneqq A_m$, and let $\rho$ be any contact of the row label $p$. Fix a recovering path starting at zero. We denote by $\pi_m$ its portion through first entrance into row $m$, including the entrance vertex. For fixed $C_0$, the variables
+\begin{equation}\label{eq:6.6}
+\frac{|S(0,(j,m))|}{A}+\max_{(x,r)\in\pi_m}\frac{|x-\rho r|}{w} \quad\text{for}\quad |j-\rho m|\le C_0w
+\end{equation}
+satisfy \eqref{eq:3.1} uniformly for any choice of the path. The centered differences in a layer
+\begin{equation}\label{eq:6.7}
+Z_l/\Lambda(l) \quad\text{for}\quad l\ge1
+\end{equation}
+also satisfy \eqref{eq:3.1}.
+\end{lemma}
+
+\begin{proof}
+For each fixed $\varepsilon>0$ we first show that
+\[
+\sup_{y\in\mathbb{Z}}\left\{\frac{S((y,m),(j_m,m))}{A}-\varepsilon\frac{|y-j_m|}{w}\right\}
+\]
+satisfies \eqref{eq:3.1}. By additivity, $S((y,m),(j_m,m))=-S((j_m,m),(y,m))$, which allows us to use the running maximum in \eqref{eq:6.5}. For $z\ge1$, on the interval of radius $\lceil zw\rceil$ about $j_m$ we take threshold $zA$. By \eqref{eq:6.2} and \eqref{eq:6.3}, the scale at this radius is at most $Cz^\beta A$. On the shells at distances from $2^lzw$ to $2^{l+1}zw$ for $l\ge0$, we use the running maximum to the outer radius. Its scale is at most $C(2^lz)^\beta A$ and the threshold is at least $\varepsilon2^lzA$. Since $\beta<1$, the ratio of the threshold to the scale grows at least as $c_\varepsilon(2^lz)^{1-\beta}$. Summing the stretched exponential bounds, we obtain \eqref{eq:3.1} for the supremum.
+
+In the recovery formula \eqref{eq:4.4} from zero to $(j_m,m)$, the estimate \eqref{eq:3.17} bounds every path score divided by $A$ by a random variable with exponential tail minus $c$ times its largest transverse deviation in units of $w$ on the counted rows. We denote this last deviation by $D_\pi$. For the entrance station $y$ of this path in row $m$ we have
+\[
+|y-j_m|/w\le D_\pi+\rho/w+|j_m-\rho m|/w\le D_\pi+C
+\]
+by \eqref{eq:3.15}. With $\varepsilon<c/2$ in the preceding supremum, the sum of the path score and the centered increment on the upper row, divided by $A$, is at most a variable satisfying \eqref{eq:3.1} minus $cD_\pi/2$. Testing at $j_m$ in \eqref{eq:4.4} gives a lower bound $R_0^m(j_m)$ for the maximum before normalization. By \eqref{eq:3.5}, the negative part of $R_0^m(j_m)/A$ has an exponential tail. Combining the estimates bounds both the absolute value of the normalized maximum and the deviation of every maximizing path, including its entrance.
+
+Changing the reference column from $j_m$ to $j$ costs a centered increment on row $m$ over distance at most $Cw$. By \eqref{eq:6.5} at this distance and \eqref{eq:6.2} and \eqref{eq:6.3}, its scale is at most $CA$. This proves \eqref{eq:6.6}. Finally, up to orientation, $Z_l$ has the law of the centered difference between $(0,l)$ and $(l,0)$. We split the difference at $(l+\lfloor\rho l\rfloor,l)$. We apply \eqref{eq:6.5} to the horizontal increment of length $O(l)$ and \eqref{eq:6.6} to the other increment at height $l$. Since $w_l\le Cl$, both scales are bounded by $C\Lambda(l)$ by \eqref{eq:6.2} and \eqref{eq:6.3}. This proves \eqref{eq:6.7}.
+\end{proof}
+
+\subsection{Simultaneous low scores and the shape at a record}\label{sec:6.2}
+We first prove estimates for heights at which the scale at any smaller width is small by a power of the ratio of the widths. We later show that there are many such heights.
+
+\begin{definition}
+Fix $0<\alpha<1/3$ and $B\ge1$. For a height $H$ we write $W\coloneqq w_H$ and $A\coloneqq A_H$. We call $H$ a \emph{record} at $p$ with parameters $\alpha$ and $B$ if
+\begin{equation}\label{eq:6.8}
+\Lambda(r)\le B(r/W)^\alpha A \quad\text{for}\quad 1\le r\le W.
+\end{equation}
+\end{definition}
+
+Here $B$ in the definition of a record denotes a numerical constant. We take all estimates at records uniformly for fixed record parameters. It suffices to check \eqref{eq:6.8} for integers $r$, up to changing $B$ by a bounded factor, since $\Lambda(r)=\Lambda(\lceil r\rceil)$. For $1\le r\le C_0W$, we have the same bound with a constant depending also on $C_0$, by \eqref{eq:6.2} and \eqref{eq:6.3} for $r>W$. In particular, $A_h/A\le C(w_h/W)^\alpha$ whenever $w_h\le C_0W$. By \eqref{eq:5.4}, if $h\asymp H$ then $w_h\asymp W$ and $A_h\asymp A$. This implies that $h$ is also a record with the same exponent and a bounded enlargement of $B$.
+
+\emph{A lower bound on the probability of simultaneous low scores.}
+
+\begin{lemma}\label{thm:6.4}
+For all fixed $R,F>0$, all sufficiently large records and each interval $J$ of at most $RW$ consecutive starts, we have
+\begin{equation}\label{eq:6.9}
+\mathbb{P}\Bigl\{\max_{i\in J}U_i^H\le-FA\Bigr\}\ge c_{R,F}>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In this proof we use $F$ for the constant in the threshold of \eqref{eq:6.9}. We first find a deterministic height $h\le H$ such that $\max_{i\in J}U_i^h\le-\gamma A$ with probability at least $c_R>0$, for a constant $\gamma>0$ independent of $R$. We then apply this estimate in a sequence of shorter slabs to obtain the threshold $-FA$.
+
+\emph{An estimate at one height.} We construct the height $h$ just described. For a small fixed $\delta>0$, let $s$ denote the first dyadic height with $A_s\ge\delta A$. The bound in terms of heights in \eqref{eq:5.4}, applied at a dyadic height in $[H/4,H/2]$, implies that $s$ exists and $s\le H/2$ if $\delta$ is sufficiently small. Since $A\to\infty$ uniformly by \eqref{eq:4.1} and \eqref{eq:5.2}, we have $s>1$ for large records. Using \eqref{eq:3.10} at $s/2$ and \eqref{eq:6.8} at $w_s$, we obtain
+\[
+\delta A\le A_s\le4\delta A \quad\text{and}\quad c_\delta W\le w_s\le CW.
+\]
+For the last two inequalities, \eqref{eq:5.4} first implies $w_s\le CW$, and we then use $\delta\le A_s/A\le C(w_s/W)^\alpha$.
+
+We cover the starts in \eqref{eq:3.13} at height $H$ by $C_\delta$ intervals of at most $w_s$ sites. Applying \eqref{eq:5.5} with the prepended height $s$, later height $H$ and $t=C'_\delta d_{H+s}$, and using Markov's inequality, we find that
+\[
+\mathbb{P}\Bigl\{\max_{0\le i\le CW}U_i^H>6A_s+C'_\delta d_{H+s}\Bigr\}\le2C_\delta/C'_\delta\le1/32
+\]
+for $C'_\delta$ sufficiently large. On the intersection of the complementary event with the event in \eqref{eq:3.13}, the score at the endpoint specified there is at least $-16d_H-6A_s-C'_\delta d_{H+s}$. The intersection has probability at least $1/32$. By \eqref{eq:3.6} with $\eta=1/32$, and $d_{H+s}\le2(d_H+d_s)$ from \eqref{eq:3.10}, we have
+\[
+A\le C(d_H+A_s)+C''_\delta(d_H+d_s),
+\]
+where $C$ does not depend on $\delta$. We fix $\delta$ small enough that $CA_s\le4C\delta A\le A/2$. There exists $l\in\{s,H\}$ with $d_l\ge cA$. By \eqref{eq:3.5}, there exist uniform $\gamma,\tau>0$ such that $\mathbb{P}\{U_0^l\le-2\gamma A\}\ge2\tau$.
+
+For a sufficiently small fixed $\delta'>0$, let $u$ be the first dyadic height such that $A_u\ge\delta'A$. Using $A_l\ge cA$ in the same argument at a dyadic height in $[l/4,l/2]$, we find that $u\le l/2$. We also have $w_u\ge cW$, and we take $\delta'$ small enough that $3A_u\le12\delta'A\le\gamma\tau A$. Let $h\coloneqq l-u$. For an interval of at most $w_u$ starts, we select the start maximizing the free score through $h$ rows, and prepend $u$ rows from a deterministic point as in the proof of \eqref{eq:5.5}. The expected negative part of this connection is at most $3A_u$, and the probability that it exceeds $\gamma A$ is at most $\tau$. If the free score through $l$ rows from the deterministic point is at most $-2\gamma A$ and the connection has score at least $-\gamma A$, the maximum over the interval through $h$ rows is at most $-\gamma A$. The probability of this last bound is at least $2\tau-\tau=\tau$. This event is decreasing in the weights of the $h$ rows. By positive association, we may impose the bound simultaneously on the $O_R(1)$ intervals needed to cover $J$, with probability at least $c_R>0$. This proves the assertion about $h$.
+
+\emph{Repetition in shorter slabs.} We prove \eqref{eq:6.9} by repeating the estimate of the first step in a sequence of shorter slabs. Let $K$ be a large constant to be fixed below and let $M\coloneqq\lfloor W/K\rfloor$. We choose an integer $r\in[1,M]$ maximizing $\Lambda(r)/r^{\alpha/2}$. Using \eqref{eq:6.8} at $r$, the maximizing property, and \eqref{eq:6.2} and \eqref{eq:6.3} to bound $\Lambda(M)$ below, we have
+\[
+B(r/W)^\alpha A\ge\Lambda(r)\ge(r/M)^{\alpha/2}\Lambda(M)\ge c(r/M)^{\alpha/2}(M/W)^\beta A.
+\]
+It follows that $(r/W)^{\alpha/2}\ge c(M/W)^{\beta-\alpha/2}$. In particular, $r\ge c_KW$ for fixed $K$ and $H$ sufficiently large. Let $m\coloneqq m(r,p)$. We have $w_m\asymp r$ and $A_m=\Lambda(r)$. We claim that $m$ is a record with exponent $\alpha/2$ and constant independent of $K$. In fact, for each integer $1\le n\le r$, by the maximizing property we have
+\[
+\Lambda(n)\le(n/r)^{\alpha/2}\Lambda(r)\le C(n/w_m)^{\alpha/2}A_m.
+\]
+For $r\le n\le w_m$ the same inequality holds by \eqref{eq:6.2} and $n\asymp w_m$. The largest dyadic height at most $H$ has width at least $cW$ by \eqref{eq:5.4}, which implies $m\le H$ for $K$ sufficiently large. Applying \eqref{eq:5.4} once more, we have $W/w_m\le CH/m$, which gives $m\le C(r/W)H$.
+
+We apply the first part of the proof at $m$ and denote the resulting height by $h\le m$. We use $q\coloneqq\lfloor c_0W/r\rfloor$ successive slabs of height $h$, where $c_0>0$ is a small uniform constant. By the bound on $m$, we have $qh\le H/2$, and $cW/r\le q\le C_K$ for $K$ large. We have $w_m\ge r\ge c_KW$ and $w_m\le Cm$. In particular, for each fixed $K$ we have $m\to\infty$ as $H\to\infty$, as required for the first part of the proof.
+
+Let $\rho$ be a contact of $p$, and let the tube consist of the sites within horizontal distance $R'W$ of the line of slope $\rho$ from the leftmost start of $J$. For $R'$ sufficiently large depending on $R,F$, we have with probability at least $1/2$ that all paths from $J$ through $H$ rows leaving the tube have score at most $-FA$. Indeed, we cover $J$ with $O_R(1)$ intervals of width $W$ and apply \eqref{eq:3.17} from each of the corresponding lines. A path leaving the tube deviates by at least $(R'-R)W$ from its corresponding line up to a bounded error at the last entrance. Further, with probability at least $1/2$, every score from the tube section at row $qh$ through the remaining rows is at most $C_{R'}A$. For this estimate we use \eqref{eq:3.17} at height $H$ after covering the section by intervals of width $W$. Here we can fix $R'$ and $C_{R'}$ independently of $K$.
+
+In each of the $q$ slabs we require the event of the first part of the proof on the entire tube section at its start. This section has at most $C_{K,R'}w_m$ sites, and the probability of each event is bounded below for fixed $K,R'$. Since the record constant at $m$ is independent of $K$, we may take the threshold $-\gamma\Lambda(r)$ with $\gamma$ independent of $K,R'$. All the events are decreasing. By positive association and $q\le C_K$, their intersection, including the two events of the preceding paragraph, has probability bounded below uniformly in $H$. On this intersection every path staying in the tube scores at most
+\[
+-q\gamma\Lambda(r)+C_{R'}A\le\bigl(-c(W/r)^{1-\beta}+C_{R'}\bigr)A\le(-cK^{1-\beta}+C_{R'})A.
+\]
+For the first inequality we use $q\ge cW/r$ and $\Lambda(r)\ge c(r/W)^\beta A$ from \eqref{eq:6.2} and \eqref{eq:6.3}. Since $\beta<1$, we may fix $K$ sufficiently large after $R'$ and then take $H$ sufficiently large. This proves \eqref{eq:6.9}.
+\end{proof}
+
+\emph{Comparison of the shape cost and the mean cost.} The lower bound on $a_H$ in \eqref{eq:3.4} follows from the shape theorem. At a record we can also bound $a_H$ from above on sublevels of $\psi_p$. We first control the change of the derivative of $G$ across such a sublevel.
+
+\begin{lemma}\label{thm:6.5}
+For each fixed $D\ge1$ and all sufficiently large records, we have
+\begin{align}
+H\psi_p(x)\le DA \quad&\Longrightarrow\quad |G'(x)-p|\le C_DA/W \quad\text{and}\label{eq:6.10}\\
+H\psi_p(y/H)\le DA \quad&\Longrightarrow\quad a_H(y)\le C_DA \quad\text{for}\quad y\in\mathbb{Z}_{\ge0}.\label{eq:6.11}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We first note that, for all $x$ in the sublevel in \eqref{eq:6.10}, $x$ belongs to a fixed compact subinterval of $(0,\infty)$ and $|G'(x)-p|\to0$ uniformly as $H\to\infty$. Indeed, $A/H\to0$ by \eqref{eq:4.1} and $W\le CH$. The compact interval of labels excludes contacts near zero and infinity, and any subsequential limit of label and argument is a contact pair. The assertion follows from the continuity of $G'$ in Proposition~\ref{thm:4.1}.
+
+\emph{A smaller height for comparing two labels.} We find a height at most $H$ at which the scales and widths at a nearby label are comparable to those at $p$. For a nearby label $b$, we write $\delta\coloneqq|p-b|$ and $L\coloneqq\delta W/A$. Suppose $L\ge c_0>0$ and $\delta$ is sufficiently small. Let $h$ be the largest dyadic height at most $H$ for which $\delta\le\varepsilon_0A_h/w_h$, where $\varepsilon_0$ is as in \eqref{eq:6.4}. The inequality holds at height one for small $\delta$. If $2h\le H$, we have $\delta>\varepsilon_0A_{2h}/w_{2h}$. Together with \eqref{eq:5.4} at $h$ and $2h$, this implies that $A_h/w_h\asymp\delta$. If $2h>H$, we use comparability of the scales and widths at $h$ and $H$, and $\delta\ge c_0A/W$, for the same conclusion. By \eqref{eq:6.4}, \eqref{eq:5.4} and the record bound \eqref{eq:6.8}, we obtain
+\begin{equation}\label{eq:6.12}
+\begin{gathered}
+A_h(b)\asymp A_h \quad\text{and}\quad w_h(b)\asymp w_h\\
+\text{and}\quad c(w_h/W)^\beta\le A_h/A\asymp Lw_h/W\le C(w_h/W)^\alpha.
+\end{gathered}
+\end{equation}
+Here the constants can depend on the fixed lower bound $c_0$. Dividing the second line by $w_h/W$, we find that
+\[
+w_h/W\ge c(1+L)^{-1/(1-\beta)} \quad\text{and}\quad A_h/A\le C(1+L)^{-\alpha/(1-\alpha)}.
+\]
+For the second inequality we use $w_h/W\le C(1+L)^{-1/(1-\alpha)}$ in the record bound.
+
+\emph{Bounding the derivative.} To prove \eqref{eq:6.10}, we take $b\coloneqq(p+G'(x))/2$. Since $|G'(x)-p|=2LA/W$, it suffices to consider $L\ge c_0$. Let $\sigma\coloneqq\operatorname{sgn}(p-b)$ and let $\rho$ be a contact of $p$. By continuity and monotonicity of $G'$, there exists a contact $\rho_b$ of $b$ between $\rho$ and $x$. We have $\sigma(x-\rho_b)\ge0$. Further, $\psi_p'(\rho_b)=\sigma\delta$ and $\psi_p'(x)=2\sigma\delta$. Using the tangent at $\rho_b$, we obtain
+\[
+\psi_p(\rho_b)+\delta|x-\rho_b|\le\psi_p(x)\le DA/H.
+\]
+We claim that
+\[
+\psi_b(z)=\psi_p(z)-\psi_p(\rho_b)-\sigma\delta(z-\rho_b)\ge\delta|z-\rho_b|-3DA/H \quad\text{for}\quad z\ge0.
+\]
+For $\sigma(z-\rho_b)\le0$, we use $\psi_p(z)\ge0$ and $\psi_p(\rho_b)\le DA/H$. For $\sigma(z-\rho_b)>0$, we substitute the bound $\psi_p(z)\ge\psi_p(x)+2\sigma\delta(z-x)$ from the tangent at $x$. Subtracting the tangent at $\rho_b$ leaves the term $\delta|z-\rho_b|$ and an error bounded below by $-\psi_p(\rho_b)-2\delta|x-\rho_b|\ge-3DA/H$.
+
+Let $V\coloneqq A_H(b)$. For any $z$ such that $\psi_b(z)\le V/H$, we have $\delta|z-\rho_b|\le(V+3DA)/H$. In particular, the length of this sublevel is at most $C(V+DA)/(H\delta)$. By \eqref{eq:3.15} we have $w_H(b)\le C(V+DA)/\delta$. Applying the bound in terms of widths in \eqref{eq:5.4} at $b$ to $h$ and $H$, and using \eqref{eq:6.12}, we obtain
+\[
+V\le CA_h\left(\frac{V+DA}{\delta w_h}\right)^\beta\le CA_h^{1-\beta}(V+DA)^\beta.
+\]
+If $V>DA$, this implies $V\le CA_h$. If $V\le DA$, we obtain $V\le CA_h^{1-\beta}(DA)^\beta$. Let $\nu\coloneqq\alpha(1-\beta)/(1-\alpha)$. Inserting the preceding power bounds on $A_h/A$ and $w_h/W$, and using $w_H(b)\ge cw_h(b)\ge cw_h$, we have
+\[
+V/A\le CD^\beta(1+L)^{-\nu} \quad\text{and}\quad w_H(b)/W\ge c(1+L)^{-1/(1-\beta)}.
+\]
+The constants here are independent of $D$ once the height is sufficiently large for the specified $D$.
+
+If $L$ were unbounded at a fixed $D$, then along a subsequence we would have $V=o(A)$. At displacement $j_H(b)$, the first absolute moment of the score at $b$ is at most $V$. Let $z\coloneqq j_H(b)/H$. By \eqref{eq:3.4}, $H\psi_b(z)\le V$. The formula for $\psi_b$ and its lower bound imply that the change back to label $p$ is bounded in absolute value by
+\[
+H\psi_p(\rho_b)+H\delta|z-\rho_b|\le V+4DA.
+\]
+By Markov's inequality, the free score at $p$ would be greater than $-(4D+2)A$ with probability tending to one. This contradicts \eqref{eq:6.9} for one starting point, proving \eqref{eq:6.10}.
+
+\emph{A uniform estimate outside the sublevel.} We also use the following consequence of the proof of \eqref{eq:6.10}. For any interval $J$ of at most $W$ starts and fixed $D\ge1$, at all sufficiently large records we have
+\begin{equation}\label{eq:6.13}
+\mathbb{P}\left\{\begin{array}{c}\exists\, i\in J \text{ and } y\in\mathbb{Z}_{\ge0} \text{ with } H\psi_p(y/H)\ge DA\\ \text{and } R_i^H(i+y)\ge-DA/4\end{array}\right\}\le C\exp(-cD^{1-\beta}).
+\end{equation}
+Here $C$ and $c$ are independent of $D$. At each of the two boundary points $x$ of the sublevel $\{H\psi_p\le DA\}$, we use the same label $b\coloneqq(p+G'(x))/2$. By the tangent at $x$ evaluated at $\rho$, and \eqref{eq:3.15} and \eqref{eq:3.16}, we have
+\[
+\delta\ge\frac{DA}{2H|x-\rho|}\ge c_0A/W.
+\]
+In the second inequality we use $H|x-\rho|\le CW(1+D)$ and $D\ge1$. The tangent at $x$ also gives $\psi_p(\rho_b)\ge\psi_p(x)-2\delta|x-\rho_b|$. Since $\psi_p(\rho_b)\ge0$, we obtain $\psi_p(\rho_b)+\delta|x-\rho_b|\ge DA/(2H)$. For $z=y/H$ such that $\sigma(z-x)\ge0$, the score increases by
+\[
+H(\psi_p(z)-\psi_b(z))=H\bigl(\psi_p(\rho_b)+\sigma\delta(z-\rho_b)\bigr)\ge DA/2
+\]
+upon changing to $b$. Any path in \eqref{eq:6.13} on this side therefore has tilted score at least $DA/4$.
+
+By the lower bound on $w_H(b)/W$ we may cover $J$ by at most $C(1+L)^{1/(1-\beta)}$ intervals of at most $w_H(b)$ starts. Applying \eqref{eq:3.17} on each interval at scale $V$ and inserting the upper bound on $V/A$, we bound the probability for this side by
+\[
+C(1+L)^{1/(1-\beta)}\exp\bigl(-cD^{1-\beta}(1+L)^\nu\bigr).
+\]
+Since $\nu>0$ and $D\ge1$, we can absorb the polynomial factor into the exponential. Summing over the two sides proves \eqref{eq:6.13}.
+
+\emph{Bounding the mean cost.} To prove \eqref{eq:6.11}, we first note that if $H\psi_p(x)\le DA$, then the interval of radius $\varepsilon W/H$ about $x$ is contained in the sublevel $\{H\psi_p\le(D+1)A\}$ for some $\varepsilon=\varepsilon_D>0$. Indeed, on the larger sublevel we have $|\psi_p'|\le C_{D+1}A/W$ by \eqref{eq:6.10}. By the mean value theorem the distance from $x$ to either boundary is at least $W/(C_{D+1}H)$.
+
+Let $x=y/H$ belong to the smaller sublevel and suppose $a_H(y)>MA$ for a large constant $M>1$. We write $j\coloneqq j_H$ and $\sigma\coloneqq\operatorname{sgn}(y-j)$, which is nonzero since $a_H(j)\le A$. For a large fixed $L$ let $b\coloneqq p-\sigma LA/W$. We have $A/W\to0$ by \eqref{eq:4.1}, which implies that $b$ is in the enlarged compact interval for all sufficiently large $H$. Let $x'\coloneqq x+\sigma\varepsilon W/H$. We have $\psi_b(x')\ge0$ and $H\psi_p(x')\le(D+1)A$. Since $\psi_b-\psi_p$ is affine with slope $-\sigma LA/W$, for any integer $z\ge0$ with $\sigma(z-y)\le0$ we have
+\[
+a_H(z;b)\ge H\psi_b(z/H)\ge(L\varepsilon-D-1)A+LA|z-y|/W.
+\]
+For this we use the bound $H(\psi_b-\psi_p)(x')\ge-(D+1)A$, the distance $|x'-z/H|=(\varepsilon W+|z-y|)/H$, and $\psi_p(z/H)\ge0$.
+
+By \eqref{eq:3.16} we have $|y-j|\le C_DW$. The change in the mean cost at displacement $z$ equals $H(\psi_b-\psi_p)(z/H)$. Since $a_H(y)>MA$ and $a_H(j)\le A$, the slope of the secant of $a_H(\cdot\,;b)$ from $j$ towards $y$ in direction $\sigma$ is at least
+\[
+\frac{(M-1)A}{C_DW}-\frac{LA}{W}\ge LA/W
+\]
+if $M>1+2C_DL$. By convexity of the mean costs this extends the preceding lower bound on $a_H(z;b)$ to $\sigma(z-y)>0$. For large $L$, the minimum cost is at least $c_DLA$, and by counting displacements of cost at most $2V$ we have
+\[
+V=A_H(b)\ge c_DLA \quad\text{and}\quad w_H(b)\le CVW/(LA).
+\]
+Using the height $h$ in \eqref{eq:6.12}, we have $A_h\asymp LAw_h/W$. By \eqref{eq:5.4} at $b$ and \eqref{eq:6.12},
+\[
+V/A_h\le C(w_H(b)/w_h)^\beta\le C(V/A_h)^\beta.
+\]
+Since $\beta<1$, this bounds $V/A_h$ independently of $L$. We have $A_h\le CA$, contradicting $V\ge c_DLA$ for sufficiently large $L$. We fix such an $L$ before $M$, and then take $H$ large enough for the estimates above. This proves \eqref{eq:6.11}.
+\end{proof}
+
+\subsection{Simultaneous high scores and growth from a record}\label{sec:6.3}
+We next use the estimate for low scores and Lemma~\ref{thm:5.1} to produce high scores. For the variance argument below, we need a single event on which many specified pairs of endpoints can be joined at a high score. Further, the event must depend only on the weights in a prescribed tube.
+
+\begin{lemma}\label{thm:6.6}
+Fix $D,F\ge1$, and let $\rho$ be a contact of $p$. Uniformly for all sufficiently large records and $H/2\le m\le H$,
+\begin{equation}\label{eq:6.14}
+m\psi_p(y/m)\le DA \quad\Longrightarrow\quad \mathbb{P}\{R_0^m(y)>FA\}\ge c_{D,F}>0 \qquad\text{for } y\in\mathbb{Z}_{\ge0}.
+\end{equation}
+Further, fix any integer $z$. There exists a constant $R$ depending only on the record parameters, $D,F$, the model and the label interval such that the following event has probability at least $c'_{D,F}>0$. For every start $i\in[z,z+W)$ and every displacement $y\in\mathbb{Z}_{\ge0}$ such that $H\psi_p(y/H)\le DA$, there exists a path from $i$ to $i+y$ through $H$ rows with score at least $FA$. The path satisfies $|x-z-\rho j|\le RW$ at each counted vertex $(x,j)$. The event is increasing and is measurable with respect to the weights in this tube.
+\end{lemma}
+
+\begin{proof}
+We first prove \eqref{eq:6.14}. The height $m$ is a record with uniform parameters and $A_m\asymp A$. In \eqref{eq:6.11} at $m$ we can replace $D$ by a fixed multiple to account for $A/A_m$. This bounds the first absolute moment of $R_0^m(y)/A$ uniformly, which gives tightness. Every subsequential limit as $H\to\infty$ has unbounded support below. Indeed, for any fixed negative threshold, \eqref{eq:6.9} at height $m$ and $R_0^m(y)\le U_0^m$ give a positive lower bound for the probability of the corresponding closed lower half-line. By the portmanteau theorem in \cite[Theorem 5.25]{Kal21} this lower bound holds in the limit.
+
+Since $y/m$ belongs to a compact interval, we have $y\le CH$. In particular, the normalized maxima use $O(H^2)$ weights and have coefficients in $[0,1/A]$. As in the proof of \eqref{eq:5.4}, we have $\log(2+H)/A\to0$ by \eqref{eq:4.1} and \eqref{eq:5.2}. Lemma~\ref{thm:5.1} implies that every subsequential limit has unbounded support above, since it is nonconstant. If \eqref{eq:6.14} failed, we could find a sequence with probabilities tending to zero and a further weakly convergent subsequence by \cite[Theorem 23.2]{Kal21}. The limiting law assigns positive probability to the open half-line $(F,\infty)$, contradicting the open set inequality in the portmanteau theorem.
+
+\emph{Connecting an interval of starts to a common point.} We show that with probability at least $1/2$ an interval of consecutive starts can be joined to a common station by paths of score at least $-C_1A$. Fix a small constant $\lambda>0$ and let $r=2^J$ be the largest power of two at most $\lambda W$. We construct connections from $r$ consecutive starting stations to a common point in $J$ stages. At stage $j\in\{1,\dots,J\}$, we use a fresh slab of $h_l\coloneqq m(l,p)$ rows, where $l\coloneqq 2^j$. Since $l\le\lambda W$ and the largest dyadic height at most $H$ has width at least $cW$, we have $h_l\le H$ for $\lambda$ sufficiently small. Further, $l\le w_{h_l}\le Cl$ by \eqref{eq:6.1} and the subsequent comparison, and
+\[
+h_l\le C(l/W)H
+\]
+by $W/w_{h_l}\le CH/h_l$ from \eqref{eq:5.4}.
+
+Let $y_l$ denote the first displacement such that $a_{h_l}(y_l)\le 2A_{h_l}$. At stage $j$ we partition the original starts from left to right into groups of $l$ consecutive sites. We suppose that the two halves of each group have been connected to prescribed stations $l/2$ apart. This holds at $j=1$ if we take the stations to be the starts themselves. At each later stage, it follows from the fact that the prescribed displacements at earlier stages agree for the two halves. We use displacements $y_l+l/2$ from the left station and $y_l$ from the right to reach a common station. Since the interval of displacements of cost at most $2A_{h_l}$ has $w_{h_l}\ge l$ elements, both displacements belong to this interval.
+
+We denote the total height by $s$ and the displacement from the first start to the final common station by $y_0$. Using the fact that $j_{h_l}$ belongs to the same interval as $y_l$ and \eqref{eq:3.15}, we have $|y_l-\rho h_l|\le Cl$. Summing the bounds on heights and displacements gives
+\[
+s=\sum_{j=1}^J h_{2^j}\le C\lambda H \quad\text{and}\quad y_0=\sum_{j=1}^J\big(y_{2^j}+2^{j-1}\big) \quad\text{and}\quad |y_0-\rho s|\le C\lambda W.
+\]
+At stage $j$, we use $2r/l$ optimal scores, each of first absolute moment at most $3A_{h_l}$. We claim that with probability at least $1/2$, all the scores at all stages are at least $-C(1+J-j)A_{h_l}$ for their corresponding $j$. To see this we use \eqref{eq:3.5} and sum the bounds $C'2^{J-j}\exp(-cC(1+J-j))$ over $j$, taking $C$ sufficiently large. On this event every resulting path has score at least $-C_1A$, since by \eqref{eq:6.8} at $2^j$ we have
+\[
+\sum_{j=1}^J(1+J-j)A_{h_{2^j}}\le CA\sum_{j=1}^J(1+J-j)(2^j/W)^\alpha\le C'A.
+\]
+Here we use $A_{h_{2^j}}=\Lambda(2^j)$ and sum a geometric series with a linear factor.
+
+\emph{The connections between two intervals.} We now show that with probability bounded below every admissible pair of a start and a terminal is joined by a path of score at least $FA$ inside the tube. We cover the possible starts and terminal stations by intervals of $r$ consecutive sites. By \eqref{eq:3.16} the two ranges have lengths $O_D(W)$, and $r>\lambda W/2$, so the number of intervals is bounded for fixed $D,\lambda$. Fix two intervals containing at least one admissible pair $(i,i+y)$. Let $u$ denote the leftmost start of the first interval and $v$ the rightmost terminal of the second. We use the preceding construction to connect all the starts to $u+y_0$ through the first $s$ rows. In the last $s$ rows we use its image under a half turn to connect $v-y_0$ to all the terminals. Under the half turn the order of the counted vertices is reversed. In particular, the common target in row $s-1$ of the original construction becomes the common start in row $H-s$ of the reversed construction. The list of counted rows becomes $H-s,\dots,H-1$, and the law of the scores and the row charge are unchanged.
+
+We write $m\coloneqq H-2s$ and $y'\coloneqq v-u-2y_0$ for the height and required displacement in the independent middle block. We take $\lambda$ small enough that $m\ge H/2$. Combining $|v-u-y|\le 2r$ with $|y-\rho H|\le C_DW$ and $|y_0-\rho s|\le C\lambda W$, we have
+\[
+|y'/m-y/H|\le\frac{|v-u-y|+2|y_0-\rho s|+2s|y/H-\rho|}{m}\le C_D\lambda W/H.
+\]
+By the neighborhood estimate in the proof of \eqref{eq:6.11} using \eqref{eq:6.10}, we may fix $\lambda$ sufficiently small that $y'\ge0$ and $m\psi_p(y'/m)\le(D+1)A$. We apply \eqref{eq:6.14} to the middle block with constants $D+1$ and $F+2C_1$. By independence of the three blocks, with probability bounded below uniformly we have connections of score at least $FA$ between every pair of stations in these intervals.
+
+The events of having the required connections for each pair of intervals are increasing. By positive association and the bound on the number of intervals, the probability that all the events hold simultaneously is bounded below uniformly in $H$. Finally, \eqref{eq:3.17} bounds by $Ce^{-cR}$ the probability of even one path of score at least $FA$ from $[z,z+W)$ leaving the indicated tube. Taking $R$ sufficiently large and subtracting this error proves the lower bound on the probability of the required connections inside the tube. The event that such connections exist is increasing and uses only the weights in the tube.
+\end{proof}
+
+\emph{Growth above a record.} We use the simultaneous estimate to relate a variance computed at a height $T$ to a sum of contributions from slabs of height $H$.
+
+\begin{proposition}\label{thm:6.7}
+Let $H$ be a record and let $\eta_0\coloneqq 1/(1+2\beta)$. For every $T\ge H$ we have
+\begin{equation}\label{eq:6.15}
+\frac{T}{H}\le C\frac{w_T}{W}\left(\frac{A_T}{A}\right)^2 \quad\text{and}\quad \frac{w_T}{W}\ge c(T/H)^{\eta_0}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first reduce \eqref{eq:6.15} to its first inequality for large $H$ and $T=qH$ with $q$ a positive integer. By \eqref{eq:5.4} we have $A_T/A\le C(w_T/W)^\beta$. Inserting this into the first inequality gives the second inequality. For bounded $H$, the first follows from $w_Td_T^2\ge cT$ in \eqref{eq:3.7} and $A_T\ge d_T$. For larger $H$ it suffices to prove the assertion for $T=qH$ with $q$ a positive integer. Indeed, $H\lfloor T/H\rfloor\in[T/2,T]$, and replacing $T$ by this height changes the ratios by bounded factors by \eqref{eq:5.4}.
+
+\emph{An upper bound on the variance.} In this step we prove a covariance bound for the centered variables $D_i$ defined below. Let $\mathcal{F}_T$ denote the sigma-field generated by all the weights on rows at and above $T$. We define
+\[
+X_i\coloneqq S((i,0),(i+j_T,T)) \quad\text{and}\quad D_i\coloneqq X_i-\mathbb{E}[X_i\mid\mathcal{F}_T].
+\]
+Our first claim is that
+\[
+\sum_{j\in\mathbb{Z}}|\mathbb{E}D_0D_j|\le Cw_TA_T^2.
+\]
+We subtract the conditional mean to account for the fact that the terminal increments in \eqref{eq:4.4} for different $X_i$ can depend on the same weights in rows at and above $T$.
+
+Fix a contact $\rho$ of $p$ and let $L\ge1$. In the translated version of \eqref{eq:4.4} for $X_i$, we restrict the paths, including their entrance to row $T$, to the tube of radius $Lw_T$ about the line of slope $\rho$ through $(i,0)$. We truncate the resulting maximum to the interval $[-LA_T,LA_T]$, using the lower endpoint if there are no paths. Let $X_i^{(L)}$ denote this variable. We have $X_i^{(L)}=X_i$ whenever a recovering path stays in the tube and $|X_i|\le LA_T$. By \eqref{eq:6.6} with $j=j_T$ and Cauchy--Schwarz, there exists $\theta>0$ such that
+\[
+\|X_i-X_i^{(L)}\|_2\le\big(\|X_i\|_4+LA_T\big)\mathbb{P}\{X_i\ne X_i^{(L)}\}^{1/4}\le CA_Te^{-cL^\theta}.
+\]
+Here $|j_T-\rho T|\le Cw_T$ by \eqref{eq:3.15}.
+
+The terminal differences on row $T$ in \eqref{eq:4.4} are $\mathcal{F}_T$-measurable by \eqref{eq:1.1}, since the directed targets eventually lie above their starting row. Conditional on $\mathcal{F}_T$, the restricted variables for $0$ and $j$ are independent when $|j|>2Lw_T$, as their sets of weights below row $T$ are disjoint. We write $D_i^{(L)}\coloneqq X_i^{(L)}-\mathbb{E}[X_i^{(L)}\mid\mathcal{F}_T]$. Subtracting the conditional expectation is an orthogonal projection of norm at most one in $L^2$, and hence $\|D_i-D_i^{(L)}\|_2\le\|X_i-X_i^{(L)}\|_2$. For $|j|\ge 3w_T$ we take $L=|j|/(3w_T)$, and use $\mathbb{E}D_0^{(L)}D_j^{(L)}=0$ to find that
+\[
+|\mathbb{E}D_0D_j|\le\|D_0-D_0^{(L)}\|_2\|D_j\|_2+\|D_0^{(L)}\|_2\|D_j-D_j^{(L)}\|_2\le CA_T^2e^{-c(|j|/w_T)^\theta}.
+\]
+For smaller $|j|$ we use $\|D_i\|_2\le CA_T$. Summation over $j$ proves the claim.
+
+\emph{Scores along a recovering path.} We bound the expected total absolute score of a recovering path over the $q$ slabs of height $H$, together with the expected total variation of the intervals containing its entrances. We select a recovering path from zero by a fixed measurable rule. Let $K_l$ denote its first entrance station on row $lH$ for $0\le l\le q$, and let $R_l$ denote its score in rows $lH,\dots,(l+1)H-1$ for $0\le l<q$. By additivity and recovery we have
+\[
+\sum_{l=0}^{q-1}R_l=X_0-S((K_q,T),(j_T,T)).
+\]
+By the one-sided supremum in the proof of \eqref{eq:6.6} at height $T$, the positive part of $S((K_q,T),(j_T,T))$ is bounded by a variable of first norm at most $CA_T$ plus $CA_T|K_q-j_T|/w_T$. The expectation of the latter is at most $CA_T$ by \eqref{eq:6.6} and \eqref{eq:3.15}. Since $\mathbb{E}|X_0|\le CA_T$, we obtain $\mathbb{E}(\sum_lR_l)^-\le CA_T\le CqA$, where we use \eqref{eq:5.4} in the last bound.
+
+We define the indices of the intervals containing the entrances, and their total variation, by
+\[
+k_l\coloneqq\left\lfloor\frac{K_l-\rho lH}{W}\right\rfloor \quad\text{and}\quad L\coloneqq\sum_{l=0}^{q-1}|k_{l+1}-k_l|.
+\]
+In particular, $k_0=0$ and $L$ is integrable by \eqref{eq:6.6}. For the $l$th slab and each $k\in\mathbb{Z}$, let $Y_{l,k}$ denote the positive part of the supremum of
+\[
+R(\pi)/A+c_0|y-\rho H|/W
+\]
+over paths with displacement $y$ through the slab starting at stations in $\rho lH+[kW,(k+1)W)$. For $c_0>0$ sufficiently small, the $Y_{l,k}$ have a uniform exponential moment by \eqref{eq:3.17}. Indeed, the deviation of the last counted vertex from the line through the left endpoint of the interval differs from $|y-\rho H|$ by at most $W+\rho$.
+
+The random indices $k_l$ can depend on all the weights. To estimate the sum of $Y_{l,k_l}$ we sum over deterministic lists of possible indices. Fix $u>0$ and $\theta>0$ sufficiently small. We consider
+\[
+\sum_{\substack{a_0=0\\ a_1,\dots,a_q\in\mathbb{Z}}}\exp\left(\theta\sum_{l<q}\big(Y_{l,a_l}-u|a_{l+1}-a_l|\big)\right).
+\]
+For a deterministic list, the variables in the sum in the exponent are independent by independence of the slabs. Since $\mathbb{E}\exp(\theta Y_{l,a_l})\le C_\theta$, summing over the successive differences $a_{l+1}-a_l$ bounds the expectation of the display by $\big(C_\theta\sum_{j\in\mathbb{Z}}e^{-\theta u|j|}\big)^q$. Retaining the single list $a_l=k_l$ and using Jensen's inequality, we find that
+\[
+\mathbb{E}\sum_{l<q}Y_{l,k_l}\le C_uq+u\mathbb{E}L.
+\]
+For the actual displacement $K_{l+1}-K_l$, the definition of $k_l$ implies that $|K_{l+1}-K_l-\rho H|/W\ge|k_{l+1}-k_l|-1$. This gives
+\[
+A^{-1}\sum_{l<q}R_l+c_0(L-q)\le\sum_{l<q}Y_{l,k_l}.
+\]
+Taking $u=c_0/2$ and using $\mathbb{E}(\sum_lR_l)^-\le CqA$, we obtain $\mathbb{E}L\le Cq$ and then $\mathbb{E}\sum_lY_{l,k_l}\le Cq$. Since $R_l^+\le AY_{l,k_l}$ and $\sum_l|R_l|\le 2\sum_lR_l^++(\sum_lR_l)^-$, we conclude that
+\[
+\mathbb{E}L+A^{-1}\mathbb{E}\sum_l|R_l|\le Cq.
+\]
+
+\emph{Displacements of bounded shape cost.} We show that $\sum_{l<q}\mathbb{P}(G_l)\ge q/2$ for the events $G_l$ defined below. For the same starting intervals, we denote the indicator of the event in \eqref{eq:6.13} in slab $l$ and interval $k$ by $Z_{l,k}$. Fix a large constant $b>0$. By \eqref{eq:6.13} we can take $D$ sufficiently large, and then $H$ above the resulting threshold, so that $\mathbb{E}e^{bZ_{l,k}}\le2$. Applying the preceding calculation to the exponent $\sum_l(bZ_{l,a_l}-|a_{l+1}-a_l|)$ gives
+\[
+b\,\mathbb{E}\sum_lZ_{l,k_l}\le\mathbb{E}L+q\log\left(2\sum_{j\in\mathbb{Z}}e^{-|j|}\right)\le Cq,
+\]
+where $C$ is independent of $b,D$. For a constant $F_0>0$ we define
+\[
+G_l\coloneqq\{H\psi_p((K_{l+1}-K_l)/H)\le DA \ \text{and}\ R_l\le F_0A\}.
+\]
+If $G_l$ fails and $Z_{l,k_l}=0$, then either $R_l<-DA/4$ or $R_l>F_0A$. In particular, $|R_l|/A\ge\min(D/4,F_0)$. Summing and using our estimate on $\mathbb{E}\sum_l|R_l|$, we have
+\[
+\sum_{l<q}\mathbb{P}(G_l^c)\le Cq/b+Cq/\min(D/4,F_0).
+\]
+We fix $b,D,F_0$ in that order sufficiently large that $\sum_{l<q}\mathbb{P}(G_l)\ge q/2$.
+
+\emph{A lower bound from the event of simultaneous high scores.} We bound from below the covariance of $D_0$ with the indicator of the event of Lemma~\ref{thm:6.6} in each slab. In slab $l$, let $Z'_{l,z}$ denote the centered indicator of the event in Lemma~\ref{thm:6.6} for starts in $[z,z+W)$ with $F=F_0+1$. We take the event that the prescribed connections exist inside the tube of radius $RW$ for the fixed $R$ in that lemma. This event is independent of $\mathcal{F}_T$. We define $p_l(z)\coloneqq\mathbb{E}[D_0Z'_{l,z}]$. We show that
+\[
+p_l(z)=\mathbb{E}[X_0Z'_{l,z}]\ge cA\,\mathbb{P}\{G_l,\ z\le K_l<z+W\}.
+\]
+The equality follows since $Z'_{l,z}$ is centered and independent of $\mathcal{F}_T$.
+
+We couple the original weights to weights conditioned on the event of simultaneous high scores in this tube. The coupling leaves the weights outside the tube unchanged and only increases weights inside. To construct it, we order the finitely many weights in the tube deterministically. We use the independent uniform ranks of the original weights to sample the successive conditional quantiles under the conditioned law. For any values of the first several coordinates for which the conditional probability of the event is positive, the density of the next coordinate relative to its original law is proportional to the probability of the event over the remaining coordinates as a function of this next coordinate. Since the event is increasing, this density is nondecreasing. Its average above any threshold is at least its average below that threshold. This implies that the conditional law stochastically dominates the original law, so the same uniform rank gives a value at least as large as the original weight. The probability under the conditional construction that we ever condition on values for which success has zero conditional probability is zero.
+
+In this coupling the upper profile in the recovery formula \eqref{eq:4.4} is unchanged. Each of the scores in the lower rows can only increase. Further, on the original event $\{G_l,\ z\le K_l<z+W\}$, we can replace the segment from $K_l$ to $K_{l+1}$ by one with the same endpoints and score at least $(F_0+1)A$. The original score was at most $F_0A$. The full maximum in \eqref{eq:4.4} increases by at least $A$. The recovery formula holds also for the conditioned array by absolute continuity of its law. Multiplying the difference between the conditional and original expectations of $X_0$ by the probability of the conditioning event proves the lower bound on $p_l(z)$. In particular, $p_l(z)\ge0$ for every $l,z$.
+
+\emph{Summation over disjoint tubes.} We now combine the lower bounds on $p_l(z)$ with the covariance bound to prove \eqref{eq:6.15}. Let $d_0\coloneqq\lceil 2RW\rceil+1$. For any fixed residue class of $z$ modulo $d_0$, all the $Z'_{l,z}$ in that class over all $l<q$ are pairwise orthogonal, since their sets of weights are disjoint. Their second norms are at most one. We recall that for any finite orthogonal family $(Z_a)$ of second norms at most one and real $Y\in L^2$, expanding $\mathbb{E}(Y-\sum_a(\mathbb{E}YZ_a)Z_a)^2\ge0$ gives $\sum_a(\mathbb{E}YZ_a)^2\le\mathbb{E}Y^2$. The same bound holds for countable families by increasing finite subsets.
+
+We apply this inequality separately in each residue class to $Y=\sum_{i=1}^MD_i$. By horizontal stationarity we have $\mathbb{E}[D_iZ'_{l,z}]=p_l(z-i)$. Indeed, the tube events translate with their starting intervals, and $\mathcal{F}_T$ is invariant as a sigma-field under horizontal translation, which gives the same translation rule for the conditional expectations. Summing over the $d_0$ classes and using our covariance estimate, we have
+\[
+\sum_{l<q}\sum_{z\in\mathbb{Z}}\frac1M\left(\sum_{i=1}^Mp_l(z-i)\right)^2\le\frac{d_0}{M}\mathbb{E}\left(\sum_{i=1}^MD_i\right)^2\le CWw_TA_T^2.
+\]
+Here we use $d_0\le CW$ and $\mathbb{E}(\sum_{i=1}^MD_i)^2\le M\sum_{j\in\mathbb{Z}}|\mathbb{E}D_0D_j|$. For fixed $l$, we expand the square on the left and write $u=z-i$ and $v=z-i'$ for the two arguments. There are $(M-|u-v|)^+$ choices of $z$ with both $i,i'\in[1,M]$. This gives
+\[
+\sum_{u,v\in\mathbb{Z}}p_l(u)p_l(v)(1-|u-v|/M)^+\uparrow\left(\sum_{z\in\mathbb{Z}}p_l(z)\right)^2,
+\]
+where we use the nonnegativity of $p_l$. In the lower bound on $p_l(z)$, summing over $z$ counts exactly $W$ intervals $[z,z+W)$ containing the integer $K_l$. By Cauchy--Schwarz and $\sum_{l<q}\mathbb{P}(G_l)\ge q/2$, we obtain
+\[
+CWw_TA_T^2\ge cA^2W^2\sum_{l<q}\mathbb{P}(G_l)^2\ge c'qA^2W^2.
+\]
+Dividing by $A^2W^2$ and recalling that $q=T/H$ proves \eqref{eq:6.15}.
+\end{proof}
+
+\subsection{The frequency of records and estimates at smaller heights}\label{sec:6.4}
+We now show that the estimate for growth above a record implies that records occur frequently among the dyadic heights. We also need a stronger estimate for the number of records in an interval whose upper endpoint is itself a record.
+
+\begin{definition}
+For a height $h$, we write $R(h)\coloneqq w_h/h$ and $s_h\coloneqq A_h/h$, and $\Delta(h)\coloneqq A_h/w_h$. For $j\in\mathbb{Z}_{\ge0}$, we define
+\[
+h_j\coloneqq 2^j \quad\text{and}\quad W_j\coloneqq w_{h_j} \quad\text{and}\quad F_j\coloneqq A_{h_j} \quad\text{and}\quad \overline{W}_j\coloneqq\max_{0\le i\le j}W_i.
+\]
+\end{definition}
+
+By \eqref{eq:3.15} we have $R(h)\asymp\ell_p(s_h)$. By \eqref{eq:5.4}, we have $\overline{W}_j\asymp W_j$, and for $h\le H$ we have
+\begin{equation}\label{eq:6.16}
+\frac{s_H}{s_h}\le C(h/H)^\eta \quad\text{and}\quad \frac{\Delta(H)}{\Delta(h)}\le C(w_h/w_H)^{1-\beta}\le C'.
+\end{equation}
+For the first inequality we multiply the bound on $A_H/A_h$ in terms of the heights by $h/H$. For the second we multiply the bound in terms of the widths by $w_h/w_H$.
+
+\begin{definition}
+Fix $0<\lambda<1/3$. We denote the set of indices at which $F_j/\overline{W}_j^{\lambda}$ attains its running maximum by $\mathcal{R}_\lambda$. We write $g_\lambda(m)$ for the distance to the last such index through $m$. Explicitly, we define
+\begin{equation}\label{eq:6.17}
+\mathcal{R}_\lambda\coloneqq\left\{j\ge0:\frac{F_j}{\overline{W}_j^{\lambda}}=\max_{0\le i\le j}\frac{F_i}{\overline{W}_i^{\lambda}}\right\} \quad\text{and}\quad g_\lambda(m)\coloneqq m-\max(\mathcal{R}_\lambda\cap[0,m]).
+\end{equation}
+\end{definition}
+
+The sets $\mathcal{R}_\lambda$ increase as $\lambda$ decreases since $\overline{W}_j$ is nondecreasing. For each $j\in\mathcal{R}_\lambda$ the height $h_j$ satisfies \eqref{eq:6.8} with exponent $\lambda$ and a uniform constant. Indeed, for $1\le r\le W_j$, let $i$ denote the index of the first dyadic height with width at least $r$. Then $i\le j$ and $\overline{W}_i\le Cr$, by the definition of $i$ and the bound at consecutive dyadic heights in \eqref{eq:5.4}. By \eqref{eq:6.17} we have
+\[
+\Lambda(r)=F_i\le F_j(\overline{W}_i/\overline{W}_j)^\lambda\le CF_j(r/W_j)^\lambda.
+\]
+
+\emph{The number of records in a dyadic range.}
+
+\begin{lemma}\label{thm:6.8}
+For $n\ge m\ge0$ and $l\coloneqq m-g_\lambda(m)$, we have
+\begin{equation}\label{eq:6.18}
+\frac{W_m}{W_n}\le C_\lambda2^{-\eta_0(n-m)+2\lambda g_\lambda(m)} \quad\text{and}\quad \frac{R(h_l)}{R(h_m)}\le C_\lambda2^{2\lambda g_\lambda(m)}.
+\end{equation}
+Further, $g_\lambda(m)\le C_\lambda\log(2+m)$, and for $0<u<v<\infty$ and all sufficiently large $N$ we have
+\begin{equation}\label{eq:6.19}
+\#(\mathcal{R}_\lambda\cap[uN,vN])\ge c_{\lambda,u,v}N.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $l$ is the last index in $\mathcal{R}_\lambda$ through $m$, the running maximum through $m$ equals the entry at $l$. Using $\overline{W}_i\asymp W_i$ and \eqref{eq:5.4} we find that
+\[
+F_m/F_l\le(\overline{W}_m/\overline{W}_l)^\lambda\le C(W_m/W_l)^\lambda\le C2^{\lambda(m-l)}.
+\]
+We apply \eqref{eq:6.15} from $h_l$ to $h_n$, and insert $F_n/F_l=(F_n/F_m)(F_m/F_l)$. By the preceding bound and \eqref{eq:5.4} between $h_m$ and $h_n$, we have
+\begin{align*}
+2^{n-l}&\le C_\lambda(W_n/W_l)(F_n/F_l)^2\\
+&\le C_\lambda(W_n/W_m)^{1+2\beta}(W_m/W_l)2^{2\lambda(m-l)}.
+\end{align*}
+Dividing by $2^{m-l}$ and using $W_m/W_l\le C2^{m-l}$, we obtain
+\[
+W_m/W_n\le C_\lambda2^{-\eta_0(n-m)+2\lambda\eta_0(m-l)}.
+\]
+Since $\eta_0=1/(1+2\beta)\le1$ and $m-l=g_\lambda(m)$, this proves the first inequality in \eqref{eq:6.18}. Taking $n=m$ before replacing $W_m/W_l$ gives the second inequality, since $R(h_l)/R(h_m)=2^{m-l}W_l/W_m$.
+
+By \eqref{eq:5.2} and \eqref{eq:6.15} at $h_l$ and $h_m$, we have
+\[
+c(1+m)^{-27}(W_m/W_l)^{1/2}\le F_m/F_l\le C(W_m/W_l)^\lambda \quad\text{and}\quad W_m/W_l\ge c_\lambda2^{\eta_0(m-l)}.
+\]
+Since $1/2-\lambda>0$, these estimates imply $m-l\le C_\lambda\log(2+m)$.
+
+To count the indices, let $M_m$ denote the running maximum of $\log_2(F_i/\overline{W}_i^{\lambda})$ through $m$. We have
+\[
+|M_m-(1/2-\lambda)\log_2\overline{W}_m|\le C\log(2+m).
+\]
+For the upper bound we use $F_i\le C\sqrt{\overline{W}_i}$ and monotonicity of $\overline{W}_i$. For the lower bound we use the entry at $m$ and \eqref{eq:5.2}. Let $m\coloneqq\lceil uN\rceil$ and $n\coloneqq\lfloor vN\rfloor$. By \eqref{eq:6.18} and the logarithmic estimate for $g_\lambda(m)$, we have $\log_2(\overline{W}_n/\overline{W}_m)\ge\eta_0(n-m)-C_\lambda\log(2+m)$. Inserting this in the preceding estimate for the two running maxima, we obtain $M_n-M_m\ge c_{\lambda,u,v}N$ for large $N$. Each increase occurs at an index in $\mathcal{R}_\lambda$ and is bounded by a constant since $F_{i+1}\le4F_i$ by \eqref{eq:3.10}. This proves \eqref{eq:6.19}.
+\end{proof}
+
+\emph{Power bounds below a record.}
+
+\begin{lemma}\label{thm:6.9}
+There exists a uniform $\kappa\in(0,1/4)$ such that for every record $H$ with the fixed parameters in \eqref{eq:6.8},
+\begin{equation}\label{eq:6.20}
+c(h/H)^{1-\kappa}\le\min\{w_h/W,A_h/A\}\le\max\{w_h/W,A_h/A\}\le C(h/H)^\kappa \qquad\text{for } 1\le h\le H.
+\end{equation}
+When $H=h_j$ is dyadic, for every integer $0\le m\le j$ we have
+\begin{equation}\label{eq:6.21}
+\#(\mathcal{R}_{\alpha/2}\cap[m,j])\ge c(j-m)-C.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove the upper bounds in \eqref{eq:6.20} and the bound \eqref{eq:6.21}. By \eqref{eq:5.4}, rounding $H$ and $h$ down to powers of two changes the ratios by bounded factors and only requires a bounded enlargement of the record constant. We write $H=h_j$ and $h=h_m$. Let $\lambda\coloneqq\alpha/2$ and $l\coloneqq m-g_\lambda(m)$. For $i\le j$ we have $W_i\le CW_j$, and by \eqref{eq:6.8} and \eqref{eq:6.3},
+\[
+F_i\le CF_j(\overline{W}_i/\overline{W}_j)^\alpha.
+\]
+Applying this at $l$, using the comparison of $F_m$ with $F_l$ from the proof of Lemma~\ref{thm:6.8}, and bounding $F_m/F_j$ below by \eqref{eq:5.4}, we obtain
+\[
+c(\overline{W}_m/\overline{W}_j)^\beta\le F_m/F_j\le C(\overline{W}_m/\overline{W}_l)^\lambda(\overline{W}_l/\overline{W}_j)^\alpha.
+\]
+Rearranging gives
+\[
+(\overline{W}_m/\overline{W}_l)^{\alpha-\lambda}\le C(\overline{W}_j/\overline{W}_m)^{\beta-\alpha}.
+\]
+On the other hand, \eqref{eq:6.15} from $h_l$ to $h_j$ and \eqref{eq:5.4} imply
+\[
+2^{j-m}\le2^{j-l}\le C(W_j/W_l)^{1+2\beta}\le C(\overline{W}_j/\overline{W}_m)^{(1+2\beta)(1+(\beta-\alpha)/(\alpha-\lambda))}.
+\]
+For the last inequality we factor $\overline{W}_j/\overline{W}_l$ at $m$ and use the preceding comparison. We conclude that $W_m/W_j\le C2^{-c(j-m)}$ for some $c>0$. The record property gives $F_m/F_j\le C2^{-c\alpha(j-m)}$. We also have $F_m/F_j\ge c2^{-\beta(j-m)}$ by \eqref{eq:5.4} and $W_j/W_m\le C2^{j-m}$.
+
+For all $i\le m$, dividing the record estimate on $F_i$ by $\overline{W}_i^{\lambda}$ and using $\overline{W}_i\le\overline{W}_m$ gives
+\[
+\frac{F_i}{\overline{W}_i^{\lambda}}\le C\frac{F_j}{\overline{W}_j^{\lambda}}(\overline{W}_m/\overline{W}_j)^{\alpha-\lambda}.
+\]
+Between $m$ and $j$, the running logarithmic maximum from the preceding proof increases by at least $(\alpha-\lambda)\log_2(\overline{W}_j/\overline{W}_m)-C\ge c(j-m)-C$. Since its jumps are bounded, this proves \eqref{eq:6.21}.
+
+\emph{The lower bound on the width.} We use the many records in \eqref{eq:6.21} to bound the growth of the lengths of the shape sublevels. At every sufficiently large index $i\in\mathcal{R}_\lambda\cap[m,j]$ the height $h_i$ is a record of exponent $\lambda$ with uniform constant. By \eqref{eq:6.10} with $D=2$, the absolute derivative of $\psi_p$ on the sublevel through $2s_{h_i}$ is at most $CF_i/W_i$. On each side, the mean value theorem implies that the distance from the endpoint of the $s_{h_i}$ sublevel to the corresponding endpoint of the $2s_{h_i}$ sublevel is at least $cs_{h_i}W_i/F_i=cW_i/h_i$. Since $\ell_p(s_{h_i})\asymp W_i/h_i$, there exists a uniform $c'>0$ such that
+\[
+\ell_p(2s_{h_i})\ge(1+c')\ell_p(s_{h_i}).
+\]
+
+By \eqref{eq:6.16}, we can fix an integer $b$ such that $s_{h_v}\le s_{h_u}/3$ whenever $v-u\ge b$. We omit the indices in $\mathcal{R}_\lambda\cap[m,j]$ within $b$ of either endpoint and all indices below the fixed size threshold. Taking every $b$th of the remaining indices in $\mathcal{R}_\lambda$ leaves at least $c''(j-m)-C'$ indices by \eqref{eq:6.21}. For $j-m$ sufficiently large the intervals $[s_{h_i},2s_{h_i}]$ for these indices are disjoint and contained in $[s_{h_j},s_{h_m}]$. By monotonicity of $\ell_p$ we may multiply the preceding factors $1+c'$ over these intervals. Using the comparison $R(h)\asymp\ell_p(s_h)$ only at the two endpoints, we find that for some $\kappa'>0$,
+\[
+R(h_j)/R(h_m)\le C2^{-\kappa'(j-m)}.
+\]
+We include bounded $j-m$ by increasing $C$. Since $R(h_j)/R(h_m)=(W_j/W_m)2^{-(j-m)}$, we get $W_m/W_j\ge c2^{-(1-\kappa')(j-m)}$. Taking $\kappa$ smaller than $\min\{\kappa',1-\beta,1/4\}$ and the exponents in the upper bounds proves \eqref{eq:6.20}.
+\end{proof}
+
+\emph{Uniqueness of contacts.}
+
+\begin{lemma}\label{thm:6.10}
+There exists a uniform $\omega\in(0,1/4)$ such that
+\begin{equation}\label{eq:6.22}
+w_h\le Ch^{1-\omega} \quad\text{and}\quad A_h\le Ch^{(1-\omega)/2} \qquad\text{for } h\ge1.
+\end{equation}
+Each row label $p$ has a unique contact, denoted by $\rho(p)$. The function $\rho$ is locally H\"older continuous and strictly decreasing, and $G$ and $f$ are strictly concave. We write $v_p\coloneqq\rho(p)/(1+\rho(p))$. Then
+\begin{equation}\label{eq:6.23}
+p=p(d)=d+b(d) \quad\text{and}\quad q(p)=b(d) \quad\text{and}\quad v(d)=v_{p(d)}=-b'(d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a dyadic height $h_m$, fix $\lambda\in(0,1/3)$ and let $l\coloneqq m-g_\lambda(m)$. By the logarithmic gap bound after \eqref{eq:6.18} we have $l\ge m/2$ for all large $m$. Equation \eqref{eq:5.4} implies $R(h_m)\le CR(h_l)$. Applying the lower bound for the width in \eqref{eq:6.20} with $h=1$ and $H=h_l$, we obtain $R(h_l)\le C2^{-\kappa l}\le C2^{-\kappa m/2}$. Approximating arbitrary heights by dyadic heights using \eqref{eq:5.4}, and then applying $A_h\le C\sqrt{w_h}$, proves \eqref{eq:6.22}.
+
+We have $\ell_p(s_h)\asymp R(h)\to0$. Every contact belongs to each of these sublevels, which implies uniqueness. For a quantitative bound, given sufficiently small $s>0$, let $h$ be the first dyadic height with $s_h\le s$. Then $s_h\asymp s$ by \eqref{eq:5.4} at consecutive powers of two, and $h\ge c/s$ since $A_h\ge c$. By convexity and \eqref{eq:6.22}, we have
+\[
+\ell_p(s)\le C\ell_p(s_h)\le Ch^{-\omega}\le C's^\omega.
+\]
+For nearby labels $b,p$ we have $\psi_p(\rho(b))\le|p-b|\,|\rho(b)-\rho(p)|\le C|p-b|$, since the contacts lie in a compact interval. Both contacts belong to the sublevel at $C|p-b|$. The bound on its length proves local H\"older continuity of $\rho$.
+
+The supporting inequalities imply that $\rho$ is nonincreasing, and distinct labels cannot share a contact by differentiability of $G$. This gives strict decrease. Any nontrivial affine interval of $G$ or $f$ would produce multiple contacts at one supporting plane, which proves strict concavity. Finally, the correspondence of planes in Section~\ref{sec:3} gives the first two identities of \eqref{eq:6.23} and $v(d)=v_{p(d)}$. For $e>d$, using the maximizing arguments for $b(d)$ and $b(e)$ in the opposite maximizations gives
+\[
+-v_{p(d)}\le\frac{b(e)-b(d)}{e-d}\le-v_{p(e)}.
+\]
+By continuity of $p(\cdot)$ and $\rho$, and the same calculation with interchanged arguments for $e<d$, we conclude that $b'(d)=-v_{p(d)}$.
+\end{proof}
+
+\emph{Selecting smaller heights and estimating the cost of long displacements.} In the following estimates we write $\rho\coloneqq\rho(p)$.
+
+\begin{lemma}\label{thm:6.11}
+There exists a finite $P_0$ such that if $H$ is a record, $L\ge2$ and $H\ge CL^{P_0}$, then there exists $l\in\mathcal{R}_{\alpha/2}$ satisfying
+\begin{equation}\label{eq:6.24}
+cHL^{-P_0}\le h_l\le H/L \quad\text{and}\quad R(h_l)\ge LR(H).
+\end{equation}
+There exists a finite $P$ such that at all records we have
+\begin{equation}\label{eq:6.25}
+a_h(y)\le CA\left[\frac{H}{h}\left(1+\frac{|y-\rho h|}{W}\right)\right]^P \qquad\text{for } 1\le h\le H \text{ and } y\in\mathbb{Z}_{\ge0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $j\coloneqq\lfloor\log_2H\rfloor$. By the lower bound on $w_{h_l}/W$ in \eqref{eq:6.20}, we have $R(h_l)\ge c(H/h_l)^\kappa R(H)$ for $l\le j$. For $C_1$ sufficiently large, both $h_l\le H/L$ and $R(h_l)\ge LR(H)$ hold whenever $j-l\ge C_1\log_2L$. By \eqref{eq:6.21} at $h_j$, which is a record with an enlarged constant, the preceding $\lceil C_2\log_2L\rceil$ indices include more than $\lceil C_1\log_2L\rceil+1$ indices in $\mathcal{R}_{\alpha/2}$ if $C_2$ is sufficiently large. Among these indices we can take one with $j-l\ge C_1\log_2L$. Taking $P_0\ge C_2$ and increasing the constant in the height threshold ensures that this range of indices is available and $h_l\ge cHL^{-P_0}$. This proves \eqref{eq:6.24}.
+
+For \eqref{eq:6.25}, let $L\coloneqq C_3(H/h)(1+|y-\rho h|/W)$, with $C_3$ a large constant. When $H\ge CL^{P_0}$ we take $h_l$ as in \eqref{eq:6.24}. Since $h_l\le H/L\le h$, we can partition $h$ into $\lfloor h/h_l\rfloor$ integers in $[h_l,2h_l]$ by distributing the remainder. At each cumulative height $t$ we prescribe the entrance column $\lfloor ty/h\rfloor$. The displacement $z$ on a piece of height $r$ is nonnegative, and the two rounding errors differ by at most one. We obtain
+\[
+|z-\rho r|\le1+r|y-\rho h|/h\le1+rLR(H)/C_3\le1+rR(h_l)/C_3.
+\]
+Since $r\in[h_l,2h_l]$, the height $r$ is a record with uniform parameters and $rR(h_l)\asymp w_r$ by \eqref{eq:5.4}. By \eqref{eq:6.10} at $D=1$, the sublevel $\{\psi_p\le A_r/r\}$ contains the interval of radius $cw_r/r$ about $\rho$. Indeed, the derivative bound $CA_r/w_r$ requires at least this distance for $\psi_p$ to increase from zero to $A_r/r$. We first take $C_3$ large enough to bound $rR(h_l)/C_3$ by $cw_r/2$, and then increase the constant in the height threshold to make $h_l$, and hence $w_r$, large enough to absorb the rounding error. This implies $r\psi_p(z/r)\le A_r$. By \eqref{eq:6.11}, the expected cost on each piece is at most $CA_r\le C'A$. Concatenating the pieces costs at most $CAH/h_l\le C'AL^{P_0}$ in expectation.
+
+If $H<CL^{P_0}$, we have $a_h(y)\le C(h+y)\le C'HL$ since $\rho$ is bounded and $W\le CH$. Using $A\ge c$ and taking $P\ge P_0+1$ gives \eqref{eq:6.25} in both cases.
+\end{proof}
+
+\subsection{Nearby directions with controlled widths}\label{sec:6.5}
+We need a sequence of nearby labels whose velocities remain separated relative to the widths at a sequence of increasing heights. We use the relation between lengths of shape sublevels and the measure of an interval of labels under the image of Lebesgue measure by $G'$.
+
+\begin{definition}
+We denote by $\nu$ the pushforward of Lebesgue measure on $(0,\infty)$ by $G'$, and write $B(z,r)\coloneqq[z-r,z+r]$ for a closed interval of radius $r$.
+\end{definition}
+
+Since $G'$ is strictly decreasing and $G'(\rho(p))=p$, we have $\nu([a,b])=\rho(a)-\rho(b)$ for row labels $a\le b$. For a label $z$ and $s>0$ sufficiently small, let $D\coloneqq\ell_z(s)$. We claim that
+\begin{equation}\label{eq:6.26}
+\nu\big(B(z,s/(2D))\big)\le D \quad\text{and}\quad \nu\big(B(z,4s/D)\big)\ge D/4.
+\end{equation}
+At either endpoint of the sublevel $\{\psi_z\le s\}$, the absolute derivative of $\psi_z$ is at least $s/D$ by the secant from the contact. Since $\psi_z'=z-G'$, the preimage of the smaller label interval lies inside the sublevel. This proves the upper bound. The longer side of the sublevel has length at least $D/2$. On the first half of that side measured from the contact, the distance to its endpoint is at least $D/4$. By the secant to that endpoint, the absolute derivative is at most $4s/D$. This gives an interval of arguments of length at least $D/4$ whose derivatives under $G$ belong to the larger label interval. This proves the lower bound. The arguments lie in the interior for sufficiently small $s$, and the label radii tend to zero uniformly on compact intervals by \eqref{eq:4.2}.
+
+\begin{lemma}\label{thm:6.12}
+Let $H$ be a sufficiently large record, and write $R\coloneqq W/H$ and $\Delta\coloneqq A/W$. For each $\sigma\in\{-1,1\}$ there exist labels $b_l$ for $l\ge1$ with $|b_l-p|\le C\Delta$. At each $b_l$ the height $H$ is a record with the same exponent and a uniform enlargement of the constant, with $A_H(b_l)\asymp A$ and $w_H(b_l)\asymp W$. We define the signed differences $q_l\coloneqq\sigma(v_{b_l}-v_p)$. There exists a uniform $0<\varepsilon<1/10$ such that
+\begin{equation}\label{eq:6.27}
+cR\le q_l\le CR \quad\text{and}\quad q_l-q_{l+1}\ge c2^{-\varepsilon l}R,
+\end{equation}
+and
+\begin{equation}\label{eq:6.28}
+w_{2^lH}(b_l)\le C2^{-4\varepsilon l}R\,2^lH.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show that $H$ remains a record in an interval about $p$, and give upper and lower bounds on the measure of intervals in this neighborhood. We use the lower bound to separate the velocities and the upper bound to select the labels.
+
+\emph{The record at nearby labels.} We show that $H$ is a record, with uniform parameters, at every label near $p$. Since $s_H=A/H=R\Delta$ and $\ell_p(s_H)\asymp R$, by the first bound in \eqref{eq:6.26} we can fix $\gamma>0$ small enough that
+\[
+\nu(B(p,10\gamma\Delta))\le CR.
+\]
+By \eqref{eq:6.16} we have $\Delta\le C\Delta(h)$ for every $h\le H$. We decrease $\gamma$ if necessary so that, for $z\in B(p,4\gamma\Delta)$, we have $|z-p|w_h\le\varepsilon_0A_h$ for every $h\le H$. Equation \eqref{eq:6.4} implies that the costs and widths through height $H$ are comparable at the two labels.
+
+For $1\le r\le w_H(z)$ let $m\coloneqq m(r,z)$. If $m\le H$ then $w_m(p)\asymp w_m(z)\asymp r$, which implies that
+\[
+\Lambda_z(r)=A_m(z)\le CA_m(p)\le C'(w_m(p)/W)^\alpha A\le C''(r/W)^\alpha A.
+\]
+In the middle inequality we use \eqref{eq:6.8} and \eqref{eq:6.3} at $p$. If $m>H$, the largest dyadic height at most $H$ has width at $z$ at least $cW$ and less than $r$. Then $r\asymp W$, and we have the same bound by \eqref{eq:6.2} and \eqref{eq:6.3} at $z$. Since $w_H(z)\asymp W$ and $A_H(z)\asymp A$, this proves the uniform record assertion.
+
+\emph{A lower bound on the measure of intervals.} For any such $z$ and $0<u\le\gamma$ we claim that for some finite $P$,
+\[
+\nu(B(z,u\Delta))\ge cu^PR.
+\]
+For $U\ge H$, we use \eqref{eq:6.15} from the record at $z$ to get $w_H(z)/w_U(z)\le C(U/H)^{-\eta_0}$. Substituting this in \eqref{eq:6.16} at $z$ gives
+\[
+\frac{A_U(z)}{w_U(z)}\le C\Delta(U/H)^{-\eta_0(1-\beta)}.
+\]
+We take $P=1/(\eta_0(1-\beta))$, and we let $U\coloneqq\lceil H(C'/u)^P\rceil$ and $s\coloneqq A_U(z)/U$. By the width comparison \eqref{eq:3.15}, we have $4s/\ell_z(s)\le CA_U(z)/w_U(z)\le u\Delta$ for $C'$ sufficiently large. Further, $\ell_z(s)\ge cw_H(z)/U\ge c'W/U$ by \eqref{eq:5.4}. Applying the second bound in \eqref{eq:6.26}, we obtain $\nu(B(z,u\Delta))\ge cW/U\ge c'u^PR$.
+
+\emph{Selecting the labels.} We choose the labels $b_l$ and prove \eqref{eq:6.27} and \eqref{eq:6.28}. Fix a small $\theta>0$. For each $l\ge1$ we define an interval of labels by
+\[
+I_l\coloneqq\big\{p-\sigma r\Delta:\ \gamma(1+2^{-\theta(l+1/4)})\le r\le\gamma(1+2^{-\theta(l-1/4)})\big\}.
+\]
+Its length and its distance to $I_{l+1}$ are both bounded below by $c_\theta2^{-\theta l}\Delta$. We claim that there exists $b_l\in I_l$ such that
+\[
+\nu(B(b_l,u))\le C_\theta2^{\theta l}Ru/\Delta \qquad\text{for } 0<u\le\gamma\Delta.
+\]
+Suppose to the contrary that at each center in $I_l$ there exists an interval violating the inequality. The interiors of these intervals cover $I_l$, and by compactness a finite subfamily suffices. We consider this subfamily in decreasing order of radius, retaining an interval if it is disjoint from all previously retained intervals. Each rejected interval lies in the interval with the same center and three times the radius of a retained interval. The retained intervals are disjoint and contained in $B(p,10\gamma\Delta)$. By the violation of the inequality on each and the upper bound on $\nu(B(p,10\gamma\Delta))$, the sum of their radii is at most $C\Delta/(C_\theta2^{\theta l})$. The enlarged intervals cannot cover $I_l$ if $C_\theta$ is sufficiently large. This proves the claim.
+
+On our compact interval the absolute differences of contacts are comparable to the corresponding absolute differences of velocities by the mean value theorem for $x\mapsto x/(1+x)$. Since $\rho$ is strictly decreasing, the signs of $v_{b_l}-v_p$ and $v_{b_l}-v_{b_{l+1}}$ are both $\sigma$. The upper mass bound at $p$ gives $q_l\le CR$. The lower bound on the measure of an interval of radius $\gamma\Delta/4$ between $p$ and $I_l$ gives $q_l\ge cR$. We also apply the lower bound to a closed interval of radius $c_\theta2^{-\theta l}\Delta$ in the gap between $I_l$ and $I_{l+1}$, decreasing $c_\theta$ if necessary. We obtain $q_l-q_{l+1}\ge c'_\theta2^{-P\theta l}R$.
+
+Finally, let $U\coloneqq 2^lH$ and $s\coloneqq A_U(b_l)/U$, and let $D\coloneqq\ell_{b_l}(s)$. By \eqref{eq:6.16} applied at $b_l$ and comparability of the scales at $H$, we have $s\le C2^{-\eta l}R\Delta$. If $4s/D>\gamma\Delta$, this gives $D\le C2^{-\eta l}R$. Otherwise, using \eqref{eq:6.26} and our choice of $b_l$ at radius $4s/D$, we find that
+\[
+D/4\le\nu(B(b_l,4s/D))\le C_\theta2^{\theta l}Rs/(D\Delta) \quad\text{and}\quad D^2\le C'_\theta2^{-(\eta-\theta)l}R^2.
+\]
+We fix $\varepsilon<\min(1/10,\eta/16)$ and then $0<\theta\le\min(\eta/2,\varepsilon/P)$. The estimates on $q_l$ give \eqref{eq:6.27}, and in either case $D\le C2^{-4\varepsilon l}R$. By \eqref{eq:3.15} we have $w_U(b_l)\asymp UD$, which proves \eqref{eq:6.28}.
+\end{proof}

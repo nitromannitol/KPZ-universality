@@ -1,0 +1,499 @@
+\section{The fluctuation scale: lower bounds}\label{sec:6}
+
+This section completes the proof of Proposition~\ref{st:5.2}, which is stated in Section~\ref{sec:5}. In Section~\ref{sec:5}, we prove the properties of $q_t$ in part (a) other than the lower bound $h_t \ge c\, q_t$, the first assertion of part (b), part (c), and part (d) for geodesics with deterministic endpoints. In this section, we prove the lower bound $h_t \ge c\, q_t$, the second assertion of part (b), part (d) for semi-infinite geodesics, and part (e). We use Lemma~\ref{st:4.5}, the results of Section~\ref{sec:5}, Proposition~\ref{st:3.4} and the tools of Appendix~\ref{sec:A}.
+
+In Section~\ref{sec:6.1}, we show that $P_u - gu$ exceeds a fixed multiple of $q_u$ with probability bounded below, whenever $h_u$ is comparable to $q_u$. In Section~\ref{sec:6.2}, we define crossing events and use the previous result to show that they have probability bounded below for durations in a restricted set. In Section~\ref{sec:6.3}, we use the Harris--FKG inequality to bound $h_t$ from below under the assumption that a crossing event has probability bounded below, and in Section~\ref{sec:6.4} we combine these results to show that $h_t \ge c\, q_t$ for all large $t$ and that crossing events have probability bounded below for all large durations. In Section~\ref{sec:6.5}, we prove a bound on $K_t$ that holds simultaneously for all endpoints, and in Section~\ref{sec:6.6} we use it to control semi-infinite geodesics. We complete the proof of Proposition~\ref{st:5.2} in Section~\ref{sec:6.7}. Lemma~\ref{st:6.7} is used again in Sections~\ref{sec:7}, \ref{sec:8}, \ref{sec:11}, \ref{sec:13}, \ref{sec:14}, \ref{sec:16} and~\ref{sec:21}.
+
+We use the following notation and conventions throughout this section. Recall from Section~\ref{sec:5} that $B_t = \sqrt{t q_t}$. By Lemma~\ref{st:5.3}, for $t \ge s \ge 1$ we have
+\begin{equation}\label{eq:6.1}
+q_t \ge q_s \ge q_1 \ge 1 \quad\text{and}\quad (t/s)^{1/10} q_s \le q_t \le (t/s)^{11/20} q_s \quad\text{and}\quad B_t/B_s \le (t/s)^{31/40}.
+\end{equation}
+We refer to \eqref{eq:6.1} as the ratio bounds. Recall from Section~\ref{sec:4} that, for deterministic $s<t$ and $x, y \in \R$,
+\[
+K^{[s,t)}(x,y) \coloneqq F_{s,t}(x,y) - g(t-s) + \frac{(y-x)^2}{2(t-s)}.
+\]
+By Lemma~\ref{st:4.5}(xi), the random field $K^{[s,t)}$ has the law of $K_{t-s}$. For $u>0$ and $i \in \Z$, we write $K_u^{(i)} \coloneqq K^{[(i-1)u,iu)}$. Since $K_u^{(i)}$ is a function of $\Pi_{[(i-1)u,iu)}$, the random fields $K_u^{(i)}$ for $i \in \Z$ are independent. Almost surely, no point of $\Pi$ lies on a given deterministic line $\{s\} \times \R$. We use this fact without further mention.
+
+\subsection{Positive fluctuations}\label{sec:6.1}
+
+\begin{lemma}\label{st:6.1}
+Let $f \in (0,1]$. Then there exist $c_f, p_f > 0$ and $u_f < \infty$ such that
+\[
+\P\big(P_u - gu \ge c_f\, q_u\big) \ge p_f \qquad \text{for every real } u \ge u_f \text{ with } 1 + h_u \ge f\, q_u.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $f \in (0,1]$ and suppose, for contradiction, that the claim fails. Then for every $m \in \N$, the choice $c_f = p_f = 1/m$ and $u_f = m$ does not satisfy the claim, so there exists $u_m \ge m$ with $1 + h_{u_m} \ge f q_{u_m}$ and
+\[
+\P\big(P_{u_m} - g u_m \ge q_{u_m}/m\big) < 1/m.
+\]
+We write $u = u_m$ when no confusion can arise.
+
+\emph{Step 1.} We first construct a limit in law of rescaled versions of the fields $K_{u_m}$, and we show that it is nonpositive. For $t \ge 1$ and $(x,y) \in \R^2$, let $\widetilde{K}_t(x,y) \coloneqq K_t(B_t x, B_t y)/q_t$. We equip $C(\R^2)$ with the topology of uniform convergence on compact sets. By Lemma~\ref{st:4.5}(vi), $\widetilde{K}_t$ is a random element of $C(\R^2)$, and by Proposition~\ref{st:5.2}(c), the family $\{\widetilde{K}_t\}_{t \ge 1}$ is tight in $C(\R^2)$. By Prokhorov's theorem (Lemma~\ref{st:A.6}(ii)), there exist a subsequence of $(u_m)$ and a random element $\mathcal{K}$ of $C(\R^2)$ such that $\widetilde{K}_{u_m} \Rightarrow \mathcal{K}$ along this subsequence. All further limits in this proof are taken along this subsequence or along further subsequences of it.
+
+We show that $\mathcal{K} \le 0$ on $\R^2$, almost surely. Let $\delta > 0$. The set $\{\chi \in C(\R^2) : \chi(0,0) > \delta\}$ is open, and $\widetilde{K}_{u_m}(0,0) = (P_{u_m} - g u_m)/q_{u_m}$. By the portmanteau theorem (Lemma~\ref{st:A.6}(i)), we have
+\[
+\P\big(\mathcal{K}(0,0) > \delta\big) \le \liminf_{m\to\infty} \P\big(\widetilde{K}_{u_m}(0,0) > \delta\big) \le \liminf_{m \to \infty} \P\big(\widetilde{K}_{u_m}(0,0) \ge 1/m\big) = 0,
+\]
+where in the second inequality we use that $1/m < \delta$ for all large $m$, and the equality follows from the choice of $u_m$. Since $\delta > 0$ is arbitrary, we conclude that $\mathcal{K}(0,0) \le 0$ almost surely. Fix $(x_0,y_0) \in \R^2$, and for $\chi \in C(\R^2)$ let $\mathsf{T}\chi(x,y) \coloneqq \chi(x + x_0, y + y_0)$. The map $\mathsf{T}$ is continuous on $C(\R^2)$, and $\mathsf{T}\widetilde{K}_t \overset{d}{=} \widetilde{K}_t$ as random fields by Lemma~\ref{st:4.5}(xi). By the continuous mapping theorem (Lemma~\ref{st:A.6}(iv)), we have $\mathsf{T}\widetilde{K}_{u_m} \Rightarrow \mathsf{T}\mathcal{K}$, and since $\mathsf{T}\widetilde{K}_{u_m} \overset{d}{=} \widetilde{K}_{u_m} \Rightarrow \mathcal{K}$, we obtain $\mathsf{T}\mathcal{K} \overset{d}{=} \mathcal{K}$. In particular, $\mathcal{K}(x_0,y_0)$ has the law of $\mathcal{K}(0,0)$, and $\mathcal{K}(x_0,y_0) \le 0$ almost surely. Intersecting over $(x_0,y_0) \in \Q^2$ and using that $\mathcal{K}$ is continuous, we conclude that $\mathcal{K} \le 0$ on $\R^2$, almost surely.
+
+Next, we show that $\Var \mathcal{K}(0,0) \ge f^2$. We have $\Var \widetilde{K}_{u_m}(0,0) = h_{u_m}^2/q_{u_m}^2$ and $h_{u_m} \ge f q_{u_m} - 1$, while $q_{u_m} \ge u_m^{1/10} \to \infty$ by Lemma~\ref{st:5.3}(d). This implies that $\liminf_m \Var \widetilde{K}_{u_m}(0,0) \ge f^2$. By Proposition~\ref{st:5.2}(c) and Lemma~\ref{st:A.1}(iii), we have $\sup_m \E|\widetilde{K}_{u_m}(0,0)|^3 < \infty$. Since the evaluation $\chi \mapsto \chi(0,0)$ is continuous, Lemma~\ref{st:A.6}(iv) implies that $\widetilde{K}_{u_m}(0,0) \Rightarrow \mathcal{K}(0,0)$, and then Lemma~\ref{st:A.6}(vi) implies that the first two moments of $\widetilde{K}_{u_m}(0,0)$ converge to those of $\mathcal{K}(0,0)$. This gives $\Var \mathcal{K}(0,0) = \lim_m \Var \widetilde{K}_{u_m}(0,0) \ge f^2$.
+
+We now choose the parameters $\eta, \rho, d$. Since $\mathcal{K}(0,0) \le 0$ almost surely and $\Var \mathcal{K}(0,0) > 0$, the random variable $\mathcal{K}(0,0)$ is not almost surely equal to $0$, and there exists $\eta > 0$ such that $\P(\mathcal{K}(0,0) < -2\eta) > 0$. Let $\rho \coloneqq \P(\mathcal{K}(0,0) < -2\eta)/2$. For $\delta > 0$, let $\omega_\delta \coloneqq \sup_{|x|,|y| \le \delta} |\mathcal{K}(x,y) - \mathcal{K}(0,0)|$. Since $\mathcal{K}$ is continuous at $(0,0)$, we have $\omega_\delta \to 0$ almost surely as $\delta \downarrow 0$. We fix $d > 0$ such that $\P(\omega_d \ge \eta) \le \rho$. For $z \in \R$, let $Q_d(z) \coloneqq [z-d, z+d]^2$. On the event $\{\mathcal{K}(0,0) < -2\eta\} \cap \{\omega_d < \eta\}$, we have $\mathcal{K} \le -\eta$ on $Q_d(0)$. It follows that $\P(\mathcal{K} \le -\eta \text{ on } Q_d(0)) \ge 2\rho - \rho = \rho$. By the invariance $\mathsf{T}\mathcal{K} \overset{d}{=} \mathcal{K}$ with $(x_0,y_0) = (z,z)$, this gives
+\begin{equation}\label{eq:6.2}
+\P\big(\mathcal{K} \le -\eta \text{ on } Q_d(z)\big) \ge \rho \qquad \text{for every } z \in \R.
+\end{equation}
+For $z \in \R$, let $\mathcal{A}_z \coloneqq \{\chi \in C(\R^2) : \chi \le -\eta \text{ on } Q_d(z)\}$. The set $\mathcal{A}_z$ is closed in $C(\R^2)$, and the event in \eqref{eq:6.2} is $\{\mathcal{K} \in \mathcal{A}_z\}$.
+
+\emph{Step 2.} We pass to a joint limit of the fields of $n$ consecutive strips of duration $u$ and of the positions of a geodesic at the times $iu$. Fix an integer $n \ge 2$. By Lemma~\ref{st:4.5}(vii), the geodesic from $(0,0)$ to $(nu,0)$ is almost surely unique. We denote it by $\pi$, and for $0 \le i \le n$ we let $\zeta_i \coloneqq \pi(iu)/B_u$. Note that $\zeta_0 = \zeta_n = 0$. Each $\zeta_i$ is a random variable. Indeed, let $1 \le i \le n-1$. By Lemma~\ref{st:4.5}(vi), the function $x \mapsto F_{0,iu}(0,x) + F_{iu,nu}(x,0)$ is almost surely continuous, and by Lemma~\ref{st:4.2}(b), $\pi(iu)$ is a maximizer of this function. It is almost surely the unique maximizer: if $x^*$ is a maximizer, then by Lemma~\ref{st:4.2}(b) the concatenation of a geodesic from $(0,0)$ to $(iu,x^*)$ with a geodesic from $(iu,x^*)$ to $(nu,0)$ is a geodesic from $(0,0)$ to $(nu,0)$, and the uniqueness of $\pi$ gives $x^* = \pi(iu)$. By Lemma~\ref{st:6.7} below, applied to the strips over $[0,iu)$ and $[iu,nu)$, this function tends to $-\infty$ as $|x| \to \infty$; the proof of Lemma~\ref{st:6.7} does not use the present lemma. Up to a null set, the event $\{\pi(iu) \le z\}$ is then the event that the supremum of this function over $(\Q \cap (-\infty,z]) \cup \{z\}$ equals its supremum over $\Q$.
+
+By the half-open convention, the score of a path is the sum of the scores of its restrictions to the intervals $[(i-1)u, iu]$; the restriction of a geodesic to a subinterval is a geodesic; and concatenation shows that $F_{0,nu}(x_0,x_n) \ge \sum_i F_{(i-1)u,iu}(x_{i-1},x_i)$ for all $x_0, \dots, x_n \in \R$ (Lemma~\ref{st:3.2}(i)). We obtain $P_{nu} = \sum_{i=1}^n F_{(i-1)u,iu}(\pi((i-1)u), \pi(iu))$. For $1 \le i \le n$ and $x, y \in \R$, let $\widetilde{K}_u^{(i)}(x,y) \coloneqq K_u^{(i)}(B_u x, B_u y)/q_u$. Using $B_u^2 = u q_u$, we can write the last identity as
+\begin{equation}\label{eq:6.3}
+\sum_{i=1}^n \Big(\widetilde{K}_u^{(i)}(\zeta_{i-1}, \zeta_i) - \frac{1}{2}(\zeta_i - \zeta_{i-1})^2\Big) = \frac{P_{nu} - gnu}{q_u}.
+\end{equation}
+By Lemma~\ref{st:5.19} and Lemma~\ref{st:A.1}(ii), there exists a constant $C_1$, independent of $n$ and $u \ge 1$, such that $\P(P_{nu} - gnu < -C_1 q_{nu}) \le 0.1$. Since $q_{nu} \le n^{11/20} q_u$ by the ratio bounds, the right side of \eqref{eq:6.3} is at least $-C_1 n^{11/20}$ with probability at least $0.9$.
+
+Since the chord of $\pi$ vanishes identically, Proposition~\ref{st:5.2}(d) and the ratio bounds imply that $\|\zeta_i\|_{\psi_2} \le C B_{nu}/B_u \le C n^{31/40}$ for all $i$ and all $u \ge 1$. For $m \in \N$, let
+\[
+\Xi_m \coloneqq \big(\widetilde{K}_{u_m}^{(1)}, \dots, \widetilde{K}_{u_m}^{(n)}, \zeta_1, \dots, \zeta_{n-1}\big),
+\]
+where $\zeta_i$ is computed with $u = u_m$. Then $\Xi_m$ is a random element of $C(\R^2)^n \times \R^{n-1}$. By Proposition~\ref{st:5.2}(c) and the bound on $\|\zeta_i\|_{\psi_2}$, each coordinate of $\Xi_m$ is tight, and Lemma~\ref{st:A.6}(ix) implies that the sequence $(\Xi_m)$ is tight. By Prokhorov's theorem (Lemma~\ref{st:A.6}(ii)), we may pass to a further subsequence along which $\Xi_m \Rightarrow \Xi$ for a random element $\Xi$ of $C(\R^2)^n \times \R^{n-1}$. We write $\Xi = (\mathcal{K}_1, \dots, \mathcal{K}_n, z_1, \dots, z_{n-1})$, and we let $z_0 = z_n = 0$.
+
+We show that $\mathcal{K}_1, \dots, \mathcal{K}_n$ are independent copies of $\mathcal{K}$. Let $\varphi_1, \dots, \varphi_n$ be bounded continuous functions on $C(\R^2)$. Since the fields $\widetilde{K}_{u_m}^{(i)}$ with $1 \le i \le n$ are independent and each has the law of $\widetilde{K}_{u_m}$, we have
+\[
+\E \prod_{i=1}^n \varphi_i\big(\widetilde{K}_{u_m}^{(i)}\big) = \prod_{i=1}^n \E \varphi_i\big(\widetilde{K}_{u_m}\big) \longrightarrow \prod_{i=1}^n \E\varphi_i(\mathcal{K}).
+\]
+Since $\Xi_m \Rightarrow \Xi$, the left side converges to $\E \prod_i \varphi_i(\mathcal{K}_i)$, and we obtain $\E \prod_i \varphi_i(\mathcal{K}_i) = \prod_i \E\varphi_i(\mathcal{K})$. Approximating indicators of closed sets by bounded continuous functions, we find that the probabilities of products of closed sets are those of the product law. Products of closed sets form a $\pi$-system that generates the Borel $\sigma$-field of the separable space $C(\R^2)^n$, and we conclude that $\mathcal{K}_1, \dots, \mathcal{K}_n$ are independent copies of $\mathcal{K}$.
+
+Let $\mathcal{Z}_n$ be the set of $(\chi_1, \dots, \chi_n, z_1, \dots, z_{n-1}) \in C(\R^2)^n \times \R^{n-1}$ such that, with $z_0 = z_n = 0$,
+\[
+\sum_{i=1}^n \Big(\chi_i(z_{i-1}, z_i) - \frac{1}{2}(z_i - z_{i-1})^2\Big) \ge -C_1 n^{11/20}.
+\]
+The set $\mathcal{Z}_n$ is closed, since $(\chi, x, y) \mapsto \chi(x,y)$ is continuous on $C(\R^2) \times \R^2$. By \eqref{eq:6.3}, we have $\P(\Xi_m \in \mathcal{Z}_n) \ge 0.9$, and the portmanteau theorem for closed sets gives $\P(\Xi \in \mathcal{Z}_n) \ge \limsup_m \P(\Xi_m \in \mathcal{Z}_n) \ge 0.9$. Let $G_n$ be the intersection of the event $\{\Xi \in \mathcal{Z}_n\}$ with the event that $\mathcal{K}_i \le 0$ on $\R^2$ for all $1 \le i \le n$. By Step~1, applied to each $\mathcal{K}_i$, we have $\P(G_n) \ge 0.9$.
+
+\emph{Step 3.} We bound the variation of $(z_i)$. Let $V \coloneqq \sum_{i=1}^n |z_i - z_{i-1}|$ and $V_n \coloneqq \sqrt{2C_1}\, n^{31/40}$. On $G_n$, we have
+\[
+\frac{1}{2} \sum_{i=1}^n (z_i - z_{i-1})^2 \le C_1 n^{11/20} + \sum_{i=1}^n \mathcal{K}_i(z_{i-1}, z_i) \le C_1 n^{11/20},
+\]
+and the Cauchy--Schwarz inequality gives $V \le (n \sum_i (z_i - z_{i-1})^2)^{1/2} \le V_n$. Further, $\sum_i \mathcal{K}_i(z_{i-1}, z_i) \ge -C_1 n^{11/20}$ on $G_n$.
+
+\emph{Step 4.} We follow the sequence $(z_i)$ by a sequence of points of the grid $(d/2)\Z$ that changes rarely. We define $c_0 \coloneqq 0$, and recursively for $1 \le i \le n$, we let $c_i \coloneqq c_{i-1}$ if $|z_i - c_{i-1}| \le d$, and otherwise we let $c_i$ be the point of $(d/2)\Z$ nearest to $z_i$, the smaller one in case of a tie. Let $\mathcal{J}$ be the set of indices $1 \le i \le n$ with $|z_i - c_{i-1}| > d$. The $c_i$ are Borel functions of $(z_1, \dots, z_{n-1})$ and lie in $(d/2)\Z$. For every $1 \le i \le n$, we have $|z_{i-1} - c_{i-1}| \le d$: either $i - 1 = 0$; or $i-1 \in \mathcal{J}$, and then $|z_{i-1} - c_{i-1}| \le d/4$; or $c_{i-1} = c_{i-2}$ and $|z_{i-1} - c_{i-2}| \le d$. It follows that
+\begin{equation}\label{eq:6.4}
+(z_{i-1}, z_i) \in Q_d(c_{i-1}) \qquad \text{for every } 1 \le i \le n \text{ with } i \notin \mathcal{J}.
+\end{equation}
+
+Let $i \in \mathcal{J}$, and let $i'$ be the largest element of $\mathcal{J}$ smaller than $i$, or $i' = 0$ if there is none. Then $c_{i-1} = c_{i'}$ and $|z_{i'} - c_{i'}| \le d/4$, so
+\[
+\sum_{l=i'+1}^{i} |z_l - z_{l-1}| \ge |z_i - z_{i'}| \ge |z_i - c_{i-1}| - d/4 > 3d/4.
+\]
+Let $\ell \coloneqq \#\mathcal{J}$. The index ranges $(i', i]$ of distinct elements $i \in \mathcal{J}$ are disjoint, and we obtain $\ell \le 4V/(3d)$. Further, $|c_i - c_{i-1}| \le |c_i - z_i| + |z_i - z_{i'}| + |z_{i'} - c_{i'}| \le d/2 + \sum_{l=i'+1}^{i} |z_l - z_{l-1}|$. Summing over $i \in \mathcal{J}$, we find that $\sum_i |c_i - c_{i-1}| \le V + \ell d/2 \le 5V/3$; that is, the sequence $(c_i)$ moves by at most $10V/(3d)$ multiples of $d/2$ in total.
+
+We now bound the number of values that the sequence $(c_0, \dots, c_{n-1})$ can take on $G_n$. For a set $\mathcal{I} \subset \{1, \dots, n-1\}$ and integers $(\jmath_i)_{i \in \mathcal{I}}$, we write $\mathfrak{d} \coloneqq (\mathcal{I}, (\jmath_i)_{i \in \mathcal{I}})$, and we define the deterministic sequence $c_0^{\mathfrak{d}} \coloneqq 0$ and $c_i^{\mathfrak{d}} \coloneqq c_{i-1}^{\mathfrak{d}} + \1_{i \in \mathcal{I}}\, \jmath_i d/2$ for $1 \le i \le n-1$. Let $\hat{\mathfrak{d}}$ be the random pair formed by $\mathcal{J} \cap \{1, \dots, n-1\}$ and the integers $2(c_i - c_{i-1})/d$ for $i \in \mathcal{J} \cap \{1, \dots, n-1\}$. Then $c_i^{\hat{\mathfrak{d}}} = c_i$ for $0 \le i \le n-1$. Let $L_n \coloneqq \lfloor 4V_n/(3d) \rfloor$ and $J_n \coloneqq \lfloor 10 V_n/(3d) \rfloor$, and let $\mathfrak{D}_n$ be the set of pairs $\mathfrak{d}$ with $\#\mathcal{I} \le L_n$ and $\sum_{i \in \mathcal{I}} |\jmath_i| \le J_n$. By Step~3 and the previous paragraph, $\hat{\mathfrak{d}} \in \mathfrak{D}_n$ on $G_n$. Since, for every integer $\ell \ge 0$, the number of $(\jmath_i) \in \Z^\ell$ with $\sum_i |\jmath_i| \le J_n$ is at most $2^\ell \binom{J_n + \ell}{\ell}$, we have
+\[
+\#\mathfrak{D}_n \le \sum_{\ell=0}^{L_n} \binom{n}{\ell} 2^\ell \binom{J_n + \ell}{\ell} \le (L_n + 1)\, n^{L_n}\, 2^{L_n}\, 2^{J_n + L_n}.
+\]
+Since $L_n + J_n \le C n^{31/40}$, this implies that $\log \#\mathfrak{D}_n \le C' n^{31/40} \log(2+n)$, where $C'$ depends only on $d$ and $C_1$. Since $31/40 < 1$, we conclude that $\log \#\mathfrak{D}_n = o(n)$ as $n \to \infty$.
+
+\emph{Step 5.} Fix $\mathfrak{d} \in \mathfrak{D}_n$. We bound the probability that $\mathcal{K}_i \in \mathcal{A}_{c_{i-1}^{\mathfrak{d}}}$ for fewer than $\rho n/2$ indices $i$. For $1 \le i \le n$, let $E_i^{\mathfrak{d}} \coloneqq \{\mathcal{K}_i \in \mathcal{A}_{c_{i-1}^{\mathfrak{d}}}\}$. Since the $\mathcal{K}_i$ are independent and the $c_{i-1}^{\mathfrak{d}}$ are deterministic, the events $E_i^{\mathfrak{d}}$ with $1 \le i \le n$ are independent, and by \eqref{eq:6.2} each of them has probability at least $\rho$. Let $c_\rho \coloneqq \rho(1 - \log 2)/2$. Then $c_\rho > 0$, and by the exponential Markov inequality and independence,
+\[
+\P\Big(\sum_{i=1}^n \1_{E_i^{\mathfrak{d}}} < \frac{\rho n}{2}\Big) \le 2^{\rho n/2} \prod_{i=1}^n \E\, 2^{-\1_{E_i^{\mathfrak{d}}}} \le 2^{\rho n/2} \Big(1 - \frac{\rho}{2}\Big)^n \le e^{(\rho n/2)\log 2 - \rho n/2} = e^{-c_\rho n}.
+\]
+In the second inequality, we use that $\E\, 2^{-\1_E} = 1 - \P(E)/2$ for every event $E$. Let $G_n' \coloneqq G_n \cap \{\sum_i \1_{E_i^{\hat{\mathfrak{d}}}} \ge \rho n/2\}$. Since $\hat{\mathfrak{d}} \in \mathfrak{D}_n$ on $G_n$, a union bound over $\mathfrak{d} \in \mathfrak{D}_n$ gives
+\[
+\P(G_n \setminus G_n') \le \#\mathfrak{D}_n\, e^{-c_\rho n}.
+\]
+
+\emph{Step 6.} We derive a contradiction. On $G_n'$, at least $\rho n/2$ indices $i$ satisfy $\mathcal{K}_i \le -\eta$ on $Q_d(c_{i-1})$, and at most $4V_n/(3d)$ indices lie in $\mathcal{J}$. For every index $i \notin \mathcal{J}$ of the first kind, \eqref{eq:6.4} gives $\mathcal{K}_i(z_{i-1}, z_i) \le -\eta$, and for all other indices we have $\mathcal{K}_i(z_{i-1}, z_i) \le 0$. Using also Step~3, we find that on $G_n'$,
+\[
+-C_1 n^{11/20} \le \sum_{i=1}^n \mathcal{K}_i(z_{i-1}, z_i) \le -\eta\Big(\frac{\rho n}{2} - \frac{4 V_n}{3d}\Big) = -\eta\Big(\frac{\rho n}{2} - \frac{4\sqrt{2C_1}}{3d}\, n^{31/40}\Big).
+\]
+Since $11/20 < 1$ and $31/40 < 1$, this is impossible for $n \ge n_0$, where $n_0$ depends only on $C_1, d, \eta$ and $\rho$. For such $n$, we have $G_n' = \emptyset$ and $0.9 \le \P(G_n) = \P(G_n \setminus G_n') \le \exp(o(n) - c_\rho n)$, which fails for large $n$. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Crossing events}\label{sec:6.2}
+Let $\alpha_0 < \beta_0$ be deterministic, and let $I$ be a compact interval. For $x, y \in I$, we define $F^I_{\alpha_0,\beta_0}(x,y)$ to be the supremum of $\mathcal{S}(\pi)$ over all paths $\pi$ from $(\alpha_0,x)$ to $(\beta_0,y)$ such that $\pi(r) \in I$ for all $r \in [\alpha_0,\beta_0]$. For a finite sequence $\ell = (p_1, \dots, p_k)$ of points of $\Pi$ with $\alpha_0 < t_{p_1} < \dots < t_{p_k} < \beta_0$ and $x, y \in \R$, we write $\pi_\ell^{x,y}$ for the path from $(\alpha_0,x)$ to $(\beta_0,y)$ that passes through $p_1, \dots, p_k$ and is affine between consecutive points of the sequence $(\alpha_0,x), p_1, \dots, p_k, (\beta_0,y)$, and we define $\Phi_\ell(x,y) \coloneqq k - \mathcal{E}(\pi_\ell^{x,y})$. The empty sequence, with $k=0$, is allowed.
+
+\begin{lemma}\label{st:6.2}
+Let $\alpha_0 < \beta_0$ be deterministic, and let $I$ be a compact interval. Almost surely, for all $x, y \in I$,
+\[
+F^I_{\alpha_0,\beta_0}(x,y) = \max_\ell \Phi_\ell(x,y),
+\]
+where the maximum is over the finitely many time-ordered finite sequences $\ell$ of points of $\Pi_{(\alpha_0,\beta_0)\times I}$. Further, almost surely, the map $(x,y) \mapsto F^I_{\alpha_0,\beta_0}(x,y)$ is continuous on $I^2$; each $F^I_{\alpha_0,\beta_0}(x,y)$ is a measurable function of $\Pi_{[\alpha_0,\beta_0)\times I}$; and $F^I_{\alpha_0,\beta_0}(x,y)$ does not decrease when points are added to $\Pi$.
+\end{lemma}
+
+\begin{proof}
+Almost surely, $\Pi$ has finitely many points in the bounded set $[\alpha_0,\beta_0] \times I$, no point with time coordinate $\alpha_0$, and no two points with the same time coordinate. Let $\pi$ be a path from $(\alpha_0,x)$ to $(\beta_0,y)$ with values in $I$. Since its graph is compact, $\pi$ visits finitely many points of $\Pi$. Ordered by their times, they form a sequence $\ell_\pi$ as above. The path $\pi^{x,y}_{\ell_\pi}$ takes values in the convex set $I$ and visits every point of $\ell_\pi$. By the Cauchy--Schwarz inequality, we have $\int_{r_1}^{r_2} |\dot{\pi}(r)|^2 \,\dd r \ge (\pi(r_2) - \pi(r_1))^2/(r_2 - r_1)$ for all $\alpha_0 \le r_1 < r_2 \le \beta_0$, and applying this to the segments of $\pi^{x,y}_{\ell_\pi}$ gives $\mathcal{E}(\pi^{x,y}_{\ell_\pi}) \le \mathcal{E}(\pi)$. Let $k$ be the length of $\ell_\pi$. Since $\mathcal{S}(\pi) = k - \mathcal{E}(\pi)$, we obtain
+\[
+\mathcal{S}(\pi) \le \Phi_{\ell_\pi}(x,y) \le \mathcal{S}(\pi^{x,y}_{\ell_\pi}) \le F^I_{\alpha_0,\beta_0}(x,y),
+\]
+and taking the supremum over $\pi$ gives the formula, since every $\pi^{x,y}_\ell$ takes values in $I$ and satisfies $\mathcal{S}(\pi^{x,y}_\ell) \ge \Phi_\ell(x,y)$. Since each $\Phi_\ell$ is a polynomial in $(x,y)$, the finite maximum is continuous. On the event that $[\alpha_0,\beta_0) \times I$ contains exactly $j$ points of $\Pi$, the maximum is a continuous function of their coordinates, listed in time order, and the measurability follows from Lemma~\ref{st:4.3}. Finally, adding points to $\Pi$ enlarges the set of sequences $\ell$, and no path loses visits.
+\end{proof}
+
+\begin{definition}\label{st:6.3}
+Let $s > 0$, let $A, \mathfrak{H}, C > 0$ with $C \ge A$, and let $\alpha_0, m \in \R$ be deterministic. We define the \emph{crossing event} $\mathrm{Cr}(\alpha_0, m; s, A, \mathfrak{H}, C)$ to be the event that
+\[
+F^{[m - CB_s,\, m + CB_s]}_{\alpha_0, \alpha_0 + s}(x,y) \;\ge\; gs + \mathfrak{H} q_s \qquad \text{for all } x, y \in [m - AB_s, m + AB_s].
+\]
+We call the set $[\alpha_0, \alpha_0 + s) \times [m - CB_s, m + CB_s]$ the \emph{rectangle} of this crossing event. We write $\mathrm{Cr}_s(A, \mathfrak{H}, C) \coloneqq \mathrm{Cr}(0, 0; s, A, \mathfrak{H}, C)$.
+\end{definition}
+
+By Lemma~\ref{st:6.2}, the function $(x,y) \mapsto F^{[m-CB_s, m+CB_s]}_{\alpha_0,\alpha_0+s}(x,y)$ is almost surely continuous, so it suffices to require the inequality in Definition~\ref{st:6.3} for rational $x, y$ and for the two endpoints of $[m - AB_s, m + AB_s]$. By Lemma~\ref{st:6.2}, it follows that the event $\mathrm{Cr}(\alpha_0, m; s, A, \mathfrak{H}, C)$ is increasing in the sense of Appendix~\ref{sec:A} and measurable with respect to the restriction of $\Pi$ to its rectangle. Since the law of $\Pi$ is invariant under space-time translations, the probability of $\mathrm{Cr}(\alpha_0, m; s, A, \mathfrak{H}, C)$ does not depend on $(\alpha_0, m)$. The event $\mathrm{Cr}(\alpha_0, m; s, A, \mathfrak{H}, C)$ is nondecreasing in $C$.
+
+For $f \in (0,1]$, let $c_f, p_f$ and $u_f$ be as in Lemma~\ref{st:6.1}, and let $\mathcal{U}_f$ be the set of real numbers $u \ge \max(u_f, 1)$ such that $1 + h_u \ge f q_u$.
+
+\begin{lemma}\label{st:6.4}
+Let $f \in (0,1]$ and $A, \mathfrak{H} > 0$. Then there exist an even integer $k = k(f, A, \mathfrak{H}) \ge 4$, a constant $C = C(f, A, \mathfrak{H}) \ge A$ and $p = p(f, A, \mathfrak{H}) > 0$ such that
+\[
+\P\big(\mathrm{Cr}_s(A, \mathfrak{H}, C)\big) \ge p \qquad \text{for every } s \in [1,2] \cup \bigcup_{u \in \mathcal{U}_f} [ku, 2ku].
+\]
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,dot/.style={circle,fill=black,inner sep=0pt,minimum size=3.2pt},gdot/.style={circle,fill=gray,inner sep=0pt,minimum size=3.2pt}]
+% dashed lines at heights CB_s and -CB_s
+\draw[dashed] (0,2.1) -- (11.95,2.1);
+\draw[dashed] (0,-2.1) -- (11.95,-2.1);
+\node[left] at (-0.05,2.1) {$CB_s$};
+\node[left] at (-0.05,-2.1) {$-CB_s$};
+\node[left] at (-0.05,1.1) {$AB_s$};
+\node[left] at (-0.05,-1.1) {$-AB_s$};
+% vertical gray lines at the times l + ju
+\foreach \x in {3.6,4.8,6.0,7.2,8.4} {\draw[gray!60] (\x,-2.1) -- (\x,2.1);}
+% brace over the first interval of length u
+\draw[decorate,decoration={brace,amplitude=4pt}] (3.6,2.2) -- (4.8,2.2) node[midway,above=3pt] {$u$};
+% time axis
+\draw[->] (-0.3,-2.6) -- (12.6,-2.6) node[right] {time};
+\foreach \x/\lab in {0/0,3.6/l,8.4/s-l,12/s} {\draw (\x,-2.52) -- (\x,-2.68) node[below] {$\lab$};}
+% thick vertical segments {0} x [-AB_s,AB_s] and {s} x [-AB_s,AB_s]
+\draw[line width=1.2pt] (0,-1.1) -- (0,1.1);
+\draw[line width=1.2pt] (12,-1.1) -- (12,1.1);
+% left geodesics
+\draw[thick] (0,1.1) .. controls (0.9,1.25) and (2.0,0.8) .. (3.6,0) node[pos=0.48,dot]{};
+\draw[thick] (0,-1.1) .. controls (1.0,-0.7) and (2.4,-0.55) .. (3.6,0) node[pos=0.48,dot]{};
+\draw[thick,gray] (0,0.31) .. controls (0.8,0.55) and (2.0,0.35) .. (3.6,0) node[pos=0.46,gdot]{};
+% middle geodesics, one in each interval of length u
+\draw[thick] (3.6,0) .. controls (3.85,0.6) and (4.5,0.65) .. (4.8,0) node[pos=0.32,dot]{} node[pos=0.68,dot]{};
+\draw[thick] (4.8,0) .. controls (5.0,-0.65) and (5.55,-0.6) .. (6.0,0) node[pos=0.42,dot]{} node[pos=0.78,dot]{};
+\draw[thick] (6.0,0) .. controls (6.35,0.7) and (6.9,0.7) .. (7.2,0) node[pos=0.38,dot]{} node[pos=0.7,dot]{};
+\draw[thick] (7.2,0) .. controls (7.45,-0.5) and (7.9,-0.45) .. (8.4,0) node[pos=0.38,dot]{} node[pos=0.72,dot]{};
+% right geodesics
+\draw[thick] (8.4,0) .. controls (9.5,0.5) and (10.8,0.75) .. (12,1.1) node[pos=0.45,dot]{};
+\draw[thick] (8.4,0) .. controls (9.8,-0.55) and (11.0,-1.35) .. (12,-1.1) node[pos=0.55,dot]{};
+\draw[thick,gray] (8.4,0) .. controls (9.6,-0.12) and (11.3,0.5) .. (12,-0.39) node[pos=0.68,gdot]{};
+\end{tikzpicture}
+\caption{The construction in the proof of Lemma~\ref{st:6.4} for durations $s \in [ku, 2ku]$ and $k/2 = 4$, with time running horizontally. The vertical gray lines are at the times $l + ju$ with $0 \le j \le k/2$. They split $[0,s)$ into $[0,l)$, the intervals $[l + (j-1)u, l + ju)$ of length $u$, and $[s-l, s)$. The black curves are the geodesics from $(0, \pm AB_s)$ to $(l,0)$, from $(l + (j-1)u, 0)$ to $(l + ju, 0)$, and from $(s-l, 0)$ to $(s, \pm AB_s)$. The dots are points of $\Pi$ visited by these geodesics. A gray geodesic from a point of $\{0\} \times [-AB_s, AB_s]$ to $(l,0)$ lies between the two black geodesics ending at $(l,0)$, and similarly on $[s-l, s]$. In the proof, $C$ is chosen such that, with probability bounded below, all these paths stay between the dashed lines at heights $\pm CB_s$.}
+\label{fig:6}
+\end{figure}
+
+\begin{proof}
+We first treat durations $s \in [ku, 2ku]$ with $u \in \mathcal{U}_f$, and at the end of the proof durations $s \in [1,2]$.
+
+Let $k \ge 4$ be an even integer, which we fix below depending on $f, A, \mathfrak{H}$. Let $u \in \mathcal{U}_f$ and $s \in [ku, 2ku]$, and let $l \coloneqq s/2 - ku/4$. Since $ku/4 \in [s/8, s/4]$, we have $l \in [s/4, 3s/8]$ and $2l + ku/2 = s$. We split $[0,s)$ into the interval $[0,l)$, the $k/2$ intervals $[l + (j-1)u, l + ju)$ with $1 \le j \le k/2$, and the interval $[s-l, s)$; see Figure~\ref{fig:6}. Since $k \ge 4$, we have $l \ge ku/4 \ge u \ge 1$.
+
+We begin with the intervals $[0,l)$ and $[s-l, s)$. Let $K^{\mathrm{L}} \coloneqq K^{[0,l)}$ and $K^{\mathrm{R}} \coloneqq K^{[s-l,s)}$. Both random fields have the law of $K_l$. For $|x| \le AB_s$, we have $F_{0,l}(x,0) = gl - x^2/(2l) + K^{\mathrm{L}}(x,0)$ and $x^2/(2l) \le A^2 B_s^2/(2l) = A^2 s q_s/(2l) \le 2A^2 q_s$, where we use $s/l \le 4$. Let $N_A \coloneqq \lceil 6A \rceil + 2$. Since $s/l \le 4$, the ratio bounds give $B_s/B_l \le 4^{31/40} \le 3$, and the set $\{(x/B_l, 0) : |x| \le AB_s\}$ is covered by $N_A$ unit squares. By Proposition~\ref{st:5.2}(c), the maximal inequality of Lemma~\ref{st:A.1}(iv), and $q_l \le q_s$, we have
+\[
+\Big\| \sup_{|x| \le AB_s} |K^{\mathrm{L}}(x,0)| \Big\|_{\psi_1} \le C \log(2 + N_A)\, q_l \le C \log(2 + N_A)\, q_s.
+\]
+By Lemma~\ref{st:A.1}(ii) and the last display, there exists $C_A \ge 2A^2$, depending only on $A$, such that
+\[
+\P\Big(\sup_{|x| \le AB_s} |K^{\mathrm{L}}(x,0)| \le (C_A - 2A^2) q_s\Big) \ge 0.9.
+\]
+Let $\mathcal{G}_{\mathrm{L}}$ be the event that $\inf_{|x| \le AB_s} F_{0,l}(x,0) \ge gl - C_A q_s$. By the last display and the bound $x^2/(2l) \le 2A^2 q_s$, we have $\P(\mathcal{G}_{\mathrm{L}}) \ge 0.9$. Let $\mathcal{G}_{\mathrm{R}}$ be the event that $\inf_{|y| \le AB_s} F_{s-l,s}(0,y) \ge gl - C_A q_s$. Since $F_{s-l,s}(0,y) = gl - y^2/(2l) + K^{\mathrm{R}}(0,y)$, the same computation, with the unit squares now covering $\{(0, y/B_l) : |y| \le AB_s\}$, gives $\P(\mathcal{G}_{\mathrm{R}}) \ge 0.9$.
+
+Next, we consider the intervals of length $u$. For $1 \le j \le k/2$, let $X_j \coloneqq F_{l + (j-1)u, l + ju}(0,0)$. The random variables $X_j$ are independent copies of $P_u$. Let $\mathcal{G}_{\mathrm{M}}$ be the event that $X_j \ge gu + c_f q_u$ for all $j$. Since $u \in \mathcal{U}_f$, Lemma~\ref{st:6.1} implies that $\P(\mathcal{G}_{\mathrm{M}}) \ge p_f^{k/2}$. The events $\mathcal{G}_{\mathrm{L}}, \mathcal{G}_{\mathrm{M}}, \mathcal{G}_{\mathrm{R}}$ depend on $\Pi$ in disjoint strips, and we obtain
+\[
+\P(\mathcal{G}_{\mathrm{L}} \cap \mathcal{G}_{\mathrm{M}} \cap \mathcal{G}_{\mathrm{R}}) \ge 0.81\, p_f^{k/2}.
+\]
+On this event, let $|x|, |y| \le AB_s$. Concatenating a geodesic from $(0,x)$ to $(l,0)$, the geodesics from $(l + (j-1)u, 0)$ to $(l + ju, 0)$ for $1 \le j \le k/2$, and a geodesic from $(s-l, 0)$ to $(s,y)$, we obtain a path from $(0,x)$ to $(s,y)$ with score at least
+\[
+2gl + gku/2 + (k/2) c_f q_u - 2C_A q_s = gs + (k/2) c_f q_u - 2C_A q_s.
+\]
+Since $q_s/q_u \le (s/u)^{11/20} \le (2k)^{11/20}$ by the ratio bounds, this is at least $gs + \mathfrak{H} q_s$ as soon as $(k/2) c_f \ge (\mathfrak{H} + 2C_A)(2k)^{11/20}$. Since $11/20 < 1$, we may fix an even integer $k = k(f, A, \mathfrak{H}) \ge 4$ with this property.
+
+We now show that there exists a constant $C$, which does not depend on $s$ and $u$, such that, outside an event of probability at most $0.41\, p_f^{k/2}$, these paths take values in $[-CB_s, CB_s]$. We consider the $k/2 + 4$ geodesics with deterministic endpoints from $(0, \pm AB_s)$ to $(l,0)$, from $(s-l, 0)$ to $(s, \pm AB_s)$, and from $(l + (j-1)u, 0)$ to $(l + ju, 0)$ for $1 \le j \le k/2$. Their chords take values in $[-AB_s, AB_s]$, and their durations lie in $[1,s]$. Let $C_{\mathrm{p}}$ be the constant of Proposition~\ref{st:5.2}(d). By Proposition~\ref{st:5.2}(d), for each of these geodesics, the maximal distance between the geodesic and its chord has $\psi_2$ norm at most $C_{\mathrm{p}} B_s$. Let $\lambda = \lambda(k, p_f) > 0$ be such that $(k/2 + 4) \cdot 2 e^{-\lambda^2/C_{\mathrm{p}}^2} \le 0.41\, p_f^{k/2}$. By Lemma~\ref{st:A.1}(ii), outside an event of probability at most $0.41 p_f^{k/2}$, all these geodesics take values in $[-(A+\lambda)B_s, (A+\lambda)B_s]$. By Lemma~\ref{st:4.5}(ix), every geodesic from a point of $\{0\} \times [-AB_s, AB_s]$ to $(l,0)$ lies between the geodesics from $(0, -AB_s)$ and $(0, AB_s)$ to $(l,0)$, and, applying Lemma~\ref{st:4.5}(ix) with $x_- = x_+ = 0$, every geodesic from $(s-l, 0)$ to a point of $\{s\} \times [-AB_s, AB_s]$ lies between the geodesics from $(s-l, 0)$ to $(s, -AB_s)$ and to $(s, AB_s)$. Let $C \coloneqq A + \lambda$. On the intersection of the complement of the exceptional event with $\mathcal{G}_{\mathrm{L}} \cap \mathcal{G}_{\mathrm{M}} \cap \mathcal{G}_{\mathrm{R}}$, which has probability at least $0.4\, p_f^{k/2}$, the concatenated paths above take values in $[-CB_s, CB_s]$, and $\mathrm{Cr}_s(A, \mathfrak{H}, C)$ occurs.
+
+It remains to treat durations $s \in [1,2]$; here we use an explicit construction. By \eqref{eq:6.1}, we have $1 \le q_1 \le q_s \le q_2$. Let $\bar{B} \coloneqq \sqrt{2 q_2}$. Then $1 \le B_s \le \bar{B}$. Let $e_A \coloneqq 4/3 + 4(A\bar{B} + 1)^2$ and $N \coloneqq \lceil 2g + \mathfrak{H} q_2 + e_A \rceil$. For $1 \le i \le N$, let $\tau_i \coloneqq s/4 + (i-1)s/(2N)$ and
+\[
+\mathcal{Q}_i \coloneqq [\tau_i, \tau_i + s/(8N)] \times [-1/(2N), 1/(2N)].
+\]
+Since the rectangles $\mathcal{Q}_i$ are disjoint, the events $\{\Pi(\mathcal{Q}_i) \ge 1\}$ for $1 \le i \le N$ are independent, and each of them has probability $1 - e^{-s/(8N^2)} \ge 1 - e^{-1/(8N^2)}$. On their intersection, we choose a point $p_i = (t_i, z_i) \in \Pi \cap \mathcal{Q}_i$ for each $i$, and for $|x|, |y| \le AB_s$ we consider the path from $(0,x)$ to $(s,y)$ that passes through $p_1, \dots, p_N$ and is affine between consecutive points of the sequence $(0,x), p_1, \dots, p_N, (s,y)$. Consecutive points of $\Pi$ in this sequence satisfy $t_{i+1} - t_i \ge 3s/(8N) \ge 3/(8N)$ and $|z_{i+1} - z_i| \le 1/N$, so the kinetic energy of the path on $[t_1, t_N]$ is at most
+\[
+(N-1) \cdot \frac{(1/N)^2}{2 \cdot 3/(8N)} \le \frac{4}{3}.
+\]
+The first and the last segment have durations at least $s/4 \ge 1/4$ and displacements at most $AB_s + 1 \le A\bar{B} + 1$, so their kinetic energy is at most $4(A\bar{B} + 1)^2$ in total. The path visits the $N$ points $p_i$ at times in $(0,s)$, and its score is at least $N - e_A \ge gs + \mathfrak{H} q_s$. It takes values in $[-(AB_s + 1), AB_s + 1] \subset [-(A+1)B_s, (A+1)B_s]$. We conclude that
+\[
+\P\big(\mathrm{Cr}_s(A, \mathfrak{H}, A+1)\big) \ge \big(1 - e^{-1/(8N^2)}\big)^N > 0 \qquad \text{for all } s \in [1,2].
+\]
+
+Taking the larger of the two constants $C$ obtained above and the smaller of the two probabilities, and using that the crossing event is nondecreasing in $C$, we obtain the lemma.
+\end{proof}
+
+\subsection{A lower bound for the variance}\label{sec:6.3}
+We use the notation of Section~\ref{sec:5.6}, which we now recall. Let $s \ge 1$, let $n \ge 1$ be an integer, and let $T \coloneqq ns$. For $1 \le i \le n$ and $k, l \in \Z$, recall that $Z_i(k,l)$ denotes the supremum of $|K_s^{(i)}|/q_s$ over the product $[kB_s, (k+1)B_s] \times [lB_s, (l+1)B_s]$ of the $k$-th and the $l$-th spatial cells of width $B_s$. Let $\pi$ be the almost surely unique geodesic from $(0,0)$ to $(T,0)$. In Section~\ref{sec:5.6}, this geodesic is denoted by $\gamma$. For $0 \le i \le n$, let $x_i \coloneqq \pi(is)$ and $j_i \coloneqq \lfloor x_i/B_s \rfloor$. Then $j_0 = j_n = 0$. For $1 \le i \le n$, let $\Delta j_i \coloneqq j_i - j_{i-1}$, and let $Z_i \coloneqq Z_i(j_{i-1}, j_i)$. By Lemma~\ref{st:5.20}, there exists an absolute constant $C_{\mathrm{w}}$ such that
+\[
+\E \sum_{i=1}^n \big(|\Delta j_i|^2 + Z_i\big) \le C_{\mathrm{w}} n \qquad \text{for all } s \ge 1 \text{ and } n \ge 1.
+\]
+We fix once and for all
+\begin{equation}\label{eq:6.5}
+A_* \coloneqq 2 + \sqrt{20 C_{\mathrm{w}}} \qquad\text{and}\qquad \mathfrak{H}_* \coloneqq 20\, C_{\mathrm{w}}.
+\end{equation}
+
+\begin{lemma}\label{st:6.5}
+Let $C_* \ge A_*$ and $p_* > 0$. Then there exists $c = c(C_*, p_*) > 0$ such that the following holds. If $s \ge 1$ satisfies $\P(\mathrm{Cr}_s(A_*, \mathfrak{H}_* + 1, C_*)) \ge p_*$, then $h_{ns} \ge c\, n^{1/5} q_s$ for every integer $n \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Fix $s$ and $n$, and let $T \coloneqq ns$. For the rest of this proof, we abbreviate $\mathrm{Cr}(\alpha_0, m) \coloneqq \mathrm{Cr}(\alpha_0, m; s, A_*, \mathfrak{H}_* + 1, C_*)$. Recall that $h_T > 0$ by Lemma~\ref{st:4.5}(iv). Let $\Lambda \coloneqq 60^{1/4} \sqrt{T h_T}$.
+
+We first introduce a family of crossing events. Let $\mathcal{T}$ be the set of pairs $(i,m)$ with $1 \le i \le n$ and $m \in B_s\Z$ such that $|m| \le \Lambda + 2B_s$. For $(i,m) \in \mathcal{T}$, let $E_{i,m} \coloneqq \mathrm{Cr}((i-1)s, m)$, let $\mathcal{R}_{i,m}$ denote the rectangle of $E_{i,m}$, that is,
+\[
+\mathcal{R}_{i,m} = [(i-1)s, is) \times [m - C_* B_s, m + C_* B_s],
+\]
+and let $\mathcal{O}_m \coloneqq [m - A_* B_s, m + A_* B_s]$. Let $\mathcal{T}'$ be the set of $(i,m) \in \mathcal{T}$ such that $0 \in \mathcal{O}_m$ if $i = 1$ or $i = n$. For $(i,m) \in \mathcal{T}'$, let $\mathcal{O}^-_{i,m} \coloneqq \{0\}$ if $i = 1$ and $\mathcal{O}^-_{i,m} \coloneqq \mathcal{O}_m$ otherwise, let $\mathcal{O}^+_{i,m} \coloneqq \{0\}$ if $i = n$ and $\mathcal{O}^+_{i,m} \coloneqq \mathcal{O}_m$ otherwise, and let
+\[
+R_{i,m} \coloneqq gs + (\mathfrak{H}_* + 1) q_s + \sup_{x \in \mathcal{O}^-_{i,m}} F_{0,(i-1)s}(0,x) + \sup_{y \in \mathcal{O}^+_{i,m}} F_{is,T}(y,0).
+\]
+In this definition, we use the convention $F_{0,0}(0,0) = F_{T,T}(0,0) = 0$. By the continuity of $F$ in its endpoints at deterministic times (Lemma~\ref{st:4.5}(vi)), the suprema are maxima of continuous functions over nonempty compact sets; they are square integrable by Lemma~\ref{st:4.5}(v). Further, $R_{i,m}$ is measurable with respect to the restriction of $\Pi$ to the complement of the strip $[(i-1)s, is) \times \R$, and in particular with respect to $\Pi_{\R^2 \setminus \mathcal{R}_{i,m}}$.
+
+We claim that $P_T \ge R_{i,m}$ on $E_{i,m}$, for every $(i,m) \in \mathcal{T}'$. Indeed, let $x^*$ and $y^*$ attain the two suprema in the definition of $R_{i,m}$. Then $x^*, y^* \in \mathcal{O}_m$; for $i = 1$ or $i = n$ we use that $0 \in \mathcal{O}_m$. On $E_{i,m}$, by Lemma~\ref{st:6.2}, there exists a path from $((i-1)s, x^*)$ to $(is, y^*)$ with values in $[m - C_* B_s, m + C_* B_s]$ and score at least $gs + (\mathfrak{H}_* + 1) q_s$. Concatenating a geodesic from $(0,0)$ to $((i-1)s, x^*)$, this path, and a geodesic from $(is, y^*)$ to $(T,0)$, we obtain a path from $(0,0)$ to $(T,0)$ with score at least $R_{i,m}$.
+
+Next, we show that for every $(i,m) \in \mathcal{T}'$,
+\begin{equation}\label{eq:6.6}
+\Cov(P_T, \1_{E_{i,m}}) \;\ge\; \P(E_{i,m})\, \E\big(R_{i,m} - P_T\big)_+.
+\end{equation}
+For the proof of \eqref{eq:6.6}, we write $E = E_{i,m}$ and $R = R_{i,m}$ and $\mathcal{R} = \mathcal{R}_{i,m}$, and we let $\mathcal{F}_{\mathrm{ext}}$ be the $\sigma$-field generated by $\Pi_{\R^2 \setminus \mathcal{R}}$. For a configuration $\mu$, we write $F_{0,T}(0,0)[\mu]$ for the value of $F_{0,T}(0,0)$ computed with $\mu$ in place of $\Pi$. Since $\Pi_{\mathcal{R}}$ and $\Pi_{\R^2 \setminus \mathcal{R}}$ are independent, conditioning on $\mathcal{F}_{\mathrm{ext}}$ amounts, by Fubini's theorem, to fixing the configuration $\nu$ outside $\mathcal{R}$ and integrating over the law of $\Pi_{\mathcal{R}}$. For a configuration $\nu$ outside $\mathcal{R}$ and a configuration $\mu$ in $\mathcal{R}$, let
+\[
+\Psi_\nu(\mu) \coloneqq \big(F_{0,T}(0,0)[\mu + \nu] - R(\nu)\big)_+,
+\]
+where $R(\nu)$ denotes the value of $R$ when the configuration outside $\mathcal{R}$ is $\nu$. Since $P_T, R \in L^2$, for almost every $\nu$ the following hold: the number $R(\nu)$ is finite; $F_{0,T}(0,0)[\nu] < \infty$, since it is at most $P_T = F_{0,T}(0,0)[\Pi_{\mathcal{R}} + \nu]$; and the function $\mu \mapsto \Psi_\nu(\mu)$ is square integrable under the law of $\Pi_{\mathcal{R}}$. Further, $\Psi_\nu(\mu)$ is finite for every finite configuration $\mu$ in $\mathcal{R}$, since adding $j$ points raises the score of every path by at most $j$; and $\Psi_\nu$ is nondecreasing under the addition of points of $\mathcal{R}$, since scores do not decrease and $R$ depends only on the configuration outside the strip $[(i-1)s, is) \times \R$. Let $\Psi \coloneqq (P_T - R)_+$. Then $\Psi = \Psi_\nu(\Pi_{\mathcal{R}})$ with $\nu = \Pi_{\R^2 \setminus \mathcal{R}}$, and for almost every $\nu$, the function $\Psi_\nu$ is square integrable under the law of $\Pi_{\mathcal{R}}$ and nondecreasing under the addition of points of $\mathcal{R}$. Further, $\1_E$ is increasing on $\mathcal{R}$, measurable with respect to $\Pi_{\mathcal{R}}$, and independent of $\mathcal{F}_{\mathrm{ext}}$. By the conditional Harris--FKG inequality of Lemma~\ref{st:A.3}(ii) with $K = \mathcal{R}$, whose proof is Lemma~\ref{st:A.3}(i) applied for almost every fixed $\nu$, and since $\E[\1_E \mid \mathcal{F}_{\mathrm{ext}}] = \P(E)$, we have
+\[
+\E[\Psi \1_E \mid \mathcal{F}_{\mathrm{ext}}] \ge \E[\Psi \mid \mathcal{F}_{\mathrm{ext}}]\, \P(E) \qquad \text{almost surely}.
+\]
+Since $P_T = R + (P_T - R)_+ - (R - P_T)_+$, and since $(R - P_T)_+ \1_E = 0$ by the previous paragraph, we obtain
+\[
+\E[P_T \1_E \mid \mathcal{F}_{\mathrm{ext}}] = R\, \P(E) + \E[\Psi \1_E \mid \mathcal{F}_{\mathrm{ext}}] \ge \P(E)\, \E\big[R + \Psi \,\big|\, \mathcal{F}_{\mathrm{ext}}\big] = \P(E)\, \E\big[P_T + (R - P_T)_+ \,\big|\, \mathcal{F}_{\mathrm{ext}}\big].
+\]
+Taking expectations gives \eqref{eq:6.6}.
+
+We now show that, for most indices $i$, there exists $m$ such that $(i,m) \in \mathcal{T}'$ and $(R_{i,m} - P_T)_+ \ge q_s$. By the argument given for $\pi(iu)$ in Step~2 of the proof of Lemma~\ref{st:6.1}, each $x_i$ is a random variable. Let $\mathcal{I}_1$ be the set of indices $1 \le i \le n$ with $|x_{i-1}| \le \Lambda$. Since $x_0 = 0$, we have $1 \in \mathcal{I}_1$. Let $2 \le i \le n$. We apply Lemma~\ref{st:5.5} to the geodesic from $(0,0)$ to $(T,0)$, with the times $0 < (i-1)s < T$ in place of $\alpha < c < \beta$, and with $\E P_T$ in place of $m$. Since the chord of $\pi$ vanishes, the displacement $D$ of Lemma~\ref{st:5.5} equals $x_{i-1}$. The quantity $\zeta$ of Lemma~\ref{st:5.5} satisfies
+\[
+\zeta = \frac{1}{(i-1)s} + \frac{1}{T - (i-1)s} \ge \frac{4}{T}.
+\]
+By \eqref{eq:5.1} and Chebyshev's inequality, we obtain
+\[
+\P(|x_{i-1}| \ge \Lambda) \le 3\, \P\big(|P_T - \E P_T| \ge \Lambda^2/T\big) \le \frac{3 h_T^2 T^2}{\Lambda^4} = \frac{3}{60} = 0.05.
+\]
+Summing over $i$, we find that $\E\#(\{1, \dots, n\} \setminus \mathcal{I}_1) \le 0.05\, n$. Let $\mathcal{I}_2$ be the set of indices $1 \le i \le n$ with $|\Delta j_i| \le A_* - 2$ and $Z_i \le \mathfrak{H}_*$. By Markov's inequality and \eqref{eq:6.5}, we have
+\[
+\E\#(\{1, \dots, n\} \setminus \mathcal{I}_2) \le \frac{C_{\mathrm{w}} n}{(A_* - 2)^2} + \frac{C_{\mathrm{w}} n}{\mathfrak{H}_*} \le 0.1\, n.
+\]
+Let $\mathcal{I} \coloneqq \mathcal{I}_1 \cap \mathcal{I}_2$. Then $\E\#\mathcal{I} \ge 0.85\, n$.
+
+Let $i \in \mathcal{I}$, and let $m_i$ be the point of $B_s\Z$ nearest to $x_{i-1}$, the smaller one in case of a tie. Then $|x_{i-1} - m_i| \le B_s/2$, so $|m_i| \le \Lambda + B_s/2$ and $(i, m_i) \in \mathcal{T}$. Since $x_{i-1}$ lies in the $j_{i-1}$-th and $x_i$ in the $j_i$-th spatial cell of width $B_s$, we have $|x_i - x_{i-1}| \le (|\Delta j_i| + 1) B_s \le (A_* - 1) B_s$, and hence $|x_i - m_i| \le (A_* - 1/2) B_s$. Both $x_{i-1}$ and $x_i$ lie in $\mathcal{O}_{m_i}$. In particular, $(i, m_i) \in \mathcal{T}'$: if $i = 1$, then $0 = x_0 \in \mathcal{O}_{m_1}$, and if $i = n$, then $0 = x_n \in \mathcal{O}_{m_n}$. Further, since $i \in \mathcal{I}_2$,
+\[
+F_{(i-1)s,is}(x_{i-1}, x_i) = gs - \frac{(x_i - x_{i-1})^2}{2s} + K_s^{(i)}(x_{i-1}, x_i) \le gs + Z_i q_s \le gs + \mathfrak{H}_* q_s.
+\]
+Since the restrictions of $\pi$ to $[0, (i-1)s]$, to $[(i-1)s, is]$ and to $[is, T]$ are geodesics, Lemma~\ref{st:4.2}(b) and the definition of $R_{i,m_i}$ give
+\[
+P_T = F_{0,(i-1)s}(0, x_{i-1}) + F_{(i-1)s,is}(x_{i-1}, x_i) + F_{is,T}(x_i, 0) \le R_{i,m_i} - (\mathfrak{H}_* + 1) q_s + \mathfrak{H}_* q_s = R_{i,m_i} - q_s,
+\]
+where the first term is $0$ for $i = 1$ and the last term is $0$ for $i = n$. We conclude that $(R_{i,m_i} - P_T)_+ \ge q_s$ for every $i \in \mathcal{I}$.
+
+Let $S \coloneqq \sum_{(i,m) \in \mathcal{T}'} \1_{E_{i,m}}$. All events $E_{i,m}$ have probability $\P(\mathrm{Cr}_s(A_*, \mathfrak{H}_* + 1, C_*)) \ge p_*$. The summands $(R_{i,m} - P_T)_+$ are nonnegative, and the pairs $(i, m_i)$ with $i \in \mathcal{I}$ are distinct elements of $\mathcal{T}'$. By \eqref{eq:6.6}, the previous paragraph and the bound $\E\#\mathcal{I} \ge 0.85\, n$, we obtain
+\[
+\Cov(P_T, S) \ge p_*\, \E \sum_{(i,m) \in \mathcal{T}'} (R_{i,m} - P_T)_+ \ge p_*\, \E \sum_{i \in \mathcal{I}} (R_{i,m_i} - P_T)_+ \ge 0.85\, p_*\, n\, q_s.
+\]
+
+We now bound the variance of $S$. Events $E_{i,m}$ and $E_{i',m'}$ with $i \ne i'$ depend on $\Pi$ in disjoint strips, and events $E_{i,m}$ and $E_{i,m'}$ with $|m - m'| > 2C_* B_s$ have disjoint rectangles; in both cases, they are independent. For each $i$, there are at most $2\Lambda/B_s + 5$ pairs $(i,m) \in \mathcal{T}$, and for each $(i,m)$ there are at most $4C_* + 1$ pairs $(i,m') \in \mathcal{T}$ with $|m - m'| \le 2C_* B_s$. Since covariances of indicators are at most $1/4$, we have
+\[
+\Var S \le n\, (2\Lambda/B_s + 5)(4C_* + 1)/4 \le C_3\, n\, (1 + \Lambda/B_s),
+\]
+where $C_3$ depends only on $C_*$.
+
+Finally, by the Cauchy--Schwarz inequality, $\Cov(P_T, S) \le h_T \sqrt{\Var S}$. Let $w \coloneqq h_T/q_s$. Then $\Lambda/B_s = 60^{1/4} \sqrt{ns\, h_T/(s q_s)} = 60^{1/4} \sqrt{nw}$. Combining the bound $\Cov(P_T, S) \le h_T \sqrt{\Var S}$ with the last two displays, we obtain $(0.85 p_*)^2 n^2 q_s^2 \le w^2 q_s^2 C_3 n (1 + 60^{1/4} \sqrt{nw})$. Let $c_4 \coloneqq (0.85 p_*)^2/C_3$. Then the last inequality reads
+\[
+w^2 \big(1 + 60^{1/4} \sqrt{nw}\big) \ge c_4 n.
+\]
+If $60^{1/4} \sqrt{nw} \le 1$, then $w^2 \ge c_4 n/2$, so $w \ge \sqrt{c_4/2}\, n^{1/2} \ge \sqrt{c_4/2}\, n^{1/5}$. Otherwise, $2 \cdot 60^{1/4} n^{1/2} w^{5/2} \ge c_4 n$, so $w \ge (c_4/(2 \cdot 60^{1/4}))^{2/5} n^{1/5}$. This proves the lemma with $c = \min(\sqrt{c_4/2}, (c_4/(2 \cdot 60^{1/4}))^{2/5})$.
+\end{proof}
+
+\subsection{Removing the restriction on the duration}\label{sec:6.4}
+In Lemma~\ref{st:6.4}, the durations are restricted to $[1,2]$ and to the intervals $[ku, 2ku]$ with $u \in \mathcal{U}_f$. In this subsection, we remove this restriction, and we show that $h_t$ and $q_t$ are comparable.
+
+Recall from Section~\ref{sec:5} that $\phi(z) = \min(z^{1/10}, z^{11/20})$ for $z > 0$, that
+\[
+q_t = \sup_{u \ge 1} (1 + h_u)\, \phi(t/u) \qquad \text{for } t > 0,
+\]
+and that $q_t$ is finite for $t > 0$ (Lemma~\ref{st:5.3}(a)). Since $\log \phi(e^\xi) = \min(\xi/10, 11\xi/20)$ is a minimum of linear functions, it is superadditive in $\xi$; that is, $\phi(zw) \ge \phi(z)\phi(w)$ for all $z, w > 0$. For all $t, u \ge 1$, this gives
+\begin{equation}\label{eq:6.7}
+q_t = \sup_{v \ge 1} (1 + h_v) \phi(t/v) \ge \sup_{v \ge 1} (1 + h_v) \phi(u/v) \phi(t/u) = \phi(t/u)\, q_u.
+\end{equation}
+Taking $v = u$ in the definition of $q_u$, we also have $1 + h_u \le q_u$ for $u \ge 1$. Let $C_{\mathrm{b}}$ and $C_{\mathrm{u}}$ be constants such that $h_t^2 \le C_{\mathrm{b}} t$ for $t \ge 1$ (Lemma~\ref{st:4.5}(iv)) and $h_{ns} \le C_{\mathrm{u}} \sqrt{n}\, q_s$ for $s \ge 1$ and integers $n \ge 1$ (Lemma~\ref{st:5.21}).
+
+\begin{lemma}\label{st:6.6}
+There exist $c_0 > 0$ and $t_0 < \infty$ such that $h_t \ge c_0 q_t$ for all $t \ge t_0$. Further, for all $A, \mathfrak{H} > 0$, there exist a time $s_{A,\mathfrak{H}} < \infty$, a constant $C_{A,\mathfrak{H}} \ge A$ and a probability $p_{A,\mathfrak{H}} > 0$ such that $\P(\mathrm{Cr}_s(A, \mathfrak{H}, C_{A,\mathfrak{H}})) \ge p_{A,\mathfrak{H}}$ for all $s \ge s_{A,\mathfrak{H}}$. Finally, there exist $s_0 < \infty$ and $0 < c \le C < \infty$ such that
+\begin{equation}\label{eq:6.8}
+c\, (t/s)^{1/5} \le q_t/q_s \le C\, (t/s)^{1/2} \qquad \text{for all } t \ge s \ge s_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{st:6.4} with $f = 1/2$ and $(A, \mathfrak{H}) = (A_*, \mathfrak{H}_* + 1)$, there exist an even integer $k_* \ge 4$, a constant $C_* \ge A_*$ and $p_* > 0$ such that $\P(\mathrm{Cr}_s(A_*, \mathfrak{H}_* + 1, C_*)) \ge p_*$ for all $s \in [1,2] \cup \bigcup_{u \in \mathcal{U}_{1/2}} [k_* u, 2k_* u]$. Let $c_* > 0$ be the constant of Lemma~\ref{st:6.5} for these $C_*$ and $p_*$.
+
+\emph{Step 1.} We show that $h_T \ge c_5 T^{1/5}$ for all $T \ge 1$, where $c_5 \coloneqq 2^{-1/5} c_*$. Let $T \ge 1$, let $n \coloneqq \lfloor T \rfloor$ and $s \coloneqq T/n$. Then $s \in [1,2)$ and $\P(\mathrm{Cr}_s(A_*, \mathfrak{H}_* + 1, C_*)) \ge p_*$, and Lemma~\ref{st:6.5} and $q_s \ge 1$ imply that $h_T \ge c_* n^{1/5} \ge c_* (T/2)^{1/5}$.
+
+\emph{Step 2.} We bound $h_T$ from below in terms of $q_u$ for $u \in \mathcal{U}_{1/2}$. Let $u \in \mathcal{U}_{1/2}$ and $T \ge 2k_* u$. Let $n \coloneqq \lfloor T/(k_* u) \rfloor$ and $s \coloneqq T/n$, and let $c_6 \coloneqq c_* (2k_*)^{-1/5}$. Then $n \ge 1$ and $s \in [k_* u, 2k_* u)$, and $n \ge T/(2k_* u)$. Then Lemmas~\ref{st:6.4} and~\ref{st:6.5} and $q_s \ge q_u$ imply that
+\begin{equation}\label{eq:6.9}
+h_T \ge c_* n^{1/5} q_s \ge c_6\, (T/u)^{1/5} q_u.
+\end{equation}
+
+\emph{Step 3.} For $t \ge 1$, we choose $u = u(t) \ge 1$ such that $(1 + h_u)\phi(t/u) \ge q_t/2$, and we show that $1 + h_u \ge q_u/2$. This choice is possible since $0 < q_t < \infty$. By \eqref{eq:6.7}, we have $(1 + h_u)\phi(t/u) \ge q_t/2 \ge \phi(t/u) q_u/2$, so $1 + h_u \ge q_u/2$.
+
+\emph{Step 4.} We show that $u(t)$ is large for large $t$. Let $\bar{u} \ge 1$, and let $t \ge \bar{u}$ be such that $u = u(t) \le \bar{u}$. Then $\phi(t/u) = (t/u)^{1/10} \le t^{1/10}$ and $1 + h_u \le 1 + \sqrt{C_{\mathrm{b}} \bar{u}}$, so the choice of $u$ in Step~3 gives $q_t \le 2(1 + h_u)\phi(t/u) \le 2(1 + \sqrt{C_{\mathrm{b}} \bar{u}})\, t^{1/10}$. On the other hand, $q_t \ge 1 + h_t \ge c_5 t^{1/5}$ by Step~1. Since $1/10 < 1/5$, these two bounds imply that there exists $t_{\bar{u}} \ge \bar{u}$ such that $u(t) > \bar{u}$ for all $t \ge t_{\bar{u}}$. Let $t_1 \coloneqq t_{\bar{u}}$ for $\bar{u} = \max(u_{1/2}, 1)$. By Step~3, we conclude that $u(t) \in \mathcal{U}_{1/2}$ for all $t \ge t_1$.
+
+\emph{Step 5.} We show that $t/u(t)$ is bounded. Let $t \ge t_1$ and $u = u(t)$, and suppose that $t \ge 2k_* u$. Using \eqref{eq:6.9}, the bound $h_t \le q_t$, the choice of $u$ and the bound $1 + h_u \le q_u$, we have
+\[
+c_6 (t/u)^{1/5} q_u \le h_t \le q_t \le 2(1 + h_u)(t/u)^{1/10} \le 2 (t/u)^{1/10} q_u,
+\]
+so $t/u \le (2/c_6)^{10}$. Let $C_7 \coloneqq \max(2k_*, (2/c_6)^{10})$. In all cases, we find $t/u \le C_7$.
+
+\emph{Step 6.} We show that $u(t)/t$ is bounded. Let $t \ge t_1$ and $u = u(t)$, and suppose that $u \ge 2t$. Let $n \coloneqq \lfloor u/t \rfloor$ and $s \coloneqq u/n$. Then $n \ge 2$ and $s \in [t, 2t)$, and Lemma~\ref{st:5.21} and the ratio bounds give $h_u \le C_{\mathrm{u}} \sqrt{n}\, q_s \le C_{\mathrm{u}} \sqrt{u/t}\, 2^{11/20} q_t$. Since $q_t \ge 1$ and $u/t \ge 1$, this implies that $1 + h_u \le (1 + 2C_{\mathrm{u}}) \sqrt{u/t}\, q_t$. Since $t/u \le 1$, the choice of $u$ gives
+\[
+q_t \le 2(1 + h_u)(t/u)^{11/20} \le 2(1 + 2C_{\mathrm{u}})(u/t)^{1/2 - 11/20} q_t,
+\]
+that is, $(u/t)^{11/20 - 1/2} \le 2(1 + 2C_{\mathrm{u}})$. Let $C_8 \coloneqq (2 + 4C_{\mathrm{u}})^{20}$. As $11/20 > 1/2$, this yields $u/t \le C_8$. Let $C_9 \coloneqq \max(C_7, C_8, 2)$. By Steps~5 and~6, we have $u(t) \in [t/C_9, C_9 t]$ for all $t \ge t_1$.
+
+\emph{Step 7.} We prove the first claim. Let $t_0 \coloneqq 2k_* C_9 \max(t_1, 1)$, let $T \ge t_0$, and let $t \coloneqq T/(2k_* C_9)$ and $u \coloneqq u(t)$. Then $t \ge t_1$ and $u \in \mathcal{U}_{1/2}$ by Step~4; further, $2k_* u \le 2k_* C_9 t = T$ and $T/u \le 2k_* C_9^2$. Let $c_0 \coloneqq c_6 (2k_* C_9^2)^{-11/20}$. By \eqref{eq:6.9} and the ratio bounds, we have
+\[
+h_T \ge c_6 q_u \ge c_6 (T/u)^{-11/20} q_T \ge c_0 q_T.
+\]
+
+\emph{Step 8.} We prove the second claim. Let $f \coloneqq \min(c_0, 1)$. For $u \ge \max(t_0, u_f, 1)$, we have $1 + h_u \ge h_u \ge c_0 q_u \ge f q_u$, that is, $u \in \mathcal{U}_f$. Let $A, \mathfrak{H} > 0$. Let the integer $k = k(f, A, \mathfrak{H})$, the constant $C_{A,\mathfrak{H}} = C(f, A, \mathfrak{H})$ and the probability $p_{A,\mathfrak{H}} = p(f, A, \mathfrak{H})$ be given by Lemma~\ref{st:6.4} with this $f$, and let $s_{A,\mathfrak{H}} \coloneqq k \max(t_0, u_f, 1)$. Every $s \ge s_{A,\mathfrak{H}}$ lies in $[ku, 2ku]$ for $u = s/k$, and $u \in \mathcal{U}_f$. The second claim now follows from Lemma~\ref{st:6.4}.
+
+\emph{Step 9.} We prove \eqref{eq:6.8}. Let $C_{**} \coloneqq C_{A_*, \mathfrak{H}_* + 1}$ and $p_{**} \coloneqq p_{A_*, \mathfrak{H}_* + 1}$ be given by Step~8, let $c_{**}$ be the constant of Lemma~\ref{st:6.5} for $(\max(C_{**}, A_*), p_{**})$, and let $s_0 \coloneqq \max(t_0, s_{A_*, \mathfrak{H}_* + 1})$. Let $t \ge s \ge s_0$. If $t < 2s$, then $1 \le q_t/q_s \le 2^{11/20}$, and both bounds in \eqref{eq:6.8} hold with $c = 2^{-1/5}$ and $C = 2$. If $t \ge 2s$, let $n \coloneqq \lfloor t/s \rfloor$ and $s' \coloneqq t/n$. Then $s' \in [s, 2s)$ and $s' \ge s_0$; moreover $q_s \le q_{s'} \le 2^{11/20} q_s$ and $n \in [t/(2s), t/s]$. Since the crossing event is nondecreasing in $C$, Lemma~\ref{st:6.5} applies at $s'$, and it yields
+\[
+q_t \ge h_t \ge c_{**} n^{1/5} q_{s'} \ge c_{**} 2^{-1/5} (t/s)^{1/5} q_s.
+\]
+By Lemma~\ref{st:5.21} and the first claim, we have
+\[
+q_t \le h_t/c_0 \le C_{\mathrm{u}} c_0^{-1} \sqrt{n}\, q_{s'} \le 2 C_{\mathrm{u}} c_0^{-1} (t/s)^{1/2} q_s.
+\]
+We conclude that \eqref{eq:6.8} holds for all $t \ge s \ge s_0$ with $c = 2^{-1/5} \min(1, c_{**})$ and $C = \max(2, 2C_{\mathrm{u}}/c_0)$.
+\end{proof}
+
+\subsection{A bound on \texorpdfstring{$K$}{K} uniform in the endpoints}\label{sec:6.5}
+
+\begin{lemma}\label{st:6.7}
+There exist constants $C, c > 0$ such that the following holds. Let $\alpha_0, y_0 \in \R$ and $r \ge 1$ be deterministic, and let $K \coloneqq K^{[\alpha_0, \alpha_0 + r)}$. Then there exists a random variable $S \ge 0$ with $\P(S > z) \le C e^{-cz}$ for all $z \ge 0$ such that, almost surely, for all $x, y \in \R$,
+\begin{equation}\label{eq:6.10}
+|K(x,y)| \le C q_r \Big[1 + S + \log\Big(2 + \frac{|x - y_0| + |y - y_0|}{B_r}\Big)\Big].
+\end{equation}
+In particular, $\|S\|_{\psi_1} \le C$.
+\end{lemma}
+
+\begin{proof}
+By the invariance of the law of $\Pi$ under space-time translations and by Lemma~\ref{st:4.5}(xi), the random field $(x,y) \mapsto K(y_0 + x, y_0 + y)$ has the law of $K_r$. It suffices to treat the case $\alpha_0 = y_0 = 0$ and $K = K_r$. For $(i,j) \in \Z^2$, let
+\[
+X_{ij} \coloneqq \sup\big\{|K_r(B_r x, B_r y)|/q_r : (x,y) \in [i, i+1] \times [j, j+1]\big\}.
+\]
+By the continuity of $K_r$ (Lemma~\ref{st:4.5}(vi)), $X_{ij}$ is a random variable. By Proposition~\ref{st:5.2}(c), there exists $C_0$ such that $\|X_{ij}\|_{\psi_1} \le C_0$ for all $i, j$ and all $r \ge 1$, and hence $\P(X_{ij} > C_0 \lambda) \le 2e^{-\lambda}$ for $\lambda \ge 0$ by Lemma~\ref{st:A.1}(ii). Let
+\[
+S \coloneqq \sup_{i,j \in \Z} \big(X_{ij}/C_0 - 3\log(2 + |i| + |j|)\big)_+.
+\]
+Then, for $z \ge 0$,
+\[
+\P(S > z) \le \sum_{i,j} \P\big(X_{ij} > C_0 (z + 3\log(2 + |i| + |j|))\big) \le 2e^{-z} \sum_{i,j} (2 + |i| + |j|)^{-3} \le C e^{-z},
+\]
+where in the last inequality we use that there are at most $4k + 1$ pairs $(i,j)$ with $|i| + |j| = k$. Let $x, y \in \R$, and let $i \coloneqq \lfloor x/B_r \rfloor$ and $j \coloneqq \lfloor y/B_r \rfloor$. Then $|i| + |j| \le (|x| + |y|)/B_r + 2$, and we obtain
+\[
+|K_r(x,y)|/q_r \le X_{ij} \le C_0 \big(S + 3\log(4 + (|x| + |y|)/B_r)\big).
+\]
+Since $\log(4 + w) \le \log 2 + \log(2 + w)$ for $w \ge 0$, this implies \eqref{eq:6.10}. The bound on $\|S\|_{\psi_1}$ follows from the tail bound and Lemma~\ref{st:A.1}(ii).
+\end{proof}
+
+\subsection{Semi-infinite geodesics}\label{sec:6.6}
+Recall from Definition~\ref{st:3.3} and Proposition~\ref{st:3.4} that, for every deterministic $(t_0, y_0) \in \R^2$, there exists almost surely exactly one semi-infinite geodesic ending at $(t_0, y_0)$.
+
+\begin{lemma}\label{st:6.8}
+There exists a constant $C$ such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Let $h \ge 1$, let $m \in \{1, 2, \dots\} \cup \{\infty\}$, let $v_j \coloneqq 2^j h$ for integers $j \ge 0$, and let $(t_0, y_0) \in \R^2$ be deterministic. Let $\gamma$ be a random continuous function on $[t_0 - v_m, t_0]$, or on $(-\infty, t_0]$ if $m = \infty$, with $\gamma(t_0) = y_0$ such that, almost surely, for every integer $0 \le j < m$, the restriction of $\gamma$ to $[t_0 - v_{j+1}, t_0]$ is a geodesic between its endpoints. If $m < \infty$, let $\Gamma_m \coloneqq 2^{-m} |\gamma(t_0 - v_m) - y_0|/B_h$, and assume that $\Gamma_m$ is a random variable. If $m = \infty$, let $\Gamma_\infty \coloneqq 0$, and assume that $2^{-j}(\gamma(t_0 - v_j) - y_0) \to 0$ almost surely as $j \to \infty$. Then there exists a random variable $\mathcal{M}$ with $\|\mathcal{M}\|_{\psi_2} \le C(1 + \|\Gamma_m\|_{\psi_2})$ such that, almost surely,
+\[
+\sup_{0 \le v \le h} |\gamma(t_0 - v) - y_0| \le \mathcal{M}\, B_h.
+\]
+\item Let $(t_0, y_0) \in \R^2$ be deterministic and let $t \ge 1$. Then the almost surely unique semi-infinite geodesic $\gamma$ ending at $(t_0, y_0)$ satisfies
+\[
+\Big\| \sup_{0 \le v \le t} |\gamma(t_0 - v) - y_0| \Big\|_{\psi_2} \le C B_t.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The hypotheses are pathwise properties of $(\gamma, \Pi)$, and the conclusion involves the law of $\Pi$ only through Lemma~\ref{st:6.7} and Proposition~\ref{st:5.2}(d), which we apply to strips and geodesics with deterministic endpoints. Translating time and space by $(-t_0, -y_0)$, we may assume that $(t_0, y_0) = (0,0)$. For $v \ge 0$ in the domain, we write $Y(v) \coloneqq \gamma(-v)$. For integers $0 \le j \le m$ with $j < \infty$, let $\xi_j \coloneqq 2^{-j} Y(v_j)/B_h$, and let $M \coloneqq \sup_{0 \le j \le m,\, j < \infty} |\xi_j|$. Then $M < \infty$ almost surely; if $m = \infty$, this holds because $\xi_j \to 0$.
+
+We first bound $K$ on the relevant strips. For each integer $0 \le j < m$, we consider the strips over $[-v_{j+1}, -v_j)$, over $[-v_j, 0)$ and over $[-v_{j+1}, 0)$, of durations $v_j, v_j$ and $2v_j$, all at least $1$. Let $K_j^{\mathrm{I}} \coloneqq K^{[-v_{j+1}, -v_j)}$, let $K_j^{\mathrm{II}} \coloneqq K^{[-v_j, 0)}$ and let $K_j^{\mathrm{III}} \coloneqq K^{[-v_{j+1}, 0)}$, and let $S_j^{\mathrm{I}}, S_j^{\mathrm{II}}, S_j^{\mathrm{III}}$ be the corresponding random variables of Lemma~\ref{st:6.7} with $y_0 = 0$. Let $S \coloneqq \sup_j \max_{\ell \in \{\mathrm{I}, \mathrm{II}, \mathrm{III}\}} (S_j^\ell - j)_+$. Then
+\[
+\P(S > z) \le \sum_{j \ge 0} 3C e^{-c(z + j)} \le C' e^{-cz} \qquad \text{for } z \ge 0,
+\]
+and $S_j^\ell \le S + j$ for all $j$ and $\ell$.
+
+Fix $0 \le j < m$, and let $x \coloneqq Y(v_{j+1})$ and $y \coloneqq Y(v_j)$. Since $\gamma|_{[-v_{j+1}, 0]}$ is a geodesic and the score is additive, we have
+\[
+F_{-v_{j+1}, 0}(x, 0) = \mathcal{S}(\gamma|_{[-v_{j+1}, -v_j]}) + \mathcal{S}(\gamma|_{[-v_j, 0]}) \le F_{-v_{j+1}, -v_j}(x, y) + F_{-v_j, 0}(y, 0) \le F_{-v_{j+1}, 0}(x, 0),
+\]
+where the last inequality follows by concatenation. Equality holds throughout. Expressing the three values of $F$ through $K_j^{\mathrm{I}}, K_j^{\mathrm{II}}$ and $K_j^{\mathrm{III}}$, we obtain
+\[
+\frac{(y - x)^2}{2v_j} + \frac{y^2}{2v_j} - \frac{x^2}{4v_j} = \frac{(y - x/2)^2}{v_j} = K_j^{\mathrm{I}}(x, y) + K_j^{\mathrm{II}}(y, 0) - K_j^{\mathrm{III}}(x, 0).
+\]
+Now $|x| + |y| \le 3 \cdot 2^j M B_h$, and $B_{2v_j} \ge B_{v_j} \ge 2^{11j/20} B_h$ by Lemma~\ref{st:5.3}(e). It follows that every logarithm in \eqref{eq:6.10} for these three fields and arguments is at most
+\[
+\log\big(2 + 3M 2^{9j/20}\big) \le \log(2 + 3M) + j \le 2 + \log(2 + M) + j.
+\]
+Since $q_{2v_j} \le 2 q_{v_j}$, we find that $(y - x/2)^2 \le C_{10}\, v_j q_{v_j}\, (1 + S + j + \log(2 + M))$ for a constant $C_{10}$, that is,
+\[
+\big|Y(v_j) - Y(v_{j+1})/2\big| \le B_{v_j} \sqrt{C_{10} (1 + S + j + \log(2 + M))}.
+\]
+Dividing by $2^j B_h$ and using $B_{v_j}/B_h \le 2^{31j/40}$, we obtain
+\[
+|\xi_j - \xi_{j+1}| \le 2^{-9j/40} \sqrt{C_{10}}\, (1 + \sqrt{j}) \sqrt{1 + S + \log(2 + M)} \qquad \text{for } 0 \le j < m.
+\]
+
+Next, we sum these bounds. If $m < \infty$, then $|\xi_j| \le |\xi_m| + \sum_{l=j}^{m-1} |\xi_l - \xi_{l+1}|$ and $|\xi_m| = \Gamma_m$; if $m = \infty$, then $|\xi_j| \le \sum_{l \ge j} |\xi_l - \xi_{l+1}|$, since $\xi_l \to 0$. As $\sum_l 2^{-9l/40}(1 + \sqrt{l}) < \infty$, we obtain
+\[
+M \le \Gamma_m + C_{11} \sqrt{1 + S + \log(2 + M)}
+\]
+for a constant $C_{11}$. Let $C_{12}$ be a constant such that $C_{11} \sqrt{\log(2 + w)} \le w/2 + C_{12}$ for all $w \ge 0$, and let $\mathcal{M}_1 \coloneqq 2\Gamma_m + 2C_{11} \sqrt{1 + S} + 2C_{12}$. Since $M < \infty$, the last display implies that $M \le \mathcal{M}_1$. Since $\|\sqrt{1 + S}\|_{\psi_2} = \|1 + S\|_{\psi_1}^{1/2} \le C$, we have $\|\mathcal{M}_1\|_{\psi_2} \le C(1 + \|\Gamma_m\|_{\psi_2})$.
+
+It remains to bound $Y$ on $[0,h]$. For $i \in \Z$, let $\pi_i^-$ and $\pi_i^+$ be the almost surely unique geodesics from $(-h, iB_h)$ and from $(-h, (i+1)B_h)$ to $(0,0)$, and let $D_i^\pm$ be the maximal distance between $\pi_i^\pm$ and its chord. Let $C_{\mathrm{p}}$ be the constant of Proposition~\ref{st:5.2}(d). By Proposition~\ref{st:5.2}(d), we have $\|D_i^\pm\|_{\psi_2} \le C_{\mathrm{p}} B_h$. Let
+\[
+S' \coloneqq \sup_{i \in \Z} \max_{\pm} \Big(\big(D_i^\pm/(C_{\mathrm{p}} B_h)\big)^2 - 3\log(2 + |i|)\Big)_+.
+\]
+Then $\P(S' > z) \le \sum_i 4e^{-z}(2 + |i|)^{-3} \le 4e^{-z}$ for $z \ge 0$, by Lemma~\ref{st:A.1}(ii). Let $i \coloneqq \lfloor Y(h)/B_h \rfloor$. Then $|i| \le |\xi_0| + 1 \le M + 1$. The path $\gamma|_{[-h,0]}$ is a geodesic, as a restriction of the geodesic $\gamma|_{[-v_1, 0]}$, from a point of $\{-h\} \times [iB_h, (i+1)B_h]$ to $(0,0)$. By Lemma~\ref{st:4.5}(ix), applied simultaneously to the countably many deterministic intervals $[iB_h, (i+1)B_h]$, it lies between $\pi_i^-$ and $\pi_i^+$. The chords of $\pi_i^\pm$ take values in $[-(|i| + 1)B_h, (|i| + 1)B_h]$. Let
+\[
+\mathcal{M} \coloneqq \mathcal{M}_1 + 2 + C_{\mathrm{p}} \sqrt{S' + 3\log(3 + \mathcal{M}_1)}.
+\]
+Then, for $0 \le v \le h$, we have
+\[
+|Y(v)| \le (|i| + 1) B_h + \max_\pm D_i^\pm \le \mathcal{M}\, B_h,
+\]
+where we use $|i| + 1 \le \mathcal{M}_1 + 2$ and $D_i^\pm \le C_{\mathrm{p}} B_h \sqrt{S' + 3\log(2 + |i|)}$. Since $\sqrt{\log(3 + w)} \le \sqrt{2} + \sqrt{w} \le 3 + w$ for $w \ge 0$ and $\|\sqrt{S'}\|_{\psi_2} \le C$, we conclude that $\|\mathcal{M}\|_{\psi_2} \le C(1 + \|\Gamma_m\|_{\psi_2})$.
+
+(ii) Let $\gamma$ be the semi-infinite geodesic ending at $(t_0, y_0)$. By Proposition~\ref{st:3.4}(b) and Definition~\ref{st:3.3}, almost surely $\gamma|_{[s, t_0]}$ is a geodesic for every $s < t_0$, and $\gamma(s)/s \to 0$ as $s \to -\infty$; in particular, $2^{-j}(\gamma(t_0 - 2^j t) - y_0) \to 0$ as $j \to \infty$.
+
+We show that $\gamma(s)$ is a random variable for each deterministic $s < t_0$. For $x \in \R$, let $\Psi_s(x) \coloneqq H(s,x) - H(s,0) + F_{s,t_0}(x, y_0)$. By Proposition~\ref{st:3.4}(c) and Lemma~\ref{st:4.5}(vi), the function $\Psi_s$ is almost surely continuous. By Proposition~\ref{st:3.4}(a) and (b) and the almost sure uniqueness of $\gamma$, the point $\gamma(s)$ is almost surely the unique maximizer of $\Psi_s$. Indeed, if $x^*$ is a maximizer of $\Psi_s$, then a geodesic from $(s, x^*)$ to $(t_0, y_0)$ attains the maximum in Proposition~\ref{st:3.4}(a), and therefore extends to a semi-infinite geodesic ending at $(t_0, y_0)$ by Proposition~\ref{st:3.4}(b); uniqueness forces $x^* = \gamma(s)$. Further, $\Psi_s(x) \to -\infty$ as $|x| \to \infty$. Indeed, concatenating with the constant path on $[s-1, s]$, whose score is nonnegative, gives $F_{s,t_0}(x, y_0) \le F_{s-1,t_0}(x, y_0)$; by \eqref{eq:6.10}, applied with $\alpha_0 = s - 1$, with $r = t_0 - s + 1$ and with the point $y_0$, and with the corresponding random variable $S$ of Lemma~\ref{st:6.7}, the latter is at most
+\[
+g(t_0 - s + 1) - \frac{(x - y_0)^2}{2(t_0 - s + 1)} + C q_{t_0 - s + 1} \Big[1 + S + \log\Big(2 + \frac{|x - y_0|}{B_{t_0 - s + 1}}\Big)\Big];
+\]
+and $H(s,x) - H(s,0)$ is sublinear in $x$ by Proposition~\ref{st:3.4}(c). The suprema in the following identity are then attained, and up to a null set,
+\[
+\{\gamma(s) \le z\} = \Big\{\sup_{x \in (\Q \cap (-\infty, z]) \cup \{z\}} \Psi_s(x) = \sup_{x \in \Q} \Psi_s(x)\Big\}.
+\]
+Since $\gamma$ is continuous, $\sup_{0 \le v \le t} |\gamma(t_0 - v) - y_0|$ is a supremum over rational $v$, and hence it is a random variable. We now apply (i) with $h = t$ and $m = \infty$; since $\Gamma_\infty = 0$, this gives (ii).
+\end{proof}
+
+\subsection{Completion of the proof of \texorpdfstring{Proposition~\ref{st:5.2}}{Proposition 5.2}}\label{sec:6.7}
+Part (a): by Lemma~\ref{st:5.3}(a), (c) and (d), the function $q : (0,\infty) \to (0,\infty)$ is continuous and strictly increasing, and $q_t \ge 1 + h_t$ for $t \ge 1$. The lower bound $h_t \ge c\, q_t$ for $t \ge t_0$ is the first claim of Lemma~\ref{st:6.6}. Part (b): the first assertion is Lemma~\ref{st:5.3}(b), and the second assertion is \eqref{eq:6.8}. Part (c) and part (d) for geodesics with deterministic endpoints are proved in Section~\ref{sec:5.5}, together with Lemmas~\ref{st:5.6} and~\ref{st:5.19}; part (d) for semi-infinite geodesics is Lemma~\ref{st:6.8}(ii).
+
+Part (e): by Lemma~\ref{st:6.6}, for all $A, \mathfrak{H} > 0$ and $t \ge s_{A,\mathfrak{H}}$, we have $\P(\mathrm{Cr}_t(A, \mathfrak{H}, C_{A,\mathfrak{H}})) \ge p_{A,\mathfrak{H}}$. Let $I \coloneqq [-C_{A,\mathfrak{H}} B_t, C_{A,\mathfrak{H}} B_t]$. We claim that, up to a null set, $\mathrm{Cr}_t(A, \mathfrak{H}, C_{A,\mathfrak{H}})$ is the event that for all $x, y \in [-AB_t, AB_t]$ there exists a path from $(0,x)$ to $(t,y)$ with values in $I$ and score at least $gt + \mathfrak{H} q_t$. Indeed, such a path gives $F^I_{0,t}(x,y) \ge gt + \mathfrak{H} q_t$. Conversely, by Lemma~\ref{st:6.2}, almost surely $F^I_{0,t}(x,y) = \Phi_\ell(x,y)$ for some finite time-ordered sequence $\ell$ of points of $\Pi_{(0,t) \times I}$, and the path $\pi_\ell^{x,y}$ takes values in the convex set $I$ and has score at least $\Phi_\ell(x,y)$. By Definition~\ref{st:6.3} and the discussion following it, this event is increasing and measurable with respect to $\Pi_{[0,t) \times I}$. This completes the proof of Proposition~\ref{st:5.2}.

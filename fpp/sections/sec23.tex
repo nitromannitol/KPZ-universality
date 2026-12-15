@@ -1,0 +1,269 @@
+\section{Curvature determined by the stationary increments}\label{sec:23}
+
+In this section we prove that the shape has strictly positive curvature. We use the smoothing argument of \cite{Fro26,BYZ26a}. We first show that the natural scale for the scores agrees, up to a constant, with the fluctuation of a stationary increment across the corresponding interval of displacements. We then vary the supporting slope and approximate the dual shape by the expected maximum of a Brownian motion plus an independent random function and a linear term. The component of the Brownian motion in the direction of the linear term allows us to differentiate this approximation. We need a lower bound on its second derivative in order to invert $b'$ and recover the curvature of $f$.
+
+Throughout Sections~\ref{sec:23}--\ref{sec:26}, we assume absolute continuity and $\E\tau^{p_0}<\infty$ for some $p_0>1$. We use the score convention of Section~\ref{sec:2.1}. In particular, $e$ denotes the slope of a supporting line of $f$. This changes the sign of the slope used for the initial prices in the preceding sections. We fix a compact label interval in $(-\mu(1,0),\mu(1,0))$. When a proof requires perturbing a label, we work in a slightly larger compact subinterval of the same open interval. Recall that $v(e)$ denotes the maximizer of $x\mapsto f(x)-ex$. By Section~\ref{sec:8} the map $v$ is continuous and strictly decreasing, and $b'=-v$.
+
+\begin{definition}
+Let $n$ be a parameter tending to infinity. We consider the edge costs of \eqref{eq:2.1} with a cutoff $M=M(n)$ satisfying
+\begin{equation}\label{eq:23.1}
+M/\log(2+n)\longrightarrow\infty\qquad\text{and}\qquad M\le\log^{C_0}(2+n)
+\end{equation}
+for a fixed $C_0>0$. We call $[n^\epsilon,n^D]$ a \emph{polynomial range} for any fixed $0<\epsilon<D$. We call a translate of a box of side at most $n^D$ a \emph{polynomial box}. We allow arbitrary deterministic translations.
+\end{definition}
+
+We may change the reference parameter to any length in such a range, increasing $C_0$ if necessary. We keep one cutoff throughout each comparison. In particular, the moments of high order that occur below concern the modified costs.
+
+\begin{definition}
+For $M$ as in \eqref{eq:23.1}, let $v^{[M]}(e)$ and $b^{[M]}(e)$ denote the contact velocity and intercept in the modified law. We write $Z^{[M],e}$ for the potential centered using the intercept $b^{[M]}(e)$ of the modified law. For $i,j,s,t\in\Z$, we define its version centered using the original intercept and the corresponding passage score by
+\begin{gather*}
+\widehat{Z}^{[M],e}(i,s)\coloneqq Z^{[M],e}(i,s)+(b^{[M]}(e)-b(e))s\qquad\text{and}\\
+\widehat{K}^{[M],e}((i,s),(j,t))\coloneqq-T^{[M]}((i,s),(j,t))-e(j-i)-b(e)(t-s).
+\end{gather*}
+We define the \emph{forward potential} at a site to be the negative of the backward potential in the centrally reflected environment, evaluated at the reflected site. We use this convention with either centering. We say that a potential \emph{calibrates} an ordered pair if the increment of the potential equals the passage score for the pair, with both quantities centered in the same way.
+\end{definition}
+
+For vertices $p,q$, the increment from $p$ to $q$ of either potential dominates the passage score with the same centering. The backward potential calibrates $(p,q)$ if $p$ lies on the backward ray from $q$. The forward potential calibrates $(p,q)$ if $q$ lies on the forward ray from $p$. These facts follow from Proposition~\ref{st:6.2} by the triangle inequality and the definition of the two potentials. All contact velocities here, including those for sufficiently large $M$, lie in a fixed bounded set. Taking suprema in the definition of the intercept and using Corollary~\ref{st:2.3}, we obtain
+\begin{equation}\label{eq:23.2}
+\sup_{|z|=1}|\mu^{[M]}(z)-\mu(z)|+\sup_e|b^{[M]}(e)-b(e)|\le Ce^{-cM}.
+\end{equation}
+Multiplication by any fixed polynomial in $n$ preserves decay faster than every inverse power.
+
+We write $A_h(e),w_h(e),j_h(e)$ for the cost scale, width and least minimizer of the mean deficit from Section~\ref{sec:2.5} at height $h$ and label $e$.
+
+\begin{theorem}\label{st:23.1}
+On $(-\mu(1,0),\mu(1,0))$ the second derivative of $b$ exists, is positive and locally H\"older continuous. On each compact velocity interval, $f$ belongs to $C^{2,\delta_0}$ for some $\delta_0>0$, with $-f''(v(e))=1/b''(e)$. Uniformly on the indicated label intervals,
+\begin{equation}\label{eq:23.3}
+w_h(e)\asymp h^{2/3},\qquad A_h(e)\asymp h^{1/3}\qquad\text{and}\qquad|j_h(e)-hv(e)|\le Ch^{2/3}\qquad(h\ge2).
+\end{equation}
+For the modified law satisfying \eqref{eq:23.1} the estimates hold at heights in polynomial ranges, with either $v(e)$ or $v^{[M]}(e)$ in the last estimate.
+\end{theorem}
+
+\begin{proposition}\label{st:23.2}
+Let $1\le p<\infty$, and let $k$ be an integer in a polynomial range. Then
+\begin{equation}\label{eq:23.4}
+\Bigl\|\max_{|i|\le k}|Z^{[M],e}(i,0)|\Bigr\|_p\le C_p\sqrt{k}.
+\end{equation}
+For either orientation of the potential, any fixed $\epsilon>0$, and sites in a polynomial box, in either temporal order,
+\begin{multline}\label{eq:23.5}
+\bigl\|\widehat{Z}^{[M],e}(j,t)-\widehat{Z}^{[M],e}(i,s)\bigr\|_p\le C_{p,\epsilon}\bigl(n^\epsilon+|t-s|^{1/3}\\
++|j-i-v(e)(t-s)|^{1/2}\bigr).
+\end{multline}
+\end{proposition}
+
+\subsection{The row approximation and the intrinsic scales}\label{sec:23.1}
+We prove Theorem~\ref{st:23.1} and Proposition~\ref{st:23.2} together. We begin with a comparison for two labels under a single cost law. For an integer $k>0$, let $I_e\coloneqq H^e(k,0)-H^e(0,0)$. For $e_1<e_2$ we have $\Pb\{I_{e_1}>I_{e_2}\}\le Ce^{-ck}$, uniformly even when the two labels are very close. Indeed, we consider the $e_2$ backward ray from $(0,0)$ and the $e_1$ backward ray from $(k,0)$. With the stated error their last returns to the starting row are within $k/3$ of their own starting points by Proposition~\ref{st:6.1} in its directional form from Section~\ref{sec:8}. The first hits of every sufficiently low row after those returns have reversed order since $v(e_1)>v(e_2)$. Planarity gives a common vertex $z$. Calibration and domination imply
+\[
+I_{e_1}\le T((0,0),z)-T((k,0),z)\le I_{e_2}.
+\]
+The separation between the labels determines how far we must follow the rays. It does not enter the estimate on their returns to the starting row.
+
+\subsubsection*{A coupling for the modified row}
+By Theorem~\ref{st:22.1} we have the comparison required in Theorem~\ref{st:10.3}. In particular $c\le D(e)\le C$. Let $\nu_*>0$ be a H\"older exponent for $D$ on our intervals and let $\gamma>0$ be the exponent in \eqref{eq:10.13}. Let $W$ denote a standard two-sided Brownian motion. For $k$ in a polynomial range, we couple the modified row and $W$ by joining \eqref{eq:10.1} to the coupling in \eqref{eq:10.13} along the common original row, using conditional distributions on these standard Borel spaces \cite[Theorem~8.5]{Kal21}. The condition on $M$ in \eqref{eq:10.1} holds by \eqref{eq:23.1}. Reducing $\gamma$ to at most $1/8$ to absorb $k^{1/4}\log(2+k)$, we find
+\begin{equation}\label{eq:23.6}
+\inf_{\text{couplings}}\E\max_{|i|\le k}\bigl|Z^{[M],e}(i,0)-\sqrt{D(e)}\,W(i)\bigr|\le Ck^{1/2-\gamma}.
+\end{equation}
+The expected maximum of the absolute centered row increments from any fixed site over this distance is at most $C\sqrt{k}$ by Brownian reflection \cite[Example~7.4.2]{Dur19} and integration of the Gaussian tail. For the lower bound we evaluate at distance $k$ and use $\E|W(k)|=\sqrt{2k/\pi}$. Since the coupling error is $o(\sqrt{k})$ and $D(e)\ge c$, the expected absolute increment is at least $c'\sqrt{k}$. Translation and reflection give both bounds also for the forward potential.
+
+\subsubsection*{Comparison of the two scales}
+We recall the notation of Section~\ref{sec:2.5} at slope $e$. Let $R_i^h(y)$ denote the open score from $(i,0)$ to $(y,h)$ and $U_i^h=\max_yR_i^h(y)$. We write $a_h(y)=-\E R_0^h(y)$, $e_h=\min_ya_h(y)$, $d_h=\E|U_0^h|$, and $j_h$ for the least minimizer of $a_h$. Throughout the proof we display the argument $e$ of these quantities only when we vary the slope. Recall that
+\[
+A_h=h^\xi+d_h+e_h,\qquad w_h=\#\{y\in\Z:a_h(y)\le2A_h\}\qquad\text{and}\qquad\xi=1/16.
+\]
+We claim that
+\begin{equation}\label{eq:23.7}
+A_h\asymp\sqrt{w_h}
+\end{equation}
+in the modified law at polynomial heights and in the original law at all heights $h\ge2$. We first work in the modified law with its own centering. We suppress the superscript $[M]$ and abbreviate $A\coloneqq A_h$, $w\coloneqq w_h$ and $j\coloneqq j_h$. By \eqref{eq:4.1} and \eqref{eq:4.14} we have $ch^{1/3}\le w\le Ch$. The displacements where $a_h(y)\le2A$ form an integer interval of cardinality $w$. At each extreme $y$ of that interval, the centered potential increment from the origin to $(y,h)$ has mean zero and dominates the open score $R_0^h(y)$. The expectation of the negative part of this score is at most $a_h(y)+\E(U_0^h)^+\le2A+d_h\le3A$. Since each increment has mean zero, its first absolute moment is twice the mean of its negative part, and is at most $6A$. Their difference has the law of a centered row increment across $w-1$ steps. By \eqref{eq:23.6} its first absolute moment is at least $c\sqrt{w}$ for large $h$. This proves the required lower bound.
+
+\subsubsection*{Comparison of the unrestricted and open scores}
+Fix a deterministic list of at most $n^D$ endpoint pairs, with $D$ fixed. We assume that each height difference is at least two and that each absolute horizontal displacement is at most a fixed multiple of the height difference. We claim that, simultaneously for all the pairs, the difference between the unrestricted and open scores is at most
+\begin{equation}\label{eq:23.8}
+C(M+1)\log^2(2+n)
+\end{equation}
+except on an event of probability $O_J(n^{-J})$ for every fixed $J>0$. Indeed, the displacement from the start to a subsequent visit to the starting row is horizontal. Its direction is separated from that of the full chord by a fixed angle. Proposition~\ref{st:6.1} excludes all such displacements longer than $\lceil\log^2(2+n)\rceil$, and the reversed path gives the same estimate at the end. We retain the crossing from the last visit to the lower row preceding the first upper hit through that hit. We replace its first and last vertical edges by those at the prescribed endpoints and connect along the adjacent interior rows. After erasing loops, the resulting path uses at most $2+2\lceil\log^2(2+n)\rceil$ new edges. Since each costs at most $M+1$, we obtain \eqref{eq:23.8}, also when the two joining rows agree. The same bound holds for the closed slab. The simultaneous event allows subsequent choices of pairs from the tested list.
+
+\subsubsection*{If the scores fluctuate on too large a scale}
+Suppose for a contradiction that $\sqrt{w}/A\to0$ along a sequence of modified laws and polynomial heights. Given the forward centered potential $Z_+$, we define, for $i,y\in\Z$,
+\[
+F_i\coloneqq Z_+(j,h)-Z_+(i,0)\qquad\text{and}\qquad P(y)\coloneqq Z_+(j,h)-Z_+(y,h).
+\]
+Then $F_i\ge R_i^h(y)+P(y)$ for every $y$. Fix $L_0>0$. Let $y_i$ denote the horizontal coordinate of the first visit of the forward ray from $(i,0)$ to height $h$. By calibration and \eqref{eq:23.8}, outside an event of rapidly decreasing probability we have
+\[
+0\le F_i-R_i^h(y_i)-P(y_i)\le C(M+1)\log^2(2+n)=o(A)\qquad(|i|\le L_0w).
+\]
+Indeed the speeds of the hits are bounded by Proposition~\ref{st:6.1}, and \eqref{eq:23.8} is $o(A)$ by the lower bound in \eqref{eq:23.7}.
+
+For fixed $C_1,\epsilon>0$ the estimate \eqref{eq:23.6} implies in probability
+\[
+\max_{|i|\le L_0w}\frac{|F_i-F_0|}{A}\longrightarrow0\qquad\text{and}\qquad\sup_{|y-j|\le C_1h}\Bigl(\frac{|P(y)|}{A}-\epsilon\frac{|y-j|}{w}\Bigr)\longrightarrow0.
+\]
+For the second assertion, the central window has vanishing expected normalized supremum. On $2^lw\le|y-j|\le2^{l+1}w$ the probability of exceeding the linear term is at most $C\epsilon^{-1}(\sqrt{w}/A)2^{-l/2}$ by Markov's inequality. Summing only up to the first radius covering $C_1h$ suffices. The family $F_0/A$ is bounded below in probability by testing $y=j$ and using \eqref{eq:4.13}. The tube estimate \eqref{eq:4.12}, at speed $j/h$ with a bounded number of starting windows, gives
+\[
+R_i^h(y)/A\le V_{L_0}-c|y-j|/w\qquad(|i|\le L_0w\text{ and }y\in\Z)
+\]
+where we take $V_{L_0}$ to be the positive part of the supremum of $R_i^h(y)/A+c|y-j|/w$ over the indicated pairs. This family is tight. To see this, we use that the transverse diameter is at least $|y-j|-|i|$. Taking $\epsilon<c$ and $C_1$ large enough for the ray hits, the reverse comparison at those hits makes $\max_i|y_i-j|/w$ tight. On any fixed multiple of $w$, the quantity $\max|P|/A$ tends to zero in probability. It follows that $\min_iU_i^h/A$ is bounded below in probability by testing $y_i$, and the tube bound confines all the free optimizers as well. In fact, let $y_i^*$ maximize $R_i^h$. By the two comparisons for $F_i$, we have
+\[
+P(y_i^*)\le F_i-U_i^h\le P(y_i)+o(A).
+\]
+Both endpoints divided by $A$ converge to zero in probability, uniformly for $|i|\le L_0w$. In particular
+\begin{equation}\label{eq:23.9}
+\max_{|i|\le L_0w}|U_i^h-U_0^h|/A\longrightarrow0\quad\text{in probability.}
+\end{equation}
+
+By \eqref{eq:4.12} and \eqref{eq:4.13} at $j$, the variables $U_0^h/A$ are uniformly integrable and tight. To see that every limit is constant, we restrict the search at each of $0$ and $\lceil4Rw\rceil$ to the tube of radius $Rw$ around the line of speed $j/h$ through its start. The probability of changing either value tends to zero uniformly as $R\to\infty$ by those same two estimates. The restricted values are independent with identical laws, as their edge sets are disjoint translates. For a bounded Lipschitz test, the squared difference of the two tests of the unrestricted normalized scores tends to zero in expectation for fixed $R$ by \eqref{eq:23.9}. For the restricted pair the expectation equals twice the variance of one restricted test. The error in either comparison is bounded by a constant times the probability of a change. We first take the height limit along any weakly convergent subsequence, applying \eqref{eq:23.9} with $L_0=4R+1$. We then let $R\to\infty$ and obtain zero variance for every such limiting test. The limiting constant is nonpositive by $\E U_0^h\le0$ and uniform integrability. A negative constant would imply \eqref{eq:4.16} for every fixed window by \eqref{eq:23.9}, which Section~\ref{sec:4} excludes. This implies that $d_h=\E|U_0^h|=o(A)$.
+
+\subsubsection*{The mean deficit at a fixed displacement}
+It remains to rule out $e_h$ of order $A$. For this purpose, let $k$ be an integer median of the maximizing displacement from zero. The tube and fixed-end bounds put it within $Cw$ of $j$. We take $C$ sufficiently large that the optimizer lies in this window with probability at least $7/8$. On each side of $k$, including $k$, with probability at least $1/4$ there exists a crossing ending in the window on that side and scoring at least $-8d_h$. Indeed the probability of the prescribed side is at least $1/2$ and Markov's inequality costs at most $1/8$ for the score. These existence events are decreasing in the costs. We rotate the paths in the left event about the midpoint of $(0,0)$ and $(k,h)$ by a half turn and reverse their orientation. They now start in $[0,2Cw]$ and end at $k$. Positive association, followed by exchange at an intersection with the crossing in the right event, gives
+\[
+\Pb\Bigl\{R_0^h(k)+\max_{0\le i\le2Cw}U_i^h\ge-16d_h\Bigr\}\ge1/16.
+\]
+Association on the unbounded strip follows as in Section~\ref{sec:4} by increasing finite-box exhaustion of the crossing events. By \eqref{eq:23.9} and the convergence $U_0^h/A\to0$ we have for each $\epsilon>0$ eventually $\Pb\{R_0^h(k)\ge-\epsilon A\}\ge1/32$. Equation \eqref{eq:4.4} implies $e_h\le a_h(k)\le C(\epsilon A+d_h+h^\xi)$. Since $h^\xi=o(\sqrt{w})$, letting $\epsilon$ decrease to zero contradicts $A=h^\xi+d_h+e_h$.
+
+\subsubsection*{Removal of the cutoff and the maximal inequality}
+For the comparison with the original law, we take $n=h$ and $M=\log^2(2+h)$. The two costs $A_h$ differ by $O(\log(2+h))=o(A_h)$ by \eqref{eq:2.10}. For $|y|\le Ch$ the same is true of the two deficits $a_h(y)$, and this range suffices for either sublevel in question. Thus either $2A_h$ sublevel lies in the other law's $4A_h$ sublevel with that law's budget. Within either law, we contract the latter set toward the integer minimizer by a factor $1/3$ and round toward that minimizer. Convexity and $a_h(j_h)\le A_h$ put the image in the $2A_h$ sublevel, and multiplicity is bounded. This proves comparability of the widths and finishes \eqref{eq:23.7}, with bounded heights handled by \eqref{eq:4.1}, \eqref{eq:4.14} and $A_h\ge h^\xi$.
+
+For $k$ in a polynomial range, let $m(k)$ denote the first dyadic height with $w_{m(k)}\ge2k+1$ in the modified law. By \eqref{eq:4.1}, \eqref{eq:4.14} and \eqref{eq:4.18}, we have $ck\le m(k)\le Ck^3$ and $w_{m(k)}\asymp k$. By \eqref{eq:8.5} and \eqref{eq:23.7} we have $\|Z^{[M],e}(k,0)\|_p\le C_p\sqrt{k}$. To bound the maximum, we enlarge $[0,k]$ to $[0,2^{\lceil\log_2k\rceil}]$ and divide this interval into $2^l$ equal parts. The largest absolute increment at this depth has $p$-norm at most $C_p\sqrt{k}\,2^{-l(1/2-1/p)}$ by stationarity and the sum of the $p$th moments. We stop at the first mesh below $2k^{1/4}$. Every tested length then belongs to a polynomial range. Within the final cells the oscillation is deterministically bounded by $C(M+1)k^{1/4}=o(\sqrt{k})$ by row trials. Using the binary expansion of each site and summing the bounds for $p>2$, we obtain the desired estimate. We include the negative half of the row by the same argument and use monotonicity of moment norms to treat $1\le p\le2$. This proves \eqref{eq:23.4}.
+
+\subsection{First hits and recovery in the modified law}\label{sec:23.2}
+Fix $(i,h)$ with $i\in\Z$ and $h$ in a polynomial range. Let $Y$ denote the horizontal coordinate of the first visit to row zero by the backward ray with label $e$ from $(i,h)$. In this subsection $A,w,j$ refer to $A_h,w_h,j_h$ for the modified law. For every fixed $p\ge1$,
+\begin{align}
+\|Y-(i-j)\|_p&\le C_pw\quad\text{and}\nonumber\\
+\|Z^{[M],e}(i,h)-Z^{[M],e}(i-j,0)\|_p&\le C_pA.\label{eq:23.10}
+\end{align}
+For the remainder of this subsection we write $Z\coloneqq Z^{[M],e}$. Let $C_1$ be a sufficiently large fixed constant. For $\epsilon>0$, we define
+\[
+V\coloneqq\sup_{|y-i+j|\le C_1h}\Bigl\{\frac{|Z(y,0)-Z(i-j,0)|}{A}-\epsilon\frac{|y-i+j|}{w}\Bigr\}.
+\]
+For any fixed $\epsilon>0$, this has all fixed moments uniformly bounded. In the interval $|y-i+j|\le w$ we apply \eqref{eq:23.4} and \eqref{eq:23.7}. On the shell from $2^lw$ to $2^{l+1}w$, we apply \eqref{eq:23.4} with $k=2^{l+1}w$ and Markov's inequality to bound the probability of exceeding $z\ge1$ by $C_{q,\epsilon}2^{lq/2}(z+2^l)^{-q}$. Summing first for $2^l\le z$ and then for $2^l>z$ gives $O_{q,\epsilon}(z^{-q/2})$, with arbitrarily large $q$.
+
+The potential increment in \eqref{eq:23.10} divided by $A$ dominates the normalized strip score at displacement $j$, whose negative part has all moments by \eqref{eq:4.13}. With overwhelming probability the hit is in the window with bounded speed, for $C_1$ sufficiently large. The ray calibrates the pair $((Y,0),(i,h))$. Using \eqref{eq:23.8} and the terminal version of \eqref{eq:4.12}, we bound the increment divided by $A$ from above by
+\[
+C+V+V'-(c-\epsilon)|Y-i+j|/w,
+\]
+where $V'$ denotes the supremum in the terminal version of \eqref{eq:4.12} for paths ending at $(i,h)$, with $(m,V,W)=(h,A,w)$ in that estimate. In particular, $V'$ has an exponential upper tail. Taking $\epsilon<c$ and comparing the upper and lower bounds, we obtain both moment estimates on this event. On its complement, the potential difference is bounded by $C(M+1)h$ by the coordinate path in both orders. For $x>C_2h$ the event $|Y-i|>x$ requires a chord at least $x$ long making a fixed positive angle with the ray direction. Hence it has probability at most $Ce^{-cx}$ by Proposition~\ref{st:6.1}. These bounds and Cauchy--Schwarz make both exceptional contributions negligible.
+
+\subsection{A smooth family of approximations to the dual shape}\label{sec:23.3}
+We now approximate the dual shape by varying the slope of a Brownian initial condition over a finite interval. The height used in this comparison depends on the variation of $v$ over the interval of labels. At this point we have no a priori power estimate from below on this variation. We first work under the original law to show that the height grows at most polynomially in the length of the interval of initial sites. This allows us to use a single cutoff throughout the approximation.
+
+\begin{definition}
+Fix $d$ in a slightly smaller label interval. For $u>0$ sufficiently small, let $m_d(u)\coloneqq v(d-u)-v(d+u)$. For small $r>0$, we define
+\[
+n\coloneqq r^{-2},\qquad t\coloneqq\lceil n/m_d(4r)\rceil\qquad\text{and}\qquad j\coloneqq\lfloor v(d)t\rfloor.
+\]
+For $1\le L\le n^{1/4}$, let $m\coloneqq\lceil Ln\rceil$.
+\end{definition}
+
+Since $v$ is strictly decreasing, we have $m_d(u)>0$. By uniform continuity of the original contact map, $t\ge n$ for small $r$. For $p\in[-2,2]$, let $e\coloneqq d+rp$. We begin with the original law and write $w\coloneqq w_t(e)$. For an integer $y$ satisfying $a_t(y)\le2A_t(e)$, we use the supporting inequality at the label $e'\coloneqq e-2r\operatorname{sgn}(y-tv(d))$, taking either sign at zero. The difference of the two supporting planes is $(e-e')y+t(b(e)-b(e'))$. Integrating $b'=-v$ between the labels gives
+\begin{equation}\label{eq:23.11}
+2A_t(e)\ge\mu(y,t)+ey+b(e)t\ge2r\bigl(|y-tv(d)|-tm_d(4r)\bigr).
+\end{equation}
+Since $tm_d(4r)\le n+m_d(4r)$, the estimate \eqref{eq:23.7} puts all these displacements within $C(n+\sqrt{nw})$ of $j$. Counting the integers, we find $w\le C(n+\sqrt{nw})$. This implies $w\le C'n$ and $|j_t(e)-j|\le C'n$. Also by \eqref{eq:4.14} we have $t\le CA_t(e)^2w\le Cn^2$. In particular $m_d(4r)\ge cr^2$ uniformly.
+
+We now take $M=\log^2(2+n)$. The bound on $t$ permits use of the modified estimates at this height. In the modified sublevel all $|y|=O(t)$, and \eqref{eq:23.11} holds with $2A_t^{[M]}(e)+O(te^{-cM})$ in place of $2A_t(e)$ by \eqref{eq:23.2}. By the same counting argument, we have $w_t^{[M]}(e)\le Cn$ and $|j_t^{[M]}(e)-j|\le Cn$. Let $Y$ denote the first hit of row zero by the backward $e$-ray from $(j,t)$, identified with its horizontal coordinate. We apply \eqref{eq:23.10} with $(i,h)=(j,t)$, and \eqref{eq:23.4} with $k=\lceil Cn\rceil$ to relate the potential at $j-j_t^{[M]}(e)$ to the one at zero. For each $q\ge1$, we obtain
+\begin{equation}\label{eq:23.12}
+\|Y\|_q\le C_qn\qquad\text{and}\qquad\|Z^{[M],e}(j,t)\|_q\le C_q\sqrt{n}.
+\end{equation}
+
+\subsubsection*{A variational approximation}
+Let $W$ be a standard two-sided Brownian motion independent of the costs in the open strip. Recall that $S_{0,t}^{[M]}(i,j)$ denotes the open cost in the modified law. We define, for $p\in\R$ such that $d+rp$ belongs to our label interval and for $i\in\Z$,
+\begin{gather*}
+B_r(p)\coloneqq rt\bigl[b(d+rp)-b(d)+rpv(d)\bigr],\\
+C_i\coloneqq-S_{0,t}^{[M]}(i,j)-d(j-i)-b(d)t\qquad\text{and}\\
+F_r(p)\coloneqq\E\max_{|i|\le m}\{rC_i+r\sqrt{D(d)}\,W(i)+pi/n\}.
+\end{gather*}
+We show for every fixed $P>0$ that
+\begin{equation}\label{eq:23.13}
+\sup_{|p|\le2}|B_r(p)-F_r(p)+F_r(0)|\le C_P\bigl(L^{-P}+r^{1/2}+Lr^{2\gamma}+r^{\nu_*}\sqrt{L}\bigr).
+\end{equation}
+
+We begin with the unrestricted scores. By domination and calibration at $Y$, we have
+\begin{align*}
+\max_{i\in\Z}\Bigl\{r\widehat{K}^{[M],d}((i,0),(j,t))+rZ^{[M],e}(i,0)+pi/n\Bigr\}&\\
+=r\widehat{Z}^{[M],e}(j,t)+B_r(p)+pr^2(j-tv(d)).&
+\end{align*}
+Indeed, the change from $d$ to $e$ contributes $r(e-d)(j-i)=pr^2(j-i)$. Its term in $i$ cancels $pi/n$ since $r^2=1/n$. The constant left over from the two centerings is $rt(b(e)-b(d))+pr^2j=B_r(p)+pr^2(j-tv(d))$. The right side has bounded second norm by \eqref{eq:23.12}, \eqref{eq:23.2} and $|B_r(p)|\le Cr^2tm_d(4r)\le C$. Its expectation differs from $B_r(p)$ by $O(r^2)$, as the original centering contributes only a rapidly vanishing deterministic error.
+
+We next restrict the maximum to $|i|\le m$ and substitute $C_i$ for the unrestricted score. At $p$ and at $0$ the resulting decreases are at most $Cr(M+1)\log^2(2+n)=O(r^{1/2})$ when the two calibrated hits lie in the window with bounded speed and \eqref{eq:23.8} holds. The probability of the complement is at most $C_qL^{-q}$ by \eqref{eq:23.12} and the rapid estimates, for arbitrarily large fixed $q$. On this complement we estimate the \emph{difference} between the maxima at $p$ and $0$. This allows us to avoid a moment bound on the individual maxima after the restriction. The new difference is bounded in absolute value by
+\[
+r\max_{|i|\le m}|Z^{[M],e}(i,0)-Z^{[M],d}(i,0)|+2m/n
+\]
+since the strip scores used are the same. Its second norm is $O(L)$ by \eqref{eq:23.4}, while the old difference has bounded second norm. By Cauchy--Schwarz with $q>2P+2$ in the preceding probability estimate, we obtain an error of order $O_P(L^{-P})$ in expectation.
+
+For each of the two restricted maxima, we replace all edges having at least one endpoint on or above row zero by independent copies in the construction of its potential. The potential on row zero in this new environment is independent of the original open strip. To relate the two potentials, we first move the test sites and the reference site down by $2\lceil\log^2(2+n)\rceil$ levels. In both arrays the geodesics from these deeper sites to all sufficiently distant common targets in the modified backward direction stay strictly below row zero, with rapid failure. This follows by Proposition~\ref{st:6.1} since a chord to row zero would have length at least the indicated depth and would violate the angle bound. On this event we may test the two geodesics in either environment. Taking the directional limits, we find that the increments on the lower row are equal. Returning both ends by vertical coordinate paths changes each comparison by $O((M+1)\log^2(2+n))$. On the exceptional event we use the deterministic horizontal bound $C(M+1)m$. After scaling the expected supremum error is $O(r^{1/2})$.
+
+We apply \eqref{eq:23.6} with $k=m$ independently of the open strip. This costs at most $Crm^{1/2-\gamma}\le CLr^{2\gamma}$ in normalized first moment. Since $D$ is bounded below and H\"older, replacing $\sqrt{D(e)}$ by $\sqrt{D(d)}$ costs at most $Cr^{1+\nu_*}\sqrt{m}\le Cr^{\nu_*}\sqrt{L}$. Subtracting the estimate at $p=0$, we obtain \eqref{eq:23.13}. All couplings here may be performed separately for each label, since the supremum is of deterministic errors of expectations.
+
+\subsubsection*{Smoothing in the slope}
+For $-m<l\le m$, let $X_l\coloneqq W(l)-W(l-1)$. We write $G\coloneqq(2m)^{-1/2}\sum_lX_l$ for the component of this vector along the constant unit vector. For the integers $-m\le i\le m$, we further define
+\[
+W^\perp(i)\coloneqq W(i)-iG/\sqrt{2m}\qquad\text{and}\qquad s\coloneqq\sqrt{D(d)n/(2m)}.
+\]
+For $p\in\R$, let
+\[
+g(p)\coloneqq\E\max_{|i|\le m}\{rC_i+r\sqrt{D(d)}\,W^\perp(i)+pi/n\}.
+\]
+The random variable $G$ is standard normal and independent of $((W^\perp(i))_{|i|\le m},\allowbreak(C_i)_{|i|\le m})$. Indeed,\linebreak $\Cov(W(i),G)=i/\sqrt{2m}$ also for $i<0$, since $W(i)$ is then the negative of the sum of $X_l$ for $i<l\le0$. The claim follows from joint Gaussianity of the Brownian variables and independence of the strip. We now regard $F_r$ as a function on $\R$ by the same formula for the expectation of the maximum. Let $\phi_s$ denote the centered Gaussian density with variance $s^2$. Since $r^2=1/n$, we have
+\[
+F_r(p)=\E g(p+sG)=(g*\phi_s)(p).
+\]
+In particular, $s^2\asymp L^{-1}$. The function $g$ is convex and $(m/n)$-Lipschitz, since it is the expectation of the maximum of affine functions with slopes in $[-m/n,m/n]$. The distributional second derivative of $g$ is a positive measure of mass at most $2m/n$ by the bound on its slopes. Indeed its nondecreasing right derivative takes values in $[-m/n,m/n]$ and integrates to the increments of the function by the upper and lower Riemann sums of the slopes. The corresponding Stieltjes measure therefore gives that derivative of order two by integration by parts. Convolving this measure with $\phi_s$ and $\phi_s'$ and using the supremum bounds $C/s$ and $C/s^2$, respectively, we obtain
+\begin{equation}\label{eq:23.14}
+0\le F_r''\le CL^{3/2},\qquad|F_r'''|\le CL^2\qquad\text{and}\qquad F_r''(p)^2\le e^{p^2/s^2}F_r''(0)F_r''(2p).
+\end{equation}
+The last inequality follows by Cauchy--Schwarz against the positive measure using $\phi_s(p-y)=e^{p^2/(2s^2)}\allowbreak[\phi_s(-y)\phi_s(2p-y)]^{1/2}$.
+
+\subsection{Uniform ratios of symmetric differences}\label{sec:23.4}
+For a function $g$ on an interval, let $\Delta_xg(u)\coloneqq g(u+x)+g(u-x)-2g(u)$ whenever all three arguments belong to that interval. For small $x>0$, define $Q_d(x)\coloneqq x^{-2}\Delta_xb(d)$. We prove that $Q_d(zx)/Q_d(x)$ differs from one by at most a power of $x$, uniformly for $1/2\le z\le1$. The difficulty is that the approximation in \eqref{eq:23.13} gives an absolute error. To control the relative error we first choose a scale $r$ at which $F_r''(0)$ is sufficiently large. Let $a$ and $\eta$ satisfy
+\[
+0<a<\min(1/2,2\gamma,\nu_*)/100\qquad\text{and}\qquad0<\eta<a^2/10^4.
+\]
+For small $x>0$ we set $L=x^{-\eta}$. Given any sufficiently small fixed $c_0>0$, one can choose a dyadic $r\in[x^{1-a},x^{1-2a}]$ with
+\begin{equation}\label{eq:23.15}
+m_d(c_0rx^{\eta/2})\ge x^{20\eta/a}m_d(4r).
+\end{equation}
+To see this, let $J\coloneqq\log_2(1/x)$. There are at least $aJ/2$ candidates. In logarithmic radius the intervals between the two arguments have length $\eta J/2+O(1)$ and overlap at most $\eta J$ times for large $J$. Over the hull of their union the nondecreasing function $\log_2m_d$ has total increase at most $4J$ by the lower bound $m_d(u)\ge cu^2$ and boundedness of the contact range. Averaging the increases gives a candidate with increase at most $8\eta J/a$, which suffices.
+
+For this range of $r$ we have $L\le n^{1/4}$, and choosing $P>5/\eta$ makes the error in \eqref{eq:23.13} at most $Cx^{10a}$. We choose $c_0$ small enough that $2c_0x^{\eta/2}\le s$ uniformly. At the selected scale,
+\[
+\Delta_sB_r(0)=r^2t\int_0^sm_d(ru)\,du\ge\tfrac12sx^{20\eta/a},
+\]
+using the last half of the integral and $r^2tm_d(4r)\ge1$. The same bound with coefficient $1/4$ holds for $\Delta_sF_r(0)$ by \eqref{eq:23.13}. Since
+\[
+\Delta_sF_r(0)=\int_{-s}^s(s-|p|)F_r''(p)\,dp
+\]
+and the weight has integral $s^2$, there exists $p$ with $|p|\le s$ such that $F_r''(p)\ge cs^{-1}x^{20\eta/a}$. By \eqref{eq:23.14},
+\[
+F_r''(0)\ge cs^{-2}x^{40\eta/a}L^{-3/2}\ge c'x^{40\eta/a+\eta/2}\ge c'x^{a/4}.
+\]
+With $h\coloneqq x/r\in[x^{2a},x^a]$ we have, for $1/2\le z\le1$,
+\begin{align*}
+|r^3tQ_d(zx)-F_r''(0)|&=|(zh)^{-2}\Delta_{zh}B_r(0)-F_r''(0)|\\
+&\le C\bigl(hL^2+x^{10a}h^{-2}\bigr)\le Cx^{3a/4}.
+\end{align*}
+Here the first error follows by integrating the third derivative bound in \eqref{eq:23.14} and the second by \eqref{eq:23.13}. Dividing by $r^3tQ_d(x)$ gives $|Q_d(zx)/Q_d(x)-1|\le Cx^{a/2}$.
+
+At a fixed sufficiently small initial radius, the values $Q_d$ are bounded above and away from zero uniformly by continuity and strict convexity of $b$. Taking logarithms of the ratio bounds and summing on the dyadic sequence, we obtain
+\[
+\bigl|\log Q_d(2^{-k}x)-\log Q_d(x)\bigr|\le C\sum_{j=0}^{k-1}(2^{-j}x)^{a/2}\le C'x^{a/2}.
+\]
+An arbitrary radius in $[2^{-k-1}x,2^{-k}x]$ requires only one further ratio estimate. We conclude that $\log Q_d(x)$ is uniformly Cauchy as $x\downarrow0$. Let $q(d)$ denote the limit of $Q_d(x)$. Then $q$ is continuous, bounded above and away from zero, and $|q(d)-Q_d(x)|\le Cx^{a/2}$. Integrating against a smooth compactly supported test and moving both symmetric differences onto the test gives $b''=q$ in distributions, since the test's second difference quotient converges uniformly to its second derivative on a common compact support. Let $b_0$ be any twice continuously differentiable function with $b_0''=q$, obtained by two integrations. We consider $b-b_0$. On each smaller interval, smoothing the difference by any compactly supported smooth approximate identity of sufficiently small radius gives a function with zero classical second derivative. These affine functions converge locally uniformly to the difference, which is therefore itself affine. Thus $b''=q$ classically. Now $b'$ is locally Lipschitz. Differentiating $Q_d(x)$ with respect to $d$, we obtain $|\partial_dQ_d(x)|\le C/x$. It follows that
+\[
+|q(d)-q(e)|\le Cx^{a/2}+C|d-e|/x.
+\]
+With $x=|d-e|^{2/(2+a)}$ for $0<|d-e|$ sufficiently small, this implies H\"older continuity of exponent $\delta_0=a/(2+a)$. Inverting $v=-b'$ gives $-f''(v(e))=1/q(e)$ and the stated regularity of $f$.
+
+\subsection{Scale bounds in the original frame}\label{sec:23.5}
+Recall that $\psi_e(x)=ex+b(e)-f(x)$ and $\ell_e(u)$ denotes the length of $\{x:\psi_e(x)\le u\}$. On slightly smaller label intervals the original deficits $\psi_e$ are uniformly quadratic in a neighborhood of $v(e)$. Coercivity and strict convexity keep small sublevels in that neighborhood, uniformly by compactness. Hence their lengths $\ell_e(u)$ are comparable to $\sqrt{u}$ as $u\downarrow0$. We have $A_h/h\to0$ uniformly by \eqref{eq:4.1}. By \eqref{eq:4.17} and \eqref{eq:23.7}, we obtain
+\[
+w_h\asymp h\ell_e(A_h/h)\asymp\sqrt{hA_h}\qquad\text{and}\qquad A_h\asymp\sqrt{w_h}.
+\]
+Solving for $w_h,A_h$, we find the powers in \eqref{eq:23.3}. At $x=v(e)$ the estimate \eqref{eq:4.17} implies $|j_h-hv(e)|\le Cw_h$.
+
+The modified contact has original supporting deficit at most $Ce^{-cM}$ by \eqref{eq:23.2}. The quadratic estimate implies
+\begin{equation}\label{eq:23.16}
+|v^{[M]}(e)-v(e)|\le Ce^{-c'M}.
+\end{equation}
+At polynomial heights the modified budget $A_h^{[M]}/h$ dominates the error in \eqref{eq:23.2}, as $A_h^{[M]}\ge h^\xi$. All relevant sublevels lie in a fixed compact set. The modified sublevel at this budget lies between the two original ones at half and twice the budget. Using \eqref{eq:4.17} and \eqref{eq:23.7}, we obtain all three bounds for the modified law as well. This proves Theorem~\ref{st:23.1}.
+
+To finish the proof of Proposition~\ref{st:23.2}, let $h\coloneqq t-s$. Suppose first that $h\ge n^{\epsilon/2}$. We apply \eqref{eq:23.10} between levels $s,t$ with upper site $(j,t)$ and correct on row $s$ from $j-j_h^{[M]}(e)$ to $i$. The first increment has $p$-norm at most $C_ph^{1/3}$, and the correction length is at most $|j-i-v(e)h|+Ch^{2/3}$. For $0\le h<n^{\epsilon/2}$, we first go from $(j,t)$ to the site on row $s$ nearest to $(j-v(e)h,s)$ by a coordinate path of cost $O((M+1)(1+h))$. In both cases we use \eqref{eq:23.4} on horizontal corrections longer than $n^{\epsilon/2}$ and deterministic trials on the others. The short pieces cost $O(n^\epsilon)$ and changing the centering adds a negligible error by \eqref{eq:23.2}. Reversing the endpoints or reflecting the array, we obtain \eqref{eq:23.5} in both temporal orders for both orientations.

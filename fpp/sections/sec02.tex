@@ -1,0 +1,242 @@
+\section{The time constant, cutoffs and open strips}\label{sec:2}
+
+We begin by constructing the time constant and comparing it to the time constant for bounded costs. The estimates for these two time constants differ from those for the passage times themselves. In Corollary~\ref{st:2.3} we show that for a large threshold $M>0$, the modification in \eqref{eq:2.1} changes the time constant by an amount exponentially small in $M$. An edge incident to an endpoint can contribute much more than this estimate suggests. In Theorem~\ref{st:2.4} we determine precisely when this contribution vanishes in the rescaled field. In Section~\ref{sec:2.5} we define the two scales used to study the passage times in open strips.
+
+\paragraph{Conditional laws}
+All edge tables, path lists and finite observations below are random elements of standard Borel spaces. This follows by using countable products of real or discrete coordinates, encoding a finite path by its ordered list of vertices. Infima over paths are countable, and where an optimum exists it can be selected measurably by a fixed enumeration. When geometric tests are made on a selected path they are included as events in the original probability space. We take regular conditional laws as in \cite[Theorem~8.5]{Kal21}. A statement conditional on an exterior holds for almost every such exterior unless a deterministic class is specified. The same convention applies under a nonzero finite measure after normalization. In particular when we use a conditional completion given a finite observation, extra events concerning the hidden coordinates must be integrated with that completion. They cannot simply be treated as part of the observation.
+
+\subsection{Passage times and supporting planes}\label{sec:2.1}
+Throughout Sections~\ref{sec:2}--\ref{sec:8} we assume that $\nu$ is absolutely continuous and that a random variable $W$ with law $\nu$ satisfies $\E W^p<\infty$ for some $p>1$, except where we specify weaker hypotheses. Let $a$ and $L_*$ denote the essential infimum and supremum of $W$, respectively. We write $|z|$, $|z|_1$ and $|z|_\infty$ for the Euclidean, $\ell^1$ and maximum norms of a vector $z$. We use the maximum norm for boxes. We denote by $c,C$ positive constants which may change from line to line. For nonnegative quantities $A,B$ we use the notation $A\asymp B$ if $cB\le A\le CB$. When $X_n$ is random and $a_n>0$ is deterministic we write $X_n=o_{\Pb}(a_n)$ if $X_n/a_n$ tends to zero in probability. We write $X_n=O_{\Pb}(a_n)$ if $X_n/a_n$ is tight. We use $X_n\le Y_n+o_{\Pb}(a_n)$ to mean that $\max(X_n-Y_n,0)=o_{\Pb}(a_n)$.
+
+\begin{definition}
+Let $M_0>0$ be a sufficiently large constant. We increase $M_0$ as needed, independently of the scale under consideration. For bounded support we require $M_0>L_*$. We use independent copies of $(W,U)$ on the edges, where $U$ has the uniform distribution on $[0,1]$ and is independent of $W$. For each finite \emph{cap} $M\ge M_0$ we define the modified cost by the first formula below. We use the second formula for the original law.
+\begin{equation}\label{eq:2.1}
+W^{[M]}\coloneqq W\1_{\{W\le M\}}+(M+U)\1_{\{W>M\}}\quad\text{and}\quad W^{[\infty]}\coloneqq W.
+\end{equation}
+We denote by $\nu_M$ the law of $W^{[M]}$, by $F_M$ its distribution function and by $S_M\coloneqq 1-F_M$ its survival function. We write $T^{[M]}$ for the passage time in this environment and $\mu^{[M]}$ for the time constant constructed below. We refer to $M\in[M_0,\infty]$ as the \emph{index} of the law. We suppress the index whenever we work with a single law.
+\end{definition}
+
+The extra uniform variable in \eqref{eq:2.1} preserves absolute continuity. For $M<\infty$ the density agrees with the original density below $M$, equals $S(M)$ on $(M,M+1)$ and vanishes above $M+1$. All these costs satisfy $W^{[M]}\le W+1$. For any $D>0$ and $M\ge D$ the costs agree with $W$ on $\{W\le D\}$ and are at least $D$ on its complement. We also use the \emph{deterministic truncation}, by which we mean $W\wedge M$.
+
+\begin{definition}
+Fix $C_*>0$. For an integer $n\ge1$ we call a cap \emph{admissible at size $n$} if $M_0\le M\le\log^{C_*}(2+n)$. We allow constants to depend on $C_*$. For a family of events depending on $n$, we say that a statement holds \emph{with overwhelming probability} if, for every $J>0$, its probability of failure is $O_J(n^{-J})$.
+\end{definition}
+
+For fixed $0<\delta<D<\infty$ we may use any cap admissible at size $n$ at every size in $[n^\delta,n^D]$ by increasing $C_*$.
+
+We choose $b_1$ large so that $\E\exp(-b_1(W\wedge M_0))<1/16$, possible since $\Pb(W=0)=0$. For a sufficiently small $c_1>0$ and any positive integer $r$, the probability that some simple path from a given site has $r$ steps and cost at most $c_1r$ is bounded by
+\begin{equation}\label{eq:2.2}
+\bigl(4e^{b_1c_1}\E e^{-b_1(W\wedge M_0)}\bigr)^r\le e^{-cr}.
+\end{equation}
+There are at most $4^r$ choices of the path, and its successive edges have independent costs. By applying the exponential Markov inequality with parameter $-b_1$ to each path, we obtain \eqref{eq:2.2}. This estimate also holds for deterministic truncations and if we assign independent costs to the two orientations of each edge.
+
+By summability, almost surely every sufficiently long simple path from the prescribed site costs more than any given finite trial path. This proves attainment for every connected pair of sites, also in any fixed subgraph. As in the introduction we call a minimizing path a \emph{geodesic}. All costs are positive almost surely. In the coupling \eqref{eq:2.1}, at any fixed index the costs of distinct simple paths with the same endpoints are different almost surely. Indeed, we condition on all but one edge belonging to just one of the two paths and take a countable union. For deterministic truncations we break ties by a fixed enumeration.
+
+For $z\in\Z^2$, let $m(z)\coloneqq\E T(0,z)$. By translation invariance, $m$ is subadditive. By comparing with a path taking $|z|_1$ steps along coordinate axes, we obtain $m(z)\le C|z|_1$ uniformly in the index. For $z\ne0$, writing $k$ as a multiple of any fixed positive integer plus a bounded remainder shows that $m(kz)/k$ converges to $\inf_{j\ge1}m(jz)/j$. The limit is at least $c_1|z|_1$ by summing \eqref{eq:2.2} over lengths $\ge k|z|_1$. These limits are homogeneous at positive integer factors, symmetric and subadditive. We extend by rational homogeneity and then by continuity to define the \emph{time constant} $\mu$ on $\R^2$. It is a norm with a uniform Lipschitz bound. For rational $x$ we can take a common denominator of its coordinates and bound the remainders using $|m(z)-m(y)|\le C|z-y|_1$. By approximation we obtain, for all $x\in\R^2$, with the floor taken coordinatewise,
+\[
+\mu(x)=\lim_{k\to\infty}k^{-1}\E T(0,\lfloor kx\rfloor)\quad\text{and}\quad\mu(z)\le m(z)\qquad(z\in\Z^2).
+\]
+Let $A_*\coloneqq\mu(1,0)$. By the symmetries of the lattice, we obtain $\mu(x,t)\ge A_*\max(|x|,|t|)$ by averaging a vector and its reflection across either axis.
+
+\begin{definition}
+We call $d\in(-A_*,A_*)$ an \emph{interior label}, and we call $A_*-|d|$ its \emph{margin}. For $x\in\R$, we define
+\[
+f(x)\coloneqq-\mu(x,1),\qquad b(d)\coloneqq\sup_x\{f(x)-dx\}\qquad\text{and}\qquad\psi_d(x)\coloneqq\mu(x,1)+dx+b(d).
+\]
+We call a maximizer $v(d)$ in the definition of $b(d)$ a \emph{contact} at $d$. We do not assume that there is a unique contact. For a path $\pi$ with displacement $(x,t)$ we define its \emph{score} and the \emph{deficit} of its displacement at label $d$, respectively, by
+\[
+R(\pi)\coloneqq-\cost(\pi)-dx-b(d)t\quad\text{and}\quad\mu(x,t)+dx+b(d)t.
+\]
+\end{definition}
+
+Throughout the estimates involving an interior label we assume $|d|\le A_*-\rho_*$ for some fixed $\rho_*>0$, unless indicated otherwise. We take constants uniformly on this set. By taking $x=0$ we have $b(d)\ge-A_*$. Moreover, the coordinate lower bound for $\mu$ on $|x|\le1$ and on $|x|>1$ implies that $b(d)\le-\rho_*$. The maximum is attained in a fixed compact interval. For $t>0$ the deficit equals $t\psi_d(x/t)$ and is nonnegative. For $t\le0$ it is at least $\rho_*(|x|+|t|)$ by the coordinate lower bound. For $t>0$ it is at least $\rho_*|x|-A_*t$. We conclude that there exist $\kappa>0$ and $C_0<\infty$ such that
+\[
+\mu(x,t)+dx+b(d)t\ge2\kappa(|x|+|t|)\qquad\text{if }t\le0\text{ or }|x|>C_0t.
+\]
+We refer to the region where $t>0$ and $|x|\le C_0t$ as the \emph{forward cone}.
+
+\subsection{Finite-cap estimates and comparison of norms}\label{sec:2.2}
+We need passage time estimates that hold uniformly as the cap grows. We use the entropy method as in \cite[Chapter~6]{BLM13}. For its application to concentration in first-passage percolation, see \cite{DHS14}. The second inequality concerns the approximation of a subadditive function by its time constant, as in \cite{Ale97}. Here we can obtain the required error by cutting one planar path into at most three pieces.
+
+\begin{lemma}\label{st:2.1}
+For finite caps in \eqref{eq:2.1} or deterministic truncations, let $U\ge1$ bound the costs. For $p,q\in\Z^2$, $r\ge1$, $|p-q|_1\le C_0r$, $s>0$ and $z\in\Z^2$,
+\begin{equation}\label{eq:2.3}
+\begin{gathered}
+\Pb\{|T(p,q)-\E T(p,q)|>s+CUre^{-cr/U}\}\le2e^{-c\min\{s^2/(U^2r),\,s/U\}}+Ce^{-cr/U}\quad\text{and}\\
+0\le m(z)-\mu(z)\le CU\sqrt{|z|_1}\log^2(2+|z|_1).
+\end{gathered}
+\end{equation}
+The constants are uniform over these laws, allowing dependence on $C_0$.
+\end{lemma}
+
+\begin{proof}
+We first restrict the minimum to short paths. Let $X$ denote the cost of a single edge. By convexity on $[0,1]$ we have $\E e^{X/U}\le1+(e-1)\E X/U\le e^{C/U}$. Applying Markov's inequality to the exponential of the sum along any prescribed simple coordinate path with at most $C_0r$ steps, we find that the cost is at most $C_1r$ except with probability $e^{-cr/U}$ for $C_1$ sufficiently large. By \eqref{eq:2.2}, restricting to simple paths of length at most $C_2r$ changes the minimum with probability at most $Ce^{-cr/U}$ when $C_2$ is sufficiently large. Since we retain the trial, the change in the mean is at most $CUre^{-cr/U}$.
+
+We next prove the first bound in \eqref{eq:2.3} by the entropy method. Let $F$ be the negative restricted minimum, $\pi$ its selected path and $F^{(i)}$ the value after replacing cost $i$ by an independent copy. Then $F-F^{(i)}\le U\1_{\{i\in\pi\}}$. For a positive bounded random variable $Y$ define $\operatorname{Ent}Y\coloneqq\E(Y\log Y)-(\E Y)\log(\E Y)$, with subscript $i$ for integration in one coordinate. On any finite product
+\[
+\operatorname{Ent}Y\le\sum_i\E\operatorname{Ent}_iY.
+\]
+To verify this inequality, we first write $\operatorname{Ent}Y=\E\operatorname{Ent}_1Y+\operatorname{Ent}(\E_1Y)$, where $\E_1$ integrates the first coordinate. Averaging before taking any other entropy only reduces the bound by joint convexity of $(u,v)\mapsto u\log(u/v)-u+v$ at the function and its mean. We iterate over the coordinates to obtain the displayed bound. For $|\theta|\le1/U$, let $Y\coloneqq e^{\theta F}$ and $Y^{(i)}\coloneqq e^{\theta F^{(i)}}$. By Jensen's inequality for the logarithm and symmetry in the two copies we obtain
+\begin{align*}
+\E\operatorname{Ent}_iY&\le\E[Y(\log Y-\log Y^{(i)})]\\
+&=\E[\theta(F-F^{(i)})(Y-Y^{(i)})\1_{\{F>F^{(i)}\}}]\\
+&\le e\,\theta^2U^2\E[Y\1_{\{i\in\pi\}}]\qquad(|\theta|\le1/U).
+\end{align*}
+Here we use $|1-e^{-x}|\le e|x|$ for $|x|\le1$ and the bound on $F-F^{(i)}$ on the indicated event. There are at most $C_2r$ edges of $\pi$ in each realization. Summing over $i$ and differentiating, we obtain for $0<\theta\le1/U$
+\[
+\frac{d}{d\theta}\,\frac{\log\E e^{\pm\theta F}}{\theta}=\frac{\operatorname{Ent}(e^{\pm\theta F})}{\theta^2\E e^{\pm\theta F}}\le CU^2r.
+\]
+Integrating $\partial_\theta(\theta^{-1}\log\E e^{\pm\theta F})$ from zero to $\theta\in(0,1/U]$ gives $\log\E e^{\pm\theta(F-\E F)}\le CU^2r\theta^2$. Choosing $\theta$ a small constant times $\min(s/(U^2r),1/U)$ proves the first bound, including the localization error.
+
+For the bias let $r\coloneqq|z|_1>0$. If $r<U^2$ the coordinate trial already suffices. Otherwise, for large $r$ there exists an event of positive probability on which an optimizer from $0$ to $2z$ lies in a box of radius $C_3r$ and for every pair of vertices in the box the absolute difference between the passage time and its mean is at most $CU\sqrt r\log^2(2+r)$. This uses the length estimate and the first estimate for $O(r^4)$ pairs, since $r/U\ge\sqrt r$.
+
+On this event we use the two-dimensional case of the Hobby--Rice theorem \cite{HR65} applied to the coordinate derivatives of the piecewise linear path. We include the argument of Pinkus \cite{Pin76} in this setting. We parametrize the polygonal path at constant speed on $[0,1]$. For $t=(t_1,t_2,t_3)$ on the unit sphere in $\R^3$, we divide the parameter interval in order into lengths $t_i^2$ and multiply the respective displacements by $\operatorname{sgn}(t_i)$. Their sum is an odd continuous map into $\R^2$. It has a zero. To see this, suppose otherwise and normalize to obtain a circle-valued odd map on the sphere. Its restriction to the equator has odd winding number because a continuous choice of argument along the circle changes by a fixed odd multiple of $\pi$ on every half-turn. On the other hand, we can shrink the equator over a hemisphere to a point, which implies that the winding number is zero. We obtain a continuous argument on any parameter interval by subdividing it into subintervals whose images lie in arcs of angle less than $\pi$, then matching successive branches. Note that two loops in the circle which are uniformly close have arguments differing by a continuous angle of absolute value below $\pi$, after a constant adjustment by a multiple of $2\pi$. Their winding numbers agree. By uniform continuity, this applies at successive stages of the contraction.
+
+At a zero both sign classes have displacement $z$, with zero pieces ignored. We round the cuts in path order to vertices. Each class displacement changes by at most four in lattice distance. We select the cheaper class of rounded pieces. Its total cost is at most $T(0,2z)/2$. Every piece is itself minimizing. Subadditivity for their deterministic means, the simultaneous error bound and a bounded coordinate correction now give
+\[
+m(z)\le\tfrac12m(2z)+CU\sqrt r\log^2(2+r).
+\]
+This inequality is deterministic, and an increase in $C$ covers bounded $r$. We iterate at $2^jz$ and divide the $j$th error by $2^j$. The series of errors is bounded by $C'U\sqrt r\log^2(2+r)$ since $\sum_j2^{-j/2}(j+1)^2<\infty$. The limiting main term is $\mu(z)$.
+\end{proof}
+
+\begin{definition}
+For $x\in\Z^2$ and an integer $s\ge1$ we call the lattice cycle of edges along the boundary of $x+[-s,s]^2$ the \emph{perimeter} of radius $s$ centered at $x$. For an integer $R\ge2$ we say that the \emph{perimeter test} at $x$ succeeds if for some $R\le s\le2R$ the sum of $W+1$ over this cycle is at most $C_2R$, where $C_2\coloneqq64\E(W+1)$.
+\end{definition}
+
+\begin{lemma}\label{st:2.2}
+For any fixed lattice site and integer $R\ge2$, the perimeter test succeeds with probability at least $1-4^{-R}$. Suppose $C_2R<M$, and this test succeeds at all vertices of a geodesic in a law of index at least $M$, including a deterministic truncation. Every edge used with $W>M$ lies within $2R+2$ of one of the two endpoints of the geodesic.
+\end{lemma}
+
+\begin{proof}
+Each of the perimeter sums has expectation at most $16R\E(W+1)$. Markov's inequality and independence at distinct radii give the stated probability with $C_2=64\E(W+1)$. An edge with $W>M$ costs at least $M$ in every law under consideration here. If both path endpoints are outside the successful square about an end of the edge, replacing the portion containing it between two perimeter visits by a perimeter arc gives a strict saving.
+\end{proof}
+
+\begin{corollary}\label{st:2.3}
+For some $c,C>0$,
+\begin{equation}\label{eq:2.4}
+\sup_{|x|_1=1}|\mu^{[M]}(x)-\mu(x)|\le Ce^{-cM}.
+\end{equation}
+The same conclusion holds for the norm of $W\wedge M$.
+\end{corollary}
+
+\begin{proof}
+First let $M\le M'\le2M$ be finite. We take $R\coloneqq\lfloor M/(2C_2)\rfloor$, $N\coloneqq\lceil e^{c_0M}\rceil$ and $z$ nearest $Nx$, where $|x|_1=1$. By Lemma~\ref{st:2.1} and the length estimate in its proof, the two geodesics from $0$ to $z$ have length at most $CN$ and all perimeter tests in the resulting box succeed, except on an event of probability at most
+\[
+Ce^{-cN/(2M+1)}+CN^24^{-R}\le Ce^{-c'M}
+\]
+for small enough $c_0>0$. On success we test each optimizer in the other law. Only $O(R^2)$ edges near the endpoints can differ along either optimizer, at cost $O(M)$ each. On failure we use the $O(MN)$ coordinate bound. We divide the estimate on the difference of means by $N$ and apply \eqref{eq:2.3} for the bias at both indices, with an $O(1/N)$ rounding error. We obtain an error at most $Ce^{-cM}$, also when either of the two indices uses deterministic truncation. We sum over successive doublings of $M$, with a last ratio of at most two, to obtain a common limiting norm and the exponential rate.
+
+It remains to identify the common limiting norm with $\mu$. For any fixed pair the original optimal cost is eventually below $M$. The optimizer and every cheaper trial in the capped table then avoid all changed edges, so the costs agree. Domination by a coordinate trial with costs $W+1$ gives convergence in mean. Taking the infimum over multiples shows that the limiting norm is at most the original norm. Conversely, we use the capped optimizer at the distance $N$ above as an original trial on success. The possible excess is at most the sum of $W+1$ over the deterministic endpoint neighborhoods, of mean $O(R^2)$. On failure we use an original coordinate path. Its cost divided by $N$ is uniformly integrable, since truncating the summands at a fixed $B$ leaves an expected normalized remainder at most $C\E[W\1_{\{W>B\}}]$. The contribution on failure divided by $N$ tends to zero. Since the original norm is at most the original mean, we obtain the reverse comparison by applying \eqref{eq:2.3} to the capped cost.
+\end{proof}
+
+For any fixed $\varepsilon>0$ there exist positive $c,C$, uniform up to index infinity, such that for prescribed $z\ne0$
+\begin{equation}\label{eq:2.5}
+\Pb\{T^{[M]}(0,z)<\mu^{[M]}(z)-\varepsilon|z|\}\le Ce^{-c|z|}.
+\end{equation}
+We choose $D$ large enough that the norms of $W\wedge D$ and all indices $M\ge D$ differ by at most $\varepsilon/2$ on the Euclidean unit circle, by \eqref{eq:2.4}. At these indices we bound costs from below by those of $W\wedge D$ and apply \eqref{eq:2.3} and the mean lower bound there. For the smaller indices we apply \eqref{eq:2.3} with upper bound $D+1$. Bounded distances are absorbed in $C$.
+
+The family of norms is compact on the unit circle. At infinity this follows from \eqref{eq:2.4}. As a finite index varies continuously the coupled costs converge almost surely along any sequence tending to that index, by atomlessness. We first impose a fixed length cutoff at fixed separation and then remove it uniformly by \eqref{eq:2.2} and the bounded trial. It follows that the means at finite distances are continuous in the index. The uniform bias and Lipschitz estimates on bounded index sets then yield continuity of the norms.
+
+Fix a compact subinterval of the interior labels for the original law. By \eqref{eq:2.4} we may increase $M_0$ so that even a slightly larger interval has a uniform positive margin in all the modified laws. Compactness of the contact range and \eqref{eq:2.4} show that the intercept errors are $O(e^{-cM})$ there. We also record a consequence under an additional regularity hypothesis. If the original $f$ has a locally $\omega$-H\"older continuous derivative, comparison of a supporting slope of the modified $f$ at $v$ with the two original secants of length $t$ bounds its error from $f'(v)$ by $C(t^\omega+e^{-cM}/t)$ on compact velocity sets. We set $t=e^{-cM/(1+\omega)}$ to obtain an exponential bound, also for the intercept by evaluating at $v$.
+
+\subsection{The necessary tail bounds and transfer to the original field}\label{sec:2.3}
+Fix one of the three passage rules of Theorem~\ref{st:1.1}. In this subsection we use $T$ for the cost under that rule. Let $j$ denote the number of available initial edges when the two endpoint heights differ by more than one. We have $j=4,3,1$ for the plane, closed slab and open strip, respectively. We also use $M_N$ for the field for this choice of rule. Let $M_N^{[M]}$ denote the field computed from \eqref{eq:2.1}, using the same centering and the same fixed positive scales as $M_N$. For interpolation in the open strip we assign the value zero to inaccessible pairs at height difference one. They eventually have no effect on each compact subset of $s<t$.
+
+\begin{theorem}\label{st:2.4}
+For nonnegative i.i.d.\ costs with $\Pb(W=0)=0$, tightness of the indicated field at even one fixed velocity requires
+\begin{equation}\label{eq:2.6}
+S(u)=o(u^{-5/j})\qquad(u\to\infty).
+\end{equation}
+For $M=\log^2(2+N)$ this condition is also equivalent to having, on every compact subset $K$ of the rescaled domain $s<t$,
+\begin{equation}\label{eq:2.7}
+\sup_{(s,x;t,y)\in K}|M_N(s,x;t,y)-M_N^{[M]}(s,x;t,y)|\longrightarrow0\quad\text{in probability.}
+\end{equation}
+The sufficient comparison holds jointly for finitely many charts with deterministic origins, bounded velocities and scales bounded above and away from zero.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Fix the velocity $v$ and horizontal scale $\beta>0$. We fix a terminal $q\coloneqq(\lfloor2vN\rfloor,2N)$ and starts $p=(i,\ell)$ with $0\le\ell\le N/2$ and $|i-v\ell|\le\beta N^{2/3}/4$. These pairs and those with $p$ replaced by $p'\coloneqq p+(1,0)$ all belong to one fixed compact set in the rescaled variables. By discarding the distance-ten neighborhood of each start as it is chosen, we retain at least $cN^{5/3}$ pairwise separated starts. Fix $C_0$ with $\Pb(W\le C_0)>0$. At each retained site we require all $j$ initial costs to exceed $N^{1/3}$. For every edge in the square of radius two about the site which is not incident to it, we also require that its cost be at most $C_0$. The events are independent with probabilities at least $c_0S(N^{1/3})^j$.
+
+On this event $p'$ can reach the first vertex after $p$ on any eligible crossing using at most eight of the small edges. In the plane we follow the unit square perimeter about $p$, and in a closed slab we follow its upper half. In the open strip we step up and then left. After erasing any loops we obtain an admissible path. Comparing costs gives
+\[
+T(p,q)-T(p',q)\ge N^{1/3}-8C_0.
+\]
+The corresponding rescaled difference is bounded below in absolute value by a positive constant for large $N$, since the centering changes by a fixed amount. Its two arguments are at distance $1/(\beta N^{2/3})$. In the modified graph the absolute rescaled difference is $O((M+1)N^{-1/3})$ by a direct step, or the two-step comparison in both directions in the open strip. If \eqref{eq:2.6} fails, rounding the cube of a sequence of tail arguments down to integers gives a subsequence with $N^{5/3}S(N^{1/3})^j$ bounded below by a positive constant. At least one of these events then occurs with probability bounded away from zero. This rules out \eqref{eq:2.7} and tightness, since compact sets of continuous functions on the test compact set have a common modulus of continuity.
+
+\emph{Sufficiency.} We assume \eqref{eq:2.6}. This implies $\E W<\infty$. Fix a compact set $K$ as in \eqref{eq:2.7}. Including all grid points entering interpolation, we have $O(N^{5/3})$ possible endpoints in a translated box of radius $O(N)$, with time gaps at least $cN$ eventually. All optimizers for both laws lie in the enlarged box of radius $N^9$ with probability tending to one. To see this, note that a trial through an interior row costs $O(N)$ in mean. We apply Markov's inequality at $N^8$ for each of $O(N^4)$ pairs and use \eqref{eq:2.2} for lengths at least $N^9/2$. No uniqueness is needed here.
+
+We first show that no optimizer uses a changed edge away from its endpoints. At every site of this box we impose the two perimeter tests of Lemma~\ref{st:2.2} at scales $R\coloneqq\lceil C_1\log(2+N)\rceil$ and $4R$. For $C_1$ sufficiently large the total failure probability tends to zero. Both perimeter costs are below $M$ eventually. The smaller test excludes any changed edge used outside the two endpoint neighborhoods of radius $2R+2$. Indeed, in the closed slab or the open strip we keep only the allowed part of a perimeter, taking strictly interior rows in the open case. It is connected since at most one boundary cuts the square. The relevant path contacts lie there, and we can make the same strict improvement.
+
+We next construct paths to the larger perimeters. We use $j$ groups of trials from each endpoint, reversing directions at a terminal. In each available direction we start with two straight steps. In the plane and for an inward vertical direction at a boundary we continue by stepping one unit to either side and proceeding straight in the original direction out to coordinate distance $8R$. For a horizontal direction at a closed boundary we use a straight continuation and a continuation shifted one unit inward. After the first two common edges the two continuations in a group are edge-disjoint. Different groups have disjoint edge sets since after departure they stay in the strict cone where the displacement along their direction exceeds the absolute perpendicular displacement. The trials respect the boundaries and meet every perimeter at radii in $[4R,8R]$.
+
+We then bound the cheapest trial at each endpoint. Fix $z\coloneqq\varepsilon N^{1/3}$ with $\varepsilon>0$. For one direction the probability that neither trial has $W+1$ sum at most $z$ is at most
+\[
+2S(z/8)+\bigl(CRS(z/(CR))\bigr)^2=o(z^{-5/j}).
+\]
+For the first term we test the shared two-step sum against $z/2$. For the other term we test each continuation against $z/2$ by a union bound, and use independence. The second term is $o(R^{2+10/j}z^{-10/j})$, which is $o(z^{-5/j})$ since $R=O(\log z)$. In this estimate we use two disjoint continuations to avoid an extra logarithmic moment assumption on $W$. By independence between directions, the probability of failure at the endpoint is $o(z^{-5})$. The union over endpoints proves that the largest, over endpoints, of the least trial costs is $o_{\Pb}(N^{1/3})$.
+
+Finally we transfer each optimizer to the other law. We keep the part of each optimizer between its last visit to the larger initial perimeter and its first subsequent visit to the larger final perimeter. The perimeters are disjoint, and the retained portion contains no changed edge. For the other law we attach it using the short access trials up to their first contacts and the allowed perimeter arcs. The resulting walk may be loop-erased. The increase is bounded by twice the maximal access cost plus $8C_2R$, in either direction. This proves the uniform comparison on the grid. The interpolation weights are the same nonnegative weights summing to one. All bounds use only uniform size and duration estimates, giving the joint assertion by a finite union.
+\end{proof}
+
+Under the derivative hypothesis at the end of Section~\ref{sec:2.2}, the modified field can also be centered by its own tangent at the same velocity. The exponential secant estimate times the $O(N)$ displacement tends to zero at the given cutoff.
+
+\subsection{Boxes and open-strip costs}\label{sec:2.4}
+We return to the convention that $T$ denotes unrestricted passage time. For an admissible cap at $n$ and a translated box of radius $n^B$ with $B$ fixed, for every fixed $\varepsilon>0$ we have simultaneously for all pairs in the box, with overwhelming probability,
+\begin{equation}\label{eq:2.8}
+|T^{[M]}(x,x+z)-\mu^{[M]}(z)|\le C\bigl((M+1)\sqrt{|z|}\log^2(2+n)+n^\varepsilon\bigr).
+\end{equation}
+For $|z|\ge n^{\varepsilon/2}$ this follows by \eqref{eq:2.3} and a polynomial union bound. Below that distance the coordinate trial suffices. All the geodesic lengths are at most $C(|z|+n^\varepsilon)$ with the same accuracy by the exponential bound on a coordinate path and \eqref{eq:2.2}. We may include all these paths in a deterministically enlarged polynomial box. At distance $r\coloneqq|x-y|\ge n^\delta$ for any fixed $\delta>0$ one may use $r$ as reference size, increasing the logarithmic exponent. In particular by applying \eqref{eq:2.8} at size $r$ with $\varepsilon=1/4$, we obtain, for any fixed $J$,
+\begin{equation}\label{eq:2.9}
+\Pb\bigl\{|T^{[M]}(x,y)-\mu^{[M]}(y-x)|>r^{2/3}\bigr\}\le C_Jr^{-J}.
+\end{equation}
+
+For $i,j\in\Z$ let $S_{s,t}(i,j)$ denote the open cost from $(i,s)$ to $(j,t)$ for integer $s<t$. We use all vertical edges between these rows and horizontals only at strictly intermediate rows. We call a horizontal coordinate on a specified row a \emph{station}. Each boundary vertex has degree one. The fields of disjoint open time intervals are independent, since they use disjoint edges even at a shared end row. At height one the only possible crossing is vertical. At height at least two every pair is accessible and
+\[
+S_{s,t}(i,j)+S_{s,t}(i',j')\le S_{s,t}(i,j')+S_{s,t}(i',j)\qquad(i\le i'\text{ and }j\le j').
+\]
+To verify this, note that the two crossings on the right intersect. A simple polygonal arc between the two boundaries separates ordered stations on either side, as is seen by closing it along the boundary of a sufficiently large rectangle and counting crossings of the resulting polygon modulo two. The parity of crossings of a generic ray to infinity is locally constant away from that polygon, since passing a vertex changes the count by zero or two, and the parity flips across an edge. A crossing with the opposite order of endpoints must meet the arc. Lattice edges intersect only at common vertices or by coincidence. We obtain the inequality by exchanging the two continuations at a common vertex and erasing loops.
+
+\subsection{One-point quantities at different cutoffs}\label{sec:2.5}
+We measure fluctuations without any a priori assumption on their scale. To do this we use both the score with a prescribed endpoint and the maximal score with the endpoint free to vary along the top row.
+
+\begin{definition}
+Fix a law and an interior label $d$. For integers $m\ge2$, $i,y\in\Z$ and real $V>0$, let $\xi\coloneqq1/16$ and define
+\begin{align*}
+R_i^m(y)&\coloneqq-S_{0,m}(i,y)-d(y-i)-mb(d), & U_i^m&\coloneqq\max_{y\in\Z}R_i^m(y),\\
+a_m(y)&\coloneqq-\E R_0^m(y), & e_m&\coloneqq\min_ya_m(y),\qquad j_m\coloneqq\min\arg\min_ya_m(y),\\
+d_m&\coloneqq\E|U_0^m|, & A_m&\coloneqq m^\xi+e_m+d_m,\\
+w_m[V]&\coloneqq\#\{y\in\Z:a_m(y)\le2V\}\quad\text{and} & w_m&\coloneqq w_m[A_m].
+\end{align*}
+We call $R_i^m(y)$ the \emph{fixed score} and $U_i^m$ the \emph{free score} from $i$. We call $a_m(y)$ the \emph{mean deficit} at $y$. We refer to $A_m$ as the \emph{cost scale} and $w_m$ as the \emph{width}. When we specify the dependence on the label, we write, for instance, $A_m(d)$ and $R_i^m(y;d)$. When we specify the index, we use a superscript $[M]$, as in $A_m^{[M]}$ or $R_i^{m,[M]}(y)$.
+\end{definition}
+
+For $m=1$ we allow only a vertical step. For $m=0$ we allow only the path of length zero. At either height we use the same formulas for $R_i^m(y)$, $U_i^m$ and $d_m$. We use $-\infty$ for the score of an inaccessible pair. For any real $X$ we write $X^-\coloneqq\max(-X,0)$ and $X^+\coloneqq\max(X,0)$.
+
+The term $m^\xi$ in $A_m$ makes the logarithmic change of cost in the following lemma negligible. We verify attainment of the extrema in the definition in the course of the proof.
+
+\begin{lemma}\label{st:2.5}
+Let $M_0\le M\le\infty$ and take $d$ at a fixed positive margin in that law. Fix $0<\delta<C$ and $C_1<\infty$. For $m^\delta\le h\le m^C$, $L\coloneqq\min(M,\log^2(2+m))$ and $|y|\le C_1h$, use the same $d$ and the respective intercepts. For large $m$,
+\begin{equation}\label{eq:2.10}
+\E|R_0^{h,[L]}(y)-R_0^{h,[M]}(y)|+\E|U_0^{h,[L]}-U_0^{h,[M]}|\le C_2\log(2+m).
+\end{equation}
+This bound also applies to the differences of $a_h(y)$, $e_h$, $d_h$, $\E(U_0^h)^-$ and $A_h$. The ratio $A_h^{[L]}/A_h^{[M]}$ tends uniformly to one as $m\to\infty$. Uniformly over all indices,
+\[
+A_h\le C_3\sqrt h\log^4(2+h).
+\]
+\end{lemma}
+
+\begin{proof}
+We first prove attainment of the free maximum and moment bounds for the scores. By \eqref{eq:2.4} the margin at $L$ is at least half the given one eventually. For $|y|\ge C_4h$, the coordinate lower bound for the norm, the margin and \eqref{eq:2.5} give
+\[
+\Pb\{R_0^h(y)>-c'|y|\}\le C_5e^{-c''|y|}.
+\]
+This proves attainment of the free maximum by summability. The displacement of a maximizing endpoint has first absolute moment $O(h)$. For the absolute displacement to exceed $r\ge C_4h$, either a far deviation occurs at some $|y|>r$ or a vertical trial costs at least $c'r$ up to an $O(h)$ shift. We increase $C_4$ and sum the resulting probabilities in $r$. The same estimates and the deterministic upper bound $C(h+|y|)$ on the score show that the positive part of the free score has $L^2$ norm $O(h)$. Its negative part has $L^1$ norm $O(h)$ by the vertical trial, as do both parts of fixed scores at bounded speed by a trial through an interior row. Also $a_h(y)\ge h\psi_d(y/h)$ by the norm lower bound on means. It follows that the mean minimizers have $|y|\le C_6h$.
+
+For fixed $J$, we confine all optimizers in question to a box of radius $m^P$ with failure $O(m^{-J})$ by increasing $P$. To see this, we use the displacement and trial first moments at polynomial thresholds by Markov, and then \eqref{eq:2.2} since the cost of a free optimizer is at most the vertical cost plus $|d|$ times its absolute displacement. The same conclusion holds for any fixed polynomial number of choices by increasing $P$. We impose both perimeter tests of Theorem~\ref{st:2.4} with $R\coloneqq\lceil C_7\log(2+m)\rceil$, increasing $C_7$ for the same error. When $L<M$, both perimeter bounds are below $L$ eventually. When the two indices coincide the comparison is immediate.
+
+We transfer the unchanged middle segment as in Theorem~\ref{st:2.4}. At each prescribed endpoint we reach the larger perimeter by the inward vertical trial of length at most $8R$ and then use the perimeter arc. This trial has mean cost $O(R)$ even if stopped according to the observed perimeter, by domination with the full deterministic list of $W+1$ costs. The terminal of a free optimizer depends on the costs. The bound on a fixed vertical path need not apply to the vertical path from this point. Instead, we follow the portion of the larger perimeter in the interior to one of its vertical sides and take its last step onto the terminal row. The resulting station differs by at most $8R$ from the old one, so the change of tilt is $O(R)$. The change of intercept times $h$ is $o(1)$ by \eqref{eq:2.4} and the bounded contact range.
+
+It remains to bound the error on the exceptional event. We first remove the mandatory starting edge and, for prescribed endpoints, the mandatory final edge. Their expected total cost on any event is $O(1)$. The negative part of the remaining score has $L^2$ norm $O(h)$ when $h\ge3$. For a fixed endpoint, between $(0,1)$ and $(y,h-1)$ we use the two disjoint coordinate trials in opposite coordinate orders if $y\ne0$. For $y=0$ we take the straight path and a detour on a neighboring column. For a free endpoint we use the two trials from $(0,1)$ going straight up or first one step to the side and then up. In each case the square of the lesser trial cost is at most the product of the independent costs, of expectation $O(h^2)$. The absolute deterministic centerings on these trials are $O(h)$. Using the bound on the positive part, we find that the contribution on failure is $O(1+hm^{-J/2})$ by Cauchy--Schwarz. We take $J>2C$. This proves \eqref{eq:2.10}. For the deterministic quantities we use the Lipschitz property of absolute and negative parts and enlarge $C_1$ to include the minimizers of both means. For the ratios we use $A_h\ge h^\xi$.
+
+For the last bound we use \eqref{eq:2.10} with $m=h$, $\delta=1/2$ and $C=2$. We work at $L\le\log^2(2+h)$. Let $\Delta_h\coloneqq\sqrt h\log^4(2+h)$. Let $y$ be the station nearest $hv^{[L]}(d)$. Since $v^{[L]}(d)$ is a contact, the deficit $h\psi_d(y/h)$ is $O(1)$ in this law. Let $\pi$ be the unrestricted geodesic from zero to $(y,h)$. By the length estimate following \eqref{eq:2.8}, a box of radius $Ch$ about the start contains $\pi$ with overwhelming probability for sufficiently large fixed $C$. In the box, \eqref{eq:2.8} with $\epsilon=1/4$ bounds all errors by $O(\Delta_h)$ with the same precision. We extract from $\pi$ the portion from its last bottom visit before its first top hit through that hit. The omitted portions each have zero net time, with scores at most $-\rho_*|z|/2+C\Delta_h$ for their respective horizontal displacements $z$. The retained portion has score at most $C\Delta_h$ by the support inequality. The whole score is at least $-C\Delta_h$, so both omitted displacements are $O(\Delta_h)$ and the retained score is at least $-C'\Delta_h$. We replace its first and last vertical steps by steps at the prescribed stations and join on the first and last interior rows. Simultaneously every horizontal join of length $r$ in the box costs $O(r+h^{1/4})$ with overwhelming probability by the exponential bound at $1/(L+1)$. After erasing loops, we obtain an open trial of score $\ge-C''\Delta_h$. The deterministic trial bound $O(h(L+1))$ handles failure. This bounds $e_h$ and the expectation of the free negative part. At all $|y|\le C_4h$ the unrestricted upper bound $C\Delta_h$ on scores follows from \eqref{eq:2.8} and nonnegative shape deficit. For farther stations we sum the exponential deviation bounds against $C(h+|y|)$. This bounds the free positive part, completing the proof by \eqref{eq:2.10}.
+\end{proof}

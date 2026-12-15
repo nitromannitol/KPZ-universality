@@ -1,0 +1,193 @@
+\section{Partitions, conditional resampling and boundary prices}\label{sec:16}
+
+We return to the strip and the product coordinates of Section~\ref{sec:9}. In Section~\ref{sec:15}, we resampled the costs inside a box at a single scale. We now choose the boxes at all scales. There are two requirements for this choice. After translating any two boxes at the same principal level to agree, we need their refinements to agree exactly. In addition, we need to make a comparison in a region that remains visible at every refinement under consideration. We use the first property to apply Proposition~\ref{st:15.1} and the second to bound the ordinary report density in Section~\ref{sec:17}.
+
+\begin{definition}
+For a cell in a nested family of partitions as in Section~\ref{sec:14}, we specify a rectangle of sites in the moving coordinates, which we call the \emph{box} of the cell. More precisely, we hide the costs of edges with both endpoints in the box, together with the auxiliary variables indexed by these edges. For a displaced link, we use the endpoints in the ordinary graph to determine its address.
+\end{definition}
+
+We distinguish the construction of the partitions in Lemma~\ref{st:16.1} from the bound on the measures of the excluded sets. For the latter we assume \eqref{eq:20.1} and the estimate on the leaf term for separated terminals in Theorem~\ref{st:20.1}. In Section~\ref{sec:20} we use only the construction, Lemmas~\ref{st:16.2} and~\ref{st:16.3}, and the local comparison for one history in Section~\ref{sec:18}.
+
+\paragraph{The two sequences of partitions}
+
+\begin{lemma}\label{st:16.1}
+Let $N$ be the even observation radius in Section~\ref{sec:10}, $L\coloneqq\lceil N^B\rceil$ the launch depth, $n\coloneqq\lceil\sqrt{2N}\rceil$, and $F<G$ stations in that window with $G-F\ge n$. For sufficiently large fixed $B$, there exists a set of polynomially many centers of depths $c_*n\le s\le n^K$, with fixed $c_*>0$, $K>3$ and $4n^K<L$. We call these centers \emph{eligible}. This set is a union of cells of the coarsest partition below. We include the paired leaf term among the excluded terms. Assuming the two estimates of Section~\ref{sec:20} specified above, the probability that the ordinary meeting is ineligible or absent and the total variation of all excluded marked terms are $O(n^{-10})$.
+
+There exist two consecutive lists of nested partitions. We call the levels $0,\dots,J$ in the first list the \emph{principal levels} and those of the second list the \emph{fine levels}. We have $J+1\asymp\log n$. Once the principal levels are fixed we may take any sufficiently small fixed $\zeta>0$. Then the number of fine levels is comparable to $\log n$ with constants depending on $\zeta$. Each list uses decreasing dyadic records as in Theorem~\ref{st:12.1}.
+
+At level $i$ let $T_i$ denote the corresponding record height. We write
+\[
+T\coloneqq T_i,\qquad h\coloneqq h_i\coloneqq T_i/8,\qquad W\coloneqq W_i\coloneqq w_{T_i}\qquad\text{and}\qquad A\coloneqq A_i\coloneqq A_{T_i}.
+\]
+Let $x_0$ denote the midpoint station of the cell, rounded to an integer. We measure time $t$ from the midpoint of the cell and use $X\coloneqq(x-x_0-vt)/W$ for the transverse coordinate of a station $x$. Here $v=v(d)$. We take $\varepsilon_x\in(0,1/64]$ to be a fixed inverse power of two. Then every cell lies in the region where $|t|\le h/2$ and $|X|\le\varepsilon_x$, and includes all sites in \eqref{eq:15.7}.
+
+We take the box of the cell to be the rectangle where $|t|\le2T_i$ and $|X|\le D_i$, with $D_i$ specified below. The corresponding masks are nested under refinement. Translation between two principal parents at the same level identifies all subsequent principal cells and masks inside them. For any sufficiently large fixed $j_0$ we can choose the principal radii to be
+\begin{equation}\label{eq:16.1}
+D_i\coloneqq\begin{cases}
+D_{\max}, & i<j_0,\\
+\min\{D_{\max},W_{i-j_0}/W_i\}, & i\ge j_0.
+\end{cases}
+\end{equation}
+We call an index $i\ge j_0$ \emph{truncated} if $W_{i-j_0}/W_i>D_{\max}$. Taking $D_{\max}\ge8^{j_0}$ large makes the fraction of truncated indices arbitrarily small. On the fine list we may use any sufficiently large fixed radius. For a level $i$, we call the difference between the index of a descendant and $i$ its \emph{lag}. Within either list, after a sufficiently large fixed lag $l$, every descendant box lies strictly inside $H^-$ in the ancestor's coordinates, with room for any fixed margin in lattice units. On the fine list the number of sites $\#c$ per cell is at most $Cn^{2\zeta}$ and $A_i\le Cn^\zeta$.
+\end{lemma}
+
+\begin{proof}
+We first select the record heights of the two lists. We choose $\gamma$ as in Theorem~\ref{st:12.1} and apply Theorem~\ref{st:8.3} with $u=\gamma/2$ and a fixed admissible record exponent. We divide $[\gamma/200,\gamma/2]$ into finitely many intervals $[a,a']$ with $a'<3a/2$. We keep one such interval containing the largest number of the exponents $\log T_i/\log n$. Then $n^a\le T_i\le n^{a'}$ on the principal list, with a uniform positive lower bound on $a$ and at least a fixed multiple of $\log n$ indices. We choose $\zeta$ below one quarter of this lower bound and repeat the selection with $u=\zeta$. Both heights and widths can be required to drop by factors of at least eight within each list. Across the two lists their ratios tend to zero, since $W_i\ge cT_i^{1/3}$ and $W_i,A_i\le CT_i$. The same elementary upper bounds give the two fine size assertions.
+
+A difficulty with rounding the centers independently is that a translation identifying two cells need not identify their refinements. We instead round the slope once for both lists. Let $v_n$ be $v$ rounded to a multiple of $2/h_J$ and write $t_{\mathrm{abs}}$ for absolute time. For integers $k,m$, we define the cell at $(k,m)$ in the level $i$ partition by
+\begin{align*}
+kh_i&\le t_{\mathrm{abs}}<(k+1)h_i\quad\text{and}\\
+md_i&\le x-v_nt_{\mathrm{abs}}<(m+1)d_i,\qquad\text{where}\quad d_i\coloneqq\varepsilon_x2^{\lfloor\log_2W_i\rfloor}.
+\end{align*}
+Since both spacings at a level divide the previous spacings, the cells refine exactly. On principal levels
+\[
+|v_n-v|T_i/W_i\le Cn^{2a'/3-a}=o(1),
+\]
+and on fine levels the upper bound $Cn^{2\zeta/3-a}$ suffices. The spatial spacing is in $(\varepsilon_xW_i/2,\varepsilon_xW_i]$. The half-width in units of $W_i$ lies between $\varepsilon_x/4$ and $\varepsilon_x/2$. The error in changing the slope and rounding the midpoint station is $o(1)$, which proves the two inclusions. At a principal midpoint, $t_{\mathrm{abs}}$ is a multiple of $h_J/2$ and $x-v_nt_{\mathrm{abs}}$ is integral. It follows that $x$ is an integer. The displacement between two principal midpoints at level $i$ is a multiple of $h_i$ and $d_i$ in the respective coordinates. Translation by this displacement preserves the boundaries and midpoints at all subsequent principal levels as well as the lattice.
+
+The products $D_iW_i$ decrease by factors of at least eight in the principal list. This follows from \eqref{eq:16.1} on multiplying out the minimum, including at the change from $i=j_0-1$ to $j_0$. Moreover,
+\[
+\sum_{i=j_0}^{J}\log(W_{i-j_0}/W_i)\le j_0\log(W_0/W_J)\le Cj_0\log n.
+\]
+The count of indices with $W_{i-j_0}/W_i>D_{\max}$ is bounded by this quantity divided by $\log D_{\max}$. A child midpoint lies within the parent cell up to rounding. The decrease of the half-sizes therefore gives nesting. In the ancestor's coordinates a lag-$l$ box has center within $h/2$ in time and $\varepsilon_x+o(1)$ in space and half-sizes at most $2T_i8^{-l}$ and $D_{\max}8^{-l}$ up to rounding, using the chosen fine radius instead on that list. At fixed radii both half-sizes tend to zero with $l$, giving strict inclusion in $H^-$. Across the gap between the lists nesting follows from the vanishing size ratios. We assign the auxiliary vector of a given rectangle type to the ordinary address of its second edge, always indexing a moved link by the upper endpoint. We retain the auxiliary variables even for absent links. All relevant defect and bypass neighborhoods thus have room in their corresponding masks.
+
+We take $B>6$ and $K=2B-4$. We define the set of eligible centers to be the union of the coarsest cells meeting
+\[
+\{(x,-s):|x|\le C_0L,\quad2c_*n\le s\le L^{1/2}\},
+\]
+where the observation row has time zero, $C_0$ is a sufficiently large fixed constant and $c_*$ is sufficiently small. These cells add only $o(n)$ in station and depth. Since $L^{1/2}=O(n^B)$ and $L\asymp_Bn^{2B}$, their depths meet the claimed bounds. All later partitions simply subdivide these cells. This construction uses no estimate for discarded mass.
+
+\emph{The bound on the excluded mass.} We now assume the two specified conclusions of Theorem~\ref{st:20.1}. With $R\coloneqq\lfloor L^{1/2}/4\rfloor$ we use the upper-region estimate at the end of Section~\ref{sec:11}. Off its error the ordinary paths meet within this region before first hitting depth $R$ when read from the top. By choosing $B$ large, $G-F\le2N$ is within the separation range and the error is $O(n^{-12})$. By the same choice, increasing $B$ if necessary, \eqref{eq:20.1} at $\theta=1/2$ bounds the marked mass at depths at least $L^{1/2}$ in the strip by $O(n^{-12})$. The leaf estimate applies since $G-F\ge n\ge L^{\gamma'}$ for a sufficiently small $\gamma'>0$. The far-station summation after \eqref{eq:9.7} and ordinary localization bound the loss outside the indicated station range by $O_M(n^{-M})$ for every fixed $M$. For the remaining polynomial list a common point at depth $s$ gives $G-F\le2Cs+2n^\nu$ by Proposition~\ref{st:11.1} with $\nu<1$. This excludes $s<2c_*n$ for small $c_*$, also for nonzero determinants by their common vertex property. The full-array errors here can be charged by \eqref{eq:14.1} before selection and summation. This proves the estimate including the flag.
+\end{proof}
+
+\paragraph{Simultaneous estimates before and after resampling}
+We next show that the same path bounds can be used at most levels after resampling a deterministic subset of the hidden coordinates. An estimate at each individual level does not imply this assertion, since the tests at two successive levels may depend on many of the same edges.
+
+\begin{lemma}\label{st:16.2}
+Fix either list, $M<\infty$, a fraction $\epsilon>0$, and $\delta_0>0$. Given fixed $B_1,\rho_0,\gamma_0>0$, consider the following tests on $[-8T,8T]$ in cell coordinates.
+\begin{enumerate}[label=(\arabic*)]
+\item All ordinary walks there satisfy
+\begin{equation}\label{eq:16.2}
+e(\pi)\le C-b_0\operatorname{diam}_X\pi+\gamma_0|X_{\mathrm{end}}|
+\end{equation}
+using either endpoint, for a $b_0>0$ independent of the tolerances.
+\item All pairs with $|X|\le B_1$ at time separation at least $\rho_0T$ have an open trial with $R\ge-CA$.
+\end{enumerate}
+For each test, level and cell, we fix a deterministic subset of the cell data to resample independently. We condition on the complementary data when computing the probability that a test passes after resampling. There exists $C$ such that, except on an event of product probability $O(n^{-M})$, the following holds at every eligible vertex. At all but an $\epsilon$ fraction of its levels, both tests pass in the original environment and have conditional probability at least $1-\delta_0$ of passing after resampling.
+
+We may use any fixed finite list of subintervals with tests on just their open edges, translate the moving origins by fixed amounts in the scaled coordinates and change fixed scale factors. Additional tests supported on bands at time distances $[c_1T,C_1T]$ from all possible center times of the cell, $0<c_1<C_1$ fixed, may be included when their product failure probability can be made sufficiently small. All the conclusions hold for the sum of the marked masses if we first take a sufficiently large exponent in the bounds on product probabilities.
+\end{lemma}
+
+\begin{proof}
+We first establish estimates for paths in very short time intervals. These let us divide tests on overlapping regions into tests on disjoint groups of edges.
+
+\emph{Short open connections.} There exists $\theta_1>0$ such that, for large $j$ with $2^j\le T$, the following holds simultaneously except with probability $C_m2^{-mj}$ for every fixed $m$. For any interval of integer length $1\le l\le2^{-j}T$ and a site specified at either end with $|X|\le B_1+1$, there exists an open connection across this interval with
+\begin{equation}\label{eq:16.3}
+e\ge-2^{-\theta_1j}\quad\text{and}\quad\operatorname{diam}_X\le2^{-\theta_1j}.
+\end{equation}
+All intervals considered lie in the fixed time range being tested. We take $\nu>0$ sufficiently small that
+\[
+n^\nu\log^2n/A+n^\nu/W=O(T^{-c_2})
+\]
+for some $c_2>0$ uniformly on the list. For $l<10n^\nu$ we take the vertical path on the simultaneous cost bound. For larger $l$ and a specified initial site, we extend the environment to the plane and take a minimizing path to the station at time distance $T$ with displacement $vT$ rounded. For a terminal site we reverse the construction by a half turn and path reversal. Up to first hitting the target level at distance $l$ from the start the visited vertical range plus one is $O(l)$ by Proposition~\ref{st:11.1}.
+
+We apply \eqref{eq:8.27} to the plane scores on a common enlarged interval and \eqref{eq:8.29} for the path portions there. A bounded multiple of a record is still a record with bounded change of constant, by the cost and width comparisons and \eqref{eq:8.7}. Thus we can work throughout in $W,A$ units. We choose a common reduced exponent $\theta\in(0,1)$ and bound the random multipliers by $2^{\eta j}$, with $\eta>0$ small. The errors are at most $C_m2^{-mj}$ by the arbitrary moment estimates and the simultaneous bridge estimate. Both estimates are simultaneous in the endpoints. In particular, we do not lose a factor equal to the number of possible starting stations.
+
+If the path first exits the transverse distance-one window about its initial site before the specified level, the score of this prefix is bounded below by $-C2^{\eta j}$, by subtracting the remaining plane score from the full one. The remaining duration is at least $T/2$, and the endpoints are all in bounded windows. But \eqref{eq:8.29} gives for the prefix at most $C2^{(\eta-\theta)j}-c2^{\theta j}$, impossible for large $j$ and $\eta<\theta$. Let $D$ denote the diameter of the prefix up to its first hit at distance $l$. Applying the same comparison with $D$ in place of one in the negative term gives
+\[
+-C2^{\eta j}\le C2^{(\eta-\theta)j}-c2^{\theta j}D\quad\text{and}\quad D\le C'2^{-(\theta-\eta)j}.
+\]
+The difference of the two plane scores can now be estimated by the modulus in \eqref{eq:8.27}, giving the lower bound
+\[
+-C2^{\eta j}(2^{-j}+D)^\theta\ge-C'2^{(\eta-\theta(\theta-\eta))j}.
+\]
+We choose $\eta$ so that $\eta<\theta(\theta-\eta)$. We retain the portion of the prefix starting with the vertex immediately after the last visit to the initial row. To reach this vertex from the prescribed starting site, we take one vertical step and then follow the neighboring interior row horizontally. The omitted return and added connection have length $O(n^\nu)$ by the return bound. The score loss is at most $O(n^\nu\log^2n/A)$ and the diameter change at most $O(n^\nu/W)$. Erasing loops can only improve the score. Decreasing $\theta_1$ absorbs all errors since $2^j\le T$. This proves \eqref{eq:16.3}, whose existence test uses only the open edges of the indicated short interval.
+
+\emph{Walks with nonpositive time increment.} For all walks of nonpositive net time in the tested graph, with overwhelming probability we have
+\begin{equation}\label{eq:16.4}
+e(\pi)\le\frac{C(\log^2n+\log(2+|X_{\mathrm{end}}|))}{A}-c\frac{W}{A}\operatorname{diam}_X\pi.
+\end{equation}
+For simple paths we apply \eqref{eq:9.1} with tilt $-d$ at the tested end and with tilt $d$ on a reversed path at the tested start, at length threshold $C_1(\log^2n+\log(2+|X|))$ at that station. Summing the failures over all stations and levels gives a failure probability of order $O_M(n^{-M})$ for every fixed $M$. Below the threshold, nonnegativity and bounded tilt give the same estimate for the spatially tilted score with a larger constant and a negative term proportional to the length. For a walk we split at its two transverse extremes as in \eqref{eq:15.2} and erase loops separately. Only the spatial tilt enters this calculation. The middle segment still has at least $cW\operatorname{diam}_X\pi$ steps. Extra endpoint logarithms are bounded by a constant times $\log(1+\operatorname{diam}_X\pi)$ in addition to the logarithm at the given end, and can be absorbed by the middle length and a fixed constant. Finally $-b\Delta t\le0$ for the whole walk because $b<0$. This gives \eqref{eq:16.4} also on the open subgraphs of interest.
+
+\emph{Independent groups of edges.} Let $u$ denote the absolute time of a fixed candidate vertex. For every $m\ge0$ we group the two intervals at distance between $2^m$ and $2^{m+1}$ from $u$. We include $[u-1,u+1]$ in group zero. At every tested level we intersect these intervals with the interval of the test. We use the open graph of each nonempty positive-length piece, omitting the horizontals on the cuts. The edge sets for different $m$ are disjoint even taking all levels together. The test \eqref{eq:16.4} is charged separately.
+
+For a piece at level $i$ write $T_i=2^{r_i}$ and $j\coloneqq r_i-m$. We have $j\ge-C_0$ for a fixed $C_0$. For a large integer $J_0$ we define $q_j\coloneqq\max(J_0,j-2)$. We require on the open graph of the piece, at either endpoint,
+\[
+e(\pi)\le c_j\log(2+|X_{\mathrm{end}}|)-c_0\operatorname{diam}_X\pi,\qquad\text{where}\quad c_j\coloneqq\begin{cases}
+C2^{-\theta'j}, & j>J_0+2,\\
+Z_0, & j\le J_0+2.
+\end{cases}
+\]
+Here $c_0>0$ is fixed small and $\theta'>0$ is a reduced exponent. For $j>J_0+2$ the time range plus one is $O(2^{-j}T_i)$, so by \eqref{eq:8.29} with a multiplier bounded by $2^{\theta j/2}$ the failure probability is $O_b(2^{-bj})$ for every $b$. For the remaining values of $j$, \eqref{eq:8.29} makes this probability arbitrarily small by increasing $Z_0$. These bounds use the implication of estimates in an enlarged ordinary interval for the test on the indicated open graph.
+
+We also require \eqref{eq:16.3} with index $q_j$ on all subintervals of the piece of length at most $2^{-q_j}T_i$, using an empty condition for a subunit cutoff. This covers a whole piece for $j>J_0+2$. On the remaining pieces we require the open score lower bound $-Z_0$ in parent units for every pair with $|X|\le B_1+1$ and duration at least $2^{-J_0}T_i$. Its failure is arbitrarily small at fixed $J_0$ by \eqref{eq:8.27} on increasing $Z_0$.
+
+\emph{Reassembly.} For a walk of positive net time we take successive first hits of all partition cuts strictly between its endpoint times, followed by its first hit of the terminal level. Between each such pair, including the initial level, we retain only the portion following the last visit to the preceding level. Each retained part is open in its piece. Each discarded part, including the final tail, has zero net time. This also accounts for excursions across several cuts and any travel on their horizontal rows. We apply \eqref{eq:16.4} at most $O(\log n)$ times and use the open upper tests on the other parts. The diameter penalties bound a fixed positive multiple of the sum $D_\Sigma$ of the diameters of all parts, since $W/A$ is bounded below. There are boundedly many pieces per $m$, so the total of the positive logarithmic coefficients is bounded, and $(\log n)^3/A=o(1)$. Each endpoint logarithm is bounded by the logarithm at the chosen end of the entire path plus $\log(1+D_\Sigma)$. The latter can be absorbed by half the diameter penalty and a constant. We bound the former by $\gamma_0|X_{\mathrm{end}}|$ and a constant after including its coefficient. Since the full diameter is bounded by $D_\Sigma$, this proves \eqref{eq:16.2} with $b_0$ independent of the tolerances. A walk of nonpositive time already satisfies \eqref{eq:16.4}.
+
+For the lower test we intersect the desired interval with the same partition. There must be a piece of length at least $2^{-J_0}T$ when $J_0$ is large. Indeed the total length with $j>J_0+2$ is $O(2^{-J_0}T)$ and there are only $O(1+J_0)$ other pieces. We call a piece \emph{long} if its length is at least $2^{-J_0}T$. We reserve one long piece and construct open connections towards it from both prescribed ends. On each intervening long piece we round the next station to the same moving coordinate. On each shorter piece we apply \eqref{eq:16.3} from the already determined end. The drift on each side is bounded by
+\[
+C(1+J_0)(W^{-1}+2^{-\theta_1J_0})+C\sum_{j>J_0+2}2^{-\theta_1(j-2)}<1/2
+\]
+for large $J_0$ and then large $n$. Thus all the tested stations are within the required margins. The open lower bound for a long piece now joins the two resulting stations on the reserved piece. The losses sum to a constant in parent units by the same geometric series and the bounded count of long pieces. Erasing loops if needed gives the required open connection.
+
+\emph{Counting failures before and after resampling.} We require each group test to hold both on the original array and with conditional failure at most $c\delta_0/(1+|j|)^2$ after the specified resampling. We choose $c$ sufficiently small to allocate at most $\delta_0/2$ to the group tests at a level. For clarity, let $D$ be a failure event at one piece and $p_D$ its conditional probability after the specified resampling. Then $\E p_D=\Pb(D)$ since replacing a deterministic subset preserves the product law. By Markov's inequality,
+\[
+\Pb\bigl(D\cup\{p_D>c\delta_0/(1+|j|)^2\}\bigr)\le\biggl(1+\frac{(1+|j|)^2}{c\delta_0}\biggr)\Pb(D).
+\]
+Although we condition on all the coordinates outside the replacement set, $p_D$ can be computed by integrating only the resampled coordinates of the group containing this piece. We retain independence across $m$.
+
+Let $B_m$ be zero in the absence of any failure at group $m$, and otherwise one plus the greatest failed $|j|$. This group accounts for at most $2B_m$ failed levels since the $r_i$ are distinct. For every fixed $a_1>0$ we can make $\sup_m\E\exp(a_1B_m)$ arbitrarily close to one. To check this, we bound the excess above one by summing $e^{a_1(1+|j|)}$ times each failure probability. For a fixed group $m$, the index $r_i$ must belong to $\{m-|j|,m+|j|\}$. Thus there are at most two levels per $|j|$. For $j>J_0+2$ we use the two failure bounds, for the upper estimate and \eqref{eq:16.3}, with $b\log2>2a_1+2$. The contribution from these indices then tends to zero as $J_0$ grows. For $j\le J_0+2$ the failure of \eqref{eq:16.3} has bound $C_b2^{-bJ_0}$ before the polynomial Markov factor. Thus this part also vanishes. The other errors in this finite range can then be made as small as desired by increasing $Z_0$.
+
+Write $J'$ for the number of levels of the chosen list, with $J'\ge c'\log n$. The number of groups used is at most $C'\log n$. If their exponential moments are at most $1+\lambda$, then
+\[
+\Pb\{2\textstyle\sum_mB_m>\epsilon J'\}\le\exp\{-a_1\epsilon J'/2+C'\log n\,\log(1+\lambda)\}.
+\]
+We may choose $a_1$ large first and then $\lambda$ small. This allows any prescribed power, including after a union over vertices. For \eqref{eq:16.4} and other tests with failure probability smaller than every fixed inverse power, we apply Markov's inequality separately to the conditional failure probability at each deterministic cell. The remaining allowance $\delta_0/2$ suffices, even after summation over cells. Fixed finite lists of tests are handled by dividing the error and frequency allowances.
+
+For additional tests supported at distances in $[c_1T,C_1T]$ from every possible center time, we fix the vertex and split the exponents $r_i$ into a bounded number of residue classes so that bands in a class are disjoint. The failures in a class, including the conditional tests, are independent. If too many levels fail, one class has at least $c''\log n$ failures. A union over their possible indices costs at most $2^{J'}$. Taking the single-level probability small enough after applying Markov's inequality to the conditional probabilities gives any prescribed power even after the polynomial vertex count. Finally the absolute contribution of a product exception of probability $p$ to the list of marked experiments is at most the number of options times $CU_*^2p$, by \eqref{eq:14.1}. This gives the claimed marked estimate.
+\end{proof}
+
+\paragraph{Prices determined by the exterior}
+We must allow the meeting location to change when the costs in a cell are replaced. We obtain the inequalities of Proposition~\ref{st:15.1} for every graph associated with a candidate in the cell, using one original pair of paths.
+
+\begin{lemma}\label{st:16.3}
+Fix an upper bound on the parent radii, and an arm bound $L_0>1$ in Theorem~\ref{st:12.1} large enough to include the offsets of the cells. We take final windows of radius less than one around $\pm(L_0+2)$. In the ordinary experiment and in either sign of the marked experiment on the eligible set, we may impose the price hypotheses of Proposition~\ref{st:15.1}, with a fixed $B_0$, at all but any prescribed fraction of each list of levels, up to the exceptional bounds of Lemma~\ref{st:16.2}. To make the inequalities strict on the entire closed bin we take the raw bin length $\ell=n^{-P}$ with $P$ sufficiently large for the desired accuracy. These tests are measurable at the report before refilling. No lower density bound on the report is required.
+\end{lemma}
+
+\begin{proof}
+We call the array before resampling the \emph{old array}. Let $\circ$ denote the graph producing the reported meeting or nonzero mark on the old array. We index by $\star$ either the ordinary graph or any of the marked options at any candidate center in the cell. For $p=(x,t_{\mathrm{abs}})$ let $Z^\star(p)$ denote the negative minimum arrival price at $p$ minus $dx+bt_{\mathrm{abs}}$, with the same additive constant throughout. For two vertices $p,q$ let $E^\star(p,q)$ denote the largest $R$ of any continuation from $p$ to $q$. We define $Z_Y\coloneqq Z^\circ(Y)$ for $Y=F,G$. We use the letters $F,G$ for both the stations and the corresponding vertices on the observation row. The common-vertex assertion of Section~\ref{sec:9} supplies a genuine last common vertex also for a nonzero interior mark. We choose a point $p_-$ on the old stem at time $-4T$ and a point $q_Y$ on each arm at $4T$, and the two last visits $l_F,l_G$ to $2T$, in cell coordinates. The time margins give such points in the required path order by Proposition~\ref{st:11.1}. At the good levels of Theorem~\ref{st:12.1} their transverse positions have modulus at most $L_0$. The cell's time offset is at most $T/16$, within the margin in that theorem.
+
+We first bound the old prices at the arm points against the pin. For the pin in Section~\ref{sec:15.6} we take $p_*=Z^\circ(p_-)$. The old segment from $p_-$ to $q_Y$ stays in $[-8T,8T]$, since an exit would require a long nonpositive-time piece. It has score at most $CA$ by \eqref{eq:16.2} on correcting every moved link to the ordinary graph and accounting for the finitely many changed costs. For the lower bound we take an open trial from Lemma~\ref{st:16.2} and correct it in the opposite direction. At a missing link a bounded detour suffices. All crossings of the seam on these paths use only $O(n^\nu)$ steps by Proposition~\ref{st:11.1} with $\nu$ small, including for the ordinary optimal trials. Their endpoint speeds are bounded by the sublinear width and the fixed time margins. The cost error is $O(n^\nu\log^2n)=o(A)$. Actual prefixes are optimal to their own points by replacement. Thus $|Z^\circ(q_Y)-p_*|\le CA$.
+
+For every $p'$ in the region where $|t|\le2T+O(1)$ and $|X|\le D_i+2$ the same lower trials are available from $p_-$ to $p'$ and from $p'$ to $q_Y$. They give
+\[
+E^\circ(p_-,p')\le Z^\circ(p')-p_*\le Z^\circ(q_Y)-p_*-E^\circ(p',q_Y).
+\]
+On the simultaneous event of \eqref{eq:11.1} we estimate the difference between each option and the common ordinary system at $p'$ and at the terminals. Using $E^\star(p',Y)\le Z^\star(Y)-Z^\star(p')$, we obtain for all options
+\begin{equation}\label{eq:16.5}
+\begin{aligned}[b]
+&|Z^\star(p')-p_*|\le B_0A, &\qquad& E^\star(p',Y)+p_*-Z_Y\le B_0A\quad\text{and}\\
+&|Z^\star(Y)-Z_Y|=o(A).
+\end{aligned}
+\end{equation}
+
+We hold the option fixed when passing to a fresh interior. Each exterior part before a first contact or after a last contact is a trial in that same option on the old array, since every changed address has both endpoints in the enlarged parent. This applies even when the incidence of the seam in that option differs from $\circ$ outside the parent. Thus \eqref{eq:16.5} supplies all upper prices and the bypass bound. For the lower bound at the bottom we concatenate the old stem to $p_-$ and the open trial to the specified bottom station. For the lower bound at the top we concatenate an open trial from the specified station to $q_Y$ and the old terminal tail. Those old pieces stay clear of the parent and seam by the return bound. The open trials meet the corresponding face only at the indicated endpoint, avoiding all refilled edges including the horizontals of that row. These are therefore exterior trials for every option. We increase $B_0$ to cover these two lower bounds.
+
+We next bound $\Delta^\circ$ by differences of continuation costs at the upper face. Write $C_Y(x)$ for the minimum uncentered continuation cost to $Y$ from station $x$ at the upper face, with all subsequent vertices strictly above the face. For $x_1<x_2$ the trials from $x_1$ to $G$ and $x_2$ to $F$ must intersect, by planar separation between the face and the observation row. Even if they touch the latter previously, extending the four endpoints slightly outward gives alternating boundary endpoints in a large rectangle. Exchanging at a contact proves
+\[
+C_F(x_1)-C_G(x_1)\le C_F(x_2)-C_G(x_2).
+\]
+From now on we use $l_Y$ for the station at the last visit to $2T$ on the old path to $Y$. Disjointness of the two old arms after the last common vertex similarly implies $l_F<l_G$. Let $\Delta^\circ$ be the old uncentered minimum cost to $F$ minus that to $G$, including the launch terms. Then
+\[
+C_F(l_F)-C_G(l_F)<\Delta^\circ<C_F(l_G)-C_G(l_G).
+\]
+For the left inequality, the old prefix to $l_F$ followed by the continuation to $G$ is a trial. Equality would make this trial optimal and force the path to $G$ through $l_F$, a contradiction. At $l_G$ we use the trial obtained by switching $F$ and $G$. In the equality argument any loop would be strictly improvable, so an equality with an intersecting concatenation cannot cause an exception.
+
+We now strengthen the strict inequalities to inequalities on the entire closed bin. For each candidate center and each possible station $x$ in the window of last visits, we exclude $|\Delta^\circ-(C_F(x)-C_G(x))|\le2\ell$. The difference of continuation costs is exterior measurable. The local bounds preceding \eqref{eq:14.2}, using the first regular exclusive edge for the ordinary experiment and the determinant weight for a mark, bound this loss by $C\ell$ per center and station. Here the excluded interval about $C_F(x)-C_G(x)$ has length $4\ell$. Summation over the polynomial list suffices, without counting bins. By increasing $P$ we thus keep the closed raw bin strictly between the two indicated prices. Monotonicity extends these inequalities over the two whole final windows. Passing from cost to score reverses their signs. The oscillations of the departure scores on distances $2r$ are bounded by $O(r\log^2n/A)$, by connecting on the row immediately above the face and replacing the outgoing vertical steps.
+
+The tests just used involve paths that are not determined by the report. We call a completion producing the report and satisfying all these tests a \emph{witness}. For a report $h$, let $\widehat{a}_i(h)$ and $\widehat{b}_i(h)$ denote the integrals defining $a_i(h)$ and $b_i(h)$ in Section~\ref{sec:14.2} restricted to witnesses. We require
+\[
+\widehat{a}_i(h)+\widehat{b}_i(h)>0.
+\]
+This is a measurable condition on $h$. By Fubini the images of the two measures restricted to the successful old samples both give zero mass to reports failing this condition. On a passing report we divide the sum of the two restricted measures in the hidden coordinates by the displayed sum to sample a witness, independently of the new filling. Every such witness gives the price comparisons just proved, with the same constants. Conditional error requirements for fresh sampling are imposed separately as exterior tests. In particular they incur no division by a restricted witness mass.
+\end{proof}

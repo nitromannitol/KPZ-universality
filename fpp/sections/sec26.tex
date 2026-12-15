@@ -1,0 +1,33 @@
+\section{Proof of the main theorem and normalization of the field}\label{sec:26}
+
+\begin{proof}[Proof of Theorem~\ref{st:1.1}]
+We first prove part~(i). Suppose $\E\tau^{p_0}<\infty$ for some $p_0>1$. By Section~\ref{sec:2}, the time constant exists and is a norm. By Theorem~\ref{st:5.1} and Section~\ref{sec:8}, the map $f'$ takes $\R$ bijectively onto $(-A_*,A_*)$. For each $v\in\R$ let $d\coloneqq f'(v)$. Then $v$ is the unique contact at $d$ and $b(d)=f(v)-dv$. In the notation of Proposition~\ref{st:6.2}, we have $\nabla\mu(u_d)=(d,b(d))$. Indeed, by homogeneity and symmetry, the supporting line at $v$ gives
+\[
+\mu(-v,-1)=-dv-b(d)\quad\text{and}\quad\mu(x,y)\ge dx+b(d)y\qquad((x,y)\in\R^2).
+\]
+For the second inequality at nonnegative $y$, we have used $b(d)<0$ and $\mu(x,y)\ge A_*|x|$. The gradient is continuous away from zero. By strict convexity from Section~\ref{sec:8}, $u_d$ is the unique unit vector with this gradient. The limit constructed in Section~\ref{sec:6}, Proposition~\ref{st:6.2}, therefore coincides with the one in Theorem~\ref{st:1.1}. It exists simultaneously for all lattice sites at each fixed $d$, with stationary increments and $\E H^d(i,\ell)=di+b(d)\ell$. These conclusions do not require the comparison \eqref{eq:10.11}.
+
+We fix a compact label interval and allow a slightly larger compact interval in $(-A_*,A_*)$ for perturbations. We use the criterion of Section~\ref{sec:10.3} with the price slope $e=-d$. At a fixed sufficiently large exponent for the depth of the strip, the moment bounds (A1) and the identity (A2) hold by Section~\ref{sec:10}. By Theorem~\ref{st:22.1}, which bounds the two signs separately before taking their difference, (A3) holds at every sufficiently large even radius $n$. In particular we can use $g=1$ in \eqref{eq:10.11}. By \eqref{eq:10.12} of Theorem~\ref{st:10.3}, the coefficient $d^2+2q_n(d)$, including the square of the drift, tends to $D(d)$ with error $O(n^{-\delta})$. The lower bound $k^{-o(1)}$ in \eqref{eq:10.2} for the variance divided by $k$ dominates the error $O(k^{-\delta})$ in \eqref{eq:10.12} for a sufficiently large fixed $k$. This proves uniform positivity of $D$. By the same theorem, we have \eqref{eq:1.1} and local H\"older continuity of $D$. Using the comparison for all the tests of (A3), we obtain \eqref{eq:1.2} from \eqref{eq:10.13}. Finally, by Theorem~\ref{st:23.1} we have $f\in C^{2,\delta_0}$ on compact intervals with $f''<0$. This proves part~(i).
+
+We next prove parts~(ii)--(iv). For each of the three choices of passage time, let $j$ denote the number of possible initial edges for pairs of height difference greater than one. In order of the plane, closed slab and open strip, we have $j=4,3,1$. Under \eqref{eq:2.6} the moment hypothesis holds for any $1<p_0<5/j$ by tail integration. We modify the costs at the common cutoff $\log^2(2+N)$ in all three models. By Theorem~\ref{st:25.1}, the three modified fields converge jointly to a single directed landscape. For each field for which \eqref{eq:2.6} holds, Theorem~\ref{st:2.4} implies \eqref{eq:2.7} with the constants in part~(ii) of the main theorem. By a union bound the differences converge jointly to zero in probability on each set in a countable compact exhaustion. Under $S(u)=o(u^{-5/3})$ this applies to both the plane and closed slab, and under $S(u)=o(u^{-5})$ it applies to all three fields. We conclude (ii) and (iii). Applying the necessary part of Theorem~\ref{st:2.4} to each field separately, we obtain (iv).
+
+Both the joint convergence and the comparison with the original costs apply to deterministic sequences of velocities in a fixed compact interval, since the scales in part~(ii) are then bounded above and away from zero. In the open strip the only accessible terminal at height difference one is the vertical neighbor. For all sufficiently large $N$, no interpolation cell meeting a fixed compact subset of $s<t$ involves such a difference. This justifies the zero assignment for the other pairs at that height difference.
+\end{proof}
+
+We check the constants and signs in the normalization. For this calculation we return to the grid points $p=(i,\ell)$ and $q=(j,k)$ of Section~\ref{sec:1.3}. Let
+\[
+h\coloneqq k-\ell=N(t-s)\quad\text{and}\quad z\coloneqq(j-i)/h-v=\beta N^{2/3}(y-x)/h.
+\]
+The tangent removed from $hf(v+z)$ equals $h(f(v)+dz)=d(j-i)+b(d)h$. By part~(i) of Theorem~\ref{st:1.1}, uniformly on compact sets of $s<t$, we have
+\begin{align*}
+\frac{h(f(v+z)-f(v)-dz)}{\alpha N^{1/3}}&=-\frac{\lambda hz^2}{2\alpha N^{1/3}}+O(N^{-\delta_0/3})\\
+&=-\frac{\lambda\beta^2}{2\alpha}\,\frac{(y-x)^2}{t-s}+O(N^{-\delta_0/3})\\
+&=-\frac{(y-x)^2}{t-s}+O(N^{-\delta_0/3}).
+\end{align*}
+The variance rate in \eqref{eq:I11} equals $\beta D(d)/\alpha^2=2$. At $v=0$, the symmetry $f(-x)=f(x)$ implies $d=0$ and $b(0)=-\mu(0,1)$. The numerator in the plane field then equals $\mu(0,1)(k-\ell)-T(p,q)$, the negative of the centered minimum.
+
+For $c>0$, we denote quantities calculated with costs $c\tau_a$ by hats. The minimizing paths are unchanged and $\mu,f,d,\lambda$ all scale by $c$. It follows that
+\[
+\widehat{b}(cd)=cb(d),\qquad\widehat{Z}^{cd}=cZ^d,\qquad\widehat{D}(cd)=c^2D(d),\qquad\widehat{\beta}=\beta\quad\text{and}\quad\widehat{\alpha}=c\alpha,
+\]
+which implies that the normalized field is unchanged. Adding $c$ to every edge cost can change the minimizing path. For uniform costs on $[0,1]$ we take two neighboring vertices and consider the event that the direct edge costs strictly between zero and $\min(2c,1)$ and the other three sides of a given unit square have smaller total cost. This event has positive probability. The direct edge does not minimize for the original weights. After the addition it costs less than $3c$, while every other path uses at least three edges.

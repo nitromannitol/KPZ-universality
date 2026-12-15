@@ -1,0 +1,748 @@
+\section{Forcing the last common point into a prescribed interval}\label{sec:15}
+
+The goal of this section is to prove Lemma~\ref{st:15.2}. It concerns two variational problems on the time interval $[0,1]$, written in the units of a large time, which share their initial profile and have different terminal profiles; such problems arise in Section~\ref{sec:16} when the configuration outside a strip of large duration is fixed. Lemma~\ref{st:15.2} states that there exists a set of configurations outside the strip over a short interval $I$, of probability bounded below uniformly in the large time and in the profiles, with the following property. For each configuration in this set and for most configurations in the strip over $I$, the last common point of the optimal paths of the two problems lies in the strip over $I$. Further, the product of the difference of the outgoing velocities of these paths at this point and the smaller of the two deletion losses equals the quantity of Lemma~\ref{st:14.5} computed from the configuration in the strip over $I$ alone. The proof uses Lemma~\ref{st:14.5}, the uniform estimate Lemma~\ref{st:13.4}, the compactness results Theorem~\ref{st:13.5} and Lemma~\ref{st:13.3}, the exponents of Theorem~\ref{st:12.3} and the paths of large score with values in a bounded interval given by Proposition~\ref{st:5.2}(e). Lemma~\ref{st:15.2} is used in Section~\ref{sec:16}.
+
+The idea of the proof is as follows. At four times outside $I$, we prescribe sites and large real numbers, which we call bonuses, and we modify the configuration outside the strip over $I$ so that near each site there exists a short path whose score is approximately the bonus of the site. The bonuses are chosen in such a way that every path of small loss in either problem passes near the sites assigned to this problem, enters the strip over $I$ near a prescribed position, and leaves it near a prescribed position which depends on the problem. Then Lemma~\ref{st:14.5} applies inside the strip over $I$. The modification replaces the Poisson process on small rectangles by resampled configurations which contain paths of large score.
+
+In Section~\ref{sec:15.1}, we introduce the rescaled setting and state Lemma~\ref{st:15.2}. Section~\ref{sec:15.2} collects deterministic and measurability facts. In Section~\ref{sec:15.3}, we list the constants of the proof in the order in which they are chosen, and we define the set $E$ of configurations in the strip over $I$. In Section~\ref{sec:15.4}, we introduce an auxiliary Poisson process outside the strip over $I$ and estimate its kernels, and in Section~\ref{sec:15.5}, we define the bonuses. In Section~\ref{sec:15.6}, we implement the bonuses by resampled configurations, and in Section~\ref{sec:15.7}, we show that the paths of small loss in each problem pass near the sites assigned to this problem. Section~\ref{sec:15.8} contains the exact equality of the deletion losses and the proof of Lemma~\ref{st:15.2}.
+
+\subsection{Setting and statement}\label{sec:15.1}
+
+Throughout this section, $v \ge 2$ is a real number, and we work in the units of $v$: we represent a point $(t,z)$ of $\R^2$ by $(t/v, z/v^{2/3})$, and we divide centered scores by $v^{1/3}$. We call the original coordinates \emph{physical} and the new ones \emph{rescaled}. We let $\widehat{\Pi}$ denote the image of $\Pi$ under the map $(t,z) \mapsto (t/v, z/v^{2/3})$, and we call it the \emph{rescaled Poisson process}. It is a Poisson process on $\R^2$ with intensity $v^{5/3}$ times Lebesgue measure; in particular, its restrictions to disjoint Borel sets are independent. For a Borel set $A \subset \R^2$, we let $\mu_A$ denote the law of $\widehat{\Pi} \cap A$, a probability measure on the configurations contained in $A$. In this section, the letter $e$ denotes a length defined below, and we write $\exp$ for the exponential function.
+
+For a configuration $\omega$, times $s<t$ and an absolutely continuous path $\pi : [s,t] \to \R$ with $\mathcal{E}(\pi) < \infty$, we define
+\[
+\mathcal{S}^\omega(\pi) \coloneqq v^{-1/3} \#\{p \in \omega : \pi \text{ visits } p\} - \mathcal{E}(\pi) - g\, v^{2/3}(t-s),
+\]
+where visits are defined with the half-open convention of Section~\ref{sec:3}, and for $x, y \in \R$ we define
+\[
+M^\omega(s,x;t,y) \coloneqq \sup_\pi \mathcal{S}^\omega(\pi),
+\]
+the supremum over all paths from $(s,x)$ to $(t,y)$. We call a path attaining this supremum a \emph{geodesic of $\omega$} from $(s,x)$ to $(t,y)$. We call the path $r \mapsto v^{2/3}\pi(r/v)$ for $r \in [vs, vt]$ the \emph{physical path} of $\pi$. Its kinetic energy is $v^{1/3}\mathcal{E}(\pi)$, and its duration is $v(t-s)$. This implies that
+\[
+\mathcal{S}^\omega(\pi) = v^{-1/3}\bigl(\#\{p \in \omega : \pi \text{ visits } p\} - v^{1/3}\mathcal{E}(\pi) - g\, v(t-s)\bigr),
+\]
+that is, $\mathcal{S}^\omega(\pi)$ is $v^{-1/3}$ times the number of visited points minus the kinetic energy of the physical path minus $g$ times its duration. In particular, each point visited by $\pi$ contributes $v^{-1/3}$ to $\mathcal{S}^\omega(\pi)$, that is, one in physical units, and $M^{\widehat{\Pi}}(s,x;t,y) = M_v(s,x;t,y)$, the rescaled kernel of Definition~\ref{st:3.7}. We call the right derivative at $vt$ of the physical path the \emph{physical outgoing velocity} of $\pi$ at time $t$. It equals $v^{-1/3}$ times the right derivative of $\pi$ at $t$. For a point $p$ visited by $\pi$, we call the physical outgoing velocity of $\pi$ at time $t_p$ its physical outgoing velocity at $p$. For two paths $\pi, \pi'$ and a configuration $\omega$ such that the set of points of $\omega$ visited by both $\pi$ and $\pi'$ is finite and nonempty, we call the element of this set with the largest time the \emph{last common point} of $\pi$ and $\pi'$. Two such points cannot have the same time, since a path takes one value at each time.
+
+Let $\ell = 2^{-k_0}$ with an integer $k_0 \ge 3$, which is chosen in Section~\ref{sec:15.3}. We define
+\[
+a \coloneqq 1/2, \qquad b \coloneqq a + \ell, \qquad I \coloneqq [a,b), \qquad e \coloneqq \ell^{2/3}, \qquad c_1 \coloneqq -e \qquad\text{and}\qquad c_2 \coloneqq e,
+\]
+and $O \coloneqq ([0,a) \cup [b,1)) \times \R$. We write $\omega_I$ for configurations contained in the strip $I \times \R$ and $\omega_O$ for configurations contained in $O$, and we abbreviate $\mu_I \coloneqq \mu_{I\times\R}$. Since $I \times \R$ and $O$ are disjoint, $\mu_O \otimes \mu_I$ is the law of the pair $(\widehat{\Pi} \cap O, \widehat{\Pi} \cap (I \times \R))$, and the union of the two configurations has the law of $\widehat{\Pi} \cap ([0,1) \times \R)$. Points outside $[0,1) \times \R$ play no role below.
+
+Let $f, g_1, g_2 : \R \to \R$ be upper semicontinuous functions. For a configuration $\omega$, an index $j \in \{1,2\}$ and a path $\pi : [0,1] \to \R$, we define
+\[
+\Phi^\omega_j(\pi) \coloneqq f(\pi(0)) + \mathcal{S}^\omega(\pi) + g_j(\pi(1)) \qquad\text{and}\qquad \mathrm{Opt}^\omega_j \coloneqq \sup_\pi \Phi^\omega_j(\pi),
+\]
+where the supremum is over all paths $\pi : [0,1] \to \R$. We refer to the maximization of $\Phi^\omega_j$ as \emph{problem $j$}. We call a path attaining $\mathrm{Opt}^\omega_j$ an \emph{optimizer of problem $j$}, and we define the \emph{loss} of $\pi$ in problem $j$ to be $\mathrm{Opt}^\omega_j - \Phi^\omega_j(\pi)$. For a point $\bar p \in \omega$, we define the \emph{full deletion loss} of problem $j$ at $\bar p$ to be
+\[
+\Delta^{\mathrm{full}}_j \coloneqq v^{1/3}\bigl(\mathrm{Opt}^\omega_j - \mathrm{Opt}^{\omega\setminus\{\bar p\}}_j\bigr).
+\]
+It is measured in physical units, and in $\mathrm{Opt}^{\omega\setminus\{\bar p\}}_j$ the paths are optimized over the whole time interval $[0,1]$, including their endpoints.
+
+\begin{definition}\label{st:15.1}
+Let $K < \infty$, let $0 < \delta \le 1$ and let $\alpha > 0$. We call a tuple $(f, g_1, g_2, x_*,\allowbreak z_1, z_2, w_1, w_2)$, consisting of upper semicontinuous functions $f, g_1, g_2 : \R \to \R$ and real numbers $x_*, z_1, z_2, w_1, w_2$, \emph{exterior data with constants $(K,\delta,\alpha)$} if
+\begin{align}
+& f(x_*) = g_i(z_i) = 0 \quad\text{and}\quad |x_*|, |z_i|, |w_i| \le K \quad\text{and}\quad z_2 - z_1 \ge \delta \qquad (i = 1,2), \label{eq:15.1}\\
+& f(x) + g_j(y) - (y-x)^2/2 \le K - \delta(|x| + |y|)^\alpha \qquad (x, y \in \R \text{ and } j = 1,2), \label{eq:15.2}\\
+& g_j(y) + w_i \le w_j - \delta \qquad (i \ne j \text{ and } |y - z_i| \le \delta). \label{eq:15.3}
+\end{align}
+\end{definition}
+
+Adding constants to $f, g_1, g_2$ changes neither the optimizers nor the losses nor the full deletion losses; in applications, the normalization in \eqref{eq:15.1} is achieved by adding constants. In Section~\ref{sec:16}, exterior data with $\alpha = 1/8$ are obtained from the tuples in the sets $\mathcal{X}_B(K,\delta)$ of Definition~\ref{st:14.2}.
+
+Next, we define the quantity of Lemma~\ref{st:14.5} for the strip over $I$. Let $\omega_I$ be a configuration contained in $I \times \R$ such that the geodesics of $\omega_I$ from $(a,0)$ to $(b,-e)$ and from $(a,0)$ to $(b,e)$ are unique; we denote them by $\gamma_-$ and $\gamma_+$. If $\gamma_-$ and $\gamma_+$ have a last common point $\bar p$, we let $v^+_\pm$ be the physical outgoing velocity of $\gamma_\pm$ at $\bar p$, we let
+\[
+\Delta^\pm_{\bar p} \coloneqq v^{1/3}\bigl(M^{\omega_I}(a,0;b,\pm e) - M^{\omega_I \setminus\{\bar p\}}(a,0;b,\pm e)\bigr)
+\]
+be their physical deletion losses at $\bar p$ with fixed endpoints, and we define
+\[
+C_{\ell v}(\omega_I) \coloneqq (v^+_+ - v^+_-) \min\{\Delta^-_{\bar p}, \Delta^+_{\bar p}\}.
+\]
+If $\gamma_\pm$ have no common point, we define $C_{\ell v}(\omega_I) \coloneqq 0$. If the geodesics are not unique, we also define $C_{\ell v}(\omega_I) \coloneqq 0$; this value plays no role below. Let $T \coloneqq \ell v$. The time interval $[av, bv)$ of the strip $I \times \R$ in physical units has duration $T$, and $T^{2/3} = e\, v^{2/3}$. Then the positions $0, \pm 1$ in the units of $T$ are the positions $0, \pm e$ in the units of $v$, and $C_{\ell v}(\omega_I)$ is the quantity $C_T$ of Definition~\ref{st:14.4} (Lemma~\ref{st:14.5}), computed for the configuration $\omega_I$ translated in time by $-a$.
+
+\begin{lemma}\label{st:15.2}
+For all $\epsilon > 0$, all $K < \infty$, all $0 < \delta \le 1$ and all $\alpha > 0$ there exist an integer $k_0 \ge 3$, a number $p > 0$ and $v_0 < \infty$, depending only on $(\epsilon, K, \delta, \alpha)$, such that, with $\ell = 2^{-k_0}$ and $a, b, I, e$ as above, the following holds for every $v \ge v_0$. There exists a measurable set $E$ of configurations contained in $I \times \R$ with $\mu_I(E) \ge 1 - \epsilon$, and for all exterior data with constants $(K, \delta, \alpha)$ there exists a measurable set $G$ of configurations contained in $O$ with $\mu_O(G) \ge p$, such that for every $\omega_O \in G$ and every $\omega_I \in E$ the configuration $\omega = \omega_O \cup \omega_I$ has the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item Each of the two problems has at least one optimizer.
+\item For all optimizers $\pi_1, \pi_2$ of problems $1, 2$, the set of points of $\omega$ visited by both $\pi_1$ and $\pi_2$ is finite and nonempty, and the last common point $\bar p$ of $\pi_1$ and $\pi_2$ lies in $(a,b) \times \R$. The geodesics of $\omega_I$ from $(a,0)$ to $(b,-e)$ and from $(a,0)$ to $(b,e)$ are unique, and $\bar p$ is their last common point.
+\item Let $v^+_j$ be the physical outgoing velocity of $\pi_j$ at $\bar p$, and let $\Delta^{\mathrm{full}}_j$ be the full deletion loss of problem $j$ at $\bar p$. Then
+\[
+(v^+_2 - v^+_1)\min\{\Delta^{\mathrm{full}}_1, \Delta^{\mathrm{full}}_2\} = C_{\ell v}(\omega_I).
+\]
+\end{enumerate}
+Further, if the set $\mathrm{Concl}$ of pairs $(\omega_O, \omega_I)$ for which $\omega_O \cup \omega_I$ has properties \textup{(a)} to \textup{(c)} is measurable, then $\mu_I(\{\omega_I : (\omega_O, \omega_I) \in \mathrm{Concl}\}) \ge 1 - \epsilon$ for every $\omega_O \in G$.
+\end{lemma}
+
+The last assertion says that $G$ is contained in the set of configurations $\omega_O$ for which the conditional probability of the conclusion, given the configuration in $O$ and an independent configuration with law $\mu_I$ in the strip over $I$, is at least $1 - \epsilon$. No uniqueness of the optimizers is assumed or claimed: (b) and (c) hold for every choice of optimizers. In the proof, the optimizers of problem $2$, for which $z_2 > z_1$, pass near the position $c_2 = e$ at time $b$, and those of problem $1$ pass near $c_1 = -e$; this matches the sign convention of $C_T$ in Definition~\ref{st:14.4} and Lemma~\ref{st:14.5}.
+
+\subsection{Deterministic and measurability preliminaries}\label{sec:15.2}
+
+The first lemma of this subsection contains deterministic facts about the scores $\mathcal{S}^\omega$. They concern additivity under concatenation, the optimality of restrictions of optimizers and the effect of deleting a point, and they include an identity for the kinetic energy of polygonal paths in terms of their chord.
+
+\begin{lemma}\label{st:15.3}
+Let $\omega$ be a configuration.
+\begin{enumerate}[label=(\roman*)]
+\item If $\pi : [s,t] \to \R$ is a path and $s < r < t$, then $\mathcal{S}^\omega(\pi) = \mathcal{S}^\omega(\pi|_{[s,r]}) + \mathcal{S}^\omega(\pi|_{[r,t]})$. Further, $M^\omega(s,x;t,y) = \sup_z\{M^\omega(s,x;r,z) + M^\omega(r,z;t,y)\}$, and the score of the concatenation of two paths meeting at $(r,z)$ equals the sum of their scores.
+\item If $\pi$ is an optimizer of problem $j$ and $0 \le s < t \le 1$, then $\mathcal{S}^\omega(\pi|_{[s,t]}) = M^\omega(s,\pi(s);t,\pi(t))$. If $\pi$ has loss $\theta$ in problem $j$, then $\mathcal{S}^\omega(\pi|_{[s,t]}) \ge M^\omega(s,\pi(s);t,\pi(t)) - \theta$.
+\item If $\omega' \subset \omega$, then $\mathcal{S}^{\omega'}(\pi) \le \mathcal{S}^\omega(\pi)$ for every path $\pi$. If $\omega' = \omega \setminus \{p\}$ for a point $p \in \omega$, then $\mathcal{S}^{\omega'}(\pi) \ge \mathcal{S}^\omega(\pi) - v^{-1/3}$ for every path $\pi$. In particular, $\mathrm{Opt}^\omega_j - v^{-1/3} \le \mathrm{Opt}^{\omega\setminus\{p\}}_j \le \mathrm{Opt}^\omega_j$.
+\item Let $s = r_0 < r_1 < \dots < r_m = t$ and $x_0, \dots, x_m \in \R$. Let $\bar x_i \coloneqq x_0 + (x_m - x_0)(r_i - s)/(t-s)$ be the value at $r_i$ of the affine function with values $x_0$ at $s$ and $x_m$ at $t$, and let $d_i \coloneqq x_i - \bar x_i$. Then
+\[
+\sum_{i=1}^m \frac{(x_i - x_{i-1})^2}{2(r_i - r_{i-1})} = \frac{(x_m - x_0)^2}{2(t-s)} + \mathcal{X}, \qquad\text{where } \mathcal{X} \coloneqq \sum_{i=1}^m \frac{(d_i - d_{i-1})^2}{2(r_i - r_{i-1})},
+\]
+and $\max_i d_i^2 \le 2(t-s)\mathcal{X}$.
+\item In the setting of \textup{(iv)}, let $D \coloneqq \max_i x_i - \min_i x_i$. Then $\sum_{i=1}^m (x_i - x_{i-1})^2/(r_i - r_{i-1}) \ge D^2/(t-s)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The points visited by $\pi$ split into those with times in $[s,r)$ and those with times in $[r,t)$, and the kinetic energy and the centering term $gv^{2/3}(t-s)$ are additive under this splitting. This gives the first identity. The concatenation of two absolutely continuous paths of finite kinetic energy which agree at time $r$ is again such a path. The first identity, applied to the concatenation and to the restrictions of a path from $(s,x)$ to $(t,y)$, gives the statement on concatenations and, after taking suprema over the two pieces, the identity for $M^\omega$.
+
+(ii) Let $\theta \ge 0$ be the loss of $\pi$, and suppose that $\sigma$ is a path from $(s,\pi(s))$ to $(t,\pi(t))$ with $\mathcal{S}^\omega(\sigma) > \mathcal{S}^\omega(\pi|_{[s,t]}) + \theta$. Replacing $\pi|_{[s,t]}$ by $\sigma$ does not change $\pi(0)$ and $\pi(1)$, so by (i) it increases $\Phi^\omega_j$ by more than $\theta$. This contradicts the definition of the loss. For an optimizer we have $\theta = 0$, and $\mathcal{S}^\omega(\pi|_{[s,t]}) \le M^\omega(s,\pi(s);t,\pi(t))$ holds by definition.
+
+(iii) A path visits a subset of the points of $\omega'$ that it visits in $\omega$; if $\omega' = \omega \setminus \{p\}$, it visits at most one point fewer. Taking suprema over paths, we obtain the bounds for $\mathrm{Opt}_j$.
+
+(iv) Let $\bar v \coloneqq (x_m - x_0)/(t-s)$. We write $x_i - x_{i-1} = (d_i - d_{i-1}) + \bar v(r_i - r_{i-1})$ and expand the squares. The cross terms sum to $\bar v \sum_i (d_i - d_{i-1}) = \bar v(d_m - d_0) = 0$, and the remaining terms give the identity. By the Cauchy--Schwarz inequality, we have
+\[
+d_k^2 = \Bigl(\sum_{i \le k}(d_i - d_{i-1})\Bigr)^2 \le \sum_{i\le k}(r_i - r_{i-1}) \cdot \sum_{i \le k} \frac{(d_i - d_{i-1})^2}{r_i - r_{i-1}} \le 2(t-s)\mathcal{X}
+\]
+for every $k$.
+
+(v) Let $x_{i_1}$ be a maximum and $x_{i_2}$ a minimum of $x_0, \dots, x_m$. By the Cauchy--Schwarz inequality, we have
+\[
+D^2 \le \Bigl(\sum_{i_1 \wedge i_2 < i \le i_1 \vee i_2} |x_i - x_{i-1}|\Bigr)^2 \le (t-s)\sum_{i=1}^m \frac{(x_i - x_{i-1})^2}{r_i - r_{i-1}}. \qedhere
+\]
+\end{proof}
+
+The next lemma collects three measurability facts. Suprema of scores over paths with values in a compact interval are attained and measurable, properties of a restriction of the Poisson process can be expressed by measurable sets of configurations of the restriction, and the image of a set under a measurable map contains a measurable set whose probability under the image measure is at least that of the set.
+
+\begin{lemma}\label{st:15.4}
+\begin{enumerate}[label=(\roman*)]
+\item Let $J \subset \R$ be a compact interval and $s < t$. For a configuration $\omega$, let $m^\omega$ be the supremum of $\mathcal{S}^\omega(\sigma)$ over all paths $\sigma : [s,t] \to J$, with both endpoints free. Then $m^\omega$ is attained, and it is a measurable function of $\omega \cap ([s,t) \times J)$.
+\item Let $B \subset \R$ be a finite union of intervals, let $\mathcal{V}$ be a measurable set of configurations on $\R^2$, and let $\mathsf{P}$ be a property of configurations contained in $B \times \R$ such that $\omega \cap (B \times \R)$ has $\mathsf{P}$ for every $\omega \in \mathcal{V}$. Then there exists a measurable set $\mathcal{U}$ of configurations contained in $B \times \R$, all of which have $\mathsf{P}$, with $\P(\widehat{\Pi} \cap (B \times \R) \notin \mathcal{U}) \le \P(\widehat{\Pi} \notin \mathcal{V})$.
+\item Let $X, Y$ be standard Borel spaces, let $Z : X \to Y$ be measurable, let $P$ be a probability measure on $X$, let $A \subset X$ be measurable, and let $\mathfrak{G} \subset Y$ be an arbitrary set with $Z(A) \subset \mathfrak{G}$. Then there exists a measurable set $G \subset \mathfrak{G}$ with $P(Z \in G) \ge P(A)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\omega$ is locally finite, the set $\omega \cap ([s,t) \times J)$ is finite. For $k \ge 0$ and a finite sequence $\Lambda = (p_1, \dots, p_k)$ of points of this set with $t_{p_1} < \dots < t_{p_k}$, let $\sigma_\Lambda$ be the path which equals $z_{p_1}$ on $[s, t_{p_1}]$, is affine between consecutive points of $\Lambda$, and equals $z_{p_k}$ on $[t_{p_k}, t]$; if $k = 0$, we let $\sigma_\Lambda$ be constant, equal to the midpoint of $J$. Since $J$ is an interval, $\sigma_\Lambda$ takes values in $J$. A path $\sigma$ with values in $J$ which visits exactly the points of $\Lambda$ satisfies $\mathcal{E}(\sigma) \ge \mathcal{E}(\sigma_\Lambda)$, because affine segments minimize the kinetic energy between given points and constant pieces have zero kinetic energy. Further, $\sigma_\Lambda$ visits all points of $\Lambda$. This implies that
+\[
+m^\omega = \max_\Lambda \bigl\{v^{-1/3}k - \mathcal{E}(\sigma_\Lambda)\bigr\} - gv^{2/3}(t-s),
+\]
+a maximum over finitely many sequences, which is attained by the corresponding path $\sigma_\Lambda$. The points of a configuration in a bounded Borel set can be enumerated in lexicographic order by measurable maps \cite{Kal21}. On the event that there are exactly $N'$ such points, $m^\omega$ is the maximum, over the finitely many ordered subsets of $\{1, \dots, N'\}$, of the Borel function which equals $v^{-1/3}k - \mathcal{E}(\sigma_\Lambda) - gv^{2/3}(t-s)$ if the enumerated points taken in that order have strictly increasing times, and $-\infty$ otherwise. This shows that $m^\omega$ is measurable.
+
+(ii) The restrictions $\widehat{\Pi} \cap (B \times \R)$ and $\widehat{\Pi} \cap ((\R \setminus B) \times \R)$ are independent, with laws $\mu_{B\times\R}$ and $\mu_{(\R\setminus B)\times\R}$. By Fubini's theorem, the function $h(\omega_B) \coloneqq \mu_{(\R\setminus B)\times\R}(\{\omega' : \omega_B \cup \omega' \in \mathcal{V}\})$ is measurable, and $\P(\widehat{\Pi} \in \mathcal{V}) = \int h \,\dd\mu_{B\times\R}$. Let $\mathcal{U} \coloneqq \{h > 0\}$. If $\omega_B \in \mathcal{U}$, then $\omega_B \cup \omega' \in \mathcal{V}$ for some $\omega'$, so $\omega_B$ has $\mathsf{P}$. Further, we have
+\[
+\mu_{B\times\R}(\mathcal{U}^c) = \int (1-h)\1_{\mathcal{U}^c}\,\dd\mu_{B\times\R} \le \int (1-h)\,\dd\mu_{B\times\R} = \P(\widehat{\Pi} \notin \mathcal{V}).
+\]
+
+(iii) By Lemma~\ref{st:A.7}(ii), applied to the random element $Z$ of $Y$ and to the identity map of the standard Borel space $X$, there exists a probability kernel $\kappa$ from $Y$ to $X$ with $P(A' \cap Z^{-1}C) = \int_C \kappa(y, A')\,(Z_*P)(\dd y)$ for all measurable $A' \subset X$ and $C \subset Y$. Since $Y$ is standard Borel, there exist measurable sets $C_1, C_2, \dots \subset Y$ which separate points. For $n \ge 1$, let $N_n \coloneqq \{y : \kappa(y, Z^{-1}C_n) \ne \1_{C_n}(y)\}$. This set is measurable, and applying the defining identity with $A' = Z^{-1}C_n$ and arbitrary $C$, we find that $N_n$ is $Z_*P$-null. Let $N \coloneqq \bigcup_n N_n$. For $y \notin N$, the fibre
+\[
+Z^{-1}\{y\} = \bigcap_{n : y \in C_n} Z^{-1}C_n \cap \bigcap_{n : y \notin C_n} Z^{-1}C_n^c
+\]
+has $\kappa(y,\cdot)$-measure one. Let $G \coloneqq \{y \notin N : \kappa(y, A) > 0\}$. The set $G$ is measurable, and for $y \in G$, we have $\kappa(y, A \cap Z^{-1}\{y\}) = \kappa(y,A) > 0$, so $A \cap Z^{-1}\{y\} \ne \emptyset$ and $y \in Z(A) \subset \mathfrak{G}$. Finally, since $\kappa \le 1$ and $N$ is $Z_*P$-null, we have $P(A) = \int \kappa(y, A)\,(Z_*P)(\dd y) \le (Z_*P)(\{\kappa(\cdot, A) > 0\}) = (Z_*P)(G)$.
+\end{proof}
+
+We identify configurations with simple counting measures. The space $\mathsf{N}$ of locally finite counting measures on $\R^2$ (Section~\ref{sec:3}), with the vague topology, is Polish \cite{Kal21}; the simple counting measures supported in a Borel set $B \subset \R^2$ form a Borel subset of $\mathsf{N}$, and hence a standard Borel space, and finite products of standard Borel spaces are standard Borel. In particular, Lemma~\ref{st:15.4}(iii) applies to all maps between spaces of configurations used below.
+
+Let $\mathbb{T} \subset [0,1]$ be a finite set containing $0$ and $1$. We call a configuration $\omega$ \emph{$\mathbb{T}$-regular} if $\omega$ has no point with time in $\mathbb{T}$ and, for all consecutive elements $s < t$ of $\mathbb{T} \cup \{a,b\}$, the function $(x,y) \mapsto M^\omega(s,x;t,y)$ is finite and continuous on $\R^2$ and $M^\omega(s,x;t,y)$ is attained for all $x, y \in \R$.
+
+\begin{lemma}\label{st:15.5}
+Let $\mathbb{T} \subset [0,1]$ be a finite deterministic set containing $0$ and $1$. Then for $\mu_O \otimes \mu_I$-almost every $(\omega_O, \omega_I)$, the configuration $\omega_O \cup \omega_I$ is $\mathbb{T}$-regular.
+\end{lemma}
+
+\begin{proof}
+Under $\mu_O \otimes \mu_I$, the configuration $\omega_O \cup \omega_I$ has the law of $\widehat{\Pi} \cap ([0,1) \times \R)$. Let $s < t$ be consecutive elements of $\mathbb{T} \cup \{a,b\}$. Since $a, b \in \mathbb{T} \cup \{a,b\}$, the strip $[s,t) \times \R$ is contained in $O$ or in $I \times \R$, and $M^\omega(s,\cdot\,;t,\cdot)$ depends only on the configuration in this strip. A deterministic time is almost surely not the time of a point of $\widehat{\Pi}$, and there are finitely many pairs $s < t$. Finiteness, continuity and attainment follow from Lemma~\ref{st:4.5}(i),(vi), transferred to rescaled coordinates.
+\end{proof}
+
+\subsection{Constants and the event on the interval \texorpdfstring{$I$}{I}}\label{sec:15.3}
+
+We first restate Lemma~\ref{st:13.4} in the units of $v$. By Lemma~\ref{st:13.4} with $A = 1$, there exist absolute constants $C_U \ge 1$ and $c_U > 0$ such that for every $N \ge 2$ and $u \ge 1$, outside an event of probability at most $C_U \exp(-c_U u)$, the kernel $M_N$ satisfies the following bounds for all $0 \le s < t \le 1$ and $x, y \in \R$. Let $d \coloneqq t - s$ and $d_N \coloneqq \max\{d, N^{-1}\}$ and $D \coloneqq 1 + |x| + |y|$, and define the \emph{error term}
+\[
+\mathrm{er}_u(d, D) \coloneqq C_U\, d_N^{1/3}\bigl[1 + u + \log D + \log^+(1/d_N)\bigr]^2.
+\]
+If $d \ge N^{-1}$, then
+\begin{equation}\label{eq:15.4}
+-\frac{(y-x)^2}{2d} - \mathrm{er}_u(d,D) \le M_N(s,x;t,y) \le -\frac{(y-x)^2}{2d} + \mathrm{er}_u(d,D),
+\end{equation}
+and if $d < N^{-1}$, then the same lower bound and the upper bound $M_N(s,x;t,y) \le -(y-x)^2/(4d) + \mathrm{er}_u(d,D)$ hold. Let $u \ge 1$ and $[s_1, s_2] \subset [0,1]$. We say that a configuration $\omega$ satisfies $\mathcal{U}(u)$ on $[s_1, s_2]$ if the kernel $M^\omega$ satisfies these bounds, with $N = v$, for all $s_1 \le s < t \le s_2$ and all $x, y \in \R$. This property depends only on the configuration in $[s_1, s_2) \times \R$.
+
+We use two elementary facts about the error term. For $A' \ge 0$, the function $r \mapsto r^{1/3}(A' + \log(1/r))^2$ is increasing on $(0, \exp(-6)]$, since its derivative is $r^{-2/3}(A' + \log(1/r))\bigl((A' + \log(1/r))/3 - 2\bigr)$. Applying this with $A' = 1 + u + \log D$ and $r = d_N$, we obtain
+\begin{equation}\label{eq:15.5}
+\mathrm{er}_u(d,D) \le C_U\varrho^{1/3}\bigl[1 + u + \log D + \log(1/\varrho)\bigr]^2 \qquad\text{whenever } d_N \le \varrho \le \exp(-6).
+\end{equation}
+Further, $r^{1/3}(A' + \log^+(1/r))^2 \le C(1 + A')^2$ for $r \in (0,1]$ with an absolute constant $C$. Since $d_N \le 1$ for $d \in (0,1]$ and $N \ge 2$, there exists an absolute constant $C_U'$ with
+\begin{equation}\label{eq:15.6}
+\mathrm{er}_u(d,D) \le C_U'(1 + u + \log D)^2 \qquad\text{for all } d \in (0,1].
+\end{equation}
+
+\subsubsection*{The order of the constants.} Let $\epsilon > 0$, let $K < \infty$, let $0 < \delta \le 1$ and let $\alpha > 0$ be given. The constants of the proof are chosen in the following order. Each of them depends only on $(\epsilon, K, \delta, \alpha)$ and on the constants chosen before it, and each smallness or largeness condition is imposed explicitly at the place indicated; since every condition involves only finitely many constants chosen earlier, the choices are consistent.
+\begin{enumerate}[label=(\arabic*)]
+\item $\eta \in (0,1/8)$ and $T_0$: given by Lemma~\ref{st:14.5}, applied with $\epsilon/3$ in place of $\epsilon$.
+\item $\bar u_I \ge 1$ with $C_U\exp(-c_U\bar u_I) \le \epsilon/3$, and $C_\epsilon = C_U(1 + \bar u_I)^2$.
+\item $k_0 \ge 3$, hence $\ell = 2^{-k_0}$ and $e = \ell^{2/3}$: chosen in \eqref{eq:15.7} below; then the set $E$ of Lemma~\ref{st:15.6}.
+\item $\bar u \ge 1$ with $C_U\exp(-c_U\bar u) \le 1/50$ (Section~\ref{sec:15.4}).
+\item $L \ge 1$ and $C_\beta$: Lemma~\ref{st:15.7}(a).
+\item $\psi \in (0, 1/16]$: Lemma~\ref{st:15.7}(f); together with the constants $C_Q, R_Q, C_S, C_2$ of Lemma~\ref{st:15.7}, which do not depend on $\psi$, and $R_* = \max\{R_Q, K + L + 2\} + 1$.
+\item $\bar\beta \ge \beta_{\min}$, where $\beta_{\min}$ is given by Lemma~\ref{st:15.12}; hence $h_1 = \bar\beta - C_\beta$ and $h_2 = \bar\beta + C_\beta$ (Section~\ref{sec:15.5}).
+\item $\rho_0 \in (0,1]$ and $N_0$: the continuity estimate in Section~\ref{sec:15.4}.
+\item $\mathfrak{q}$ with $0 < \mathfrak{q} \le \min\{e/2, \delta/4, \eta e/2, \rho_0\}$ (Section~\ref{sec:15.6}).
+\item $p_0, c_q, C_B, C_{1,1}$ and $t_0$: absolute constants from Theorem~\ref{st:12.3} and Proposition~\ref{st:5.2} (Section~\ref{sec:15.6}).
+\item $C_0 \ge 1$ with $c_qC_0 > h_2$, and $C_\sharp \ge 1$ with $c_UC_\sharp \ge 1$ (Section~\ref{sec:15.6}); then the constant $C_4$ of Lemma~\ref{st:15.9} and the constants $C_5, C_6$ of Lemma~\ref{st:15.11}, which are determined by the constants chosen before.
+\item $\zeta \in (0, \exp(-6)]$, hence $n = \lceil C_0\zeta^{-1/3}\rceil$ and $\lambda = n\zeta$. We choose $\zeta$ so small that $\lambda \le \min\{\psi/2, \exp(-6)\}$ and $C_{1,1}C_B\zeta^{2/3} \le \mathfrak{q}/8$ and $\bar u_\zeta \ge 1$, the bound \eqref{eq:15.10} holds, $\vartheta \le \delta/160$ and $R_\zeta \ge R_\natural$ and $\lambda \le 1/(32C_5)$, and \eqref{eq:15.12} holds (Section~\ref{sec:15.6}).
+\item $p = n^{-7}p_0^{7n}/2$ and $v_0 = \max\{2/\ell, T_0/\ell, t_0/\zeta, 1/\zeta, N_0, (4/\delta)^3 + 1\}$ (Section~\ref{sec:15.8}).
+\end{enumerate}
+In particular, $p$ and $v_0$ do not depend on $v$ or on the exterior data, and $E$ does not depend on the exterior data.
+
+\subsubsection*{The event on the interval $I$.} Let $\eta \in (0,1/8)$ and $T_0$ be given by Lemma~\ref{st:14.5}, applied with $\epsilon/3$ in place of $\epsilon$. Let $\bar u_I \ge 1$ satisfy $C_U\exp(-c_U\bar u_I) \le \epsilon/3$, and let $C_\epsilon \coloneqq C_U(1 + \bar u_I)^2$. We fix $\ell = 2^{-k_0} \le 1/8$ so small that
+\begin{equation}\label{eq:15.7}
+\ell^{1/3}\bigl[(1 + 2\eta)^2/2 + C_\epsilon(1 + \log(9/4))^2\bigr] < \delta/100.
+\end{equation}
+We define the intervals
+\[
+W_1 \coloneqq [-\eta e, \eta e] \qquad\text{and}\qquad W^{\mathrm{ex}}_i \coloneqq [c_i - \eta e, c_i + \eta e] \qquad (i = 1,2).
+\]
+Since $\eta < 1/8$ and $c_2 - c_1 = 2e$, the intervals $W^{\mathrm{ex}}_1$ and $W^{\mathrm{ex}}_2$ are disjoint.
+
+\begin{lemma}\label{st:15.6}
+Let $v \ge 2/\ell$ and $\ell v \ge T_0$. There exists a measurable set $E$ of configurations contained in $I \times \R$ with $\mu_I(E) \ge 1 - \epsilon$ such that every $\omega_I \in E$ has the following properties.
+\begin{enumerate}[label=(C\arabic*)]
+\item There exist a point $\bar p = \bar p(\omega_I) \in \omega_I$ with time in $(a,b)$ and real numbers $v^+_1, v^+_2, \Delta_1, \Delta_2$ such that the following holds for all $u_1, u_2 \in W_1$ and $w_1 \in W^{\mathrm{ex}}_1$ and $w_2 \in W^{\mathrm{ex}}_2$ and every choice of geodesics $\sigma_i$ of $\omega_I$ from $(a, u_i)$ to $(b, w_i)$ for $i = 1,2$: the last common point of $\sigma_1$ and $\sigma_2$ is $\bar p$; the physical outgoing velocity of $\sigma_i$ at $\bar p$ is $v^+_i$; and $v^{1/3}[M^{\omega_I}(a,u_i;b,w_i) - M^{\omega_I\setminus\{\bar p\}}(a,u_i;b,w_i)] = \Delta_i$. Moreover, the geodesics of $\omega_I$ from $(a,0)$ to $(b,c_1)$ and from $(a,0)$ to $(b,c_2)$ are unique, $\bar p$ is their last common point, and $C_{\ell v}(\omega_I) = (v^+_2 - v^+_1)\min\{\Delta_1, \Delta_2\}$.
+\item For all $u, w \in \R$ we have $|M^{\omega_I}(a,u;b,w) + (w-u)^2/(2\ell)| \le C_\epsilon\ell^{1/3}\bigl(1 + \log(1 + (|u| + |w|)/e)\bigr)^2$.
+\item For $u \in W_1$ and $w \in W^{\mathrm{ex}}_1 \cup W^{\mathrm{ex}}_2$ we have $|M^{\omega_I}(a,u;b,w)| < \delta/100$.
+\item $\omega_I$ has no point with time $a$ or $b$, the function $(u,w) \mapsto M^{\omega_I}(a,u;b,w)$ is continuous, and $M^{\omega_I}(a,u;b,w)$ is attained for all $u, w \in \R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the translation invariance of $\Pi$, the restriction of $\widehat{\Pi}$ to $I \times \R$, translated in time by $-a$, is the rescaled image of a Poisson process of intensity one on a strip of physical duration $T = \ell v$. The units of $T$, expressed in the units of $v$, are time $\ell$, space $e = \ell^{2/3}$ and scores $\ell^{1/3}$. In these units we have
+\[
+M^{\omega_I}(a,u;b,w) = \ell^{1/3}M_{\ell v}(0, u/e; 1, w/e)
+\]
+for the translated configuration, and the positions $0, \pm 1, \pm\eta$ in the units of $T$ are the positions $0, \pm e, \pm\eta e$ here.
+
+\emph{Property (C1).} Lemma~\ref{st:14.5}, applied with $\epsilon/3$ in place of $\epsilon$, with $T = \ell v \ge T_0$ and to the translated configuration, gives an event of probability at least $1 - \epsilon/3$ on which (C1) holds. Indeed, the pairs $(x_-, y_-) \in \mathcal{W}_{-1}(\eta)$ and $(x_+, y_+) \in \mathcal{W}_1(\eta)$ of Lemma~\ref{st:14.5}(b) correspond to $(u_1, w_1) \in W_1 \times W^{\mathrm{ex}}_1$ and $(u_2, w_2) \in W_1 \times W^{\mathrm{ex}}_2$, and the deletion losses there are the physical deletion losses with fixed endpoints, that is, $v^{1/3}(M^{\omega_I} - M^{\omega_I\setminus\{\bar p\}})$ at the given endpoints. The uniqueness of the geodesics from $(a,0)$ to $(b,c_i)$ is Lemma~\ref{st:14.5}(a), and the identity for $C_{\ell v}$ is the case $u_i = 0$ and $w_i = c_i$ of the first part. The last common point has time in $(a,b)$ by Lemma~\ref{st:14.5}(a), and also because time $a$ is almost surely not the time of a point. If this event is an event of the whole Poisson process, Lemma~\ref{st:15.4}(ii) gives a measurable set of configurations contained in $I \times \R$, of $\mu_I$-measure at least $1 - \epsilon/3$, all of which satisfy (C1).
+
+\emph{Property (C2).} We apply \eqref{eq:15.4} to $M_{\ell v}$, which is possible since $\ell v \ge 2$, with $u = \bar u_I$ and $d = 1$. Using $[1 + \bar u_I + X]^2 \le (1 + \bar u_I)^2(1 + X)^2$ for $X \ge 0$ and multiplying by $\ell^{1/3}$, we obtain (C2) outside an event of probability at most $\epsilon/3$, and Lemma~\ref{st:15.4}(ii) gives a measurable set of configurations contained in $I \times \R$, of $\mu_I$-measure at least $1 - \epsilon/3$, all of which satisfy (C2).
+
+\emph{Property (C3).} Property (C3) follows from (C2). Indeed, for $u \in W_1$ and $w \in W^{\mathrm{ex}}_1 \cup W^{\mathrm{ex}}_2$, we have $|w - u| \le (1 + 2\eta)e$, so $(w-u)^2/(2\ell) \le (1 + 2\eta)^2\ell^{1/3}/2$, and $(|u| + |w|)/e \le 1 + 2\eta \le 5/4$. Then (C2) and \eqref{eq:15.7} give $|M^{\omega_I}(a,u;b,w)| < \delta/100$.
+
+\emph{Property (C4).} By Lemma~\ref{st:15.5} with $\mathbb{T} = \{0, a, b, 1\}$, property (C4) holds for $\mu_I$-almost every $\omega_I$, since the properties of a $\mathbb{T}$-regular configuration on the strip over $[a,b)$ depend only on its restriction to $I \times \R$. By Lemma~\ref{st:15.4}(ii), there exists a measurable set of full $\mu_I$-measure on which (C4) holds.
+
+Let $E$ be the intersection of the three measurable sets obtained for (C1), (C2) and (C4). Then every $\omega_I \in E$ has properties (C1) to (C4), and $\mu_I(E^c) \le 2\epsilon/3$.
+\end{proof}
+
+\subsection{The auxiliary Poisson process}\label{sec:15.4}
+
+\subsubsection*{Times and sites.} Let $0 < \psi \le 1/16$ and $0 < \lambda \le \psi/2$; these numbers are fixed in Lemma~\ref{st:15.7} and in Section~\ref{sec:15.6}, respectively. We define
+\[
+t_1 \coloneqq a - \psi, \qquad t_2 \coloneqq b + \psi, \qquad t_3 \coloneqq (1 + b)/2 \qquad\text{and}\qquad t_4 \coloneqq 1 - \psi.
+\]
+We call the indices $h \in \{1,2,3,4\}$ \emph{groups}, and for each group $h$ we call the time interval $[t_h, t_h + \lambda)$ the \emph{block of group $h$}. Let $L \ge 1$ be fixed in Lemma~\ref{st:15.7}, and let $m_i \coloneqq (-1)^iL$ for $i = 1,2$, so that $m_1 = -L$ and $m_2 = L$. We define the set of \emph{sites}
+\[
+\Sigma \coloneqq \{(1,0), (2,c_1), (2,c_2), (3,m_1), (3,m_2), (4,z_1), (4,z_2)\},
+\]
+and for $h \in \{1,2,3,4\}$ we let $\Sigma_h$ denote the set of elements of $\Sigma$ with first coordinate $h$, the sites of group $h$. For $\xi \in \Sigma$, we also write $\xi$ for the second coordinate of $\xi$, a real number. The sites of group $1$ are at the position $0$, those of group $2$ at $c_1, c_2$, those of group $3$ at $m_1, m_2$, and those of group $4$ at $z_1, z_2$; see Figure~\ref{fig:21}.
+
+We define $d_A \coloneqq (1-b)/2 - \psi - \lambda$. Since $b \le 5/8$, we have
+\[
+t_3 - t_2 - \lambda = t_4 - t_3 - \lambda = d_A \in [1/16, 1/4].
+\]
+Further, $a - t_1 - \lambda = \psi - \lambda \in [\psi/2, \psi]$ and $t_2 - b = \psi$ and $1 - t_4 - \lambda \in [\psi/2, \psi]$, and the four blocks are pairwise disjoint subsets of $[0,a) \cup [b,1)$. Let
+\[
+\mathbb{T}_0 \coloneqq \{0, t_1, t_1 + \lambda, a, b, t_2, t_2 + \lambda, t_3, t_3 + \lambda, t_4, t_4 + \lambda, 1\}.
+\]
+Consecutive elements of $\mathbb{T}_0$ are at distance at least $\lambda$; for the pair $a < b$ this uses $\lambda < \ell$, which holds for the choice of $\psi$ made in Lemma~\ref{st:15.7}.
+
+\subsubsection*{The auxiliary Poisson process and its kernels.} Let $(\Omega', \mathcal{A}', \P')$ be a probability space carrying a random configuration $\Pi^{\mathrm{aux}}$ contained in $O$ with law $\mu_O$, which we call the \emph{auxiliary Poisson process}, and the independent random configurations introduced in Section~\ref{sec:15.6}. For $s < t$ both in $[0,a]$ or both in $[b,1]$, we write $M^{\mathrm{aux}}(s,x;t,y) \coloneqq M^{\Pi^{\mathrm{aux}}}(s,x;t,y)$. This kernel depends only on $\Pi^{\mathrm{aux}}$ in the strip $[s,t) \times \R \subset O$. For a configuration $\omega_I$ contained in $I \times \R$, we write $M^{\mathrm{aux},I}$ for the kernel $M^{\Pi^{\mathrm{aux}} \cup \omega_I}$.
+
+Let $\bar u \ge 1$ satisfy $C_U\exp(-c_U\bar u) \le 1/50$. The event of Lemma~\ref{st:13.4} with $u = \bar u$ and $N = v$ has probability at least $1 - 1/50$, and on it the restriction of $\widehat{\Pi}$ to $O$ satisfies $\mathcal{U}(\bar u)$ on $[0,a]$ and on $[b,1]$. By Lemma~\ref{st:15.4}(ii), applied with $B = [0,a) \cup [b,1)$ and this event, there exists a measurable set of configurations contained in $O$, of $\mu_O$-measure at least $1 - 1/50$, all of which satisfy $\mathcal{U}(\bar u)$ on $[0,a]$ and on $[b,1]$. We let $R_0$ be the event that $\Pi^{\mathrm{aux}}$ lies in this set. Then $\P'(R_0^c) \le 1/50$.
+
+For $i, l, k, j \in \{1,2\}$ and $p, u, w, p' \in \R$, we define the random quantities
+\begin{gather*}
+A_{il} \coloneqq M^{\mathrm{aux}}(t_2 + \lambda, c_i; t_3, m_l) \qquad\text{and}\qquad D_{lk} \coloneqq M^{\mathrm{aux}}(t_3 + \lambda, m_l; t_4, z_k),\\
+Q(p) \coloneqq \sup_{x\in\R}\{f(x) + M^{\mathrm{aux}}(0,x;t_1,p)\} \qquad\text{and}\qquad F_j(p) \coloneqq \sup_{y\in\R}\{g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y)\},
+\end{gather*}
+and, for a configuration $\omega_I$ contained in $I \times \R$,
+\[
+\Psi(u,w;p,p') \coloneqq M^{\mathrm{aux}}(t_1 + \lambda, p; a, u) + M^{\omega_I}(a,u;b,w) + M^{\mathrm{aux}}(b, w; t_2, p').
+\]
+We write $Q \coloneqq Q(0)$ and $S_j \coloneqq F_j(z_j)$, and we define
+\[
+\theta_\psi \coloneqq C_U\psi^{1/3}\bigl[1 + \bar u + \log(3 + 2K + 2L) + \log(2/\psi)\bigr]^2.
+\]
+The kernels $A_{il}$ connect the sites of group $2$ to those of group $3$, the kernels $D_{lk}$ connect the sites of group $3$ to those of group $4$, the quantities $Q(p)$ and $F_j(p)$ are the values of the first and the last piece of a path in problem $j$, and $\Psi$ is the value of the pieces between the blocks of groups $1$ and $2$, which contain the strip over $I$.
+
+\subsubsection*{A continuity estimate.} Let $R_* \ge K + L + 3$ and $\psi \in (0, 1/16]$; both are fixed in Lemma~\ref{st:15.7}, and from then on all objects of this paragraph refer to these values. Let
+\[
+\mathcal{K}_* \coloneqq \{(s,x,t,y) : 0 \le s < t \le 1 \text{ and } t - s \ge \psi/4 \text{ and } |x|, |y| \le R_*\},
+\]
+a compact subset of the set $\mathcal{D} = \{(s,x;t,y) \in \R^4 : s < t\}$ of Section~\ref{sec:13}. For a continuous function $\varphi$ on $\mathcal{K}_*$ and $\rho > 0$, we let $\operatorname{osc}(\varphi, \rho)$ denote the supremum of $|\varphi(s,x,t,y) - \varphi(s,x',t,y')|$ over all pairs $(s,x,t,y), (s,x',t,y') \in \mathcal{K}_*$ with $|x - x'| \vee |y - y'| \le \rho$. Since $\varphi$ is continuous, this supremum may be taken over a countable dense set of pairs, so $\operatorname{osc}(\varphi, \rho)$ is a measurable function of $\varphi$. Let $\tilde M_N$ be the continuous interpolant of Definition~\ref{st:13.2}.
+
+We claim that there exist $\rho_0 \in (0,1]$ and $N_0$ such that $\P(\operatorname{osc}(\tilde M_N|_{\mathcal{K}_*}, \rho_0) > \delta/600) \le 1/100$ for all real $N \ge N_0$. Suppose not. Then there exist reals $N_k \ge k$ with $\P(\operatorname{osc}(\tilde M_{N_k}|_{\mathcal{K}_*}, 1/k) > \delta/600) > 1/100$ for all $k \ge 1$. Since $\operatorname{osc}(\varphi, \cdot)$ is nondecreasing, we find that $\limsup_k \P(\operatorname{osc}(\tilde M_{N_k}|_{\mathcal{K}_*}, \rho) > \delta/600) \ge 1/100$ for every $\rho > 0$. On the other hand, by Theorem~\ref{st:13.5}(a), the sequence $(\tilde M_{N_k})_k$ is tight in $C(\mathcal{D})$, and hence so is the sequence of its restrictions to $\mathcal{K}_*$, since restriction is continuous. Since $\operatorname{osc}(\varphi, \rho)$ is at most the modulus of continuity of $\varphi$ on $\mathcal{K}_*$ at $\sqrt{2}\rho$, Lemma~\ref{st:A.6}(vii) implies that $\lim_{\rho\downarrow 0}\limsup_k \P(\operatorname{osc}(\tilde M_{N_k}|_{\mathcal{K}_*}, \rho) > \delta/600) = 0$, a contradiction. This proves the claim.
+
+By Lemma~\ref{st:13.3}, applied with $\mathcal{K} = \mathcal{K}_*$, an arbitrary compact set $\mathcal{K}' \subset \R^2$ and $\epsilon = \delta/600$, after enlarging $N_0$, the following holds for $N \ge N_0$: the intersection of the event $\{\operatorname{osc}(\tilde M_N|_{\mathcal{K}_*}, \rho_0) \le \delta/600\}$ with the event $\Omega_N$ of Lemma~\ref{st:13.3} has probability at least $1 - 1/50$. On this intersection, we have
+\begin{equation}\label{eq:15.8}
+|M_N(s,x;t,y) - M_N(s,x';t,y')| \le \delta/200
+\end{equation}
+whenever $(s,x,t,y), (s,x',t,y') \in \mathcal{K}_*$ and $|x - x'| \vee |y - y'| \le \rho_0$, since on $\Omega_N$ each of the two values of $M_N$ differs from the corresponding value of $\tilde M_N$ by at most $\delta/600$. Let $v \ge N_0$. By Lemma~\ref{st:15.4}(ii), applied with $B = [0,a) \cup [b,1)$ and this intersection for $N = v$, there exists a measurable set of configurations contained in $O$, of $\mu_O$-measure at least $1 - 1/50$, for all of which \eqref{eq:15.8} holds with $M_N$ replaced by their kernel, for all such pairs with $s, t$ in the same one of the intervals $[0,a]$ and $[b,1]$. We let $R_3$ be the event that $\Pi^{\mathrm{aux}}$ lies in this set. Then $\P'(R_3^c) \le 1/50$.
+
+\subsubsection*{Estimates for the auxiliary kernels.} The following lemma fixes $L$ and $\psi$ and collects the estimates for the quantities defined above.
+
+\begin{lemma}\label{st:15.7}
+There exist $L \ge 1$, then $\psi \in (0, 1/16]$, and constants $C_\beta, C_Q, R_Q, C_S, C_2 < \infty$, all depending only on $(\epsilon, K, \delta, \alpha)$, such that, with $R_* = \max\{R_Q, K + L + 2\} + 1$, the following holds for every $\lambda \in [1/v, \psi/2]$, all exterior data with constants $(K, \delta, \alpha)$ and every $v \ge 2/\ell$. On the event $R_0$, the assertions \textup{(a)} to \textup{(c)} hold, and, for every $\omega_I \in E$, also the assertions \textup{(d)} and \textup{(e)} hold; assertion \textup{(f)} is deterministic.
+\begin{enumerate}[label=(\alph*)]
+\item The bounds $A_{11} + A_{22} - A_{12} - A_{21} \ge 4$ and $D_{11} + D_{22} - D_{12} - D_{21} \ge 4$, and $|A_{il}|, |D_{lk}| \le C_\beta/5$ hold for all $i, l, k$.
+\item $|Q| \le C_Q$, and $f(x) + M^{\mathrm{aux}}(0,x;t_1,p) \le Q - 2$ for $|p| \le 1$ and $|x| > R_Q$. On $R_0 \cap R_3$ we have $Q(p) \le Q + \delta/200$ for $|p| \le \rho_0$.
+\item Let $|p| \le K + 1$. Then $g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le -3K - 3$ for $|y - p| \ge \delta/2$. If $k \ne j$ and $|p - z_k| \le \delta/2$, then $F_j(p) \le w_j - w_k - \delta + \theta_\psi$. Further, $-\theta_\psi \le S_j \le C_S$, and on $R_0 \cap R_3$ we have $F_j(p) \le S_j + \delta/200$ whenever $|p - z_j| \le \rho_0 \wedge (\delta/2)$.
+\item Let $|p| \le 1$ and $|p'| \le 2$ and $i \in \{1,2\}$. If $|u - p| \ge \eta e/2$ or $|w - p'| \ge \eta e/2$, then $\Psi(u,w;p,p') \le -20$. If $u \in W_1$ and $w \in W^{\mathrm{ex}}_i$, then $\Psi(u,w;p,p') \le \delta/100 + 2\theta_\psi$. Further, $\Psi(0, c_i; 0, c_i) \ge -\delta/100 - 2\theta_\psi$.
+\item For all $s < t$ in $\mathbb{T}_0$ and all $x, y \in \R$ we have $M^{\mathrm{aux},I}(s,x;t,y) \le -(y-x)^2/(2(t-s)) + C_2\bigl(1 + \log(2 + |x| + |y|)\bigr)^2$.
+\item $\theta_\psi \le \delta/600$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout this proof, we work on $R_0$. All durations below are at least $\lambda \ge 1/v$, so the upper bounds with coefficient $1/2$ in \eqref{eq:15.4} apply, and by \eqref{eq:15.6}, we have $\mathrm{er}_{\bar u}(d,D) \le C_U'(1 + \bar u + \log D)^2$.
+
+(a) The kernels $A_{il}$ have duration $d_A \in [1/16, 1/4]$ and endpoints of absolute value at most $L + 1$, and the kernels $D_{lk}$ have duration $d_A$ and endpoints of absolute value at most $L + K$. Let $E_L \coloneqq C_U'(1 + \bar u + \log(1 + 2L + 2K))^2$. By \eqref{eq:15.6}, $E_L$ bounds the error term of all eight kernels. Expanding the squares, we find
+\[
+-\frac{(m_1 - c_1)^2 + (m_2 - c_2)^2 - (m_2 - c_1)^2 - (m_1 - c_2)^2}{2d_A} = \frac{(m_2 - m_1)(c_2 - c_1)}{d_A} = \frac{4eL}{d_A} \ge 16eL,
+\]
+and in the same way the corresponding combination of the terms $-(y-x)^2/(2d_A)$ for $D_{11} + D_{22} - D_{12} - D_{21}$ equals $(m_2 - m_1)(z_2 - z_1)/d_A \ge 8L\delta$. Then the two sums are at least $16eL - 4E_L$ and $8L\delta - 4E_L$, respectively. Since $E_L$ grows logarithmically in $L$, we can fix $L$, depending on $e, \delta, K, \bar u$, such that both lower bounds are at least $4$. Further, $|A_{il}|, |D_{lk}| \le 8(L + K + 1)^2 + E_L$, and we define $C_\beta \coloneqq 5(8(L + K + 1)^2 + E_L)$.
+
+From now on, $L$ is fixed. The number $\psi$ is chosen at the end of this proof, and the constants $C_Q, R_Q, C_S, C_2$ below do not depend on $\psi$. The constant $C_1$ in the proof of Lemma~\ref{st:15.12} depends on $\psi$.
+
+(b) Equation \eqref{eq:15.2} with $j = 1$ and $y = z_1$, together with \eqref{eq:15.1}, implies that $f(x) \le K + (x - z_1)^2/2$. Since $t_1 \in [7/16, 1/2]$, we have, for $|p| \le 1$,
+\[
+M^{\mathrm{aux}}(0,x;t_1,p) \le -(x-p)^2 + C_U'(1 + \bar u + \log(2 + |x|))^2.
+\]
+Further, $(x - z_1)^2/2 - (x - p)^2 \le -x^2/2 + (K + 2)|x| + K^2/2$. Combining the last three bounds, we obtain $f(x) + M^{\mathrm{aux}}(0,x;t_1,p) \le C_Q' - x^2/4$, where
+\[
+C_Q' \coloneqq \sup_{x\in\R}\bigl\{K + K^2/2 + (K + 2)|x| - x^2/4 + C_U'(1 + \bar u + \log(2 + |x|))^2\bigr\} < \infty.
+\]
+Taking $x = x_*$ and $p = 0$ and using the lower bound in \eqref{eq:15.4}, we obtain $Q \ge -x_*^2/(2t_1) - C_U'(1 + \bar u + \log(1 + K))^2 \ge -2K^2 - C_U'(1 + \bar u + \log(1 + K))^2$. Let $C_Q \coloneqq \max\{C_Q', 2K^2 + C_U'(1 + \bar u + \log(1 + K))^2\}$ and $R_Q \coloneqq 2(2C_Q + 2)^{1/2}$. Then $|Q| \le C_Q$, and for $|x| > R_Q$ and $|p| \le 1$, we have $f(x) + M^{\mathrm{aux}}(0,x;t_1,p) \le C_Q - (2C_Q + 2) \le Q - 2$. On $R_3$, for $|p| \le \rho_0$ and $|x| \le R_Q \le R_* - 1$, the points $(0,x,t_1,p)$ and $(0,x,t_1,0)$ lie in $\mathcal{K}_*$, so $M^{\mathrm{aux}}(0,x;t_1,p) \le M^{\mathrm{aux}}(0,x;t_1,0) + \delta/200$. Since $\rho_0 \le 1$, we conclude that $Q(p) \le \max\{Q - 2, Q + \delta/200\} = Q + \delta/200$.
+
+(c) The duration $d = 1 - t_4 - \lambda$ lies in $[\psi/2, \psi]$. By \eqref{eq:15.2} with $x = x_*$, and since $|p - x_*| \le 2K + 1$, we have $g_j(y) \le K + (y - x_*)^2/2 \le K + (y - p)^2 + (2K + 1)^2$. Since $1 + |p| + |y| \le (3 + 2K)(1 + |y - p|)$, we have
+\[
+M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le -\frac{(y-p)^2}{2\psi} + 2C_U'(1 + \bar u + \log(3 + 2K))^2 + 2C_U'\log^2(1 + |y - p|).
+\]
+Since $\psi \le 1/16$, we have $(y - p)^2(1 - 1/(2\psi)) \le -(y - p)^2/(4\psi)$, and if $\psi \le 1/(16C_U')$, then $2C_U'\log^2(1 + r) \le 2C_U'r^2 \le r^2/(8\psi)$ for $r \ge 0$. Adding the bound for $g_j(y)$, we find that $g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le C_K - |y - p|^2/(8\psi)$ with $C_K \coloneqq K + (2K + 1)^2 + 2C_U'(1 + \bar u + \log(3 + 2K))^2$, and this is at most $-3K - 3$ for $|y - p| \ge \delta/2$, provided $\psi \le \delta^2/(32(C_K + 3K + 3))$.
+
+Let $k \ne j$ and $|p - z_k| \le \delta/2$ and $|y - p| < \delta/2$. Then $|y - z_k| \le \delta$, so $g_j(y) \le w_j - w_k - \delta$ by \eqref{eq:15.3} with $i = k$. Further, $|p| \le K + 1/2$ and $|y| \le K + 1$, so $D = 1 + |p| + |y| \le 3 + 2K$, and since $d_N = d \in [\psi/2, \psi]$, we have $\mathrm{er}_{\bar u}(d, D) \le C_U\psi^{1/3}[1 + \bar u + \log D + \log(2/\psi)]^2 \le \theta_\psi$. This implies that $M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le \theta_\psi$. Since $w_j - w_k - \delta \ge -2K - 1 > -3K - 3$, we obtain $F_j(p) \le w_j - w_k - \delta + \theta_\psi$.
+
+Taking $y = z_j$ and using the lower bound in \eqref{eq:15.4}, we have $S_j \ge g_j(z_j) - \theta_\psi = -\theta_\psi$. For $|y - z_j| < \delta/2$, we have $g_j(y) \le K + (2K + 1)^2/2$ and $M^{\mathrm{aux}}(t_4 + \lambda, z_j; 1, y) \le \theta_\psi$, so, using also (f), $S_j \le \max\{-3K - 3, K + (2K + 1)^2/2 + \theta_\psi\} \le C_S$ with $C_S \coloneqq K + (2K + 1)^2 + 1$. Finally, let $|p - z_j| \le \rho_0 \wedge (\delta/2)$. For $|y - p| \ge \delta/2$, the value $g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y)$ is at most $-3K - 3 < S_j - 1$, since $\theta_\psi \le 1$. For $|y - p| < \delta/2$, we have $|y|, |p| \le K + 2 \le R_* - 1$ and $1 - t_4 - \lambda \ge \psi/4$, so on $R_3$ we have $M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le M^{\mathrm{aux}}(t_4 + \lambda, z_j; 1, y) + \delta/200$, and hence $g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, p; 1, y) \le S_j + \delta/200$. This proves $F_j(p) \le S_j + \delta/200$.
+
+(d) The first and the last kernel in $\Psi$ have durations $d \in [\psi/2, \psi]$ with $d \ge 1/v$, so $d^{1/3} \le \psi^{1/3}$ and $\log^+(1/d) \le \log(2/\psi)$. By \eqref{eq:15.4}, we obtain
+\[
+M^{\mathrm{aux}}(t_1 + \lambda, p; a, u) \le -\frac{(u-p)^2}{2\psi} + C_U\psi^{1/3}\bigl[1 + \bar u + \log(1 + |p| + |u|) + \log(2/\psi)\bigr]^2,
+\]
+and the same bound with $(u,p)$ replaced by $(w,p')$ holds for $M^{\mathrm{aux}}(b, w; t_2, p')$, whose duration is $\psi$. By (C2), we have $M^{\omega_I}(a,u;b,w) \le C_\epsilon(1 + \log(1/e) + \log(1 + |u| + |w|))^2$. If $u \in W_1$ and $w \in W^{\mathrm{ex}}_i$, then all positions involved are at most $2$ in absolute value, so the two auxiliary terms are at most $\theta_\psi$ each, and the middle term is less than $\delta/100$ by (C3). The lower bound for $\Psi(0, c_i; 0, c_i)$ follows in the same way from the lower bound in \eqref{eq:15.4} and from (C3).
+
+For the first assertion, let $r \coloneqq \max\{|u - p|, |w - p'|\} \ge \eta e/2$. Then $|u| + |w| \le 3 + 2r$. Since $\sup_{\psi \le 1}\psi^{1/3}\log^2(2/\psi) < \infty$, there exists $C_\Psi$, depending on $\bar u, \ell, \epsilon$, with
+\[
+\Psi(u,w;p,p') \le -\frac{r^2}{2\psi} + C_\Psi(1 + \log(4 + 2r))^2 \le -\frac{(\eta e)^2}{16\psi} + C_\Psi',
+\]
+where $C_\Psi' \coloneqq \sup_{r\ge0}\{C_\Psi(1 + \log(4 + 2r))^2 - r^2/4\}$. In the last inequality, we used $\psi \le 1$ and $r \ge \eta e/2$. The right-hand side is at most $-20$ if $\psi \le (\eta e)^2/(16(20 + C_\Psi'))$.
+
+(e) We cut $[s,t]$ at the points of $\{a,b\} \cap (s,t)$. There are at most three pieces, each of length at least $\lambda \ge 1/v$, since $s, t \in \mathbb{T}_0$. Each piece is either contained in $[0,a]$ or in $[b,1]$, where we use $\mathcal{U}(\bar u)$ with error at most $C_U'(1 + \bar u + \log D)^2$, or it equals $[a,b]$, where we use (C2) with error at most $C_\epsilon(1 + \log(1/e) + \log D)^2$. Let $u, w$ be the positions at the cut times and let $\mathcal{X}$ be the quantity of Lemma~\ref{st:15.3}(iv) for the positions $x, u, w, y$. Then Lemma~\ref{st:15.3}(i),(iv) yield $|u|, |w| \le |x| + |y| + (2\mathcal{X})^{1/2}$ and
+\[
+M^{\mathrm{aux},I}(s,x;t,y) \le -\frac{(y-x)^2}{2(t-s)} - \mathcal{X} + C'\bigl(1 + \log(2 + 3|x| + 3|y| + 3(2\mathcal{X})^{1/2})\bigr)^2
+\]
+with $C'$ depending on $\bar u, \ell, \epsilon$. Using $\log(2 + 3r_1 + 3r_2) \le \log 3 + \log(2 + r_1) + \log(1 + r_2)$ for $r_1, r_2 \ge 0$ and $\sup_{\mathcal{X}\ge 0}\{2C'\log^2(1 + 3(2\mathcal{X})^{1/2}) - \mathcal{X}\} < \infty$, we obtain (e) with a constant $C_2$ depending on $\bar u, \ell, \epsilon$.
+
+(f) and the choice of $\psi$. With $L, K$ and $\bar u$ fixed, $\theta_\psi \to 0$ as $\psi \downarrow 0$. We fix $\psi \in (0, 1/16]$ such that $\theta_\psi \le \delta/600$ and the three conditions imposed in (c) and (d) hold. Then $R_*$ is defined as in the statement; $R_Q$ does not depend on $\psi$. The condition imposed in (d) gives $\psi \le (\eta e)^2/320 < \ell$, so $\lambda \le \psi/2 < \ell$, as used for the spacing of $\mathbb{T}_0$.
+\end{proof}
+
+\subsection{The four groups of bonuses}\label{sec:15.5}
+
+On the event $R_0$, we define the offsets $\chi_1 \coloneqq \nu_1 \coloneqq 0$ and
+\[
+\chi_2 \coloneqq \frac12(A_{11} + A_{12} - A_{21} - A_{22}) \qquad\text{and}\qquad \nu_2 \coloneqq \frac12(D_{11} + D_{12} - D_{21} - D_{22}).
+\]
+By direct substitution, we find, for $i \ne l$ and $l \ne k$,
+\begin{align*}
+\chi_i + A_{il} - \chi_l - A_{ll} &= -\frac12(A_{11} + A_{22} - A_{12} - A_{21}) \le -2,\\
+\nu_l + D_{lk} - \nu_k - D_{kk} &= -\frac12(D_{11} + D_{22} - D_{12} - D_{21}) \le -2,
+\end{align*}
+where the inequalities follow from Lemma~\ref{st:15.7}(a). Let $\bar\beta \ge C_\beta + 1$; a further lower bound on $\bar\beta$ is imposed in Lemma~\ref{st:15.12}. For $\xi \in \Sigma$, we define the \emph{bonus} $\beta_\xi$ as follows, where we write $\beta_0, \beta_{c_i}, \beta_{m_l}, \beta_{z_k}$ for $\beta_\xi$ with $\xi = (1,0), (2,c_i), (3,m_l), (4,z_k)$, respectively:
+\[
+\beta_0 \coloneqq \bar\beta, \qquad \beta_{c_i} \coloneqq \bar\beta + \chi_i, \qquad \beta_{m_l} \coloneqq \bar\beta + \nu_l - \chi_l - A_{ll} \qquad\text{and}\qquad \beta_{z_k} \coloneqq \bar\beta + w_k - \nu_k - D_{kk}.
+\]
+We define $h_1 \coloneqq \bar\beta - C_\beta$ and $h_2 \coloneqq \bar\beta + C_\beta$. By Lemma~\ref{st:15.7}(a) and \eqref{eq:15.1}, on $R_0$ every bonus lies in $[h_1, h_2]$; further, $h_1 \ge 1$. Off $R_0$, we replace each bonus by its clipping $\min\{h_2, \max\{h_1, \beta_\xi\}\}$ to $[h_1, h_2]$, and by $h_1$ where the defining expression is undefined; on $R_0$ this changes nothing. Kernels at fixed arguments are measurable by Lemma~\ref{st:4.5}(vi), so all bonuses are measurable functions of $\Pi^{\mathrm{aux}}$, with values in $[h_1, h_2]$.
+
+The bonuses are chosen so that the following holds. For $i, l, k \in \{1,2\}$, on $R_0$, we have
+\begin{equation}\label{eq:15.9}
+\begin{split}
+&\beta_0 + \beta_{c_i} + A_{il} + \beta_{m_l} + D_{lk} + \beta_{z_k}\\
+&\qquad = 4\bar\beta + w_k + (\chi_i + A_{il} - \chi_l - A_{ll}) + (\nu_l + D_{lk} - \nu_k - D_{kk})\\
+&\qquad \le 4\bar\beta + w_k - 2\cdot\1_{i\ne l} - 2\cdot\1_{l \ne k},
+\end{split}
+\end{equation}
+with equality for $i = l = k$. That is, the sum of the four bonuses at the sites $0, c_i, m_l, z_k$ and of the two auxiliary kernels $A_{il}$ and $D_{lk}$ is at most $4\bar\beta + w_k$, with equality if $i = l = k$; the random values $A_{il}$ and $D_{lk}$ are compensated by the bonuses, and the strip over $I$ is not involved. In Section~\ref{sec:15.6}, each bonus $\beta_\xi$ is realized as the score of a path through resampled configurations near the site $\xi$, and in Section~\ref{sec:15.7}, we use \eqref{eq:15.9} together with \eqref{eq:15.3} to show that every path of small loss in problem $j$ passes near the sites $0, c_j, m_j, z_j$; see Figure~\ref{fig:21}.
+
+\subsection{Implementation of the bonuses by resampled configurations}\label{sec:15.6}
+
+In this subsection, we replace the auxiliary Poisson process on small rectangles around the sites by resampled configurations which contain paths of large score, and we stop the replacement at each site as soon as the bonus of the site is reached.
+
+\subsubsection*{Inputs from Sections~\ref{sec:5} and~\ref{sec:12}.} By Theorem~\ref{st:12.3}, there exist constants $c_q > 0$ and $C_B < \infty$ and a time $t_0$ with $q_t \ge c_qt^{1/3}$ and $B_t \le C_Bt^{2/3}$ for $t \ge t_0$. By Proposition~\ref{st:5.2}(e) with both parameters equal to $1$, of which we use only the endpoints $x = y = 0$, there exist $p_0 > 0$ and $C_{1,1} < \infty$ and, after enlarging $t_0$, for every $t \ge t_0$ an event of probability at least $p_0$, measurable with respect to $\Pi$ restricted to $[0,t) \times [-C_{1,1}B_t, C_{1,1}B_t]$, on which some path from $(0,0)$ to $(t,0)$ with values in $[-C_{1,1}B_t, C_{1,1}B_t]$ has physical score at least $gt + q_t$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm,
+  site/.style={circle, draw, fill=white, inner sep=0pt, minimum size=6pt},
+  lab/.style={font=\small}]
+\fill[gray!20] (4.14,0.3) rectangle (5.9,5.6);
+\foreach \x in {0,3.15,6.89,8.86,10.83,12}
+  \draw[gray, dashed, thin] (\x,0.3) -- (\x,5.6);
+\foreach \x in {4.14,5.9}
+  \draw[gray!70!black, dashed, thin] (\x,0.3) -- (\x,5.6);
+\node[lab] at (5.02,5.35) {$I \times \R$};
+\draw[-{Stealth}] (-0.3,0) -- (12.6,0) node[right, lab] {time};
+\foreach \x/\l in {0/0, 3.15/t_1, 4.14/a, 5.9/b, 6.89/t_2, 8.86/t_3, 10.83/t_4, 12/1} {
+  \draw (\x,0.08) -- (\x,-0.08);
+  \node[below, lab] at (\x,-0.1) {$\l$};
+}
+\draw[thick] (0,3.5) to[out=-14, in=178] (3.15,2.96) to[out=2, in=-175] (5.02,3.08);
+\draw[thick] (5.02,3.08) to[out=-42, in=180] (6.02,2.36) to[out=0, in=175] (6.55,2.47) to[out=-5, in=135] (6.89,2.37) to[out=-45, in=180] (8.86,0.79) to[out=0, in=-145] (10.83,1.98) to[out=35, in=193] (12,2.23);
+\draw[thick, dashed] (5.02,3.08) to[out=30, in=180] (5.96,3.57) to[out=0, in=180] (6.55,3.46) to[out=0, in=-135] (6.89,3.54) to[out=45, in=180] (8.86,5.12) to[out=0, in=160] (10.83,4.23) to[out=-10, in=200] (12,4.48);
+\foreach \p in {(3.15,2.96), (6.89,2.37), (6.89,3.54), (8.86,0.79), (8.86,5.12), (10.83,1.98), (10.83,4.23)}
+  \node[site] at \p {};
+\fill (5.02,3.08) circle (2.3pt);
+\node[lab] at (2.94,3.27) {$0$};
+\node[lab] at (5.03,3.43) {$\bar p$};
+\node[lab] at (6.6,3.85) {$c_2$};
+\node[lab] at (6.6,2.08) {$c_1$};
+\node[lab, left] at (8.8,5.36) {$m_2 = L$};
+\node[lab, left] at (8.8,0.55) {$m_1 = -L$};
+\node[lab] at (11.1,4.48) {$z_2$};
+\node[lab] at (11.1,1.76) {$z_1$};
+\end{tikzpicture}
+\caption{The sites and two paths of small loss. Time is horizontal and space is vertical; the sketch is not to scale. The strip $I \times \R$ over $I = [a,b)$ is shaded. The open circles are the sites: the site $0$ of group $1$ at time $t_1 = a - \psi$, the sites $c_1 = -e$ and $c_2 = e$ of group $2$ at time $t_2 = b + \psi$, the sites $m_1 = -L$ and $m_2 = L$ of group $3$ at time $t_3 = (1+b)/2$, and the sites $z_1 < z_2$ of group $4$ at time $t_4 = 1 - \psi$. The solid curve is an optimizer of problem $1$. The dashed curve is an optimizer of problem $2$; in this sketch it coincides with the solid one up to the point $\bar p$. By Lemma~\ref{st:15.12}, every path of small loss in problem $j$ passes close to the sites $0, c_j, m_j, z_j$ at the times $t_1, t_2, t_3, t_4$, respectively, and by Lemma~\ref{st:15.13}, the last common point $\bar p$ of the two optimizers lies in $I \times \R$.}
+\label{fig:21}
+\end{figure}
+
+\subsubsection*{Blocks, strips and rectangles.} We fix $\mathfrak{q}$ with
+\[
+0 < \mathfrak{q} \le \min\{e/2,\ \delta/4,\ \eta e/2,\ \rho_0\}.
+\]
+For $\xi \in \Sigma$, we define the intervals $J_\xi \coloneqq [\xi - \mathfrak{q}, \xi + \mathfrak{q}]$ and $J^{\mathrm{in}}_\xi \coloneqq [\xi - \mathfrak{q}/8, \xi + \mathfrak{q}/8]$. Distinct sites of one group are at distance at least $\min\{2e, 2L, \delta\} \ge 4\mathfrak{q}$. In particular, for distinct sites $\xi, \xi'$ of one group we have $J_\xi \cap J_{\xi'} = \emptyset$, and every point of $J^{\mathrm{in}}_{\xi'}$ is at distance more than $2\mathfrak{q}$ from $J_\xi$. We fix $C_0 \ge 1$ with $c_qC_0 > h_2$ and $C_\sharp \ge 1$ with $c_UC_\sharp \ge 1$. For $\zeta \in (0, \exp(-6)]$, we define $n \coloneqq \lceil C_0\zeta^{-1/3}\rceil$ and $\lambda \coloneqq n\zeta$. Then
+\[
+C_0\zeta^{2/3} \le \lambda \le 2C_0\zeta^{2/3} \qquad\text{and}\qquad n\zeta^{1/3} \le 2C_0.
+\]
+We require $\zeta$ to be so small that $\lambda \le \min\{\psi/2, \exp(-6)\}$, and we require $v \ge 1/\zeta$. For $h \in \{1,2,3,4\}$ and $r \in \{1, \dots, n\}$, let $\rho_{h,r} \coloneqq [t_h + (r-1)\zeta, t_h + r\zeta)$. We call the strips over $\rho_{h,1}, \dots, \rho_{h,n}$ the \emph{strips of the block} of group $h$. They partition the strip over the block $[t_h, t_h + \lambda)$, and their boundaries are deterministic. For $\xi \in \Sigma_h$ and $r \in \{1, \dots, n\}$, we define the rectangle $\Gamma_{\xi,r} \coloneqq \rho_{h,r} \times J^{\mathrm{in}}_\xi$.
+
+We require further that $C_{1,1}C_B\zeta^{2/3} \le \mathfrak{q}/8$ and $\zeta v \ge t_0$. For $\xi \in \Sigma_h$ and $r \in \{1, \dots, n\}$, let $E_{\xi,r}$ be the set of configurations obtained from the event of Proposition~\ref{st:5.2}(e) with $t = \zeta v$ by the space-time translation taking $(0,0)$ to the physical point $(v(t_h + (r-1)\zeta), v^{2/3}\xi)$, followed by the change to rescaled coordinates. Since $C_{1,1}B_{\zeta v}v^{-2/3} \le C_{1,1}C_B\zeta^{2/3} \le \mathfrak{q}/8$, the translation invariance of $\Pi$ implies that $E_{\xi,r}$ is a measurable set of configurations contained in $\Gamma_{\xi,r}$ with $\mu_{\Gamma_{\xi,r}}(E_{\xi,r}) \ge p_0$. Further, for every configuration in $E_{\xi,r}$, some path $[t_h + (r-1)\zeta, t_h + r\zeta] \to J^{\mathrm{in}}_\xi$ from $(t_h + (r-1)\zeta, \xi)$ to $(t_h + r\zeta, \xi)$ has score at least $v^{-1/3}q_{\zeta v} \ge c_q\zeta^{1/3}$ in this configuration; only points in $\Gamma_{\xi,r}$ can be visited by such a path.
+
+\subsubsection*{Candidate configurations and the configuration $\Theta$.} For $\xi \in \Sigma$ and $r \in \{1, \dots, n\}$, let $P_{\xi,r}$ be a random configuration on $(\Omega', \mathcal{A}', \P')$ with law $\mu_{\Gamma_{\xi,r}}(\,\cdot \mid E_{\xi,r})$, such that the configurations $P_{\xi,r}$ are independent of each other and of $\Pi^{\mathrm{aux}}$; we call $P_{\xi,r}$ the \emph{candidate configuration} on $\Gamma_{\xi,r}$. We may and do assume that $P_{\xi,r} \in E_{\xi,r}$ surely. The bonuses $\beta_\xi$ are the functions of $\Pi^{\mathrm{aux}}$ defined in Section~\ref{sec:15.5}. For $\xi \in \Sigma_h$ and $k \in \{1, \dots, n\}$, let $\Theta^{(\xi,k)}$ be the configuration contained in $[t_h, t_h + k\zeta) \times J_\xi$ which equals $P_{\xi,r}$ on $\Gamma_{\xi,r}$ for $r \le k$ and equals $\Pi^{\mathrm{aux}}$ on $[t_h, t_h + k\zeta) \times (J_\xi \setminus J^{\mathrm{in}}_\xi)$. We define
+\[
+\bar M_{\xi,k} \coloneqq \sup\bigl\{\mathcal{S}^{\Theta^{(\xi,k)}}(\sigma) :\ \sigma : [t_h, t_h + k\zeta] \to J_\xi\bigr\} \qquad\text{and}\qquad \bar M_{\xi,0} \coloneqq 0,
+\]
+where the supremum is over all paths with values in $J_\xi$, with both endpoints free, and
+\[
+\kappa_\xi \coloneqq \min\{k \ge 1 : \bar M_{\xi,k} \ge \beta_\xi\}.
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=1cm,
+  dot/.style={circle, fill, inner sep=0pt, minimum size=4pt},
+  lab/.style={font=\small}]
+\fill[gray!25] (0,-0.5) rectangle (4,0.5);
+\foreach \k in {0,...,7}
+  \draw[gray] (\k,-2.4) -- (\k,2.4);
+\foreach \k in {0,...,6}
+  \draw (\k,-0.5) rectangle (\k+1,0.5);
+\draw[dashed] (-0.3,2) -- (7.35,2);
+\draw[dashed] (-0.3,-2) -- (7.35,-2);
+\node[lab, left] at (-0.3,2) {$\xi + \mathfrak{q}$};
+\node[lab, left] at (-0.3,-2) {$\xi - \mathfrak{q}$};
+\node[lab, left] at (-0.4,0) {$\xi$};
+\draw[{Stealth}-{Stealth}] (0,2.25) -- (1,2.25);
+\node[lab] at (0.5,2.55) {$\zeta$};
+\node[lab] at (0,-2.75) {$t_h$};
+\node[lab] at (4,-2.75) {$t_h + \kappa_\xi\zeta$};
+\node[lab] at (7,-2.75) {$t_h + \lambda$};
+\draw[decorate, decoration={brace, amplitude=4pt}] (7.18,0.5) -- (7.18,-0.5) node[midway, right=4pt, lab] {$J^{\mathrm{in}}_\xi$};
+\draw[decorate, decoration={brace, amplitude=6pt}] (8.05,2) -- (8.05,-2) node[midway, right=6pt, lab] {$J_\xi$};
+\foreach \p in {(0.52,1.30), (3.27,1.60), (6.22,1.10), (6.53,0.35), (1.37,-1.00), (2.11,-1.40), (5.05,-1.60), (0.64,-0.25), (1.58,-0.30), (2.32,-0.10), (3.16,-0.20)}
+  \node[dot] at \p {};
+\draw[thick] (0,0.2) -- (0.31,0.2) -- (1.26,0.1) -- (1.84,0.3) -- (2.74,0.25) -- (3.58,0.05) -- (4,0.05) -- (4.53,0.2) -- (5.48,-0.3) -- (7,0.05);
+\foreach \p in {(0.31,0.2), (1.26,0.1), (1.84,0.3), (2.74,0.25), (3.58,0.05), (4.53,0.2), (5.48,-0.3)}
+  \node[dot] at \p {};
+\end{tikzpicture}
+\caption{One block $[t_h, t_h + \lambda)$ and one site $\xi \in \Sigma_h$, with $n = 7$ and $\kappa_\xi = 4$. Time is horizontal and space is vertical; the sketch is not to scale. The block is divided into the strips over $\rho_{h,1}, \dots, \rho_{h,n}$, of duration $\zeta$. The small rectangles are the rectangles $\Gamma_{\xi,r} = \rho_{h,r} \times J^{\mathrm{in}}_\xi$. On the shaded ones, those with $r \le \kappa_\xi$, the configuration $\Theta$ consists of the points of the candidate configurations $P_{\xi,r}$; elsewhere in $J_\xi$ it coincides with the auxiliary Poisson process. The polygonal path is the path $\sigma$ of Lemma~\ref{st:15.10}(a): up to time $t_h + \kappa_\xi\zeta$ it attains $\bar M_{\xi,\kappa_\xi}$, and after this time it is a path of nearly maximal score in the auxiliary Poisson process with equal endpoint positions.}
+\label{fig:22}
+\end{figure}
+
+We define the configuration
+\[
+\Theta \coloneqq \bigcup_{\xi\in\Sigma}\ \bigcup_{r \le \kappa_\xi} P_{\xi,r}\ \cup\ \Bigl(\Pi^{\mathrm{aux}} \setminus \bigcup_{\xi\in\Sigma}\bigcup_{r\le\kappa_\xi}\Gamma_{\xi,r}\Bigr).
+\]
+The configuration $\Theta$ is contained in $O$. On the rectangles $\Gamma_{\xi,r}$ with $r \le \kappa_\xi$, the candidate configurations replace the auxiliary Poisson process; they are not added to it. For $\xi \in \Sigma$, we call the points of $\bigcup_{r\le\kappa_\xi}P_{\xi,r}$ the \emph{inserted points} of $\xi$; see Figure~\ref{fig:22}.
+
+\begin{lemma}\label{st:15.8}
+\begin{enumerate}[label=(\roman*)]
+\item For every $\xi \in \Sigma$ we have $\kappa_\xi \in \{1, \dots, n\}$. The indices $\kappa_\xi$ and the configuration $\Theta$ are measurable functions of $(\Pi^{\mathrm{aux}}, (P_{\xi,r}))$.
+\item We have $\P'(\Theta \in \mathcal{A}) \le n^7p_0^{-7n}\mu_O(\mathcal{A})$ for every measurable set $\mathcal{A}$ of configurations contained in $O$.
+\item For $h \in \{1,2,3,4\}$ and $r \in \{1, \dots, n\}$ and $\rho = \rho_{h,r}$ and $S \subset \Sigma_h$, let
+\[
+\Theta^\rho_S \coloneqq \bigcup_{\xi\in S}P_{\xi,r} \cup \Bigl(\Pi^{\mathrm{aux}} \cap \Bigl((\rho\times\R) \setminus \bigcup_{\xi\in S}\Gamma_{\xi,r}\Bigr)\Bigr).
+\]
+Then $\P'(\Theta^\rho_S \in \mathcal{A}) \le p_0^{-|S|}\mu_{\rho\times\R}(\mathcal{A})$ for every measurable set $\mathcal{A}$ of configurations contained in $\rho \times \R$. Further, $\Theta \cap (\rho \times \R) = \Theta^\rho_{S_\rho}$ with $S_\rho \coloneqq \{\xi \in \Sigma_h : \kappa_\xi \ge r\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\xi \in \Sigma_h$. Since $P_{\xi,r} \in E_{\xi,r}$, for each $r$ there exists a path $\sigma_r$ on $[t_h + (r-1)\zeta, t_h + r\zeta]$ with values in $J^{\mathrm{in}}_\xi$, from $\xi$ to $\xi$, with score at least $c_q\zeta^{1/3}$ in $P_{\xi,r}$. In $[t_h, t_h + \lambda) \times J^{\mathrm{in}}_\xi$ the configuration $\Theta^{(\xi,n)}$ coincides with the candidate configurations. By Lemma~\ref{st:15.3}(i), the concatenation $\sigma$ of $\sigma_1, \dots, \sigma_n$ is a path with values in $J_\xi$ and
+\[
+\mathcal{S}^{\Theta^{(\xi,n)}}(\sigma) \ge nc_q\zeta^{1/3} \ge c_qC_0 > h_2 \ge \beta_\xi.
+\]
+In particular, $\bar M_{\xi,n} \ge \beta_\xi$ and $\kappa_\xi \le n$. By Lemma~\ref{st:15.4}(i), each $\bar M_{\xi,k}$ is a measurable function of $(\Pi^{\mathrm{aux}}, (P_{\xi,r}))$, and hence so are the indices $\kappa_\xi$ and the configuration $\Theta$.
+
+(ii) Fix $\bm{\iota} = (\iota_\xi)_{\xi\in\Sigma} \in \{1, \dots, n\}^\Sigma$, and let
+\[
+\Gamma_{\bm{\iota}} \coloneqq \bigcup_{\xi\in\Sigma}\bigcup_{r\le\iota_\xi}\Gamma_{\xi,r} \qquad\text{and}\qquad \Theta_{\bm{\iota}} \coloneqq \bigcup_{\xi\in\Sigma}\bigcup_{r\le\iota_\xi}P_{\xi,r} \cup (\Pi^{\mathrm{aux}} \setminus \Gamma_{\bm{\iota}}).
+\]
+On the event $\{\kappa = \bm{\iota}\}$, we have $\Theta = \Theta_{\bm{\iota}}$, and in particular $\{\Theta \in \mathcal{A}\} \cap \{\kappa = \bm{\iota}\} \subset \{\Theta_{\bm{\iota}} \in \mathcal{A}\}$; that is, we drop the event $\{\kappa = \bm{\iota}\}$. The map defining $\Theta_{\bm{\iota}}$ does not use $\Pi^{\mathrm{aux}}$ on $\Gamma_{\bm{\iota}}$. The restriction $\Pi^{\mathrm{aux}} \cap (O \setminus \Gamma_{\bm{\iota}})$ has the law $\mu_{O\setminus\Gamma_{\bm{\iota}}}$ and is independent of $(P_{\xi,r})_{r\le\iota_\xi}$. The joint law of $(P_{\xi,r})_{r\le\iota_\xi}$ has the density $\prod_\xi\prod_{r\le\iota_\xi}\1_{E_{\xi,r}}/\mu_{\Gamma_{\xi,r}}(E_{\xi,r}) \le p_0^{-\sum_\xi\iota_\xi} \le p_0^{-7n}$ with respect to the product of the laws $\mu_{\Gamma_{\xi,r}}$. Under the product of $\mu_{O\setminus\Gamma_{\bm{\iota}}}$ and the laws $\mu_{\Gamma_{\xi,r}}$ for $r \le \iota_\xi$, the union of the configurations has the law $\mu_O$, since the restrictions of a Poisson process to disjoint sets are independent. We conclude that $\P'(\Theta_{\bm{\iota}} \in \mathcal{A}) \le p_0^{-7n}\mu_O(\mathcal{A})$. Summing over the at most $n^7$ vectors $\bm{\iota}$, we obtain (ii). We note that $\kappa$ depends on $\Pi^{\mathrm{aux}}$ everywhere, including on $\Gamma_{\bm{\iota}}$; this does not matter, since the event $\{\kappa = \bm{\iota}\}$ was dropped. If the candidate configurations were added to $\Pi^{\mathrm{aux}}$ instead of replacing it, the density bound would fail.
+
+(iii) The bound is proved as (ii), with $\bm{\iota}$ replaced by the fixed set $S$ of sites in the single strip over $\rho$, and without summation; the density of the joint law of $(P_{\xi,r})_{\xi\in S}$ is at most $p_0^{-|S|}$. Since the blocks are disjoint, the only rectangles meeting $\rho \times \R$ are the rectangles $\Gamma_{\xi,r}$ with $\xi \in \Sigma_h$, and the last assertion is the definition of $\Theta$ on $\rho \times \R$.
+\end{proof}
+
+\subsubsection*{The event $R_1$.} Let $\bar u_\zeta \coloneqq C_\sharp\log(1/\zeta)$; we require $\bar u_\zeta \ge 1$. For $h \in \{1,2,3,4\}$ and $r \in \{1, \dots, n\}$, let $\rho = \rho_{h,r}$. By Lemma~\ref{st:15.4}(ii) and Lemma~\ref{st:13.4}, there exists a measurable set $\mathcal{Y}_\rho$ of configurations contained in $\rho \times \R$, all of which satisfy $\mathcal{U}(\bar u_\zeta)$ on the closure of $\rho$, with $\mu_{\rho\times\R}(\mathcal{Y}_\rho^c) \le C_U\exp(-c_U\bar u_\zeta) \le C_U\zeta$. Let
+\[
+R_1 \coloneqq \bigcap_{h,r}\ \bigcap_{S \subset \Sigma_h}\{\Theta^{\rho_{h,r}}_S \in \mathcal{Y}_{\rho_{h,r}}\}.
+\]
+There are $4n$ strips and $n \cdot 2 + 3n \cdot 4 = 14n$ pairs $(\rho, S)$, and $|S| \le 2$. Then Lemma~\ref{st:15.8}(iii) yields
+\begin{equation}\label{eq:15.10}
+\P'(R_1^c) \le 14n\,p_0^{-2}C_U\zeta \le 28C_0C_Up_0^{-2}\zeta^{2/3} \le 1/100,
+\end{equation}
+where the last inequality is a requirement on $\zeta$. Let $R_\natural \coloneqq K + L + 2$, and for $R \ge 0$ let
+\begin{align*}
+\vartheta_1(R) &\coloneqq C_U\zeta^{1/3}\bigl[1 + C_\sharp\log(1/\zeta) + \log(1 + 2R) + \log(1/\zeta)\bigr]^2,\\
+\vartheta_2(R) &\coloneqq C_U\lambda^{1/3}\bigl[1 + \bar u + \log(1 + 2R) + \log(1/\lambda)\bigr]^2,
+\end{align*}
+and let $\vartheta \coloneqq \vartheta_1(R_\natural) + 2\vartheta_2(R_\natural)$. With the other constants fixed, $\vartheta \to 0$ as $\zeta \to 0$, and we require $\zeta$ to be so small that $\vartheta \le \delta/160$; in particular $\vartheta < 1$.
+
+For a path $\sigma$ on a time interval, we call $\max\sigma - \min\sigma$ the \emph{diameter} of $\sigma$.
+
+\begin{lemma}\label{st:15.9}
+Assume $R_0 \cap R_1$. Let $\Upsilon$ be one of the configurations $\Theta, \Pi^{\mathrm{aux}}$ or $\Theta^{(\xi,k)}$ with $\xi \in \Sigma$ and $k \in \{1, \dots, n\}$; for $\Upsilon = \Theta^{(\xi,k)}$, only paths with values in $J_\xi$ are considered.
+\begin{enumerate}[label=(\roman*)]
+\item Let $s < t$ lie in the closure of one interval $\rho_{h,r}$, let $R \ge 0$, and let $|x|, |y| \le R$. Then every path $\sigma$ from $(s,x)$ to $(t,y)$ satisfies $\mathcal{S}^\Upsilon(\sigma) \le -(y-x)^2/(4(t-s)) + \vartheta_1(R)$, and $\mathcal{S}^\Upsilon(\sigma) \le -(y-x)^2/(2(t-s)) + \vartheta_1(R)$ if $t - s \ge 1/v$.
+\item There exists $C_4$, depending only on $C_0$ and $C_\sharp$, such that the following holds. Let $R \ge 0$, let $s < t$ lie in the closure of one block, and let $\sigma : [s,t] \to \R$ be a path with $|\sigma(t)| \le R$ and diameter $D$. Then
+\begin{equation}\label{eq:15.11}
+\mathcal{S}^\Upsilon(\sigma) \le C_4\bigl[1 + \log(1/\zeta) + \log(2 + R + D)\bigr]^2 - \frac{D^2}{4\lambda}.
+\end{equation}
+\item Let $s < t$ lie in one of the intervals $[0,a]$ and $[b,1]$, with $t - s \le \lambda$, and let $|x|, |y| \le R$. Then $M^{\mathrm{aux}}(s,x;t,y) \le \vartheta_2(R)$ and $M^{\mathrm{aux}}(s,x;t,x) \ge -\vartheta_2(R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\rho = \rho_{h,r}$. Then Lemma~\ref{st:15.8}(iii) implies that $\Theta \cap (\rho \times \R) = \Theta^\rho_{S_\rho}$, and by definition $\Pi^{\mathrm{aux}} \cap (\rho \times \R) = \Theta^\rho_\emptyset$. For $\xi \in \Sigma_h$ and $r \le k$, the configuration $\Theta^{(\xi,k)}$ coincides with $\Theta^\rho_{\{\xi\}}$ on $\rho \times J_\xi$, so a path with values in $J_\xi$ has the same score in both; for $r > k$ or $\xi \notin \Sigma_h$, the configuration $\Theta^{(\xi,k)}$ has no point in $\rho \times \R$, and the bounds follow from those for $\Pi^{\mathrm{aux}}$ and Lemma~\ref{st:15.3}(iii). On $R_1$, these configurations satisfy $\mathcal{U}(\bar u_\zeta)$ on the closure of $\rho$, and the score of a path is at most the kernel between its endpoints. Since $t - s \le \zeta$ and $v^{-1} \le \zeta \le \exp(-6)$, \eqref{eq:15.5} with $\varrho = \zeta$ yields $\mathrm{er}_{\bar u_\zeta}(t - s, 1 + |x| + |y|) \le \vartheta_1(R)$.
+
+(ii) We cut $\sigma$ at the boundaries of the intervals $\rho_{h,r}$ in $(s,t)$ and at the times where it attains its maximum and its minimum. This gives at most $n + 2$ pieces, each within the closure of one interval $\rho_{h,r}$, and all their endpoints have absolute value at most $R + D$. Combining (i) with Lemma~\ref{st:15.3}(i),(v), we find
+\[
+\mathcal{S}^\Upsilon(\sigma) \le -\sum\frac{(\Delta x)^2}{4\Delta t} + (n + 2)\vartheta_1(R + D) \le -\frac{D^2}{4\lambda} + (n + 2)\vartheta_1(R + D),
+\]
+where the sum is over the pieces, $\Delta x$ and $\Delta t$ denote the increments of position and time over a piece, and we used $t - s \le \lambda$. Since $n + 2 \le 4C_0\zeta^{-1/3}$, we have $(n + 2)\vartheta_1(R + D) \le C_4[1 + \log(1/\zeta) + \log(2 + R + D)]^2$ with $C_4$ depending only on $C_0$ and $C_\sharp$.
+
+(iii) On $R_0$, the configuration $\Pi^{\mathrm{aux}}$ satisfies $\mathcal{U}(\bar u)$ on $[0,a]$ and on $[b,1]$. Since $1/v \le \zeta \le \lambda \le \exp(-6)$, \eqref{eq:15.5} with $\varrho = \lambda$ bounds the error term by $\vartheta_2(R)$, and the parabolic terms $-(y-x)^2/(2(t-s))$ and $-(y-x)^2/(4(t-s))$ are nonpositive and vanish for $y = x$.
+\end{proof}
+
+\subsubsection*{Smallness of $\zeta$ relative to $\mathfrak{q}$.} The first part of the proof of Lemma~\ref{st:15.11} below, which does not use the requirements of this paragraph, provides constants $C_5 \ge C_4$ and $C_6$ depending only on $(K, \delta, \alpha, C_0, C_\sharp, \bar u, \ell, \epsilon)$, and not on $\zeta$ and $\mathfrak{q}$. Let $R_\zeta \coloneqq C_6(1 + \log(1/\zeta))^{\max\{1, 2/\alpha\}}$. We require $\zeta$ to be so small that $R_\zeta \ge R_\natural$ and $\lambda \le 1/(32C_5)$ and
+\begin{equation}\label{eq:15.12}
+K + 1 + \frac38R_\zeta^2 + 2C_5\bigl[1 + \log(1/\zeta) + \log(2 + R_\zeta)\bigr]^2 < \frac{\mathfrak{q}^2}{256\lambda}.
+\end{equation}
+This is possible, since $\lambda \le 2C_0\zeta^{2/3}$ while the left-hand side grows polylogarithmically in $1/\zeta$. Let $R \le R_\zeta$ and $D \ge \mathfrak{q}/4$. Using $\log(2 + R + D) \le \log(2 + R) + \log(1 + D)$ and $\log^2(1 + D) \le D^2$, the bound $\mathfrak{q}^2/(256\lambda) \le D^2/(16\lambda)$ and $2C_5D^2 \le D^2/(16\lambda)$, we deduce from \eqref{eq:15.12} that
+\begin{equation}\label{eq:15.13}
+K + 1 + \frac38R^2 + C_5\bigl[1 + \log(1/\zeta) + \log(2 + R + D)\bigr]^2 < \frac{D^2}{8\lambda}.
+\end{equation}
+In particular, by \eqref{eq:15.11} and since $C_4 \le C_5$, on $R_0 \cap R_1$ the following holds for each of the configurations $\Upsilon$ of Lemma~\ref{st:15.9}: every path $\sigma$ on a subinterval of a block, with $|\sigma(t)| \le R_\zeta$ at its final time $t$ and with $\mathcal{S}^\Upsilon(\sigma) \ge -1$, has diameter less than $\mathfrak{q}/4$. From now on, $\zeta$ satisfies all the requirements stated in this subsection.
+
+\subsubsection*{Paths through a block.} The next lemma describes the scores of paths through a block: some path near a site $\xi$ has score approximately $\beta_\xi$, no path of small diameter which visits an inserted point of $\xi$ has a larger score, and paths which visit no inserted point have scores at most those in the auxiliary Poisson process.
+
+\begin{lemma}\label{st:15.10}
+Assume $R_0 \cap R_1$, and let $\xi \in \Sigma_h$.
+\begin{enumerate}[label=(\alph*)]
+\item There exists a path $\sigma : [t_h, t_h + \lambda] \to [\xi - 7\mathfrak{q}/8, \xi + 7\mathfrak{q}/8]$ with $|\sigma(t_h) - \xi| \le 5\mathfrak{q}/8$ and $|\sigma(t_h + \lambda) - \xi| \le 5\mathfrak{q}/8$ and $\beta_\xi - \vartheta \le \mathcal{S}^\Theta(\sigma) \le \beta_\xi + \vartheta$.
+\item Every path $\sigma : [t_h, t_h + \lambda] \to \R$ of diameter less than $\mathfrak{q}/2$ which visits an inserted point of $\xi$ satisfies $|\sigma(t) - \xi| \le 5\mathfrak{q}/8$ for all $t \in [t_h, t_h + \lambda]$ and $\mathcal{S}^\Theta(\sigma) \le \beta_\xi + \vartheta$.
+\item For every configuration $\omega_I$ contained in $I \times \R$, every path $\sigma$ which visits no inserted point satisfies $\mathcal{S}^{\Theta\cup\omega_I}(\sigma) \le \mathcal{S}^{\Pi^{\mathrm{aux}}\cup\omega_I}(\sigma)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We make two observations. First, on $[t_h, t_h + \kappa_\xi\zeta) \times J_\xi$ the configuration $\Theta$ coincides with $\Theta^{(\xi,\kappa_\xi)}$, and on $[t_h + \kappa_\xi\zeta, t_h + \lambda) \times J_\xi$ it coincides with $\Pi^{\mathrm{aux}}$. Indeed, the rectangles of $\xi$ with $r > \kappa_\xi$ are not replaced, and the rectangles of the other site of the group lie at distance more than $2\mathfrak{q}$ from $J_\xi$. Second, by Lemma~\ref{st:15.9}(i) with $R = R_\natural$, which applies since $J_\xi \subset [-R_\natural, R_\natural]$, a path with values in $J_\xi$ on the closure of one interval $\rho_{h,r}$ has score at most $\vartheta_1(R_\natural)$ in $\Theta^{(\xi,k)}$.
+
+We claim that $\bar M_{\xi,\kappa_\xi} < \beta_\xi + \vartheta_1(R_\natural)$. If $\kappa_\xi = 1$, this follows from the second observation, since $\beta_\xi > 0$. If $\kappa_\xi \ge 2$, we cut a path with values in $J_\xi$ at the time $t_h + (\kappa_\xi - 1)\zeta$. The first piece has score at most $\bar M_{\xi,\kappa_\xi - 1} < \beta_\xi$, since the configurations $\Theta^{(\xi,\kappa_\xi)}$ and $\Theta^{(\xi,\kappa_\xi - 1)}$ agree before this time, and the second piece is bounded by the second observation. Since $\bar M_{\xi,\kappa_\xi}$ is attained (Lemma~\ref{st:15.4}(i)), the claim follows.
+
+(b) The path $\sigma$ visits an inserted point of $\xi$, which lies in a rectangle $\Gamma_{\xi,r}$ and hence within distance $\mathfrak{q}/8$ of $\xi$, and $\sigma$ has diameter less than $\mathfrak{q}/2$, so $|\sigma - \xi| < 5\mathfrak{q}/8$, and $\sigma$ has values in $J_\xi$. By the first observation and Lemma~\ref{st:15.3}(i), the score of $\sigma$ on $[t_h, t_h + \kappa_\xi\zeta]$ equals its score in $\Theta^{(\xi,\kappa_\xi)}$, which is at most $\bar M_{\xi,\kappa_\xi} < \beta_\xi + \vartheta_1(R_\natural)$. If $\kappa_\xi < n$, the score of $\sigma$ on $[t_h + \kappa_\xi\zeta, t_h + \lambda]$ equals its score in $\Pi^{\mathrm{aux}}$, which is at most $M^{\mathrm{aux}}$ between its endpoints and hence at most $\vartheta_2(R_\natural)$ by Lemma~\ref{st:15.9}(iii). The sum is at most $\beta_\xi + \vartheta$.
+
+(a) Let $\sigma_0$ be a path attaining $\bar M_{\xi,\kappa_\xi}$ (Lemma~\ref{st:15.4}(i)); its score lies in $[\beta_\xi, \beta_\xi + \vartheta_1(R_\natural))$. The path $\sigma_0$ visits an inserted point of $\xi$. Otherwise it visits only points of $\Pi^{\mathrm{aux}}$, and its score is at most $M^{\mathrm{aux}}$ between its endpoints, which is at most $\vartheta_2(R_\natural) < 1 \le h_1 \le \beta_\xi$ by Lemma~\ref{st:15.9}(iii); this contradicts $\mathcal{S}^{\Theta^{(\xi,\kappa_\xi)}}(\sigma_0) \ge \beta_\xi$. Since $\sigma_0$ takes values in $J_\xi \subset [-R_\natural, R_\natural]$, and $R_\natural \le R_\zeta$, and its score is at least $\beta_\xi \ge -1$, the consequence of \eqref{eq:15.11} and \eqref{eq:15.13} stated before this lemma shows that the diameter of $\sigma_0$ is less than $\mathfrak{q}/4$. Since $\sigma_0$ visits a point within distance $\mathfrak{q}/8$ of $\xi$, we have $|\sigma_0 - \xi| < \mathfrak{q}/8 + \mathfrak{q}/4 = 3\mathfrak{q}/8$. Let $\hat x \coloneqq \sigma_0(t_h + \kappa_\xi\zeta)$ be the final position of $\sigma_0$. Then $|\hat x - \xi| \le 5\mathfrak{q}/8$, and by the first observation $\mathcal{S}^\Theta(\sigma_0) = \mathcal{S}^{\Theta^{(\xi,\kappa_\xi)}}(\sigma_0)$. If $\kappa_\xi = n$, we let $\sigma \coloneqq \sigma_0$. Otherwise, let $\sigma_1$ be a path from $(t_h + \kappa_\xi\zeta, \hat x)$ to $(t_h + \lambda, \hat x)$ with
+\[
+\mathcal{S}^{\Pi^{\mathrm{aux}}}(\sigma_1) \ge M^{\mathrm{aux}}(t_h + \kappa_\xi\zeta, \hat x; t_h + \lambda, \hat x) - \vartheta_2(R_\natural) \ge -2\vartheta_2(R_\natural) \ge -1,
+\]
+where we used Lemma~\ref{st:15.9}(iii). Since $|\hat x| \le R_\natural \le R_\zeta$, the same consequence of \eqref{eq:15.11} and \eqref{eq:15.13} shows that the diameter of $\sigma_1$ is less than $\mathfrak{q}/4$, so $\sigma_1$ takes values in $[\xi - 7\mathfrak{q}/8, \xi + 7\mathfrak{q}/8] \subset J_\xi$, where $\Theta = \Pi^{\mathrm{aux}}$ after time $t_h + \kappa_\xi\zeta$ by the first observation. This gives $\mathcal{S}^\Theta(\sigma_1) = \mathcal{S}^{\Pi^{\mathrm{aux}}}(\sigma_1) \in [-2\vartheta_2(R_\natural), \vartheta_2(R_\natural)]$. The concatenation $\sigma$ of $\sigma_0$ and $\sigma_1$ has the required properties by Lemma~\ref{st:15.3}(i).
+
+(c) Outside the inserted points, the configuration $\Theta$ is contained in $\Pi^{\mathrm{aux}}$. Then a path which visits no inserted point visits in $\Theta \cup \omega_I$ a subset of the points it visits in $\Pi^{\mathrm{aux}} \cup \omega_I$.
+\end{proof}
+
+We let $\mathbb{T}_1$ denote the set consisting of $a, b$ and the endpoints of all the intervals $\rho_{h,r}$ for $h \in \{1,2,3,4\}$ and $r \in \{1, \dots, n\}$. Note that $\mathbb{T}_0 \subset \mathbb{T}_1 \cup \{0,1\}$.
+
+\begin{lemma}\label{st:15.11}
+There exist constants $C_5 \ge C_4$ and $C_6$, depending only on $(K, \delta, \alpha, C_0, C_\sharp, \bar u, \ell, \epsilon)$, such that the following holds with $R_\zeta = C_6(1 + \log(1/\zeta))^{\max\{1, 2/\alpha\}}$. Assume $R_0 \cap R_1$ and $\omega_I \in E$, and let $\omega = \Theta \cup \omega_I$. Then every path $\pi : [0,1] \to \R$ with $\Phi^\omega_j(\pi) \ge -1$ satisfies $|\pi(0)| + |\pi(1)| \le R_\zeta$ and $|\pi(t)| \le R_\zeta$ for all $t \in \mathbb{T}_1$. If, in addition, $\zeta$ satisfies $\lambda \le 1/(32C_5)$ and \eqref{eq:15.12}, then for each $h$ the restriction of $\pi$ to $[t_h, t_h + \lambda]$ has diameter less than $\mathfrak{q}/2$, and $\pi$ visits inserted points of at most one site of each group.
+\end{lemma}
+
+\begin{proof}
+Let $x \coloneqq \pi(0)$ and $y \coloneqq \pi(1)$ and $X \coloneqq |x| + |y|$. We cut $\pi$ at the times in $\mathbb{T}_0 \cup \mathbb{T}_1$; consecutive cut times are at distance at least $\zeta \ge 1/v$. The pieces are the following: the $4n$ pieces on the intervals $\rho_{h,r}$, which we bound by Lemma~\ref{st:15.9}(i) with $\Upsilon = \Theta$; at most seven pieces outside the blocks and outside $I$, where $\Theta = \Pi^{\mathrm{aux}}$ and we use $\mathcal{U}(\bar u)$ with error at most $C_U'(1 + \bar u + \log D)^2$; and the piece on $[a,b]$, which we bound by (C2). Let $D_*$ be the largest distance of the positions of $\pi$ at the cut times from the chord of $\pi$. All positions at the cut times are at most $X + D_*$ in absolute value. Summing the bounds, using $4n\vartheta_1(R) \le 8C_0\zeta^{-1/3}\vartheta_1(R)$, Lemma~\ref{st:15.3}(iv) with $D_*^2 \le 2\mathcal{X}$, and \eqref{eq:15.2}, we obtain, for every path $\pi$,
+\begin{equation}\label{eq:15.14}
+\Phi^\omega_j(\pi) \le K - \delta X^\alpha - \frac12D_*^2 + C_5\bigl[1 + \log(1/\zeta) + \log(2 + X + D_*)\bigr]^2
+\end{equation}
+for a constant $C_5 \ge C_4$ depending only on the constants listed in the statement. Let $\Phi^\omega_j(\pi) \ge -1$. Let $Y \coloneqq \max\{X, D_*\}$ and $A_\zeta \coloneqq 1 + \log(1/\zeta)$, and note that $[A_\zeta + \log(2 + X + D_*)]^2 \le 2A_\zeta^2 + 2\log^2(2 + 2Y)$. Let $s_0$ be such that $2C_5\log^2(2 + 2s) \le \min\{\delta s^\alpha, s^2\}/4$ for $s \ge s_0$. If $Y \ge s_0$, then \eqref{eq:15.14} implies that $\delta Y^\alpha/2 \le K + 1 + 2C_5A_\zeta^2$ if $Y = X$, and $Y^2/4 \le K + 1 + 2C_5A_\zeta^2$ if $Y = D_*$. In all cases, we conclude that $X + D_* \le 2Y \le C_6A_\zeta^{\max\{1, 2/\alpha\}} = R_\zeta$ for a suitable constant $C_6$. Since the chord of $\pi$ takes values between $x$ and $y$, this proves the first two claims.
+
+Now fix $h$, and add to the cut times the times at which $\pi$ attains its maximum and its minimum over $[t_h, t_h + \lambda]$; let $D_h$ be the difference of these two values. The new pieces may be shorter than $1/v$, so we now bound each piece with the kinetic coefficient $1/4$, that is, by $-(\Delta x)^2/(4\Delta t)$ plus an error term, and the error terms are bounded as before with $X + D_*$ replaced by $R_\zeta + D_h$. Let $\mathcal{S}$ be the sum of $(\Delta x)^2/(2\Delta t)$ over all pieces. Then Lemma~\ref{st:15.3}(iv) implies that $\mathcal{S} \ge (y-x)^2/2$, and Lemma~\ref{st:15.3}(v), applied to the pieces inside the block, yields $\mathcal{S} \ge D_h^2/(2\lambda)$. Averaging these two lower bounds, we obtain
+\[
+\sum\frac{(\Delta x)^2}{4\Delta t} = \frac{\mathcal{S}}{2} \ge \frac{(y-x)^2}{8} + \frac{D_h^2}{8\lambda}.
+\]
+Using only $f(x) + g_j(y) \le K + (y-x)^2/2$, which follows from \eqref{eq:15.2}, and $(y-x)^2 \le R_\zeta^2$, we obtain
+\[
+-1 \le K + \frac38R_\zeta^2 - \frac{D_h^2}{8\lambda} + C_5\bigl[1 + \log(1/\zeta) + \log(2 + R_\zeta + D_h)\bigr]^2,
+\]
+after enlarging $C_5$ by an absolute factor if necessary. If $D_h \ge \mathfrak{q}/4$, this contradicts \eqref{eq:15.13} with $R = R_\zeta$ and $D = D_h$. We conclude that $D_h < \mathfrak{q}/4 < \mathfrak{q}/2$. Inserted points of distinct sites of one group are more than $2\mathfrak{q}$ apart, which gives the last claim.
+\end{proof}
+
+\subsection{The comparison}\label{sec:15.7}
+
+In this subsection, we show that every path of small loss in problem $j$ visits inserted points of the sites $0, c_j, m_j, z_j$ and enters and leaves the strip over $I$ near the positions $0$ and $c_j$. For $j \in \{1,2\}$, we define
+\[
+\Phi^*_j \coloneqq Q + 4\bar\beta + w_j + S_j.
+\]
+
+\begin{lemma}\label{st:15.12}
+There exists $\beta_{\min}$, depending only on $(\epsilon, K, \delta, \alpha)$ through $\ell, \bar u, L$ and $\psi$, such that the following holds. Let $\bar\beta \ge \beta_{\min}$, let $\mathfrak{q}$ and $\zeta$ be chosen as in Section~\ref{sec:15.6}, and let
+\[
+v \ge \max\{N_0, 1/\zeta, t_0/\zeta, 2/\ell, T_0/\ell\}.
+\]
+Then on the event $R_0 \cap R_1 \cap R_3$, for every $\omega_I \in E$ and $j \in \{1,2\}$, with $\omega = \Theta \cup \omega_I$:
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{Opt}^\omega_j \ge \Phi^*_j - \delta/10$, and $\Phi^*_j \ge 4\bar\beta - C_Q - K - 1 \ge 2$;
+\item every path $\pi : [0,1] \to \R$ with $\Phi^\omega_j(\pi) > \mathrm{Opt}^\omega_j - \delta/2$ visits inserted points of the sites $(1,0), (2,c_j), (3,m_j)$ and $(4,z_j)$, and satisfies $\pi(a) \in W_1$ and $\pi(b) \in W^{\mathrm{ex}}_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall that $\theta_\psi \le \delta/600$ and $\vartheta \le \delta/160$, and that $\mathfrak{q} \le \min\{\rho_0, \eta e/2, \delta/4\}$. In particular, $5\mathfrak{q}/8 \le \rho_0 \wedge (\delta/2) \wedge 1$.
+
+(i) We construct a path with a large value of $\Phi^\omega_j$. By Lemma~\ref{st:15.7}(b), there exists $x$ with $f(x) + M^{\mathrm{aux}}(0,x;t_1,0) \ge Q - \delta/1000$, and then $|x| \le R_Q$. By Lemma~\ref{st:15.7}(c), there exists $y$ with $g_j(y) + M^{\mathrm{aux}}(t_4 + \lambda, z_j; 1, y) \ge S_j - \delta/1000$, and then $|y - z_j| < \delta/2$, since $-3K - 3 < S_j - 1$. For $\xi \in \{(1,0), (2,c_j), (3,m_j), (4,z_j)\}$, let $\sigma_\xi$ be the path given by Lemma~\ref{st:15.10}(a), and let $p^-_\xi$ and $p^+_\xi$ be its initial and final positions, which are within distance $5\mathfrak{q}/8$ of $\xi$. We connect the following pairs of points, each by a path whose score is within $\delta/1000$ of the corresponding kernel $M^{\mathrm{aux}}$ or $M^{\omega_I}$:
+\begin{gather*}
+(0,x) \text{ and } (t_1, p^-_0); \qquad (t_1 + \lambda, p^+_0) \text{ and } (a,0); \qquad (a,0) \text{ and } (b, c_j); \qquad (b, c_j) \text{ and } (t_2, p^-_{c_j});\\
+(t_2 + \lambda, p^+_{c_j}) \text{ and } (t_3, p^-_{m_j}); \qquad (t_3 + \lambda, p^+_{m_j}) \text{ and } (t_4, p^-_{z_j}); \qquad (t_4 + \lambda, p^+_{z_j}) \text{ and } (1,y).
+\end{gather*}
+Outside the blocks, $\Theta = \Pi^{\mathrm{aux}}$, so these scores are scores in $\omega$. Let $\pi^{\mathrm{low}}$ be the concatenation of these seven paths and the four paths $\sigma_\xi$. By Lemma~\ref{st:15.3}(i), $\Phi^\omega_j(\pi^{\mathrm{low}})$ equals the sum of the scores of all pieces plus $f(x) + g_j(y)$. All positions involved are at most $R_* - 1$ in absolute value, all durations of the auxiliary kernels are at least $\psi/4$, and all shifts of positions are at most $5\mathfrak{q}/8 \le \rho_0$. By the definition of $R_3$ and \eqref{eq:15.8}, each of the six auxiliary kernels with shifted endpoints is at least the corresponding kernel at the exact sites minus $\delta/200$; these kernels at the exact sites are
+\begin{gather*}
+M^{\mathrm{aux}}(0,x;t_1,0), \qquad M^{\mathrm{aux}}(t_1 + \lambda, 0; a, 0), \qquad M^{\mathrm{aux}}(b, c_j; t_2, c_j),\\
+A_{jj}, \qquad D_{jj} \qquad\text{and}\qquad M^{\mathrm{aux}}(t_4 + \lambda, z_j; 1, y).
+\end{gather*}
+The four paths $\sigma_\xi$ have scores at least $\beta_\xi - \vartheta$. Using \eqref{eq:15.9} with $i = l = k = j$ and Lemma~\ref{st:15.7}(d) for $\Psi(0, c_j; 0, c_j)$, we obtain
+\[
+\mathrm{Opt}^\omega_j \ge \Phi^\omega_j(\pi^{\mathrm{low}}) \ge Q + 4\bar\beta + w_j + S_j - \frac{\delta}{100} - 2\theta_\psi - \frac{6\delta}{200} - 4\vartheta - \frac{9\delta}{1000} \ge \Phi^*_j - \frac{\delta}{10}.
+\]
+Further, $\Phi^*_j \ge 4\bar\beta - C_Q - K - \theta_\psi \ge 4\bar\beta - C_Q - K - 1$ by Lemma~\ref{st:15.7}(b),(c),(f) and \eqref{eq:15.1}, and this is at least $2$ if $\beta_{\min} \ge C_Q + K + 3$.
+
+(ii) Let $\Phi^\omega_j(\pi) > \mathrm{Opt}^\omega_j - \delta/2$. Then (i) implies that $\Phi^\omega_j(\pi) > \Phi^*_j - 0.6\,\delta \ge 1$. By Lemma~\ref{st:15.11}, $\pi$ has diameter less than $\mathfrak{q}/2$ on each block and visits inserted points of at most one site of each group. Let $V$ be the set of groups $h$ such that $\pi$ visits an inserted point in the block of group $h$, and for $h \in V$ let $\xi_h$ be the corresponding site. By Lemma~\ref{st:15.10}(b), for $h \in V$ we have $|\pi(t) - \xi_h| \le 5\mathfrak{q}/8$ for $t \in [t_h, t_h + \lambda]$, and the score of $\pi$ on $[t_h, t_h + \lambda]$ is at most $\beta_{\xi_h} + \vartheta$. On every other piece, $\pi$ visits no inserted point, so by Lemma~\ref{st:15.10}(c) its score is at most its score in $\Pi^{\mathrm{aux}} \cup \omega_I$, and hence at most the kernel $M^{\mathrm{aux},I}$, or $M^{\mathrm{aux}}$, or $M^{\omega_I}$, between its endpoints. We distinguish three cases.
+
+\emph{Case $V = \{1,2,3,4\}$.} Let the sites be $0, c_i, m_l, z_k$. Cutting at the ends of the blocks and at $a, b$, we have
+\begin{multline*}
+\Phi^\omega_j(\pi) \le Q(\pi(t_1)) + \Psi(\pi(a), \pi(b); \pi(t_1 + \lambda), \pi(t_2)) + M^{\mathrm{aux}}(t_2 + \lambda, \pi(t_2 + \lambda); t_3, \pi(t_3))\\
++ M^{\mathrm{aux}}(t_3 + \lambda, \pi(t_3 + \lambda); t_4, \pi(t_4)) + F_j(\pi(t_4 + \lambda)) + \sum_\xi\beta_\xi + 4\vartheta,
+\end{multline*}
+where the sum is over the four sites $(1,0), (2,c_i), (3,m_l)$ and $(4,z_k)$. Since $|\pi(t_1)| \le 5\mathfrak{q}/8 \le \rho_0$, Lemma~\ref{st:15.7}(b) implies that $Q(\pi(t_1)) \le Q + \delta/200$. On $R_3$, the two middle kernels are at most $A_{il} + \delta/200$ and $D_{lk} + \delta/200$. By \eqref{eq:15.9}, we obtain
+\[
+\Phi^\omega_j(\pi) \le Q + 4\bar\beta + w_k - 2\cdot\1_{i\ne l} - 2\cdot\1_{l\ne k} + 3\delta/200 + 4\vartheta + \Psi + F_j(\pi(t_4 + \lambda)),
+\]
+where $\Psi = \Psi(\pi(a), \pi(b); \pi(t_1 + \lambda), \pi(t_2))$. We have $|\pi(t_1 + \lambda)| \le 5\mathfrak{q}/8 \le 1$ and $|\pi(t_2) - c_i| \le 5\mathfrak{q}/8$, so $|\pi(t_2)| \le 2$, and $5\mathfrak{q}/8 < \eta e/2$. If $(\pi(a), \pi(b)) \notin W_1 \times W^{\mathrm{ex}}_i$, then $|\pi(a) - \pi(t_1 + \lambda)| \ge \eta e - 5\mathfrak{q}/8 \ge \eta e/2$ or $|\pi(b) - \pi(t_2)| \ge \eta e/2$. Then Lemma~\ref{st:15.7}(d) implies that $\Psi \le \delta/100 + 2\theta_\psi$ in all cases, and $\Psi \le -20$ if $(\pi(a), \pi(b)) \notin W_1 \times W^{\mathrm{ex}}_i$.
+\begin{itemize}
+\item If $k \ne j$, then Lemma~\ref{st:15.7}(c) and $S_j \ge -\theta_\psi$ give $F_j(\pi(t_4 + \lambda)) \le w_j - w_k - \delta + \theta_\psi \le S_j + w_j - w_k - \delta + 2\theta_\psi$. Inserting this and $\Psi \le \delta/100 + 2\theta_\psi$ into the bound for $\Phi^\omega_j(\pi)$, we obtain $\Phi^\omega_j(\pi) \le \Phi^*_j - \delta + \delta/100 + 4\theta_\psi + 3\delta/200 + 4\vartheta \le \Phi^*_j - 0.9\,\delta$, a contradiction.
+\item If $k = j$, then $F_j(\pi(t_4 + \lambda)) \le S_j + \delta/200$ by Lemma~\ref{st:15.7}(c), so $\Phi^\omega_j(\pi) \le \Phi^*_j - 2(\1_{i\ne l} + \1_{l\ne j}) + \Psi + 4\delta/200 + 4\vartheta$. If $(i,l) \ne (j,j)$, this is at most $\Phi^*_j - 2 + 0.07\,\delta < \Phi^*_j - 0.6\,\delta$, since $\delta \le 1$, a contradiction. If $i = l = j$ and $(\pi(a), \pi(b)) \notin W_1 \times W^{\mathrm{ex}}_j$, it is at most $\Phi^*_j - 20 + 0.05$, a contradiction.
+\end{itemize}
+We conclude that $i = l = k = j$ and $(\pi(a), \pi(b)) \in W_1 \times W^{\mathrm{ex}}_j$.
+
+\emph{Case $\emptyset \ne V \ne \{1,2,3,4\}$.} Let $o_1 < \dots < o_{r'}$ with $r' \le 3$ be the elements of $V$, and cut $\pi$ at the times $t_h$ and $t_h + \lambda$ for $h \in V$. All positions at these cut times are at most $K + L + 1$ in absolute value, and all cut times lie in $\mathbb{T}_0$. Let $x \coloneqq \pi(0)$ and $p \coloneqq \pi(t_{o_1})$. By Lemma~\ref{st:15.7}(e) and $f(x) \le K + (x - z_1)^2/2$, and since $t_{o_1} \le 1 - \psi$, the first piece contributes at most
+\[
+f(x) + M^{\mathrm{aux},I}(0,x;t_{o_1},p) \le K + \frac12(x - z_1)^2 - \frac{(x-p)^2}{2(1-\psi)} + C_2\bigl(1 + \log(2 + |x| + |p|)\bigr)^2.
+\]
+The coefficient of $x^2$ on the right-hand side is $-\psi/(2(1-\psi)) < 0$, so the right-hand side is bounded above, uniformly in $x$ and $|p| \le K + L + 1$, by a constant depending on $(K, L, \psi, C_2)$. In the same way, using $g_j(y) \le K + (y - x_*)^2/2$ and $1 - t_{o_{r'}} - \lambda \le 1 - t_1 = 1/2 + \psi \le 1 - \psi$, the last piece is bounded above. Each of the at most two middle pieces is at most $C_2(1 + \log(4 + 2K + 2L))^2$ by Lemma~\ref{st:15.7}(e). The score of $\pi$ on each of the at most three blocks of the groups in $V$ is at most $h_2 + \vartheta$. Summing these bounds, we obtain $\Phi^\omega_j(\pi) \le 3(h_2 + \vartheta) + C_1 = 3\bar\beta + 3C_\beta + 3\vartheta + C_1$ with a constant $C_1 = C_1(K, L, \psi, \bar u, \ell, \epsilon)$ which does not depend on $\bar\beta$. Since $\Phi^\omega_j(\pi) > \Phi^*_j - 0.6\,\delta \ge 4\bar\beta - C_Q - K - 2$, this is impossible if $\beta_{\min} > 3C_\beta + C_1 + C_Q + K + 3$.
+
+\emph{Case $V = \emptyset$.} By Lemma~\ref{st:15.10}(c), Lemma~\ref{st:15.7}(e) with $(s,t) = (0,1)$ and \eqref{eq:15.2}, we find
+\[
+\Phi^\omega_j(\pi) \le K - \delta(|x| + |y|)^\alpha + C_2\bigl(1 + \log(2 + |x| + |y|)\bigr)^2 \le C_Z,
+\]
+where $x = \pi(0)$ and $y = \pi(1)$ and $C_Z \coloneqq \sup_{r\ge0}\{K - \delta r^\alpha + C_2(1 + \log(2 + r))^2\} < \infty$. This is impossible if $4\beta_{\min} > C_Z + C_Q + K + 2$.
+
+We conclude that $\beta_{\min} = C_\beta + 3C_\beta + C_1 + C_Q + C_Z + K + 4$ has all the required properties. It depends on $\psi$ through $C_1$, which is consistent with the order of the constants, since $\bar\beta$ is chosen after $\psi$.
+\end{proof}
+
+\subsection{Exact equality of the deletion losses and the proof of the lemma}\label{sec:15.8}
+
+We now fix the remaining constants. Let $p \coloneqq n^{-7}p_0^{7n}/2$ and
+\[
+v_0 \coloneqq \max\{2/\ell,\ T_0/\ell,\ t_0/\zeta,\ 1/\zeta,\ N_0,\ (4/\delta)^3 + 1\}.
+\]
+Let $\mathcal{N}_O$ be the set of configurations $\omega_O$ contained in $O$ which have no point with time in $\mathbb{T}_1 \cup \{0\}$ and such that, for all consecutive elements $s < t$ of $\mathbb{T}_1 \cup \{0,1\}$ with $[s,t) \cap I = \emptyset$, the function $(x,y) \mapsto M^{\omega_O}(s,x;t,y)$ is finite and continuous and $M^{\omega_O}(s,x;t,y)$ is attained for all $x, y \in \R$.
+
+\begin{lemma}\label{st:15.13}
+Let $v \ge v_0$, and assume that the outcome lies in $R_0 \cap R_1 \cap R_3$ and that $\Theta \in \mathcal{N}_O$. Then for every $\omega_I \in E$, the configuration $\omega = \Theta \cup \omega_I$ has properties \textup{(a)} to \textup{(c)} of Lemma~\ref{st:15.2}.
+\end{lemma}
+
+\begin{proof}
+Fix $\omega_I \in E$. Since $v \ge v_0$, we have $v^{-1/3} < \delta/4$, and the assumptions of Lemma~\ref{st:15.12} on $v$ hold.
+
+(a) Let $0 = s_0 < s_1 < \dots < s_m = 1$ be the elements of $\mathbb{T}_1 \cup \{0,1\}$; this set contains $a, b$ and $\mathbb{T}_0$. The right-hand side of \eqref{eq:15.14} is bounded above uniformly in $X$ and $D_*$, so $\mathrm{Opt}^\omega_j < \infty$. Further, Lemma~\ref{st:15.12}(i) implies that $\mathrm{Opt}^\omega_j \ge \Phi^*_j - \delta/10 \ge 1$, and by Lemma~\ref{st:15.11}, every path $\pi$ with $\Phi^\omega_j(\pi) \ge \mathrm{Opt}^\omega_j - 1 \ge 0$ satisfies $|\pi(s_i)| \le R_\zeta$ for all $i$. For $\mathbf{y} = (y_0, \dots, y_m) \in \R^{m+1}$, let
+\[
+\Lambda(\mathbf{y}) \coloneqq f(y_0) + \sum_{i=1}^m M^\omega(s_{i-1}, y_{i-1}; s_i, y_i) + g_j(y_m).
+\]
+Each kernel $M^\omega(s_{i-1}, \cdot\,; s_i, \cdot)$ is finite and continuous: for strips contained in $O$ this follows from $\Theta \in \mathcal{N}_O$, and for the strip over $I$ from (C4). By Lemma~\ref{st:15.3}(i), we have $\Phi^\omega_j(\pi) \le \Lambda(\pi(s_0), \dots, \pi(s_m))$ for every path $\pi$. Conversely, for every $\mathbf{y}$ and $\theta' > 0$, concatenating paths whose scores are within $\theta'/m$ of the kernels $M^\omega(s_{i-1}, y_{i-1}; s_i, y_i)$ gives a path $\pi$ with $\pi(s_i) = y_i$ for all $i$ and $\Phi^\omega_j(\pi) \ge \Lambda(\mathbf{y}) - \theta'$. We conclude that $\mathrm{Opt}^\omega_j = \sup_{\mathbf{y}}\Lambda(\mathbf{y})$, and every $\mathbf{y}$ with $\Lambda(\mathbf{y}) > \mathrm{Opt}^\omega_j - 1/2$ lies in the cube $[-R_\zeta, R_\zeta]^{m+1}$, since the corresponding path with $\theta' = 1/2$ has $\Phi^\omega_j(\pi) > \mathrm{Opt}^\omega_j - 1$. In particular, $\mathrm{Opt}^\omega_j$ is the supremum of $\Lambda$ over this cube. Since $f$ and $g_j$ are upper semicontinuous and the kernels are continuous, $\Lambda$ attains its supremum over the compact cube at some $\mathbf{y}^*$. The kernels $M^\omega(s_{i-1}, y^*_{i-1}; s_i, y^*_i)$ are attained, by $\Theta \in \mathcal{N}_O$ and (C4), and concatenating geodesics between the points $(s_i, y^*_i)$ gives a path $\pi^*$ with $\Phi^\omega_j(\pi^*) = \Lambda(\mathbf{y}^*) = \mathrm{Opt}^\omega_j$.
+
+By Lemma~\ref{st:15.12}(ii), every path $\pi$ with $\Phi^\omega_j(\pi) > \mathrm{Opt}^\omega_j - \delta/2$ satisfies $\pi(a) \in W_1$ and $\pi(b) \in W^{\mathrm{ex}}_j$; in particular, every optimizer of problem $j$ does.
+
+(b) Let $\pi_1, \pi_2$ be optimizers of problems $1, 2$, and let $\sigma_j \coloneqq \pi_j|_{[a,b]}$. Since $\omega$ coincides with $\omega_I$ in $I \times \R$, Lemma~\ref{st:15.3}(ii) implies that $\sigma_j$ is a geodesic of $\omega_I$ from $(a, \pi_j(a))$ to $(b, \pi_j(b))$, and $\pi_j(a) \in W_1$ and $\pi_j(b) \in W^{\mathrm{ex}}_j$ by Lemma~\ref{st:15.12}(ii). By (C1), the last common point of $\sigma_1$ and $\sigma_2$ is $\bar p = \bar p(\omega_I)$, whose time lies in $(a,b)$.
+
+We claim that $\pi_1(t) \ne \pi_2(t)$ for all $t \in [b,1]$. For $t = b$, this holds since $W^{\mathrm{ex}}_1 \cap W^{\mathrm{ex}}_2 = \emptyset$. Suppose that $\pi_1(t) = \pi_2(t)$ for some $t \in (b,1]$. Let $\pi'$ be the path which equals $\pi_2$ on $[0,t]$ and $\pi_1$ on $[t,1]$, and let $\pi''$ be the path which equals $\pi_1$ on $[0,t]$ and $\pi_2$ on $[t,1]$; for $t = 1$, we have $\pi' = \pi_2$ and $\pi'' = \pi_1$. By Lemma~\ref{st:15.3}(i), where the half-open convention assigns each point to exactly one of the two sides of the cut, we have
+\[
+\Phi^\omega_1(\pi') + \Phi^\omega_2(\pi'') = \Phi^\omega_1(\pi_1) + \Phi^\omega_2(\pi_2) = \mathrm{Opt}^\omega_1 + \mathrm{Opt}^\omega_2.
+\]
+Since $\Phi^\omega_1(\pi') \le \mathrm{Opt}^\omega_1$ and $\Phi^\omega_2(\pi'') \le \mathrm{Opt}^\omega_2$, both inequalities are equalities, and $\pi'$ is an optimizer of problem $1$. But $\pi'(b) = \pi_2(b) \in W^{\mathrm{ex}}_2$, which is disjoint from $W^{\mathrm{ex}}_1$; this contradicts Lemma~\ref{st:15.12}(ii). This proves the claim. We note that no uniqueness of optimizers was used, and that the common point $(t, \pi_1(t))$ need not be a point of $\omega$.
+
+By the claim, $\pi_1$ and $\pi_2$ visit no common point of $\omega$ with time in $[b,1)$. Their common points with time in $[a,b)$ are the common points of $\sigma_1$ and $\sigma_2$, and the last of them is $\bar p$. Since the range of a path is bounded and $\omega$ is locally finite, a path visits finitely many points of $\omega$. We conclude that the set of points visited by both $\pi_1$ and $\pi_2$ is finite and nonempty, and that its last element is $\bar p$. By (C1), the geodesics of $\omega_I$ from $(a,0)$ to $(b,c_1)$ and from $(a,0)$ to $(b,c_2)$ are unique, and $\bar p$ is their last common point. This proves (b).
+
+(c) Since $t_{\bar p} \in (a,b)$ and $\pi_j = \sigma_j$ on $[a,b]$, the physical outgoing velocity of $\pi_j$ at $\bar p$ equals that of $\sigma_j$, which is $v^+_j$ by (C1). Let $\omega^- \coloneqq \omega \setminus \{\bar p\}$ and $\omega_I^- \coloneqq \omega_I \setminus \{\bar p\}$. Since $\bar p \in I \times \R$, a path visits the same points of $\omega$ and of $\omega^-$ with times outside $[a,b)$. For every path $\sigma'$ from $(a, \pi_j(a))$ to $(b, \pi_j(b))$, replacing $\sigma_j$ by $\sigma'$ in $\pi_j$ gives a path whose value of $\Phi^{\omega^-}_j$ is $\mathrm{Opt}^\omega_j - M^{\omega_I}(a, \pi_j(a); b, \pi_j(b)) + \mathcal{S}^{\omega_I^-}(\sigma')$. Taking the supremum over $\sigma'$ and using (C1) with $(u_j, w_j) = (\pi_j(a), \pi_j(b))$, we obtain
+\[
+\mathrm{Opt}^{\omega^-}_j \ge \mathrm{Opt}^\omega_j - \bigl(M^{\omega_I} - M^{\omega_I^-}\bigr)(a, \pi_j(a); b, \pi_j(b)) = \mathrm{Opt}^\omega_j - v^{-1/3}\Delta_j.
+\]
+Conversely, let $0 < \epsilon' < \delta/4$, and let $\pi'$ be a path with $\Phi^{\omega^-}_j(\pi') \ge \mathrm{Opt}^{\omega^-}_j - \epsilon'$. Then Lemma~\ref{st:15.3}(iii) implies that
+\[
+\Phi^\omega_j(\pi') \ge \Phi^{\omega^-}_j(\pi') \ge \mathrm{Opt}^\omega_j - v^{-1/3} - \epsilon' > \mathrm{Opt}^\omega_j - \delta/2,
+\]
+so Lemma~\ref{st:15.12}(ii), applied in the configuration $\omega$, implies that $\pi'(a) \in W_1$ and $\pi'(b) \in W^{\mathrm{ex}}_j$. We replace $\pi'|_{[a,b]}$ by a geodesic of $\omega_I$ from $(a, \pi'(a))$ to $(b, \pi'(b))$, which exists by (C4), and we let $\pi''$ be the resulting path. Since the parts of $\pi'$ outside $[a,b]$ have equal scores in $\omega$ and in $\omega^-$, we have
+\[
+\mathrm{Opt}^\omega_j \ge \Phi^\omega_j(\pi'') = \Phi^{\omega^-}_j(\pi') - \mathcal{S}^{\omega_I^-}(\pi'|_{[a,b]}) + M^{\omega_I}(a, \pi'(a); b, \pi'(b)) \ge \mathrm{Opt}^{\omega^-}_j - \epsilon' + v^{-1/3}\Delta_j.
+\]
+In the last inequality, we used $\mathcal{S}^{\omega_I^-}(\pi'|_{[a,b]}) \le M^{\omega_I^-}(a, \pi'(a); b, \pi'(b))$ and (C1) for the endpoints $(\pi'(a), \pi'(b)) \in W_1 \times W^{\mathrm{ex}}_j$. Letting $\epsilon' \downarrow 0$ and combining with the previous bound, we find that $\Delta^{\mathrm{full}}_j = v^{1/3}(\mathrm{Opt}^\omega_j - \mathrm{Opt}^{\omega^-}_j) = \Delta_j$ exactly. Using (C1), we obtain
+\[
+(v^+_2 - v^+_1)\min\{\Delta^{\mathrm{full}}_1, \Delta^{\mathrm{full}}_2\} = (v^+_2 - v^+_1)\min\{\Delta_1, \Delta_2\} = C_{\ell v}(\omega_I),
+\]
+which is (c).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:15.2}]
+We choose the constants in the order listed at the beginning of Section~\ref{sec:15.3}: $\eta, T_0, \bar u_I, C_\epsilon$ and $\ell$ as in \eqref{eq:15.7}, which fixes $k_0$ and $e$, and $E$ by Lemma~\ref{st:15.6}; $\bar u$; $L$ and $\psi$ by Lemma~\ref{st:15.7}; $\bar\beta \ge \beta_{\min}$ by Lemma~\ref{st:15.12}, hence $h_1$ and $h_2$; $R_*, \rho_0$ and $N_0$; $\mathfrak{q}$ as in Section~\ref{sec:15.6}; $p_0, c_q, C_B, C_{1,1}$ and $t_0$; $C_0$ and $C_\sharp$; then $\zeta \in (0, \exp(-6)]$ satisfying the finitely many requirements stated in Section~\ref{sec:15.6}, namely $\lambda \le \min\{\psi/2, \exp(-6)\}$ and $C_{1,1}C_B\zeta^{2/3} \le \mathfrak{q}/8$ and $\bar u_\zeta \ge 1$, the bound \eqref{eq:15.10}, $\vartheta \le \delta/160$ and $R_\zeta \ge R_\natural$ and $\lambda \le 1/(32C_5)$, and \eqref{eq:15.12}, which fixes $n$ and $\lambda$; and finally $p$ and $v_0$ as defined at the beginning of this subsection. All of these depend only on $(\epsilon, K, \delta, \alpha)$; in particular, $p$ and $v_0$ do not depend on $v$ or on the exterior data, and $E$ does not depend on the exterior data. Let $v \ge v_0$, and fix exterior data with constants $(K, \delta, \alpha)$.
+
+By Lemma~\ref{st:15.5}, applied with $\mathbb{T} = \mathbb{T}_1 \cup \{0,1\}$, and by Fubini's theorem, $\mathcal{N}_O$ contains a measurable set $\mathcal{N}_O'$ of full $\mu_O$-measure, and Lemma~\ref{st:15.8}(ii) implies that $\P'(\Theta \notin \mathcal{N}_O') = 0$. Let $G_0 \coloneqq R_0 \cap R_1 \cap R_3 \cap \{\Theta \in \mathcal{N}_O'\}$. Then
+\[
+\P'(G_0) \ge 1 - \frac1{50} - \frac1{100} - \frac1{50} \ge \frac12.
+\]
+Let $\mathfrak{G}$ be the set of configurations $\omega_O$ contained in $O$ such that $\omega_O \cup \omega_I$ has properties (a) to (c) of Lemma~\ref{st:15.2} for every $\omega_I \in E$. By Lemma~\ref{st:15.13}, the configuration $\Theta$ lies in $\mathfrak{G}$ on the event $G_0$. We apply Lemma~\ref{st:15.4}(iii) with $X$ the standard Borel space of the values of $(\Pi^{\mathrm{aux}}, (P_{\xi,r}))$, with $P$ their joint law, with $Z$ the measurable map $(\Pi^{\mathrm{aux}}, (P_{\xi,r})) \mapsto \Theta$ of Lemma~\ref{st:15.8}(i), and with $A$ the set corresponding to $G_0$. This gives a measurable set $G \subset \mathfrak{G}$ with $\P'(\Theta \in G) \ge \P'(G_0) \ge 1/2$. By Lemma~\ref{st:15.8}(ii), we have
+\[
+\mu_O(G) \ge n^{-7}p_0^{7n}\,\P'(\Theta \in G) \ge \frac12n^{-7}p_0^{7n} = p.
+\]
+Together with $\mu_I(E) \ge 1 - \epsilon$ (Lemma~\ref{st:15.6}), this proves the main assertion. If $\mathrm{Concl}$ is measurable, then for $\omega_O \in G$ the section $\{\omega_I : (\omega_O, \omega_I) \in \mathrm{Concl}\}$ contains $E$, so its $\mu_I$-measure is at least $1 - \epsilon$.
+\end{proof}

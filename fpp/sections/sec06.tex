@@ -1,0 +1,276 @@
+\section{Straightness and directional limits of passage time differences}\label{sec:6}
+
+We use the regularity of the time constant proved in Theorem~\ref{st:5.1} to construct geodesics from a prescribed site to infinity. At this point we do not know that the limit shape is strictly convex. In particular, several directions could have the same supporting line. We estimate the variation of the normal to this line along the geodesic. In Section~\ref{sec:6.1} we use this estimate to construct stationary differences. In Section~\ref{sec:6.3} we approximate them by minimizing over paths from a distant row.
+
+We retain the hypotheses of Proposition~\ref{st:4.1} except in Proposition~\ref{st:6.2}, where we give the hypotheses separately. We use $\omega$ for the H\"older exponent in Theorem~\ref{st:5.1}.
+
+\begin{definition}
+For $z\ne0$, let $g(z)\coloneqq\nabla\mu(z)$, using the norm for the law under consideration. We orient a geodesic by specifying an order on its two endpoints. For a subpath from $x$ to $y$ in this order, we call the vector $y-x$ its \emph{chord}. We call a one-sided infinite path a \emph{ray} if each finite subpath minimizes the cost between its endpoints. In the \emph{ordered model} we assign independent costs to all oriented arcs, including the two arcs associated with each undirected edge. We use the same marginal distribution as in the undirected model.
+\end{definition}
+
+\begin{proposition}\label{st:6.1}
+Fix a vertex $p$, $\varepsilon>0$ and $R\ge1$. Except on a set of probability at most $C_\varepsilon\exp(-c_\varepsilon R)$, the following comparison holds on every oriented geodesic through $p$. If a subpath containing $p$ has chord $z$ with $|z|\ge R$, and the whole path has chord $w$, then
+\[
+|g(z)-g(w)|\le\varepsilon.
+\]
+The estimate also holds on rays whose chords from the initial site have a limiting gradient, with $g(w)$ replaced by this limit. The constants can be taken uniformly over all sufficiently high caps, including infinity. The same conclusions hold in the ordered model.
+\end{proposition}
+
+\begin{proof}
+By homogeneity, $g$ is uniformly $\omega$-H\"older on $1/2\le|z|\le2$. We first show that for all unit vectors $u,v$,
+\begin{equation}\label{eq:6.1}
+|g(u)-g(v)|\le C\bigl(\mu(u)-g(v)\cdot u\bigr)^{\omega/(1+\omega)}.
+\end{equation}
+Let $D(x)\coloneqq\mu(x)-g(v)\cdot x$ and $a\coloneqq|\nabla D(u)|$. By convexity, $D$ is nonnegative. If $a>0$, we integrate the gradient of $D$ along the segment from $u$ to $u-s\nabla D(u)/a$ for $0<s\le1/2$. We obtain
+\[
+0\le D(u)-sa+Cs^{1+\omega}.
+\]
+Since $a$ is uniformly bounded, we may take $s=ca^{1/\omega}$ with $c$ sufficiently small. This proves \eqref{eq:6.1}.
+
+We next relate the two models in a finite deterministic subgraph. We use Dijkstra's algorithm \cite{Dij59}, starting from a fixed vertex with price zero. At each step we finalize the smallest tentative price. For each neighbor whose price is still tentative, we offer the sum of the finalized price and the cost of the step to that neighbor. We keep the least price offered to each vertex. Positivity of the costs implies that every finalized price is minimal, as we see by considering the first vertex of any competing path whose price has yet to be finalized.
+
+Every cost read in this procedure is independent of the preceding observations. Indeed, we first read the cost of an undirected edge when we finalize the price at its first endpoint, and in the ordered model we never need the reverse arc. By induction, the two vectors of distances from the prescribed source have the same law. Taking increasing subgraphs, we obtain the same conclusion in the plane. When using the assertion for different sources, we take a union bound over them.
+
+\subsubsection*{Lower deviations}
+For each fixed $C_2$, sufficiently small $u>0$, $r\ge1$ and $|z|\le C_2r$,
+\begin{equation}\label{eq:6.2}
+\Pb\{T(0,z)<\mu(z)-ur\}\le C\exp(-cu^3r).
+\end{equation}
+We first truncate the current cost at $D\coloneqq C_1\log(2/u)$. Let $\tilde\mu$ denote the norm for this deterministic truncation. For $M\ge D$ the truncated cost has the law of $W\wedge D$, and for $M\le D-1$ the law is unchanged. When $D-1<M<D$, the coupling \eqref{eq:2.1} satisfies
+\[
+W\wedge(D-1)\le W^{[M]}\wedge D\le W^{[M]}.
+\]
+By monotonicity of the time constant and Corollary~\ref{st:2.3}, in all three cases we have $|\tilde\mu(z)-\mu(z)|\le C|z|e^{-cD}$. Taking $C_1$ sufficiently large makes the right side at most $ur/2$ for $|z|\le C_2r$. We minimize the truncated costs over simple paths with at most $C_3r$ edges. Here $C_3$ is large enough to include a coordinate path. The mean of the minimum is bounded below by $\tilde\mu(z)$. Applying the entropy estimate in the proof of Lemma~\ref{st:2.1} with upper bound $D$ and deviation $ur/2$, we obtain an exceptional probability of at most $Ce^{-cu^2r/D^2}$. Any longer path below the threshold in \eqref{eq:6.2} has cost at most $Cr$. For $C_3$ sufficiently large, the probability of such a path is at most $Ce^{-cr}$ by \eqref{eq:2.2}. The original costs dominate the truncated costs, and $uD^2$ is bounded. This proves \eqref{eq:6.2}.
+
+\subsubsection*{Circuits and connections}
+Fix a site $x$ and an integer $s\ge1$. We center all squares in this argument at $x$, taking radii in the maximum norm. We claim that for suitable $K,c>0$, with probability at least $1-Ce^{-cs}$ there exists a simple circuit enclosing the square of radius $s$, inside the square of radius $3s$, with cost at most $Ks$ in either orientation. To prove this, we call a unit face bad if any of its edges, in either orientation in the ordered model, has cost greater than $T_0$. We tile the closed square of radius $2s$ by faces. We then adjoin exterior bad faces along common edges in a fixed order until none are available. If $s$ faces can be adjoined, these first $s$ faces together with the original inner boundary layer form a connected set of at most $17s$ faces rooted at a given corner face. Traversing a spanning tree twice bounds the number of such sets by $C^{17s}$. The choice of the adjoined subset costs at most $2^{17s}$.
+
+At least half of the $s$ adjoined faces have one checkerboard color and use disjoint edges. The probability that all $s$ are bad is therefore bounded by $(8\Pb(W+1>T_0))^{s/2}$. We take $T_0$ large enough that the product of the three bounds decays exponentially in $s$. On success the oriented outer and inner boundaries together have at most $20s$ edges, each adjacent on its exterior side to a good face. We split the boundaries at repeated vertices into simple circuits. Their total winding at a point near $x$ off all lattice lines is one, by summing the counterclockwise face boundaries. Indeed the point lies in the interior of exactly one face, and all edges internal to the union cancel. Some circuit therefore surrounds that point and hence the whole inner square, since all boundary edges lie outside it.
+
+Fix $0<c_1<1$. For $c_1r\le|x-y|\le6r$ let $s\coloneqq\lceil ur\rceil$. If $u$ is small and $u^6r$ sufficiently large, with probability at least $1-Ce^{-cu^5r}$ there exists a walk of cost at most $\mu(y-x)+Cs$ from within $s/2$ of $x$ to within $s/2$ of $y$. Here the two nearby vertices can be chosen by the walk. For the proof, we let $b_0\coloneqq\lceil C_7u^{-4}\rceil$, divide the straight segment in $q\coloneqq\lceil|y-x|/b_0\rceil$ equal pieces and round the intermediate points to the lattice. The projection of each step on the segment direction lies between $b_0/3$ and $2b_0$, by increasing the lower threshold on $u^6r$. For each step we take a minimum confined to a ball of radius $C_4b_0$ about its start with $C_4$ large.
+
+Let $Z$ denote one such minimum and let $a$ denote the corresponding displacement. Two edge-disjoint coordinate trials of length $O(b_0)$ are available, using a neighboring parallel segment for the second trial in an axial direction. For their costs $X,Y$ we have $\E Z^2\le\E(XY)\le Cb_0^2$. We claim that
+\[
+\E Z\le\mu(a)+C\sqrt{b_0}\log^4(2+b_0).
+\]
+By the prescribed-source comparison it suffices to use the undirected graph. At cap $L\coloneqq\min(M,\log^2(2+b_0))$ this is the unrestricted mean bound by Lemma~\ref{st:2.1} and Corollary~\ref{st:2.3}. Its geodesic stays in a smaller concentric ball with failure $O(b_0^{-10})$ by the trial bound and \eqref{eq:2.2}.
+
+If $L<M$, we impose the perimeter tests of Lemma~\ref{st:2.2} in that ball with base radius $R'\coloneqq\lceil C_{10}\log(2+b_0)\rceil$ and also at $4R'$, at the same failure cost. All edges with changed cost on the path are within $2R'+2$ of an endpoint. We retain the path from its last contact with the larger starting perimeter before the first contact with the larger ending perimeter, through that first ending contact. All costs on the retained segment are unchanged. We join each endpoint to this segment by a fixed outward radius up to the selected perimeter and then a perimeter arc. This costs $O(\log(2+b_0))$ in expectation on success, using the sum of the envelope costs over the \emph{whole} deterministic radius and the perimeter bound. On failure we apply Cauchy--Schwarz to $Z$ with the second-moment estimate just proved. This proves the mean bound.
+
+Only a bounded number of neighboring steps can use overlapping balls, giving variance at most $Crb_0$ for the sum. The sum of their norms is at most $\mu(y-x)+Cq$, by Lipschitz continuity and rounding. We take $C_7$ large enough that $\log^4(2+b_0)/\sqrt{b_0}\le u$. The total mean excess is then $O(ur)$ and by Chebyshev's inequality, the probability that the cost exceeds the mean by $ur$ is at most $Cb_0/(u^2r)$. We can make this bound at most $1/2$ by imposing a lower bound on $u^6r$. We translate the entire construction in a coordinate direction making angle at least $\pi/4$ with the unoriented segment, at spacing $\lceil10C_4b_0\rceil$ and distances at most $s/2$. The resulting chains use disjoint sets of costs. There are at least $cs/b_0\ge cu^5r$ such choices, which proves the desired bound.
+
+\subsubsection*{From local connections to all subpaths}
+Let $c_\mu>0$ be a common lower bound for the norms of unit vectors. We take $\gamma>0$ so that $10\gamma<1/4$ and $2K\gamma<c_\mu/8$, and define $c_1\coloneqq\gamma/4$. For $j\ge0$ let
+\[
+r_j\coloneqq2^jR,\qquad u_j\coloneqq u_0\,2^{-j/10}\qquad\text{and}\qquad s_j\coloneqq\lceil u_jr_j\rceil.
+\]
+We choose $u_0$ sufficiently small, and first consider $R$ sufficiently large depending on $u_0$. At each scale $r=r_j$, in the box of radius $C_5r$ about $p$, we require all pair distances to exceed their norms minus $s_j$, the circuits at radii $s_j$ and $\lceil\gamma r\rceil$ at every vertex, and the walk estimate at every pair with separation between $c_1r$ and $6r$. Here $C_5$ may be any sufficiently large fixed multiple of $1/\gamma$. The probability that any of these requirements fails is at most
+\[
+C\sum_{j\ge0}r_j^4e^{-cu_j^5r_j}\le C'e^{-c'R},
+\]
+since $u_j^6r_j$ increases and $u_j^5r_j=u_0^52^{j/2}R$.
+
+We consider a geodesic segment through $p$ of Euclidean diameter $D\ge R$ and take $r\le D<2r$ on this sequence. We claim that its endpoints are at distance at least $c_1D$. Otherwise both endpoints lie inside the $\lceil\gamma r\rceil$ circuit about the first, whereas a point at distance at least $D/2$ from the first lies outside. The portion between the circuit contacts on either side of this point has cost at least
+\[
+2c_\mu\bigl(D/2-3\sqrt2\,\lceil\gamma r\rceil\bigr)-2s_j>K\lceil\gamma r\rceil.
+\]
+This contradicts optimality by replacement with a circuit arc.
+
+Starting at the subpath in the statement, we enlarge along the original path one edge at a time until the diameter reaches $2D$ or the full path has been obtained. The new diameter is in $[D,2D+1]$. Its endpoints $x,y$ have separation in $[c_1r,6r]$ and the enlarged path lies in our box. The two small circuits about $x,y$ are disjoint. We restrict the enlarged segment to its portion between the first hit of the first circuit and the last hit of the second. The walk from the connection estimate starts inside the first circuit and ends inside the second. We follow an arc from the first trimming site to its first crossing of the first circuit, then the walk to its last crossing of the second circuit, and an arc to the second trimming site. This gives a trial of cost at most $\mu(y-x)+Cs_j$. The discarded end portions are within $Cs_j$ of the corresponding endpoints. Neither can contain the whole old subpath by its diameter. We now restrict the old subpath in path order to the trimmed segment, changing its chord $z$ by $O(s_j)$. Let $h\coloneqq g(y-x)$. We split the trimmed segment at the two clipped sites. Each piece of displacement $v$ costs at least $h\cdot v+(\mu(v)-h\cdot v)-s_j$. The bracketed terms are nonnegative and their sum is $O(s_j)$ by the upper trial and the endpoint shifts. Lipschitz continuity then gives $\mu(z)-h\cdot z\le Cs_j$. Since $|z|\ge c_1r$, inequality \eqref{eq:6.1} bounds the gradient change by $Cu_j^{\omega/(1+\omega)}$.
+
+Every nonfinal enlargement advances at least one dyadic scale. The geometric sum of these changes is at most $\varepsilon/2$ upon reducing $u_0$. This proves the finite assertion, increasing the constant for bounded $R$. We apply the same event to arbitrarily long prefixes of any ray in the statement and take their gradient limit.
+\end{proof}
+
+\subsection{Directional limits before strict convexity}\label{sec:6.1}
+We now consider only the undirected graph. The existence and coalescence of geodesics in a sector specified by a supporting line were studied by Damron and Hanson in \cite{DH14,DH17}. We give the argument here since the comparison that we use for the Busemann limit also gives a rate for a finite approximation. This rate is needed in Section~\ref{sec:7}.
+
+\begin{definition}
+Let $Y_4$ denote the minimum of four independent edge costs. For $|e|<\mu(1,0)$ we write $p_e\coloneqq(e,b(e))$. We call $e$ a \emph{label}. For a function $H$ on the lattice, we say that $H$ \emph{calibrates} an oriented path if the increment of $H$ along each step equals the cost of that step. We say that two rays \emph{coalesce} if they eventually follow the same path. We refer to the values of a function on a row as its \emph{profile} there. By \emph{pinning} a function at a site we mean subtracting its value at that site from all its values.
+\end{definition}
+
+\begin{proposition}\label{st:6.2}
+Suppose the common nonnegative law is atomless with $\E Y_4^2<\infty$, the mean norm exists and is differentiable away from the origin, and \eqref{eq:2.5} and the finite-path conclusion of Proposition~\ref{st:6.1} hold at this law. For $|d|<\mu(1,0)$ and $x\in\Z^2$, define the Busemann function $H^d$, whenever the limit exists, by
+\[
+H^d(x)\coloneqq\lim_{\substack{|z|\to\infty\\g(z)\to p_d}}\bigl(T(0,z)-T(x,z)\bigr).
+\]
+For each such fixed $d$, the limit exists almost surely at every $x\in\Z^2$. The differences are translation covariant, and $\E H^d(x)=p_d\cdot x$. Almost surely, from each site there exists a unique ray calibrated by $H^d$. This ray is also the unique ray from that site whose chords from the initial site have gradients tending to $p_d$. These rays coalesce.
+\end{proposition}
+
+\begin{proof}
+We first collect consequences of the hypotheses. The simple-path bound \eqref{eq:2.2} at the given law implies existence of finite optimal paths, and atomlessness implies simultaneous uniqueness over all pairs. Differentiability here implies continuity of $g$ away from the origin. Every subsequential limit of gradients on the unit circle along a convergent sequence supports the norm at the limit, by passage to the limit in the supporting inequality. Such gradients are bounded by the Lipschitz constant, and differentiability makes the support unique. We fix a compact neighborhood of $d$ strictly inside the label interval. For $e$ there, $\mu(x,1)\ge\mu(1,0)\max(1,|x|)$ gives $b(e)<0$ uniformly. On the unit upper semicircle $\mu(u)-p_e\cdot u$ is strictly positive. By continuity and compactness there exist $b_0,\eta>0$ such that $|g(u)-p_e|\le\eta$ implies $u_2\le-b_0$. In this cone the first component of $g(u)$ is nondecreasing in $u_1/(-u_2)$, by differentiating the convex function $w\mapsto\mu(w,-1)$. Each $p_e$ is attained as the gradient in direction $-(v(e),1)$.
+
+\subsubsection*{Optimization over the initial point}
+For an integer $L\ge1$ and $x=(i,s)$ with $s>-L$, we define
+\[
+h_L^e(x)\coloneqq\max_{a\in\Z}\{ea-T(x,(a,-L))\}.
+\]
+We call the row at height $-L$ the \emph{launch row} and a maximizing vertex $(a,-L)$ a \emph{launch point}. For each fixed $L$ the bound \eqref{eq:2.5}, the horizontal lower bound on $\mu$ and the strict label margin make the expression inside the maximum tend to $-\infty$ as $|a|\to\infty$, almost surely. For each fixed $x,e$ we claim
+\begin{equation}\label{eq:6.3}
+\frac{h_L^e(x)}{L}\longrightarrow b(e)\qquad\text{and}\qquad\sup_{a\text{ maximizing}}|g((a,-L)-x)-p_e|\longrightarrow0\quad\text{a.s.}
+\end{equation}
+The first convergence also holds in $L^1$.
+
+To control finite trials from $(0,0)$ to $(1,0)$, we use the step itself, the two detours around the adjacent unit faces, and the route through $(-1,0),(-1,2),(2,2),(2,0)$ with straight coordinate segments. These are edge-disjoint. The probability that their minimum exceeds $t$ is at most $C\Pb(W>t/C)^4$ by a union bound within each path and independence across paths. This is the tail of $Y_4$ at $t/C$ up to a constant. By symmetry and translation this gives a bounded $L^2$ norm for the local trial cost of each step.
+
+Fix a positive integer $k$ and take $j=j(k)$ nearest to $-kv(e)$. We repeat the displacement $(j,-k)$ from $x$ exactly $\lfloor(L+s)/k\rfloor$ times, each time taking the minimum in the translate of a fixed box large enough to include the local trials on a coordinate route. These minima have finite second moment. They are independent and identically distributed along each of finitely many residue classes, since the boxes then have disjoint edge sets. The strong law \cite[Theorem~2.4.1]{Dur19} on each class gives their common mean per repeat. The final $<k$ steps downwards cost $o(L)$ almost surely, by the second-moment bound and summation of the probabilities of exceeding $\varepsilon L$. Letting the box increase to the plane and using domination by the local trials, we obtain
+\[
+\liminf_{L\to\infty}\frac{h_L^e(x)}{L}\ge\frac{ej-\E T(0,(j,-k))}{k}.
+\]
+Sending $k$ to infinity gives $b(e)$ by the mean norm limit and the Lipschitz mean bound from the local trials. All these limits use countably many tests.
+
+For the upper bound we take $C$ large. With summable total failure over $L$ and $|a-i|>C(L+s)$, the bound \eqref{eq:2.5} gives $ea-T(x,(a,-L))\le ei-c|a-i|$. For a candidate launch point $(a,-L)$ we call $(i-a)/(L+s)$ its \emph{speed} relative to $x$. The lower bound already proved implies that the speeds of all maximizers are eventually bounded. On every bounded speed interval \eqref{eq:2.5} at countably many positive tolerances gives a uniform lower bound by the norm minus $o(L)$ almost surely. For $w\coloneqq(i-a)/(L+s)$ the objective is then at most
+\[
+ei+(L+s)\bigl(b(e)-\psi_e(w)\bigr)+o(L).
+\]
+The deficit tends to zero for all maximizers. At any accumulation speed the supporting vector is unique by differentiability, proving \eqref{eq:6.3}. For uniform integrability of $h_L^e(x)/L$, we use the vertical route with the four trials per step for its negative part. The positive part for $|a-i|\le C(L+s)$ is deterministically bounded after division by $L$. For more distant $a$ we use the bound $|ea|$ on the raw positive part and the exponential failure probability just obtained, summing the resulting second moments over $a$.
+
+\subsubsection*{Comparison simultaneously over the targets}
+We now prove that the limit defining $H^d$ exists. For a positive integer $n$, define $x_\pm\coloneqq(\pm2n,0)$ and $r\coloneqq n^{-4}$. As starting points we use $x_\pm$ and all sites $x$ in the square $|x|_\infty\le\lfloor n^{1/4}\rfloor$. For a deterministic integer $L_n\ge n^2$ to be specified, let $F^\pm\coloneqq h_{L_n}^{d\pm r}$. We impose the following conditions.
+\begin{enumerate}[label=(\alph*)]
+\item At every start the maximizing chords for $F^\pm$ have gradients within $r/10$ of $p_{d\pm r}$.
+\item At the same starts every subchord from that start with length at least $L_n/3$ has gradient within $r/10$ of the whole gradient.
+\item The corresponding gradient comparison with tolerance $\eta/3$ holds from length $n^{1/3}$ on.
+\end{enumerate}
+For fixed large $n$ the convergence \eqref{eq:6.3} and Proposition~\ref{st:6.1} allow the first two joint failure probabilities to be bounded by $n^{-12}$ each, however large a further deterministic lower bound is placed on $L_n$. The probability of failure in (c) is at most $Cn^2e^{-cn^{1/3}}$.
+
+On success, let $G(y)\coloneqq-T(y,z)$ with $|z|$ sufficiently large and $g(z)$ sufficiently close to $p_d$. Alternatively, we take $G\coloneqq h_D^d$ for all sufficiently large integers $D$. We call the geodesic for $G$ the middle path. At the finitely many starts we can require all middle paths to have chord gradient within $r/10$ of $p_d$ and to end below row $-\lfloor L_n/2\rfloor$. For the first choice this follows from uniform continuity on the circle, homogeneity and the cone bound. For the second we use \eqref{eq:6.3} on its probability-one event. For the three ordered pairs $(u,v)=(x_-,x),(x,x_+),(x_-,x_+)$ we have
+\begin{equation}\label{eq:6.4}
+F^-(v)-F^-(u)\le G(v)-G(u)\le F^+(v)-F^+(u).
+\end{equation}
+For the upper inequality, we consider the geodesic for $F^+$ from $u$ and the middle path from $v$. At the first hits of $-\lfloor L_n/2\rfloor$ the two chords from the starts have lengths at least $L_n/3$ and their horizontal gradient components differ by at least $r/2$, the one for $F^+$ larger. By monotonicity and uniform continuity in the bounded ratio coordinate, the ratio for $F^+$ exceeds the other by at least some deterministic $c_n>0$. We choose the lower bound on $L_n$ so that $c_n\lfloor L_n/2\rfloor$ dominates $10n$ and twice the maximal error from the starting height offsets. The hit for $F^+$ is then strictly to the right. At the last visits to row $-\lceil n^{1/3}\rceil$ preceding those hits, the horizontal shifts from the starts are $O(n^{1/3})$ by (c) and the cone bound. Thus the geodesic for $F^+$ is still to the left at this upper row. The two subpaths between rows must intersect by planar separation \cite[Section~63]{Mun00}. At a common vertex $y$, we test the remainder of each path from the opposite start, obtaining
+\[
+G(v)-G(u)\le T(u,y)-T(v,y)\le F^+(v)-F^+(u).
+\]
+The same proof with the geodesic for $F^-$ at $v$ and the middle one at $u$ gives the lower inequality.
+
+Figure~\ref{fig:3} illustrates the order of the four boundary visits used for the upper bound. We take the last upper visits before the first lower visits because a geodesic can return to either row.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round,line cap=round]
+\draw[gray,dashed] (0.7,-1.06) -- (10,-1.06) node[right,black] {$-\lceil n^{1/3}\rceil$};
+\draw[gray,dashed] (0.7,-3.72) -- (10,-3.72) node[right,black] {$-\lfloor L_n/2\rfloor$};
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.3pt,-{Stealth[length=7pt]}]
+  (2.18,-0.22) -- (2.14,-0.57) -- (2.63,-0.97) -- (2.48,-1.42) -- (2.83,-1.42) -- (2.83,-1.06)
+  -- (3.21,-1.06) -- (3.21,-1.44) -- (4.15,-1.75) -- (4.63,-1.60) -- (5.57,-2.45) -- (6.61,-2.59)
+  -- (6.61,-2.94) -- (7.70,-3.13) -- (8.19,-3.72) -- (8.38,-4.06) -- (9.03,-4.40);
+\draw[color={rgb,255:red,152;green,63;blue,37},line width=0.8pt,dashed,-{Stealth[length=6pt]}]
+  (8.78,-0.42) -- (8.48,-0.97) -- (8.09,-1.06) -- (7.62,-1.60) -- (7.20,-1.60) -- (7.00,-1.85)
+  -- (6.41,-1.85) -- (5.57,-2.45) -- (4.88,-2.89) -- (4.12,-2.74) -- (2.77,-3.72) -- (2.77,-4.04)
+  -- (2.05,-4.40);
+\foreach \p in {(2.18,-0.22),(8.78,-0.42),(3.21,-1.06),(8.09,-1.06),(5.57,-2.45),(2.77,-3.72),(8.19,-3.72)}
+  \fill \p circle (1.7pt);
+\node[above] at (2.18,-0.22) {$u$};
+\node[above] at (8.78,-0.42) {$v$};
+\node[above=1pt] at (5.57,-2.45) {$y$};
+\node at (1.78,-4.40) {$G$};
+\node at (9.45,-4.40) {$F^+$};
+\end{tikzpicture}
+\caption{The upper bound in \eqref{eq:6.4}. The solid path for $F^+$ from $u$ is to the left of the dashed path for $G$ from $v$ at their last upper visits. The order is reversed at their first lower visits. Exchanging the portions after the common vertex $y$ gives two admissible paths. The curves are schematic.}\label{fig:3}
+\end{figure}
+
+For each pair $(u,v)$ in \eqref{eq:6.4}, we define its width to be the right side minus the left side of this inequality. Let $B_n$ denote the width for $(x_-,x_+)$. It is integrable by domination of each profile difference by a distance. Under horizontal translation by $j$ sites a launch value with label $e$ changes in law by the addition of $ej$. We obtain $\E B_n=4n((d+r)-(d-r))=8nr$, and $\|B_n\|_2\le Cn$ by the local trials. On success each partial width is nonnegative and the two through any one $x$ sum to $B_n$. The expected width on success is at most $8nr+O(n^{-5})$, by Cauchy--Schwarz on failure. The sum over $n$ is finite. Almost surely success occurs eventually and $B_n$ tends to zero. Indeed the expected sum of the successful widths is finite. By the oscillation we mean the supremum of the pairwise absolute differences. The oscillation over the allowed choices of $G$ of $G(x)-G(0)$ is at most $2B_n$, by comparing both differences from $x_-$. For $m\ge1$, let the $m$th target neighborhood consist of those $z\in\Z^2$ for which $|z|\ge m$ and $|g(z)-p_d|\le1/m$. For each fixed $x$ the oscillation bound proves the Cauchy criterion over these neighborhoods and the launch depths $D\ge m$ simultaneously as $m$ tends to infinity. Target neighborhoods contain arbitrarily distant lattice points by approximation along a contact direction. The resulting common limit is measurable by taking any one such deterministic sequence.
+
+All pinned launch differences converge also in mean by domination by $T(0,x)$. Translation by $(i,s)$ changes $L$ to $L+s$ in the translated environment and adds the constant $di$ to the unpinned values. This proves covariance of increments and their additivity after repinning, on a countable intersection over translations. The horizontal mean increment is $d$. We write $b_L\coloneqq\E h_L^d(0)$. The vertical mean increment is $\lim_L(b_{L+1}-b_L)$. This limit exists by convergence in mean of the corresponding difference and equals $b(d)$ by Ces\`aro averaging and \eqref{eq:6.3}.
+
+\subsubsection*{Stabilization and rays}
+We now construct the rays calibrated by $H^d$. For adjacent $x,y$ let $a$ be their edge and $W_a$ its cost. We remove $a$ and denote the resulting distances by $T^-$. Let $D_z\coloneqq T^-(x,z)-T^-(y,z)$. A simple path from an endpoint using $a$ must take it as the first step. Testing both choices and allowing loop erasure in the concatenated trials yields
+\[
+T(x,z)-T(y,z)=\max(-W_a,\min(D_z,W_a)).
+\]
+If $H^d(y)-H^d(x)=W_a$, then $\liminf D_z\ge W_a$ in the target neighborhoods of the proposition. This liminf is measurable in all other costs, because the neighborhoods have a deterministic countable base and all targets are lattice sites. Its equality to $W_a$ has probability zero. It follows that $\liminf D_z>W_a$ almost surely on this event. In this case all geodesics to targets in a sufficiently small target neighborhood start from $x$ through $a$. If the limiting difference is strictly smaller, eventually none start through $a$. These conclusions hold for all ordered neighboring pairs simultaneously. Since every target geodesic has a first step and there are only four possibilities, each site has exactly one outgoing step with increment equal to its cost.
+
+The bound $|H^d(x)-H^d(y)|\le T(x,y)$ follows by taking limits in the triangle inequality. It implies that following the selected steps gives a geodesic ray, without repeats since costs are positive. Every finite prefix is shared by all sufficiently late geodesics, by stabilization at its finitely many sites. For each fixed tolerance the finite-path conclusion of Proposition~\ref{st:6.1} holds almost surely for all sufficiently large thresholds at the start. We apply this to long prefixes and let the target tend out in the prescribed neighborhoods. A countable sequence of tolerances tending to zero shows that the ray gradients tend to $p_d$. Conversely any ray with that gradient limit has the forced initial steps by using its successive vertices as targets. Every tail has the same gradient limit by homogeneity and uniform continuity. Two selected rays that meet have the same tail from then on.
+
+\subsubsection*{Coalescence}
+We now prove that these rays coalesce. Fix starts $x,y$ and let $D\coloneqq H^d(y)-H^d(x)$. For each $\varepsilon>0$ we choose a random variable $D_0$ measurable in a finite box with $\Pb(|D-D_0|>\varepsilon)<\varepsilon$. Such approximations follow, for example, by approximating each event of a finite-valued approximation to $D$ in probability by finite-coordinate sets. The class of events so approximable is a sigma algebra by truncating countable unions to finite unions and contains the coordinate cylinders. We choose $0<c<d_0<\infty$ with $\Pb(W<c)>0$ and $\Pb(W\notin[c,d_0])<1/256$, possible by atomlessness. Except with exponentially small probability, every simple $m$-step path from $x$ has at least $m/2$ costs in this interval, by the union bound $4^m2^m(1/256)^{m/2}$ over paths and subsets of steps.
+
+For an edge $a$, let $A_a$ denote the event that the ray from $x$ uses $a$ during its first $m$ steps. We fix a deterministic sequence of targets tending to infinity with gradients converging to $p_d$. For $a$ outside the box, we condition on all costs other than $W_a$. By Fubini, for almost every exterior we may restrict to the full-measure section of inputs satisfying stabilization, uniqueness and convergence. On the part of $A_a$ where the ray from $y$ avoids $a$, the late paths from $x$ use $a$ and those from $y$ avoid it. For the latter claim, infinitely many uses would force a subsequence to approach the edge through the same endpoint. The finite prefix to that endpoint is unique, so stabilization through that prefix and the next step would force use on the ray. Between any two inputs for which $A_a$ occurs and the ray from $y$ avoids $a$, the restricted minimum using $a$ changes exactly by the change of $W_a$, and the minimum avoiding it stays fixed. Passing to the limit shows that $D-W_a$ is constant on this subset of the section. Further, if this subset contains a value in $[c,d_0]$, almost every value below $c$ gives $A_a$. Decreasing the cost keeps the old finite paths from $x$ optimal for all sufficiently late targets, hence keeps their first $m$ steps.
+
+For $t\ge0$, define $Q(t)\coloneqq\sup_z\Pb(z\le W\le z+t)$. The extra condition $|D-D_0|\le\varepsilon$ restricts this subset to an interval of length $2\varepsilon$. The preceding lower bound on conditional use, whenever the section meets $[c,d_0]$, therefore gives
+\[
+\Pb\bigl(A_a,\ y\text{-ray avoids }a,\ W_a\in[c,d_0],\ |D-D_0|\le\varepsilon\bigr)\le\frac{Q(2\varepsilon)}{\Pb(W<c)}\Pb(A_a).
+\]
+We sum over edges outside the box. The sum of the use probabilities over all edges is $m$, so the sum restricted to edges outside the box is at most $m$. If the rays are disjoint and $|D-D_0|\le\varepsilon$ and the path from $x$ uses at least $m/2$ edges with costs in $[c,d_0]$, at least $m/3$ edges contribute when $m$ is large, as the excluded box is fixed. Letting $m\to\infty$ gives a disjointness probability bounded by $\varepsilon+3Q(2\varepsilon)/\Pb(W<c)$. This tends to zero by continuity of the distribution function and its limits at infinity. We conclude by intersecting over the countably many starting pairs.
+\end{proof}
+
+For each law in \eqref{eq:2.1} the moment condition holds, since $Y_4^2\le\prod_{i=1}^4(W_i+1)^{1/2}$ for independent copies $W_i+1$ of the envelope.
+
+\begin{definition}
+For an interior label $d$ we call the ray calibrated by $H^d$ from a given site its \emph{backward $d$-ray}. We define the centered potential $Z^d$ by
+\[
+Z^d(i,t)\coloneqq H^d(i,t)-di-b(d)t.
+\]
+\end{definition}
+
+Proposition~\ref{st:6.2} implies that $\E Z^d(i,t)=0$. For any path from $p$ to $q$ we have $R(\pi)\le Z^d(q)-Z^d(p)$, with equality on the reversal of a segment of a calibrated ray starting at $q$. Probability-one statements can be taken together for any prescribed countable label set.
+
+\subsection{Repair at boundary rows}\label{sec:6.2}
+Fix a compact interval of interior labels of the original law and increase $M_0$ to keep a positive margin on a slightly larger interval for every cap. By the cone penalty of Section~\ref{sec:2} and Euler's identity there exist $\varepsilon_0,b_0>0$ such that, for unit $u$ and every such label $d$,
+\[
+|g(u)+p_d|\le6\varepsilon_0\quad\Longrightarrow\quad u_2\ge b_0.
+\]
+Indeed the support deficit $\mu(u)+p_d\cdot u$ has a uniform positive lower bound on $u_2\le0$, which persists for $u_2\le b_0$ with $b_0$ small. Conversely a sufficiently small deficit implies the gradient test at tolerance $\varepsilon_0$ by \eqref{eq:6.1}. For paths from the upper row to the lower one the corresponding condition is $|g(u)-p_d|\le6\varepsilon_0$, and it implies $u_2\le-b_0$.
+
+Let $S_{s,t}(i,j)$ denote the minimum cost in the open strip from $(i,s)$ to $(j,t)$. Fix $B>0$. At any cap admissible at $n$, in a translated box of radius $n^B$, and for any fixed $\varepsilon>0$, we have, with overwhelming probability, simultaneously for $z=(j-i,t-s)$ with $t-s\ge2$ and $|g(z)+p_d|\le2\varepsilon_0$ for some label in the interval,
+\begin{equation}\label{eq:6.5}
+0\le S_{s,t}(i,j)-T((i,s),(j,t))\le Cn^\varepsilon.
+\end{equation}
+The maximum error has $L^p$ norm at most $C_{B,p}\log^C(2+n)$ for any fixed finite $p\ge1$. On the unrestricted geodesic we mark the first visit to the top row and the last visit to the bottom row preceding it. Both discarded chords are horizontal. For any $r\ge1$, unless their lengths are below $r$, Proposition~\ref{st:6.1} at the original endpoints with tolerance $\varepsilon_0$ fails, since horizontal gradients violate the cone conclusion. The probability of any such failure is at most $Cn^{C_B}e^{-cr}$. In the retained segment we change the entering and exiting vertical steps to those at $i$ and $j$, inserting horizontal joins on the adjacent interior rows. This costs at most $C(M+1)(1+r)$, allowing loop erasure also at height two. This gives the norm bound by integration starting at a sufficiently large multiple of $\log(2+n)$, and \eqref{eq:6.5} on taking $r=\lceil\log^2(2+n)\rceil$.
+
+For a fixed number of intermediate rows at successive gaps at least $n^\delta$ with $\delta>0$, one may require open crossings between successive cuts at the same error per piece. In fact, we split the geodesic at consecutive first hits, using the actual endpoint for the last piece. The length bound following \eqref{eq:2.8} confines all vertices to a deterministic enlarged polynomial box. We apply Proposition~\ref{st:6.1} throughout it with the last choice of $r$. Each piece has gradient at distance at most $\varepsilon_0$ from the full gradient. We apply the argument for horizontal chords on each piece using the slack in the cone condition. The open paths concatenate to a trial, giving the other inequality. This procedure also turns an open crossing into a concatenation of open crossings with the same outer endpoints and loss at most $Cn^\varepsilon$ per piece, by first minimizing without restriction.
+
+\subsection{Independent input profiles and visits to a distant launch row}\label{sec:6.3}
+We continue to use admissible caps. For a deterministic row, we replace all costs having at least one endpoint on or above this row by an independent copy. The copied profile is independent of the original costs on this set. On the chosen row its pinned horizontal increments differ from the original ones by at most $8r(M+1)$ except with probability $Cn^{C_B}e^{-cr}$, for $r\coloneqq\lceil\log^2(2+n)\rceil$, simultaneously for polynomially many stations and polynomially many such choices of row, each with its corresponding copy. To see this, we start at the stations $2r$ levels below the chosen ones. For sufficiently far common targets with gradient converging to $p_d$, every geodesic in either array stays strictly below the replaced row. A first visit would give a chord of length at least $2r$ with positive vertical component, contrary to Proposition~\ref{st:6.1} at the start. The two arrays therefore have identical distances on these tests. We take differences and pass to the limit before returning to the original observation sites, at cost at most $2r(M+1)$ per vertical comparison in each array. The uniform cone event works for any prescribed countable list of labels. The independence assertion concerns each individual copy and the original costs that were replaced in forming it.
+
+For $L\ge1$ and $i\in\Z$, we abbreviate $h_L^d((i,0))$ by $h_i^{d,L}$. By symmetry of $T$ we have
+\[
+h_i^{d,L}=\max_{a\in\Z}\{da-T((a,-L),(i,0))\}.
+\]
+If $r\ge L$, the maximizing displacement is at most $C_2r$ in absolute value except on a set of probability $Ce^{-cr/(M+1)}$. Indeed the vertical trial costs at most $C_1r$ with this precision by the exponential moment bound at $1/(M+1)$. For $|i-a|>C_2r$ the inequality $\mu(i-a,L)\ge\mu(1,0)|i-a|$ and the label margin then require a linear downward deviation to beat the trial. We sum \eqref{eq:6.2} over those sites at a sufficiently small fixed tolerance. This gives attainment and polynomial moment bounds by summing over dyadic $r$. The argument is unchanged for launch prices perturbed by a uniformly bounded amount and for the strip where we require each path to stay between rows $-L$ and $0$ and forbid horizontal steps on the launch row.
+
+\begin{theorem}\label{st:6.3}
+For each $J>0$, $1\le p<\infty$ and all sufficiently large fixed $B$, let $L\coloneqq\lceil n^B\rceil$. Uniformly on the compact label interval and over admissible caps,
+\[
+\Bigl\|\max_{|i|\le n}\bigl|h_i^{d,L}-h_0^{d,L}-di-Z^d(i,0)\bigr|\Bigr\|_p\le C_{B,J,p}n^{-J}.
+\]
+Also for a fixed $\beta_0<1$ independent of $p$,
+\[
+\Bigl\|\max_{|i|\le n}|Z^d(i,0)|\Bigr\|_p\le C_pn^{\beta_0}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $x,y\in\R$ we define the deficit from the support at $y$ by
+\[
+D(x,y)\coloneqq\mu(x,1)-\mu(y,1)+f'(y)(x-y).
+\]
+
+We first quantify the gradient at a specified depth $L$ along the ray from $(i,0)$ at label $e$ in the enlarged interval. The gradient limit and the cone bound ensure that the ray hits every row $-t$ for $t\ge1$. We define the speed $x_t$ by writing the first hit as $(i-tx_t,-t)$. Proposition~\ref{st:6.1} implies bounded speeds at all $t=2^jL$ for $j\ge0$, with total failure exponentially small in $L$. For these $t$ we use \eqref{eq:2.8} in the boxes of radius $Ct$ about the start, with exponent below $1/2$. Summing the error probabilities gives a bound $O_J(L^{-J})$ for each $J>0$, since the cutoff is admissible at each of these larger heights. We split the geodesic to the first hit at depth $2t$ at the first hit at depth $t$. Its cost is the sum of the two minimizing costs. We subtract the supporting plane for $(x_{2t},1)$ after reversing the chords. Each norm deficit is nonnegative and their sum is at most $C\sqrt t\log^C(2+t)$. In particular, the first segment contributes the deficit $tD(x_t,x_{2t})$. We obtain
+\[
+0\le D(x_t,x_{2t})\le Ct^{-1/2}\log^C(2+t).
+\]
+By \eqref{eq:6.1} on the bounded speed interval, $|f'(x)-f'(y)|\le CD(x,y)^{\omega/(1+\omega)}$. The chord gradients from the start converge to $p_e$, with first component $f'(x_t)\to e$. Let $\kappa\coloneqq\omega/(3+3\omega)$. Since $\kappa<\omega/(2+2\omega)$, we can absorb the logarithm after summing the derivative differences over dyadic depths. We obtain
+\[
+|f'(x_L)-e|\le CL^{-\kappa}.
+\]
+The same estimate holds for $x_L=(i-a)/L$ from any optimizer of $h_i^{e,L}$. We use localization and relate its score to the one with launch nearest $i-Lv(e)$. The normalized deficit $D(x_L,v(e))$ is at most $CL^{-1/2}\log^C(2+L)$ by \eqref{eq:2.8}, with rounding error $O(1/L)$. For the strip without horizontal steps on the launch row the rounded trial can first be repaired by \eqref{eq:6.5}, since its chord has vanishing support deficit. This proof permits all bounded launch perturbations at once, as the extra error in the deficit is $O(1/L)$. In each comparison the full gradient is close to $p_e$ for the backward orientation by \eqref{eq:6.1} or by summing the full gradient differences.
+
+We next prove the first assertion. We fix $P>0$, let $r\coloneqq n^{-P}$ and take $B\kappa>P$ and $B>1+P/\omega$. We use the ray estimates for $d-r,d,d+r$ and the unrestricted finite launch estimates at $d$, simultaneously throughout $[-2n,2n]$. The union bound over this interval preserves the bound $O_J(n^{-J})$ for each $J>0$. For $i<j$ in this interval with $j-i\ge n$, we consider both $G_i\coloneqq H^d(i,0)$ and $G_i\coloneqq h_i^{d,L}$, using the same choice for $G_j$. We claim on a common event with overwhelming probability that
+\begin{equation}\label{eq:6.6}
+H^{d-r}(j,0)-H^{d-r}(i,0)\le G_j-G_i\le H^{d+r}(j,0)-H^{d+r}(i,0)
+\end{equation}
+for each choice. As in Figure~\ref{fig:3}, we use the backward $(d+r)$-ray from $i$ and the path from $j$ giving $G_j$. Let $x_+$ denote the speed of the first path to its hit at depth $L$. For the second path let $x_{\mathrm{mid}}$ denote its speed to the hit if it is a ray, or to its launch if it is finite. These speeds satisfy $x_{\mathrm{mid}}-x_+\ge cr^{1/\omega}$ since $f'$ is nonincreasing and H\"older, and the two values of $f'$ differ by at least $r/2$. The horizontal separation at depth $L$ in the reversed order is at least $cLr^{1/\omega}-4n$, which tends to infinity after division by $n$. For a finite path its first hit of this bottom row differs from its launch by at most $\sqrt n$ on the angular test with threshold $\sqrt n$ at the launch. Indeed this is a horizontal chord. This test can be imposed at every site of the localized polynomial box. The last visits to row zero before those first bottom hits likewise move by at most $\sqrt n$ in station. The portions between the two rows intersect. At a common vertex $z$, optimality in the finite launch problem or calibration of the ray at $j$ gives
+\[
+G_j-G_i\le T((i,0),z)-T((j,0),z)\le H^{d+r}(j,0)-H^{d+r}(i,0),
+\]
+where the second inequality uses calibration at $i$ and domination at $j$. We interchange the roles and use the backward $(d-r)$-ray from $j$ to prove the lower bound.
+
+The signed difference between the two extreme increments on $[-2n,2n]$ has mean $8nr$. Its $L^q$ norms are $O_q(n)$ for every fixed $q$, since it is bounded in absolute value by twice the horizontal trial cost. For this norm bound we integrate the exponential trial tail beyond $Cn$ and use $M+1=O(\log^C(2+n))$. The same trial bounds the maximum of all relevant pinned errors, up to a constant, even on failure. On success the bracket width from $-2n$ to each $i$ with $|i|\le n$ is nonnegative and at most the full width, using \eqref{eq:6.6} also from $i$ to $2n$. The maximum discrepancy between the two profiles after pinning at zero is at most twice the full width. Its first moment is therefore $O(nr)$ up to a rapidly small error by Cauchy--Schwarz on failure. Interpolating with the $2p$ moment yields a bound $C_pnr^{1/(2p-1)}$ up to a rapidly small error. We take $P>(J+1)(2p-1)$ and then $B$ as above.
+
+For the last assertion fix $1<a<2$ and take $t\coloneqq\lceil n^a\rceil$. We follow the rays from each station under consideration and from zero to depth $t$. All their speeds are bounded and their derivatives differ from $d$ by at most $Ct^{-\kappa}$ with overwhelming probability. Let $z_i$ denote the first hit at depth $t$ for station $i$. We have
+\[
+T((0,0),z_0)-T((i,0),z_0)\le H^d(i,0)\le T((0,0),z_i)-T((i,0),z_i).
+\]
+We replace each passage by its norm with error $C\sqrt t\log^C(2+t)$ by \eqref{eq:2.8}. For either hit the intermediate horizontal displacements in the norm difference correspond to speeds within $n/t$ of the tested speed. The horizontal derivative in the reversed positive-time orientation is $-f'$, so by Theorem~\ref{st:5.1} the norm difference equals $di$ with error at most $Cn(t^{-\kappa}+(n/t)^\omega)$. All three powers of $n$ in the errors are strictly less than one. We take $\beta_0$ strictly between their maximum and one, and use the horizontal trial moments on failure. All constants can be enlarged for bounded $n$.
+\end{proof}

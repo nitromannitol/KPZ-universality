@@ -1,0 +1,580 @@
+\section{Asymptotic independence at the last common point}\label{sec:16}
+
+In this section we prove Theorem~\ref{st:16.1}, which states the following. Consider two geodesics with a common starting point, and let $C$ be the product of the difference of their outgoing velocities at their last common point and the smaller of the two deletion losses of that point. Then, as the duration $T$ tends to infinity, the expectation of $C$ times a bounded Lipschitz function of the rescaled time of the last common point and of the rescaled values of the point-to-point problems is asymptotically $c_*$ times the expectation of that function, where $c_*$ is a constant that does not depend on the endpoints. We use Theorem~\ref{st:14.3} and Lemma~\ref{st:15.2}, the random variables $C_T$ of Definition~\ref{st:14.4}, Lemma~\ref{st:12.2}, Theorem~\ref{st:12.3} and Theorem~\ref{st:9.3}, together with estimates from Sections~\ref{sec:5}, \ref{sec:6} and~\ref{sec:8}. Theorem~\ref{st:16.1} is used in Section~\ref{sec:17}, where, combined with the identity of Theorem~\ref{st:9.3}, it determines the law of the profile of the stationary solution.
+
+The proof is based on a martingale. We reveal the configuration outside the strip over a dyadic time interval of length $v$ containing the time $\tau$ of the last common point, and we denote by $Z_v$ the conditional expectation of a truncation $Z = C\wedge Q$ of $C$ given this information. As $v$ decreases, more information is revealed. The process $(Z_v)$ is a martingale with orthogonal increments, and, for a fixed ratio $\ell = 2^{-k_0}$ of scales and for most scales $v$, the increment $Z_{\ell v} - Z_v$ is small in $L^2$. Lemma~\ref{st:15.2} shows that, given the revealed information, with conditional probability bounded below the last common point lies in a prescribed dyadic interval of length $\ell v$ and the conditional mean of $Z$ is then close to the deterministic number $m_Q(\ell v)$ of \eqref{eq:16.3}. A small increment therefore forces $Z_v$ to be close to $m_Q(\ell v)$.
+
+In Section~\ref{sec:16.1}, we introduce the notation and state Theorem~\ref{st:16.1}. In Section~\ref{sec:16.2}, we collect composition, measurability and continuity properties of the point-to-point problem. In Section~\ref{sec:16.3}, we introduce random dyadic grids, the $\sigma$-fields $\mathcal{D}_v$ and the martingale $(Z_v)$. In Section~\ref{sec:16.4}, we define the conditions on the configuration outside a dyadic interval under which Lemma~\ref{st:15.2} applies, and we show that they hold with high probability. In Section~\ref{sec:16.5}, we prove the conditional second moment bound \eqref{eq:16.14}. In Section~\ref{sec:16.6}, we approximate $\chi(\tau/T)G(S_T)$ by $\mathcal{D}_v$-measurable random variables. In Section~\ref{sec:16.7}, we relate different durations and define the constant $c_*$, and in Section~\ref{sec:16.8} we prove Theorem~\ref{st:16.1}.
+
+\subsection{Setting and statement}\label{sec:16.1}
+Throughout this section, time coordinates lie in $[0,T]$, where $T > 0$. Fix $m\ge 2$ and $D\ge 1$, and fix deterministic $y_1 < \dots < y_m$ with $|y_k|\le DT^{2/3}$ for all $k$. We call $y_1,\dots,y_m$ the terminals. By Lemma~\ref{st:4.5}(vii), almost surely, for every $k\le m$ there exists exactly one geodesic from $(0,0)$ to $(T,y_k)$. We let $A_k$ denote this geodesic. From now until the end of this section, we work on the event of probability one on which these $m$ geodesics are unique. By Lemma~\ref{st:4.5}(i), each $A_k$ visits finitely many points of $\Pi$ and is affine between the times of consecutive visited points.
+
+Fix a pair $i<j$. We call a point $p\in\Pi$ the \emph{last common point} of $A_i$ and $A_j$ if $p$ is visited by both $A_i$ and $A_j$ and no point of $\Pi$ with a larger time is visited by both. If $A_i$ and $A_j$ visit a common point of $\Pi$, we denote their last common point by $\bar p$ and its time by $\tau$. If $A_i$ and $A_j$ visit no common point of $\Pi$, we define $\tau\coloneqq 0$. For a geodesic $\pi$ on $[0,T]$ and a point $p$ visited by $\pi$, we define the \emph{outgoing velocity} of $\pi$ at $p$ to be the right derivative of $\pi$ at $t_p$. We let $v_i^+$ and $v_j^+$ denote the outgoing velocities of $A_i$ and $A_j$ at $\bar p$, and we define $J\coloneqq v_j^+ - v_i^+$. For a point $p\in\Pi$ and $k\le m$, we define the \emph{deletion loss}
+\[
+\Delta^k_p \coloneqq F_{0,T}(0,y_k)(\Pi) - F_{0,T}(0,y_k)(\Pi\setminus\{p\}),
+\]
+where $F_{0,T}(0,y_k)(\omega)$ denotes the value of the point-to-point problem from $(0,0)$ to $(T,y_k)$ for a configuration $\omega$. Removing one point of the configuration lowers the score of every path by at most one and raises the score of no path. Hence $\Delta^k_p\in[0,1]$. We define
+\begin{equation}\label{eq:16.1}
+C \coloneqq J\,\min(\Delta^i_{\bar p},\Delta^j_{\bar p}) \quad\text{and}\quad \mathcal{B}_{ij} \coloneqq (\tau/T)\,C,
+\end{equation}
+and we set $C = J = 0$ if there is no common point. By Theorem~\ref{st:9.3}(ii) and Lemma~\ref{st:9.14}(b), translated to the time interval $[0,T]$, the outgoing velocities at the last common point satisfy $v_j^+\ge v_i^+$ almost surely. This implies that $J\ge 0$ and $0\le C\le J$ almost surely. We also define the vector $S_T = (S_{T,k})_{k=1}^m$ by
+\[
+S_{T,k} \coloneqq T^{-1/3}\bigl(F_{0,T}(0,y_k) - gT + y_k^2/(2T)\bigr).
+\]
+All these quantities are functions of the configuration. When we evaluate them for a configuration $\omega$ other than $\Pi$, we indicate this in the notation, as in $\tau(\omega)$ or $C(\omega)$.
+
+The time translation $t\mapsto t-T$ preserves the law of $\Pi$. Under this translation, the pair $(\mathcal{B}_{ij},S_T)$ corresponds to the pair $(\mathcal{B}_{ij},T^{-1/3}(P-gT))$ of Definitions~\ref{st:9.1} and~\ref{st:9.2} for the sites $y_1<\dots<y_m$, and $\rho_{\bar p_{ij}}$ corresponds to $\tau/T$; in particular, these pairs have the same joint law. For $\kappa\in(0,1/2)$, we define the event
+\[
+\mathcal{C}_\kappa \coloneqq \{\kappa T\le\tau\le(1-\kappa)T\}.
+\]
+
+By Theorem~\ref{st:12.3}, there exist constants $0<b_-\le b_+<\infty$ and $T_*\ge 1$ such that $b_-T^{2/3}\le B_T\le b_+T^{2/3}$ and $q_T\le b_+T^{1/3}$ for $T\ge T_*$. By Proposition~\ref{st:5.2}(a), the function $q$ is increasing, and therefore $q_v\le q_{T_*}\le q_{T_*}v^{1/3}$ for $1\le v\le T_*$. After replacing $b_+$ by $\max(b_+,q_{T_*})$, we obtain
+\begin{equation}\label{eq:16.2}
+q_v\le b_+v^{1/3} \qquad\text{for } v\ge 1.
+\end{equation}
+We define
+\[
+C_* \coloneqq \max(1,D/b_-).
+\]
+For $T\ge T_*$, the terminals satisfy $|y_k|\le DT^{2/3}\le (D/b_-)B_T\le C_*B_T$. Then, for $T\ge T_*$, the pair of terminals $y_i<y_j$ satisfies the hypothesis $|y_i|,|y_j|\le C_*B_T$ of Definition~\ref{st:10.9}, Lemma~\ref{st:12.2} and Theorem~\ref{st:14.3} with this constant $C_*$.
+
+We now introduce the random variable that $C$ is measured against. For $w>0$, let $\gamma_-^w$ and $\gamma_+^w$ denote the geodesics from $(0,0)$ to $(w,-w^{2/3})$ and to $(w,w^{2/3})$, respectively. By Lemma~\ref{st:4.5}(vii), they are almost surely unique. If they are unique and visit a common point of $\Pi$, we let $v_-^+$ and $v_+^+$ denote the outgoing velocities of $\gamma_-^w$ and $\gamma_+^w$ at their last common point, and we define $C_w$ to be the product of $v_+^+ - v_-^+$ and the smaller of the two deletion losses of that point for the point-to-point problems from $(0,0)$ to $(w,-w^{2/3})$ and to $(w,w^{2/3})$; these deletion losses are defined as above, with $(w,\pm w^{2/3})$ in place of $(T,y_k)$. We set $C_w = 0$ if $\gamma_-^w$ and $\gamma_+^w$ visit no common point, and also on the null event on which one of the two geodesics is not unique. Then $C_w$ is the random variable $C_T$ of Definition~\ref{st:14.4}(4) with $T = w$. By Lemma~\ref{st:16.3}(b) below, $C_w$ is a random variable, and the sign statement used above for $J$, applied to the endpoints $-w^{2/3}<w^{2/3}$, shows that $C_w\ge 0$ almost surely. For $Q>0$, we define
+\begin{equation}\label{eq:16.3}
+m_Q(w) \coloneqq \E[C_w\wedge Q].
+\end{equation}
+Since $0\le C_w\wedge Q\le Q$ almost surely, we have $m_Q(w)\in[0,Q]$.
+
+In the proof of the following theorem, we show that the constant $c_*$ defined in Definition~\ref{st:16.17} below, as a limit over all real $T\to\infty$ of quantities attached to the random variables $C_T$, has the required property. This constant does not depend on $m, D, \Lambda, \chi$, the pair $i<j$ or the terminals.
+
+\begin{theorem}\label{st:16.1}
+There exists a constant $c_*\in[0,\infty)$ with the following property. Let $m\ge 2$ and $D\ge 1$, let $\Lambda<\infty$, and let $\chi:\R\to\R$ be a Lipschitz function with compact support in $(0,1)$. Then
+\begin{equation}\label{eq:16.4}
+\lim_{T\to\infty}\ \sup\ \bigl|\E\bigl[(C-c_*)\,\chi(\tau/T)\,G(S_T)\bigr]\bigr| = 0,
+\end{equation}
+where the supremum is over all terminals $y_1<\dots<y_m$ with $|y_k|\le DT^{2/3}$ for all $k$, all pairs $i<j$, and all functions $G:\R^m\to\mathbb{C}$ with $\|G\|_\infty\le\Lambda$ and $|G(s)-G(s')|\le\Lambda|s-s'|$ for all $s,s'\in\R^m$, where $|\cdot|$ is the Euclidean norm. Further, \eqref{eq:16.4} holds with $C-c_*$ replaced by $\mathcal{B}_{ij}-c_*\tau/T$.
+\end{theorem}
+
+The second assertion of Theorem~\ref{st:16.1} follows from the first. Indeed, we have $\mathcal{B}_{ij}-c_*\tau/T = (\tau/T)(C-c_*)$, and the function $r\mapsto r\chi(r)$ is again Lipschitz with compact support in $(0,1)$. The second assertion is therefore \eqref{eq:16.4} with $\chi$ replaced by $r\mapsto r\chi(r)$.
+
+We now make two reductions. Since the real and imaginary parts of $G$ satisfy the same bounds as $G$, it suffices to prove \eqref{eq:16.4} for real-valued $G$. Multiplying $G$ and $\chi$ by positive constants and increasing $\Lambda$, we may assume that $\|G\|_\infty\le 1$ and $\|\chi\|_\infty\le 1$, and that the Lipschitz constants of $G$ and $\chi$ are at most $\Lambda$. From now until the end of this section, $G$ is real-valued and these normalizations are in force, with $\Lambda$ fixed. Since the support of $\chi$ is a compact subset of $(0,1)$, we may fix $\kappa\in(0,1/8)$ such that $\operatorname{supp}\chi\subset[2\kappa,1-2\kappa]$, and we do so.
+
+\subsection{Elementary facts}\label{sec:16.2}
+
+\begin{lemma}\label{st:16.2}
+For every configuration, all $s<u<t$ and all $x,y\in\R$, we have
+\[
+F_{s,t}(x,y) = \sup_{z\in\R}\{F_{s,u}(x,z)+F_{u,t}(z,y)\}.
+\]
+Further, for every geodesic $\pi$ from $(s,x)$ to $(t,y)$, the supremum is attained at $z=\pi(u)$.
+\end{lemma}
+
+\begin{proof}
+A path $\pi$ from $(s,x)$ to $(t,y)$ restricts to a path $\pi_1$ on $[s,u]$ and a path $\pi_2$ on $[u,t]$. By the half-open convention, the set of points visited by $\pi$ is the disjoint union of the set of points visited by $\pi_1$, which have times in $[s,u)$, and the set of points visited by $\pi_2$, which have times in $[u,t)$. Further, $\mathcal{E}(\pi) = \mathcal{E}(\pi_1)+\mathcal{E}(\pi_2)$. These two facts imply that
+\begin{equation}\label{eq:16.5}
+\mathcal{S}(\pi) = \mathcal{S}(\pi_1)+\mathcal{S}(\pi_2)\le F_{s,u}(x,\pi(u))+F_{u,t}(\pi(u),y).
+\end{equation}
+Conversely, the concatenation of a path from $(s,x)$ to $(u,z)$ and a path from $(u,z)$ to $(t,y)$ is a path from $(s,x)$ to $(t,y)$ whose score is the sum of the two scores. Taking suprema in both statements proves the identity. If $\pi$ is a geodesic, the left side of \eqref{eq:16.5} equals $F_{s,t}(x,y)$, and the identity implies that the inequality in \eqref{eq:16.5} is an equality. That is, the supremum is attained at $z=\pi(u)$.
+\end{proof}
+
+Recall from Section~\ref{sec:4} the notions of a list for a strip, the polygon of a list and the listed score of a list.
+
+\begin{lemma}\label{st:16.3}
+The following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The map $(s,t,x,y,\Pi)\mapsto F_{s,t}(x,y)$, defined for $s<t$, is jointly measurable.
+\item Fix $T>0$. There exist jointly measurable functions of $(y_1,\dots,y_m,\Pi)$ which, for all deterministic terminals $y_1<\dots<y_m$ and every pair $i<j$, coincide almost surely with $\tau, v_i^+, v_j^+, J, \Delta^i_{\bar p}, \Delta^j_{\bar p}, C$ and $S_T$. Further, $C_w$ is a random variable for each $w>0$.
+\item There exists an event $\Omega_{\mathrm{c}}$ with $\P(\Omega_{\mathrm{c}})=1$ such that on $\Omega_{\mathrm{c}}$ the following holds. For every $a\in(0,T]$, the function $z\mapsto F_{0,a}(0,z)$ is continuous on $\R$. For every $b\in[0,T)$ such that no point of $\Pi$ has time $b$, and every $y\in\R$, the function $z\mapsto F_{b,T}(z,y)$ is continuous on $\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (a). We enumerate the points of $\Pi$ measurably as $p_r=(t_r,z_r)$ for $r\ge 1$, ordering the points in each unit square lexicographically (Lemma~\ref{st:4.3}). A path that visits a finite set of points has score at most the number of these points minus the kinetic energy of the polygonal path through the endpoints and these points, taken in time order, and that polygonal path has score at least this number. Further, a path of finite kinetic energy visits finitely many points. We conclude that $F_{s,t}(x,y)$ is the supremum, over $n\ge 0$ and index tuples $r_1,\dots,r_n$, of the function which equals $n$ minus the kinetic energy of the polygonal path through $(s,x),p_{r_1},\dots,p_{r_n},(t,y)$ when $s\le t_{r_1}<\dots<t_{r_n}<t$, and $-\infty$ otherwise. Here, if $t_{r_1}=s$, the first leg contributes $(z_{r_1}-x)^2/0=+\infty$ when $z_{r_1}\ne x$, and $0$ when $z_{r_1}=x$. This is a countable supremum of jointly measurable functions, which proves (a).
+
+Next, we prove (b). The map $\Pi\mapsto\Pi-\delta_{p_r}$ is measurable, since its counts are $\Pi(A)-\1_A(p_r)$. We define
+\[
+D^k_r \coloneqq F_{0,T}(0,y_k)(\Pi)-F_{0,T}(0,y_k)(\Pi-\delta_{p_r}).
+\]
+By (a), $D^k_r$ is jointly measurable in $(y_k,\Pi)$. Fix the terminals, and let $\Omega_1$ be the intersection of the almost sure event of Lemma~\ref{st:4.5}(i) for start time $0$ with the event that all geodesics $A_1,\dots,A_m$ are unique (Lemma~\ref{st:4.5}(vii)). We claim that on $\Omega_1$ the point $p_r$ is visited by $A_k$ if and only if $D^k_r>0$, and that then $D^k_r=\Delta^k_{p_r}$. If $A_k$ does not visit $p_r$, then $A_k$ has the same score in $\Pi-\delta_{p_r}$, which gives $D^k_r\le 0$; since $D^k_r\ge 0$, we have $D^k_r=0$. Suppose that $A_k$ visits $p_r$. Consider the finite set of lists given by Lemma~\ref{st:4.5}(i) for the endpoints $(0,0)$ and $(T,y_k)$. Every list of $\Pi-\delta_{p_r}$ is a list of $\Pi$ with the same listed score. Hence $F_{0,T}(0,y_k)(\Pi-\delta_{p_r})$ is the maximum of the listed scores of the lists in this finite set that do not contain $p_r$, the empty list included. The listed score of such a list is at most the score in $\Pi$ of its polygon, and hence at most $F_{0,T}(0,y_k)$. Equality would require that this polygon is a geodesic, hence equal to $A_k$ by uniqueness, and that the list contains every point visited by $A_k$, in particular $p_r$. This is impossible. Therefore the maximum is strictly smaller than $F_{0,T}(0,y_k)$, that is, $D^k_r>0$. This proves the claim. Let $E_r$ denote the event that $p_r$ is the last common point. The claim implies that, on $\Omega_1$,
+\[
+\tau = \sup_r t_r\1\{D^i_r>0,\ D^j_r>0\},
+\]
+with the convention that the supremum of the empty set is $0$, and that
+\[
+E_r = \{D^i_r>0,\ D^j_r>0\}\cap\bigcap_{r'}\bigl(\{t_{r'}\le t_r\}\cup\{D^i_{r'}=0\}\cup\{D^j_{r'}=0\}\bigr).
+\]
+By Lemma~\ref{st:4.5}(i), the geodesic $A_k$ is the polygon of its maximizing list, and this list contains every point visited by the polygon, since otherwise adding the point would raise the listed score. Then the outgoing velocity of $A_k$ at a visited point $p_r$ is the slope of the segment from $p_r$ to the next point visited by $A_k$, or to $(T,y_k)$ if there is none. To express this slope, we define the events
+\begin{align*}
+N^k_{r,r'} &\coloneqq \{t_{r'}>t_r,\ D^k_{r'}>0\}\cap\bigcap_{r''}\bigl(\{t_{r''}\le t_r\}\cup\{t_{r''}\ge t_{r'}\}\cup\{D^k_{r''}=0\}\bigr) \quad\text{and}\\
+N^k_{r,\emptyset} &\coloneqq \bigcap_{r'}\bigl(\{t_{r'}\le t_r\}\cup\{D^k_{r'}=0\}\bigr),
+\end{align*}
+and the random variable
+\[
+v_k^+(r) \coloneqq \sum_{r'}\1_{N^k_{r,r'}}\frac{z_{r'}-z_r}{t_{r'}-t_r}+\1_{N^k_{r,\emptyset}}\frac{y_k-z_r}{T-t_r}.
+\]
+On $\Omega_1$, if $A_k$ visits $p_r$, then $v_k^+(r)$ is the outgoing velocity of $A_k$ at $p_r$, and we have
+\[
+C = \sum_r\1_{E_r}\bigl(v_j^+(r)-v_i^+(r)\bigr)\min(D^i_r,D^j_r) \quad\text{and}\quad J = \sum_r\1_{E_r}\bigl(v_j^+(r)-v_i^+(r)\bigr),
+\]
+the outgoing velocity of $A_k$ at the last common point is $\sum_r\1_{E_r}v_k^+(r)$, and $\Delta^k_{\bar p}=\sum_r\1_{E_r}D^k_r$. All these formulas are countable combinations of jointly measurable functions of $(y_1,\dots,y_m,\Pi)$. By (a), $S_T$ is jointly measurable. The same formulas, applied to the geodesics $\gamma_-^w$ and $\gamma_+^w$ and multiplied by the indicator of the event that both are unique, show that $C_w$ is a random variable. This event is measurable, as shown in the proof of Lemma~\ref{st:16.11}. This proves (b).
+
+Finally, we prove (c). Let $\Pi^*$ be the image of $\Pi$ under the map $(t,z)\mapsto(T-t,z)$; it is again a Poisson process with intensity Lebesgue measure. Let $\Omega_{\mathrm{c}}$ be the intersection of the almost sure events of Lemma~\ref{st:4.5}(i) for start time $0$ for $\Pi$ and for $\Pi^*$ with the event that $\Pi$ has no point at the times $0$ and $T$. Let $\omega$ be $\Pi$ or $\Pi^*$, let $a\in(0,T]$ and $A>0$, and choose $t_0\le a\le t_1$ in Lemma~\ref{st:4.5}(i). For $x,y\in[-A,A]$, the value $F^\omega_{0,a}(x,y)$ of the point-to-point problem in the configuration $\omega$ is the maximum of the listed scores of the lists of the finite set given there that are contained in $[0,a)\times\R$. Since no point has time $0$, the first point of each such list has time in $(0,a)$, so its listed score for the endpoints $(0,x)$ and $(a,y)$ is a continuous function of $(x,y)$. A maximum of finitely many continuous functions is continuous. Hence $F^\omega_{0,a}$ is continuous on $[-A,A]^2$ for every $A$. For $\omega=\Pi$, this is the first claim. For the second, let $b\in[0,T)$ be a time at which $\Pi$ has no point. The time reversal $\pi\mapsto\pi(T-\cdot)$ is a bijection from the paths from $(b,z)$ to $(T,y)$ onto the paths from $(0,y)$ to $(T-b,z)$, and it preserves kinetic energy. A point $(t,z')$ of $\Pi$ visited at a time $t\in[b,T)$ corresponds to the point $(T-t,z')$ of $\Pi^*$ at the time $T-t\in(0,T-b]$. Since $\Pi$ has no point at the times $b$ and $T$, these are exactly the points of $\Pi^*$ visited at times in $[0,T-b)$. We obtain $F_{b,T}(z,y)=F^{\Pi^*}_{0,T-b}(y,z)$, which is continuous in $z$ by the first part of the argument applied to $\omega=\Pi^*$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% strip over the dyadic interval B_v and strip over I
+\fill[black!8] (4.61,0) rectangle (9.20,3.78);
+\fill[black!20] (6.91,0) rectangle (7.49,3.78);
+% time axis
+\draw[->] (-0.34,0) -- (14.04,0) node[below] {time};
+\foreach \x/\lab in {0/0, 4.61/a_v, 9.20/a_v+v, 12.41/T}
+  \draw (\x,0.07) -- (\x,-0.07) node[below] {$\lab$};
+\node[below] at (7.20,-0.07) {$I$};
+% other points of Pi
+\foreach \p in {(0.92,2.88),(2.30,3.42),(4.15,3.15),(6.44,3.06),(2.77,0.90),(6.10,0.80),(9.90,2.07),(11.63,1.97)}
+  \fill[black!50] \p circle (1.2pt);
+% geodesic A_i
+\draw[thick] (0,1.62) -- (1.84,1.89) -- (3.57,1.71) -- (5.41,2.07) -- (7.14,1.98) -- (8.51,1.35) -- (10.58,1.08) -- (12.41,0.81);
+% geodesic A_j after the last common point
+\draw[thick,dashed] (7.14,1.98) -- (8.17,2.70) -- (10.35,2.97) -- (12.41,3.42);
+% visited points
+\foreach \p in {(1.84,1.89),(3.57,1.71),(5.41,2.07),(7.14,1.98),(8.51,1.35),(10.58,1.08),(8.17,2.70),(10.35,2.97)}
+  \fill \p circle (1.6pt);
+% labels
+\node[left] at (0,1.62) {$(0,0)$};
+\node[right] at (12.41,0.81) {$(T,y_i)$};
+\node[right] at (12.41,3.42) {$(T,y_j)$};
+\node at (7.11,2.40) {$\bar p$};
+\node at (11.37,2.81) {$A_j$};
+\node at (11.37,1.39) {$A_i$};
+\end{tikzpicture}
+\caption{Time is horizontal and space is vertical. The geodesic $A_i$ is solid, and the geodesic $A_j$ is dashed after the last common point $\bar p$ of $A_i$ and $A_j$. They start at $(0,0)$ and end at $(T,y_i)$ and $(T,y_j)$, and they are polygonal paths through the points of $\Pi$ that they visit, drawn as black dots. The other points of $\Pi$ are drawn in gray. The light gray region is the strip $S^v_{I_v}$ over the dyadic interval $\mathsf{B}_v=[a_v,a_v+v)$ that contains the time $\tau$ of $\bar p$. The $\sigma$-field $\mathcal{D}_v$ is generated by $\theta$, the index $I_v$ and the configuration $\Xi_v$ outside the light gray strip. The dark gray region is the strip over the dyadic interval $I=[a_v+v/2,a_v+v/2+\ell v)$ of length $\ell v$, where $\ell=2^{-k_0}$ is the number of Definition~\ref{st:16.12}. The figure shows the event, used in the proof of Lemma~\ref{st:16.13}, that the last common point lies in this strip.}
+\label{fig:23}
+\end{figure}
+
+\subsection{\texorpdfstring{Random grids and the $\sigma$-fields $\mathcal{D}_v$}{Random grids and the sigma-fields D\_v}}\label{sec:16.3}
+Recall from Definition~\ref{st:10.9} that a number is called dyadic if it is an integer power of $2$. Let $U_0=U_0(T,\kappa)$ be the largest dyadic number with $U_0\le\kappa T/256$, as in Definition~\ref{st:10.9}. We enlarge the probability space by a random variable $\theta$ that is uniformly distributed on $[0,U_0]$ and independent of $\Pi$. From now on, $\P$ and $\E$ refer to the joint law of $(\theta,\Pi)$. For a dyadic number $v\le U_0$ and $n\in\Z$, we define the interval and the strip
+\[
+B^v_n \coloneqq [\theta+nv,\theta+(n+1)v) \quad\text{and}\quad S^v_n \coloneqq B^v_n\times\R.
+\]
+We call the intervals $B^v_n$ the dyadic intervals of length $v$. Since $U_0/v$ is an integer, for each $v$ these intervals form the grid of Definition~\ref{st:10.9} with the origin $\theta$. The grids are nested: each $B^v_n$ is the disjoint union of the $2^r$ intervals $B^{2^{-r}v}_{n'}$ that it contains. We let $I_v\in\Z$ denote the index with $\tau\in B^v_{I_v}$, and we write
+\[
+\mathsf{B}_v \coloneqq B^v_{I_v} = [a_v,a_v+v) \quad\text{with}\quad a_v \coloneqq \theta+I_vv
+\]
+for the dyadic interval of length $v$ containing $\tau$. We define $\Xi_v$ to be the restriction of $\Pi$ to $\R^2\setminus S^v_{I_v}$, that is, the configuration outside the strip over $\mathsf{B}_v$, and we define the $\sigma$-field
+\[
+\mathcal{D}_v \coloneqq \sigma(\theta,I_v,\Xi_v).
+\]
+Here $\Xi_v$ is a random element of the space $\mathsf{N}$ of Section~\ref{sec:3.1}; indeed, its counts are $\Xi_v(A)=\sum_n\1\{I_v=n\}\Pi(A\setminus S^v_n)$, which are measurable by Lemma~\ref{st:16.3}(b). For each $n\in\Z$, we also define the $\sigma$-field $\mathcal{F}^v_n\coloneqq\sigma(\theta,\Pi_{\R^2\setminus S^v_n})$ generated by $\theta$ and the configuration outside the strip $S^v_n$. Figure~\ref{fig:23} illustrates the construction.
+
+\begin{lemma}\label{st:16.4}
+If $v'<v\le U_0$ are dyadic, then $\mathcal{D}_v\subset\mathcal{D}_{v'}$.
+\end{lemma}
+
+\begin{proof}
+Let $r\ge 1$ be the integer with $v=2^rv'$. The interval of length $v$ containing $\tau$ contains the interval of length $v'$ containing $\tau$. Then $I_v=\lfloor I_{v'}/2^r\rfloor$ is a function of $I_{v'}$, and $S^v_{I_v}\supset S^{v'}_{I_{v'}}$. Further, $\Xi_v$ is the restriction of $\Xi_{v'}$ to $\R^2\setminus S^v_{I_v}$, which is a measurable function of $(\theta,I_{v'},\Xi_{v'})$. We conclude that every generator of $\mathcal{D}_v$ is $\mathcal{D}_{v'}$-measurable.
+\end{proof}
+
+The next lemma identifies the conditional law of the configuration in the strip $S^v_{I_v}$ given $\mathcal{D}_v$. Let $v\le U_0$ be dyadic. For $\theta\in[0,U_0]$ and $n\in\Z$, let $\nu^\theta_n$ denote the law of a Poisson process with intensity Lebesgue measure on the strip $S^v_n$, which depends on $\theta$. For a configuration $\omega_{\mathrm{out}}$ on $\R^2\setminus S^v_n$ and a bounded measurable function $f$ of $(\theta,\Pi)$, we define
+\[
+\Phi^v_n(\theta,\omega_{\mathrm{out}}) \coloneqq \frac{\int f(\theta,\omega_{\mathrm{out}}+\omega)\,\1\{I_v(\theta,\omega_{\mathrm{out}}+\omega)=n\}\,\nu^\theta_n(\dd\omega)}{\int\1\{I_v(\theta,\omega_{\mathrm{out}}+\omega)=n\}\,\nu^\theta_n(\dd\omega)},
+\]
+with the convention $0/0=0$, where $I_v(\theta,\omega)$ denotes the index $I_v$ computed for the grid origin $\theta$ and the configuration $\omega$. The function $\Phi^v_n$ depends on $f$; we do not indicate this dependence in the notation. The measure $\nu^\theta_n$ is the image of the law of a Poisson process with intensity Lebesgue measure on $[nv,(n+1)v)\times\R$ under the translation by $\theta$ in time. By Fubini's theorem, this implies that $\Phi^v_n$ is measurable in $(\theta,\omega_{\mathrm{out}})$.
+
+\begin{lemma}\label{st:16.5}
+Let $Y=f(\theta,\Pi)$, where $f$ is bounded and measurable, let $v\le U_0$ be dyadic and let $n\in\Z$. Then $\E[Y\mid\mathcal{D}_v]=\Phi^v_n(\theta,\Xi_v)$ almost surely on the event $\{I_v=n\}$.
+\end{lemma}
+
+In other words, given $\mathcal{D}_v$, on the event $\{I_v=n\}$ the configuration in the strip $S^v_n$ has the law of a Poisson process with intensity Lebesgue measure on $S^v_n$, conditioned on the event that $\tau\in B^v_n$.
+
+\begin{proof}
+Let $\Pi'$ be the image of $\Pi$ under the map $(t,z)\mapsto(t-\theta,z)$. Since $\theta$ is independent of $\Pi$ and the law of $\Pi$ is invariant under deterministic time translations, $\Pi'$ is a Poisson process with intensity Lebesgue measure, independent of $\theta$. The strip $S^v_n$ corresponds to the deterministic strip $[nv,(n+1)v)\times\R$. By the independence of the restrictions of a Poisson process to disjoint sets, the restriction of $\Pi'$ to $[nv,(n+1)v)\times\R$ is independent of $\theta$ and of the restriction of $\Pi'$ to the complement of this strip; the latter two generate $\mathcal{F}^v_n$. Translating back, we find that, given $\mathcal{F}^v_n$, the configuration $\Pi_{S^v_n}$ has law $\nu^\theta_n$. By Fubini's theorem, applied to the independent pair consisting of the configuration in $S^v_n$ and the $\mathcal{F}^v_n$-measurable variables, $\E[Y\1\{I_v=n\}\mid\mathcal{F}^v_n]$ and $\P(I_v=n\mid\mathcal{F}^v_n)$ are given by the numerator and the denominator of $\Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})$, respectively. That is, almost surely,
+\begin{equation}\label{eq:16.6}
+\E[Y\1\{I_v=n\}\mid\mathcal{F}^v_n] = \Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})\,\P(I_v=n\mid\mathcal{F}^v_n);
+\end{equation}
+where the denominator vanishes, so does the numerator, since $Y$ is bounded.
+
+Let $\mathfrak{E}$ be the class of events $E$ such that for every $n$ there exists $E_n\in\mathcal{F}^v_n$ with $E\cap\{I_v=n\}=E_n\cap\{I_v=n\}$. Then $\mathfrak{E}$ is a $\sigma$-field. It contains $\sigma(\theta)$, since $\theta$ is $\mathcal{F}^v_n$-measurable for every $n$, and $\sigma(I_v)$, since for every $n'$ the event $\{I_v=n'\}\cap\{I_v=n\}$ is empty or equal to $\{I_v=n\}$. It also contains $\sigma(\Xi_v)$, since $\Xi_v=\Pi_{\R^2\setminus S^v_n}$ on $\{I_v=n\}$. Since $\mathfrak{E}$ is a $\sigma$-field containing the generators of $\mathcal{D}_v$, we have $\mathcal{D}_v\subset\mathfrak{E}$. The random variable $\Psi=\sum_n\1\{I_v=n\}\Phi^v_n(\theta,\Xi_v)$ is $\mathcal{D}_v$-measurable. For $E\in\mathcal{D}_v$, with $E_n$ as above, \eqref{eq:16.6} gives
+\begin{align*}
+\E[Y\1_E] &= \sum_n\E\bigl[\E[Y\1\{I_v=n\}\mid\mathcal{F}^v_n]\,\1_{E_n}\bigr] = \sum_n\E\bigl[\Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})\,\P(I_v=n\mid\mathcal{F}^v_n)\,\1_{E_n}\bigr]\\
+&= \sum_n\E\bigl[\Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})\,\1\{I_v=n\}\,\1_{E_n}\bigr] = \E[\Psi\1_E].
+\end{align*}
+In the first equality, we use that $E\cap\{I_v=n\}=E_n\cap\{I_v=n\}$ and $E_n\in\mathcal{F}^v_n$. In the third equality, we use that $\Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})\1_{E_n}$ is bounded and $\mathcal{F}^v_n$-measurable. In the last equality, we use that $\Phi^v_n(\theta,\Pi_{\R^2\setminus S^v_n})=\Psi$ and $E_n\cap\{I_v=n\}=E\cap\{I_v=n\}$ on $\{I_v=n\}$. Since $\Psi$ is $\mathcal{D}_v$-measurable, we conclude that $\Psi=\E[Y\mid\mathcal{D}_v]$ almost surely, which is the claim.
+\end{proof}
+
+Fix $Q>0$. We define
+\[
+Z \coloneqq C\wedge Q \quad\text{and}\quad Z_v \coloneqq \E[Z\mid\mathcal{D}_v] \quad\text{for dyadic } v\le U_0.
+\]
+Since $C\ge 0$ almost surely, we have $Z\in[0,Q]$ and $Z_v\in[0,Q]$ almost surely. By Lemma~\ref{st:16.4}, the $\sigma$-fields $\mathcal{D}_v$ increase as $v$ decreases. By the tower property, for dyadic $v'\le v\le U_0$ we have $\E[Z_{v'}\mid\mathcal{D}_v]=Z_v$. That is, $(Z_v)$, indexed by the dyadic numbers $v\le U_0$ in decreasing order, is the martingale of conditional expectations of $Z$ with respect to the filtration $(\mathcal{D}_v)$. In particular, its increments are orthogonal in $L^2$: if $v_1'\le v_1\le v_2'\le v_2$, then $Z_{v_2'}-Z_{v_2}$ is $\mathcal{D}_{v_1}$-measurable and $\E[Z_{v_1'}-Z_{v_1}\mid\mathcal{D}_{v_1}]=0$, which implies that $\E[(Z_{v_1'}-Z_{v_1})(Z_{v_2'}-Z_{v_2})]=0$. The next lemma uses this orthogonality to show that the increments over a fixed ratio of scales are small for most scales.
+
+\begin{lemma}\label{st:16.6}
+Let $k_0\ge 1$ be an integer, let $\ell=2^{-k_0}$, and let $\mathsf{V}$ be a finite set of dyadic numbers in $(0,U_0]$. Then
+\[
+\sum_{v\in\mathsf{V}}\|Z_{\ell v}-Z_v\|_2^2\le k_0Q^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For $r\in\{0,\dots,k_0-1\}$, let $\mathsf{V}^{(r)}$ be the set of $v\in\mathsf{V}$ with $\log_2v\equiv r\pmod{k_0}$. Fix $r$ with $\mathsf{V}^{(r)}\ne\emptyset$. Let $u_0=\max\mathsf{V}^{(r)}$, let $u_{n+1}=\ell u_n$ for $n\ge 0$, and let $s\ge 1$ be the integer with $u_{s-1}=\min\mathsf{V}^{(r)}$. Every $v\in\mathsf{V}^{(r)}$ equals $u_n$ for some $n<s$, and then $Z_{\ell v}-Z_v=Z_{u_{n+1}}-Z_{u_n}$. By the orthogonality of the increments of $(Z_v)$, we have
+\[
+\sum_{v\in\mathsf{V}^{(r)}}\|Z_{\ell v}-Z_v\|_2^2\le\sum_{n<s}\|Z_{u_{n+1}}-Z_{u_n}\|_2^2 = \|Z_{u_s}-Z_{u_0}\|_2^2 = \E Z_{u_s}^2-\E Z_{u_0}^2\le Q^2.
+\]
+In the second equality, we use that $\E[Z_{u_s}Z_{u_0}]=\E[Z_{u_0}^2]$, which holds since $Z_{u_0}$ is $\mathcal{D}_{u_s}$-measurable and $Z_{u_0}=\E[Z_{u_s}\mid\mathcal{D}_{u_0}]$; in the last inequality, we use that $0\le Z_{u_s}\le Q$. Summing over the $k_0$ values of $r$ gives the claim.
+\end{proof}
+
+\subsection{Conditions on the configuration outside a dyadic interval}\label{sec:16.4}
+Fix $\xi\in(0,1/4)$. When $0<a_v<a_v+v<T$, we define, as in Sections~\ref{sec:11} and~\ref{sec:14},
+\[
+L(z) \coloneqq F_{0,a_v}(0,z) \quad\text{and}\quad R_k(z) \coloneqq F_{a_v+v,T}(z,y_k) \qquad\text{for } z\in\R \text{ and } k=i,j.
+\]
+By the half-open convention, these functions depend only on the points of $\Pi$ outside the strip $S^v_{I_v}$, that is, on $\Xi_v$ and $a_v$.
+
+We now show that $L$ and $R_k$ are continuous almost surely. Let $\mathbb{D}$ denote the set of dyadic rationals, that is, of numbers $q2^{-r}$ with $q\in\Z$ and $r\in\N$. The endpoints of all intervals $B^u_n$ of dyadic lengths $u\le U_0$ lie in $\theta+U_0\mathbb{D}$. The event that $\Pi$ has no point with time in $\theta+U_0\mathbb{D}$ is the countable intersection of the events $\{\Pi(\{\theta+U_0q\}\times\R)=0\}$ for $q\in\mathbb{D}$, and it is jointly measurable in $(\theta,\Pi)$. For each fixed $\theta$ it has probability one, and by Fubini's theorem it has probability one. We call the intersection of this event with the event $\Omega_{\mathrm{c}}$ of Lemma~\ref{st:16.3}(c) the \emph{continuity event}. By Lemma~\ref{st:16.3}(c), on the continuity event the functions $F_{0,a}(0,\cdot)$ and $F_{a+u,T}(\cdot,y_k)$ for $k\le m$ are continuous simultaneously for all intervals $[a,a+u)=B^u_n$ of all dyadic lengths $u\le U_0$ with $0<a<a+u<T$. On the continuity event, $L$ and $R_k$ are thus continuous whenever $0<a_v<a_v+v<T$.
+
+We call an element $\mathfrak{t}=(c,x_*,z_i,z_j,w_i,w_j)\in\R^6$ a tuple. Let $v>0$, and let $L,R_i,R_j:\R\to\R$ be functions. For a tuple $\mathfrak{t}$, we define $\zeta(x)\coloneqq c+v^{2/3}x$ and
+\begin{equation}\label{eq:16.7}
+f^{\mathfrak{t}}(x) \coloneqq \frac{L(\zeta(x))-L(\zeta(x_*))}{v^{1/3}} \quad\text{and}\quad g^{\mathfrak{t}}_k(y) \coloneqq \frac{R_k(\zeta(y))-R_k(\zeta(z_k))}{v^{1/3}} \qquad\text{for } x,y\in\R \text{ and } k=i,j.
+\end{equation}
+Note that $f^{\mathfrak{t}}(x_*)=0$ and $g^{\mathfrak{t}}_k(z_k)=0$.
+
+\begin{definition}\label{st:16.7}
+Let $v>0$, let $L,R_i,R_j:\R\to\R$ be functions, and let $K'<\infty$ and $\delta'\in(0,1]$. We say that a tuple $\mathfrak{t}=(c,x_*,z_i,z_j,w_i,w_j)$ satisfies the \emph{exterior conditions with constants $(K',\delta')$} if $|x_*|,|z_i|,|z_j|,|w_i|,|w_j|\le K'$ and $z_j-z_i\ge\delta'$, and if for both $k\in\{i,j\}$, with $l$ the other element of $\{i,j\}$, we have
+\begin{align}
+f^{\mathfrak{t}}(x)+g^{\mathfrak{t}}_k(y)-\tfrac12(y-x)^2 &\le K'-\delta'(|x|+|y|)^{1/8} &&\text{for } x,y\in\R, \text{ and}\label{eq:16.8}\\
+g^{\mathfrak{t}}_k(z)+w_l &\le w_k-\delta' &&\text{for } z\in\R \text{ with } |z-z_l|\le\delta'.\label{eq:16.9}
+\end{align}
+We say that a tuple $\mathfrak{t}\in\Q^6$ satisfies the \emph{rational exterior conditions with constants $(K',\delta')$} if the same holds with \eqref{eq:16.8} required only for $x,y\in\Q$ and \eqref{eq:16.9} required only for $z\in\Q$.
+\end{definition}
+
+Unless stated otherwise, the functions $L,R_i,R_j$ in Definition~\ref{st:16.7} are those defined above from $\Pi$ and the interval $\mathsf{B}_v$, and $v$ is the length of $\mathsf{B}_v$. Conditions \eqref{eq:16.8} and \eqref{eq:16.9} are the conditions \eqref{eq:14.3} and \eqref{eq:14.4} of Section~\ref{sec:14} for the interval $\mathsf{B}_v$, in the coordinates $x\mapsto c+v^{2/3}x$ centered at $c$. That is, when $\mathsf{B}_v$ is a fixed interval $B$, a tuple satisfies the exterior conditions with constants $(K',\delta')$ if and only if it belongs to the set $\mathcal{X}_B(K',\delta')$ of Definition~\ref{st:14.2}, with the indices $i,j$ in the roles of $1,2$. Further, since $f^{\mathfrak{t}}(x_*)=0$ and $g^{\mathfrak{t}}_k(z_k)=0$, if a tuple satisfies the exterior conditions with constants $(K',\delta')$ and the functions $f^{\mathfrak{t}},g^{\mathfrak{t}}_i,g^{\mathfrak{t}}_j$ are continuous, then these functions, together with $x_*,z_i,z_j,w_i,w_j$, satisfy \eqref{eq:15.1} to~\eqref{eq:15.3} of Section~\ref{sec:15} with the constants $(K',\delta',1/8)$, the indices $i,j$ in the roles of $1,2$. That is, they form exterior data with constants $(K',\delta',1/8)$ in the sense of Definition~\ref{st:15.1}.
+
+\begin{definition}\label{st:16.8}
+Let $K, \delta$ and $v_0$, where $K<\infty$ and $\delta\in(0,1]$, be the constants given by Theorem~\ref{st:14.3} with $C_*=\max(1,D/b_-)$, with the present $\kappa$ and with $\eta=\epsilon=\xi$, together with the parameter $A$ of Definition~\ref{st:10.9} given there. Let
+\[
+K_1 \coloneqq K+3 \quad\text{and}\quad \delta_1 \coloneqq \delta/2.
+\]
+For a dyadic number $v\le U_0$, we define $\mathcal{G}_v$ to be the event that $0<a_v<a_v+v<T$ and that some tuple $\mathfrak{t}\in\Q^6$ satisfies the rational exterior conditions with constants $(K_1,\delta_1)$. On $\mathcal{G}_v$, we define $\mathfrak{t}_v$ to be the first such tuple in a fixed enumeration of $\Q^6$.
+\end{definition}
+
+\begin{lemma}\label{st:16.9}
+Let $v\le U_0$ be dyadic. Then $\mathcal{G}_v\in\mathcal{D}_v$ and $\mathfrak{t}_v$ is $\mathcal{D}_v$-measurable. Further, almost surely on $\mathcal{G}_v$, the tuple $\mathfrak{t}_v$ satisfies the exterior conditions with constants $(K_1,\delta_1)$.
+\end{lemma}
+
+\begin{proof}
+On the event $\{I_v=n\}$, we have $a_v=\theta+nv$, and $L(z)=F_{0,\theta+nv}(0,z)$ and $R_k(z)=F_{\theta+(n+1)v,T}(z,y_k)$ are evaluated in the configuration $\Xi_v$. By Lemma~\ref{st:16.3}(a), for each fixed $z$ these are measurable functions of $(\theta,\Xi_v)$. The event that a fixed tuple $\mathfrak{t}\in\Q^6$ satisfies the rational exterior conditions is a countable intersection of events of the form $\{X\le b\}$, where $b$ is a constant and $X$ is a measurable function of finitely many such values. Then $\mathcal{G}_v\cap\{I_v=n\}$, which is a countable union over $\mathfrak{t}\in\Q^6$ of such intersections intersected with $\{I_v=n\}$, lies in $\mathcal{D}_v$. Taking the union over $n$, we obtain $\mathcal{G}_v\in\mathcal{D}_v$. In the same way, the event $\{\mathfrak{t}_v=\mathfrak{t}\}$ lies in $\mathcal{D}_v$ for each $\mathfrak{t}\in\Q^6$, which implies that $\mathfrak{t}_v$ is $\mathcal{D}_v$-measurable. On the continuity event, both sides of \eqref{eq:16.8} and \eqref{eq:16.9} are continuous in $x, y$ and $z$. Then the rational versions of these conditions imply the versions for real arguments; for \eqref{eq:16.9}, we use that every real $z$ with $|z-z_l|\le\delta_1$ is a limit of rational numbers in the same closed interval. Since the continuity event has probability one, this proves the last claim.
+\end{proof}
+
+\begin{lemma}\label{st:16.10}
+Let $T\ge T_*$, and let $v$ be dyadic with $v_0\le v\le U_0$. Then $\P(\mathcal{C}_\kappa\setminus\mathcal{G}_v)\le 3\xi$.
+\end{lemma}
+
+\begin{proof}
+We first remove the event that $\tau$ is close to an endpoint of $\mathsf{B}_v$. We define the event $\mathcal{T}_v\coloneqq\{\tau\in[a_v+\xi v,a_v+(1-\xi)v]\}$. Since $U_0/v$ is an integer, $\theta$ modulo $v$ is uniformly distributed on $[0,v)$. Since $\tau$ is independent of $\theta$, this implies that $\tau-a_v$, which is the residue of $\tau-\theta$ modulo $v$, is uniformly distributed on $[0,v)$. This gives $\P(\mathcal{T}_v^c)=2\xi$. It remains to show that
+\begin{equation}\label{eq:16.10}
+\P(\mathcal{C}_\kappa\cap\mathcal{T}_v\setminus\mathcal{G}_v)\le\xi.
+\end{equation}
+
+By Lemma~\ref{st:16.9}, all events involved are jointly measurable in $(\theta,\Pi)$. Since $\theta$ is independent of $\Pi$, by Fubini's theorem it suffices to show that for every $o\in[0,U_0]$, the event obtained by setting $\theta=o$ in $\mathcal{C}_\kappa\cap\mathcal{T}_v\setminus\mathcal{G}_v$ has probability at most $\xi$. Fix $o\in[0,U_0]$ and set $\theta=o$; then all intervals $B^v_n$ are deterministic. On $\mathcal{C}_\kappa$, we have $a_v>\tau-v\ge\kappa T-U_0>0$ and $a_v+v\le\tau+v\le(1-\kappa)T+U_0<T$. By Theorem~\ref{st:14.3}(i)(b), applied to the geodesics $A_i$ and $A_j$ in the roles of $A_1$ and $A_2$ with the grid origin $o$, there exists an event $\mathfrak{B}$ in the completion of $\sigma(\Pi,\Phi)$, where $\Phi$ is the family of Poisson processes of Definition~\ref{st:11.1}, independent of $\Pi$, with $\P(\mathcal{C}_\kappa\cap\mathcal{T}_v\cap\mathfrak{B})\le\xi$, such that on $(\mathcal{C}_\kappa\cap\mathcal{T}_v)\setminus\mathfrak{B}$ the tuple $\mathfrak{s}=(x_B,x_*,z_i,z_j,w_i,w_j)\in\R^6$ given there, with $B=\mathsf{B}_v$, belongs to $\mathcal{X}_B(K,\delta)$, that is, it satisfies the exterior conditions with constants $(K,\delta)$; here we use that, for $\eta=\xi$, the event $\mathcal{C}^\eta_\kappa$ of Theorem~\ref{st:14.3} is $\mathcal{C}_\kappa\cap\mathcal{T}_v$, and $x_B$ is the reference center of Definition~\ref{st:11.3}. We show below that on the continuity event, the existence of such a tuple implies $\mathcal{G}_v$. Since $\mathcal{G}_v$ does not depend on $\Phi$, this gives \eqref{eq:16.10} for $\theta=o$. This is the content of Theorem~\ref{st:14.3}(ii) for a fixed interval. We repeat the short argument since we need the event $\mathcal{G}_v$ to be defined jointly in the grid origin $\theta$.
+
+We first move the center to a rational point. Fix $c\in\Q$ with $|r|\le 1$, where $r=(c-x_B)/v^{2/3}$, and let $\mathfrak{s}'=(c,x_*-r,z_i-r,z_j-r,w_i,w_j)$. Since $c+v^{2/3}x=x_B+v^{2/3}(x+r)$, we have $f^{\mathfrak{s}'}(x)=f^{\mathfrak{s}}(x+r)$ and $g^{\mathfrak{s}'}_k(y)=g^{\mathfrak{s}}_k(y+r)$. Further, $y-x=(y+r)-(x+r)$, and by the triangle inequality and the subadditivity of $t\mapsto t^{1/8}$ on $[0,\infty)$, we have $(|x|+|y|)^{1/8}\le(|x+r|+|y+r|)^{1/8}+(2|r|)^{1/8}$. Then \eqref{eq:16.8} holds for $\mathfrak{s}'$ with $K$ replaced by $K+\delta(2|r|)^{1/8}\le K+2^{1/8}$ and with the same $\delta$. The condition \eqref{eq:16.9} for $\mathfrak{s}'$ is the same as for $\mathfrak{s}$, since $|(z+r)-z_l|=|z-(z_l-r)|$. Moreover, $|x_*-r|,|z_k-r|\le K+1$, and $(z_j-r)-(z_i-r)=z_j-z_i\ge\delta$.
+
+Next, we make the remaining entries rational. We write $\bar x\coloneqq x_*-r$ and $\bar z_k\coloneqq z_k-r$, and $\bar f\coloneqq f^{\mathfrak{s}'}$ and $\bar g_k\coloneqq g^{\mathfrak{s}'}_k$. On the continuity event, these functions are continuous, and $\bar f(\bar x)=0$ and $\bar g_k(\bar z_k)=0$. Let $x_*',z_i',z_j'$ be rational numbers with $|x_*'-\bar x|\le 1$ and $|\bar f(x_*')|\le 1$, and with $|z_k'-\bar z_k|\le\delta/8$ and $|\bar g_k(z_k')|\le\delta/8$, and let $w_i',w_j'$ be rational numbers with $|w_k'-(w_k-\bar g_k(z_k'))|\le\delta/8$; such numbers exist since $\bar f$ and $\bar g_k$ are continuous. Let $\mathfrak{t}\coloneqq(c,x_*',z_i',z_j',w_i',w_j')\in\Q^6$. Then $f^{\mathfrak{t}}=\bar f-\bar f(x_*')$ and $g^{\mathfrak{t}}_k=\bar g_k-\bar g_k(z_k')$. By \eqref{eq:16.8} for $\mathfrak{s}'$,
+\[
+f^{\mathfrak{t}}(x)+g^{\mathfrak{t}}_k(y)-\tfrac12(y-x)^2\le K+2^{1/8}+1+\frac{\delta}{8}-\delta(|x|+|y|)^{1/8}\le K_1-\delta_1(|x|+|y|)^{1/8}.
+\]
+If $|z-z_l'|\le\delta_1=\delta/2$, then $|z-\bar z_l|\le 5\delta/8\le\delta$, and \eqref{eq:16.9} for $\mathfrak{s}'$ gives
+\[
+g^{\mathfrak{t}}_k(z)+w_l'\le\bar g_k(z)-\bar g_k(z_k')+w_l-\bar g_l(z_l')+\frac{\delta}{8}\le w_k-\bar g_k(z_k')-\delta+\frac{2\delta}{8}\le w_k'-\delta+\frac{3\delta}{8}\le w_k'-\delta_1.
+\]
+In the second inequality, we also use that $-\bar g_l(z_l')\le\delta/8$. Finally, $|x_*'|,|z_k'|\le K+2$ and $|w_k'|\le K+1$, and $z_j'-z_i'\ge\delta-\delta/4\ge\delta_1$. We conclude that $\mathfrak{t}$ satisfies the exterior conditions with constants $(K_1,\delta_1)$, in particular the rational exterior conditions, and $\mathcal{G}_v$ holds. This completes the proof.
+\end{proof}
+
+We note that the event $\mathcal{G}_v$ and the tuple $\mathfrak{t}_v$ are functions of $(\theta,I_v,\Xi_v)$ alone. The family $\Phi$ of Definition~\ref{st:11.1} enters only through the probability bound of Theorem~\ref{st:14.3}, separately for each fixed grid origin. No simultaneous choice of such families for different grid origins is needed.
+
+\subsection{The conditional second moment bound}\label{sec:16.5}
+In this subsection, we use Lemma~\ref{st:15.2} to prove a lower bound for the conditional second moment of the increment $Z_{\ell v}-Z_v$ given $\mathcal{D}_v$. We first transfer Lemma~\ref{st:15.2} from the problem with the rescaled functions $f,g_1,g_2$ of Section~\ref{sec:15} to the point-to-point problems from $(0,0)$ to $(T,y_i)$ and $(T,y_j)$.
+
+Let $B=[a,a+v)$ be a deterministic interval, and let $I\subset B$ be an interval. We write the configuration as $\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$, where $\omega_{\mathrm{out}}, \omega_{\mathrm{mid}}$ and $\omega_{\mathrm{in}}$ are its restrictions to $(\R\setminus B)\times\R, (B\setminus I)\times\R$ and $I\times\R$, respectively. For $\Pi$ these three restrictions are independent Poisson processes, and we let $\nu_{\mathrm{out}}, \nu_{\mathrm{mid}}$ and $\nu_{\mathrm{in}}$ denote their laws.
+
+\begin{lemma}\label{st:16.11}
+Let $\epsilon\in(0,1/4)$ and $\delta'\in(0,1]$, and let $K'<\infty$. Let the integer $k_0\ge 3$ and the numbers $p>0$ and $v_1<\infty$ be given by Lemma~\ref{st:15.2} for $(\epsilon,K',\delta',1/8)$, where $v_1$ is the number denoted $v_0$ there, and let $\ell=2^{-k_0}$. Let $T$, the terminals and the pair $i<j$ be as in Section~\ref{sec:16.1}. Let $v\ge v_1$, let $B=[a,a+v)$ be a deterministic interval with $0<a<a+v<T$, and let $I=[a+v/2,a+v/2+\ell v)$. For a tuple $\mathfrak{t}$ with first entry $c$, let $C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})$ denote the random variable $C_{\ell v}$ of Section~\ref{sec:16.1} computed for the configuration $\omega_{\mathrm{in}}$ translated by $(-(a+v/2),-c)$; that is, $C^I_{\mathfrak{t}}$ is defined in the same way as $C_{\ell v}$, for the geodesics in the strip $I\times\R$ from $(a+v/2,c)$ to $(a+v/2+\ell v,c-(\ell v)^{2/3})$ and to $(a+v/2+\ell v,c+(\ell v)^{2/3})$. Let $\mathrm{Concl}_{\mathfrak{t}}$ denote the set of configurations $\omega$ such that the geodesics $A_i$ and $A_j$ for $\omega$ are unique, their last common point has time in $I$, and $C(\omega)=C^I_{\mathfrak{t}}(\omega_{I\times\R})$. Then there exists a $\nu_{\mathrm{out}}$-null set $N_{\mathrm{out}}$ with the following property. Let $\omega_{\mathrm{out}}\notin N_{\mathrm{out}}$, and let $\mathfrak{t}\in\Q^6$ be a tuple that satisfies the exterior conditions with constants $(K',\delta')$ for the length $v$ and the functions $L(z)=F_{0,a}(0,z)$ and $R_k(z)=F_{a+v,T}(z,y_k)$ for $k=i,j$, computed in the configuration $\omega_{\mathrm{out}}$, and assume that the functions $f^{\mathfrak{t}},g^{\mathfrak{t}}_i,g^{\mathfrak{t}}_j$ are continuous. Then
+\begin{equation}\label{eq:16.11}
+\nu_{\mathrm{mid}}\bigl(\mathcal{O}_{\mathfrak{t}}(\omega_{\mathrm{out}})\bigr)\ge p, \qquad\text{where}\quad \mathcal{O}_{\mathfrak{t}}(\omega_{\mathrm{out}}) \coloneqq \Bigl\{\omega_{\mathrm{mid}}:\ \nu_{\mathrm{in}}\bigl(\{\omega_{\mathrm{in}}:\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}\in\mathrm{Concl}_{\mathfrak{t}}\}\bigr)\ge 1-\epsilon\Bigr\}.
+\end{equation}
+Further, for every tuple $\mathfrak{t}$ and every $Q>0$, we have
+\begin{equation}\label{eq:16.12}
+\int(C^I_{\mathfrak{t}}\wedge Q)\,\dd\nu_{\mathrm{in}} = m_Q(\ell v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We begin with measurability and null sets. On the almost sure event of Lemma~\ref{st:4.5}(i), the geodesic between two deterministic points is unique if and only if exactly one list is maximizing; indeed, two distinct maximizing lists with the same polygon would be contained in a longer list with a larger listed score. Then the uniqueness of a geodesic is a countable Boolean combination of measurable events, and, with Lemma~\ref{st:16.3}, the set $\mathrm{Concl}_{\mathfrak{t}}$ is measurable. Let $\mathcal{U}$ be the measurable event that the geodesics $A_i$ and $A_j$ are unique, and let
+\[
+N_{\mathrm{out}} \coloneqq \bigl\{\omega_{\mathrm{out}}:(\nu_{\mathrm{mid}}\otimes\nu_{\mathrm{in}})\bigl(\{(\omega_{\mathrm{mid}},\omega_{\mathrm{in}}):\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}\notin\mathcal{U}\}\bigr)>0\bigr\}.
+\]
+By Fubini's theorem, $N_{\mathrm{out}}$ is measurable, also jointly with the position $a$ of the interval after translating the strip $B\times\R$ to $[0,v)\times\R$. Since $\P(\Pi\notin\mathcal{U})=0$ by Lemma~\ref{st:4.5}(vii), Fubini's theorem also shows that $N_{\mathrm{out}}$ is $\nu_{\mathrm{out}}$-null. For $\omega_{\mathrm{out}}\notin N_{\mathrm{out}}$, the geodesics $A_i$ and $A_j$ for $\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$ are unique for $(\nu_{\mathrm{mid}}\otimes\nu_{\mathrm{in}})$-almost every $(\omega_{\mathrm{mid}},\omega_{\mathrm{in}})$. Further, since $\Q$ is countable, Lemma~\ref{st:4.5}(vii) implies that for $\nu_{\mathrm{in}}$-almost every $\omega_{\mathrm{in}}$, the two geodesics in the definition of $C^I_{\mathfrak{t}}$ are unique for every rational center $c$.
+
+Next, we show that $C^I_{\mathfrak{t}}$ does not vanish when the two geodesics in its definition are unique and visit a common point. Let $\omega_{\mathrm{in}}$ be such that the two geodesics $\gamma_-$ and $\gamma_+$ in the definition of $C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})$ for a center $c$ are unique, and suppose that they have a last common point $\bar p$. Their outgoing velocities at $\bar p$ differ. Indeed, otherwise, since both are polygonal paths through finitely many points (Lemma~\ref{st:4.5}(i)), they would coincide after $t_{\bar p}$ up to the first later time at which one of them visits a point, and that point would be visited by both, contradicting the choice of $\bar p$. If neither visits a later point, they would end at the same point, contradicting $c-(\ell v)^{2/3}\ne c+(\ell v)^{2/3}$. Both deletion losses at $\bar p$ are positive. Indeed, by Lemma~\ref{st:4.5}(i), the optimum for $\omega_{\mathrm{in}}\setminus\{\bar p\}$ is attained, since the finite set of lists given there for $\omega_{\mathrm{in}}$ also serves for $\omega_{\mathrm{in}}\setminus\{\bar p\}$, whose lists are lists of $\omega_{\mathrm{in}}$ with the same listed scores. It is attained by a path that either equals $\gamma_\pm$, in which case its score has decreased by one, or differs from $\gamma_\pm$, in which case its score in $\omega_{\mathrm{in}}$ is strictly less than the optimum by uniqueness. Since the outgoing velocities differ and both deletion losses are positive, we have $C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})\ne 0$.
+
+We now transfer Lemma~\ref{st:15.2} to the full problem. Fix $\omega_{\mathrm{out}}\notin N_{\mathrm{out}}$ and a tuple $\mathfrak{t}\in\Q^6$ as in the statement, and write $\mathfrak{t}=(c,x_*,z_i,z_j,w_i,w_j)$. Let $\Gamma(t,z)\coloneqq((t-a)/v,(z-c)/v^{2/3})$. This map sends a Poisson process with intensity Lebesgue measure on $B\times\R$ to a configuration with the law of $\widehat{\Pi}\cap([0,1)\times\R)$, where $\widehat{\Pi}$ is the rescaled Poisson process of Section~\ref{sec:15}; it sends $I$ to $[1/2,1/2+\ell)$, and it sends $\nu_{\mathrm{mid}}\otimes\nu_{\mathrm{in}}$ to $\mu_O\otimes\mu_I$. The continuous functions $(f,g_1,g_2)=(f^{\mathfrak{t}},g^{\mathfrak{t}}_i,g^{\mathfrak{t}}_j)$, together with $x_*$ and with $(z_1,z_2)=(z_i,z_j)$ and $(w_1,w_2)=(w_i,w_j)$, form exterior data with the constants $(K',\delta',1/8)$ in the sense of Definition~\ref{st:15.1}, as noted after Definition~\ref{st:16.7}. Let $\mathcal{O}'$ be the set of $\omega_{\mathrm{mid}}$ such that $\Gamma\omega_{\mathrm{mid}}$ lies in the set $G$ given by Lemma~\ref{st:15.2} and the geodesics $A_i$ and $A_j$ for $\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$ are unique for $\nu_{\mathrm{in}}$-almost every $\omega_{\mathrm{in}}$, and let $E'$ be the set of $\omega_{\mathrm{in}}$ such that $\Gamma\omega_{\mathrm{in}}$ lies in the set $E$ given by Lemma~\ref{st:15.2} and the two geodesics in the definition of $C^I_{\mathfrak{t}}$ are unique. By Lemma~\ref{st:15.2} and the previous paragraphs, we have $\nu_{\mathrm{mid}}(\mathcal{O}')\ge p$ and $\nu_{\mathrm{in}}(E')\ge 1-\epsilon$. Let $\omega_{\mathrm{mid}}\in\mathcal{O}'$ and $\omega_{\mathrm{in}}\in E'$ be such that $A_i$ and $A_j$ are unique for $\omega=\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$. We show that $\omega\in\mathrm{Concl}_{\mathfrak{t}}$; then $\mathcal{O}'\subset\mathcal{O}_{\mathfrak{t}}(\omega_{\mathrm{out}})$, and hence \eqref{eq:16.11}.
+
+For a path $\pi$ on $[a,a+v]$, let $\tilde\pi$ denote its image under $\Gamma$, which is a path on $[0,1]$. The path $\pi$ has kinetic energy $v^{1/3}\mathcal{E}(\tilde\pi)$. For $k\in\{i,j\}$, let $k'=1$ if $k=i$ and $k'=2$ if $k=j$. Then the functional $\Phi^{\Gamma\omega}_{k'}$ of problem $k'$ of Section~\ref{sec:15} is
+\[
+\Phi^{\Gamma\omega}_{k'}(\tilde\pi) = v^{-1/3}\bigl[L(\pi(a))+\mathcal{S}_{[a,a+v)}(\pi)+R_k(\pi(a+v))-gv-L(\zeta(x_*))-R_k(\zeta(z_k))\bigr],
+\]
+where $\mathcal{S}_{[a,a+v)}(\pi)$ denotes the score of $\pi$ in the strip $[a,a+v)\times\R$. By Lemma~\ref{st:16.2} at the times $a$ and $a+v$, the optimal value of problem $k'$ is $\mathrm{Opt}^{\Gamma\omega}_{k'}=v^{-1/3}[F_{0,T}(0,y_k)-gv-L(\zeta(x_*))-R_k(\zeta(z_k))]$. The same holds for the configuration $\omega\setminus\{p'\}$ for every point $p'$ of $\omega$ in $B\times\R$, because $L$ and $R_k$ do not depend on such points. We draw two conclusions. First, the restrictions of $A_i$ and $A_j$ to $[a,a+v]$ are optimizers $\pi_1$ and $\pi_2$ of problems $1$ and $2$; indeed, by Lemma~\ref{st:16.2}, the restrictions of $A_k$ to $[0,a]$ and to $[a+v,T]$ are geodesics, and they have scores $L(A_k(a))$ and $R_k(A_k(a+v))$, so that the image under $\Gamma$ of the restriction of $A_k$ to $[a,a+v]$ attains $\mathrm{Opt}^{\Gamma\omega}_{k'}$. Second, for a point $p'$ of $\omega$ in $B\times\R$, the full deletion loss of problem $k'$ at $p'$ equals the deletion loss $\Delta^k_{p'}$ of Section~\ref{sec:16.1}, computed for the configuration $\omega$. By Lemma~\ref{st:15.2}(b), the points visited by both $\pi_1$ and $\pi_2$ form a nonempty finite set, whose last element $\bar p$ has time in $I$ and is the last common point of the two geodesics in the definition of $C^I_{\mathfrak{t}}$. By the second conclusion and Lemma~\ref{st:15.2}(c), we have
+\begin{equation}\label{eq:16.13}
+(v_j^+-v_i^+)\min(\Delta^i_{\bar p},\Delta^j_{\bar p}) = C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})\ne 0,
+\end{equation}
+where $v_k^+$ denotes the outgoing velocity of $A_k$ at $\bar p$, which equals that of $\pi_{k'}$.
+
+The geodesics $A_i$ and $A_j$ have no common position at a time $t\ge a+v$. Indeed, suppose that $A_i(t)=A_j(t)$ for some $t\ge a+v$. By Lemma~\ref{st:16.2}, the restrictions of $A_i$ and $A_j$ to $[0,t]$ are both geodesics from $(0,0)$ to $(t,A_i(t))$, and they have equal scores. Then the concatenation of $A_j|_{[0,t]}$ and $A_i|_{[t,T]}$ is a geodesic from $(0,0)$ to $(T,y_i)$, which equals $A_i$ by uniqueness, and therefore $A_i=A_j$ on $[0,t]\supset[a,a+v]$. Then $\pi_1=\pi_2$, and these paths have the same outgoing velocity at $\bar p$. Hence the left side of \eqref{eq:16.13} vanishes, which contradicts $C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})\ne 0$. We conclude that the last common point of $A_i$ and $A_j$ is $\bar p$, that its time lies in $I$, and, by \eqref{eq:16.13}, that $C(\omega)=C^I_{\mathfrak{t}}(\omega_{\mathrm{in}})$. That is, $\omega\in\mathrm{Concl}_{\mathfrak{t}}$.
+
+Finally, we prove \eqref{eq:16.12}. The translation by $(-(a+v/2),-c)$ maps $\nu_{\mathrm{in}}$ to the law of a Poisson process with intensity Lebesgue measure on $[0,\ell v)\times\R$, and it maps $C^I_{\mathfrak{t}}$ to $C_{\ell v}$, which depends only on the points with times in $[0,\ell v)$. This gives \eqref{eq:16.12}.
+\end{proof}
+
+If the interval $B$ and the tuple $\mathfrak{t}$ are $\mathcal{D}_v$-measurable, then the event $\mathrm{Concl}_{\mathfrak{t}}$ is jointly measurable in $(\theta,\Pi)$ by Lemmas~\ref{st:16.3} and~\ref{st:16.9}. By Fubini's theorem, the map $\omega_{\mathrm{mid}}\mapsto\nu_{\mathrm{in}}(\mathrm{Concl}_{\mathfrak{t}})$ is then measurable jointly with $(\theta,\omega_{\mathrm{out}})$.
+
+\begin{definition}\label{st:16.12}
+Let $\xi\in(0,1/4)$, and let $K_1, \delta_1$ and $v_0$ be as in Definition~\ref{st:16.8}. Let $k_0, p$ and $v_1$ be the numbers given by Lemma~\ref{st:16.11} for $(\epsilon,K',\delta')=(\xi,K_1,\delta_1)$, that is, by Lemma~\ref{st:15.2} with $\alpha=1/8$. We define
+\[
+\ell \coloneqq 2^{-k_0} \quad\text{and}\quad v_2 \coloneqq \max(v_0,v_1,1).
+\]
+These numbers depend only on $\xi, \kappa$ and $D$.
+\end{definition}
+
+\begin{lemma}\label{st:16.13}
+Let $\xi\in(0,1/4)$, and let $k_0, p, \ell$ and $v_2$ be as in Definition~\ref{st:16.12}. Let $T\ge T_*$, and let $v$ be dyadic with $v_2\le v\le U_0$. Then, almost surely on $\mathcal{G}_v$,
+\begin{equation}\label{eq:16.14}
+\E\bigl[(Z_{\ell v}-Z_v)^2\mid\mathcal{D}_v\bigr]\ge p(1-\xi)\bigl(|Z_v-m_Q(\ell v)|-3Q\xi\bigr)_+^2.
+\end{equation}
+Further,
+\begin{equation}\label{eq:16.15}
+\E\bigl[\1_{\mathcal{C}_\kappa}|Z_v-m_Q(\ell v)|\bigr]\le 6Q\xi+\frac{\|Z_{\ell v}-Z_v\|_2}{\sqrt{p(1-\xi)}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We abbreviate $\bar m\coloneqq m_Q(\ell v)$. Fix $n\in\Z$; we work on the event $\{I_v=n\}\cap\mathcal{G}_v$. Let $B=B^v_n=[a,a+v)$ and $I=[a+v/2,a+v/2+\ell v)$. Since $k_0\ge 1$, we have $a+v/2=\theta+(n+1/2)v\in\theta+\ell v\Z$, so $I=B^{\ell v}_{n'}$ with $n'=(n+1/2)/\ell\in\Z$. Then $\{\tau\in I\}=\{I_{\ell v}=n'\}$. We write the configuration in the strip $S^v_n$ as $\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$ as above, and we let $\omega_{\mathrm{out}}\coloneqq\Xi_v$. Given $\theta$, the interval $B$ is deterministic, and on $\{I_v=n\}$ we have $\Xi_v=\Pi_{\R^2\setminus S^v_n}$. By Lemma~\ref{st:16.9}, Lemma~\ref{st:16.11} with $\epsilon=\xi$, and Fubini's theorem over $\theta$, almost surely on $\{I_v=n\}\cap\mathcal{G}_v$ the following holds: $\omega_{\mathrm{out}}\notin N_{\mathrm{out}}$, the tuple $\mathfrak{t}_v\in\Q^6$ satisfies the exterior conditions with constants $(K_1,\delta_1)$ for the functions $L$ and $R_k$ computed in $\omega_{\mathrm{out}}$, and the functions $f^{\mathfrak{t}_v},g^{\mathfrak{t}_v}_i,g^{\mathfrak{t}_v}_j$ are continuous. Let $\mathcal{O}\coloneqq\mathcal{O}_{\mathfrak{t}_v}(\omega_{\mathrm{out}})$ and $C^I\coloneqq C^I_{\mathfrak{t}_v}$. By \eqref{eq:16.11}, we have $\nu_{\mathrm{mid}}(\mathcal{O})\ge p$.
+
+We first compute a conditional mean. Fix $\omega_{\mathrm{mid}}\in\mathcal{O}$, and define the sets
+\[
+\mathcal{I} \coloneqq \{\omega_{\mathrm{in}}:\tau\in I\} \quad\text{and}\quad \mathcal{K} \coloneqq \{\omega_{\mathrm{in}}:\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}\in\mathrm{Concl}_{\mathfrak{t}_v}\},
+\]
+where $\tau$ is computed for the configuration $\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}+\omega_{\mathrm{in}}$. Then $\mathcal{K}\subset\mathcal{I}$ and $\nu_{\mathrm{in}}(\mathcal{I})\ge\nu_{\mathrm{in}}(\mathcal{K})\ge 1-\xi$, and on $\mathcal{K}$ we have $Z=C^I\wedge Q$. We define
+\[
+\bar Z(\omega_{\mathrm{out}},\omega_{\mathrm{mid}}) \coloneqq \frac{\nu_{\mathrm{in}}(Z\1_{\mathcal{I}})}{\nu_{\mathrm{in}}(\mathcal{I})},
+\]
+where $Z$ is regarded as a function of $\omega_{\mathrm{in}}$. Since $Z$ and $C^I\wedge Q$ take values in $[0,Q]$, we have
+\[
+\Bigl|\bar Z-\frac{\nu_{\mathrm{in}}((C^I\wedge Q)\1_{\mathcal{I}})}{\nu_{\mathrm{in}}(\mathcal{I})}\Bigr|\le\frac{Q\,\nu_{\mathrm{in}}(\mathcal{I}\setminus\mathcal{K})}{\nu_{\mathrm{in}}(\mathcal{I})}\le\frac{Q\xi}{1-\xi}.
+\]
+Further, for every function $X$ of $\omega_{\mathrm{in}}$ with values in $[0,Q]$, we have
+\[
+\frac{\nu_{\mathrm{in}}(X\1_{\mathcal{I}})}{\nu_{\mathrm{in}}(\mathcal{I})}-\nu_{\mathrm{in}}(X) = \bigl(1-\nu_{\mathrm{in}}(\mathcal{I})\bigr)\bigl(\nu_{\mathrm{in}}(X\mid\mathcal{I})-\nu_{\mathrm{in}}(X\mid\mathcal{I}^c)\bigr),
+\]
+whose absolute value is at most $Q\xi$; if $\nu_{\mathrm{in}}(\mathcal{I})=1$, it vanishes. Using this with $X=C^I\wedge Q$, together with \eqref{eq:16.12} and $\xi<1/4$, we obtain
+\begin{equation}\label{eq:16.16}
+|\bar Z(\omega_{\mathrm{out}},\omega_{\mathrm{mid}})-\bar m|\le\frac{Q\xi}{1-\xi}+Q\xi\le 3Q\xi \qquad\text{for } \omega_{\mathrm{mid}}\in\mathcal{O}.
+\end{equation}
+
+We now identify $Z_{\ell v}$. The configuration outside the strip $S^{\ell v}_{n'}=I\times\R$ is $\omega_{\mathrm{out}}+\omega_{\mathrm{mid}}$. By Lemma~\ref{st:16.5} with $\ell v$ in place of $v$, on the event $\{I_{\ell v}=n'\}$ we have, almost surely, $Z_{\ell v}=\Phi^{\ell v}_{n'}(\theta,\omega_{\mathrm{out}}+\omega_{\mathrm{mid}})=\bar Z(\omega_{\mathrm{out}},\omega_{\mathrm{mid}})$; here we use that the law of the configuration in $I\times\R$ is $\nu_{\mathrm{in}}$, so that the denominator in $\Phi^{\ell v}_{n'}$ is $\nu_{\mathrm{in}}(\mathcal{I})$. We define the event
+\[
+\mathcal{A} \coloneqq \{I_v=n\}\cap\mathcal{G}_v\cap\{\omega_{\mathrm{mid}}\in\mathcal{O}\}\cap\{\tau\in I\}.
+\]
+By \eqref{eq:16.16}, we have $|Z_{\ell v}-\bar m|\le 3Q\xi$ almost surely on $\mathcal{A}$. By the triangle inequality, on $\mathcal{A}$ we have
+\begin{equation}\label{eq:16.17}
+|Z_{\ell v}-Z_v|\ge(|Z_v-\bar m|-3Q\xi)_+.
+\end{equation}
+
+We now bound the conditional probability of $\mathcal{A}$. Since $I\subset B$, we have $\mathcal{A}\subset\{\tau\in B\}$. By Lemma~\ref{st:16.5}, on $\{I_v=n\}\cap\mathcal{G}_v$ we have
+\[
+\P(\mathcal{A}\mid\mathcal{D}_v) = \frac{\int\1_{\mathcal{O}}(\omega_{\mathrm{mid}})\,\nu_{\mathrm{in}}(\mathcal{I})\,\nu_{\mathrm{mid}}(\dd\omega_{\mathrm{mid}})}{(\nu_{\mathrm{mid}}\otimes\nu_{\mathrm{in}})(\{\tau\in B\})}\ge\int\1_{\mathcal{O}}\,\nu_{\mathrm{in}}(\mathcal{I})\,\dd\nu_{\mathrm{mid}}\ge(1-\xi)\,\nu_{\mathrm{mid}}(\mathcal{O})\ge p(1-\xi).
+\]
+In the first equality, we use that $\nu_{\mathrm{mid}}\otimes\nu_{\mathrm{in}}=\nu^\theta_n$, that $\{\tau\in I\}\subset\{\tau\in B\}=\{I_v=n\}$, and that $\mathcal{G}_v$ and $\mathcal{O}$ depend only on $(\theta,n,\omega_{\mathrm{out}})$ and $(\theta,n,\omega_{\mathrm{out}},\omega_{\mathrm{mid}})$, respectively, so that the numerator is the $\nu^\theta_n$-measure of the section of $\mathcal{A}$. In the first inequality, we use that the denominator is at most one, and in the last two inequalities, we use that $\nu_{\mathrm{in}}(\mathcal{I})\ge 1-\xi$ for $\omega_{\mathrm{mid}}\in\mathcal{O}$ and \eqref{eq:16.11}. Since $Z_v$ is $\mathcal{D}_v$-measurable, \eqref{eq:16.17} implies that
+\begin{align*}
+\E[(Z_{\ell v}-Z_v)^2\mid\mathcal{D}_v] &\ge \E[(Z_{\ell v}-Z_v)^2\1_{\mathcal{A}}\mid\mathcal{D}_v]\ge(|Z_v-\bar m|-3Q\xi)_+^2\,\P(\mathcal{A}\mid\mathcal{D}_v)\\
+&\ge p(1-\xi)(|Z_v-\bar m|-3Q\xi)_+^2
+\end{align*}
+almost surely on $\{I_v=n\}\cap\mathcal{G}_v$. Taking the union over $n$, we obtain \eqref{eq:16.14}.
+
+It remains to prove \eqref{eq:16.15}. Since $Z_v,\bar m\in[0,Q]$, we have $|Z_v-\bar m|\le Q$. Further, $|Z_v-\bar m|\le 3Q\xi+(|Z_v-\bar m|-3Q\xi)_+$. Using these bounds and Lemma~\ref{st:16.10}, which applies since $v\ge v_2\ge v_0$, we find
+\[
+\E[\1_{\mathcal{C}_\kappa}|Z_v-\bar m|]\le\E[\1_{\mathcal{G}_v}|Z_v-\bar m|]+Q\,\P(\mathcal{C}_\kappa\setminus\mathcal{G}_v)\le 3Q\xi+\E\bigl[\1_{\mathcal{G}_v}(|Z_v-\bar m|-3Q\xi)_+\bigr]+3Q\xi.
+\]
+By the Cauchy--Schwarz inequality, \eqref{eq:16.14} and $\mathcal{G}_v\in\mathcal{D}_v$, we have
+\[
+\E\bigl[\1_{\mathcal{G}_v}(|Z_v-\bar m|-3Q\xi)_+\bigr]^2\le\E\bigl[\1_{\mathcal{G}_v}(|Z_v-\bar m|-3Q\xi)_+^2\bigr]\le\frac{\E\bigl[\1_{\mathcal{G}_v}\E[(Z_{\ell v}-Z_v)^2\mid\mathcal{D}_v]\bigr]}{p(1-\xi)}\le\frac{\|Z_{\ell v}-Z_v\|_2^2}{p(1-\xi)}.
+\]
+Combining the last two displays gives \eqref{eq:16.15}.
+\end{proof}
+
+We note that no lower bound on $p$ as $\xi\downarrow 0$ is needed below: $\xi$ is fixed first, and only afterwards $T\to\infty$.
+
+\subsection{\texorpdfstring{Replacing $\chi(\tau/T)G(S_T)$ by a $\mathcal{D}_v$-measurable variable}{Replacing chi(tau/T)G(S\_T) by a D\_v-measurable variable}}\label{sec:16.6}
+In this subsection, we show that for $v\le\sqrt{T}$, the random variable $\chi(\tau/T)G(S_T)$ is close in $L^1$ to a $\mathcal{D}_v$-measurable random variable. The idea is to replace $\tau$ by the left endpoint $a_v$ of $\mathsf{B}_v$, and to replace the point-to-point problem in the strip over $\mathsf{B}_v$ by its deterministic approximation $gv-(y-x)^2/(2v)$.
+
+\begin{lemma}\label{st:16.14}
+There exists a function $T\mapsto\epsilon_T=\epsilon_T(m,D,\kappa,\Lambda)$ with $\epsilon_T\to 0$ as $T\to\infty$ such that the following holds. Let the terminals be as in Section~\ref{sec:16.1}, let $v$ be dyadic with $1\le v\le\min(\sqrt{T},U_0)$, and let $\chi$ and $G$ be as in Theorem~\ref{st:16.1}, with $\|\chi\|_\infty,\|G\|_\infty\le 1$, Lipschitz constants at most $\Lambda$ and $\operatorname{supp}\chi\subset[2\kappa,1-2\kappa]$. Then there exists a $\mathcal{D}_v$-measurable random variable $Y_v$ with $|Y_v|\le\1_{\mathcal{C}_\kappa}$ and
+\[
+\E\bigl|\chi(\tau/T)G(S_T)-Y_v\bigr|\le\epsilon_T.
+\]
+\end{lemma}
+
+\begin{proof}
+We first define $Y_v$. If $a_v\notin(0,T-v)$, we set $Y_v\coloneqq 0$. Otherwise, we let $L$ and $R_k$ be as in Section~\ref{sec:16.4}, now for every $k\le m$, that is, $L(z)=F_{0,a_v}(0,z)$ and $R_k(z)=F_{a_v+v,T}(z,y_k)$, and we define
+\[
+\hat F_k \coloneqq \sup_{x,y\in[-T,T]\cap\Q}\Bigl\{L(x)+gv-\frac{(y-x)^2}{2v}+R_k(y)\Bigr\} \quad\text{and}\quad \hat S_{T,k} \coloneqq T^{-1/3}\bigl(\hat F_k-gT+y_k^2/(2T)\bigr),
+\]
+and $Y_v\coloneqq\chi(a_v/T)\,G(\hat S_T)$, where $\hat S_T=(\hat S_{T,k})_{k=1}^m$. By Lemma~\ref{st:16.3}(a), as in the proof of Lemma~\ref{st:16.9}, $Y_v$ is $\mathcal{D}_v$-measurable, and $|Y_v|\le 1$. If $Y_v\ne 0$, then $a_v/T\in[2\kappa,1-2\kappa]$, so $\tau\in[a_v,a_v+v)\subset[2\kappa T,(1-2\kappa)T+v)\subset[\kappa T,(1-\kappa)T]$, where we use that $v\le U_0<\kappa T$; that is, $|Y_v|\le\1_{\mathcal{C}_\kappa}$. If there is no common point, then $\tau=0$ and $a_v\le 0$, and $Y_v=0$.
+
+Next, we replace $\tau$ by $a_v$. Since $0\le\tau-a_v<v\le\sqrt{T}$ and the Lipschitz constant of $\chi$ is at most $\Lambda$, we have $|\chi(\tau/T)-\chi(a_v/T)|\le\Lambda T^{-1/2}$. If $a_v\notin(0,T-v)$, then $\chi(a_v/T)=0$, since either $a_v/T\le 0$ or $a_v/T\ge 1-v/T>1-2\kappa$. Using $|G|\le 1$, the Lipschitz bound for $G$ and $|G(s)-G(s')|\le 2$, we obtain
+\begin{equation}\label{eq:16.18}
+|\chi(\tau/T)G(S_T)-Y_v|\le\Lambda T^{-1/2}+\1\{\chi(a_v/T)\ne 0\}\,\min\Bigl(2,\Lambda\sqrt{m}\max_{k\le m}|S_{T,k}-\hat S_{T,k}|\Bigr).
+\end{equation}
+
+We now replace the point-to-point problem in the strip over $\mathsf{B}_v$. The right side of \eqref{eq:16.18} is jointly measurable in $(\theta,\Pi)$. By Fubini's theorem, it suffices to bound its expectation with respect to $\Pi$ for each fixed value $\theta=o\in[0,U_0]$. We fix such an $o$; then all intervals $B^v_n$ are deterministic. For an interval $B=B^v_n$ with $o+nv\in(0,T-v)$, we define
+\[
+K^B(x,y) \coloneqq F_{o+nv,o+(n+1)v}(x,y)-gv+\frac{(y-x)^2}{2v} \qquad\text{for } x,y\in\R.
+\]
+In the notation of Section~\ref{sec:4}, $K^B$ is the function $K^{[o+nv,o+(n+1)v)}$. By Lemma~\ref{st:4.5}(vi), $K^B$ is almost surely continuous in $(x,y)$. In particular, suprema of $|K^B|$ over squares may be taken over rational points. Let $C_2$ be a constant, chosen below. We define $\Omega_T$ to be the intersection of the continuity event for $\theta=o$, the event that $|A_k(t)|\le T$ for all $t\in[0,T]$ and $k\le m$, and the event that
+\[
+\sup_{|x|,|y|\le T}|K^B(x,y)|\le C_2q_v\log T \qquad\text{for every interval } B=B^v_n \text{ with } o+nv\in(0,T-v).
+\]
+Up to a null set, $\Omega_T$ is an event. We work on $\Omega_T\cap\{a_v\in(0,T-v)\}$, and we write $B=\mathsf{B}_v$ and
+\[
+\Psi_k(x,y) \coloneqq L(x)+gv-\frac{(y-x)^2}{2v}+R_k(y).
+\]
+On the continuity event, $\Psi_k$ is continuous, so $\hat F_k=\sup_{[-T,T]^2}\Psi_k$. By Lemma~\ref{st:16.2} at the times $a_v$ and $a_v+v$, we have
+\[
+F_{0,T}(0,y_k) = \max_{x,y\in\R}\{L(x)+F_{a_v,a_v+v}(x,y)+R_k(y)\} = \max_{x,y\in\R}\{\Psi_k(x,y)+K^B(x,y)\},
+\]
+and the maximum is attained at $(A_k(a_v),A_k(a_v+v))\in[-T,T]^2$. Then $F_{0,T}(0,y_k)\le\hat F_k+\sup_{[-T,T]^2}|K^B|$. Further, for all $x,y\in[-T,T]$ we have $\Psi_k(x,y)\le F_{0,T}(0,y_k)-K^B(x,y)\le F_{0,T}(0,y_k)+\sup_{[-T,T]^2}|K^B|$, so $\hat F_k\le F_{0,T}(0,y_k)+\sup_{[-T,T]^2}|K^B|$. Using also \eqref{eq:16.2}, we obtain
+\[
+|F_{0,T}(0,y_k)-\hat F_k|\le\sup_{|x|,|y|\le T}|K^B(x,y)|\le C_2q_v\log T\le C_2b_+v^{1/3}\log T.
+\]
+Dividing by $T^{1/3}$ and using $v\le\sqrt{T}$, we find that $\max_k|S_{T,k}-\hat S_{T,k}|\le C_2b_+T^{-1/6}\log T$ on $\Omega_T$. Inserting this into \eqref{eq:16.18}, we obtain, for $\theta=o$,
+\begin{equation}\label{eq:16.19}
+\E|\chi(\tau/T)G(S_T)-Y_v|\le\Lambda T^{-1/2}+\Lambda\sqrt{m}\,C_2b_+T^{-1/6}\log T+2\,\P(\Omega_T^c).
+\end{equation}
+It remains to bound $\P(\Omega_T^c)$ by a quantity that depends only on $m$ and $D$ and tends to $0$ as $T\to\infty$.
+
+The continuity event has probability one, and, as shown in Section~\ref{sec:16.4}, its section at $\theta=o$ has probability one for every $o$. By Proposition~\ref{st:5.2}(d), the maximal deviation of $A_k$ from its chord $t\mapsto ty_k/T$ has $\psi_2$-norm at most $C_{\mathrm{d}}B_T\le C_{\mathrm{d}}b_+T^{2/3}$, where $C_{\mathrm{d}}$ denotes the constant of Proposition~\ref{st:5.2}(d). Since $|ty_k/T|\le DT^{2/3}\le T/2$ for $T\ge(2D)^3$, Lemma~\ref{st:A.1} gives $\P(\sup_{t\le T}|A_k(t)|>T)\le 2\exp(-cT^{2/3})$, where $c>0$ depends only on $C_{\mathrm{d}}$ and $b_+$. We now consider the functions $K^B$. Each interval $B=B^v_n$ is a deterministic interval of length $v\ge 1$, and Lemma~\ref{st:6.7} with $y_0=0$ gives, almost surely,
+\[
+\sup_{|x|,|y|\le T}|K^B(x,y)|\le C_3q_v\bigl[1+S_B+\log(2+2T)\bigr],
+\]
+where $S_B\ge 0$ is a random variable with $\P(S_B>z)\le C_3e^{-c_3z}$ for $z\ge 0$, and $C_3,c_3>0$ are the constants of Lemma~\ref{st:6.7}; here we use that $B_v\ge 1$ for $v\ge 1$. At most $T+1$ intervals $B^v_n$ satisfy $o+nv\in(0,T-v)$, so
+\[
+\P\Bigl(\max_BS_B>\frac{3}{c_3}\log T\Bigr)\le C_3(T+1)T^{-3}.
+\]
+For $T\ge 4$, we have $1\le\log T$ and $\log(2+2T)\le 2\log T$. We set $C_2\coloneqq C_3(3+3/c_3)$. Then, on the complement of the last event, we have $\sup_{|x|,|y|\le T}|K^B(x,y)|\le C_2q_v\log T$ for all these intervals. We conclude that
+\[
+\P(\Omega_T^c)\le 2m\exp(-cT^{2/3})+C_3(T+1)T^{-3} \qquad\text{for } T\ge\max(4,(2D)^3,T_*) \text{ and every } o.
+\]
+For these $T$, we define $\epsilon_T$ to be the right side of \eqref{eq:16.19} with $\P(\Omega_T^c)$ replaced by this bound. For smaller $T$, we set $\epsilon_T\coloneqq 2$; the claim is then trivial, since $|\chi(\tau/T)G(S_T)-Y_v|\le 2$.
+\end{proof}
+
+\begin{corollary}\label{st:16.15}
+Let $\xi\in(0,1/4)$, and let $\ell, p$ and $v_2$ be as in Definition~\ref{st:16.12}. Let $T\ge T_*$, let $v$ be dyadic with $v_2\le v\le\min(\sqrt{T},U_0)$, and let $\chi$ and $G$ be as in Lemma~\ref{st:16.14}. Then
+\begin{equation}\label{eq:16.20}
+\bigl|\E\bigl[(Z-m_Q(\ell v))\,\chi(\tau/T)\,G(S_T)\bigr]\bigr|\le 6Q\xi+\frac{\|Z_{\ell v}-Z_v\|_2}{\sqrt{p(1-\xi)}}+Q\epsilon_T.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We abbreviate $\bar m\coloneqq m_Q(\ell v)$, and we let $Y_v$ be as in Lemma~\ref{st:16.14}. Since $|Z-\bar m|\le Q$, the lemma gives
+\[
+\bigl|\E[(Z-\bar m)\chi(\tau/T)G(S_T)]-\E[(Z-\bar m)Y_v]\bigr|\le Q\epsilon_T.
+\]
+Since $Y_v$ is bounded and $\mathcal{D}_v$-measurable, we have $\E[(Z-\bar m)Y_v]=\E[(Z_v-\bar m)Y_v]$. Since $|Y_v|\le\1_{\mathcal{C}_\kappa}$, this gives $|\E[(Z-\bar m)Y_v]|\le\E[\1_{\mathcal{C}_\kappa}|Z_v-\bar m|]$. Inserting \eqref{eq:16.15}, we obtain \eqref{eq:16.20}.
+\end{proof}
+
+\subsection{A common value for all durations}\label{sec:16.7}
+In this subsection, we show that the numbers $m_Q(\ell v)$ are close to a single limit, which does not depend on the duration. To that end, we apply the previous results to the terminals $\pm T^{2/3}$.
+
+Let $T\ge 1$, and consider $m=2$ with $(y_1,y_2)=(-T^{2/3},T^{2/3})$ and the pair $(1,2)$. We call this choice the symmetric terminals. Then the geodesics $A_1$ and $A_2$ are the geodesics $\gamma_-^T$ and $\gamma_+^T$ of Section~\ref{sec:16.1}, and $C=C_T$. We define $d_0\coloneqq 2/b_+$ and $d_1\coloneqq 4/b_-$. Then $d_0<d_1$, and, for $T\ge T_*$, the distance $2T^{2/3}$ between the terminals lies in $[d_0B_T,d_1B_T]$. The geodesics start at $(0,0)$ and end at $(T,y_1)$ and $(T,y_1+2T^{2/3})$, as in Corollary~\ref{st:8.11}. The bound of Corollary~\ref{st:8.11}(c) is uniform in $y_1\in\R$. By Corollary~\ref{st:8.11}(c), applied with $d_0$, with $d_1$ in place of $D$, and with $\epsilon'=1/2$, there exist $\kappa_0\in(0,1/8)$ and $T_1\ge T_*$ such that $\P(\tau\in[\kappa_0T,(1-\kappa_0)T])\ge 1/2$ for $T\ge T_1$. We define
+\[
+\chi_0(r) \coloneqq \min\bigl(1,(2r/\kappa_0-1)_+,(2(1-r)/\kappa_0-1)_+\bigr) \qquad\text{for } r\in\R.
+\]
+The function $\chi_0$ is Lipschitz with constant $2/\kappa_0$, equals $1$ on $[\kappa_0,1-\kappa_0]$, and vanishes outside $(\kappa_0/2,1-\kappa_0/2)$. By the choice of $\kappa_0$ and $T_1$, we have $\E\chi_0(\tau/T)\ge 1/2$ for $T\ge T_1$. For $T\ge T_1$ and $Q>0$, we define
+\[
+c_Q(T) \coloneqq \frac{\E[(C_T\wedge Q)\,\chi_0(\tau/T)]}{\E\chi_0(\tau/T)},
+\]
+where $\tau$ is the time of the last common point of $\gamma_-^T$ and $\gamma_+^T$. When the symmetric terminals are used, we write $Z_v^\circ$ for the random variable $Z_v$ of Section~\ref{sec:16.3}, and $Z_v^\circ(T)$ when the duration needs to be indicated.
+
+\begin{lemma}\label{st:16.16}
+For every $Q>0$, the limit of $c_Q(T)$ as $T\to\infty$ through the real numbers exists. We denote it by $c_Q$. The function $Q\mapsto c_Q$ is nondecreasing, nonnegative and bounded. Further, let $Q>0$ and $D\ge 1$, let $\xi\in(0,1/4)$ and $\kappa\in(0,\kappa_0/4]$, let $\ell, p$ and $v_2$ be the numbers of Definition~\ref{st:16.12} for $(\xi,\kappa,D)$, and let $\epsilon_T^0\coloneqq\epsilon_T(2,D,\kappa,2/\kappa_0)$ be the function of Lemma~\ref{st:16.14}. Then
+\begin{equation}\label{eq:16.21}
+|c_Q(T)-m_Q(\ell v)|\le 12Q\xi+\frac{2\|Z_{\ell v}^\circ-Z_v^\circ\|_2}{\sqrt{p(1-\xi)}}+2Q\epsilon_T^0
+\end{equation}
+for $T\ge T_1$ and all dyadic $v$ with $v_2\le v\le\min(\sqrt{T},U_0)$, where $Z_v^\circ$ is defined with the grids of Section~\ref{sec:16.3} for this $\kappa$ and with duration $T$.
+\end{lemma}
+
+\begin{proof}
+We first prove \eqref{eq:16.21}. The symmetric terminals satisfy $|y_k|\le T^{2/3}\le DT^{2/3}$. Further, $\operatorname{supp}\chi_0\subset[\kappa_0/2,1-\kappa_0/2]\subset[2\kappa,1-2\kappa]$, and $\chi_0$ has Lipschitz constant $2/\kappa_0$. Since $C=C_T$ for the symmetric terminals, we have $c_Q(T)-m_Q(\ell v)=\E[(Z-m_Q(\ell v))\chi_0(\tau/T)]/\E\chi_0(\tau/T)$. Applying Corollary~\ref{st:16.15} with $m=2$, with $\chi=\chi_0$ and $G=1$, and with $2/\kappa_0$ in place of $\Lambda$, and using $\E\chi_0(\tau/T)\ge 1/2$, we obtain \eqref{eq:16.21}.
+
+Next, we prove that the limit exists. Fix $\xi\in(0,1/4)$, and let $k_0, \ell, p$ and $v_2$ be the numbers of Definition~\ref{st:16.12} for $(\xi,\kappa_0/4,1)$. Let $T,T'\ge T_1$, and let $W\coloneqq\min(T,T')$. Let $\mathsf{V}_W$ be the set of dyadic numbers in $[W^{1/4},W^{1/2}]$. It has $N_W\ge(\log_2W)/4-1$ elements, and for $W$ large enough every $v\in\mathsf{V}_W$ satisfies $v_2\le v\le\min(\sqrt{T},\sqrt{T'},U_0(T),U_0(T'))$. By Lemma~\ref{st:16.6}, applied for the durations $T$ and $T'$, we have
+\[
+\sum_{v\in\mathsf{V}_W}\Bigl(\|Z_{\ell v}^\circ(T)-Z_v^\circ(T)\|_2^2+\|Z_{\ell v}^\circ(T')-Z_v^\circ(T')\|_2^2\Bigr)\le 2k_0Q^2.
+\]
+Since $\mathsf{V}_W$ has $N_W$ elements, there exists $v\in\mathsf{V}_W$ with $\|Z_{\ell v}^\circ(T)-Z_v^\circ(T)\|_2^2+\|Z_{\ell v}^\circ(T')-Z_v^\circ(T')\|_2^2\le 2k_0Q^2/N_W$; in particular, each of the two norms is at most $Q\sqrt{2k_0/N_W}$. The number $m_Q(\ell v)$ is deterministic and the same for both durations. Using \eqref{eq:16.21} for both durations with this common $v$, we find
+\[
+|c_Q(T)-c_Q(T')|\le 24Q\xi+\frac{4Q\sqrt{2k_0/N_W}}{\sqrt{p(1-\xi)}}+2Q(\epsilon_T^0+\epsilon_{T'}^0).
+\]
+The numbers $k_0$ and $p$ depend only on $\xi$, while $N_W\to\infty$ and $\epsilon_T^0,\epsilon_{T'}^0\to 0$ as $T,T'\to\infty$. Letting $T,T'\to\infty$, we obtain $\limsup_{T,T'\to\infty}|c_Q(T)-c_Q(T')|\le 24Q\xi$. Since $\xi\in(0,1/4)$ is arbitrary, $c_Q(T)$ satisfies the Cauchy criterion as $T\to\infty$, and it converges. We note that the two durations are related only through the deterministic numbers $m_Q(\ell v)$; no coupling of the corresponding configurations is used.
+
+Finally, we prove that $Q\mapsto c_Q$ is nondecreasing, nonnegative and bounded. For each $T$, the number $c_Q(T)$ is nondecreasing in $Q$, and the same holds for $c_Q$. Since $C\ge 0$, we have $c_Q\ge 0$. Since $C\le J$ and $\chi_0(\tau/T)\le\1_{\mathcal{C}_{\kappa_0/2}}$, Lemma~\ref{st:12.2}(a), applied with $\kappa_0/2$ in place of $\kappa$ and with $C_*=\max(1,1/b_-)$, and H\"older's inequality give
+\[
+c_Q(T)\le 2\,\E[J\1_{\mathcal{C}_{\kappa_0/2}}]\le 2\,\E\bigl[J^{3/2}\1_{\mathcal{C}_{\kappa_0/2}}\bigr]^{2/3}\le 2(13C_5)^{2/3}
+\]
+for all large $T$, uniformly in $Q$, where $C_5$ denotes the constant of Lemma~\ref{st:12.2}(a) for these parameters. This completes the proof.
+\end{proof}
+
+By Lemma~\ref{st:16.16}, the function $Q\mapsto c_Q$ is nondecreasing, nonnegative and bounded. In particular, it has a limit in $[0,\infty)$ as $Q\to\infty$.
+
+\begin{definition}\label{st:16.17}
+We define
+\begin{equation}\label{eq:16.22}
+c_* \coloneqq \lim_{Q\to\infty}c_Q.
+\end{equation}
+\end{definition}
+
+By the previous paragraph, we have $c_*\in[0,\infty)$.
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{st:16.1}}{Proof of Theorem 16.1}}\label{sec:16.8}
+
+\begin{proof}[Proof of Theorem~\ref{st:16.1}]
+Let $m, D, \Lambda, \chi$ and $\kappa$ be as in Theorem~\ref{st:16.1}, with the normalizations made after its statement, and let $c_*$ be as in Definition~\ref{st:16.17}. Let $\kappa''\coloneqq\min(\kappa,\kappa_0/4)$. Then $\operatorname{supp}\chi\subset[2\kappa'',1-2\kappa'']$, and the given terminals, which satisfy $|y_k|\le DT^{2/3}$, and the symmetric terminals $\pm T^{2/3}$ both satisfy the hypotheses of the previous subsections with $(\kappa'',D)$ in place of $(\kappa,D)$. In both cases we use the grids of Section~\ref{sec:16.3} for $\kappa''$. For each $\xi\in(0,1/4)$, the numbers $k_0, \ell, p$ and $v_2$ of Definition~\ref{st:16.12} for $(\xi,\kappa'',D)$ serve for both, and \eqref{eq:16.21} holds with them. Let $\epsilon_T\coloneqq\max\bigl(\epsilon_T(m,D,\kappa'',\Lambda),\epsilon_T^0\bigr)$, where $\epsilon_T^0=\epsilon_T(2,D,\kappa'',2/\kappa_0)$.
+
+We first prove the statement for the truncated variable $Z=C\wedge Q$. Fix $Q>0$ and $\xi\in(0,1/4)$. Let $T$ be large, and fix terminals, a pair $i<j$ and a function $G$ as in the theorem. Let $\mathsf{V}_T$ be the set of dyadic numbers in $[T^{1/4},T^{1/2}]$, and let $N_T$ be the number of its elements. As in the proof of Lemma~\ref{st:16.16}, Lemma~\ref{st:16.6}, applied to the given terminals and to the symmetric terminals with the same duration $T$, yields a dyadic $v\in\mathsf{V}_T$ with
+\[
+\|Z_{\ell v}-Z_v\|_2^2+\|Z_{\ell v}^\circ-Z_v^\circ\|_2^2\le 2k_0Q^2/N_T.
+\]
+For $T$ large, this $v$ satisfies $v_2\le v\le\min(\sqrt{T},U_0)$. Then \eqref{eq:16.20} for the given terminals, \eqref{eq:16.21} for the symmetric terminals, and $|\chi(\tau/T)G(S_T)|\le 1$ give
+\begin{align*}
+\bigl|\E[(Z-c_Q)\chi(\tau/T)G(S_T)]\bigr| &\le \bigl|\E[(Z-m_Q(\ell v))\chi(\tau/T)G(S_T)]\bigr|\\
+&\qquad+|m_Q(\ell v)-c_Q(T)|+|c_Q(T)-c_Q|\\
+&\le 18Q\xi+\frac{3Q\sqrt{2k_0/N_T}}{\sqrt{p(1-\xi)}}+3Q\epsilon_T+|c_Q(T)-c_Q|.
+\end{align*}
+The right side does not depend on the terminals, the pair or $G$. Since $N_T\to\infty$ and $\epsilon_T\to 0$, and since $c_Q(T)\to c_Q$ by Lemma~\ref{st:16.16}, its $\limsup$ as $T\to\infty$ is at most $18Q\xi$. Letting $\xi\downarrow 0$, we obtain
+\begin{equation}\label{eq:16.23}
+\lim_{T\to\infty}\sup\bigl|\E[(C\wedge Q-c_Q)\chi(\tau/T)G(S_T)]\bigr| = 0 \qquad\text{for } Q>0,
+\end{equation}
+where the supremum is as in \eqref{eq:16.4}.
+
+We now remove the truncation. If $\chi(\tau/T)\ne 0$, then $\tau/T\in[2\kappa,1-2\kappa]$, so the event $\mathcal{C}_\kappa$ occurs. Further, since $C\le J$, we have
+\[
+0\le C-C\wedge Q=(C-Q)_+\le J\1\{J>Q\}\le J^{3/2}Q^{-1/2}.
+\]
+By Lemma~\ref{st:12.2}(a), applied with $C_*=\max(1,D/b_-)$, there exist $T_2=T_2(\kappa,D)$ and $C_4=C_4(\kappa,D)$ such that, for $T\ge T_2$ and all terminals, pairs and functions $G$ as in the theorem,
+\[
+\bigl|\E[(C-C\wedge Q)\chi(\tau/T)G(S_T)]\bigr|\le Q^{-1/2}\,\E[J^{3/2}\1_{\mathcal{C}_\kappa}]\le C_4Q^{-1/2}.
+\]
+Combining this with \eqref{eq:16.23}, we find
+\[
+\limsup_{T\to\infty}\sup\bigl|\E[(C-c_*)\chi(\tau/T)G(S_T)]\bigr|\le C_4Q^{-1/2}+|c_Q-c_*|.
+\]
+Letting $Q\to\infty$ and using \eqref{eq:16.22}, we obtain \eqref{eq:16.4}. As explained after the statement of Theorem~\ref{st:16.1}, the last assertion of the theorem is \eqref{eq:16.4} with $\chi$ replaced by $r\mapsto r\chi(r)$. This completes the proof.
+\end{proof}

@@ -1,0 +1,124 @@
+\section{An upper estimate for the ordinary report density}\label{sec:17}
+
+We now prove the upper bound on the ordinary density needed for the variance estimate in Section~\ref{sec:14.4}. In \eqref{eq:14.2} we lost a factor equal to the number of possible meetings in the cell. Since the meeting is below the two terminals, we can instead estimate the cost difference on a band \emph{above} the entire cell. This requires a confinement estimate for two paths in an environment that may have been changed near the meeting.
+
+\begin{proposition}\label{st:17.1}
+Consider the principal levels of Lemma~\ref{st:16.1}, ordered by decreasing height. Let $h_i$ denote the ordinary report at level $i$, $\mathcal{H}_i$ the $\sigma$-field it generates, and $a_i(h_i)$ its ordinary density off the flag as in Section~\ref{sec:14}. We use $h_i$ for a report only in this section, and write $T_i/8$ for the corresponding time scale. We use the same raw gap bin length $\ell=n^{-P}$ at every level, with any fixed $P>0$. Given $\epsilon>0$ and any fixed lower bound for the radii, we may choose $j_0$ sufficiently large, then $D_{\max}\ge8^{j_0}$ sufficiently large, and then define
+\begin{equation}\label{eq:17.1}
+D_i\coloneqq\min\{D_{\max},W_{i-j_0}/W_i\}\quad(i\ge j_0)\qquad\text{and}\qquad D_i\coloneqq D_{\max}\quad(i<j_0).
+\end{equation}
+For every sufficiently large fixed lag $l$ there exist $C_a<\infty$ and $\tau>0$ such that
+\[
+\Pb\{\text{off the flag, }\#\{i:a_i(h_i)>C_a\ell/A_i\}>\epsilon J\}\le Cn^{-\tau}.
+\]
+The last $l$ indices may be counted as failures. These constants can be fixed before choosing any fine levels.
+\end{proposition}
+
+\begin{proof}
+We work with two ordinary arrays. One, which we call the \emph{old array}, certifies the path estimates for a given refinement. The second agrees with the old array off the mask of the descendant at this refinement. The paths in the two arrays can differ even in the region of agreement. We use paths in the old array to construct trials in the second array. This allows us to invoke \eqref{eq:13.5} with a fixed band and without conditioning on the paths of the second array.
+
+Let $O$ denote the last common vertex, in forward order, of the two minimizing paths in the old array. Uniqueness makes the two winning prefixes to $O$ identical. We choose $0<\epsilon_1<\epsilon/5$ and divide the allowance $\epsilon_1J$ among the deterministic discards and the finitely many frequency estimates below. We impose the return bound of Proposition~\ref{st:11.1} with $r\coloneqq\lceil n^\nu\rceil$ for $\nu>0$ so small that
+\[
+r=o\Bigl(\min_i\{T_i,W_i,A_i,T_i^{2\delta}\}\Bigr).
+\]
+Here $\delta$ denotes the exponent in Section~\ref{sec:13.1}. In particular every subpath of a winner with nonpositive vertical increment has at most $r$ steps. We impose the return bound separately in each array.
+
+\emph{An earlier scale.} We discard the first $j_0$ indices, the last $l$, and every truncated index in \eqref{eq:17.1}. Once $j_0$ is chosen, the telescoping bound in Lemma~\ref{st:16.1} shows that the fraction of truncated indices can be made arbitrarily small by increasing $D_{\max}$, and the fixed endpoint counts are negligible as $n$ increases. For a remaining level $i$, we write $T',W',A',t',X'$ for the height, width, score scale, time and transverse coordinate at $i-j_0$, respectively. In the old array we impose \eqref{eq:12.1} at this earlier level. We take $p_-$ on the stem with $t'=-4T'$ and $q_Y$ on each arm with $t'=4T'$ for $Y=F,G$. All have $|X'|\le L_0$ for a fixed $L_0>1$ including the cell offsets. We require the bounds of Lemma~\ref{st:16.2} there on the window of radius $L_0+5$ and minimum time separation $T'/2$. All constants in these tests are independent of $j_0$, $D_{\max}$ and $l$. They can be chosen for the original frequencies since each failed earlier test is counted at most once after the index shift.
+
+Every vertex $p''$ of the current closed parent including the fixed lateral enlargement belongs to $|t'|\le2T'$ and $|X'|\le4$. Both centers are within their respective offsets of $O$, while $D_iW_i=W'$ and $T_i/T'\le8^{-j_0}$. This includes the station $q_0$ nearest $X=0$ at $t=2T_i$. We let $Z^\circ$ and $E^\circ$ denote the old arrival and continuation scores as in Lemma~\ref{st:16.3}. With $\beta$ as in \eqref{eq:8.6}, we claim that
+\begin{equation}\label{eq:17.2}
+E^\circ(p'',Y)\le E^\circ(q_Y,Y)+CA'\quad\text{and}\quad A'/A_i\le CD_i^\beta,\qquad\text{where }0<\beta<1.
+\end{equation}
+For the first inequality the old portion from $p_-$ to $q_Y$ stays in the earlier interval $[-8T',8T']$ by the return bound. By \eqref{eq:16.2} its score is at most $CA'$. The trial from $p_-$ to $p''$ has score at least $-CA'$. Hence $Z^\circ(q_Y)-Z^\circ(p'')\le CA'$ after increasing $C$. Since $q_Y$ lies on the old winner, we have
+\[
+E^\circ(p'',Y)\le Z^\circ(Y)-Z^\circ(p'')\le Z^\circ(Y)-Z^\circ(q_Y)+CA'=E^\circ(q_Y,Y)+CA'.
+\]
+For the second estimate we apply \eqref{eq:8.6} at heights $T_i$ and $T'$, using $W'/W_i=D_i$ at the indices under consideration. The open trial from $q_0$ to $q_Y$ has score at least $-CA'$ and stays strictly above $q_0$ in time after leaving. The old continuation from $q_Y$ to $Y$ stays above the current parent by the return bound.
+
+\emph{A comparison avoiding the changed coordinates.} Let $h\coloneqq T_i/8$. We take $H^-$ and $H^+$ as in Section~\ref{sec:15.5} at the current level $i$. We require that for each boundary vertex $p'$ of $H^+$, allowing a fixed margin in lattice units, there exists a path in the old graph from $p'$ to $q_0$ avoiding $H^-$ and having score at least $-CA_i$. Here the constants must be fixed before $j_0$ and $D_{\max}$. For this purpose we first use the upper and lower tests of Lemma~\ref{st:16.2} in translated windows about the two sides. We require open connections along a side from its boundary points to its station at $15h/16$ and from its station at $-13h/16$ to $15h/16$. The diameter term in the translated upper estimate confines the optimizing trials to a fixed width about that side. The required durations are at least $h/32$ also after rounding. We choose $R_0$ larger than this width plus two. We then apply the same lemma on a sufficiently large central window to connect the side endpoints to $q_0$ and to connect every site on the upper face directly to $q_0$. From the lower face we first connect to the right side at $-13h/16$ and then follow its side trial. The first step of this construction stays below $H^-$, and the top steps stay above it. All these lower bounds are by fixed constants in $A_i$ units. We fix $\gamma_0>0$ and also require \eqref{eq:16.2} in the current frame on $[-8T_i,8T_i]$ with this $\gamma_0$.
+
+We take $j_0$ so large that $H^+$ lies strictly inside the parent. There is one further lower bound on $j_0$. After fixing $D_{\max}$ we take $l$ so large that every level-$(i+l)$ descendant box and its hidden edge endpoints are strictly inside $H^-$, with room for fixed lattice errors. The bound follows from the time offset at most $h/2$, the spatial offset at most $1/8+o(1)$ and the respective descendant half-sizes at most $2T_i8^{-l}$ and $D_{\max}8^{-l}$ in these units.
+
+We now take the second array to be any ordinary array agreeing with the old one outside one of these descendant masks and with its meeting in the corresponding descendant cell. We assume the return bound for both of its minimizing paths. For each of the new paths to $Y=F,G$, let $p'$ denote its last contact with $H^+$ and $p''$ its last contact with the enlarged closed parent. Both occur after the meeting and in that order. The entire continuation after $p'$ uses unchanged data. In particular, the old trial from $p'$ through $q_0$ and $q_Y$ to $Y$ is available there. Replacing the new tail with this trial, erasing loops if necessary, lower bounds the new continuation score by
+\[
+-CA_i-CA'+E^\circ(q_Y,Y).
+\]
+On the other hand its portion after $p''$ has score at most $E^\circ(p'',Y)$. Let $\pi'$ denote the segment from $p'$ to $p''$. Subtracting this upper bound from the lower bound for the continuation from $p'$ and using \eqref{eq:17.2}, we obtain
+\[
+R(\pi')\ge-CA_i-CA'+E^\circ(q_Y,Y)-E^\circ(p'',Y)\ge-C'A_i(1+D_i^\beta).
+\]
+
+This segment stays within $[-8T_i,8T_i]$ since any lower excursion would require a long descent from $p'$ and an upper excursion a long descent to $p''$. Thus we may apply the old upper test to this unchanged segment. Since $p'$ lies on the boundary of $H^+$ we have $|X(p')|\le R_0+o(1)$. We apply \eqref{eq:16.2} with this endpoint and combine it with the last lower bound to obtain
+\[
+b_0\operatorname{diam}_X\pi'\le C+\gamma_0(R_0+o(1))+C'(1+D_i^\beta).
+\]
+Here $b_0$ denotes the constant in \eqref{eq:16.2} corresponding to $\gamma_0$. It follows that
+\begin{equation}\label{eq:17.3}
+|X|\le C_*D_i^\beta\quad\text{throughout this segment.}
+\end{equation}
+The constant $C_*$ depends only on the previously selected tests, not on $j_0$, $D_{\max}$ or $l$. We require $j_0$ large enough that $C_*D^\beta+6<D$ for every $D\ge8^{j_0}$. It follows that $p''$ cannot be on a lateral face, and a departure through the bottom would contradict the return bound. Hence $p''$ is on the upper face. Every visit to $[T_i,3T_i/2]$ on the entire path is on the segment from $p'$ to $p''$. A visit before $p'$ would be followed by a descent of order $T_i$, and a later one would follow such a descent from $p''$. In particular all visits of the two paths to this band are disjoint, since they occur after their last common vertex.
+
+\emph{A band visible at every refinement in question.} In $[T_i,3T_i/2]$ let $U$ denote the open tube of edges with both endpoints in $|X|\le D_i-1$, excluding the horizontal edges on the two boundary rows. Let $U^+$ denote its lateral enlargement from Section~\ref{sec:13}. This enlargement still lies strictly inside the parent. All its data are hidden at the parent and visible at every child at lag $l$. Figure~\ref{fig:9} shows the position of $U$ relative to the two rectangles and the comparison with the trial through $q_0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gray,line width=0.3pt] (0,-1.66) -- (0,4.83) -- (7.99,4.83) -- (7.99,-1.66);
+\draw[gray,line width=0.3pt,dashed] (0,-1.66) -- (7.99,-1.66);
+\draw[gray,line width=0.3pt] (-0.15,4.83) -- (0,4.83);
+\draw[gray,line width=0.3pt] (-0.15,3.75) -- (0,3.75);
+\draw[gray,line width=0.3pt] (-0.15,2.66) -- (0,2.66);
+\draw[gray,line width=0.3pt] (-0.15,0) -- (0,0);
+\node[left] at (-0.15,4.83) {$2T_i$};
+\node[left] at (-0.15,3.75) {$3T_i/2$};
+\node[left] at (-0.15,2.66) {$T_i$};
+\node[left] at (-0.15,0) {$0$};
+\filldraw[fill={rgb,255:red,224;green,236;blue,235},draw={rgb,255:red,0;green,70;blue,64},line width=0.4pt] (0.34,2.66) rectangle (7.65,3.75);
+\draw[gray!80!black,line width=0.8pt] (1.69,-1.09) rectangle (6.30,1.09);
+\draw[gray!70!black,line width=0.5pt,dashed] (2.78,-0.75) rectangle (5.21,0.75);
+\filldraw[fill=gray!45,draw=gray!80!black,line width=0.3pt] (3.36,-0.44) rectangle (4.38,0.40);
+\draw[draw={rgb,255:red,152;green,56;blue,32},line width=0.7pt,dash pattern=on 3pt off 2pt] (3.62,5.46) -- (3.99,4.83) -- (4.39,4.02) -- (4.04,3.38) -- (4.21,2.96) -- (3.45,2.11) -- (3.63,1.73) -- (3.04,1.09);
+\draw[draw={rgb,255:red,22;green,59;blue,89},line width=1.1pt,line join=round] (1.77,5.46) -- (1.99,4.83) -- (2.57,4.09) -- (2.35,3.53) -- (2.75,2.98) -- (2.45,2.49) -- (3.13,1.84) -- (3.04,1.09) -- (3.94,0.03) -- (3.85,-0.24) -- (4.11,-0.92) -- (3.75,-1.66);
+\draw[draw={rgb,255:red,22;green,59;blue,89},line width=1.1pt,line join=round] (5.59,5.46) -- (5.52,4.83) -- (5.94,4.19) -- (5.47,3.49) -- (5.65,2.83) -- (5.01,2.28) -- (5.41,1.68) -- (5.23,1.09) -- (4.76,0.92) -- (4.45,0.30) -- (3.94,0.03);
+\fill (1.99,4.83) circle (1.9pt);
+\fill (3.99,4.83) circle (1.9pt);
+\fill (3.04,1.09) circle (1.9pt);
+\node[above right] at (1.99,4.83) {$p''$};
+\node[above right] at (3.99,4.83) {$q_0$};
+\node[above left] at (3.04,1.09) {$p'$};
+\draw[line width=0.3pt] (7.52,3.18) -- (8.34,3.18) node[right] {$U$};
+\draw[line width=0.3pt] (6.30,1.09) -- (8.34,1.09) node[right] {$H^+$};
+\draw[line width=0.3pt] (5.21,0.49) -- (8.34,0.49) node[right] {$H^-$};
+\draw[line width=0.3pt] (4.38,-0.14) -- (8.34,-0.14) node[right] {descendant box};
+\end{tikzpicture}
+\caption{The common band above a possible meeting. Only the upper part of the parent box is shown. The two paths in the second array are drawn with solid lines. On the left path, $p'$ and $p''$ are the last visits to $H^+$ and to the parent box. The dashed trial from $p'$ through $q_0$ uses only unchanged costs. All the costs in the tube $U$ are also unchanged. The vertical distances are enlarged near the meeting.}\label{fig:9}
+\end{figure}
+
+At each boundary let $I_-$ and $I_+$ be the station lists in $|X|\le D_i-2$ on the lower and upper rows respectively. On the old array we further require that for every pair in $I_-\times I_+$ there is an open trial in the whole band of score at least $-M_0A_i$. Here $M_0\ge1$ may depend on $D_{\max}$. By \eqref{eq:8.27} the failure probability can be made arbitrarily small. For each fixed vertex the corresponding open bands are disjoint over the selected levels, by the factor eight in height and the cell time offsets. If the per-band error is bounded by $p_b$, the probability of at least $s$ failures is at most $2^{J+1}p_b^s$. At $s$ a fixed small fraction of $J$ this permits any required power after a union over vertices. The entire band, including any such trial leaving $U$, agrees on the two arrays since it misses the descendant mask.
+
+We verify all three requirements of the event $\mathcal{B}$ in Section~\ref{sec:13.2} for the new completion. We take $H=T_i/2$, $A=A_i$, $M=M_0$ and the integer $r$ fixed above. Then $2r<H$ and $2|d|r\le A_i$ for large $n$. By \eqref{eq:17.3} the first lower hit and last upper visit for the path to $F$ are in $I_-$ and $I_+$, and every edge in the open band on this portion belongs to $U$. A visit at or below the lower cut in this portion is at most $r$ steps after its start, since the intervening segment has nonpositive time gain. The same argument towards the end handles any visit at or above the upper cut. Two visits to a collar row differ by at most $r$ steps. Disjointness in the open band has just been proved. Finally we maximize the first-hit prices on $I_-$ and the last-departure prices to $F$ on $I_+$ separately. We join the two maximizing stations by the open trial in the whole band. The concatenation gives the lower bound by the sum of the two maximal prices minus $M_0A_i$, as required in the third item. The trial may intersect the other path, since it is used only to bound an unrestricted optimum.
+
+Changing the record height from $T_i$ to $H=T_i/2$ costs a bounded factor in the record constant, and we have $A_H\asymp A_i$ and $w_H\asymp W_i$. The set of stations at lattice distance at most $r$ from $I_-$ is in a window of at most $C(D_{\max})w_H$ stations. Thus \eqref{eq:8.8} gives a uniform $p_0>0$ in \eqref{eq:13.4} at a sufficiently large fixed threshold. For a fresh product filling of a deterministic parent, we condition on all data except the costs in $U^+$. The two station lists and the first-hit and departure prices are fixed. A raw bin $[u,u+\ell)$ for the cost difference becomes
+\[
+(-u-\ell-d(F-G),-u-d(F-G)]
+\]
+for the difference of the centered scores. Equation~\eqref{eq:13.5} gives $C_0\ell/A_i+O_b(T_i^{-b})$ as an upper bound on the joint probability of the band event and this bin. Here we use the displayed interval for $D$ in \eqref{eq:13.5} and $I_-$ and $I_+$ for the two station lists. The bound holds without conditioning on the lower-trial test. Since $A_i/\ell$ is at most polynomial in $T_i$, we can absorb the last error by increasing $C_0$.
+
+\emph{Projection to ordinary histories.} Let $\mathcal{T}_i$ be the event that the old array is eligible and passes all the tests above at $i$, empty at discarded indices. The choices and the return bound give for any prescribed $M$
+\[
+\Pb\left\{\text{off the flag, }\sum_i\1_{\mathcal{T}_i^c}>\epsilon_1J\right\}\le C_Mn^{-M}.
+\]
+For available refinements we define $E_i\coloneqq\{\Pb(\mathcal{T}_i\mid\mathcal{H}_{i+l})>0\}$, using the ordinary product formulas for the conditional probabilities. By convention we let $E_i\coloneqq\varnothing$ at unavailable indices and exclude flags and refinements of zero density from $E_i$. For available $i$ the event $E_i$ contains $\mathcal{T}_i$ up to a null set. Indeed at a positive-density descendant report the conditional probability is its restricted ordinary integral divided by its ordinary density. Positivity of the numerator supplies an old witness with exactly this descendant exterior and cell. It may be a different witness for each refinement.
+
+Fix a parent report $h_i$ with positive density. Multiplication by $a_i(h_i)$ restores the fresh product integral over the parent mask $C(c)$, keeping both the ordinary meeting and bin indicators. More explicitly, if $\Pi_{C(c)}$ denotes this product and $\mathcal{A}_i$ the event of the specified cell and raw bin at the fixed exterior, then
+\[
+a_i(h_i)\Pb(E_i\mid\mathcal{H}_i)=\int\1_{\mathcal{A}_i}\1_{E_i}\,d\Pi_{C(c)}.
+\]
+Each such filling with its own return bound is a new completion for the old witness given by $E_i$, because agreement of the descendant report fixes all coordinates outside that descendant. Thus it satisfies the band event in the \emph{same} $U$ at this parent. Applying the preceding estimate, equivalently \eqref{eq:13.6}, proves
+\begin{equation}\label{eq:17.4}
+a_i(h_i)\Pb(E_i\mid\mathcal{H}_i)\le C_0\ell/A_i+\Pb_{C(c)}\{\text{new return bound fails}\}.
+\end{equation}
+The final term is a probability under unrestricted replacement. By Proposition~\ref{st:11.1}, its mean over the ordinary exterior of any fixed cell is $O_b(n^{-b})$ for every fixed $b>0$. Markov's inequality at threshold $\ell/A_i$ and a union over the polynomial list of deterministic cells bound all these terms by $\ell/A_i$ except on probability $O(n^{-M})$. The event used to control the return bound is the same for every bin at a given cell. We do not sum this error over bins.
+
+We finish with the martingale estimate of Section~\ref{sec:13.3}, using $\epsilon_1$ in place of the tolerance there. Since $E_i\in\mathcal{H}_{i+l}$, within each residue class modulo $l$ the variables $\1_{E_i^c}-\Pb(E_i^c\mid\mathcal{H}_i)$ are bounded martingale differences. The probability that the modulus of their total sum over all classes exceeds $\epsilon_1J$ is at most $2l\exp(-\epsilon_1^2J/(4l))$ for large $J$. This estimate is unconditional. Combining this estimate with the frequency bound for $\mathcal{T}_i^c$ off the flag, we obtain $\sum_i\Pb(E_i^c\mid\mathcal{H}_i)\le2\epsilon_1J$ outside the indicated errors. The conditional success probability is at least $1/2$ except at most $4\epsilon_1J$ times. Equation~\eqref{eq:17.4} now gives $C_a=2(C_0+1)$, and $J\asymp\log n$ with fixed $l$ gives a positive power in the exceptional probability.
+\end{proof}

@@ -1,0 +1,761 @@
+\section*{Overview of the proof}
+
+\paragraph{The problem and the two constants}
+We outline the proof of Theorem~\ref{st:1.1}. Part~(ii) of the theorem states that, under the tail condition \eqref{eq:1.3}, the passage times in a fixed direction, centered, rescaled and viewed as a function of both endpoints with the sign reversed, converge to the directed landscape. The scaling uses two constants from part~(i). One measures the cost of changing the direction of travel, and the other measures the variance of the difference of the travel times to a distant point from two nearby starting points. We first prove differentiability of the norm, construct the Busemann functions, bound their variance from below and exclude flat segments of the limit shape. We then approximate a row of Busemann differences by Brownian motion, deduce the curvature from this approximation, prove tightness of the rescaled field and identify its limit. We give the notation again so that the overview can be read independently. The paths in the main argument can use the entire plane. At the end we also consider paths confined to the closed slab between the endpoint rows and paths required to stay strictly between those rows except at their endpoints. We write $\1_E$ for the indicator of an event $E$ and $\Var$ for variance.
+
+\begin{definition}
+Let $\tau$ be a nonnegative random variable with an absolutely continuous law. We place independent copies of $\tau$ on the unordered nearest-neighbor edges of $\Z^2$. We denote probability and expectation by $\Pb$ and $\E$. For a finite walk $\pi$ let $\cost(\pi)$ denote the sum of the costs of its steps. Let $T(p,q)$ denote the minimum cost of a walk from the vertex $p$ to the vertex $q$. We call a minimizing path a \emph{geodesic}.
+\end{definition}
+
+We assume that $\E\tau^{p_0}<\infty$ for some $p_0>1$ until we discuss the sharper hypothesis needed for convergence of the field. We use $|\cdot|$ for Euclidean length and also for the length of an interval. In this overview $c,C$ denote positive constants which may change at each occurrence. For positive quantities $a,b$ we write $a\asymp b$ if $cb\le a\le Cb$ with constants independent of the scale. For a real random variable $Y$ and $p\ge1$ we write $\|Y\|_p\coloneqq(\E|Y|^p)^{1/p}$.
+
+For $z\in\R^2$ let $\mu(z)\coloneqq\lim_{n\to\infty}n^{-1}\E T(0,\lfloor nz\rfloor)$, taking integer parts coordinatewise. The subadditivity and path estimates in Section~\ref{sec:2} show that this limit exists and defines a norm. Let $x\in\R$ denote horizontal displacement per unit vertical displacement. We call a real number $d$ with $|d|<\mu(1,0)$ a \emph{label}. We work uniformly in a compact subinterval of these labels. We define
+\[
+f(x)\coloneqq-\mu(x,1),\qquad b(d)\coloneqq\sup_{w\in\R}\{f(w)-dw\}\qquad\text{and}\qquad\psi_d(x)\coloneqq dx+b(d)-f(x).
+\]
+We call any point $v$ with $\psi_d(v)=0$ a \emph{contact} at $d$. Such a point exists since $f(x)-dx\to-\infty$ as $|x|\to\infty$. The line $x\mapsto dx+b(d)$ supports $f$ from above at $v$. At first we allow any contact. We call the horizontal coordinate of a site its \emph{station}. For $p=(i,\ell)$ and $q=(j,k)$ in $\Z^2$ we define
+\[
+K_d(p,q)\coloneqq-T(p,q)-d(j-i)-b(d)(k-\ell).
+\]
+For a walk $\pi$ from $p$ to $q$ we define its \emph{score} $R_d(\pi)$ by the same expression with $\cost(\pi)$ in place of $T(p,q)$. The deterministic loss relative to the supporting line over height $h>0$ at velocity $x$ equals $h\psi_d(x)$.
+
+\begin{definition}
+For the chosen contact $v$ let $u\coloneqq-(v,1)/|(v,1)|$. For lattice points $p$ we define the \emph{Busemann function} $H^d$, its centered version $Z^d$ and the variance coefficient $D(d)$ by the following formulas whenever the limits exist. We let $z$ run over lattice points.
+\begin{gather*}
+H^d(p)\coloneqq\lim_{\substack{|z|\to\infty\\ z/|z|\to u}}\{T(0,z)-T(p,z)\},\\
+Z^d(i,\ell)\coloneqq H^d(i,\ell)-di-b(d)\ell\qquad\text{and}\qquad D(d)\coloneqq\lim_{n\to\infty}\frac{\E[Z^d(n,0)^2]}{n}.
+\end{gather*}
+We call the increments of $Z^d$ \emph{stationary} if the joint law of all the differences $Z^d(q)-Z^d(p)$ is invariant under simultaneous translation of $p,q$.
+\end{definition}
+
+Our aim is convergence to the directed landscape, the random function of two space-time points obtained by scaling Brownian last-passage percolation. We specify this function below in terms of independent Brownian motions and composition at intermediate times. Two estimates determine the units of this convergence. We prove that the limits above exist, that the increments are stationary, and that $f$ is twice differentiable at $v$. Let $\lambda$ denote $-f''(v)$ once we have proved differentiability to this order. Let $W$ be a standard two-sided Brownian motion, pinned at zero with independent halves. For each positive integer $n$ we take the infimum below over joint laws of $Z^d$ and $W$ with the specified marginals. We prove, for some $\delta,\gamma>0$, as the real variable $r$ tends to zero in the first estimate and for all $n$ in the second,
+\begin{align}
+\psi_d(v+r)&=\tfrac12\lambda r^2+O(|r|^{2+\delta})&&\text{and}\quad\lambda>0,\tag{O1}\label{eq:O1}\\
+\inf_{\text{couplings}}\E\max_{\substack{i\in\Z\\|i|\le n}}|Z^d(i,0)-\sqrt{D(d)}W(i)|&\le Cn^{1/2-\gamma}&&\text{and}\quad D(d)>0.\tag{O2}\label{eq:O2}
+\end{align}
+
+Suppose for the moment that we know \eqref{eq:O1} and \eqref{eq:O2}. At large integer height $N$, a horizontal displacement $w=o(N)$ away from $Nv$ costs order $w^2/N$ in the shape. For $i\in\Z$ and a positive integer $w$, the stationary difference $Z^d(i+w,0)-Z^d(i,0)$ has $L^2$ norm of order $\sqrt w$ as $w\to\infty$. Equating these two quantities gives $w=N^{2/3}$ and $w^2/N=N^{1/3}$. There is an apparent circularity in turning this computation into a proof. The estimate \eqref{eq:O2} requires information about the locations and intersections of geodesics. To obtain this information by using the curvature we would first need \eqref{eq:O1}. We instead define two scales using finite strips, prove \eqref{eq:O2} at these scales, and deduce \eqref{eq:O1} from the Brownian approximation.
+
+\paragraph{Choosing a scale without knowing the curvature}
+\begin{definition}
+For an integer $h\ge2$, we call a crossing from height $0$ to height $h$ \emph{open} if all intermediate vertices have heights strictly between $0$ and $h$. We call the region with this restriction the \emph{open strip}. For integers $i,j$ we write $S_h(i,j)$ for the minimum cost of an open crossing from $(i,0)$ to $(j,h)$. We define
+\[
+R_i^h(j)\coloneqq-S_h(i,j)-d(j-i)-b(d)h,\qquad U_i^h\coloneqq\max_jR_i^h(j)\qquad\text{and}\qquad a_h(j)\coloneqq-\E R_0^h(j).
+\]
+We call $R_i^h(j)$ the \emph{fixed score} and $U_i^h$ the \emph{free score} from $i$. Let $j_h$ be the least integer minimizing $a_h$. We define the \emph{cost scale} $A_h$ and the \emph{width} $w_h$ by
+\[
+A_h\coloneqq h^{1/16}+a_h(j_h)+\E|U_0^h|\qquad\text{and}\qquad w_h\coloneqq\#\{j\in\Z:a_h(j)\le2A_h\}.
+\]
+\end{definition}
+
+Open strips on adjacent height intervals have disjoint sets of edges, even though the paths in each strip can move down. The first term in $A_h$ allows us to absorb logarithmic errors. We show below that it is smaller than the other terms combined at large $h$. The order of the maximization and expectation matters. The quantity $a_h(j_h)$ measures the loss with the terminal chosen in advance, whereas $U_0^h$ allows the terminal to depend on all the costs. By intersecting open paths with oppositely ordered endpoints and exchanging their continuations, we find that $a_h$ has nondecreasing first differences. In particular, the set counted by $w_h$ is an integer interval.
+
+We use bounded costs through much of the proof. For $M>0$ and a uniform random variable $U$ on $[0,1]$ independent of $\tau$, we define
+\[
+\tau^{[M]}\coloneqq\tau\1_{\{\tau\le M\}}+(M+U)\1_{\{\tau>M\}}.
+\]
+We perform the replacement independently on every edge, coupling the two environments by the displayed formula. We call $M$ the \emph{cutoff}. For a given scale $n$ we call a cutoff \emph{admissible} if $M_0\le M\le\log^{C_0}(2+n)$ for a sufficiently large fixed $M_0$ and a fixed $C_0>0$. We allow any fixed $C_0$. Let $\mu^{[M]}$ denote the norm for the modified law. We first prove that
+\[
+|\mu^{[M]}(z)-\mu(z)|\le Ce^{-cM}|z|\qquad(z\in\R^2).
+\]
+
+A geodesic cannot use an expensive edge in its interior if it can go around the edge at smaller cost. For a positive integer $r$ we look for square perimeters of total cost at most $Cr$ among the radii $r,\dots,2r$ about a fixed vertex. The perimeters have disjoint edges. The first moment bound gives probability at least $1/2$ for each perimeter separately, and failure at all radii has probability at most $2^{-r}$. We use this observation with $r$ a small multiple of $M$, taking account of the two endpoints separately.
+
+When working with a cutoff, we use $T,\mu,f,b,\psi_d$, the scores and the scales for the modified law. We use the same convention for $H^d$ and $Z^d$. We indicate explicitly when we return to the original law. The norm comparison allows us to retain a fixed positive distance between the labels and the ends of the admissible interval by choosing $M_0$ sufficiently large.
+
+\paragraph{Leaving randomness on a path}
+One obstacle to estimating $A_h$ is that a density need not be bounded below on any interval. We explain the observation in Section~\ref{sec:3} which allows us to use convexity in independent uniform random variables. For a cutoff admissible at size $n$, let $\rho$ denote the density of a modified cost. We choose a bounded, compactly supported, nonnegative function $\varphi\le\rho$ with positive integral. The convolution $\varphi*\varphi$ is continuous and has positive integral. We may choose an interval $J$ of positive length on which it is bounded below by a positive constant. The density
+\[
+(x,y)\longmapsto\frac{\varphi(x)\varphi(y)\1_{\{x+y\in J\}}}{|J|(\varphi*\varphi)(x+y)}
+\]
+is taken to be zero off the indicated set. Under this law $x+y$ is uniform on $J$. The density is bounded above by a constant times $\rho(x)\rho(y)$, so the product law of two modified costs contains this distribution as a component of positive mass.
+
+In distinguishing bounded and unbounded support we always refer to the law before imposing the cutoff. In the bounded support case we use the two coordinates for opposite edges incident to one vertex. By arranging the costs on the neighboring squares, we ensure that an optimal crossing which uses just one of these edges admits a cheaper two-step route around a square. In the unbounded support case we may use any two distinct interior edges at a vertex with even coordinate sum. Here we call an edge \emph{interior} if both endpoints lie strictly between the two horizontal boundary rows. We arrange that all other edges there are so expensive that we can bypass them, with possible exceptions at the first and last interior vertices of a crossing. The choice of the paired edges must be made before we find the optimizing path.
+
+Consider a finite lattice rectangle with at most $n^B$ edges and height at least $n^\epsilon$, where $B,\epsilon>0$ are fixed, and with both dimensions larger than a fixed constant. We prescribe a nonempty list of pairs of endpoints on the bottom and top rows and a deterministic additive constant for each pair. Let $\pi$ range over simple crossings between these pairs that stay strictly between the two rows except at their endpoints. Let $R$ denote the largest score of these crossings after addition of the corresponding constants.
+
+Lemmas~\ref{st:3.1}--\ref{st:3.3} construct the product array of costs by first sampling data $I$ which specify the locations of disjoint pairs of edges and all unpaired costs. We call the selected pairs \emph{active}. Conditionally on $I$, we sample their costs independently from laws of the form displayed above. Let $U_j$ denote the sum of the costs in the $j$th active pair. The $U_j$ are then conditionally independent and uniform on intervals. For each path $\pi$, let $b_\pi$ denote the contribution to its score fixed by $I$, including the additive constant, and let $c_{\pi j}$ denote half the number of edges of pair $j$ used by $\pi$. Let $\widehat R$ denote the maximum after replacing each of the two costs in pair $j$ by $U_j/2$. We have
+\[
+\widehat R=\max_\pi\left(b_\pi-\sum_jc_{\pi j}U_j\right)\qquad\text{and}\qquad|\widehat R-R|\le C.
+\]
+Indeed the local comparisons apply both before and after the replacement. Every traversal of both edges has exactly the same cost, and the possible exceptions at the two ends have bounded cost. For fixed $I$ each sublevel set of $\widehat R$ in the variables $U_j$ is convex.
+
+An event of positive probability may have conditional probability zero. To see how much we must enlarge the event to avoid this difficulty, fix $t\in\R$ and $\delta>0$. We define $E\coloneqq\{R\ge t\}$ and $E^+\coloneqq\{R\ge t-n^{2\delta}\}$. For $E\coloneqq\{R\le t\}$ we take $E^+\coloneqq\{R\le t+n^{2\delta}\}$. Suppose $\Pb(E)\ge p_*>0$. Applying Lemma~\ref{st:3.6} with scale $A=1$, we obtain $\theta>0$ and an event $\mathcal{H}$ determined by $I$ such that, for every fixed $J_0>0$,
+\[
+\E\bigl[\1_{\mathcal{H}}\Pb(E^+\mid I)^{-\theta}\bigr]\le C/p_*\qquad\text{and}\qquad\Pb(\mathcal{H}^c)\le C_{J_0}n^{-J_0}.
+\]
+In particular $\Pb\{\Pb(E^+\mid I)<u\}\le Cu^\theta/p_*+C_{J_0}n^{-J_0}$ for $0<u<1$.
+
+We explain one point in the proof. Fix $I$ and consider any probability distribution on paths attaining $\widehat R$, allowing different values of the unrevealed sums for different paths. For each interior edge $e$, let $w_e$ denote the probability that a path drawn from this distribution uses $e$. The relevant quantity in the entropy estimate is $\sum_ew_e^2$, the expected number of common interior edges of two independent paths drawn from this distribution.
+
+For example, consider the construction for unbounded support. Let $a$ denote the essential infimum of the cost. For each interior edge $e$, let $v_e$ be its endpoint with even coordinate sum. Fix small $h_0>0$ and large $D_0$. Before drawing the active pairs, the construction uses an independent array of costs with the modified law, included in $I$. Let $\mathcal{D}'$ consist of those $e$ for which some cost of this initial array incident to $v_e$ or to a vertex at lattice distance two from $v_e$ lies outside $[a+h_0,D_0]$. Here lattice distance means the minimum number of steps. For $e\notin\mathcal{D}'$ the local change of Lemma~\ref{st:3.3} can force a specified pair at $v_e$ to be active. By Lemmas~\ref{st:3.4} and~\ref{st:3.5}, given $J_0>0$ we may choose $h_0,D_0$ so that, except with probability at most $n^{-J_0}$, simultaneously for all these distributions of paths,
+\[
+\sum_{e\in\mathcal{D}'}w_e^2\le\tfrac12\sum_ew_e^2.
+\]
+A bound on the number of exceptional edges on individual paths would directly control only $\sum_{e\in\mathcal{D}'}w_e$. The estimate with squares allows us to relate the effect of changing $I$ to the effect of changing the unrevealed sums.
+
+\paragraph{Regularity before strict convexity}
+For a large integer height $h$ and a cutoff admissible at $h$, let $u(i,t)\coloneqq i-tj_h/h$. We write $\operatorname{diam}_u\pi$ for the maximum of $u$ along a walk $\pi$ minus its minimum. We consider all simple paths $\pi$ in $0\le t\le2h$ starting with $|u|\le w_h$. There is no prescribed terminal point. Applying \eqref{eq:4.12} of Proposition~\ref{st:4.1} with height $m=h$, budget $V=A_h$, width $W=w_h$ and center $\gamma=0$ gives
+\[
+\Pb\left(\sup_\pi\left\{\frac{R_d(\pi)}{A_h}+c\,\frac{\operatorname{diam}_u\pi}{w_h}\right\}>z\right)\le Ce^{-cz}\qquad(z\ge0).
+\]
+
+To understand the upper bound, suppose we start at a fixed vertex and reveal successive independent open strips of prescribed heights, stopping at a bounded positive stopping time for these observations. We may choose the entire crossing after observing the strips up to that time. If its score and displacement are integrable, then its expected score is nonpositive. Indeed, we can repeat the same rule above the last revealed row, translating the start to the endpoint of the preceding crossing. A positive mean score would give a linear gain by the strong law of large numbers, contradicting the supporting inequality for $\mu$ and the uniform lower bound on passage times in growing boxes. This bounds the probability of finding a large score when we can choose the starting point by paying for a connection to it. For a path with large transverse displacement we repeat the estimate on successive portions. The portions can revisit a strip. We use the van den Berg--Kesten inequality \cite{vdBK85} for events witnessed by their disjoint sets of edges.
+
+The following deterministic bounds hold for the original law as well as for the modified laws. For some $\eta,\zeta>0$ and all integers $H\ge h\ge2$, we have
+\[
+A_h^2w_h\ge ch,\qquad A_h\le C\sqrt h\log^4(2+h),\qquad\frac{A_H}{A_h}\le C(H/h)^{1-\eta}\qquad\text{and}\qquad\frac{w_h}{A_h}\ge ch^\zeta.
+\]
+We indicate the difficulty in the last estimate. If the ratio $w_h/A_h$ grows more slowly than every power along a subsequence, then we can find many successive scales on which it changes very little. In Section~\ref{sec:5} we first use the upper bound on $A_H/A_h$ to control the cost of joining a prescribed point to a favorable crossing on a shorter strip. We then use the bounds on upper and lower crossing probabilities to contradict the possibility of such an interval of scales. The positive exponent $\zeta$ gives a uniform modulus of continuity of the gradient.
+
+Here is the last implication in detail. Suppose that lines of slopes $d_1>d_2$ support $f$ at $x_1,x_2$ respectively. We take the slopes in a fixed compact interval of labels. We write $d\coloneqq(d_1+d_2)/2$, $r\coloneqq(d_1-d_2)/2$ and $h\coloneqq\lceil r^{-2/\zeta}\rceil$, with $r$ small. Since $a_h(j)\ge h\psi_d(j/h)$ by subadditivity, on the interval spanned by the $j/h$ with $a_h(j)\le2A_h$ convexity gives $0\le\psi_d\le2A_h/h$. Comparing secants from the middle half of the interval to its ends, we find that every supporting slope $e$ there satisfies
+\[
+|e-d|\le CA_h/w_h\le Cr^2<r.
+\]
+Since the supporting slopes are nonincreasing, the middle half lies between $x_1$ and $x_2$. In particular $x_2-x_1\ge cw_h/h\ge cr^{2/\zeta}$. Any nontrivial interval of supporting slopes contains two distinct interior slopes. This proves differentiability and gives a H\"older bound on the derivative when the slopes stay in a compact interior interval. By coordinate symmetry $|f'(1)|=\mu(1,1)/2<\mu(1,0)$. Indeed equality would make the functional with both coefficients equal to $\mu(1,0)$ support the norm at $(1,0)$, contradicting the zero vertical derivative there. Thus all slopes for $|x|\le1$ have a positive margin, uniform by compactness of the norms. Interchanging and reflecting the axes gives the corresponding gradient bound on the whole unit circle. The uniform bound also passes to the original norm by local uniform convergence of the modified norms and compactness of their gradients.
+
+At this point a single supporting line could still touch at several velocities. We carry out the comparison of geodesics through the gradient of the norm. For $z\ne0$, let $g(z)\coloneqq\nabla\mu(z)$. Fix a vertex $p$. For each oriented geodesic through $p$ let $w$ denote its displacement. We consider all subpaths containing $p$ and write $z$ for the displacement of such a subpath in the same orientation. For any $\epsilon>0$ and $R\ge1$ we have
+\[
+\Pb\{\text{some such pair has }|z|\ge R\text{ and }|g(z)-g(w)|>\epsilon\}\le C_\epsilon e^{-c_\epsilon R}.
+\]
+In Proposition~\ref{st:6.1} we prove this by controlling the loss relative to a supporting plane on successively larger portions of the path. If $\omega>0$ is a H\"older exponent of $g$ on the unit circle, the deterministic estimate used for unit vectors $u_1,u_2$ is
+\[
+|g(u_1)-g(u_2)|\le C\bigl(\mu(u_1)-g(u_2)\cdot u_1\bigr)^{\omega/(1+\omega)}.
+\]
+We obtain it by decreasing the nonnegative function $z\mapsto\mu(z)-g(u_2)\cdot z$ in the direction opposite its gradient at $u_1$.
+
+We can now take the target $z$ to infinity with $g(z)\to(d,b(d))$. This includes directions $-(v,1)$ for every contact $v$ at $d$. We describe the comparison in Proposition~\ref{st:6.2}. For large integer $n$, let $x_\pm\coloneqq(\pm2n,0)$ and $r\coloneqq n^{-4}$, and let $L_n$ be a sufficiently large integer. For each starting vertex $y$ define
+\[
+G(y)\coloneqq-T(y,z)\qquad\text{and}\qquad F^\pm(y)\coloneqq\max_{i\in\Z}\{(d\pm r)i-T(y,(i,-L_n))\}.
+\]
+Let $x$ be any fixed site. For each $(p,q)$ in the list $(x_-,x)$, $(x,x_+)$ and $(x_-,x_+)$ we obtain, outside events of summable probability and for all sufficiently distant targets with gradient sufficiently close to $(d,b(d))$,
+\[
+F^-(q)-F^-(p)\le G(q)-G(p)\le F^+(q)-F^+(p).
+\]
+For the upper bound we consider the path for $F^+(p)$ and that for $G(q)$. At their first visits to the row $-\lfloor L_n/2\rfloor$ the first path lies to the right of the second by the gradient estimate and the separation of the labels. At their last visits to $-\lceil n^{1/3}\rceil$ before those visits the order is reversed. Thus the two paths intersect and we may exchange their continuations. The width of the displayed bounds for the outer pair has expectation $8nr$ by translation. It dominates the widths for the two smaller pairs on the comparison event. In Section~\ref{sec:6.1} we control also the contribution of the exceptional events. Comparing at $x$ and at zero gives the limit $H^d(x)$, independently of the direction within this set of gradients.
+
+This constructs stationary increments with $\E Z^d(p)=0$. It also gives a geodesic to infinity from each vertex towards lower rows, by which we mean a path tending to height $-\infty$ whose finite segments all minimize cost. The triangle inequality and the construction give
+\[
+K_d(p,q)\le Z^d(q)-Z^d(p)
+\]
+with equality whenever $p$ lies on the path from $q$ selected by this construction.
+
+\paragraph{Why the variance cannot be small}
+For positive integers $k$, we take a cutoff admissible at $k$ and define $V_d(k)\coloneqq\E[Z^d(k,0)^2]$. The first step towards \eqref{eq:O2} is Theorem~\ref{st:7.1}. We prove that, for a sufficiently large constant $C_*$ and integers $C_*\log(2+k)\le m\le3C_*\log(2+k)$,
+\[
+V_d(k+m)-V_d(k)\ge k^{-o(1)}\qquad\text{and}\qquad V_d(k)\ge k^{1-o(1)}.
+\]
+Here a lower bound of $k^{-o(1)}$ means a lower bound of $k^{-\epsilon}$ for each fixed $\epsilon>0$ and all sufficiently large $k$. For the second bound we sum the first on a sequence of steps in $[k/2,k]$, increasing the allowed power of the logarithm in the cutoff bound. Even a lower bound of order $k^{9/10}$ suffices for the scale estimates.
+
+We approximate a point at infinity by the horizontal line at height $-L$, where $L\coloneqq\lceil k^B\rceil$ and $B$ is a large constant. For $y\in\Z$ we define
+\[
+Q_y\coloneqq\min_{x\in\Z}\{T((y,0),(x,-L))-dx\}\qquad\text{and}\qquad X_y\coloneqq Q_y+dy-Q_0.
+\]
+Translation invariance implies $\E X_y=0$. We form $Q_y$ and $Z^d$ in the same undirected array of modified costs. We apply Theorem~\ref{st:6.3} with $(n,J,p)=(k,13,2)$ in a window of radius $k$ centered at $k$, subtracting the value at zero. For large $B$, uniformly over $0\le y\le2k$, we have
+\[
+\|X_y+Z^d(y,0)\|_2\le C_Bk^{-13}.
+\]
+
+The observation in \cite[Sections~31--32]{Fro26} replaces the comparison of variances by a comparison of minima. We give the sources $(0,0)$ and $(y,0)$ initial prices $0$ and $dy+s$, respectively, where $s$ is a real variable. Let $F_y(s)\coloneqq\min(Q_0,Q_y+dy+s)$ denote the winning price. We write $z_+\coloneqq\max(z,0)$ for real $z$. For $R>0$ and real $x$ we have
+\[
+F_y(s)=Q_0-(-X_y-s)_+\qquad\text{and}\qquad\int_{-R}^R(-x-s)_+\,ds=\tfrac12(R-x)^2\quad(|x|\le R).
+\]
+For $|x|>R$ the error in the second identity has absolute value $(|x|-R)^2/2$. We take $R\coloneqq ck$ for a small fixed $c>0$ and apply this estimate at $x=X_{k+m}$ and $x=X_k$. Since the expectations of both variables vanish, the approximation and moment estimates in Section~\ref{sec:6} give
+\[
+\tfrac12\{V_d(k+m)-V_d(k)\}=\int_{-ck}^{ck}\E[F_k(s)-F_{k+m}(s)]\,ds+O(k^{-10}).
+\]
+We can use a different coupling for every $s$.
+
+To construct the coupling, we assign independent costs to the two oriented arcs of each edge. We call the four outgoing costs at a vertex its \emph{row} of costs. For each vertex we define its \emph{arrival price} as the minimum over paths to it of the initial price at the source plus the path cost. In one shortest-path search an undirected edge cost is first needed when we finalize the arrival price at the earlier of its two endpoints. We need only the orientation towards the endpoint whose price is still tentative. Thus one search has the same law in the two models, by Dijkstra's algorithm \cite{Dij59}. To obtain the joint law of $Q_y$ for several $y$, we start a search from the line at $-L$ with initial prices $-dx$, reversing the orientations and first restricting to finitely many starting points. This argument does not give equality of joint laws for arbitrary searches.
+
+We consider a first search with sources $(0,0)$ and $(k,0)$ at initial prices $0$ and $dk+s$, and a second search with sources $(0,0)$ and $(k+m,0)$ at initial prices $0$ and $d(k+m)+s$. In each case we minimize the arrival price at $(x,-L)$ less $dx$ over all $x$. We call a path attaining that minimum a \emph{winner}. In the first search we color a vertex red if its least arrival price is attained from $(0,0)$ and blue if attained from $(k,0)$, using red at ties unless specified otherwise. In the second search we copy red paths without change and translate blue paths by $m$ units to the right. The extra charge $dm$ at the blue source cancels the change in the terminal price $-dx$. A further change, described next, allows us to improve on the blue winner.
+
+We work in the finite square $\Lambda\coloneqq[-L^2,L^2]^2\cap\Z^2$. The estimates in Section~\ref{sec:7.2} justify the restriction to this square. In this argument we use $g$ for an arrival price. Let $g(v)$ denote the least arrival price in the first search at a vertex $v$ of $\Lambda$, and $W_{wv}$ the cost of the arc from a neighbor $w$ to $v$. For a small number $h>0$, consider a blue vertex $v$ and red neighbor $w$ satisfying
+\[
+g(w)<g(v)\qquad\text{and}\qquad0<g(w)+W_{wv}-g(v)\le h/10.
+\]
+Since we already know $g(w)$ and have read the row at $w$ when we finalize $g(v)$, we can test these inequalities before reading the row at $v$. In this case, subject to the restrictions below, we request the row there and an independent one. We use only the former in the first search. If every entry of the independent row is smaller by at least $2h$, a path from red can use the continuation through $v$ and save at least $h$ provided the continuation has at least one step. We then copy the remaining continuation without translation.
+
+There is a constraint on this procedure. In the second array no two requests may require conflicting costs at the same vertex. Let $b_0>0$ be a small fixed constant, $r_0\coloneqq\lfloor b_0m/100\rfloor$ and $K$ a large fixed constant. We restrict the change of color to pairs $(v,w)$ with $v\in[-KL/2,KL/2]^2$ for which both selected paths from their respective sources satisfy the following condition. For any two sites $y,y'$ in path order, writing $y_2,y_2'$ for their heights, we require
+\[
+|y'-y|\ge r_0\quad\Longrightarrow\quad y_2-y_2'\ge b_0|y'-y|.
+\]
+When these restrictions and the two price inequalities hold we call $v$ an \emph{opportunity} to change source. Only a vertex whose path passes the displayed test makes a request in the second array. A red request at $p$ uses the row at $p$ and a blue request at $p$ uses the row at $p+(m,0)$. At an attempt we request both. After success all vertices whose original minimizing paths pass through $v$ inherit red, and there are no further attempts among the descendants of $v$. A request for a previously used location is supplied by a fresh independent row. The choice of location precedes the new draw, which preserves the product law. Lemma~\ref{st:7.8} excludes conflicting requests on an event with sufficiently small error in the price integral. Indeed, two requests for the same row would give two disjoint planar paths whose extensions have alternating endpoints. Section~\ref{sec:7.12} constructs the coupling using these requests. On the same event, even if no change succeeds, copying the winner gives a trial of no greater price in the second search.
+
+The remaining problem is to find an opportunity on the blue winner with sufficient probability. For fixed $s$, we restrict attention to configurations in which each source has a strictly lower price at its own site than the offer from the other source. Let $\mathcal{P}$ denote the forest of parent arcs in the first search, directed from the predecessor to each nonsource vertex. Let $\rho_M,S_M$ denote the density and survival function of the modified cost. For $g(v)>g(w)$ on every parent arc $wv$ the joint density of the forest and the nonsource prices, with respect to counting and Lebesgue measures, equals
+\[
+\prod_{wv\in\mathcal{P}}\rho_M(g(v)-g(w))\prod_{wv\notin\mathcal{P}}S_M((g(v)-g(w))_+).
+\]
+The density vanishes if any parent difference is nonpositive. The products range over arcs inside $\Lambda$, including those into the sources in the second product. Indeed, the differences along the parent arcs have Jacobian one in tree order. For any other arc $wv$, the only constraint is that it not improve the price at $v$.
+
+Let $Q_0^\Lambda,Q_k^\Lambda$ denote the individual minima in the first search excluding the initial prices, with oriented costs and restricted to $\Lambda$. We define $s_*\coloneqq Q_0^\Lambda-Q_k^\Lambda-dk$. At this price the two optima tie. With probability tending to one both sources satisfy the preceding strict inequalities and their paths have a common final segment. At the first meeting $v$ we retain the blue parent and distinguish the red incoming arc $wv$. Keeping the tree costs fixed, $g(v)-g(w)$ has derivative one in $s$, since $v$ is blue and $w$ is red. Changing variables from the distinguished cost to $s$ replaces just one factor $S_M(g(v)-g(w))$ by $\rho_M(g(v)-g(w))$, by Lemma~\ref{st:7.2}. The ratio of these factors can be arbitrarily large.
+
+We use the following modification of the argument for exponential weights. Let $a$ denote the essential infimum of $\tau$. We choose $h=h(k)$ tending to zero sufficiently slowly. Let $I_-\coloneqq[-2/5,-3/10]$ and $I_+\coloneqq[1/20,1/10]$. We call a cost $z$ \emph{eligible} if $z\ge a+16h$, $\rho_M(z),S_M(z)>0$ and
+\[
+\frac{\rho_M(z)}{S_M(z)}\le(\log k)^4\qquad\text{and}\qquad\Pb\{\tau^{[M]}\in z+hI_\pm\}\ge h^2
+\]
+for both intervals. For a single cost these conditions hold with probability tending to one by Lebesgue differentiation \cite[Theorems~3.20--3.21]{Fol99}, with a separate check at the cutoff. The cost of an arc selected at a tie need not be typical. Lemma~\ref{st:7.3} modifies the two paths near their meeting to make both entering costs and the first common cost eligible, while keeping the same value of $s_*$. The meeting moves by at most $O(\log k)$. The density of the resulting measure relative to the product law is bounded by $\exp(o(\log k))$. A fixed factor greater than one for each of order $\log k$ changes would cost a fixed power of $k$.
+
+We choose two adjustable arcs, one on each of the disjoint portions of the original paths before their first meeting. These arcs can differ from the arcs entering the new meeting. We lower other costs along the paths and adjust the two selected costs to restore the tie. We compute the continuations with both adjustable arcs deleted. This makes the adjustments translations in the two remaining coordinates on each fixed choice of paths. We also arrange that all four outgoing costs at the new meeting are at least $a+16h$.
+
+Let $E_s$ denote the event that the winner in the first search is blue and contains, before its last vertex, an opportunity with all four outgoing costs at least $a+15h$. Lemma~\ref{st:7.7} gives
+\[
+\int_{-ck}^{ck}\Pb(E_s)\,ds\ge k^{-o(1)}.
+\]
+Here the two intervals in the eligibility condition play different roles. Writing $z=g(v)-g(w)$ at the tie, we can put the red incoming cost in $z+hI_+$ to produce the strict price inequalities. Summing over possible marked arcs first gives a bound on the integral of the expected number of opportunities. To obtain the probability bound, we lower the cost of the first common step by an amount between $3h/10$ and $2h/5$ using $I_-$. The blue winner gains at least $3h/10$ at every subsequent vertex, whereas every red path avoiding that step has unchanged cost. This makes the marked opportunity the last one on the winner, so that we can identify it after the change.
+
+Conditionally on the original array the auxiliary rows are independent. Even at a site selected from the completed original array, the probability that the independent row there has all costs at most $a+h$ is $\Pb(\tau\le a+h)^4$. We choose $h\ge(\log k)^{-1/4}$ with $|\log\Pb(\tau\le a+h)|=o(\log k)$. Thus the product of the saving $h$, the auxiliary probability and the integral above is at least $k^{-o(1)}$. This gives the asserted difference of variances.
+
+\paragraph{Selecting heights and excluding a flat segment}
+The lower bound on $V_d$ prevents the artificial term $h^{1/16}$ in $A_h$ from determining the scales. Indeed $A_h^2w_h\ge ch$ and $w_h/A_h\ge ch^\zeta$ give $w_h^3\ge ch^{1+2\zeta}$. With a small fixed $c_0>0$ we take $k\coloneqq\lfloor c_0w_h\rfloor$. Section~\ref{sec:8} relates the second moment of the stationary difference at this distance to open crossing scores. For a cutoff admissible at $h$ we obtain
+\[
+k^{9/20}\le\sqrt{V_d(k)}\le C(A_h+k^{3/16}).
+\]
+The first inequality uses Theorem~\ref{st:7.1} at the exponent $9/10$. Absorbing the last term and using the bound on $w_h$ gives
+\[
+A_h\ge cw_h^{9/20}\ge c'h^{3/20}.
+\]
+For fixed $0<\sigma<1/4$ and $B_0\ge1$ we call an integer $H\ge2$ a \emph{record} if
+\[
+A_h\le B_0A_H(w_h/w_H)^\sigma\qquad(2\le h\le H).
+\]
+The preceding lower bound forces the running maximum of $A_h/w_h^\sigma$ to grow at least as a power. The comparison of successive scales bounds the change of its logarithm in one doubling. For any fixed $u>0$ and sufficiently large $n$, Theorem~\ref{st:8.3} gives at least $cu\log n$ such records between $n^{u/100}$ and $n^u$, each a power of two, with suitable fixed parameters.
+
+At a sufficiently large record $H$ with a cutoff admissible at $H$, we can make the free scores simultaneously small on an interval of starts. More precisely, for fixed $F,R>0$ and any interval $I$ of at most $Rw_H$ integer sites,
+\[
+\Pb\left\{\max_{i\in I}U_i^H\le-FA_H\right\}\ge c_{F,R}>0.
+\]
+In Section~\ref{sec:8} we relate the estimate for a small free score at $d$ to fixed crossings at a nearby label. We obtain, for each fixed $D_0\ge1$,
+\[
+H\psi_d(x)\le D_0A_H\quad\Longrightarrow\quad|f'(x)-d|\le C_{D_0}A_H/w_H.
+\]
+In fact, let $e\coloneqq(d+f'(x))/2$. If $w_H|d-e|/A_H$ were unbounded, the comparison of widths for the two slopes would imply $A_H(e)=o(A_H)$ along a subsequence, where we write the slope in parentheses for the scales at $e$. The crossing to $j_H(e)$ has expected absolute score at $e$ at most $3A_H(e)$. The change back to $d$ loses at most $4D_0A_H+A_H(e)$ there. This contradicts the preceding probability bound with $F=4D_0+2$.
+
+To see how this excludes a flat segment, suppose the contact set were $[x_-,x_+]$ with $x_-<x_+$. For simplicity consider bounded costs. The comparison of widths with the length of the sublevel set of $\psi_d$ gives $w_H\ge cH(x_+-x_-)$. Let $s_H\coloneqq A_H/H$ and let $y_H$ denote the right endpoint of $\{\psi_d\le s_H\}$. Then $s_H\to0$ and $y_H\downarrow x_+$ along a subsequence. Convexity and the preceding estimate with $D_0=1$ imply
+\[
+s_H\le(y_H-x_+)\psi_d'(y_H)\le C\frac{y_H-x_+}{x_+-x_-}s_H=o(s_H).
+\]
+For unbounded costs we choose the record $H$ by maximizing $A_h/w_h^\sigma$ over $2\le h\le n$ at cutoff $\log^2(2+n)$. Its height grows at least as a fixed power of $n$, so the cutoff is admissible. The modified deficit on the putative flat segment is $o(s_H)$ by the norm comparison. The same contradiction follows with this extra error. We have proved uniqueness of the contact for each label, including for the original law. From now on we write $v(d)$ for this contact. The comparison of gradients of geodesics now implies a comparison of directions.
+
+\paragraph{Comparison with larger heights}
+In the comparison of scales we follow \cite[Sections~13, 17--20, 24 and Appendix~K.1]{Fro26}. One change is to obtain the comparison with all larger heights by estimating a single variance at the larger height. Here $T$ without arguments denotes a height. For a sufficiently large record $H$, a cutoff admissible at $H$ and an integer $T\ge H$, we have
+\[
+\frac TH\le C\frac{w_T}{w_H}\left(\frac{A_T}{A_H}\right)^2.
+\]
+This is the first bound in \eqref{eq:8.14}. To make the comparison for undirected paths we use a variance estimate in which the independent variables come from disjoint regions chosen before the maximizing path is known.
+
+Let $X\coloneqq U_0^T$ and let $P$ be the path attaining $X$. We split $P$ at the successive times when its height first differs by $H$ from the height at the preceding split, beginning at zero. Let $q\coloneqq\lfloor T/H\rfloor$. For $0\le l<q$ we take the first piece going from row $lH$ to row $(l+1)H$. We write $K_l$ for the horizontal coordinate of its start, $y_l$ for its horizontal displacement and $R_l$ for its score. For large fixed constants $D,F_0>0$ let $G_l$ be the event
+\[
+H\psi_d(y_l/H)\le DA_H\quad\text{and}\quad R_l\le F_0A_H.
+\]
+The path estimates in Section~\ref{sec:8} give $\sum_l\Pb(G_l)\ge q/2$, even though a piece can return below its starting row.
+
+Fix $R>0$ and let $(x,t)$ denote a lattice site. For $z\in\Z$ let $E_{l,z}$ denote the following event in the open strip between these rows. For every pair of integers $i,y$ with $z\le i<z+w_H$ and $H\psi_d(y/H)\le DA_H$, we require a crossing from $i$ to $i+y$ of score at least $(F_0+1)A_H$ in the tube
+\[
+|x-z-v(d)(t-lH)|\le Rw_H.
+\]
+For $R$ sufficiently large we apply Lemma~\ref{st:8.2} with $F=F_0+1$ and this $D$ to obtain $\Pb(E_{l,z})\ge p_*$ for some $p_*>0$. Let $B_{l,z}\coloneqq\1_{E_{l,z}}-\Pb(E_{l,z})$. We have
+\[
+\E[XB_{l,z}]\ge p_*A_H\,\Pb(G_l,\ z\le K_l<z+w_H).
+\]
+Indeed $E_{l,z}$ is decreasing in the costs. We can couple the original array to its conditional law on this event by decreasing costs, using successive conditional quantiles. Let $X'$ denote the optimal score in the conditional array. We have
+\[
+\E[XB_{l,z}]=\Pb(E_{l,z})\,\E[X'-X].
+\]
+In this coupling $X'\ge X$. On $G_l\cap\{z\le K_l<z+w_H\}$ in the original array we can replace the chosen piece between its two old endpoints and gain at least $A_H$.
+
+We sum over $0\le l<q$ and $|z-lHj_T/T|\le Cw_T$. With probability at least $7/8$ all $K_l$ lie within half this distance of $lHj_T/T$, by the diameter estimate. Since $w_H\le C'w_T$, increasing $C$ if necessary, each such $K_l$ contributes $w_H$ choices of $z$. Thus the sum of covariances is at least $cqw_HA_H$. For each fixed residue of $z$ modulo $\lceil2Rw_H\rceil+1$, the variables $B_{l,z}$ are orthogonal since their open tubes have disjoint edges. By Cauchy--Schwarz on the $O(qw_T)$ terms, then Bessel's inequality for $X-\E X$ in each residue class and the moment bounds of Section~\ref{sec:4}, we have
+\[
+\frac{cqw_H^2A_H^2}{w_T}\le\sum_{l,z}|\E[XB_{l,z}]|^2\le Cw_H\Var(X)\le Cw_HA_T^2.
+\]
+This proves the comparison since $q\ge T/(2H)$.
+
+\paragraph{Translating the endpoints in two orders}
+We return to the approximation of the Busemann function by an initial line. Recall that the unrestricted minimum $Q_y$ at station $y$ from a line at height $-L$ includes the initial price $-dx$ at station $x$. The quantity $Q_y+dy-Q_0$ approximates $-Z^d(y,0)$. We keep this sign convention and write $e\coloneqq-d$. We now use $Q$ for a general vector of prices.
+
+Let $n$ be an even positive integer and let $B$ be a sufficiently large fixed constant. Let $T_0\coloneqq\lceil n^B\rceil$ and $M\coloneqq\log^2(2+n)$. We use independent copies of $\tau^{[M]}$. We call the costs in this array the ordinary costs. We translate the initial line to height zero and restrict the paths as follows. A path starts at $(r,0)$ at price $er$, takes one upward step and then stays in rows $1,\dots,T_0$. We call its initial price plus its cost its arrival price. We call row $T_0$ the observation row. Let $H_i$ denote the minimum arrival price at $(i,T_0)$, minimizing also over $r$. We use $H_i$ for the strip minimum and $H^d$ for the Busemann function. For $Q=(Q_i)_{i\in\Z}$ we define
+\[
+P(Q)\coloneqq\left(\frac{Q_i-Q_0-ei}{\sqrt n}\right)_{|i|\le n}\qquad\text{and}\qquad Y_i\coloneqq H_i-H_0-ei.
+\]
+We call subtracting the value at zero \emph{pinning} the vector at zero. We write $H\coloneqq(H_i)_{i\in\Z}$. For the coupling below we translate the observation row to height zero and use independent cutoff variables in the full plane containing the strip. By Corollary~\ref{st:10.2}, we have
+\[
+\max_{|i|\le n}\|Y_i+Z^d(i,0)\|_2\le C\log^3(2+n)
+\]
+with $Z^d$ now taken in the original law. This estimate includes both the error from restricting the paths and the error from changing the cost law.
+
+Fix an integer $j$ and a continuously differentiable function $\phi$ of finitely many prices with bounded first derivatives. We require $\phi$ to be invariant under addition of a common constant. We integrate $\phi(Q)\,dQ_j$ along two motions.
+\begin{enumerate}
+\item At the observation row we move $H_i$ to $H_{i+1}$ one coordinate at a time, in increasing order of $i$. Let $M_j(\phi)$ denote the expected integral. During the linear motion of $Q_j$, the other prices are $H_{i+1}$ for $i<j$ and $H_i$ for $i>j$.
+\item At the initial row we move $er$ linearly to $e(r+1)$ one station at a time in increasing order of $r$, using the resulting minimum arrival prices for $Q$. Let $I_j(\phi)$ denote the expected integral.
+\end{enumerate}
+Almost surely only finitely many motions affect the tested coordinates, by the estimates on the lengths of optimal paths. The final vectors in the two motions have the same distribution by horizontal translation. Their integrals need not agree.
+
+\textit{The local calculation.} We use the strip argument of \cite{BYZ26a} and the change of edges in \cite[Appendix~A]{Fro26}. Let $F_M,S_M,\rho_M$ denote the distribution function, survival function and density of $\tau^{[M]}$. Fix a vertex $p=(x,m)$ with $1\le m\le T_0$. We call $p$ the center of the change of edges. We call the edges between rows $m$ and $m-1$ the links. At each station $r<x$ of row $m$ we shift the lower endpoint of the link one step to the right. We leave the links at $r>x$ unchanged. At $p$ itself we consider three graphs. In the first we omit the link. In the second and third we join $p$ to $(x,m-1)$ and $(x+1,m-1)$, respectively. At $m=1$ the initial price uses the lower station of the link.
+
+Let $a,b,u$ denote the costs to the left, right and above $p$, and $c_0,c_1$ the costs of the two possible lower links. At $m=T_0$ we attach a new vertex to $p$ by an edge of initial cost zero and observe the price there in place of the price at $p$. We use this edge for $u$ at that row. In each graph we take $Q$ to be the vector of optimal arrival prices.
+
+We vary two costs $y,z$ and denote expectation over all remaining costs by $\E_{\mathrm{rest}}$. We call the two observation sites at stations $i<j$ the terminals. We define
+\[
+D^{ij}_{yz}\coloneqq\partial_yQ_i\,\partial_zQ_j-\partial_zQ_i\,\partial_yQ_j.
+\]
+We use the derivatives wherever they exist. For instance, $\partial_yQ_i$ records whether the optimizer to $i$ uses the edge of cost $y$. If the two optimizers intersect, we call their last common vertex, read from the initial row, their meeting. For a nonzero determinant, both optimizers must visit $p$. Their prefixes agree by uniqueness. If they also shared the next edge, their uses of the two incident edges would be identical. Thus their meeting must be $p$, allowing one path to end there.
+
+\begin{definition}
+For a bounded measurable test $g$ of finitely many prices we define $A_{ij}(g)$ by summing the following integrals over all $p$ and adding the correction below. For each of the four triples
+\[
+(y,z,\sigma)\in\{(a,u,1),(b,u,-1),(a,c_0,1),(b,c_1,-1)\}
+\]
+we include
+\[
+\sigma\,\E_{\mathrm{rest}}\int_0^\infty\!\!\int_0^\infty g(Q)D^{ij}_{yz}S_M(y)F_M(z)\,dy\,dz.
+\]
+The first two integrals use the graph without a lower link. We include them only when $m<T_0$. The last two use the graphs with links of costs $c_0,c_1$, respectively. We include both also at $m=T_0$, with $u=0$.
+\end{definition}
+
+\textit{The correction at the observation row.} At $m=T_0$, for $x=i$ or $j$, we use the graph without a lower link. Let $h,h'$ denote the prices at $p$ with the horizontal costs in the orders $(a,b)$ and $(b,a)$, respectively. Let $J$ indicate that the path to the other terminal passes through $p$. Any such path uses both horizontal edges. Thus exchanging $a,b$ preserves $J$ and all the other prices, but can change the price at $p$. Let $\sigma_i\coloneqq-1$ and $\sigma_j\coloneqq1$. Let $Q^{x,t}$ denote $Q$ with entry $x$ replaced by $t$. In the following integral $\E_{\mathrm{rest}}$ excludes $a,b$. We define the correction to be
+\[
+\sum_{x\in\{i,j\}}\frac{\sigma_x}{2}\,\E_{\mathrm{rest}}\int_{[0,\infty)^2}J\,[S_M(a)\rho_M(b)-\rho_M(a)S_M(b)]\int_h^{h'}g(Q^{x,t})\,dt\,da\,db.
+\]
+This term can be strictly negative even for uniform costs and $g=1$.
+
+We write $A_{\{i,j\}}$ for $A$ with the two distinct indices in increasing order. Let $\operatorname{sgn}$ denote the sign function. Proposition~\ref{st:9.1} states that
+\begin{equation}
+M_j(\phi)-I_j(\phi)=\sum_{l\ne j}\operatorname{sgn}(l-j)A_{\{l,j\}}(\partial_l\phi).\tag{O3}\label{eq:O3}
+\end{equation}
+To see why, we move the change of links across each row by deleting the old link and inserting the new one at successive stations. We subtract the motion below a row from the motion above it. Setting $a=0$ contracts $p$ onto its left neighbor and setting $b=0$ contracts it onto its right neighbor. The contractions identify two consecutive positions of the change of links in the row above. After cancellation at neighboring stations, we are left with integrals around four rectangles in the variables $y,z$. On each affine piece of $Q$ the area integrand for the counterclockwise orientation is
+\[
+\partial_y(\phi(Q)\partial_zQ_j)-\partial_z(\phi(Q)\partial_yQ_j)=\sum_{l\ne j}(\partial_l\phi)(Q)\bigl(\partial_yQ_l\,\partial_zQ_j-\partial_zQ_l\,\partial_yQ_j\bigr).
+\]
+In the order of the four triples above the orientations are $-,+,-,+$. For $l<j$ these are the negatives of the signs $\sigma$, and for $l>j$ reversing the terminal indices negates the determinant. This accounts for $\operatorname{sgn}(l-j)$ in \eqref{eq:O3}.
+
+For independent sampled costs $y_*,z_*$, the rectangles have ranges $[0,y_*]\times[z_*,\infty)$. Averaging the ranges gives the density $S_M(y)F_M(z)$ even on gaps of the support. The exception occurs for the first two rectangles at $m=T_0$, where $z_*=0$. For ordered terminals $i<j$, the two minors then equal $\sigma_xJ$ if $x\in\{i,j\}$ and vanish otherwise. The variable price at $x$ runs from $h$ to infinity. Interchanging $a,b$ negates the difference of densities in the correction and changes the lower limit to $h'$. Averaging these two expressions with a common upper cutoff leaves just half the integral from $h$ to $h'$. This explains why we treat the two rectangles together. Summing over the rows leaves only the two motions in \eqref{eq:O3}.
+
+\paragraph{The comparison needed for Brownian motion}
+For a real function $g$ on $\R^{2n+1}$ define $\|g\|_{\mathrm{BL}}\coloneqq\sup|g|+\operatorname{Lip}_\infty(g)$, with the Lipschitz constant taken in the maximum norm. The estimate we need, Theorem~\ref{st:22.1}, states that there exist $\xi>0$ and real numbers $q_n$ depending on the label but independent of $i,j,g$, such that for every bounded Lipschitz $g$,
+\begin{equation}\tag{O4}\label{eq:O4}
+|A_{ij}(g\circ P)-q_n\E g(P(H))|\le Cn^{-\xi}\|g\|_{\mathrm{BL}}\quad(-n\le i<j\le n\text{ and }j-i\ge\lceil\sqrt{2n}\rceil).
+\end{equation}
+We do not assume a sign for $q_n$. We first explain why we need the same coefficient for different pairs and different tests.
+
+For integers $-n\le a<b\le n$, define
+\[
+B_{ab}(g)\coloneqq\sum_{j=a}^{b-1}A_{jb}(g\circ P)+\sum_{j=a+1}^{b-1}A_{aj}(g\circ P).
+\]
+Let $B_{aa}\coloneqq0$ and $B_{ba}\coloneqq B_{ab}$. Let $A_{ij}^+$ denote the sum obtained by taking the absolute value of each multiplier in $A_{ij}$ before summation, including the absolute density and unoriented interval in the correction. We have $A_{ij}^+(1)\le C_\epsilon n^\epsilon$ for any $\epsilon>0$ by Theorem~\ref{st:20.1}. Taking $(i,j,g)=(-n,n,1)$ in \eqref{eq:O4} gives the same bound on $|q_n|$. The $2(b-a)-1$ terms in the two sums include at most $2\lceil\sqrt{2n}\rceil$ pairs excluded from \eqref{eq:O4}. By bounding these terms in absolute value we obtain, for some $0<\delta<1/4$,
+\[
+|B_{ab}(g)-2q_n|b-a|\,\E g(P(H))|\le Cn^{1-\delta}\|g\|_{\mathrm{BL}}.
+\]
+For $\phi$ as in \eqref{eq:O3}, depending only on the window $[-n,n]$, and $|j|\le n$, Corollary~\ref{st:10.2} gives
+\[
+|I_j(\phi)-e\E\phi(H)|\le Cn^{-2}\operatorname{Lip}_\infty(\phi).
+\]
+Indeed, we make a comparison of the changing initial prices with the two affine arrays of slopes $e\pm n^{-4}$. We choose $T_0$ large enough to force the required ordering of their starting points with high probability. Then the paths from oppositely ordered endpoints intersect, and exchanging their continuations gives a comparison of increments.
+
+\emph{Determining the variance.} Let $U_n(k)\coloneqq\E Y_k^2$. We now use $V_d(k)=\E[Z^d(k,0)^2]$ for the original cost law. By horizontal translation the increments of $H$ are stationary and $\E(H_j-H_a)=e(j-a)$. For $a<j$ in the window, let $r\coloneqq j-a$ and take $\phi(Q)=Q_j-Q_a$ in \eqref{eq:O3}. Since $\partial_a\phi=-1$, the right side equals $A_{aj}(1)$. The price at $a$ has already moved to $H_{a+1}$ during the motion at $j$. We have
+\begin{align*}
+2M_j(\phi)&=\E[(H_{j+1}-H_{a+1})^2-(H_j-H_{a+1})^2]\\
+&=U_n(r)-U_n(r-1)+(2r-1)e^2\quad\text{and}\quad I_j(\phi)=re^2+O(n^{-2}).
+\end{align*}
+It follows that $2A_{aj}(1)=U_n(r)-U_n(r-1)-e^2+O(n^{-2})$. For $a<b$ in the window let $k\coloneqq b-a$. Summing the preceding identity over the two lists of pairs in $B_{ab}$ yields
+\[
+2B_{ab}(1)=U_n(k)+U_n(k-1)-(2k-1)e^2+O(n^{-1}).
+\]
+The shift from $H_a$ to $H_{a+1}$ accounts for the appearance of $k-1$ and the sign of the $e^2$ term.
+
+For $n/2\le k\le n$ we estimate the difference between the square root of $(U_n(k)+U_n(k-1))/(2k)$ and $\sqrt{V_d(k)/k}$. By our approximation of $Y_i$ and the bounded second moment of an adjacent increment, this difference is $O(n^{-1/2}\log^3(2+n))$. Using the estimate for $B_{ab}(1)$ and the convention $x_+\coloneqq\max(x,0)$, we obtain
+\[
+\Bigl|\sqrt{1+V_d(k)/k}-\sqrt{1+(e^2+2q_n)_+}\Bigr|\le Cn^{-\delta}.
+\]
+The same $k=n$ works at any two even radii $n,n'$ with $n\le n'\le2n$. By summing over doublings and a last comparison at ratio at most two, we have uniform convergence. In particular the limit defining $D(d)$ exists and
+\[
+|D(d)-e^2-2q_n|\le Cn^{-\delta}\quad\text{and}\quad|V_d(k)/k-D(d)|\le Ck^{-\delta}.
+\]
+Changing the cutoff back to the original law costs $O(\log(2+k))$ in the square root of $V_d(k)$ by Proposition~\ref{st:10.1}. The lower bound $V_d(k)\ge k^{1-o(1)}$ therefore holds in the original law and excludes $D(d)=0$. For a comparison of two slopes $e<e'$ we use the same strip and write $H_j(e)$ for the arrivals at slope $e$. Exchanging starting prices or, when the paths intersect, their continuations, we find that
+\[
+H_n(e')-H_0(e')\ge H_n(e)-H_0(e).
+\]
+The mean of the difference is $n(e'-e)$. By interpolation with the fourth moment bound below we obtain an $L^2$ bound $Cn|e'-e|^{1/3}$ on the difference of the centered increments. Taking even $n\asymp|e'-e|^{-1/3}$ in the variance approximation gives a H\"older bound for $D$.
+
+\emph{The symmetric part of the area integral.} Fix $m$ indices $i_1,\dots,i_m$ in the window. In the Gaussian comparison let $X$ denote the vector with coordinates $X_a\coloneqq Y_{i_a}/\sqrt n$ for $1\le a\le m$. For $1\le a,b\le m$ and $j,l\in\Z$ we define
+\begin{gather*}
+\psi_{aj}\coloneqq\1_{\{0\le j<i_a\}}-\1_{\{i_a\le j<0\}},\qquad c_{bl}\coloneqq\psi_{b,l-1}-\psi_{bl}\\
+\text{and}\quad C_{ab}\coloneqq\frac1n\sum_j\psi_{aj}\psi_{bj}.
+\end{gather*}
+Then $c_{bl}=\1_{\{l=i_b\}}-\1_{\{l=0\}}$ and $2nC_{ab}=|i_a|+|i_b|-|i_a-i_b|$. We denote partial derivatives in coordinates $a,b$ by $\partial_a,\partial_b$, and write $\partial_{ab}\coloneqq\partial_a\partial_b$. Let $F$ be a smooth function on $\R^m$ with bounded derivatives of orders one through three. Let $K$ be a common bound on the absolute values of its second and third partial derivatives. For each $a$ we apply \eqref{eq:O3} with
+\[
+\phi(Q)=(\partial_aF)((P(Q)_{i_b})_{b=1}^m).
+\]
+We multiply by $\psi_{aj}/\sqrt n$ and sum over $j$ and $a$. For the Taylor expansion at $X$, let $J_l\coloneqq H_{l+1}-H_l$. At fraction $t\in[0,1]$ of the motion of $Q_j$, the change from $X_b$ in coordinate $b$ equals
+\[
+n^{-1/2}\Biggl(\sum_{l<j}c_{bl}J_l+tc_{bj}J_j\Biggr).
+\]
+After subtracting the initial-row integral, the constant Taylor term contributes $\sum_a\E[X_a\partial_aF(X)]$ up to the initial-row error. The linear term equals
+\[
+\frac1n\sum_{a,b,l}c_{bl}\E\Biggl[J_l\partial_{ab}F(X)\Biggl(\sum_{j>l}\psi_{aj}J_j+\tfrac12\psi_{al}J_l\Biggr)\Biggr].
+\]
+It contributes $-e^2\sum_{a,b}C_{ab}\E\partial_{ab}F(X)$ up to an error of order $Km^3n^{-1/4}$. Indeed, after replacing the increments by their mean $e$ we use $\sum_{l<j}c_{bl}=-\psi_{b,j-1}$. The one-step shift and the term with $t$ affect only a bounded number of indices per pair.
+
+To justify the replacement, we first sum the factors $\psi_{aj}(J_j-e)$ over $j>l$. This is a single centered increment up to sign. Its second norm is $O(\sqrt n)$ by the variance estimate. For the remaining factor $J_l-e$ tested against $\partial_{ab}F(X)$, we translate the indices and the pin together by $0,\dots,\lfloor\sqrt n\rfloor-1$ and average. The average of the translated factors and the change of each normalized coordinate have second norms $O(n^{-1/4})$. This uses stationarity and the second moment estimate on intervals of length at most $\sqrt n$.
+
+For any bounded Lipschitz $g$ on the normalized window we define
+\[
+R_{ab}(g)\coloneqq\frac1n\sum_{j,l\colon j\ne l}\psi_{aj}c_{bl}\operatorname{sgn}(l-j)A_{\{j,l\}}(g\circ P).
+\]
+By the chain rule the area term for $a,b$ equals $R_{ab}(g)$ with $g(z)=(\partial_{ab}F)((z_{i_h})_{h=1}^m)$. Since $\partial_{ab}F=\partial_{ba}F$, only the symmetric part enters. We have the exact formula
+\[
+\frac{R_{ab}(g)+R_{ba}(g)}{2}=\frac{B_{0i_a}(g)+B_{0i_b}(g)-B_{i_ai_b}(g)}{2n}.
+\]
+Indeed, replacing both signed interval indicators by $\1_{[u,v)}$ for $-n\le u<v\le n$ gives $B_{uv}(g)/n$, since the difference in $l$ is supported at $u,v$. The difference of the two original indicators is itself an interval indicator up to sign. Polarization gives the formula.
+
+For the indicated $g$ we have $\|g\|_{\mathrm{BL}}\le(m+1)K$. By the estimate for $B_{ab}$ the symmetric part contributes $2q_nC_{ab}\E\partial_{ab}F(X)$ up to an error $O(Kmn^{-\delta})$. Together with the linear term moved to the right, this recovers the same coefficient $e^2+2q_n$ as in the variance calculation. In Section~\ref{sec:10} we obtain
+\[
+\Biggl|\E\Biggl[\sum_aX_a\partial_aF(X)-D(d)\sum_{a,b}C_{ab}\partial_{ab}F(X)\Biggr]\Biggr|\le CKm^3n^{-\delta}.
+\]
+
+\emph{The moment bound and the coupling.} We need a moment strictly above two to pass from a grid to the full window. Let $\rho\coloneqq\delta/4$ and $p\coloneqq2+\rho$. Let $\chi$ be a smooth function with values in $[0,1]$, equal to one on $[-1,1]$ and zero off $[-2,2]$. In the last inequality we take $m=1$, $i_1=n$, $F'(0)=0$ and
+\[
+F''(x)=(1+x^2)^{\rho/2}\chi(x/n^2).
+\]
+We can take $K=Cn^{2\rho}$. By the second moment estimate, $\E F''(X_1)\le C$. Since $2\rho<\delta$, we obtain $\E[X_1F'(X_1)]\le C$. On $|x|\le n^2$ we have $xF'(x)\ge|x|^p/(1+\rho)$. For the complement we use $\E|X_1|^4\le Cn^2$, by expanding the fourth moment of the sum of the independent horizontal costs, each bounded by $M+1$ with bounded mean. This proves $\|Y_n\|_p\le C\sqrt n$. Also $\|Z^d(n,0)\|_4\le Cn$ since each adjacent increment is bounded up to a constant by the minimum of four edge-disjoint trial costs. Interpolating the comparison of $Y_n$ with $-Z^d(n,0)$ between the second and fourth norms proves $\|Z^d(k,0)\|_p\le C\sqrt{|k|}$, first for even $k$ and then for all $k$ by stationarity of increments and the adjacent increment bound.
+
+We now return to general $m$. Let $V$ denote a centered Gaussian vector independent of $X$ with covariance matrix $(D(d)C_{ab})_{a,b=1}^m$. Its law equals that of $(\sqrt{D(d)/n}\,W(i_a))_{a=1}^m$. For a function $u\colon\R^m\to\R$ of Lipschitz constant one in the maximum norm let $u_\sigma$ be its convolution with the law of a standard Gaussian vector divided by $\sigma\ge1$. For $0<t<1$ we take
+\[
+F(x)=t^{-1/2}u_\sigma(\sqrt t\,x+\sqrt{1-t}\,z)
+\]
+at fixed $z\in\R^m$ and then average over $z=V$. We can take $K=C\sigma^2\sqrt t$ by differentiating the Gaussian convolution. Gaussian integration by parts in $V$ shows that our estimate bounds the derivative in $t$ of $\E u_\sigma(\sqrt t\,X+\sqrt{1-t}\,V)$ by $C\sigma^2m^3n^{-\delta}$. Let $Z$ denote the vector with entries $Z^d(i_a,0)/\sqrt n$. We integrate, undo the smoothing and replace $X$ by $-Z$. By the symmetry of $V$, applying the resulting estimate to $u(-\,\cdot\,)$ gives
+\[
+|\E u(Z)-\E u(V)|\le C\bigl(\sigma^2m^3n^{-\delta}+\sigma^{-1}\sqrt{\log(2m)}+mn^{-3/8}\bigr).
+\]
+By the Kantorovich--Rubinstein formula \cite{Vil09} this bounds the infimum of the expected maximum distance on the grid. Taking $\sigma=n^{\delta/10}$ and $m\asymp\sigma$ nearly equally spaced sites gives a power saving. On blocks of length $r$ the $p$-norm of the maximum increment from the left endpoint is $O(\sqrt r)$ by summing over dyadic refinements. Taking the maximum over $O(m)$ blocks of length $O(n/m)$ costs $O(\sqrt n\,m^{1/p-1/2})$ in first norm. The strict inequality $p>2$ now implies \eqref{eq:O2}.
+
+\paragraph{Why the signed comparison holds}
+We return to \eqref{eq:O4}. Let $s\coloneqq\lceil\sqrt{2n}\rceil$ and fix a pair $(i,j)$ in the window with $j-i\ge s$. We make a comparison between this pair and the reference pair $(-n,n)$. For each pair we take positive and negative parts of the signed weight in each integral before summation. We fix one of these signs throughout the comparison.
+
+We work on a product space with all the ordinary costs and auxiliary variables for the two varied costs at each possible center. We can draw $y,z$ uniformly in $[0,5(M+1)]$ and include the factor $25(M+1)^2S_M(y)F_M(z)$ in the multiplier for each of the four integrals. Indeed $S_M(y)$ vanishes for $y>M+1$, and for $y\le M+1$ a path using an edge with $z>5(M+1)$ would admit a cheaper detour. We identify each link by its upper endpoint, so the same array can describe two different graphs. We call the strip with no changes of links or costs the ordinary strip. The last-row correction is treated separately and contributes only a negligible error at these separations.
+
+For each pair we use the following two measures. In both cases we take the uncentered difference of the two prices, \emph{left minus right}. We call this difference the \emph{gap}.
+\begin{itemize}
+\item Under the ordinary law we use the product array and consider the meeting of the two optimal paths and the gap in the ordinary strip.
+\item We call the measure on the array, the center $p$ and the choice of integral, with the nonnegative weight for our fixed sign, the marked measure. We use $p$ in place of the meeting and the gap in its modified graph.
+\end{itemize}
+
+\begin{definition}
+We restrict to a finite set of centers away from both boundary rows and explain below how we control the omitted contributions. We call the parts of a partition of this set cells. At each level $k$ we assign a box of hidden coordinates to each cell, including the auxiliary variables there. Fix a sufficiently large constant $P_0$ and let $\ell\coloneqq s^{-P_0}$. We call the intervals $[j'\ell,(j'+1)\ell)$ with $j'\in\Z$ bins. We define a report to consist of the cell $c$ containing the meeting or center, the array outside its box and the bin containing the gap. For an absent or excluded meeting or center we use a separate symbol. Under refinement we subdivide the cells, reduce the boxes and keep the bins fixed. Each report determines the preceding ones.
+\end{definition}
+
+Away from the separate symbol we use counting measure on cells and bins and product measure on the revealed coordinates. Let $a_k,b_k$ be the densities of the ordinary and marked reports relative to this measure. Equivalently $a_k$ is obtained by filling the box with independent fresh coordinates and computing the probability of the indicated cell and bin. For $b_k$ we sum the corresponding weighted integrals over the choices of center and integral.
+
+\emph{Stopping at a fine level.} At level $k$ we use a record height $h_k$ and define $A(k)\coloneqq A_{h_k}$ and $\delta_k\coloneqq\ell/A(k)$. We need two lists of levels, first a coarse list and then a finer one. With $\#c$ denoting the number of sites in a cell, we have
+\[
+a_k+b_k\le C\,\#c\,\ell.
+\]
+For the marked measure a nonzero determinant requires one of the two varied costs to be used by just one path. On each choice of uses of the two costs the gap then has slope of absolute value one in this variable. This leaves an interval of length at most $\ell$ in the area integral. If $z$ is used by just one path, we integrate $S_M(y)$ over $y$, at cost at most $\E(\tau+1)$. Otherwise $z$ is shared and $y$ is used by just one path. The gap then does not depend on $z$ on this choice of uses. A local detour implies $z\le y+R$, where $R$ denotes the sum of at most three other ordinary costs. Thus we can integrate over $z$ using
+\[
+\E\sup_{y\ge0}S_M(y)(y+R)\le4\E(\tau+1).
+\]
+For the ordinary measure, we choose a set of costs of probability greater than $1-1/64$ on which the density is uniformly bounded. We follow one path from the meeting towards its terminal until the first edge with cost in this set. The same slope argument works at this edge. For $r$ preceding steps the probability of the required exceptions on a fixed path is at most $64^{-r}$, which suffices to sum over all paths. The box contains all these steps up to a fixed positive power of $s$. The probability of finding no such edge by then is negligible relative to $\ell$.
+
+For small fixed $\zeta>0$ we choose the fine levels so that $\#c\le Cs^{2\zeta}$ and $A(k)\le Cs^\zeta$. We retain a marked sample if at some fine level $a_k\ge c_1\delta_k$, where $c_1>0$ is fixed. At the first such report we have
+\[
+b_k\le Cs^{3\zeta}a_k.
+\]
+The events of first success are disjoint also under the ordinary law. Summing over the possible stopping levels bounds the density of the retained measure relative to the ordinary law on every coarse report by $L\coloneqq s^{4\zeta}$. The main work in this comparison goes into showing that the mass discarded, including the omitted contributions, is $O(s^{-10})$.
+
+\emph{Comparison at the coarse levels.} We now take independent ordinary samples for the two pairs. Let $r=1$ index the given pair and $r=2$ the reference pair. We number the coarse levels from zero to $J$, where $J\asymp\log s$. Let $\mathcal{F}_k$ denote the information in the two reports at level $k$. Let $M_{k,r}$ denote the density of the retained measure on report $k$ for pair $r$ with respect to its ordinary law. These densities are martingales bounded by $L$, since they are projections of fixed measures. We define $D_k\coloneqq M_{k,1}-M_{k,2}$.
+
+For a fixed integer lag $l\ge1$, we construct events $E_k$ determined by the reports at $k$ for $0\le k\le J-l$. We have, for constants $c_2,\eta_0>0$ independent of $\zeta$ and nonnegative errors $\mathcal{R}_k$ with $\E\mathcal{R}_k\le Cs^{-8}$,
+\[
+\E[D_{k+l}^2\mid\mathcal{F}_k]\ge(1+c_2\1_{E_k})D_k^2-\mathcal{R}_k\quad\text{and}\quad\Pb\Biggl(\sum_{k=0}^{J-l}\1_{E_k}<J/2\Biggr)\le Cs^{-\eta_0}.
+\]
+The lower bound on the squared difference may appear surprising since we want to prove an upper bound. We use it to deduce that the initial difference must be small.
+
+On $E_k$ both ordinary densities are positive and at most $C\delta_k$. Given each report, we count the possible finer cells and draw the newly visible coordinates from the product law. The ordinary conditional law of a refinement has density $a_{k+l}/a_k$ relative to this measure. On a restriction of the refinements we can map the new data from the two experiments to common variables. We call the counting and product measure just described the reference measure of refinements. The images of both restricted reference measures dominate the same measure $\lambda$. As functions of the new data the densities $a_{k+l},b_{k+l}$ agree with common functions $a,b$ of the common variables up to arbitrarily small inverse power error in integral on each restriction. Moreover,
+\[
+\int a\,d\lambda\ge c\delta_k.
+\]
+
+For any real $x$,
+\[
+(x-M_{k,1})^2+(x-M_{k,2})^2\ge D_k^2/2.
+\]
+To integrate this inequality we first replace the denominators $a_k$ in the two conditional laws by their common upper bound $C\delta_k$. We use the truncated ratio $x(a,b)\coloneqq\min(L,b/a)$ for $a>0$, with $x(0,b)\coloneqq0$. For nonnegative densities $a,b,a',b'$ and $0\le t\le L$,
+\[
+|a(x(a,b)-t)^2-a'(x(a',b')-t)^2|\le5L^2|a-a'|+2L|b-b'|.
+\]
+Applying this with $(a',b',t)=(a_{k+l},b_{k+l},M_{k,r})$ in each experiment permits the substitution of the common functions before division by any small finer density. The common mass $\int a\,d\lambda$ cancels the factor $\delta_k^{-1}$ up to a constant. The mean square error from using the truncated ratio in place of the retained density is at most $L$ times the discarded mass, since the retained density lies between zero and the truncated ratio. We obtain the conditional inequality since the conditional variances of the independent martingale increments add.
+
+We advance by $l$ on $E_k$ and by one otherwise, using the submartingale inequality for $D_k^2$ on single steps. After $m$ advances of the first kind we divide the squared difference by $(1+c_2)^m$. Except on the indicated rare event, $m\ge J/(2l)$ at the end, since each move of length $l$ covers at most $l$ levels. By summing the conditional inequalities and using $|D_J|\le L$, for sufficiently small $\zeta$ and some $\eta>0$ we obtain
+\[
+\Var M_{0,1}+\Var M_{0,2}+|\E M_{0,1}-\E M_{0,2}|^2=\E D_0^2\le Cs^{-\eta}.
+\]
+In particular the two retained masses are close. To apply this estimate to $g\circ P$, we set the hidden costs in the coarsest report to zero and compute the ordinary prices. We can evaluate $g\circ P$ on this vector using only the report, for both the ordinary and marked samples of a fixed pair. We can restore a path between its first and last affected vertices at cost at most a constant times the box diameter times $M+1$. This is smaller than $\sqrt n$ by a power. In the marked graph we must also correct the shifted links. The bound on the time spent near that row makes this error smaller than $\sqrt n$ by a power as well. By Cauchy--Schwarz the covariance of the resulting test with $M_{0,1}$ is small, which proves the comparison for each sign. For the reference pair we make all choices independently of $(i,j)$. The difference of the two reference masses gives $q_n$.
+
+\paragraph{Keeping the exact difference of two prices}
+We explain how the two refinements can have a common part. The exterior configurations can be quite different. We translate the two boxes to use the same costs in a smaller box. The construction in Section~\ref{sec:15} forces the relevant paths to go through a common vertex below the possible meetings and one of two vertices above them. We call a vertex through which all the indicated paths must pass a \emph{gate}. We obtain gates by arranging favorable crossings in short strips and using the cost of a large transverse displacement between them. With the gates in place, the portion between them determines the meeting or the determinant from the same costs in both experiments.
+
+The allowed error in the paths' scores in these estimates can be much larger than the bin length $\ell$. Here it is essential to separate the choice of paths from the computation of their prices. Let $F,G$ denote the left and right terminals of one pair. Let $\Delta^{\circ},\Delta^{\mathrm{new}}$ denote the old and new prices at $F$ minus the respective prices at $G$ and let $[u_0,u_0+\ell)$ denote the old bin. Define
+\[
+Z\coloneqq\frac{\Delta^{\circ}-\Delta^{\mathrm{new}}}{A(k)},\qquad z\coloneqq\frac{\Delta^{\circ}-u_0-\ell}{A(k)}\quad\text{and}\quad\delta\coloneqq\frac{\ell}{A(k)}.
+\]
+Let $P_*$ denote the arrival price at the common lower gate. For $\sigma\in\{-,+\}$ let $c_\sigma$ be the least cost of the intervening paths from that gate to upper gate $\sigma$. Let $c_{\sigma,Y}$ be the least continuation cost from this upper gate to terminal $Y\in\{F,G\}$ among the allowed continuations. Let $h_Y^{\circ}$ denote the old arrival price. Up to a common shift of the two prefix scores, we use
+\[
+m_\sigma\coloneqq-c_\sigma/A(k)\quad\text{and}\quad V_{\sigma,Y}\coloneqq(h_Y^{\circ}-P_*-c_{\sigma,Y})/A(k).
+\]
+The sum $m_\sigma+V_{\sigma,Y}$ measures the decrease in price at $Y$ through gate $\sigma$, divided by $A(k)$. The common term $P_*$ drops out of all the differences of continuation scores below. We have the exact identity
+\[
+Z=\max_\sigma(m_\sigma+V_{\sigma,F})-\max_\sigma(m_\sigma+V_{\sigma,G}).
+\]
+Define $D_\sigma\coloneqq V_{\sigma,F}-V_{\sigma,G}$, $m\coloneqq m_{-}-m_{+}$ and $q\coloneqq z-V_{-,F}+V_{+,G}$. When $D_+<z<z+\delta<D_-$, the order of the two switches in these maxima gives
+\[
+\Delta^{\mathrm{new}}\in[u_0,u_0+\ell)\quad\iff\quad z<Z\le z+\delta\quad\iff\quad q<m\le q+\delta.
+\]
+This condition forces opposite choices of gates. The value of $m$ uses the common costs and the threshold $q$ can vary with the exterior. We relate the two conditional laws of this threshold by exhibiting a measure dominated by both of them.
+
+We leave uniform sums unobserved in one band above the gates. Conditional on the other observations, the probability of a sublevel set of the maximum of affine scores is log-concave in the threshold, by the Brunn--Minkowski inequality. We use this also after imposing upper bounds on competing scores. For a nondecreasing log-concave distribution function $F_0$ with $F_0(a)\ge v_0>0$ and $F_0(c)-F_0(b)\ge u>0$ at $a<b<c$, the secant slopes of $\log F_0$ on $[a,b]$ are at least $u/(c-b)$. Thus
+\[
+F_0(y)-F_0(x)\ge\frac{v_0u}{c-b}(y-x)\qquad(a\le x<y\le b).
+\]
+The conditional probability estimate for uniform sums supplies the first bound on enough observations. Favorable crossings supply the second. We apply the inequality to the score in the left band with the right score fixed. It gives a common lower bound by a constant times Lebesgue measure for $q$ on an interval containing $[m-\delta,m)$. Integration over this interval of length $\delta$ gives exactly the factor needed for the lower estimate. For the ordinary upper estimate $a_k\le C\delta_k$ we use a band above the whole cell in which the two paths are disjoint. This avoids a factor counting possible meetings.
+
+Comparing a single exterior to itself first gives the lower bound for the fine levels at interior meetings. We use this estimate and a separate replacement near the initial row to control the total absolute mass and contributions of distant meetings in Section~\ref{sec:20}. Only then do we use the estimate for discarded mass in the two-exterior argument. In particular, we have not used the Gaussian approximation to justify removing the initial or terminal boundary from the signed comparison.
+
+\paragraph{Determining the curvature from the row}
+We return to the score convention and to the label $d$. In the remainder of the overview, unless we indicate a cutoff, we use the original law for the shape and its derivatives. We first claim that
+\[
+A_h\asymp\sqrt{w_h}.
+\]
+We prove the comparison first for the modified law with its own centering. By the backward potential we mean the centered function $Z^d$. We define the forward potential $Z_+$ by evaluating the backward potential in the centrally reflected array at the reflected site and changing its sign. We call the corresponding reflected geodesic to infinity the forward ray. Both potential increments dominate the score from $p$ to $q$. Equality holds for the backward potential if $p$ lies on the backward ray from $q$, and for the forward potential if $q$ lies on the forward ray from $p$.
+
+For the lower bound take the two extreme integers $y$ of the interval defining $w_h$. The centered potential increment to $(y,h)$ has mean zero and dominates $R_0^h(y)$. Its expected negative part is at most $a_h(y)+\E|U_0^h|\le3A_h$. Subtracting the two increments gives a row difference at distance $w_h-1$, of first absolute moment at least $c\sqrt{w_h}$ for large $h$ by \eqref{eq:O2}. Here we use the version of the row approximation at cutoff $M=\log^2(2+h)$.
+
+For the other direction suppose that $\sqrt{w_h}=o(A_h)$ along a sequence. The stationary potential would then be nearly constant on intervals of length $O(w_h)$ after division by $A_h$ and subtraction of the tangent. Let $y_i$ denote the first hit of row $h$ by the forward ray from $(i,0)$, identified with its station, and let $y_i^*$ attain the free score. Define
+\[
+F_i\coloneqq Z_+(j_h,h)-Z_+(i,0)\quad\text{and}\quad P(y)\coloneqq Z_+(j_h,h)-Z_+(y,h).
+\]
+The inequality for paths at $y_i^*$ and equality along the ray at $y_i$ imply
+\[
+P(y_i^*)\le F_i-U_i^h\le P(y_i)+o(A_h).
+\]
+The error accounts for restricting the ray segment to the open strip. With arbitrarily high probability both endpoints are within a sufficiently large multiple of $w_h$ of $j_h$, by the transverse and row estimates. Thus the two bounds, and also $F_i-F_0$, are small relative to $A_h$. Uniformly on windows of starts we obtain, for every fixed $R>0$,
+\[
+\max_{|i|\le Rw_h}|U_i^h-U_0^h|/A_h\longrightarrow0\quad\text{in probability}.
+\]
+The scores from $0$ and $\lceil4Rw_h\rceil$ can be computed in disjoint strips of transverse radius $Rw_h$, up to a probability tending to zero with $R^{-1}$. Independence implies that every subsequential limit of $U_0^h/A_h$ is constant. The crossing estimates exclude a negative constant and the supporting inequality excludes a positive one. Uniform integrability from the crossing tails gives $\E|U_0^h|=o(A_h)$. Rotating a crossing about the midpoint between the origin and a median of the optimal endpoints, we can intersect it with a second crossing to reach the median itself. Positive association bounds the probability of both crossings from below. The fixed-end estimate relating a lower bound on this probability to the mean deficit then gives $a_h(j_h)=o(A_h)$, contradicting the definition of $A_h$ since $h^{1/16}=o(\sqrt{w_h})$. The comparison of the two scales transfers to the original law by comparing their means and sublevel sets at the cutoff.
+
+We next use \eqref{eq:O2} to smooth $b$. The argument follows the comparison of slopes in \cite{Fro26,BYZ26a}. For small $u>0$ let $m_d(u)\coloneqq v(d-u)-v(d+u)$. For small $r>0$ and $1\le L\le r^{-1/2}$ let
+\[
+n\coloneqq r^{-2},\quad t\coloneqq\lceil n/m_d(4r)\rceil,\quad j\coloneqq\lfloor v(d)t\rfloor\quad\text{and}\quad m\coloneqq\lceil Ln\rceil.
+\]
+The time $t$ puts the variation in the preferred endpoints for slopes in $[d-4r,d+4r]$ on scale $n$. For $|p|\le2$ let $e\coloneqq d+rp$. Comparing the supporting lines at $e$ and $e\pm2r$ bounds $w_t$ at $e$ by $C(n+\sqrt{nw_t})$. Hence $w_t\le C'n$, and $t\le CA_t^2w_t\le C'n^2$. In particular $m_d(4r)\ge cr^2$. We can now use a single cutoff $M=\log^2(2+n)$ at this height. Let $C_i$ denote the score from $(i,0)$ to $(j,t)$ in the modified open strip, centered with the original $d$ and $b(d)$. Let $W$ denote a standard two-sided Brownian motion independent of the strip. We define $B_r$ for $|p|\le2$ and $F_r$ for all real $p$ by
+\begin{align*}
+B_r(p)&\coloneqq rt\bigl(b(d+rp)-b(d)+rpv(d)\bigr)\quad\text{and}\\
+F_r(p)&\coloneqq\E\max_{|i|\le m}\{rC_i+r\sqrt{D(d)}\,W(i)+pi/n\}.
+\end{align*}
+The variational formula for the potential uses its values on the initial row. For undirected paths that row need not be independent of the strip. We approximate it first by arrivals using only the costs below and on the row. These are independent of the open strip. Using \eqref{eq:O2} at label $d+rp$, and writing $\nu_*>0$ for a H\"older exponent of $\sqrt D$, we obtain for each $P_1>0$
+\[
+\sup_{|p|\le2}|B_r(p)-F_r(p)+F_r(0)|\le C_{P_1}\bigl(L^{-P_1}+r^{1/2}+Lr^{2\gamma}+r^{\nu_*}\sqrt L\bigr).
+\]
+
+For the smoothing, let $G\coloneqq(W(m)-W(-m))/\sqrt{2m}$ and choose $s>0$ by $s^2=D(d)n/(2m)$. The vector $(W(i)-iG/\sqrt{2m})_{|i|\le m}$ is independent of $G$. Thus $F_r$ is the convolution of a convex $(m/n)$-Lipschitz function with the Gaussian density of variance $s^2$. Its second derivative is the convolution of a positive measure with this density. Differentiation and Cauchy--Schwarz imply
+\[
+0\le F_r''\le CL^{3/2},\qquad|F_r'''|\le CL^2\quad\text{and}\quad F_r''(p)^2\le e^{p^2/s^2}F_r''(0)F_r''(2p).
+\]
+A bound from above alone could leave us with zero curvature.
+
+For small $x>0$ define $Q_d(x)\coloneqq(b(d+x)+b(d-x)-2b(d))/x^2$. Choose small constants $a>0$ and $\eta>0$ in this order and set $L=x^{-\eta}$. Since $m_d(u)\ge cu^2$, the total increase in $\log m_d$ over polynomially separated radii is at most $C\log(1/x)$. Averaging over dyadic radii in $[x^{1-a},x^{1-2a}]$ yields an $r$ with
+\[
+m_d(sr/2)\ge x^{20\eta/a}m_d(4r).
+\]
+Integrating $b'=-v$ gives
+\[
+B_r(s)+B_r(-s)-2B_r(0)=r^2t\int_0^sm_d(ru)\,du\ge(s/2)x^{20\eta/a}.
+\]
+The error in replacing this difference by $F_r(s)+F_r(-s)-2F_r(0)$ is smaller than half the lower bound for the indicated choices of parameters. At some $|p|\le s$ we must have $F_r''(p)\ge cs^{-1}x^{20\eta/a}$. The Gaussian inequality then yields $F_r''(0)\ge cx^{a/4}$. For $1/2\le z\le1$, Taylor's formula with increment $zx/r$ gives the uniform estimates
+\[
+|r^3tQ_d(zx)-F_r''(0)|\le Cx^{3a/4}\quad\text{and}\quad\biggl|\frac{Q_d(zx)}{Q_d(x)}-1\biggr|\le Cx^{a/2}.
+\]
+The logarithms now converge uniformly on compact label intervals by summation over dyadic scales. The limit of $Q_d$ is positive, and testing against smooth functions identifies it with $b''$. Writing $q(d)$ for the limit, we have $|q(d)-q(e)|\le Cx^{a/2}+C|d-e|/x$ by comparing the differences at the two labels. We take $x=|d-e|^{2/(2+a)}$ for nearby distinct labels to obtain H\"older continuity. Inverting $v=-b'$ yields $\lambda=1/b''(d)$ and proves \eqref{eq:O1}. Finally, since the set $\{\psi_d\le A_h/h\}$ has length comparable to $\sqrt{A_h/h}$, we obtain
+\[
+w_h\asymp\sqrt{hA_h},\qquad A_h\asymp\sqrt{w_h},\qquad w_h\asymp h^{2/3}\quad\text{and}\quad A_h\asymp h^{1/3}.
+\]
+
+\paragraph{Tightness for both endpoints}
+Let $v\coloneqq v(d)$ and $\lambda\coloneqq-f''(v)$, and define $\beta\coloneqq(2D(d)/\lambda^2)^{1/3}$ and $\alpha\coloneqq\lambda\beta^2/2$. For a vertex $p=(i,\ell)$ let
+\[
+s(p)\coloneqq\ell/N,\qquad u(p)\coloneqq(i-v\ell)/N^{2/3}\quad\text{and}\quad x(p)\coloneqq u(p)/\beta.
+\]
+We take the cutoff $M=\log^2(2+N)$. We center with the original supporting line. For points $p=(i,\ell)$ and $q=(j,k)$ and for a label $e$ we write $K_e(p,q)\coloneqq-T^{[M]}(p,q)-e(j-i)-b(e)(k-\ell)$, where $T^{[M]}$ denotes the unrestricted cost at this cutoff. For endpoints $p,q$ with $s(p)<s(q)$ we define
+\[
+M_N(s(p),x(p);s(q),x(q))\coloneqq\frac{K_d(p,q)}{\alpha N^{1/3}}.
+\]
+We interpolate in the four original lattice coordinates. We seek tightness in the topology of uniform convergence on compact sets of pairs of space-time points with increasing time. For rescaled times $s<t$ and positions $x,y$, the two normalizations ensure a parabolic loss of $(y-x)^2/(t-s)$ between $(s,x)$ and $(t,y)$ and a variance of two per unit distance on a stationary spatial row.
+
+To obtain a modulus of continuity we use a comparison of different supporting lines. For $z\in\R$ let $A\coloneqq N^{1/3}$, $e\coloneqq d+z/A$ and $w\coloneqq u(q)-u(p)$. For $e$ in a slightly enlarged compact label interval we have
+\[
+\frac{K_d(p,q)}{A}=\frac{K_e(p,q)}{A}+zw+\frac{N(s(q)-s(p))}{A}\{b(e)-b(d)+vz/A\}.
+\]
+The last term lies between $cz^2(s(q)-s(p))$ and $Cz^2(s(q)-s(p))$. We write $Z_+^e,Z_-^e$ for the forward and backward potentials for the modified costs, centered using the original tangent at label $e$. Each dominates the score in the sense that $K_e(p,q)\le Z_\pm^e(q)-Z_\pm^e(p)$. Equality holds for $Z_+^e$ when $q$ lies on the forward ray from $p$ and for $Z_-^e$ when $p$ lies on the backward ray from $q$. This order on a ray allows backward steps. By the spatial moment bounds and the first visits of rays to intermediate rows, for fixed $D_0>0$ and $1\le R\le N^{D_0}$ we have
+\[
+A^{-1}\sup_{p,q}|Z_\pm^e(q)-Z_\pm^e(p)|\le X\bigl(\sqrt{1+|z|}+R^{3/4}\bigr).
+\]
+We take the supremum for $0\le s(p),s(q)\le1$ and $|u(p)|,|u(q)|\le R$. Here $X$ denotes a random bound with all fixed moments bounded uniformly in $N,z$. The same proof gives equicontinuity in probability of the rescaled potentials on compact sets for bounded $z$.
+
+For $z=\pm L$ with $L$ large and fixed, we make a comparison of the ray at $e$ with the potentials at $d$ and $d+2z/A$. We always measure $w$ as upper minus lower transverse coordinate. For time differences bounded below by $\epsilon>0$ the displacement between the starting row and the first hit of the opposite row satisfies, with probability tending to one as $L$ increases,
+\[
+-CL\le\operatorname{sgn}(z)w\le-c\epsilon L.
+\]
+Let $q'$ be the first hit of the upper row by the forward ray from $p$ at $d+L/A$ and $p'$ the first hit of the lower row by the backward ray from $q$ at $d-L/A$. Both hits are far to the left of the original endpoints. After trimming short returns, the two paths have oppositely ordered endpoints on the two rows. Exchanging their continuations at an intersection gives
+\[
+K_d(p,q)\ge K_d(p,q')+K_d(p',q)-K_d(p',q')\ge-CL^2A.
+\]
+The subtracted term is bounded above by the potential comparison. For spatial continuity we similarly relate paths ending at neighboring sites to rays at the two slopes.
+
+We must control every visit near an endpoint. For a visit up to $\delta N$ levels from that endpoint let $w$ now denote the transverse displacement on the portion next to the endpoint, measured in the order of the full path from bottom to top. For a large fixed $J>0$ we apply the supporting plane identity with $z=-J\operatorname{sgn}(w)$ on this portion. We use the potential at $d$ on the remainder and the last lower bound for the entire path. For any prescribed high probability we obtain
+\[
+J|w|\le C_1(\sqrt{1+J}+|w|^{3/4})+C_2\delta J^2
+\]
+with constants independent of the large fixed $J$. First making $J$ large and then $\delta$ small forces $|w|$ to be small on this event. The spatial modulus then follows from the potential comparison. For a time change we cut at the intermediate row and use the confinement of the visits and the bound on the short segment. The same estimates let us change the endpoint restrictions. At the cutoff we can require the path to stay between the endpoint rows, allowing or forbidding additional visits to these rows, with a vanishing change of the normalized field on compact sets.
+
+\paragraph{Identifying the limiting transitions}
+We no longer use $M$ for the cutoff. Let $M(s,x;t,y)$ denote a subsequential limit of the fields with modified costs. Its distribution is invariant under joint space and time translation. Indeed, we translate both lattice endpoints by the same lattice vector approximating the desired translation in scaled coordinates and use tightness to absorb the rounding error. We want to identify its entire law with that of the directed landscape. For this overview we can specify the target by a known limit in \cite{DOV22}. Let $(W_i)_{i\ge1}$ be independent standard two-sided Brownian motions. For each positive integer $n$ and real $a\le b$ let $B_n(a,b)$ denote the maximum of $\sum_{i=1}^n(W_i(r_i)-W_i(r_{i-1}))$ over $a=r_0\le\dots\le r_n=b$. We define the Airy sheet $\mathcal{S}$ by the limit in distribution, for uniform convergence on compact subsets of $\R^2$, of the random functions
+\[
+(x,y)\longmapsto n^{1/6}\{B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt n-2(y-x)n^{1/6}\}.
+\]
+On any fixed compact set the arguments of $B_n$ are ordered for all sufficiently large $n$. Let $\mathcal{L}(x,s;y,t)$ denote the continuous random field with the following three properties. At each time pair $s<t$, with $h\coloneqq t-s$, its law as a function of $(x,y)$ is that of $h^{1/3}\mathcal{S}(h^{-2/3}x,h^{-2/3}y)$. Its restrictions to disjoint open time intervals are independent. It composes by taking the maximum of the sum of its values through a point at any intermediate time. These properties specify the directed landscape in law.
+
+The last two properties follow for $M$ from two different passage rules. For independence we use the disjoint open strips. In the plane every path hits the intermediate row, and we can concatenate unrestricted paths at any site. After localization of the intermediate site and passage to the limit, we find for $s<u<t$ that
+\[
+M(s,x;t,y)=\max_{z\in\R}\{M(s,x;u,z)+M(u,z;t,y)\}.
+\]
+The equality on the lattice would not follow from the open-strip rule, since the path could recross the intermediate row. The comparison of the three fields allows us to use both rules in the limit.
+
+\begin{definition}
+For $h>0$ and a continuous initial profile $g$ growing at most linearly in absolute value, define the two random outputs
+\[
+P_hg(y)\coloneqq\sup_x\{g(x)+M(0,x;h,y)\}\quad\text{and}\quad Q_hg(y)\coloneqq\sup_x\{g(x)+\mathcal{L}(x,0;y,h)\}.
+\]
+At $h=0$ we use the identity.
+\end{definition}
+
+Independent time increments and time stationarity give the semigroup law for the transitions in distribution. Let $B$ denote a two-sided Brownian motion with variance two per unit distance, independent of the kernels. Let $B_m(x)\coloneqq B(x)+mx$ for $m\in\R$. To see independence of the initial row and the future field we leave a short interval of time between them. The row can be approximated by using only edges below the top of this interval. Above it we restrict the future searches to disjoint edges. We then decrease the length of the interval to zero, using continuity for the time arguments of the field. From the row coupling and the variational formula we find that $P_hB-P_hB(0)$ has the law of $B$. We need to recover the transition on other inputs. In particular we cannot yet use invariance under a change of slope of the space-time coordinates.
+
+We use $h^{2/3}$ as spatial unit and $h^{1/3}$ as height unit and define
+\[
+k_h(x,y)\coloneqq h^{-1/3}M(0,h^{2/3}x;h,h^{2/3}y).
+\]
+For all unit intervals $I_1,I_2$ and $z\ge1$, the estimate needed is
+\[
+\Pb\Bigl\{\sup_{x\in I_1,\,y\in I_2}|k_h(x,y)+(x-y)^2|>z\Bigr\}\le Ce^{-cz}.
+\]
+In Lemma~\ref{st:25.3} we apply composition and independence on disjoint intervals to improve moment bounds to this exponential bound. For $r\ge1$, given a finite set of output sites, we can couple the sections $x\mapsto k_h(x,y)$ on $|x-y|\le r/2$ to copies with error probability at most $Ce^{-cr^2}$ at each site $y$. Two or more groups of copies are independent whenever the unions of the closed radius-$r$ intervals about the sites in each group are pairwise disjoint. We restrict lattice paths to the appropriate regions and replace the exterior costs by independent samples before taking limits. We draw the entire coupling independently of $B$. For input $B$ plus a deterministic function of bounded Lipschitz constant in these units, restricting the maximization to $|x-y|\le r/2$ and using the copy changes a specified output with probability at most $Ce^{-cr}$. For the reference field we prove the corresponding assertion using exponential last-passage percolation, for which we also verify the reversal formula needed below.
+
+Let $A$ denote the normalized transition $Ag(y)\coloneqq\sup_x(g(x)+k_h(x,y))$, and let $Dg\coloneqq Ag-g$. Here we use $D$ on profiles only for this change of height. For a real slope $p$ the density changing the drift of $B$ to $p$ on $[-4r,4r]$ is
+\[
+\exp\{p(B(4r)-B(-4r))/2-2rp^2\}.
+\]
+Taking its value at the output and dividing by its value at the input gives $\exp\{p(DB(4r)-DB(-4r))/2\}$. For small $|p|$ the exponential tails allow us to replace the two changes by their local versions after the drift change. These versions are independent of the increments under test near the origin, computed with local copies. The weight has expectation one before the replacement, by the zero-drift identity. Sending $r$ to infinity thus proves invariance of the increments for small drift. A physical drift $m$ becomes $mh^{1/3}$ in normalized units, so a subdivision into short steps gives the result for all drifts. In particular
+\[
+P_hB_m-P_hB_m(0)\overset{\mathrm{law}}{=}B_m\quad\text{and}\quad\E P_hB_m(0)=hm^2/4.
+\]
+For the second identity the mean is additive in $h$. Completing the square in $mx-x^2/h$ and using the fluctuation bound about the parabola gives $hm^2/4+O(h^{1/3})$ at large times. The identities hold for $Q$ as well.
+
+The next calculation, from \cite{BYZ26c,BYZ26a}, determines a quantity involving both the input and output. We use the same notation $k_h$ for the normalized kernel of either field. We write $D_rg(y)$ for the change
+\[
+\sup_{|x-y|\le r/2}\{g(x)+k_h(x,y)\}-g(y)
+\]
+computed with the local copy and clipped to $[-r,r]$. For complex $p,q$ near zero define
+\[
+J_r(p,q)\coloneqq\E\exp\biggl\{\frac{-pB(-r)+qB(r)}{2}-\frac{r(p^2+q^2)}{4}+\frac{p-q}{2}D_rB(0)\biggr\}.
+\]
+For real parameters the first two terms in the exponent change the drift to $p$ on the left and $q$ on the right. Locality gives exponential convergence to a limit $J(p,q)$. Repeating the change at widely separated sites with successive slopes $p_0,\dots,p_l=p_0$ for $l=2,3$ gives
+\[
+\prod_{i=1}^lJ(p_{i-1},p_i)=1.
+\]
+Indeed the coefficients of the height changes are half the successive drops in slope. They sum to zero, so the corresponding exponential of the heights depends only on increments. These have the same law after the transition. The local changes at the separate sites factor in the limit. Using the cycles $(p,q,p)$ and $(p,q,0,p)$ gives $J(p,q)=J(p,0)/J(q,0)$. The convergence is locally uniform on a complex neighborhood of zero. We may therefore differentiate the limit and extend the identities from real to complex arguments. Differentiating at $p=q=m$ gives $\partial_pJ(m,m)=m^2/8$ by the mean change identity. Since $J(0,0)=1$, we obtain
+\[
+J(p,q)=\exp((p^3-q^3)/24).
+\]
+
+\paragraph{Exchanging one short time interval}
+Let $O$ be a finite subset of $[a,b]$ containing its endpoints and let $x\coloneqq a-2r$ and $y\coloneqq b+2r$, with $r\ge2$. Use a single coupling of the local copies on $O\cup\{x,y\}$ at radius $r/2$ and define $A'B\coloneqq B+D_{r/2}B$ there. For switching from input to output and back we make a comparison of the vector
+\[
+(A'B(a)-B(x),\ (A'B(t)-A'B(a))_{t\in O},\ B(y)-A'B(b))
+\]
+for the two kernels. If we also changed the two exterior heights to outputs, we could use the Brownian increment law everywhere, up to the error in the local approximation. With exponential parameters $\lambda_1,\lambda_2$ on the first and last entries, the factors for making those changes are $J_{r/2}(0,2\lambda_1)$ and $J_{r/2}(2\lambda_2,0)$. For example, the first change subtracts the change of height at $x$, and the exponential of the Brownian increment to its right adds drift $2\lambda_1$ there. Both factors are the same for the two kernels up to exponentially small error near zero. For imaginary parameters outside this neighborhood the unused Brownian increments on the two exterior intervals give Gaussian decay. Inverting in the two exterior variables, with any bounded test on the interior increments, gives a total variation bound $C|O|e^{-cr}$.
+
+Let $t>0$ and let $\delta\coloneqq t/n$ for an integer $n$ tending to infinity. We use $r=\log^2(1/\delta)$. To explain the test for replacing one step, take independent random lower and upper bounds $L_0,-V_0$ on an initial and final profile. For $i=1,2$ choose real constants $c_i$. We allow the laws of $L_0,V_0$ to have bounded densities relative to the respective laws of $B(x)-|x|+c_i$. A superscript $\top$ on a transition means we interchange the two space arguments of the kernel. For $j=0,\dots,n-1$ define
+\[
+L\coloneqq Q_{j\delta}^\top L_0\quad\text{and}\quad U\coloneqq-P_{(n-1-j)\delta}^\top V_0.
+\]
+We use independent kernels to construct $L$ and $U$. We take $B$ independent of both bounds. For each choice $A_\delta\in\{P_\delta,Q_\delta\}$ we use a kernel independent of $(L,U,B)$. Integrating the additive constant $c$ against Lebesgue measure, we define
+\[
+I_A\coloneqq\E\int_\R\1_{\{B+c\ge L,\ A_\delta(B+c)\le U\}}\,dc=\E\Bigl(\inf_\R(U-A_\delta B)-\sup_\R(L-B)\Bigr)_+.
+\]
+The inequalities are pointwise. The last expression is the expected length of an interval of constants. To see the cancellation, define a measure $\mathfrak{m}$ by $\mathfrak{m}(F)\coloneqq\int_\R\E F(B+c)\,dc$ and write $RF(g)\coloneqq F(-g)$ for a nonnegative measurable function $F$ of a profile. On such tests we write $(P_hF)(g)\coloneqq\E F(P_hg)$ and likewise for $Q_h$. We prove the reversal identity
+\[
+\int F\,Q_hG\,d\mathfrak{m}=\int(RQ_hRF)\,G\,d\mathfrak{m}
+\]
+for nonnegative measurable $F,G$ by taking limits in a lattice identity for the exponential reference process. We apply this identity with $h=j\delta$, $F(g)=\Pb(g\ge L_0)$ and the second test $A_\delta P_{(n-1-j)\delta}G$, where $G(g)=\Pb(g\le-V_0)$. Writing the pointwise inequalities through the transposed kernels gives
+\[
+I_P-I_Q=\int F\,Q_{j\delta}P_{(n-j)\delta}G\,d\mathfrak{m}-\int F\,Q_{(j+1)\delta}P_{(n-1-j)\delta}G\,d\mathfrak{m}.
+\]
+Thus the differences telescope.
+
+Let $\rho\coloneqq\delta^{1/3}$ and $\eta\coloneqq\rho r$. By the growth of the bounds we may restrict the test to $[-r,r]$ with error smaller than any power of $\delta$. We use a mesh of size $\rho^2$ to detect small gaps, and a finer mesh of size at most $\delta^{10}$ to evaluate the inequalities when the bounds are separated. Where the bounds are separated by at least $10\eta$, with small oscillation on distances of order $\rho^2r$, we can check one inequality at a time. We work in space units $\rho^2$ and height units $\rho$. If we are checking the output, we continue while its distance above the lower bound at the start of a block exceeds $4r$. If we are checking the input we use its distance below the upper bound. At the first smaller margin we skip one block of length $2r$ and switch profiles. The oscillation and height change estimates make both constraints automatic on the skipped block except with probability smaller than any power of $\delta$. To observe the output on $[a,b]$ we retain the input heights at $a-2r$ and $b+2r$. The skipped blocks ensure the required independence of the newly inspected increments and local kernels. The estimate on the vector above applies at each switch. The possible ends of a group are tested in a single coupling. We restrict to the event that a particular end was chosen before summing the errors, so there is no division by its probability. The resulting error is smaller than any power of $\delta$.
+
+We return to the original coordinates. We write $\delta^{-o(1)}$ for a positive factor eventually bounded by $\delta^{-\epsilon}$ for every $\epsilon>0$. If the bounds come within $12\eta$ at a coarse mesh point, the increments of $L,B,U$ based at that point must stay ordered up to errors $13\eta$ on the unit intervals on both sides for any constant to be admissible. For three independent Brownian motions this has probability $O(\eta^6)$, by the determinant for avoiding collisions on each side \cite{KM59}. For an event $E$ of these increments let $\Pb_{\mathrm{Br}}(E)$ denote its probability after replacing both barrier increments by independent Brownian increments of variance rate two, independently of $B$. Applying H\"older's inequality with the sixth moment of the density changing the drift on a localized interval yields, for every $k>0$,
+\[
+\Pb(E)\le\delta^{-o(1)}\Pb_{\mathrm{Br}}(E)^{5/6}+C_k\delta^k.
+\]
+Thus the exponent six becomes five. The number of mesh points after localization is $O(r\rho^{-2})$. These estimates alone would not give a summable error. But at such a point the interval of admissible constants has length at most $13\eta$. Hence the contribution to $I_A$ is at most
+\[
+C\delta^{-o(1)}r\rho^{-2}\eta^6=\delta^{4/3-o(1)}=o(\delta).
+\]
+This proves $|I_P-I_Q|=o(\delta)$ uniformly in $j$. Summing over the $n$ choices of $j$ costs $o(1)$.
+
+Varying the laws of the two bounds recovers the joint measure of the input and output. The measure $\mathfrak{m}$ has full support on continuous sublinear profiles, namely those with $g(x)=o(|x|)$ at infinity, in the norm $\sup_x|g(x)|/(1+|x|)$. Localization gives continuity of the transition in this norm on inputs, with local uniform convergence on outputs. Thus the output laws agree for each such deterministic input. In particular take a function $g$ finite precisely on a nonempty finite set of rational sites and having rational values there, with value $-\infty$ elsewhere. Writing $x_i$ for these sites and $a_i\coloneqq g(x_i)$, we approximate $g$ by the continuous profiles
+\[
+g_n(x)\coloneqq\max\{-n,\max_i(a_i-n|x-x_i|)\}.
+\]
+The parabolic bound localizes the maximizing sites and any maximizing site approaches the finite set. We obtain the same law for $\max_x\{g(x)+M(s,x;t,\cdot)\}$ and $\max_x\{g(x)+\mathcal{L}(x,s;\cdot,t)\}$. Let $\mathcal{T}_{s,t}g$ denote the former profile. Equality for each input separately still leaves their joint law to determine. We use the identity transition at zero duration. For rational times we have independence on disjoint intervals and $\mathcal{T}_{s,t}(g+c)=\mathcal{T}_{s,t}g+c$ for rational $c$. Let $f_0$ be another such input. For rational $s\le u\le t$ we have
+\[
+f_0\le\mathcal{T}_{s,u}g\implies\mathcal{T}_{u,t}f_0\le\mathcal{T}_{s,t}g.
+\]
+The implication follows by maximizing first over the finite support of $g$ and then using composition at $u$. These three properties and the transition law for each input are the hypotheses of \cite[Theorem~1.3]{DZ25}. Taking inputs supported on single sites and using continuity identifies the entire field.
+
+\paragraph{Removing the cutoff and varying the endpoints}
+We return to the original law and write $S(u)\coloneqq\Pb(\tau>u)$. For endpoints at different heights we consider unrestricted paths, paths confined to the closed slab between the heights, and paths whose intermediate vertices are strictly between them. Let $j$ denote the number of available first steps when the height difference exceeds one. These rules give $j=4,3,1$, respectively. The sharp condition in each case is
+\[
+S(u)=o(u^{-5/j}).
+\]
+The exponent comes from counting the possible starts in a compact set of rescaled coordinates. There are of order $N^{5/3}$ starts in a fixed rectangle of positive area. We can retain a positive fraction at pairwise distance at least ten. At each one, require all $j$ available costs to exceed $N^{1/3}$ and all costs in the square of radius two apart from the incident edges to be at most a sufficiently large fixed $C_0$. Independently at each retained site this has probability at least $cS(N^{1/3})^j$. Moving the start one step horizontally saves at least $N^{1/3}-8C_0$ in travel time to the same distant terminal. Tightness of the field therefore requires $N^{5/3}S(N^{1/3})^j\to0$, which gives the asserted condition by monotonicity.
+
+For the rest of the overview we assume $S(u)=o(u^{-5/j})$ for the chosen passage rule. To prove sufficiency we use the inexpensive square perimeters of radii of order $R\coloneqq\lceil C\log(2+N)\rceil$ to avoid changed edges away from the endpoints. To reach the perimeters, in each available direction take two straight steps followed by two edge-disjoint continuations. The groups in different directions are disjoint. For $z=\epsilon N^{1/3}$ with $\epsilon>0$ fixed, the probability that both trials in a given direction cost more than $z$, even charging an extra unit per edge, is at most
+\[
+2S(z/8)+\bigl(CRS(z/(CR))\bigr)^2=o(z^{-5/j}).
+\]
+The square in the second term absorbs the logarithmic loss. Taking the $j$th power and summing over the endpoints gives a quantity tending to zero. This proves uniform approximation by the modified field. For the moment estimates let $Y_j$ denote the minimum of $j$ independent copies of $\tau$. To obtain the sharp moment condition we use an additional bound. In a finite rectangle about two endpoints $x,y$ let $m_0$ count the edges, let $Y(x),Y(y)$ denote the least incident costs and let $L_0$ be the $(j+1)$-st largest edge cost. The rectangle has lateral margins of five lattice steps and in the plane also extends five rows beyond the endpoints. In the open strip we include only the interior rows and the two forced edges. For vertical separation at least five, the passage time is at most
+\[
+Y(x)+Y(y)+m_0L_0.
+\]
+Indeed removing at most $j$ edges can separate the endpoints only by isolating one of them. We can then restore its cheapest edge. The tail estimate for $L_0$ gains one further factor of $S$ for each specified set of $j+1$ large edges. Using this bound both near the endpoints and on the exceptional event where the perimeter estimates fail, we obtain convergence of the $p$th moments of the uniform norm on nonempty compact sets, for $p>0$, exactly when
+\[
+\E Y_j^p=p\int_0^\infty u^{p-1}S(u)^j\,du<\infty.
+\]
+The necessity also follows by considering the first step at a single start.
+
+Finally, for $a\in\R$ let $w\coloneqq v+\beta aN^{-1/3}$ and denote the plane field at velocity $w$ with its own constants by $M_N^w$. We use $\Longrightarrow$ for convergence in distribution. Taylor expansion of the two tangents in the same edge array yields the joint limit, locally uniformly also in $a$,
+\[
+M_N^w(s,x;t,y)\Longrightarrow\mathcal{L}(x+as,s;y+at,t)+2a(y-x)+a^2(t-s).
+\]
+For two unit direction vectors $u_1,u_2$ varying with $N$ through a common origin, with velocities in a fixed compact interval in their respective coordinates, the condition $N^{1/3}|\det(u_1,u_2)|\to\infty$ gives independence in the limit. Indeed after restricting attention to regions of width $O(N^{2/3})$ along the two directions, any intersection is confined to time intervals of length $o(N)$ in lattice units. We use independence outside any fixed neighborhood of the limiting intersection time along a subsequence. For intervals straddling that time we use composition through intermediate times and continuity as the neighborhood shrinks. Section~\ref{sec:29} treats the additional displacements of the origins.
+
+For fixed $a$ and a lattice point $(i,\ell)$ let $(s,x)\coloneqq(\ell/N,(i-v\ell)/(\beta N^{2/3}))$. We define
+\[
+Z_N^a(s,x)\coloneqq\frac{H^{f'(w)}(i,\ell)-di-b(d)\ell}{\alpha N^{1/3}}.
+\]
+We interpolate in the original coordinates. The surface $Z_N^a$ converges jointly with the field, locally uniformly in distribution, to the limit as $T\to\infty$ of
+\[
+\mathcal{L}(-aT,-T;x,s)-\mathcal{L}(-aT,-T;0,0).
+\]
+The limit at a fixed direction also follows from \cite[Theorems~5.1, 5.3 and~5.5]{BSS24b}. The proof uses a comparison between the row of possible starting points in the past and those for two nearby slopes. We also track the first visit of a geodesic to each intermediate row, interpolating linearly between these positions and the endpoints. Every subsequential limit must realize equality in the composition formula at each intermediate time. For fixed deterministic endpoints the directed landscape has a unique such path almost surely \cite{DOV22}. Hence the limiting field determines the limiting path. An estimate on all visits to each row shows that the entire rescaled polygonal path has the same limit as a set, despite its possible backward steps. For geodesics running into the past the limiting potential gives the corresponding equality along the path, which identifies the limiting ray \cite{RV25,BSS24b}. The interpolated paths converge in distribution uniformly on the finite time interval after affine reparametrization, and locally uniformly in elapsed backward time for rays. For the entire polygonal path we use Hausdorff distance on finite segments as specified in Section~\ref{sec:30}.

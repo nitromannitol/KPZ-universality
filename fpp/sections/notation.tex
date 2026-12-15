@@ -1,0 +1,144 @@
+\section*{Index of notation}
+
+We group the notation by its use in the proofs. In particular, we distinguish the slope of a supporting line from the slope of an initial price, and the lattice potential from its rescaled limit.
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Passage times and edge costs}} & \textit{Reference}\\
+\hline
+\endhead
+$\tau,\nu,S(u)$ & Edge cost, its law and its tail $\Pb(\tau>u)$. & Section~\ref{sec:1.1}\\
+$T(p,q)$ & Minimum cost from $p$ to $q$ in the plane. & Section~\ref{sec:1.1}\\
+$T_{\mathrm{cl}},T_{\mathrm{op}}$ & Passage times in the closed slab and open strip. & Section~\ref{sec:1.1}\\
+$W^{[M]},\nu_M$ & Cost with cap $M$ and its law. We also write $\tau^{[M]}$. At $M=\infty$ we use the original cost. & \eqref{eq:2.1}\\
+$F_M,S_M,\rho_M$ & Distribution function, survival function and density of $\nu_M$. & Section~\ref{sec:9}\\
+$S_{s,t}(i,j)$ & Open cost from $(i,s)$ to $(j,t)$. & Section~\ref{sec:2.4}\\
+$Y_j$ & Minimum of $j$ independent costs. For the plane, slab and strip we take $j=4,3,1$, respectively. & Section~\ref{sec:31}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{The time constant and its supporting lines}} & \textit{Reference}\\
+\hline
+\endhead
+$\mu,\mathcal{B},A_*$ & Time constant, its closed unit ball and $\mu(1,0)$. & Section~\ref{sec:1.1}\\
+$f(v),b(d)$ & $-\mu(v,1)$ and $\sup_x\{f(x)-dx\}$. & Section~\ref{sec:1.1}\\
+$v(d)$ & Contact velocity at label $d$. We use any maximizer of $f(x)-dx$ until uniqueness is proved. & Section~\ref{sec:8.3}\\
+$\psi_d(x),\ell_d(s)$ & Deficit $dx+b(d)-f(x)$ and length of the interval $\{\psi_d\le s\}$. & Section~\ref{sec:4.7}\\
+$D^+f(x)$ & Set of supporting slopes of $f$ at $x$. & Section~\ref{sec:5}\\
+$g(z)$ & Gradient $\nabla\mu(z)$ for $z\ne0$. & Section~\ref{sec:6}\\
+$R(\pi)$ & Score $-\cost(\pi)-dx-b(d)t$ of a path with displacement $(x,t)$. & Section~\ref{sec:2.1}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Scores and widths at height $h$}} & \textit{Reference}\\
+\hline
+\endhead
+$R_i^h(y),U_i^h$ & Best open score from $(i,0)$ to $(y,h)$ and its maximum over the terminal $y$. & Section~\ref{sec:2.5}\\
+$a_h(y),e_h,j_h$ & Mean deficit $-\E R_0^h(y)$, its minimum and its least minimizer. & Section~\ref{sec:2.5}\\
+$d_h,A_h$ & $\E|U_0^h|$ and the cost scale $h^{1/16}+e_h+d_h$. & Section~\ref{sec:2.5}\\
+$w_h[V],w_h$ & Number of integers $y$ with $a_h(y)\le2V$ and its value at $V=A_h$. & \eqref{eq:4.17}\\
+$\Delta_h,R_h,s_h$ & Ratios $A_h/w_h$, $w_h/h$ and $A_h/h$, respectively. & Section~\ref{sec:8}\\
+$m(k)$ & First dyadic height $h\ge2$ with $w_h\ge2k+1$. & Section~\ref{sec:8.1}\\
+$H,A,W$ & Record height, cost scale $A_H$ and width $w_H$. & \eqref{eq:8.7}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Observations of the edge costs}} & \textit{Reference}\\
+\hline
+\endhead
+$I,\mathcal{T},\Pb_I$ & Product observation, conditional expectation and conditional probability given this observation. & Section~\ref{sec:3}\\
+$X,\widehat{X}$ & Cost array and its proxy, with each cost in an active pair replaced by half the sum of the two. & Section~\ref{sec:3}\\
+$R(X),R(\widehat{X})$ & Maximal crossing scores with prescribed endpoint offsets, before and after the replacement. & Lemma~\ref{st:3.6}\\
+$\mathcal{I}$ & The same observation $I$ in a band, used in conditioning on two optimizing paths. & Section~\ref{sec:13.1}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Stationary differences on the lattice}} & \textit{Reference}\\
+\hline
+\endhead
+$u_d$ & Backward unit direction $-(v(d),1)/|(v(d),1)|$ when the contact at $d$ is unique. & Section~\ref{sec:1.3}\\
+$p_d$ & Supporting vector $(d,b(d))$. & Section~\ref{sec:6.1}\\
+$H^d(p)$ & Limit of $T(0,z)-T(p,z)$ as $|z|\to\infty$ and $g(z)\to p_d$. For unique contact the second condition amounts to $z/|z|\to u_d$. & Proposition~\ref{st:6.2}\\
+$Z^d(i,t)$ & Centered potential $H^d(i,t)-di-b(d)t$. & Section~\ref{sec:6.1}\\
+$V_d^{[M]}(k)$ & Second moment of $Z^d(k,0)$ under $\nu_M$. In Section~\ref{sec:10} we use $V_d(k)$ for the original law. & \eqref{eq:7.1}\\
+$D(d)$ & Limiting variance per station $\lim_{k\to\infty}V_d(k)/k$ in the original law. & \eqref{eq:1.1}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Translation of arrival prices}} & \textit{Reference}\\
+\hline
+\endhead
+$e,T$ & Initial price slope $e=-d$ and strip height in the minimum cost convention. & Section~\ref{sec:9}\\
+$H_i,\widehat{H}_i$ & Minimum arrival prices at station $i$ in the strip and the plane, with starting price $er$ at $r$. & Section~\ref{sec:9.1}\\
+$X_k$ & $H_j-H_i-ek$ at separation $k=j-i$. & Section~\ref{sec:9.1}\\
+$J_i,Y_i,Z_i$ & $H_{i+1}-H_i$, $H_i-H_0-ei$ and $Z^d(i,0)$. We approximate $Y_i$ by $-Z_i$. & \eqref{eq:10.8}\\
+$P(Q)$ & Profile $((Q_i-Q_0-ei)/\sqrt{n})_{|i|\le n}$. Section~\ref{sec:22} uses radius $N$ in place of $n$. & Section~\ref{sec:10}\\
+$M_j(\phi),I_j(\phi)$ & Expected integrals of $\phi(Q)\,dQ_j$ when translating the observations and the starting prices, respectively. & \eqref{eq:9.4}\\
+$A_{ij},A_{ij}^+$ & Signed sum for observations $i<j$ and the sum with each weight replaced by its absolute value. & Section~\ref{sec:9.2}\\
+$Q^{p,T},W_p^T,s_p$ & Displaced arrival profile, signed weight and depth of the center for option $p$. & Section~\ref{sec:9.3}\\
+$B_{ab}(g),q_n(d)$ & Sum of signed tests from $a$ or $b$ to stations in $[a,b]$ and comparison coefficient at radius $n$. & \eqref{eq:10.11}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Conditioning on the two paths to stations $F<G$}} & \textit{Reference}\\
+\hline
+\endhead
+$O$ & Last common vertex of the two optimal paths read from their launch, when it exists. & Section~\ref{sec:11.1}\\
+$\Pi,K_p$ & Product law of the coordinates and weight $(\epsilon W_p^T)_+$ for one sign $\epsilon\in\{-1,1\}$. & Section~\ref{sec:14.1}\\
+$\Delta,\Delta_p$ & Price differences $H_F-H_G$ and $Q_F^{p,T}-Q_G^{p,T}$. & Section~\ref{sec:14.2}\\
+$c,C(c),I$ & Cell of possible centers, hidden addresses and interval $[u_0,u_0+\ell)$ for the price difference. & Section~\ref{sec:14.2}\\
+$h$ & Report of the cell $c$, the interval $I$ and the coordinates outside $C(c)$. & Section~\ref{sec:14.2}\\
+$a_i(h),b_i(h)$ & Densities of ordinary and marked reports relative to $\chi_i$ at level $i$. & Section~\ref{sec:14.2}\\
+$X(i,t),e(\pi)$ & Transverse position $(i-x_0-vt)/W$ relative to station $x_0$ and normalized score $R(\pi)/A$. & Section~\ref{sec:15.1}\\
+$T_i,A_i,W_i,\delta_i$ & Record height, cost scale $A_{T_i}$, width $w_{T_i}$ and normalized interval length $\ell/A_i$. & Section~\ref{sec:16}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Curvature and normalization}} & \textit{Reference}\\
+\hline
+\endhead
+$Z^{[M],e},\widehat{Z}^{[M],e}$ & Modified potentials centered with $b^{[M]}(e)$ and $b(e)$, respectively. Here $e$ again denotes a supporting slope. & Section~\ref{sec:23}\\
+$\widehat{K}^{[M],e}$ & Passage score for modified costs with the original linear centering. & Section~\ref{sec:23}\\
+$m_d(u)$ & Difference of velocities $v(d-u)-v(d+u)$. & Section~\ref{sec:23.3}\\
+$B_r(p),F_r(p)$ & Rescaled tangent error of $b$ at $d$ and expected maximum with Brownian initial data. We approximate $B_r(p)$ by $F_r(p)-F_r(0)$. & \eqref{eq:23.13}\\
+$\lambda,\beta,\alpha$ & At $d=f'(v)$, curvature parameter $-f''(v)$, spatial scale $(2D(d)/\lambda^2)^{1/3}$ and score scale $\lambda\beta^2/2$. & Theorem~\ref{st:1.1}\\
+$\mathcal{T},M_N$ & Domain $\{(s,x;t,y):s<t\}$ and rescaled plane field, with time before space. & Section~\ref{sec:1.3}\\
+$M_{N,\mathrm{cl}},M_{N,\mathrm{op}}$ & Fields for the closed slab and the open strip in the same coordinates. & Section~\ref{sec:1.3}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Identification of the limit}} & \textit{Reference}\\
+\hline
+\endhead
+$\mathcal{S},\mathcal{L}$ & Airy sheet and directed landscape. In $\mathcal{L}(x,s;y,t)$ space precedes time. & Section~\ref{sec:1.2}\\
+$M,V$ & Subsequential limit of the rescaled field and corrected score $M(s,x;t,y)+(y-x)^2/(t-s)$. & Section~\ref{sec:25.1}\\
+$K_h,k_h$ & Kernel $M(0,x;h,y)$ and its normalization $h^{-1/3}K_h(h^{2/3}x,h^{2/3}y)$. & Section~\ref{sec:25.3}\\
+$\mathcal{C}_{\mathrm{lin}}$ & Continuous profiles on $\R$ of at most linear growth. & Section~\ref{sec:25.3}\\
+$P_hf$ & Profile $y\mapsto\sup_x\{f(x)+K_h(x,y)\}$. & Section~\ref{sec:25.3}\\
+$Af,Df$ & Transition using $k_h$ in place of $K_h$, and change in height $Af-f$. & Section~\ref{sec:25.4}\\
+$Q_hf$ & Reference transition using $\mathcal{L}(x,0;y,h)$ in place of $K_h(x,y)$. & Section~\ref{sec:25.5}\\
+$B,B_p$ & Two-sided Brownian motion of variance rate two and the profile $B_p(x)=B(x)+px$. & Section~\ref{sec:25.4}\\
+\hline
+\end{longtable}
+
+\begin{longtable}{@{}p{1.49in}@{}>{\raggedright\arraybackslash}p{3.95in}@{}>{\raggedleft\arraybackslash}p{1.06in}@{}}
+\multicolumn{2}{@{}l}{\textbf{Joint limits in different directions}} & \textit{Reference}\\
+\hline
+\endhead
+$M_N^v$ & Plane field in a given frame, with constants evaluated at velocity $v$. & Section~\ref{sec:27}\\
+$a,w$ & Local slope and corresponding velocity $w=v+\beta aN^{-1/3}$. & Section~\ref{sec:28}\\
+$Z_N^a,Z^a$ & Surface from $H^{f'(w)}$ centered at the tangent for $v$, and the limiting landscape potential from the past. & \eqref{eq:28.1} and \eqref{eq:28.2}\\
+$o,A,v$ & Origin, orthogonal lattice map and velocity of a frame. Its chart sends $(i,\ell)$ to $o+A(i,\ell)$. & Section~\ref{sec:29}\\
+$E,H,U$ & Vectors $A(1,0)$, $A(v,1)$ and $H/|H|$ of the frame. & Section~\ref{sec:29}\\
+$K(s,x;t,y)$ & Limiting field in time-first order. For a standard landscape we use $K(s,x;t,y)=\mathcal{L}(x,s;y,t)$. & Section~\ref{sec:29}\\
+$\mathcal{R},\mathcal{S}_b$ & Reversal of time and space with exchange of endpoints, and shear with parameter $b$. & Section~\ref{sec:29}\\
+$X$ & Spatial coordinate of a directed geodesic as a function of time. & \eqref{eq:30.1}\\
+\hline
+\end{longtable}

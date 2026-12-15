@@ -1,0 +1,676 @@
+\section{Identification of the limit from Brownian initial conditions}\label{sec:14}
+
+In this section we prove the following theorem.
+
+\begin{theorem}\label{thm:14.1}
+Let $M$ be a continuous random field on $\{s<t\}$ satisfying \textup{T1--T4} of Theorem~\ref{thm:13.1}. Then $(M(s,x;t,y))_{s<t}$ has the law of $(\mathcal{L}(x,s;y,t))_{s<t}$.
+\end{theorem}
+
+We use the characterization of the directed landscape by Dauvergne and Zhang in \cite[Theorem 1.3]{DZ25}. To apply this result, we need to identify the law of the evolution from an initial condition which takes finite values at finitely many points and equals $-\infty$ elsewhere. The only initial conditions for which T3 identifies the law of the increments of the evolution are Brownian motions with drift. Our first step is a comparison of the joint laws of the initial condition and the evolution at time $t$ when the initial condition is a Brownian motion whose value at zero we integrate against Lebesgue measure. At the end of this section we explain how to recover the desired laws from this comparison.
+
+For the joint family of stationary Brownian initial conditions for the directed landscape, see Busani, Sepp\"al\"ainen and Sorensen \cite{BSS24}. We only require the law at each individual drift. We prove the properties we use, including the adjoint identity, by taking a limit of the exponential model.
+
+\subsection{The transition operators}\label{sec:14.1}
+
+\begin{definition}
+For $h>0$ and a continuous function $f$ of at most linear growth we define
+\[
+P_hf(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+M(0,x;h,y)\}\quad\text{and}\quad Q_hf(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+\mathcal{L}(x,0;y,h)\}.
+\]
+We denote by $P_h^{\top}$ and $Q_h^{\top}$ the maps defined by interchanging $x$ and $y$ in the respective kernels, keeping the input $f(x)$ in the supremum. At $h=0$ we define all four maps to be the identity.
+\end{definition}
+
+We use the same notation for the transition operators acting on nonnegative measurable functions of the profile. For example, for such a function $G$ we write $(P_hG)(f)\coloneqq\mathbb{E}[G(P_hf)]$. In products of transition operators we use independent random kernels. In particular, in $(P_uP_vG)(f)$ we first apply the map of duration $u$ to $f$ and then the map of duration $v$ to the result.
+
+As in Section~\ref{sec:13}, we denote by $B$ a two-sided Brownian motion of variance rate two with $B(0)=0$, independent of the kernels. For $m\in\mathbb{R}$ we write $B_m(x)\coloneqq B(x)+mx$.
+
+\begin{definition}
+For a nonnegative measurable function $H$ on continuous profiles, we define a measure $\mu$ and an operator $R$ by
+\[
+\mu(H)\coloneqq\int_{\mathbb{R}}\mathbb{E}[H(B+c)]\,dc\quad\text{and}\quad (RH)(f)\coloneqq H(-f).
+\]
+\end{definition}
+
+Since $B$ and $-B$ have the same law, we have $\mu(RH)=\mu(H)$. Further, $\mu$ is $\sigma$-finite, since the measure of the set of profiles whose value at zero is in a bounded interval equals the length of the interval. We use the following adjoint identity for nonnegative measurable tests $F$ and $G$:
+\begin{equation}\label{eq:14.1}
+\int F\,Q_hG\,d\mu=\int(RQ_hRF)\,G\,d\mu\qquad(h\ge 0\ \text{and}\ F,G\ge 0).
+\end{equation}
+In this section the tests $F$ and $G$ on profiles have no relation to the weight distribution or the shape function.
+
+\emph{Composition and localization of the maximum.} We verify T1 and T2 for $\mathcal{L}$. Throughout we use the numbering of the versions specified in the references. In \cite[Definition 10.1 and Theorem 10.9]{DOV22}, Dauvergne, Ortmann and Vir\'ag established existence and uniqueness in law of the directed landscape with independent increments on disjoint open time intervals and the simultaneous composition property. To deduce independence of the restrictions in T1, we first consider a finite list of evaluations within the time intervals in question. We subdivide these intervals at all the endpoint times in the list. By composition, we can write each evaluation in terms of the increments on the resulting subintervals of its own time interval. By continuity we may take the suprema in the composition over rational spatial coordinates. This proves the required independence for finite lists, which suffices since the continuous restrictions are determined by countably many evaluations.
+
+The symmetries in \cite[Lemma 10.2]{DOV22} include the translations in space and time and the reflected time reversal in T1. When discussing either field we write $K_h$ for the kernel from time zero to time $h$, and as in Section~\ref{sec:13} we define its normalization by
+\[
+k_h(x,y)\coloneqq h^{-1/3}K_h(h^{2/3}x,h^{2/3}y).
+\]
+For the directed landscape, scaling implies that $k_h$ has the law of $K_1$. By skew stationarity and spatial translation invariance in the same lemma, the law of $K_1(x,y)+(x-y)^2$ as a function of $(x,y)$ is invariant under translating the two coordinates separately. To verify T2 it therefore suffices to bound this function on $[0,1]^2$, where we have the desired estimate by \cite[Corollary 10.7]{DOV22}.
+
+For either field and each fixed $h>0$, T2 implies that almost surely there exists a finite random variable $C_h$ such that
+\[
+|k_h(x,y)+(x-y)^2|\le C_h\log(2+|x|+|y|)\qquad(x,y\in\mathbb{R}).
+\]
+Indeed, for an integer pair $(i,j)$, the probability that the supremum of the absolute value on the left over the unit square based at $(i,j)$ exceeds $a\log(2+|i|+|j|)$ is bounded by $C(2+|i|+|j|)^{-ca}$. For sufficiently large $a$ the sum over the squares is finite, and continuity gives the bound on the finitely many exceptional squares.
+
+In the original coordinates the quadratic term is $(x-y)^2/h$. Suppose that $f$ ranges over a family of continuous functions for which $f(x)\le a+b|x|$ and $f(x_0)\ge -d$ for fixed $a,b,x_0,d$. For $y$ in a compact set, we have that $f(x)+K_h(x,y)$ tends to $-\infty$ as $|x|\to\infty$, uniformly in $f$ and $y$, and testing $x=x_0$ gives a uniform lower bound on the supremum. In particular, all maxima are attained in a common random compact set. On this set we can use uniform continuity of the kernel to deduce continuity of the output in $y$. We also see that local uniform convergence of the inputs in this family implies local uniform convergence of the outputs.
+
+If $|f(x)|\le a+b|x|$, the output satisfies a bound of the same form with possibly different constants. For the upper bound we use $|x|\le|y|+|x-y|$ and the quadratic term, and for the lower bound we test $x=y$. These arguments apply also to the transposed kernels. We equip the space of continuous functions of at most linear growth with the Borel structure inherited from $C(\mathbb{R})$ in the locally uniform topology. This space is Borel since it suffices to impose the bounds with integer constants at rational sites. The maps are measurable on this space since the supremum and the evaluations of the output may each be restricted to rational sites. Finally, by interchanging the two suprema in the composition and using independence and stationarity in T1, we have the semigroup identities $P_uP_v=P_{u+v}$ and $Q_uQ_v=Q_{u+v}$ for the transition operators.
+
+\subsection{The directed landscape and exponential last-passage percolation}\label{sec:14.2}
+We establish T4, T3 and \eqref{eq:14.1} for the directed landscape. For this purpose we use the convergence of exponential last-passage percolation to the directed landscape, in the formulation of \cite[Section 16, Corollary 16.1 and Lemma 16.2(i)]{DV26}.
+
+\emph{The exponential model.} Let the weights at the sites $(2i-\ell,\ell)$ with $i,\ell\in\mathbb{Z}$ be independent rate-one exponential random variables. On this lattice the allowed steps are $(\pm1,1)$. For $\ell<k$ we denote by $L^{\mathrm{exp}}_{\ell,k}(i,j)$ the maximum of the arrival sums from $(2i-\ell,\ell)$ to $(2j-k,k)$. For $n\in\mathbb{N}$ we use the following space-time coordinates and centered score, respectively:
+\[
+\left(\frac{2i-\ell}{2n^{2/3}},\frac{\ell}{n}\right)\quad\text{and}\quad\frac{L^{\mathrm{exp}}_{\ell,k}(i,j)-2(k-\ell)}{2n^{1/3}}.
+\]
+To check the conventions, in the rotated directed metric of \cite{DV26} a jump to a site of this lattice earns its weight, and a jump to any other point earns zero. For two feasible lattice endpoints we may delete all intermediate points off the lattice. Each remaining jump has spatial displacement of modulus at most its duration and of the same parity. We may therefore refine the jump into steps $(\pm1,1)$. The added weights are nonnegative, which proves that the two maxima agree. The centering $n^{2/3}(t-s)$ of the scaled metric there equals $2(k-\ell)/(2n^{1/3})$ for $s=\ell/n$ and $t=k/n$.
+
+In the cited coupling we have almost sure convergence of the closed graphs of the scaled metrics off the space-time diagonal. By \cite[Proposition 6.7 and Lemma 7.2]{DV26}, the limit is continuous there as a function with values in the extended reals, and we have convergence on compact sets in the extended reals. In particular, on a single event of probability one, for every convergent sequence of feasible pairs of grid points with distinct limiting space-time endpoints, the centered scores converge to the corresponding value of the landscape. We use here the extension by $-\infty$ at distinct points at the same time.
+
+On a compact subset of $\{s<t\}$ all neighboring grid pairs are feasible for sufficiently large $n$, and we have ordinary uniform convergence. By uniform continuity of the limiting kernel the same holds after linear interpolation in each spatial variable at fixed grid times, also for sequences of grid times tending to a pair of distinct limiting times. To view such kernels as elements of $C(\mathbb{R}^2)$ we assign zero to infeasible lattice pairs before interpolating. This convention has no effect on any fixed compact set for large $n$.
+
+\emph{The local copies in T4.} By scaling, it suffices to prove T4 at duration one. Fix $r\ge1$ and a finite set $S\subset\mathbb{R}$. For each $y\in S$ we construct an array by keeping the original array in the strip of scaled spatial coordinates $[y-r,y+r]$ and using independent weights elsewhere. The new weights are sampled independently for different $y$ and independently of the original array. Each array has the original law. The families of arrays corresponding to groups of centers whose unions of strips are disjoint are mutually independent.
+
+For one array and one $y$, let $E_n$ be the event that some geodesic from time zero to time one exits the strip, where we consider all initial sites adjacent to points of $[y-r/2,y+r/2]$ and both terminal sites adjacent to $y$. We use both neighbors for the interpolation. To bound $\limsup_n\mathbb{P}(E_n)$ we use the almost sure coupling for this array alone. If $E_n$ occurs infinitely often, there exists a subsequence along which the initial site and the first site outside the strip both converge in scaled coordinates. After translating space by $-y$, we denote the limiting start by $x$ and the limiting exit by $(z,u)$. Then $|x|\le r/2$ and $0\le u\le 1$. Since the scaled spatial step tends to zero, we have $|z|=r$. The terminal site tends to zero.
+
+We write $\mathcal{L}_y(x,s;z,t)\coloneqq\mathcal{L}(x+y,s;z+y,t)$. By splitting each geodesic at its first exit and using convergence at pairs of distinct points, we find
+\[
+\mathcal{L}_y(x,0;0,1)=\mathcal{L}_y(x,0;z,u)+\mathcal{L}_y(z,u;0,1).
+\]
+If $u=0$ or $u=1$, one term on the right is $-\infty$ and the other is finite, which is impossible. For $0<u<1$ the excess quadratic cost of the exit is
+\[
+\frac{(z-x)^2}{u}+\frac{z^2}{1-u}-x^2=\frac{(z-(1-u)x)^2}{u(1-u)}\ge r^2.
+\]
+In the inequality we used $|z|-|x|\ge r/2$ and $u(1-u)\le 1/4$.
+
+By \cite[Corollary 10.7]{DOV22}, the absolute values of the three parabolically corrected scores are bounded by $C_*\log^2(2+r)$, where $\mathbb{P}(C_*>a)\le C\exp(-ca^{3/2})$ for $a\ge1$. Indeed, for a duration $0<w\le 1$ and the coordinates in question, the bound there is a random variable with this tail times
+\[
+Cw^{1/3}\bigl(\log(2+r)+\log(1/w)\bigr)^{4/3}\log^{2/3}(2+r).
+\]
+Here $w^{1/3}\log^{4/3}(1/w)$ is bounded uniformly in $w$, and $\mathcal{L}_y$ has the same law for all $y$. Inserting the three bounds into the equality at the exit implies that $3C_*\log^2(2+r)\ge r^2$. It follows that
+\[
+\limsup_{n\to\infty}\mathbb{P}(E_n)\le\mathbb{P}(E_n\text{ infinitely often})\le C\exp\left(-\frac{cr^3}{\log^3(2+r)}\right)\le Ce^{-c'r}.
+\]
+
+We now return to the joint construction of the arrays. When neither the original array nor the array for $y$ has such an exit, their scores agree for all the indicated pairs. Their interpolants then agree over the entire interval of initial coordinates with terminal coordinate $y$. We take a joint subsequential weak limit of the full kernel and the finitely many restrictions obtained from the new arrays. We use here that tightness of the marginals implies joint tightness for a finite product, and that independence of the indicated groups passes to the limit, as in \cite[Theorems 23.2 and 5.25]{Kal21}. The event that a restriction agrees with the corresponding section of the full kernel is closed for the locally uniform topologies. Its probability in the limit is at least the upper limit of its probabilities along the subsequence, which we have bounded below by $1-Ce^{-cr}$ using the estimate for both arrays. This proves T4.
+
+\emph{Reversing the stationary evolution on the lattice.} We use the local form of the queueing calculation of Burke \cite{Bur56} for exponential last-passage percolation, as in \cite{BCS06,Pim16}. We retain the additive constant in the heights and integrate it against Lebesgue measure.
+
+We need the joint law of the initial and final heights after integration of one additive constant. We first compute the effect of one step on the increments. For $0<p<1$ let $f$ be a two-sided random walk pinned at $f_0=0$ with increments
+\[
+X_i\coloneqq f_i-f_{i-1}=E_i/p-F_i/(1-p)\qquad\text{for } i\in\mathbb{Z},
+\]
+where all $E_i,F_i$ are independent rate-one exponentials. We take the walk to be independent of the exponential weights used for its subsequent evolution. For independent rate-one exponentials $\omega_i$ in the next layer, we define $g_i\coloneqq\max(f_{i-1},f_i)+\omega_i$. Writing $X^+\coloneqq\max(X,0)$ and $X^-\coloneqq\max(-X,0)$, we define
+\[
+(A_i,C_i)\coloneqq(g_i-f_{i-1},g_i-f_i)=(\omega_i+X_i^+,\omega_i+X_i^-).
+\]
+The variables in each pair are independent exponentials of rates $p$ and $1-p$, respectively, and the pairs are independent over $i$. Indeed, for two independent exponentials of these rates the joint density of their minimum $w$ and difference $x$ is
+\[
+\mathbf{1}_{\{w>0\}}e^{-w}p(1-p)\exp(-px^+-(1-p)x^-).
+\]
+The density factors, and the inverse change of variables is $(w,x)\mapsto(w+x^+,w+x^-)$. These facts imply the assertion about the pairs since $X_i$ has the law of the difference.
+
+Next we group the independent variables into the pairs $(A_{i+1},C_i)$. For the differences and minima of these pairs we have
+\[
+g_{i+1}-g_i=A_{i+1}-C_i\quad\text{and}\quad\widetilde{\omega}_i\coloneqq\min(A_{i+1},C_i),
+\]
+where the second identity defines $\widetilde{\omega}_i$. By the same factorization the increments of $g$ have the law of the increments of $f$, and the $\widetilde{\omega}_i$ are independent rate-one exponentials independent of the entire sequence of increments of $g$. Since $A_{i+1}=g_{i+1}-f_i$ and $C_i=g_i-f_i$, we have
+\[
+-f_i=\max(-g_i,-g_{i+1})+\widetilde{\omega}_i.
+\]
+For the centered evolution $\widehat{g}_i\coloneqq g_i-2$, substituting $g_i=\widehat{g}_i+2$ gives
+\[
+-f_i=\max(-\widehat{g}_i,-\widehat{g}_{i+1})+\widetilde{\omega}_i-2.
+\]
+
+We now integrate $f_0$ against Lebesgue measure, keeping the same increment law. Given the increments of $f$ and all the weights in this step, the value of $\widehat{g}$ at any fixed station equals $f_0$ plus a constant which does not depend on $f_0$. By a translation in the integral we find that the joint measure of this value and the regrouped variables is the product of Lebesgue measure and the law of those variables. In particular, the reversed weights are independent of the output increments also in this product representation.
+
+For $p=1/2$ the law of the increments is invariant under negation. In the spatial coordinate $i-\ell/2$ the grids on successive layers alternate between $\mathbb{Z}$ and $\mathbb{Z}+1/2$. In both the forward and the reversed updates the two neighbors used to compute a value are at distances $\pm1/2$. Let $\mu_0$ and $\mu_1$ denote the laws of the walk on the two grids with the value at one fixed site integrated against Lebesgue measure. By the preceding computation, for $i=0,1$ the measure $\mu_i(df)\,\mathbb{P}(\widehat{g}\in dg\mid f)$ is the image under $(a,b)\mapsto(-b,-a)$ of the step measure starting from $\mu_{1-i}$ on the other grid.
+
+Applying this identity successively in the integral for a sequence of steps reverses the sequence and negates all the profiles. Indeed, at each step the measure on the new initial profile is the integrated walk law on its grid, which allows us to apply the identity at the next step. All the integrands can be taken nonnegative, and Tonelli's theorem justifies the successive integrations. When the number of steps is even the initial and final grids agree. We conclude that the integrated joint law of the initial and final profiles is invariant under $(f,g)\mapsto(-g,-f)$. The identity is unchanged by spatial interpolation and by rescaling, since we use Lebesgue measure for the rescaled initial value on both sides.
+
+\emph{Convergence for the stationary initial condition.} Fix $h>0$ and let $k\coloneqq2\lfloor nh/2\rfloor$. For $m=0,1,-1$, define $p=p_n(m)$ by the equation
+\[
+d_p\coloneqq\frac1p-\frac1{1-p}=2mn^{-1/3}.
+\]
+Here $d_p$ denotes the mean of an increment of $f$. Since $d_p$ is strictly decreasing from $+\infty$ to $-\infty$ on $(0,1)$ and has nonzero derivative at $1/2$, there exists a unique such $p$, and $p=1/2+O(n^{-1/3})$. We use the same $E_i,F_i$ for the three choices of $m$ and the same array of weights for their evolution over $k$ steps.
+
+We denote the rescaled input and centered output by $H_n^m$ and $V_n^m$, respectively. More precisely, we pin each walk at zero and define
+\begin{align*}
+H_n^m(i/n^{2/3})&\coloneqq\frac{f_i}{2n^{1/3}}\quad\text{and}\\
+V_n^m((j-k/2)/n^{2/3})&\coloneqq\max_{j-k\le i\le j}\left\{H_n^m(i/n^{2/3})+\frac{L^{\mathrm{exp}}_{0,k}(i,j)-2k}{2n^{1/3}}\right\}.
+\end{align*}
+We extend both functions by linear interpolation. We show that
+\[
+(H_n^0,V_n^0)\implies(B,Q_hB)
+\]
+in the topology of locally uniform convergence. We use the other two initial conditions to control the maximizing starts in the formula for $V_n^0$.
+
+First we show tightness of the three outputs at any sequence of stations $j$ such that $y_n=(j-k/2)/n^{2/3}$ tends to a fixed $y\in\mathbb{R}$. By the stationarity of the increments proved above, the mean of the uncentered increase at a fixed station at each step equals $\mathbb{E}C_i=1/(1-p)$. Since $\mathbb{E}f_j=d_pj$, we have
+\[
+\mathbb{E}V_n^m\bigl((j-k/2)/n^{2/3}\bigr)=\frac{d_pj+k/(1-p)-2k}{2n^{1/3}}=O_{h,y}(1).
+\]
+In the last equality we used $1/(1-p)=2-d_p/2+O(d_p^2)$ and $j=k/2+O_y(n^{2/3})$. In particular the terms $d_pk/2$ and $-kd_p/2$ in the numerator cancel.
+
+For large $n$ the station $i=0$ is feasible in the maximum for each output. Let $F_n$ denote the distribution function of the centered score from this station to $j$ divided by $2n^{1/3}$. By Lemma~\ref{thm:3.2}, $F_n$ is log-concave. Indeed, the product exponential density is log-concave on the positive orthant and the sublevel sets of a maximum of affine functions are convex jointly in the weights and the threshold. By convergence of this score to a finite random variable, there exist $a<b$ such that $F_n(a)\le 1/4$ and $F_n(b)\ge 3/4$ for all large $n$. For $F_n(a)>0$, a comparison of the slopes of $\log F_n$ on $[a-z,a]$ and $[a,b]$ gives
+\[
+F_n(a-z)\le\tfrac14\exp\{-z\log(3)/(b-a)\}\qquad(z\ge0).
+\]
+The inequality also holds when $F_n(a)=0$. Since the outputs dominate this score, their negative parts have uniformly bounded first moments. The bound on the means implies the corresponding bound for the positive parts, proving tightness.
+
+Suppose now that some maximizing start in the formula for $V_n^0(y_n)$ lies to the right of $a>0$ in rescaled coordinates. Since $p_n(1)<1/2$ and each $X_i$ increases as $p$ decreases, $H_n^1-H_n^0$ is nondecreasing. Testing the same start and the same path for $V_n^1$ we find that
+\[
+V_n^1(y_n)-V_n^0(y_n)\ge H_n^1(a)-H_n^0(a).
+\]
+The expectation of the right side equals $a$, including when we interpolate, by the definition of $d_p$. Its variance is $O_a(n^{-2/3})$. Indeed, the difference of the two unscaled increments at any site has variance $O(n^{-2/3})$, since the coefficients of $E_i$ and $F_i$ change by $O(n^{-1/3})$. We sum $O_a(n^{2/3})$ independent terms and divide by $2n^{1/3}$. In particular, for fixed $a$ the right side exceeds $a/2$ with probability tending to one. The left side is tight by the preceding paragraph. For a start to the left of $-a$ we have the same argument with $m=-1$ and $-a$ in place of $m=1$ and $a$, since $H_n^{-1}-H_n^0$ is nonincreasing. Taking the upper limit as $n\to\infty$ and then letting $a\to\infty$ proves tightness of all maximizing starts for any finite list of terminals, including both interpolation neighbors of each terminal.
+
+At $p=1/2$ the unscaled increments of the input and those of the output are each independent, centered and of variance eight. The variance of a rescaled increment is $8/(2n^{1/3})^2=2n^{-2/3}$ at mesh $n^{-2/3}$. By the functional central limit theorem \cite[Theorem 23.6]{Kal21} applied to the two independent halves of each walk, $H_n^0$ and $V_n^0-V_n^0(0)$ each converge in law to $B$. With tightness of $V_n^0(0)$ this implies joint tightness of $(H_n^0,V_n^0)$.
+
+To identify the joint finite-dimensional distributions we first restrict the maximizing starts to $[-a,a]$. The input and the centered kernel converge jointly since they are independent. On this compact interval the maximum over the mesh converges to the supremum in the limiting variational formula, by uniform convergence on compact sets and continuity of the limiting functions. This holds simultaneously at the two neighbors of each of the finitely many terminal points, since both neighbors converge to the given point. We can now let $a\to\infty$ by the bound on the maximizing starts and the almost sure localization of the maximum defining $Q_hB$ proved above. Here we use that Brownian motion has at most linear growth almost surely, by the Gaussian tails at integer times and the reflection principle on unit intervals. This proves the asserted joint convergence. In particular, we have
+\[
+Q_hB-Q_hB(0)\overset{\mathrm{law}}{=}B.
+\]
+
+\emph{The adjoint and the mean height.} To deduce \eqref{eq:14.1} from the identity on the lattice, let $\chi$ be a nonnegative even continuous function of compact support. We test the integrated joint law by a bounded continuous function of $(f,g)$ multiplied by $\chi(f(0))\chi(g(0))$. Since the input is pinned at zero before the addition of a constant, the first factor restricts the integral in the constant to a fixed compact set. The output changes by the same constant as the input. By the joint convergence above and dominated convergence we may pass to the limit in this integral. The product of the two factors is invariant under $(f,g)\mapsto(-g,-f)$. We obtain invariance under this map for the finite measure with the two cutoffs, since bounded continuous tests determine finite measures.
+
+Letting the cutoffs increase to one, we find that the full integrated joint measure is invariant. For nonnegative $F$ and $G$ this implies that
+\[
+\int F(f)(Q_hG)(f)\,d\mu(f)=\int(RG)(f)(Q_hRF)(f)\,d\mu(f)=\int G(f)(RQ_hRF)(f)\,d\mu(f),
+\]
+where in the last equality we used invariance of $\mu$ under negation. This proves \eqref{eq:14.1} for $h>0$, and for $h=0$ it holds by definition.
+
+We next verify the remaining parts of T3. The expectation $a(h)\coloneqq\mathbb{E}Q_hB(0)$ is finite by \eqref{eq:14.2} below and Brownian scaling. The proof of that estimate uses only T2. To compute $a(u+v)$ for $u,v>0$, we write the profile at time $u$ as
+\[
+Q_uB(0)+(Q_uB-Q_uB(0)).
+\]
+The second summand has the law of $B$ and is independent of the kernel for the next interval. Since the first summand passes through the next map additively, we have $a(u+v)=a(u)+a(v)$. We do not use independence of the two summands. By scaling of the landscape and Brownian motion $a(h)=h^{1/3}a(1)$. Substituting $u=v=1$ shows that $a(1)=0$.
+
+For the assertion with drift we use skew stationarity \cite[Lemma 10.2]{DOV22} with the shift $mh/2$ in the terminal coordinate. The change in the quadratic correction is
+\[
+\frac{(x-y-mh/2)^2-(x-y)^2}{h}=-m(x-y)+hm^2/4.
+\]
+It follows that $\mathcal{L}(x,0;y,h)$ has the same law, jointly in $x$ and $y$, as $\mathcal{L}(x,0;y+mh/2,h)-m(x-y)+hm^2/4$. Adding $B(x)+mx$ and taking the supremum over $x$, we obtain
+\[
+(Q_hB_m(y))_{y\in\mathbb{R}}\overset{\mathrm{law}}{=}(Q_hB(y+mh/2)+my+hm^2/4)_{y\in\mathbb{R}}.
+\]
+Since $Q_hB$ has Brownian increments and $\mathbb{E}Q_hB(0)=0$, we have $\mathbb{E}Q_hB(mh/2)=0$. At $y=0$ we obtain the mean in T3, and taking increments from zero gives the assertion about the drift. Finally, by the reflected time reversal in T1 followed by a translation in time, the transposed kernel has the law of the original kernel with both spatial coordinates reflected. Since $B(-\,\cdot)$ has the law of $B$, this proves the transposed assertion at slope zero.
+
+\subsection{Changing the slope of the initial condition}\label{sec:14.3}
+Fix $h>0$. In this subsection and the following two subsections we use the normalization $k_h$ for either of the two fields. All constants are uniform in $h$ and in the choice of field.
+
+\begin{definition}
+For a continuous function $f$ of at most linear growth we define
+\[
+Af(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+k_h(x,y)\}\quad\text{and}\quad Df(y)\coloneqq Af(y)-f(y).
+\]
+We call $Df(y)$ the change in height at $y$. A maximizing start at $y$ is a point $x$ attaining the supremum in this definition.
+\end{definition}
+
+\emph{Localization for Brownian input.} Let $\phi$ be a deterministic function with $\operatorname{Lip}(\phi)\le l$, and let $f\coloneqq B+\phi$. For every unit interval $I$ and $z\ge1$ we claim that
+\begin{equation}\label{eq:14.2}
+\begin{split}
+&\mathbb{P}\{\sup_{y\in I}|Df(y)|>z\}\\
+&\qquad+\mathbb{P}\{\exists y\in I\text{ and }x\text{ maximizing at }y\text{ with }|x-y|>\sqrt z\}\le C_le^{-c_lz}.
+\end{split}
+\end{equation}
+For $j\in\mathbb{Z}$, let $G_j$ denote the oscillation of $B$ on the convex hull of $I$ and $I+j$. We denote by $X_j$ the supremum of the absolute value of $k_h(x,y)+(x-y)^2$ on $(I+j)\times I$. By the reflection principle \cite[Proposition 14.13 and Lemma 14.14]{Kal21} and T2 we have
+\[
+\mathbb{P}(G_j>u)\le C\exp\bigl(-cu^2/(1+|j|)\bigr)\quad\text{and}\quad\mathbb{P}(X_j>u)\le Ce^{-cu}\qquad(u\ge0).
+\]
+For the first bound we use that the convex hull has length $1+|j|$ and that the oscillation is at most twice the maximum absolute increment from its left endpoint.
+
+Testing $x=y$ gives $Df(y)\ge -X_0$. For $x\in I+j$ and $y\in I$ we have $|x-y|\ge(|j|-1)_+$, where $a_+\coloneqq\max(a,0)$. Then
+\[
+f(x)-f(y)+k_h(x,y)\le G_j+l(1+|j|)+X_j-(|j|-1)_+^2.
+\]
+For $z$ sufficiently large depending on $l$, if the right side exceeds $z$, we have $G_j+X_j\ge c(z+j^2)$. If $x$ is a maximizing start and $|x-y|>\sqrt z$, we have $|j|\ge\sqrt z-1$. Together with the lower bound $-X_0$ this implies that $G_j+X_j+X_0\ge cj^2$ for such $j$. For the first event we sum $C\exp(-c(z+j^2))$ over $j$, using that $(z+j^2)^2/(1+|j|)\ge c(z+j^2)$. For the second event we sum $C\exp(-cj^2)$ over $|j|\ge\sqrt z-1$. Including the event $X_0>z$ and increasing the constants for bounded $z$ proves \eqref{eq:14.2}. The argument applies also to the transposed kernels since T2 is symmetric in the two intervals.
+
+\begin{definition}
+For $r\ge1$ and a finite set $S\subset\mathbb{R}$ we use a coupling as in T4, independent of $B$. For $x\in S$ we denote by $k_h^{x,r}$ the corresponding copy of $w\mapsto k_h(x+w,x)$ on $[-r/2,r/2]$. We define the local change in height by
+\[
+D^rf(x)\coloneqq\Bigl[\max_{|w|\le r/2}\{f(x+w)-f(x)+k_h^{x,r}(w)\}\Bigr]_{[-r,r]},
+\]
+where $[a]_{[-r,r]}\coloneqq\max(-r,\min(a,r))$.
+\end{definition}
+
+For $D^rf(x)$ to differ from $Df(x)$ it is necessary that the copy disagree with the original section, that some maximizing start lie outside $[x-r/2,x+r/2]$, or that the truncation change the value. Using T4 for the first event and \eqref{eq:14.2} with $z=r^2/4$ and $z=r$ for the other two events, we find
+\[
+\mathbb{P}\{D^rf(x)\ne Df(x)\}\le C_le^{-c_lr}.
+\]
+We have increased $C_l$ to cover $1\le r<2$. This bound and \eqref{eq:14.2} imply that $\mathbb{P}(|D^rf(x)|>z)\le C_le^{-c_lz}$ for $0\le z\le r$, and for $z>r$ the probability is zero.
+
+The quantity $D^rf(x)$ uses only the increments of the input within $r/2$ of $x$ and the copy at $x$. Its law at a single site does not depend on which other sites we included in $S$. Both $D^r$ and $D$ are unchanged by the addition of a constant to the input. For either field T3 implies that
+\[
+AB_m-AB_m(0)\overset{\mathrm{law}}{=}B_m\quad\text{and}\quad\mathbb{E}DB_m(x)=m^2/4.
+\]
+Indeed, by Brownian scaling, $h^{-1/3}B_{mh^{-1/3}}(h^{2/3}x)$ has the law of $B_m(x)$ as a process in $x$. For the mean at zero we have $h^{-1/3}h(mh^{-1/3})^2/4=m^2/4$, and for $x\ne0$ we use the increment identity.
+
+\emph{The transform for two slopes.} We now calculate a transform of the local change in height when the drift to the left of a point is different from the drift to its right. We need a bound for complex arguments for a comparison of Fourier transforms in the next subsection.
+
+\begin{definition}
+For $r\ge1$ and $p,q\in\mathbb{C}$ we define
+\begin{align*}
+Z_r(p,q)&\coloneqq\exp\bigl\{\tfrac12(-pB(-r)+qB(r))-\tfrac r4(p^2+q^2)\bigr\}\quad\text{and}\\
+J_r(p,q)&\coloneqq\mathbb{E}\bigl[Z_r(p,q)\exp\bigl\{\tfrac12(p-q)D^rB(0)\bigr\}\bigr].
+\end{align*}
+Here the set of centers in the definition of $D^r$ contains zero.
+\end{definition}
+
+For fixed $r$ the function $J_r$ is entire in the two parameters, since $D^rB(0)$ is bounded and the two Gaussian variables have exponential moments of all orders. We claim that there exists $\varepsilon>0$ such that, uniformly for $|p|,|q|\le\varepsilon$,
+\begin{equation}\label{eq:14.3}
+J_r(p,q)=\exp\{(p^3-q^3)/24\}+O(e^{-cr}).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:14.3}]
+We first prove that $J_r$ converges at an exponential rate. Fix $r\le r'\le 2r$. We couple the two copies at zero using the same full kernel and sampling them independently given that kernel. This is possible by the existence of regular conditional distributions on spaces of continuous functions \cite[Theorem 8.5]{Kal21}. We take $B$ to be independent of this coupling.
+
+In the definition of $J_r$ we can replace $Z_r$ by $Z_{r'}$ without changing the expectation. Indeed, their ratio $Z_{r'}/Z_r$ depends only on the Brownian increments on $[-r',-r]$ and $[r,r']$, and the Gaussian moment formula implies that its expectation is one also for complex parameters. These increments are independent of $Z_r$ and $D^rB(0)$. By the bound on the probability of a discrepancy with $DB(0)$, we have
+\[
+\mathbb{P}\{D^rB(0)\ne D^{r'}B(0)\}\le Ce^{-cr}.
+\]
+For $|p|,|q|\le\varepsilon$, the Gaussian moment formula gives $\|Z_{r'}(p,q)\|_4\le\exp(C\varepsilon^2r)$. By the exponential tail of the local change, both $\exp((p-q)D^rB(0)/2)$ and the corresponding variable at $r'$ have bounded fourth norms for sufficiently small $\varepsilon$. Subtracting the two expectations with the common factor $Z_{r'}$ and using H\"older's inequality with exponents $4$, $4$ and $2$, we obtain
+\[
+|J_r(p,q)-J_{r'}(p,q)|\le C\exp(C\varepsilon^2r-cr/2).
+\]
+Here we used the second norm of the indicator of the discrepancy event. For sufficiently small $\varepsilon$ the right side is at most $Ce^{-c'r}$. Summing this bound over successive doublings of $r$, with a final ratio in $[1,2]$, bounds $|J_r-J_s|$ by $Ce^{-c'r}$ for every $s\ge r$ after adjusting the constants. We denote the uniform limit by $J$. In particular $J$ is holomorphic in the interior of the bidisc, and by Cauchy's formula we have convergence of partial derivatives on any smaller bidisc.
+
+We next identify $J$ for small real arguments. For real $m$, weighting a Brownian increment $\Delta B$ over an interval of length $d$ by
+\[
+\exp(m\Delta B/2-m^2d/4)
+\]
+changes its mean from zero to $md$ and preserves its variance $2d$, as we see by completing the square in the Gaussian density. Here increments are oriented from left to right. The conditional Brownian bridge is unchanged. Multiplying the factors for disjoint intervals therefore changes the slope to the specified value on each interval. In particular, weighting by $Z_r(p,q)$ gives the input slope $p$ on $[-r,0]$ and $q$ on $[0,r]$, since $B(0)-B(-r)=-B(-r)$.
+
+We compute products of the transforms for several successive changes of slope by using T3 for a single constant slope. Let $k\in\{2,3\}$ and let $p_0,p_1,\dots,p_k$ be small real numbers with $p_k=p_0$. For $1\le j\le k$ define
+\[
+x_j\coloneqq4rj\quad\text{and}\quad\lambda_j\coloneqq(p_{j-1}-p_j)/2.
+\]
+Since $\sum_j\lambda_j=0$, the two linear combinations in the next display depend only on increments. By T3 in the normalized coordinates,
+\[
+\mathbb{E}\exp\Biggl(\sum_{j=1}^k\lambda_jAB_{p_0}(x_j)\Biggr)=\mathbb{E}\exp\Biggl(\sum_{j=1}^k\lambda_jB_{p_0}(x_j)\Biggr).
+\]
+We substitute $AB_{p_0}=B_{p_0}+DB_{p_0}$ on the left and divide by the expectation on the right. The coefficient of the increment on $[x_i,x_{i+1}]$ in $\sum_j\lambda_jB_{p_0}(x_j)$ is
+\[
+\sum_{j=i+1}^k\lambda_j=(p_i-p_0)/2\qquad(1\le i<k).
+\]
+By the preceding Gaussian computation the new slope on this interval is $p_0+(p_i-p_0)=p_i$. Outside $[x_1,x_k]$ it is $p_0$. Let $f$ be Brownian motion with this piecewise constant drift and value zero at zero. Since the change of density uses only the input, the kernel is still independent of $f$. We have shown that
+\[
+\mathbb{E}\exp\Biggl(\sum_{j=1}^k\lambda_jDf(x_j)\Biggr)=1.
+\]
+
+We replace $Df$ by $D^rf$ in this equality. The absolute error in the expectation is $O(e^{-cr})$. Indeed, the probability of a discrepancy at any of the at most three sites is exponentially small, and the two exponentials have uniformly bounded second moments by H\"older's inequality across the sites and the exponential tails of the changes. Here we restrict the slopes to a sufficiently small fixed interval about zero and use Cauchy--Schwarz on the discrepancy event. The intervals $[x_j-r,x_j+r]$ are disjoint. By T4 and independence of Brownian increments the local changes are independent. The slopes on the two sides of $x_j$ are $p_{j-1}$ and $p_j$, respectively, on the intervals needed to compute $D^rf(x_j)$. By spatial stationarity in T1 and the formula for the change of drift we find
+\[
+\prod_{j=1}^kJ_r(p_{j-1},p_j)=1+O(e^{-cr}).
+\]
+
+In the limit, the case $k=2$ implies that $J(p,q)J(q,p)=1$. Since the transforms are nonnegative on real arguments, $J(p,q)>0$ there. For $k=3$ we use the successive slopes $p,q,0,p$. Recalling the identity for $k=2$, we have $J(p,q)=J(p,0)/J(q,0)$. We define $j(p)\coloneqq\log J(p,0)$. Then $\log J(p,q)=j(p)-j(q)$, and since $J(m,m)=1$,
+\[
+j'(m)=\partial_pJ(m,m)=\lim_{r\to\infty}\partial_pJ_r(m,m)=\tfrac12\lim_{r\to\infty}\mathbb{E}D^rB_m(0)=\tfrac18m^2.
+\]
+For the third equality we used that at $p=q=m$ the exponential of the change is one and $\mathbb{E}\partial_pZ_r(m,m)=0$ since $\mathbb{E}Z_r(p,q)=1$. The derivative of the other factor gives $D^rB(0)/2$, and the weight $Z_r(m,m)$ gives slope $m$ throughout $[-r,r]$. For the last equality the discrepancy estimate and the uniform second moment bound allow us to replace $D^rB_m(0)$ by $DB_m(0)$ in the limit. Its mean is $m^2/4$.
+
+Integrating from zero gives $j(p)-j(q)=(p^3-q^3)/24$. By the identity theorem, first in $p$ for fixed real $q$ and then in $q$ for fixed complex $p$, we obtain the formula for $J$ on a fixed smaller bidisc. The bound on $J_r-J$ proves \eqref{eq:14.3}.
+\end{proof}
+
+\subsection{Observing the input on either side of an interval of the output}\label{sec:14.4}
+The increments of $AB$ have the law of the increments of $B$. We now use \eqref{eq:14.3} to bound the distance between the laws in the two models when we include differences between heights of the output and heights of the input in the same test. We use total variation distance in the convention $\sup_E|\mu_1(E)-\mu_2(E)|$ for probability measures $\mu_1,\mu_2$, where $E$ ranges over measurable sets.
+
+\begin{lemma}\label{thm:14.2}
+Let $r\ge2$ and $a\le b$, let $x\coloneqq a-2r$ and $y\coloneqq b+2r$, and let $O\subset[a,b]$ be a finite set containing $a$ and $b$. In each model let the local copies for radius $r/2$ be given on any finite set containing $O\cup\{x,y\}$. We define $A'f\coloneqq f+D^{r/2}f$ on this set. Let
+\[
+T_1\coloneqq A'B(a)-B(x)\quad\text{and}\quad Z\coloneqq(A'B(t)-A'B(a))_{t\in O}\quad\text{and}\quad T_2\coloneqq B(y)-A'B(b).
+\]
+Then the laws of $(T_1,Z,T_2)$ for the two models have total variation distance at most $C|O|e^{-cr}$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi$ be a complex-valued Borel function on $\mathbb{R}^O$ such that $|\psi|\le1$. For $\xi,\zeta\in\mathbb{R}$ we write $\lambda\coloneqq i\xi$ and $\nu\coloneqq i\zeta$, and define
+\[
+\Lambda\coloneqq\mathbb{E}\bigl[e^{\lambda T_1+\nu T_2}\psi(Z)\bigr].
+\]
+We denote by $\widetilde{\Lambda}$ the same expectation with $B(x)$ and $B(y)$ replaced by $A'B(x)$ and $A'B(y)$, respectively. Since the distances $a-x$ and $y-b$ are large relative to the radius used to define $A'$, we have the exact identity
+\[
+\widetilde{\Lambda}=\Lambda\,J_{r/2}(0,2\lambda)J_{r/2}(2\nu,0).
+\]
+
+To prove this identity we define $R_x\coloneqq B(x+r/2)-B(x)$ and $L_y\coloneqq B(y)-B(y-r/2)$. In the expression for $T_1$ we write $B(a)-B(x)=B(a)-B(x+r/2)+R_x$, and we split off $L_y$ in the same way in $T_2$. The remaining input increments in $T_1,Z,T_2$ lie in $[x+r/2,y-r/2]$. The local changes at $x$ and $y$ use only increments within $r/4$ of those sites. Further, their kernel copies are independent of each other and of the copies for $O$, by \ref{T4} with radius $r/2$. In particular, the two pairs $(R_x,D^{r/2}B(x))$ and $(L_y,D^{r/2}B(y))$ are independent of each other and of all the remaining variables in the expectation.
+
+The factor from the two exterior increments before the replacement is $\exp(r(\lambda^2+\nu^2)/2)$, since each increment has variance $r$. After the replacement the corresponding factors are
+\[
+\mathbb{E}e^{\lambda(R_x-D^{r/2}B(x))}\quad\text{and}\quad\mathbb{E}e^{\nu(L_y+D^{r/2}B(y))}.
+\]
+Dividing the first expression by $\exp(r\lambda^2/2)$ gives $J_{r/2}(0,2\lambda)$, by the definition of $J_{r/2}$ and spatial stationarity. Dividing the second by $\exp(r\nu^2/2)$ gives $J_{r/2}(2\nu,0)$, proving the identity.
+
+In $\widetilde{\Lambda}$ we now replace $A'B$ at all sites by $AB$. The integrand has modulus at most one, and the probability of any discrepancy is at most $C|O|e^{-cr}$. By \ref{T3} the increments of $AB$ on $[x,a]$, $[a,b]$ and $[b,y]$ are independent Brownian increments. We obtain
+\[
+\widetilde{\Lambda}=e^{-2r(\xi^2+\zeta^2)}\mathbb{E}\psi\bigl((B(t)-B(a))_{t\in O}\bigr)+O(|O|e^{-cr}).
+\]
+For $(\xi,\zeta)$ in a sufficiently small fixed neighborhood of the origin, \eqref{eq:14.3} implies that each of the two factors involving $J_{r/2}$ is bounded away from zero for large $r$, and differs from the corresponding factor in the other model by $O(e^{-cr})$. Dividing the last display by their product shows that the two values of $\Lambda$ differ by at most $C|O|e^{-cr}$ in this neighborhood.
+
+To control the other frequencies we return to the original expectation $\Lambda$. We can split off the increments over $[x,a-r/2]$ and $[b+r/2,y]$, since the remaining variables depend only on increments in $[a-r/2,b+r/2]$ and the independent kernels. Each interval has length $3r/2$, which implies that
+\[
+|\Lambda|\le e^{-3r(\xi^2+\zeta^2)/2}.
+\]
+The integral of this bound outside the fixed neighborhood is $O(e^{-cr})$.
+
+We give the passage to total variation in detail, since $\psi$ may be an arbitrary Borel test. Let $U_1,U_2$ be the remainders in $T_1,T_2$ after removing the last two increments, and let $\varphi_{3r}$ denote the Gaussian density of mean zero and variance $3r$. For $(s_1,s_2)\in\mathbb{R}^2$ we define
+\[
+p_\psi(s_1,s_2)\coloneqq\mathbb{E}\bigl[\psi(Z)\varphi_{3r}(s_1-U_1)\varphi_{3r}(s_2-U_2)\bigr].
+\]
+This is a density of the measure on $(T_1,T_2)$ weighted by $\psi(Z)$. Inserting the Fourier integral for each Gaussian and using Fubini, we have for every $(s_1,s_2)$
+\[
+p_\psi(s_1,s_2)=\frac{1}{(2\pi)^2}\int_{\mathbb{R}^2}e^{-i(\xi s_1+\zeta s_2)}\Lambda\,d\xi\,d\zeta.
+\]
+Using the bounds on the two regions of frequencies, we find that the difference of these densities is bounded by $C|O|e^{-cr}$ everywhere, uniformly in $\psi$. There is no exceptional set depending on $\psi$.
+
+For a Borel test $\Psi$ on the three coordinates of modulus at most one, we may now set $\psi(\cdot)=\Psi(s_1,\cdot,s_2)$ at each point and integrate the resulting bound on $[-2r,2r]^2$. By the definition of $p_\psi$ this integral bounds the difference of the expectations of the joint test on the square. The area $16r^2$ can be absorbed by decreasing $c$. Outside the square, for either model one of the two input increments of length $2r$ has modulus greater than $3r/2$, since the changes are truncated at $r/2$. This has probability at most $Ce^{-cr}$. Increasing the constant to cover bounded $r$ proves the result.
+\end{proof}
+
+\subsection{Switching between tests of the input and the output}\label{sec:14.5}
+We use Lemma~\ref{thm:14.2} to show that the probabilities that the input lies above a prescribed lower barrier and the output lies below a prescribed upper barrier are close in the two models. The lemma allows us to observe a part of the output together with two heights of the input. However, the lemma requires a separation of $2r$ between the sites at which we observe the different profiles. We use the gap between the two barriers to find intervals of length $2r$ on which both inequalities hold with sufficiently high probability.
+
+\begin{definition}
+In the rest of this section we consider the limit $\delta\downarrow0$ and write $r\coloneqq(\log(1/\delta))^2$. We call an error negligible if it is $O_m(\delta^m)$ for each fixed $m>0$.
+\end{definition}
+
+In particular, $Ce^{-cr}$ times any fixed polynomial in $\delta^{-1}$ is negligible. All polynomial bounds in the next assertion are fixed in advance.
+
+\begin{lemma}\label{thm:14.3}
+Let $a<b$ and let $L,U$ be deterministic functions on $[a,b]$ such that $U-L\ge10r$. Suppose that the oscillation of each function over distances at most $4r$ is at most $r$. Let $O_0$ be a deterministic finite subset of $[a,b]$. Suppose that the length $b-a$ and the cardinality of $O_0$ are bounded by polynomials in $\delta^{-1}$. For any $z\in\mathbb{R}$ we use the input $f$ obtained by setting its height at $a-2r$ equal to $z$ and using the increments of $B$. Then the probabilities of the event
+\begin{equation}\label{eq:14.4}
+f(t)\ge L(t)\quad\text{and}\quad Af(t)\le U(t)\quad\text{for } t\in O_0,\qquad\text{where } f=B-B(a-2r)+z,
+\end{equation}
+for the two normalized kernels differ by a negligible quantity, uniformly in $L,U,z,h$ and in the interval and sites subject to the given polynomial bounds.
+\end{lemma}
+
+\begin{proof}
+We use the grid starting at $a$ with successive spacings $2r$, including $b$ as the last grid point and shortening the final interval if necessary. Let $S$ be the union of the grid, $O_0$, and the translates of both sets by $\pm2r$. We use a single coupling from \ref{T4} with radius $r/2$ on $S$, and write $A'f=f+D^{r/2}f$ as in Lemma~\ref{thm:14.2}.
+
+\emph{When it suffices to test one of the two inequalities.} We show that, except on an event of negligible probability, a procedure that tests one of the two inequalities at a time accepts precisely on the event in \eqref{eq:14.4}. We first show that the following two properties hold except on an event of negligible probability.
+\begin{enumerate}[label=(\roman*)]
+\item At every site of $S$ we have $A'f=Af$ and $|A'f-f|\le r/10$.
+\item For every pair of sites of $S$ at distance at most $4r$, the absolute value of the increment between them of each of $f$ and $A'f$ is at most $r/10$.
+\end{enumerate}
+For (i) we use the discrepancy bound for $D^{r/2}$ and \eqref{eq:14.2} with $z$ there equal to $r/10$. These apply to $f$ since the changes in height are invariant under the addition of a constant, including the random constant $z-B(a-2r)$. For the same reason the increments of $Af$ agree with those of $AB$ and have Brownian law by \ref{T3}. At a pair as in (ii) each of the increments of $f$ and $Af$ is centered Gaussian of variance at most $8r$. The probability that its modulus exceeds $r/10$ is at most $Ce^{-cr}$. A union bound over the sites and pairs, together with (i), proves the two assertions with the desired uniform error.
+
+We define a procedure which observes one of $f$ and $A'f$ at a time. It is defined on every realization of these functions. Initially we observe the output $A'f$ if $z-L(a)\ge5r$, and the input $f$ otherwise. For the profile currently being observed we define the margin at $t$ by
+\[
+m(t)\coloneqq\begin{cases}A'f(t)-L(t)&\text{if we observe the output,}\\U(t)-f(t)&\text{if we observe the input.}\end{cases}
+\]
+At the left endpoint $t$ of each grid interval we use the following rule.
+\begin{enumerate}[label=(\alph*)]
+\item If $m(t)>4r$, we test the inequality on the observed profile at all the sites of $O_0$ in the closed grid interval and continue to observe this profile. We test $A'f\le U$ when observing the output and $f\ge L$ when observing the input.
+\item If $m(t)\le4r$, we skip the tests on the interval and switch to the other profile at its right endpoint.
+\end{enumerate}
+We record whether any test has failed and continue to the end even if a test fails. We say the procedure accepts if all the tests made by the procedure hold.
+
+Suppose (i) and (ii) hold. Since $f(a-2r)=z$, in the first case of the initial choice we have $A'f(a)-L(a)\ge5r-2r/10=4.8r$. In the other case we have $U(a)-f(a)\ge10r-5r-r/10$. In particular, $m(a)\ge4.8r$. For a fixed choice of profile, the variation of the margin between the left endpoint and any relevant site of a grid interval is at most $r+r/10=1.1r$. It follows that in case (a) the margin is greater than $2.9r$ at all these sites. By (i) the inequality on the unobserved profile holds there.
+
+The first switch must follow a step of type (a). At the left endpoint of a skipped interval following such a step we have $2.9r<m(t)\le4r$. For the profile observed just before the switch, the margin throughout the skipped interval is then greater than $1.8r$ and at most $5.1r$ at the relevant sites. The sum of the two possible margins is
+\[
+U-L+A'f-f\ge10r-r/10=9.9r.
+\]
+The other margin is at least $4.8r$ at these sites. In particular, both inequalities hold on the skipped interval by (i), and the margin at the start of the next interval, if any, is at least $4.8r$. This implies by induction that each skipped interval follows a step of type (a). The same bounds hold on the possibly shortened last interval. We conclude that on (i) and (ii) the procedure accepts precisely on the event in \eqref{eq:14.4}.
+
+\emph{The law at the successive switches.} We show that the acceptance probabilities of the procedure in the two models differ by a negligible quantity, without conditioning on (i) and (ii). For this comparison, we group the steps starting with a given profile through the first skipped interval, or through the end if there is no such interval. We call such a group an input or output stretch according to the profile we observe. At the beginning $u$ of an output stretch we retain the height $f(u-2r)$. At the beginning $u$ of an input stretch we retain $f(u)$. The initial choice of profile is deterministic. The initial height is $z$ for an output stretch and $z+B(a)-B(a-2r)$ for an input stretch. In particular, the two models have the same initial distribution.
+
+For an output stretch starting at $u$ we denote by $v$ the left endpoint of its first skipped interval, with $v=b$ if there is none. For each candidate $v$ we let $O$ consist of all the grid points and all sites of $O_0$ in $[u,v]$, including $u$ and $v$. We apply Lemma~\ref{thm:14.2} on $[u,v]$. Writing $Z_t$ for the coordinate of $Z$ indexed by $t$, we have
+\[
+A'f(t)=f(u-2r)+T_1+Z_t\quad\text{and}\quad f(v+2r)=A'f(v)+T_2.
+\]
+In the first identity we use that $A'f-A'B=z-B(a-2r)$. Given the retained height, the first identity determines whether $v$ is selected and whether any test made up to this switch failed. If a subsequent stretch exists, the skipped interval has length $2r$ and the second identity determines the height needed to start that input stretch. If the skipped interval ends at $b$ we do not need this height, including when the interval has been shortened. The choice of $S$ includes all the exterior sites in the lemma, and the lemma also applies to $v=u$.
+
+For an input stretch starting at $u$, we use the increments of $f$ from $u$ up to the first skipped interval at $v$, or up to $b$ if there is no skip. When an output stretch follows, its start is $v+2r$ and the height we need to retain is $f(v)$. We can compute this height using just the indicated increments and $f(u)$.
+
+It remains to justify that at each stretch we can use the laws just described, even though the start depends on the previously observed values. For any fixed history of the switch locations preceding an output stretch at $u$, all earlier observations use only increments ending at or before $u-2r$ and kernel copies with centers at most $u-4r$. Indeed, the preceding input stretch ended with the observation of $f(u-2r)$, and the output stretch before it, if any, had its last observed center at most $u-4r$. For an initial output stretch the assertion holds since there are no earlier observations.
+
+For each fixed candidate $v$, the vector of Lemma~\ref{thm:14.2} uses increments from $u-2r$ onwards and kernel copies centered in $[u,v]$. In particular, the neighborhoods of radius $r/2$ of these centers are disjoint from those of the earlier centers. By \ref{T4}, independence of the coupling from $B$ and independence of disjoint Brownian increments, the vector is independent of the earlier data. The exterior output values used in the proof of Lemma~\ref{thm:14.2} are never observed in the procedure. In the case of an input stretch at $u$, the preceding output stretch used increments only through $u$ to determine the height $f(u)$. The subsequent increments are again independent of those observations. Since there are finitely many possible histories of the locations, and the event specifying each history uses only the indicated earlier data, these statements apply at the random starts by partitioning over the histories.
+
+We can now use as the state of the procedure the current start, type of stretch, retained height, and indicator that some earlier test has failed. The conditional law of the next state given the past depends only on the current state. For an input stretch this conditional law agrees in the two models. For an output stretch, we restrict the law of the vector for each candidate $v$ to the event that $v$ is selected, and apply the measurable map determining the next state. For each $v$ the difference of the two resulting measures on any event is at most $C|O|e^{-cr}$ by Lemma~\ref{thm:14.2}. We use a restriction of the law here, without dividing by the probability of selecting $v$. Summing over $v$ bounds the total variation distance between the transition laws by a polynomial in $\delta^{-1}$ times $Ce^{-cr}$.
+
+After the last step we retain only the outcome of the procedure in an absorbing state. There are at most as many transitions as grid intervals. Since a common transition cannot increase total variation distance, iterating the preceding bound gives a negligible difference of the two acceptance probabilities. Together with the estimates on (i) and (ii) this proves the comparison in \eqref{eq:14.4}.
+\end{proof}
+
+\subsection{Integrating the initial height between two barriers}\label{sec:14.6}
+We return to the unnormalized operators $P_h$ and $Q_h$. Let $c_1,c_2\in\mathbb{R}$. We consider independent continuous functions $L_0$ and $V_0$ whose laws have bounded densities with respect to the laws of $B(x)-|x|+c_i$ for $i=1,2$, respectively. We take these functions to be independent of all subsequent kernels and Brownian inputs.
+
+\begin{definition}
+For this choice of $L_0$ and $V_0$ we define the tests
+\[
+F(f)\coloneqq\mathbb{P}(f\ge L_0)\quad\text{and}\quad G(f)\coloneqq\mathbb{P}(f\le-V_0).
+\]
+Here the inequalities are pointwise on $\mathbb{R}$. For a fixed $t>0$ and $0\le u,v\le t$ we define the two barriers by
+\[
+L\coloneqq Q_u^{\top}L_0\quad\text{and}\quad U\coloneqq-P_v^{\top}V_0,
+\]
+using independent kernels for the two maps.
+\end{definition}
+
+The tests are measurable, since by continuity it suffices to impose the inequalities on a countable dense set. We have
+\[
+(RQ_uRF)(f)=\mathbb{P}(f\ge L)\quad\text{and}\quad(P_vG)(f)=\mathbb{P}(f\le U).
+\]
+For the first identity, if $u>0$, the condition $-Q_u(-f)\ge L_0$ is equivalent to $f(x)\ge L_0(y)+\mathcal{L}(x,0;y,u)$ for every $x,y$. Taking the supremum over $y$ gives $f\ge L$. For the second identity, if $v>0$, the condition $P_vf\le-V_0$ is equivalent to $f(x)\le-V_0(y)-M(0,x;v,y)$ for all $x,y$. Taking the infimum over $y$ gives $f\le U$. For zero durations the identities follow from the definitions.
+
+For $A\in\{P,Q\}$, let $A_\delta$ use a further independent kernel of duration $\delta$. We define $I_A(u,v,\delta)$ by the first line below. By Tonelli's theorem and $A_\delta(B+c)=A_\delta B+c$ we have
+\begin{equation}\label{eq:14.5}
+\begin{aligned}
+I_A(u,v,\delta)&\coloneqq\int(RQ_uRF)\,A_\delta P_vG\,d\mu\\
+&=\mathbb{E}\biggl[\biggl(\inf_{\mathbb{R}}(U-A_\delta B)-\sup_{\mathbb{R}}(L-B)\biggr)_+\biggr].
+\end{aligned}
+\end{equation}
+Indeed, we say a height $c$ is admissible if $L\le B+c$ and $A_\delta B+c\le U$. For fixed profiles the admissible heights are exactly the $c$ satisfying
+\[
+\sup_{\mathbb{R}}(L-B)\le c\le\inf_{\mathbb{R}}(U-A_\delta B).
+\]
+Integrating the indicator over $c$ gives the positive part in \eqref{eq:14.5}. We prove the estimate
+\[
+\sup_{0\le u,v\le t}|I_P(u,v,\delta)-I_Q(u,v,\delta)|=o(\delta).
+\]
+The constants in the proof may depend on $t$, $c_1$, $c_2$ and the bounds on the two densities. We need uniformity in $u$ and $v$ since we later sum the estimate over order $\delta^{-1}$ choices of these two parameters.
+
+\emph{Bounds on the changes in height and the maximizing starts.} We first bound the changes in height and the displacements of the maximizing starts for the maps of duration at most $t+1$. For $x\in\mathbb{R}$ let $J_x\coloneqq[x-1,x+1]$. Let $S_w$ denote any of the maps $P_w,Q_w,P_w^{\top},Q_w^{\top}$, and let $g$ be a Brownian motion of variance rate two plus a deterministic function of bounded Lipschitz constant. For $0<w\le t+1$ the rescaled input is $w^{-1/3}g(w^{2/3}y)$. By Brownian scaling this is again a Brownian motion of variance rate two plus a deterministic function whose Lipschitz constant is at most $w^{1/3}$ times the original one. The rescaled $J_x$ can be covered by $C(1+w^{-2/3})$ unit intervals. In the second bound of \eqref{eq:14.2} we use $z=(a-1)^2/w^{4/3}$, since a start outside $[x-a,x+a]$ with endpoint in $J_x$ has displacement greater than $a-1$. We find that for $z\ge0$ and $a\ge2$,
+\begin{align*}
+&\mathbb{P}\Bigl\{\sup_{J_x}|S_wg-g|>w^{1/3}z\Bigr\}\le C(1+w^{-2/3})e^{-cz}\quad\text{and}\\
+&\mathbb{P}\{\text{some maximizing start for an endpoint in }J_x\text{ lies outside }[x-a,x+a]\}\\
+&\hspace{12em}\le C(1+w^{-2/3})\exp\{-c(a-1)^2/w^{4/3}\}\le C'e^{-c'a^2}.
+\end{align*}
+For normalized thresholds below one we increase $C$ to bound the probability by one. The final inequality follows by absorbing the polynomial in $w^{-1}$ into the exponential and using $w\le t+1$. Similarly, for $b\ge1$ substituting $z=bw^{-1/3}$ into the first bound gives an upper bound $C'e^{-c'b}$ uniform in $w$. The estimates continue to hold, with changed constants, for the bounded changes of density used to define $L_0$ and $V_0$. At $w=0$ both the change in height and the displacement vanish.
+
+For any $\varepsilon>0$ we may sum the first estimate at absolute thresholds $\varepsilon|j|$ over large integers $j$ with $x=j$. We conclude that almost surely all these changes are $o(|x|)$ at infinity. Since the Brownian parts of the inputs are sublinear, $L-B$ tends to $-\infty$ and $U-A_\delta B$ tends to $+\infty$ at both ends of the line. In particular, both extrema in \eqref{eq:14.5} are finite. At zero the two tests imply that
+\[
+L(0)\le c\le U(0)-A_\delta B(0)
+\]
+for any admissible $c$. We write $W_0\coloneqq1+|L(0)|+|U(0)|+|A_\delta B(0)|$. The change in height estimate implies that $W_0$ has an exponential tail uniform in $0<\delta\le1$ and $0\le u,v\le t$. It bounds both the length of the interval of admissible heights and the absolute values of all its elements, even when we impose the tests only on a set containing zero.
+
+\emph{Replacing the increments of the barriers by Brownian increments.} Let $E$ be any event determined by the increments of $L$ and $U$ on $J_x$ and auxiliary data independent of the two barriers. We denote by $p$ its probability when we replace both families of increments by those of independent Brownian motions of variance rate two, also independent of the auxiliary data. We claim that uniformly in $x,u,v$,
+\begin{equation}\label{eq:14.6}
+\mathbb{P}(E)\le\delta^{-o(1)}p^{5/6}+\text{a negligible error}.
+\end{equation}
+Here $\delta^{-o(1)}$ denotes a factor bounded by $C_\varepsilon\delta^{-\varepsilon}$ for every fixed $\varepsilon>0$ as $\delta\downarrow0$.
+
+Since the auxiliary data are independent of the barriers, we may sample them independently of the entire construction of the barriers. We first bound the densities of the laws of $L_0$ and $V_0$ by their suprema. In the resulting two variational formulas we restrict the starts to $[x-a,x+a]$, where $a=(\log(1/\delta))^{2/3}$. The probability of changing either profile on $J_x$ is at most $Ce^{-ca^2}$ by the preceding displacement estimate, which is negligible since $a^2=(\log(1/\delta))^{4/3}$.
+
+We only use increments of the barriers. We may therefore subtract the value at $x$ from each restricted input. Its drift now vanishes at $x$ and is piecewise linear with slopes of modulus at most one. For a piecewise constant slope $m$ on $[x-a,x+a]$ the density for changing the Brownian drift on this interval is
+\[
+Z\coloneqq\exp\Bigl\{\tfrac12\int m\,dB-\tfrac14\int m^2\,ds\Bigr\}.
+\]
+This follows by multiplying the Gaussian densities in the proof of \eqref{eq:14.3}, using left-to-right increments on both sides of $x$. Since $\int m\,dB$ is centered Gaussian of variance $2\int m^2\,ds$, we have
+\[
+\|Z\|_6=\exp\Bigl(\frac{9-6/4}{6}\int m^2\,ds\Bigr)=\exp\Bigl(\frac54\int m^2\,ds\Bigr).
+\]
+The sixth norm of the product of the two independent densities is at most $e^{Ca}=\delta^{-o(1)}$. H\"older's inequality now bounds the probability by this factor times the $5/6$ power of the probability with both restricted inputs having zero drift, up to the error from the restriction and the fixed bounds on the original densities. Under zero drift we can restore all starts with an additional error at most $Ce^{-ca^2}$ before taking the power. This error remains negligible after taking the power and multiplying by $e^{Ca}$. By \ref{T3} for the transposed kernels and symmetry under negation the resulting increments have precisely the two independent Brownian laws. When a duration is zero we only need the input on $J_x$ and may use the same change of density without restricting any supremum. This proves \eqref{eq:14.6}.
+
+\emph{The contribution when the barriers are close.} We show that the event that the barriers are close somewhere in an interval about the origin contributes $o(\delta)$ to \eqref{eq:14.5}. Recall that $r=(\log(1/\delta))^2$. We define the spatial and height scales $\rho\coloneqq\delta^{1/3}$ and $\eta\coloneqq\rho r$, and two intervals $J\coloneqq[-r,r]$ and $J^+\coloneqq[-r-2,r+2]$. We first show that for either operator, the following three properties hold simultaneously except on an event of negligible probability.
+\begin{enumerate}[label=(\roman*)]
+\item Each of $L,U,B,A_\delta B$ oscillates on $J^+$ by at most $\eta$ over distances at most $4r\rho^2$, and by at most $\delta^3$ over distances at most $\delta^{10}$.
+\item $\sup_{J^+}|A_\delta B-B|\le\eta$.
+\item The set of admissible heights for tests on $J$ agrees with the set of admissible heights for tests on $\mathbb{R}$.
+\end{enumerate}
+For (i), for each of the two distances $d$ we cover $J^+$ by intervals of length $2d$ spaced by $d$, so that every pair at distance at most $d$ belongs to one such interval. By Brownian reflection the probability that the oscillation of $B$ on an interval of length $2d$ exceeds $z$ is at most $Ce^{-cz^2/d}$. The two substitutions give $\eta^2/(4r\rho^2)=r/4$ and $(\delta^3)^2/\delta^{10}=\delta^{-4}$. By \ref{T3} we have the same bound for $A_\delta B$. For the barriers we apply \eqref{eq:14.6} with $x$ the midpoint of the interval, since for small $\delta$ the interval is contained in $J_x$. The estimates after this application are still negligible and both covers have at most polynomially many intervals. To prove (ii) we use the bound on the change in height with $w=\delta$ and $z=r$ on $O(r)$ intervals of length two, recalling that $\eta=\delta^{1/3}r$.
+
+For (iii), the test at zero implies that $|c|\le r/4$ for every admissible $c$ except on an event of negligible probability, by the bound on $W_0$. Also, except on an event of negligible probability, simultaneously for $|x|\ge r$, the modulus of each initial Brownian part, each change in height and each fixed constant $c_i$ is at most $|x|/8$. Indeed, we have this for each Brownian part by summing the Gaussian and reflection bounds on unit intervals and using the bounds on the input densities. For the changes in height we sum the uniform absolute height estimate over the same intervals. On this event we have
+\begin{gather*}
+L(x)\le-5|x|/8\quad\text{and}\quad U(x)\ge5|x|/8,\\
+\text{and}\quad B(x)+c\ge-3|x|/8\quad\text{and}\quad A_\delta B(x)+c\le|x|/2.
+\end{gather*}
+Both tests hold throughout the complement of $J$, proving (iii). In what follows, when bounding expected lengths for tests that include zero, we may discard events of negligible probability with negligible error by Cauchy--Schwarz and the uniform second moment bound on $W_0$.
+
+Suppose now that (i)--(iii) hold and $\inf_J(U-L)<10\eta$. By (i) there exists a point $x\in\rho^2\mathbb{Z}$ within distance $\rho^2$ of $J$ such that $U(x)-L(x)<12\eta$. In fact, we can move from a point with gap less than $10\eta$ to the nearest such grid point, changing each barrier by at most $\eta$. For sufficiently small $\delta$ we have $J_x\subset J^+$. If $c$ is admissible on the full line, then by (ii) we have on $J_x$
+\[
+Y\coloneqq B+c-L\ge0\quad\text{and}\quad Z\coloneqq U-B-c\ge-\eta.
+\]
+At $x$ we have $Y(x)+Z(x)<12\eta$, which implies that $Y(x)<13\eta$ and $Z(x)<12\eta$. In particular, the admissible heights belong to the interval $[L(x)-B(x),U(x)-B(x)+\eta]$, of length at most $13\eta$. Subtracting the values at $x$ from the lower bounds on $J_x$, we obtain
+\begin{align*}
+(B-L)(s)-(B-L)(x)&\ge-13\eta\quad\text{and}\\
+(U-B)(s)-(U-B)(x)&\ge-13\eta\qquad\text{for } s\in J_x.
+\end{align*}
+These conditions involve only the increments of the two barriers and of the independent Brownian motion $B$. They do not depend on the choice of $c$.
+
+We use \eqref{eq:14.6} with $B$ as auxiliary data. Under the Brownian replacement, on each side of $x$ the two conditions are equivalent to three independent Brownian motions started at $-13\eta$, $0$ and $13\eta$ remaining ordered for one unit of time. In fact, in increasing order the three processes are the increments of $L,B,U$ from $x$ plus these respective starting heights. We have independence between the restrictions to the two sides.
+
+To bound the probability for one side, let $p(s,z)$ denote the time-one density at $z$ of Brownian motion of variance rate two started at $s$. For starts $s_1<s_2<s_3$ the joint density at $z_1<z_2<z_3$ on the event that no two paths meet is
+\[
+\det[p(s_i,z_j)]_{i,j=1}^3.
+\]
+Indeed, in the signed sum over permutations of the endpoints we pair the contributions of paths with a collision by exchanging the two paths after their first collision. In the case of a simultaneous collision we use the first colliding pair in lexicographic order. The exchange preserves the law by the strong Markov property \cite[Theorem 14.11]{Kal21} and changes the sign of the permutation. On the event of no collision only the identity permutation contributes. The probability of weak ordering is the same as that of no collision, since almost surely the difference of two colliding motions takes both signs immediately after their meeting, and the probability of a tie at the terminal time is zero.
+
+Let $d\coloneqq13\eta$ and $(s_1,s_2,s_3)=(-d,0,d)$. If $R_i$ denotes row $i$ of the matrix, we can replace the rows by $R_1$, $R_2-R_1$ and $R_3-2R_2+R_1$ without changing the determinant. The corresponding functions of an endpoint have $L^1$ norms at most $1$, $Cd$ and $Cd^2$, respectively. For the last two bounds we integrate the first or second derivative in $s$ of $p(s,z)$, whose $L^1(dz)$ norm is bounded independently of $s$. For instance,
+\[
+p(d,z)-2p(0,z)+p(-d,z)=\int_0^d\int_0^d\partial_s^2p(-d+u+v,z)\,du\,dv.
+\]
+Expanding the determinant and integrating the absolute value of each product over $\mathbb{R}^3$ gives an upper bound $Cd^3$ for the probability on one side. It follows that the probability for both sides is at most $C\eta^6$.
+
+Using \eqref{eq:14.6} we find that for a given $x$ the original probability of the two increment conditions is at most $C\delta^{-o(1)}\eta^5$ plus a negligible error. There are at most $Cr\rho^{-2}$ possible sites $x$. Whenever the length in \eqref{eq:14.5} is positive and the gap is less than $10\eta$ somewhere in $J$, the conditions hold at some such site and the length is at most $13\eta$, up to the exceptional events already estimated. Multiplying by this length and summing, we bound the contribution of $\inf_J(U-L)<10\eta$ to \eqref{eq:14.5} by
+\[
+Cr\rho^{-2}\eta^6\delta^{-o(1)}+\text{a negligible error}=\delta^{4/3-o(1)}=o(\delta).
+\]
+In the equality we use $r\rho^{-2}\eta^6=r^7\rho^4$ and $\rho=\delta^{1/3}$. The factor $\eta$ from the length of the interval of admissible heights is needed for the bound to be $o(\delta)$.
+
+\emph{Comparison for the separated barriers.} We now complete the proof of the uniform bound on $|I_P-I_Q|$. In each of the two integrals in \eqref{eq:14.5} we retain the event that $U-L\ge10\eta$ on $J$ and that both barriers satisfy (i) on $J$. By the preceding estimates this changes the integrals by $o(\delta)$ uniformly in $u,v$. The event we retain is determined by $L$ and $U$ alone.
+
+We replace the tests on the full line by tests on a deterministic grid on $J$ of mesh at most $\delta^{10}$, containing zero and the endpoints of $J$, with polynomially many points in $\delta^{-1}$. On the event (i)--(iii) the length for the line equals the length for $J$ by (iii). By (i), in passing from $J$ to the grid each of the extrema determining the length changes by at most $2\delta^3$. Since the positive part is $1$-Lipschitz, the change in the expected length is at most $4\delta^3$ plus the negligible error on the exceptional event, where we use the bound by $W_0$ for both lengths.
+
+We define $x_*\coloneqq-r-2r\rho^2$. For each realization we make the change of variable $c'=c+B(x_*)$ in the integral over the admissible heights. Then $B+c=B-B(x_*)+c'$. We restrict the new integral to $|c'|\le\delta^{-1}$. If any admissible height is lost in this restriction, we have $W_0+|B(x_*)|>\delta^{-1}$. Since $W_0$ has a uniform exponential tail and $B(x_*)$ is centered Gaussian of variance $2|x_*|=O(r)$, the probability of a loss is negligible. By the second moment bound on $W_0$ the error in expectation is also negligible.
+
+For each fixed $c'$ we now condition only on the barriers. We change the spatial variable by $x=\rho^2s$ and divide all heights by $\rho$. Let $\widehat{B}(s)\coloneqq\rho^{-1}B(\rho^2s)$ and define $\widehat{L},\widehat{U}$ by the same rescaling. The new interval is $[a,b]=[-r/\rho^2,r/\rho^2]$ and $x_*/\rho^2=a-2r$. By Brownian scaling $\widehat{B}$ has the law of $B$. Since $\rho^2=\delta^{2/3}$ and $\rho=\delta^{1/3}$, the rescaled duration-$\delta$ map is the normalized map $A$ of \eqref{eq:14.4} with $h=\delta$. In particular, the rescaled input is $\widehat{B}-\widehat{B}(a-2r)+c'/\rho$.
+
+We have $\widehat{U}-\widehat{L}\ge10\eta/\rho=10r$, and the oscillations of the rescaled barriers over distances at most $4r$ are at most $\eta/\rho=r$ by (i) for the barriers. The number of grid points and the rescaled interval length are polynomially bounded in $\delta^{-1}$. By the comparison in \eqref{eq:14.4} with $z=c'/\rho$, the probabilities of the two grid tests differ by a negligible quantity uniformly in the retained barriers and $c'$. Here we have not conditioned on (i)--(iii) for the other processes. We use these additional events only to bound the errors in the preceding reductions. Integrating the uniform bound over $|c'|\le\delta^{-1}$ gives a negligible error. Combining the estimates proves the asserted uniform $o(\delta)$ bound on $|I_P-I_Q|$.
+
+\emph{Replacing the transitions one at a time.} We now deduce that the integrals of $F\,P_tG$ and $F\,Q_tG$ against $\mu$ agree. Let $n\in\mathbb{N}$ and $\delta=t/n$, and let $u=j\delta$ and $v=(n-1-j)\delta$ for $0\le j<n$. Applying \eqref{eq:14.1} and the semigroup identities in \eqref{eq:14.5}, we find
+\begin{align*}
+I_P(u,v,\delta)-I_Q(u,v,\delta)&=\int F\,Q_{j\delta}P_{(n-j)\delta}G\,d\mu\\
+&\quad-\int F\,Q_{(j+1)\delta}P_{(n-1-j)\delta}G\,d\mu.
+\end{align*}
+For example, in the first term we use $P_\delta P_v=P_{(n-j)\delta}$, and in the second we use $Q_uQ_\delta=Q_{(j+1)\delta}$. Both integrals are finite by the bound on the lengths in \eqref{eq:14.5}. Summing over $j$, the right side telescopes and the absolute value of the left sum is at most $n\,o(\delta)=o(1)$. We conclude that for each $t>0$ and all the choices of the barrier laws above,
+\[
+\int F\,P_tG\,d\mu=\int F\,Q_tG\,d\mu.
+\]
+
+\subsection{Recovering the transition laws and the field}\label{sec:14.7}
+We use the preceding identity first to show that the joint laws of the input and output integrated in the initial height agree, and then to remove the integration and pass to deterministic initial conditions. We require a topology on the input profiles in which Brownian motion has full support after varying its initial height.
+
+\begin{definition}
+We define the space $E$ of continuous sublinear functions and its norm by
+\[
+E\coloneqq\{f\in C(\mathbb{R}):f(x)=o(|x|)\text{ as }|x|\to\infty\}\quad\text{and}\quad\|f\|_E\coloneqq\sup_{x\in\mathbb{R}}\frac{|f(x)|}{1+|x|}.
+\]
+For $A\in\{P,Q\}$ and fixed $t>0$ we define a measure on $E\times E$ by
+\[
+\Gamma_A(df,dg)\coloneqq\mu(df)\operatorname{Law}(A_tf)(dg).
+\]
+\end{definition}
+
+Division by $1+|x|$ identifies $E$ isometrically with the separable Banach space of continuous functions vanishing at infinity. The Borel sets of $E$ are generated by the rational evaluations, since the supremum in the norm can be taken over rational points and the topology has a countable base. Almost surely $B\in E$ by the Gaussian tail bounds at integer times and the reflection principle on unit intervals. To see that $A_t$ maps $E$ into $E$ almost surely, we use the logarithmic bound on the kernel at the beginning of the section. For each $\varepsilon>0$ there exists $C_\varepsilon<\infty$ such that $|f(x)|\le C_\varepsilon+\varepsilon|x|$. Using $|x|\le|y|+|x-y|$ and absorbing the linear and logarithmic terms in $|x-y|$ into the quadratic penalty gives
+\[
+A_tf(y)\le\varepsilon|y|+O_\varepsilon(1+\log(2+|y|)).
+\]
+Testing $x=y$ gives the opposite lower bound. Since $\varepsilon$ can be arbitrarily small, we have $A_tf\in E$.
+
+Both marginals of $\Gamma_A$ are $\mu$. Indeed, for the second marginal we make the translation $c'=c+A_tB(0)$ in the Lebesgue integral and use \ref{T3}. For a nonnegative test $H$ we have
+\[
+\int_{\mathbb{R}}\mathbb{E}H(A_tB+c)\,dc=\int_{\mathbb{R}}\mathbb{E}H(A_tB-A_tB(0)+c')\,dc'=\mu(H).
+\]
+No independence between $A_tB(0)$ and the increments is needed for this change of variable.
+
+\emph{Deterministic barriers.} We first extend the preceding identity to deterministic barriers. For $l,v\in-|\cdot|+E$ we define $H_A(l,v)$ by
+\begin{align*}
+H_A(l,v)&\coloneqq\Gamma_A\{(f,g):f\ge l\text{ and }g\le-v\}\\
+&=\mathbb{E}\biggl[\biggl(\inf_{\mathbb{R}}(-v-A_tB)-\sup_{\mathbb{R}}(l-B)\biggr)_+\biggr].
+\end{align*}
+The second equality follows by integrating the initial height as in \eqref{eq:14.5}. We equip $-|\cdot|+E$ with the metric given by the $E$ norm of the difference. We claim that $H_A$ is finite and continuous in this metric in the two variables jointly.
+
+Suppose that $(l_n,v_n)$ converges to $(l,v)$. The functions $l_n+|\cdot|$ and $v_n+|\cdot|$ are uniformly sublinear at infinity. Indeed, for each $\varepsilon>0$ all sufficiently late terms lie within $\varepsilon$ of the limits in the weighted norm, and for the finitely many remaining terms we use sublinearity individually. On the event $B,A_tB\in E$ this implies that $l_n-B$ tends uniformly in $n$ to $-\infty$ at infinity, and $-v_n-A_tB$ tends uniformly to $+\infty$. Since the values at zero are bounded along the sequence, all the extrema belong to a common random compact set. The extrema then converge by uniform convergence on this set. Testing at zero also bounds the length by a fixed constant plus $|A_tB(0)|$, which is integrable by \eqref{eq:14.2} with the rescaling at duration $t$. The claim follows by dominated convergence.
+
+We next verify that the Brownian law has full support on the subspace of $E$ pinned at zero. For every $\varepsilon>0$, by separability there exists a ball of radius $\varepsilon$ in this subspace having positive Brownian probability. For two independent Brownian motions $B_1,B_2$ of the same law as $B$, the probability that both belong to this ball is positive. On this event $(B_1-B_2)/\sqrt2$ has norm at most $\sqrt2\,\varepsilon$. Since its unconditional law is that of $B$, the ball about zero of any positive radius has positive probability. If $g$ is a compactly supported piecewise linear function pinned at zero, the laws of $B$ and $B+g$ are equivalent by the change of density used in \eqref{eq:14.6}, since the density is strictly positive and uses increments on a finite interval. This proves positivity for balls about such $g$. These functions are dense in the pinned subspace, as we see by cutting off a sublinear function outside a large interval and interpolating on the remaining compact set. This proves the support assertion. Varying the initial height over an interval of positive length then shows that $\mu$ has full support on $E$.
+
+By independence of the two initial barriers, the identity for the integrals of $FP_tG$ and $FQ_tG$ is precisely
+\[
+\mathbb{E}H_P(L_0,V_0)=\mathbb{E}H_Q(L_0,V_0).
+\]
+Fix $l,v\in-|\cdot|+E$ and let $c_1=l(0)$ and $c_2=v(0)$. By the support assertion, the laws of $B(x)-|x|+c_i$ give positive mass to balls of arbitrarily small positive radius about $l$ and $v$, respectively. For each pair of radii, conditioning the two laws on the corresponding balls gives independent admissible barrier laws with bounded densities. Applying the identity and letting the radii tend to zero, we find by continuity that $H_P(l,v)=H_Q(l,v)$ for every deterministic pair.
+
+\emph{Equality for general continuous sublinear inputs.} We show that $P_tf$ and $Q_tf$ have the same law for every $f\in E$. Let $(x_i,a_i)$ and $(y_j,b_j)$ be two nonempty finite lists of pairs of real numbers. For integers $n\ge2$ we define
+\begin{align*}
+l_n(x)&\coloneqq\max\{-n-|x|,\ \max_i(a_i-n|x-x_i|)\}\quad\text{and}\\
+v_n(x)&\coloneqq\max\{-n-|x|,\ \max_j(-b_j-n|x-y_j|)\}.
+\end{align*}
+Both functions belong to $-|\cdot|+E$, since sufficiently far from the origin the first term in the respective maximum dominates. For every $f\in E$ we have
+\[
+\sup_{\mathbb{R}}(l_n-f)\ \downarrow\ \max_i\{a_i-f(x_i)\}.
+\]
+Indeed, the supremum of $-n-|x|-f(x)$ tends to $-\infty$. For the term $a_i-n|x-x_i|-f(x)$ we use the upper bound at $n=2$ and the value at $x_i$ to restrict all maximizing points to a common compact set. The maximizing points tend to $x_i$ since the penalty tends uniformly to infinity outside any neighborhood of this point. The limit follows by continuity. The same argument applied to $-g$ for $g\in E$ gives $\sup(v_n+g)\downarrow\max_j\{g(y_j)-b_j\}$.
+
+For $f=B$ and $g=A_tB$, the lengths in $H_A(l_n,v_n)$ therefore increase to the length of the set of $c$ such that $f(x_i)+c\ge a_i$ for all $i$ and $g(y_j)+c\le b_j$ for all $j$. Using lengths avoids any question about whether a boundary point of a limiting interval is included at finite $n$, even if the limiting interval is a singleton. By monotone convergence we obtain equality of $\Gamma_P$ and $\Gamma_Q$ on the cylinders
+\[
+\{(f,g):f(x_i)\ge a_i\ \forall i\ \text{ and }\ g(y_j)\le b_j\ \forall j\}.
+\]
+
+The cylinders are closed under finite intersections and generate the product Borel sets. For example, we can remove the condition on the second profile by taking the increasing union over $k\in\mathbb{N}$ of the conditions $g(0)\le k$. We can similarly remove the condition on the first profile using $f(0)\ge-k$. The cylinders contain the increasing exhaustion given by $f(0)\ge-k$ and $g(0)\le k$, each set of which has mass at most $\mathbb{E}(2k-A_tB(0))_+<\infty$. Uniqueness of finite measures on each set in this exhaustion implies that $\Gamma_P=\Gamma_Q$.
+
+By uniqueness of disintegration \cite[Corollary 3.6 and Theorem 8.5]{Kal21} we have $\operatorname{Law}(P_tf)=\operatorname{Law}(Q_tf)$ for $\mu$-almost every $f\in E$. Here we can first restrict $\mu$ to inputs with bounded values at zero and normalize to a probability measure. We now view the outputs in $C(\mathbb{R})$ with its locally uniform topology. Their laws depend weakly continuously on the input in the $E$ norm. In fact, a convergent sequence in $E$ has a common linear upper bound and a common lower bound at zero. By the localization of the maximum at the beginning of the section the outputs converge locally uniformly almost surely, and we may apply dominated convergence to bounded continuous tests of the outputs. Since $\mu$ has full support, we conclude that
+\[
+\operatorname{Law}(P_tf)=\operatorname{Law}(Q_tf)\qquad\text{for } f\in E.
+\]
+
+\emph{Initial conditions supported on finitely many points.} We show that the two fields give the same law for the output from an initial condition supported on finitely many points. For a nonempty finite set of sites $x_i$ with prescribed heights $a_i$ we define
+\[
+f_n(x)\coloneqq\max\{-n,\ \max_i(a_i-n|x-x_i|)\}.
+\]
+These functions are continuous and bounded, and in particular belong to $E$. For either field, the outputs converge almost surely locally uniformly in $y$ to
+\[
+\max_i\{a_i+K_t(x_i,y)\}.
+\]
+To see this, the inputs have a common upper bound and are bounded below at $x_1$ by $a_1$. For $y$ in a fixed compact set all maximizing starts belong to a common compact set, which we enlarge to include the $x_i$. The kernel is bounded on the product of these compact sets. Comparing with the value at $x_1$, we see that the term $-n$ cannot contribute for large $n$, and any maximizing start for a contributing term $a_i-n|x-x_i|$ satisfies $|x-x_i|\le C/n$ for a finite random $C$. Uniform continuity of the kernel now implies the upper bound by the displayed maximum plus $o(1)$, uniformly in $y$ on the original compact set. Testing each $x_i$ gives the lower bound. Since the output laws agree for every $f_n$, we have equality of the laws of these finite maxima as entire profiles.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:14.1}]
+We verify the hypotheses of \cite[Theorem 1.3]{DZ25}. Following that paper, we denote by $\mathrm{NW}$ the functions which take finite rational values on a nonempty finite subset of $\mathbb{Q}$ and equal $-\infty$ elsewhere. We denote by $\mathrm{UC}_0$ the space in \cite[(2)]{DZ25} of upper semicontinuous functions finite somewhere and satisfying $\limsup_{|y|\to\infty}f(y)/y^2\le0$. For $s<t$ in $\mathbb{Q}$ and $f\in\mathrm{NW}$ we define the random operators
+\[
+\mathcal{P}_{s,t}f(y)\coloneqq\max_{x:\,f(x)>-\infty}\{f(x)+M(s,x;t,y)\}\quad\text{and}\quad\mathcal{P}_{s,s}f\coloneqq f.
+\]
+For $s<t$ the output is continuous and has a parabolic upper bound up to linear and logarithmic terms by \ref{T1} and \ref{T2}. Since the time pairs and input functions are countable, almost surely all the operators map $\mathrm{NW}$ into $\mathrm{UC}_0$. They are measurable as operators on this countable set. Indeed, the positive-duration outputs are measurable as continuous profiles and hence as upper semicontinuous functions with the hypograph Borel structure. For a continuous function the event that its hypograph meets an open set can be tested using rational spatial coordinates and rational heights.
+
+For each input and time pair, the equality in law of the finite maxima and time stationarity imply that the output has the KPZ fixed point law at time $t-s$ from this input, by the variational formula \cite[(6)]{DZ25}. The assertion at $s=t$ holds by definition. The operators on disjoint time intervals are independent by \ref{T1}, and addition of a rational constant commutes with each operator. For $s\le r<t$ rational and $f,g\in\mathrm{NW}$ such that $g\le\mathcal{P}_{s,r}f$, we have
+\[
+\mathcal{P}_{r,t}g(y)\le\sup_z\{\mathcal{P}_{s,r}f(z)+M(r,z;t,y)\}=\mathcal{P}_{s,t}f(y).
+\]
+For $s<r$, the equality follows by exchanging the finite maximum and the supremum over $z$ and using simultaneous composition in \ref{T1}. For $s=r$ it follows from the definition. This proves the required monotonicity at intermediate times.
+
+By \cite[Theorem 1.3]{DZ25}, there exists a common directed landscape realizing these operators simultaneously. Using initial conditions supported on a single rational site with height zero, we recover the values of the field at all rational space-time pairs with strictly ordered times. Since the field is continuous, its law is determined by this countable dense set. This completes the proof.
+\end{proof}
+
+\subsection{Conclusion of the proof}\label{sec:14.8}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.1}]
+We fix $v\in(0,1)$ and take $d=f'(v)$ and $p=d+b(d)$. By Proposition~\ref{thm:4.1} with this choice of $p$ we have \eqref{eq:1.1}. In the reversed coordinates of Section~\ref{sec:4},
+\[
+H_m(0)-H_0(0)=B((-m,m),0)\overset{\mathrm{law}}{=}B(0,(m,-m)).
+\]
+For the equality in law we use translation invariance. In particular, the variance of the last variable is $V(m)$. Applying Proposition~\ref{thm:11.1} with $n=k$, with $(j,l)=(0,k)$ and with the constant function one, and summing \eqref{eq:4.7}, we obtain
+\[
+\frac{V(m)}{m}=d^2+\frac{2}{m}\sum_{k=1}^mq_k\longrightarrow d^2+2\delta(d).
+\]
+If $\delta(d)$ vanished, the error bound in \eqref{eq:11.1} would give $q_k\le Ck^{-\rho}$ for some $\rho>0$, contradicting \eqref{eq:5.1}. This proves $D(d)>d^2$.
+
+By Proposition~\ref{thm:12.1} the shape has the asserted regularity and strict curvature. Theorem~\ref{thm:13.1} gives tightness of the interpolants. Applying Theorem~\ref{thm:14.1} to each subsequential limit identifies its law with that of the directed landscape in the indicated order of variables. This implies convergence of the full sequence.
+
+Finally, interchange of the two coordinate axes gives $f(u)=f(1-u)$ on $[0,1]$. By differentiability and concavity we have $f'(1/2)=0$ and $b(0)=f(1/2)$. For $v=1/2$ and $(N,\ell,i,k,j)=(2n,0,0,2n,n)$ the point in \eqref{eq:1.2} is $(0,0;1,0)$. Evaluation at this point is continuous. By \cite[Theorem 6.8]{DV26}, $\mathcal{L}(0,0;0,1)$ has the GUE Tracy--Widom law. This completes the proof.
+\end{proof}

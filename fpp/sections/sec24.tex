@@ -1,0 +1,136 @@
+\section{Tightness of the joint field}\label{sec:24}
+
+We next prove tightness jointly in the starting and ending points. We use the argument of \cite{Fro26} based on intersections of geodesics with rays. Since the paths are undirected, a path may leave the slab between its endpoints or visit a row many times. For the spatial modulus of continuity we need to control \emph{every} visit to rows close to the two endpoint levels.
+
+For this section, let $d$ range over a compact subinterval of $(-\mu(1,0),\mu(1,0))$ and $\beta$ over a compact subinterval of $(0,\infty)$. Let $M=M(N)$ satisfy \eqref{eq:23.1} at $n=N$. For the normalization, let
+\[
+v\coloneqq v(d),\qquad\lambda\coloneqq-f''(v)\qquad\text{and}\qquad\alpha\coloneqq\lambda\beta^2/2.
+\]
+By Theorem~\ref{st:23.1} we have $\lambda=1/b''(d)$. We use $\widehat{K}^{[M],d}$ also for the scores obtained by replacing $T^{[M]}$ in its definition by either of the two restricted passage times. All three scores use the same linear centering.
+
+\begin{theorem}\label{st:24.1}
+For every deterministic sequence of choices of $d,\beta$ in the specified intervals, the three fields of Theorem~\ref{st:1.1} with the preceding parameters and the modified costs are jointly tight for locally uniform convergence on $s<t$. On compact sets their pairwise supremum differences tend to zero in every finite moment norm. Let $1\le q<\infty$, $r>0$ and $x\in\R$ be fixed. Let $k\coloneqq\lfloor Nr\rfloor$ and $j\coloneqq\lfloor vk+\beta(Nr)^{2/3}x\rfloor$. Then for each passage rule,
+\begin{equation}\label{eq:24.1}
+\limsup_{N\to\infty}\E\left|\frac{\widehat{K}^{[M],d}((0,0),(j,k))}{\alpha(Nr)^{1/3}}+x^2\right|^q\le C_q.
+\end{equation}
+The constant is independent of $r,x$. At $M=\log^2(2+N)$ each original field satisfying its condition in \eqref{eq:2.6} is tight and differs from its modified counterpart by a quantity tending to zero in probability on compact sets.
+\end{theorem}
+
+\begin{proof}
+We first work with the plane metric. For $e$ in a slightly enlarged compact interval, we write $K^e\coloneqq\widehat{K}^{[M],e}$. We write $Z^e_-,Z^e_+$ for the backward and forward potentials with original centering. For either one, $K^e(p,q)\le Z^e_\pm(q)-Z^e_\pm(p)$.
+
+\emph{Oscillations of the stationary potentials.} We may translate the origin to any deterministic vertex by stationarity of the increments. Let $n$ be a positive integer comparable to $N$. We work between levels $0$ and $n$ and write
+\[
+A\coloneqq n^{1/3},\qquad W\coloneqq n^{2/3}\qquad\text{and}\qquad u(i,s)\coloneqq\frac{i-v(d)s}{W}.
+\]
+We use $A,W$ only for these explicit powers of $n$ in this proof. Fix a deterministic $z\in\R$ such that $e=d+z/A$ belongs to the enlarged interval. For fixed $D_0>0$ there exists a nonnegative random variable $X$ with $\|X\|_q\le C_q$ for every fixed finite $q\ge1$ such that simultaneously for both signs and $1\le R\le n^{D_0}$,
+\begin{equation}\label{eq:24.2}
+A^{-1}\sup_{|u(p)|,|u(q)|\le R}|Z^e_\pm(q)-Z^e_\pm(p)|\le X\bigl(\sqrt{1+|z|}+R^{3/4}\bigr).
+\end{equation}
+Here the supremum runs over all vertices $p,q$ between the two levels that satisfy the indicated restrictions. In addition, for bounded $z$ the functions $Z^e_\pm/A$, each centered at its value at the origin, are equicontinuous in probability on compact sets in the coordinates $(s/n,u)$.
+
+We now prove these two assertions. We first replace $v(d)$ by $v(e)$ in the definition of $u$. Let $B\ge1$ be bounded by a power of $n$. For $l\ge0$, we divide the scaled rectangle $[0,1]\times[-B,B]$ into nested cells of time width $2^{-3l}$ and transverse width $B2^{-2l}$. We use half-open cells and include the outer boundary. From each nonempty cell we choose a representative vertex. We estimate the differences between representatives of cells differing by at most two indices in each coordinate at the same depth, and between those of children and their parents. There are $O(2^{5l})$ comparisons at depth $l$. By \eqref{eq:23.5} with $\epsilon=1/16$ the largest normalized absolute difference has $p$-norm bounded by
+\[
+C_p\bigl(\sqrt{B}\,2^{-l}+n^{\epsilon-1/3}\bigr)2^{5l/p}.
+\]
+At $l_*\coloneqq\lceil\log_2(\sqrt{B}\,A)\rceil+2$ the time mesh separates the rows and the horizontal mesh separates the vertices on each row. Summing the bounds up to $l_*$ for $p\ge12$, we obtain a bound $C_p\sqrt{B}$ from the first terms. The sum of the remaining terms is at most $C_pn^{\epsilon-1/3+5/(3p)}B^{5/(2p)}=o(\sqrt{B})$. Connecting both sites to their coarsest representatives bounds the total oscillation. For sites within the two mesh widths of a fixed depth $l_0$, their representatives at that depth are neighbors, so it suffices to sum from $l_0$ onward. For fixed $B$, we first let $n\to\infty$ and then $l_0\to\infty$ to obtain the modulus of continuity.
+
+The coordinate change to the $v(d)$ frame is a shear of slope at most $C|z|$ by Theorem~\ref{st:23.1}. It suffices to take $B=C(1+R+|z|)$. We use the bound with $R_0\coloneqq1+|z|$ for all $R\le R_0$ and then with radii $2^lR_0$ up to the first one covering $n^{D_0}$. The normalized oscillations divided by the right-hand factor of \eqref{eq:24.2} have norms bounded by $C_p$ on the first range and by $C_p2^{-l/4}$ on the subsequent ones. Taking the supremum and lowering moment orders proves \eqref{eq:24.2} and the claimed modulus.
+
+\emph{Bounds on excursions.} Fix $B,\epsilon>0$. For the remainder of the proof we take endpoints in $|u|\le B$ and a time gap at least $\epsilon n$. We consider a fixed finite list of deterministic labels with bounded velocities. For each ray with one of these labels starting in the window, every visit to a row between $0$ and $n$ is within distance $Cn$ of the start, and every return to its starting row is within distance $n^{1/8}$. Both assertions hold except on an event of probability $O_J(n^{-J})$ for every $J>0$. Indeed, the chords violating these bounds make angles bounded below with the ray directions, and Proposition~\ref{st:6.1} applies at every possible start. Also, every minimizing path between two vertices in this window has $O_B(n)$ steps with overwhelming probability. A coordinate trial of $O_B(n)$ steps costs at most $C_Bn$ with error $Ce^{-cn/(M+1)}$ by exponential Markov at $1/(M+1)$, using the common first moment. We exclude longer cheap paths by \eqref{eq:2.2} and sum over the polynomial lists. It follows that radii through $n^2$ in \eqref{eq:24.2} suffice for all the comparisons below.
+
+\emph{Crossings from tilted rays.} For any vertices $p=(i,s)$ and $q=(j,t)$, let $w\coloneqq u(q)-u(p)$. For $e=d+z/A$ subtraction of the two supporting planes gives
+\begin{equation}\label{eq:24.3}
+A^{-1}K^d(p,q)=A^{-1}K^e(p,q)+zw+\frac{t-s}{A}\bigl(b(e)-b(d)+v(d)z/A\bigr).
+\end{equation}
+For $t\ge s$ the last term is between $cz^2(t-s)/n$ and $Cz^2(t-s)/n$ by Theorem~\ref{st:23.1}.
+
+Fix $c_*>0$ smaller than the distance from the initial label interval to the boundary of its enlargement. Let $L$ be sufficiently large with $2L\le c_*A$. We consider both signs $z=\pm L$. Starting from the lower endpoint in the window, we follow the forward $e$-ray to its first hit of the upper level. Alternatively, starting from the upper endpoint, we follow the backward $e$-ray to its first hit of the lower level. In either case we denote the resulting calibrated pair, in increasing order of height, by $p,q$. Fix $a>0$ and any deterministic $L$ as above. With probability at least $1-C_aL^{-a}$, we have simultaneously for all such starts, opposite levels and signs,
+\begin{equation}\label{eq:24.4}
+-CL\le\operatorname{sgn}(z)w\le-c\epsilon L\quad\text{and}\quad A^{-1}K^d(p,q)\ge-CL^2.
+\end{equation}
+To prove this estimate, we use \eqref{eq:24.2} and the excursion bounds at the three labels $d$, $e$ and $d+2z/A$. For a sufficiently large constant $C_B$, let
+\[
+E\coloneqq C_BL^{1/8}\bigl(\sqrt{1+L}+(1+|w|)^{3/4}\bigr).
+\]
+Except for the stated probability, all three absolute increments divided by $A$ are at most $E$. This follows by taking sufficiently high moments in \eqref{eq:24.2}, with $R=B+1+|w|$ allowed since the estimate is simultaneous in $R$. By calibration at $e$, domination at $d$ and \eqref{eq:24.3} we have $zw+c\epsilon L^2\le2E$. For the opposite bound, let $d'\coloneqq d+2z/A$. We apply \eqref{eq:24.3} with $(d,z)$ replaced by $(d',-z)$, keeping the pair $p,q$ fixed. Its transverse displacement in the new coordinates equals $w'\coloneqq w+(v(d)-v(d'))(t-s)/W$. By Theorem~\ref{st:23.1} we have $|w'-w|\le CL$. Calibration at $e$ and domination at $d'$ now imply
+\[
+-zw\le-zw'+CL^2\le A^{-1}\bigl(K^{d'}(p,q)-K^e(p,q)\bigr)+CL^2\le2E+CL^2.
+\]
+Combining these two inequalities, we find $|w|\le CL+CL^{-7/8}(1+|w|)^{3/4}$, giving $|w|\le C'L$. Now $E=o(L^2)$ uniformly. The first inequality gives the sign bound, and calibration and \eqref{eq:24.3} give the lower score estimate.
+
+We return to arbitrary endpoints $p,q$ in the original window with the stated gap. Let $q'$ be the first hit of the upper row by the forward ray from $p$ at label $d+L/A$. Let $p'$ be the first hit of the lower row by the backward ray from $q$ at label $d-L/A$. By \eqref{eq:24.4} both hits are well to the left of the respective original endpoints if $L$ is large in terms of $B,\epsilon$. On each ray we retain the segment from the last visit to its starting row before this hit through the hit itself. The return estimate preserves the opposite orders on the two rows, as shown in the left panel of Figure~\ref{fig:10}. The two segments must intersect. Exchanging the two continuations at the intersection and erasing loops, we obtain
+\[
+K^d(p,q)\ge K^d(p,q')+K^d(p',q)-K^d(p',q')\ge-CL^2A.
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\small},
+  grn/.style={draw={rgb,255:red,0;green,100;blue,91},line width=1.1pt,line join=round},
+  rdd/.style={draw={rgb,255:red,152;green,63;blue,37},line width=1.1pt,dash pattern=on 3pt off 2pt,line join=round},
+  dot/.style={fill=black,circle,inner sep=0pt,minimum size=3.2pt}]
+\draw[gray,line width=0.5pt] (0,0) -- (5.19,0);
+\draw[gray,line width=0.5pt] (0,2.81) -- (5.19,2.81);
+\draw[grn,-{Stealth[length=7pt,width=6pt,inset=2pt]}] (4.41,0.00) -- (4.01,0.45) -- (3.61,0.63) -- (3.21,1.04) -- (2.55,1.39) -- (2.30,1.71) -- (1.87,1.80) -- (1.24,2.42) -- (0.69,2.81);
+\draw[rdd,-{Stealth[length=7pt,width=6pt,inset=2pt]}] (4.41,2.81) -- (4.04,2.41) -- (3.49,2.18) -- (3.33,1.87) -- (2.55,1.39) -- (1.97,1.05) -- (1.57,0.95) -- (1.31,0.49) -- (0.69,0.00);
+\node[dot] at (0.69,2.81) {};
+\node[dot] at (4.41,2.81) {};
+\node[dot] at (0.69,0) {};
+\node[dot] at (4.41,0) {};
+\node[dot] at (2.55,1.39) {};
+\node[above] at (0.69,2.84) {$q'$};
+\node[above] at (4.41,2.84) {$q$};
+\node[below] at (0.69,-0.03) {$p'$};
+\node[below] at (4.41,-0.03) {$p$};
+\begin{scope}[xshift=6.2cm]
+\draw[gray,line width=0.5pt] (0,0) -- (5.18,0);
+\draw[gray,line width=0.5pt] (0,2.81) -- (5.18,2.81);
+\draw[grn] (0.67,0.00) -- (0.80,0.41) -- (1.25,0.57) -- (1.48,1.01) -- (2.04,1.33) -- (2.61,1.82) -- (3.06,2.13) -- (3.23,2.51) -- (3.44,2.81);
+\draw[rdd,-{Stealth[length=7pt,width=6pt,inset=2pt]}] (2.04,2.81) -- (2.27,2.51) -- (2.33,2.14) -- (2.61,1.82) -- (3.28,1.42) -- (3.46,0.98) -- (4.02,0.66) -- (4.40,0.00);
+\node[dot] at (2.04,2.81) {};
+\node[dot] at (3.44,2.81) {};
+\node[dot] at (0.67,0) {};
+\node[dot] at (4.40,0) {};
+\node[dot] at (2.61,1.82) {};
+\node[above] at (2.04,2.84) {$q_1$};
+\node[above] at (3.44,2.84) {$q_2$};
+\node[below] at (0.67,-0.03) {$p$};
+\node[below] at (4.40,-0.03) {$p'$};
+\end{scope}
+\end{tikzpicture}
+\caption{Intersections used in the proof of Theorem~\ref{st:24.1}. The horizontal coordinate represents $u$ and the vertical coordinate represents height. Left, we exchange the tails of the rays from $p$ and $q$ to bound the score from $p$ to $q$ from below. Right, we use the intersection of the path from $p$ to $q_2$ with the backward ray from $q_1$ to bound the difference of the two scores from $p$. Dots in the interior indicate possible exchange points. We have suppressed the short pieces before the last returns to the boundary rows.}\label{fig:10}
+\end{figure}
+Here the subtracted score is bounded above by stationary domination and \eqref{eq:24.2} at radius $O(L)$, with the same failure estimate. Domination also supplies the upper bound for $K^d(p,q)$. It follows that, for every $a\ge1$,
+\begin{equation}\label{eq:24.5}
+\Biggl\|\sup_{\substack{|u(p)|,|u(q)|\le B\\0\le s<t\le n,\ t-s\ge\epsilon n}}|K^d(p,q)|/A\Biggr\|_a\le C_{a,B,\epsilon}.
+\end{equation}
+Indeed, we integrate the tail with exponent greater than $2a$ up to $L=c_*A/2$. At this last $L$ failure decays faster than any power, and all absolute scores have deterministic bound $C_B(M+1)n$.
+
+\emph{Every visit near an endpoint.} For each $\eta>0$ and each prescribed small failure probability we can choose $\delta>0$ such that, for all large $n$, every geodesic under consideration satisfies $|u(x)-u(p)|<\eta$ at every visit $x$ to a row between $s$ and $s+\delta n$, except with that failure probability. The same estimate holds for forward $d$-rays from these starts. By reflection we have the corresponding bounds at the upper endpoint.
+
+To prove this assertion, fix a large constant $J>0$. We impose the estimates at $z=J$ and $z=-J$ simultaneously before selecting a path. For a visit $x$, let $w\coloneqq u(x)-u(p)$. If $w\ne0$, we take $z=-J\operatorname{sgn}(w)$. On the initial piece, we apply \eqref{eq:24.3} with endpoint pair $(p,x)$ and use domination at $e=d+z/A$. On the remaining piece we use domination at $d$, and we bound the score of the whole path from below by \eqref{eq:24.5}. For a ray we replace the last two comparisons by calibration at $d$ on the initial piece. By the excursion control and \eqref{eq:24.2} the result is
+\[
+J|w|\le C_1(\sqrt{1+J}+|w|^{3/4})+C_2\delta J^2
+\]
+with the prescribed high probability, uniformly over all such visits. The constants for this probability are independent of deterministic $J$, since the number of tests is fixed. When $|w|\ge\eta$, we divide by $|w|$ and use the bound $\eta^{-1/4}$ on the sublinear contribution after division. Choosing $J$ large, then $\delta$ small and finally $n$ sufficiently large yields a contradiction.
+
+\emph{Spatial modulus.} We fix $L$ sufficiently large for the prescribed failure probability, and use the estimates on a slightly enlarged window. Let $q_1,q_2$ be upper vertices at the same level with $\eta\le u(q_2)-u(q_1)\le4\eta$ and $0<\eta<1/4$. The backward ray from $q_1$ at $e=d+L/A$ has lower hit $p'$ well to the right of $p$ by \eqref{eq:24.4}. On the optimizer from $p$ to $q_2$, we consider the crossing from the last lower visit before the first upper hit through that hit. Its end stations are within $\eta/4$ of the prescribed endpoints in scaled transverse space by the preceding bound on every visit near an endpoint. The last upper return of the ray before its hit is within $\eta/4$ of $q_1$ by the return estimate. The two crossings intersect, as in the right panel of Figure~\ref{fig:10}. We exchange continuations at an intersection, then use calibration for the pair $(p',q_1)$ and domination for $(p',q_2)$. This gives
+\begin{align*}
+A^{-1}\bigl(K^d(p,q_2)-K^d(p,q_1)\bigr)&\le A^{-1}\bigl(K^d(p',q_2)-K^d(p',q_1)\bigr)\\
+&\le A^{-1}\bigl(Z^e_-(q_2)-Z^e_-(q_1)\bigr)+L\bigl(u(q_2)-u(q_1)\bigr).
+\end{align*}
+For the reverse bound, we use the ray from $q_2$ at $d-L/A$ and the optimizer to $q_1$. When the gap is smaller than $\eta$, we relate both points to a third point at distance $2\eta$ to the right of $q_2$, up to one lattice mesh step. Both new gaps are in the preceding range for large $n$. The stationary modulus at fixed $L$ and the error $O(L\eta)$ give the desired modulus as $\eta\downarrow0$, taking $\limsup_{n\to\infty}$ first. Reflection and reversal give the lower-endpoint version.
+
+\emph{Temporal modulus and interpolation.} We move the start to a later level within $\delta n$, rounding to the nearest site with the same transverse coordinate. For an upper bound on the original score, we split its optimizer at a hit of the new level. The first piece is bounded above by a $d$-stationary increment. The remaining piece differs from the score from the rounded start by at most the spatial modulus. For a lower bound, we insert the first hit of the forward $d$-ray from the original start and concatenate an optimizer from there. The initial score equals a stationary increment by calibration. In each comparison the hit is within $\eta$ of the old transverse position with the prescribed probability by the same bound on visits. We use a larger window and half the original lower bound on the duration for the remaining piece. We first choose the spatial tolerance for the scores and stationary increments. We then take $\delta$ small enough to control all visits near the start and the oscillation in time of the stationary increments. Both changes are then small in probability, uniformly over the vertices. Reversing the comparison treats an earlier start, and reflecting the paths treats changes in the upper time.
+
+Separately changing the four coordinates inside a slightly larger window now proves equicontinuity in probability on the vertices with gaps bounded below. The original-index interpolation cells have diameter tending to zero in scaled coordinates. On any compact subset of $s<t$ their vertices eventually have duration at least two. Since interpolation uses convex combinations, the vertex modulus extends to these compacts. After a deterministic translation, we can cover a given compact set by the windows considered, taking $n$ to be a fixed multiple of $N$ up to rounding. This follows from boundedness of $v$ and the upper and lower bounds on $\alpha,\beta$. The cutoff condition \eqref{eq:23.1} persists. To verify tightness, we impose on each member of a nested compact exhaustion a uniform bound by \eqref{eq:24.5} and a countable sequence of modulus bounds with tolerances $2^{-j}$. We take the bound and the corresponding mesh radii to give a summable list of failure probabilities, over both indices, of arbitrarily small sum. For each individual test we include any initially omitted finitely many $N$ by continuity and boundedness on that compact almost surely. The joint requirements define a relatively compact set, since a subsequence converging at countably many dense sites converges uniformly on each compact by the imposed moduli. This proves tightness for the plane metric.
+
+\emph{Moving tangent and boundary conditions.} For the pair in \eqref{eq:24.1}, we use $n=k$ and label $e=f'(j/k)$ in \eqref{eq:24.5}. For fixed $r,x$ it eventually lies in the larger label interval and the transverse endpoint error in its frame is zero. In the original centering,
+\[
+K^d((0,0),(j,k))=K^e((0,0),(j,k))+k\{f(j/k)-f(v)-d(j/k-v)\}.
+\]
+After division by $\alpha(Nr)^{1/3}$ the second term tends to $-x^2$, by the uniform Taylor estimate of Theorem~\ref{st:23.1}, $k/(Nr)\to1$ and $\lambda\beta^2/(2\alpha)=1$. The moment bound at the moving tangent has constants independent of fixed $r,x$, since the same enlarged logarithmic exponent works eventually for each fixed $r>0$. This proves \eqref{eq:24.1} for the plane.
+
+By \eqref{eq:23.8} all three modified boundary conventions agree within $O((M+1)\log^2(2+N))$ before normalization, on every fixed compact set of the scaled coordinates and for each fixed pair $(r,x)$ in \eqref{eq:24.1}, with overwhelming probability. A deterministic trial using an interior row bounds the relevant absolute scores by $C(M+1)N$, so the exceptions are negligible in every fixed moment norm. Interpolation preserves the comparison. This proves all the modified assertions. At $M=\log^2(2+N)$ Theorem~\ref{st:2.4} gives transfer in probability for each original field satisfying its indicated tail test.
+\end{proof}

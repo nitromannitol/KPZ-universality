@@ -1,0 +1,326 @@
+\section{Tightness and the limiting evolution}\label{sec:13}
+
+Fix $v\in(0,1)$, and let $d\coloneqq f'(v)$ and $\lambda\coloneqq-f''(v)$. We use the parameters $\alpha,\beta$ of Theorem~\ref{thm:1.1}. In \eqref{eq:1.2} we realize the arrival weights by the array $W_i(\ell)$ of Section~\ref{sec:4}. Since this array has the original product law, this preserves the joint law of the entire sequence $(M_N)_{N\ge1}$. It also lets us use the stationary profiles constructed on the same array as the passage values. By the formulas for $\alpha,\beta$ and Proposition~\ref{thm:12.1}, we have
+\[
+\lambda\beta^2=2\alpha\quad\text{and}\quad\beta D(d)=2\alpha^2\quad\text{and}\quad b''(d)=1/\lambda.
+\]
+
+\begin{definition}
+Let $M(s,x;t,y)$ be a continuous field defined for $s<t$ and $x,y\in\mathbb{R}$. Fix $h>0$ and an input profile $f\colon\mathbb{R}\to\mathbb{R}$. We define the kernel $K_h$, its rescaling $k_h$ and the evolution $P_h$ by
+\begin{gather*}
+K_h(x,y)\coloneqq M(0,x;h,y)\quad\text{and}\quad k_h(x,y)\coloneqq h^{-1/3}K_h(h^{2/3}x,h^{2/3}y)\quad\text{and}\\
+P_hf(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+K_h(x,y)\}
+\end{gather*}
+with the supremum initially allowed to be infinite.
+\end{definition}
+
+In this and the next section, $B$ denotes a two-sided Brownian motion of variance rate two, with $B(0)=0$, independent of the field. For $m\in\mathbb{R}$ we define the Brownian profile of slope $m$ by $B_m(x)\coloneqq B(x)+mx$.
+
+\begin{theorem}\label{thm:13.1}
+The fields $M_N$ of \eqref{eq:1.2} are tight in the topology of locally uniform convergence on $\{s<t\}$. Every subsequential limit $M$ has the following properties.
+\begin{enumerate}[label=\textup{T\arabic*.},ref=T\arabic*]
+\item\label{T1} The law is invariant under common space-time translations of the endpoints and under $(s,x;t,y)\mapsto(-t,-y;-s,-x)$. The restrictions to time intervals with disjoint interiors are independent. Almost surely for all $s<u<t$ and $x,y\in\mathbb{R}$,
+\[
+M(s,x;t,y)=\max_{z\in\mathbb{R}}\{M(s,x;u,z)+M(u,z;t,y)\}.
+\]
+\item\label{T2} Uniformly for $h>0$, unit intervals $I,J$ and $a\ge1$,
+\[
+\mathbb{P}\Big(\sup_{(x,y)\in I\times J}|k_h(x,y)+(x-y)^2|>a\Big)\le Ce^{-ca}.
+\]
+\item\label{T3} For every $h>0$ and $m\in\mathbb{R}$, almost surely $P_hB_m$ is a finite continuous profile, and
+\[
+P_hB_m-P_hB_m(0)\overset{\mathrm{law}}{=}B_m\quad\text{and}\quad\mathbb{E}P_hB_m(0)=hm^2/4.
+\]
+At $m=0$ the kernel transposed in the two spatial arguments also preserves Brownian increments.
+\item\label{T4} For every $h>0$, every $r\ge1$ and every finite $S\subset\mathbb{R}$ there exists a coupling of $k_h$ with copies $k^r_y$ of the functions $k_h(y+\cdot,y)$ on $[-r/2,r/2]$, one for each $y\in S$, such that
+\[
+\mathbb{P}\{k^r_y\ne k_h(y+\cdot,y)\text{ on }[-r/2,r/2]\}\le Ce^{-cr}.
+\]
+Families of copies indexed by groups $G\subset S$ are mutually independent whenever the sets $G+[-r,r]$ of the different groups are pairwise disjoint. The constants are independent of $h,r,S,y$.
+\end{enumerate}
+\end{theorem}
+
+We first prove tightness and \ref{T1}. The estimates on the geodesics and the curvature of $f$ imply \ref{T2} and \ref{T4}. We prove \ref{T3} last, since we use the uniform bound in \ref{T2} to restrict the maximum over Brownian inputs to a compact interval.
+
+\subsection{A modulus of continuity in the four endpoint variables}\label{sec:13.1}
+For each $R\ge2$, we define the compact set
+\[
+\mathcal{K}_R\coloneqq\{(s,x;t,y):|s|,|t|,|x|,|y|\le R\ \text{and}\ t-s\ge R^{-1}\}.
+\]
+For any compact subset of $\{s<t\}$, there exists an integer $R$ such that $\mathcal{K}_R$ contains this subset. We work with integer $R$ and enlarge it by a fixed amount when necessary. For any lattice vertex $(i,\ell)$, let $x_N(i,\ell)\coloneqq(i-v\ell)/(\beta N^{2/3})$ be its moving spatial coordinate. We denote by $\operatorname{diam}_x\pi$ the diameter of the set of these coordinates on a path $\pi$. We divide the centered arrival score of each path by $\alpha N^{1/3}$ and call the result its normalized score. The maximum of these scores between prescribed feasible endpoints is the corresponding grid value of $M_N$.
+
+\emph{Bounds at fixed time cuts.} We bound the grid values of $M_N$ on $\mathcal{K}_R$ and their spatial increments at fixed time cuts. Let $T\coloneqq\lceil4RN\rceil$. We use a deterministic interval of $T$ steps containing the layers in the time window, including the adjacent interpolation cells. By Proposition~\ref{thm:12.1} the ratios $W_T/(\beta N^{2/3})$ and $A^d_T/(\alpha N^{1/3})$ are bounded above and away from zero with constants depending on $R$. For a grid pair in $\mathcal{K}_R$, the time difference in layers is at least $N/R$ and both spatial coordinates have absolute value at most $R$. Recall from Section~\ref{sec:11} that every $T$ is a record. In Proposition~\ref{thm:7.1}, we use a fixed radius $R'$ sufficiently large that
+\[
+R\beta N^{2/3}/W_T\le R'\quad\text{and}\quad T/R'\le N/R.
+\]
+Then for all sufficiently large $N$, every grid pair in $\mathcal{K}_R$ is feasible. Further, by \eqref{eq:7.2} there exists a tight random variable $U_R$ such that
+\begin{gather*}
+|M_N(s,x;t,y)|\le U_R\quad\text{and}\\
+|M_N(s,x;t,y)-M_N(s,x';t,y')|\le U_R(|x-x'|+|y-y'|)^\theta
+\end{gather*}
+simultaneously for all grid pairs $(s,x;t,y)$ and $(s,x';t,y')$ in $\mathcal{K}_R$ with the same time cuts. Here we used that, for two stations $i,i'$ on the same layer, the difference of their moving coordinates in absolute value is $|i-i'|/(\beta N^{2/3})$. Throughout the proof, a tight random variable may depend on $N$, with tightness understood uniformly in $N$.
+
+We also have a bound for paths of short duration. Let $\pi$ be any path in these layers of length $1\le H\le T$ with one spatial endpoint in $[-R,R]$. We claim that its normalized score is at most
+\begin{equation}\label{eq:13.1}
+X_R(H/T)^\theta-c_R(T/H)^\theta\operatorname{diam}_x\pi
+\end{equation}
+for a tight $X_R\ge1$ and a deterministic $c_R>0$, simultaneously for all such paths. In fact, the endpoint coordinate in \eqref{eq:7.1} has absolute value at most $R'$. The diameter there equals $\operatorname{diam}_x\pi$ times $\beta N^{2/3}/W_T$. Taking $h=H$ in \eqref{eq:7.1} and multiplying by $A^d_T/(\alpha N^{1/3})$ gives \eqref{eq:13.1}.
+
+\emph{Short connections along a characteristic.} We bound from below the normalized maxima of short connections that follow the characteristic. For any starting vertex $(i,\ell)$ in the window, we take the station at layer $\ell+H$ nearest to $i+vH$. For a prescribed ending station $j$ in the same spatial window at layer $\ell+H$, we also consider the starting station at layer $\ell$ nearest to $j-vH$. In both cases we use only layers in the interval of $T$ steps. Each pair is feasible since $0<v<1$, and the moving coordinates differ by at most $1/(\beta N^{2/3})$. We claim that the normalized maxima for all these pairs are bounded below by $-Y_R(H/T)^{1/4}$ for a tight random variable $Y_R\ge0$.
+
+Let $a$ be the dyadic integer such that $a\le H<2a$. We cover the time interval by intervals of $4a$ steps whose initial layers are spaced $a$ apart, so that the two cuts belong to one such interval. In the coordinate $i-v\ell$, we use overlapping intervals of length $C_Ra^{2/3}$ with initial points spaced $a^{2/3}$ apart. Since the range of $i-v\ell$ has length $O_R(N^{2/3})$ and our two stations differ in that coordinate by at most one, the number of boxes required is at most
+\[
+C_R(1+T/a)(1+(T/a)^{2/3})\le C_R'(T/a)^{5/3}\qquad(a\le T).
+\]
+The boxes may extend beyond the interval of $T$ steps since the array is defined on the whole lattice.
+
+For each box, we apply \eqref{eq:7.2} at height $4a$. Note that the length of the spatial interval divided by $W_{4a}$ is bounded since $W_{4a}\asymp a^{2/3}$, and that $H\ge(4a)/4$. Using $A^d_{4a}\asymp a^{1/3}$ from Proposition~\ref{thm:12.1}, we find that for each box there exists a variable with a uniform stretched exponential tail such that all normalized maxima in the box for these connections are bounded in absolute value by $C_R(a/T)^{1/3}$ times this variable. For bounded $a$, we use the deterministic bound on scores. For $z\ge1$, the probability that any of these variables exceeds $z(T/a)^{1/12}$ is bounded by
+\[
+C_R\sum_{\substack{a\le T\\ a\text{ dyadic}}}(T/a)^{5/3}\exp\{-c_Rz^\xi(T/a)^{\xi/12}\}
+\]
+for some $\xi>0$. This tends to zero as $z\to\infty$ uniformly in $T$, since $T/a$ doubles at successive smaller scales. Using $(a/T)^{1/3}(T/a)^{1/12}=(a/T)^{1/4}$ and $a\le H$, we obtain the asserted bound.
+
+\emph{Moving one time cut.} We show that moving one time cut by a small number of layers changes the normalized optimum by a small amount with high probability. We shorten a grid pair in $\mathcal{K}_R$ by moving the initial time forward or the final time backward by $H$ layers, with $H/N<1/(4R)$. We move the corresponding station by the nearest integer prescription just given. The new pair belongs to a fixed larger compact set. We denote the old and new normalized optima by $V$ and $V'$, respectively. Concatenating an optimizer for the shortened pair with the short connection gives
+\[
+V\ge V'-Y_R(H/T)^{1/4}.
+\]
+
+For the other inequality, we remove the first or last $H$ steps of an optimizer of the old pair. The remaining path has one of the original endpoints. By \eqref{eq:13.1}, its score is at most $X_R$ regardless of the location of the cut. Since $V\ge-U_R$, we have a lower bound $-C^*_R$ on the score of the removed piece, where we define $C^*_R\coloneqq U_R+X_R$. By applying \eqref{eq:13.1} to this piece, we find that its diameter is at most
+\[
+c_R^{-1}(C^*_R+X_R)(H/T)^\theta,
+\]
+and its score is at most $X_R(H/T)^\theta$. The distance in moving coordinates between its cut and the prescribed station is bounded by the displayed diameter bound plus $1/(\beta N^{2/3})$.
+
+Fix $\varepsilon>0$. By the tightness of $C^*_R$ and $X_R$, we can place all these cut stations in a fixed enlarged spatial window except on an event of probability at most $\varepsilon/2$. On that compact set we use the spatial modulus with the new time cuts for a comparison of the remaining path with the pair defining $V'$. More precisely, the score of the remaining path is at most the optimum at its endpoints, and the difference of that optimum from $V'$ is bounded by the spatial modulus at the preceding distance. We bound the random multiplier in this modulus, as well as $X_R$ and $C^*_R$, by fixed constants, allowing an additional error probability of $\varepsilon/2$. We conclude that with probability at least $1-\varepsilon$, simultaneously for the pairs and $H$ in question, $(V-V')_+$ is at most
+\[
+C_{R,\varepsilon}\big((H/T)^\theta+((H/T)^\theta+N^{-2/3})^{\theta'}\big)
+\]
+for some $\theta'>0$. This bound tends to zero as $H/T\to0$ and $N\to\infty$.
+
+\emph{Interpolation and tightness.} We deduce that the fields $M_N$ are tight. Suppose that two grid pairs in $\mathcal{K}_R$ are sufficiently close. We shorten both to the intersection of their time intervals, which has length at least $1/(2R)$ in scaled time. We use the preceding comparison at most twice for each pair. For the second comparison we enlarge the compact set and require that the original time differences be small enough for that enlargement. Since the prescribed moves follow the characteristic up to rounding, the distance between the two starts in moving coordinates changes by at most $O(N^{-2/3})$, and similarly for the ends. Applying the spatial modulus at the common time cuts, we conclude that the fields on the grid are equicontinuous in probability.
+
+Each cell of the interpolation in \eqref{eq:1.2} meeting $\mathcal{K}_R$ has feasible corners for all sufficiently large $N$ and diameter $O(N^{-2/3})$ in the scaled coordinates. Since multilinear interpolation is a convex combination of the corner values, the same equicontinuity in probability holds for the interpolated fields. Replacing interpolation by evaluation at a nearest grid point also incurs an error tending to zero locally uniformly in probability.
+
+Together with the bounds on the grid values, this proves tightness by the criterion for continuous processes \cite[Theorem 23.4]{Kal21}. The parameter space is an open subset of $\mathbb{R}^4$, locally compact and separable. It admits a complete metric inducing its topology, for instance Euclidean distance plus the absolute difference of the reciprocal durations. On each compact set the resulting uniform structure agrees with the Euclidean one. For the finitely many initial $N$ omitted in an asymptotic modulus, we use continuity on each compact.
+
+\subsection{Translation, reversal, independence and composition}\label{sec:13.2}
+Fix a subsequence along which $M_N$ converges in law to $M$. Such subsequences exist by tightness \cite[Theorem 23.2]{Kal21}. For any finite list of points, evaluations at arguments converging to these points converge jointly in law by locally uniform convergence in distribution and continuity of the limit.
+
+\emph{Symmetries and independence in \ref{T1}.} We prove the two invariances and the independence in \ref{T1}. To translate both endpoints by time $u$ and space $z$, we take a lattice translation by $a_N$ layers, with $a_N$ nearest to $Nu$, and by a number of stations nearest to $va_N+\beta N^{2/3}z$. In scaled coordinates this translation tends to $(u,z)$. The translated grid scores have the original law since their centering depends only on displacements. Under reversal of space and time, reversing the order of the vertices gives another directed path. This interchanges the arrival and departure conventions, which differ by the endpoint weights. The difference has absolute value at most one, and the centered displacement is unchanged. After division by $\alpha N^{1/3}$ the error tends to zero. By joint convergence at the approximating points, we conclude that both symmetries hold in the limit.
+
+For finitely many evaluations in time intervals with disjoint interiors, we round all time cuts by the same nondecreasing rule. In each interval only layers strictly after its rounded left endpoint up to and including its rounded right endpoint occur in the arrival sums. The sets of layers are disjoint. Independence passes to the limit by convergence of the product laws. Since each continuous restriction is determined by countably many evaluations, this proves the independence in \ref{T1}.
+
+\emph{Attainment of the maximum in \ref{T1}.} We prove the composition identity in \ref{T1}, with the maximum attained. For any feasible pair in layers $\ell,k$ and any integer $\ell<u<k$, we have
+\[
+K^d_{\ell,k}(i,j)=\max_z\{K^d_{\ell,u}(i,z)+K^d_{u,k}(z,j)\},
+\]
+where $z$ ranges over the feasible intermediate stations. Here we used that the intermediate vertex is counted once and that the centering is additive. Dividing by $\alpha N^{1/3}$ gives the same identity for the grid values of $M_N$. For any maximizing choice of $z$, concatenating the optimizers on the right gives an optimizer for the original pair. The uniform lower bound on the compact and \eqref{eq:13.1} imply that for each integer $R\ge2$ the diameters of all optimizers of grid pairs in $\mathcal{K}_R$ are bounded by a tight variable.
+
+Let $C_{N,R}$ denote the largest absolute moving coordinate of a maximizing cut over these feasible pairs and all intermediate layers. We assign zero when the family is empty. These variables are measurable functions of the grid values and are tight, since the initial spatial positions lie in $[-R,R]$ and we have the diameter bound. We adjoin all the $C_{N,R}$ for $R=2,3,\dots$ to $M_N$. For any $\varepsilon>0$, we can choose compact sets for the field and for each coordinate $R$ with error probabilities $\varepsilon/2$ and $\varepsilon2^{-R}$, respectively. Their product is compact and the sum of these errors is at most $\varepsilon$, which proves joint tightness. By the subsequence and representation theorems \cite[Theorems 23.2 and 5.31]{Kal21}, along a further subsequence we may realize almost sure convergence in the product of the locally uniform field space and the countable product of real lines. Both spaces are separable and completely metrizable.
+
+We work on the event that the fields converge locally uniformly, that the bounds $C_{N,R}$ converge to finite limits for all $R$, and that all lattice composition identities and bounds hold. This event has probability one, since the lattice requirements are countable. For arbitrary $s<u<t$ and $x,y\in\mathbb{R}$, we approximate the times and the two outer positions by grid points with the outer pairs in a fixed $\mathcal{K}_R$. The maximizing middle positions are bounded by $C_{N,R}$. Along a subsequence they converge to some finite $z$. Both limiting durations $u-s$ and $t-u$ are positive. Passing to the limit in the grid identity on compact sets, we find that
+\[
+M(s,x;t,y)=M(s,x;u,z)+M(u,z;t,y).
+\]
+For any $z'\in\mathbb{R}$, we can approximate $z'$ by middle grid positions as well. Both resulting pairs are feasible eventually, since their durations have positive limits and $v\in(0,1)$. Testing this choice in the lattice maximum gives $M(s,x;t,y)\ge M(s,x;u,z')+M(u,z';t,y)$ in the limit. The argument is deterministic on the common event and proves simultaneous composition and attainment in \ref{T1}.
+
+\subsection{Parabolic tails and localized restrictions}\label{sec:13.3}
+We next prove \ref{T2} and \ref{T4}. For \ref{T2} the curvature of the shape gives a bound at a prescribed pair. We first show how to use composition to make this bound uniform on a rectangle, with constants independent of the distance between the two intervals.
+
+\begin{lemma}\label{thm:13.2}
+Let $M$ be a continuous field satisfying \ref{T1}. Suppose that for each prescribed pair $x,y$ the estimate in \ref{T2} holds at $(x,y)$ with constants independent of $h,x,y$. Then \ref{T2} holds on the whole unit rectangle.
+\end{lemma}
+
+\begin{proof}
+Fix $h>0$. We define
+\[
+M^h(s,x;t,y)\coloneqq h^{-1/3}M(hs,h^{2/3}x;ht,h^{2/3}y).
+\]
+By time translation and the assumed estimate at a prescribed pair, we have for each $s<t$, each $x,y\in\mathbb{R}$ and each $a\ge1$,
+\[
+\mathbb{P}\Big(\Big|M^h(s,x;t,y)+\frac{(y-x)^2}{t-s}\Big|>a(t-s)^{1/3}\Big)\le Ce^{-ca}.
+\]
+Indeed we use the estimate at duration $h(t-s)$ and positions $x/(t-s)^{2/3}$ and $y/(t-s)^{2/3}$ in the normalized kernel. For a real parameter $b$, we define the field
+\[
+\widetilde M(s,x;t,y)\coloneqq M^h(s,x+bs;t,y+bt)+2b(y-x)+b^2(t-s)
+\]
+and observe that the same bound holds for $\widetilde M$. In fact
+\[
+\widetilde M(s,x;t,y)+\frac{(y-x)^2}{t-s}=M^h(s,x+bs;t,y+bt)+\frac{(y+bt-x-bs)^2}{t-s}.
+\]
+Both changes of variables preserve the almost sure composition identity, since the middle coordinate undergoes a bijection and the added correction is additive. We use only this identity and the estimate at each prescribed pair for the transformed field.
+
+Let $b$ be the center of $J$ minus the center of $I$. At times zero and one the desired estimate for $k_h$ on $I\times J$ reduces by the last identity to the estimate for $\widetilde M$ on $I\times I$. We may take $I$ closed by continuity.
+
+\emph{A simultaneous lower bound.} We prove a lower bound on $\widetilde M(0,x;1,y)$ that holds simultaneously for all $x,y\in I$. For $j\ge0$, we define $\delta_j\coloneqq2^{-j-2}$ and use the dyadic grid of mesh $2^{-j}$ in $I$, including both endpoints, at times $\delta_j$ and $1-\delta_j$. For any point $x$ of level $j+1$, we define its parent to be the largest point of level $j$ which is at most $x$. At each end of the time interval we consider the connections between these points and their parents, always oriented forward in time. We also include the four connections between the two level-zero grids at times $1/4$ and $3/4$.
+
+For each $j$, there are at most $C2^j$ connections to parents of level $j$. Each has duration $\delta_{j+1}$, and its squared displacement divided by its duration is at most $2^{-2j}/\delta_{j+1}=8\cdot2^{-j}$. We apply the estimate at a prescribed pair with threshold $C_0(a+j)$. For $C_0$ sufficiently large, except on an event of probability at most $Ce^{-ca}$, all these connections have values at least
+\[
+-8\cdot2^{-j}-C_0(a+j)\delta_{j+1}^{1/3},
+\]
+and the four middle connections have values at least $-C_0a$. For this bound we summed the terms $C2^j\exp(-cC_0(a+j))$ over $j\ge0$, increasing $C_0$ to cover the four middle connections as well.
+
+Given any two points of level $m$, we follow their chains of parents to the level-zero grids and use the corresponding middle connection. By composition, the value between the given points at times $\delta_m$ and $1-\delta_m$ is bounded below by the sum along the chains and the middle connection. Using both chains, we have the lower bound
+\[
+-C_0a-2\sum_{j=0}^{m-1}\big(8\cdot2^{-j}+C_0(a+j)\delta_{j+1}^{1/3}\big)\ge-Ca,
+\]
+where we used that $\sum_j(1+j)2^{-j/3}<\infty$. Approximating arbitrary endpoints in $I$ by grid points and letting $m\to\infty$, we conclude by continuity that $\widetilde M(0,x;1,y)\ge-Ca$ for all $x,y\in I$. The same proof applies on the time intervals $[-1,0]$ and $[1,2]$, since the bound at a prescribed pair holds at every initial time.
+
+\emph{The upper bound by composition outside the interval.} We prove the matching upper bound on $I\times I$. Let $z$ be the center of $I$. Testing the positions $x,y$ at times zero and one in the composition between $(-1,z)$ and $(2,z)$ gives
+\[
+\widetilde M(0,x;1,y)\le\widetilde M(-1,z;2,z)-\widetilde M(-1,z;0,x)-\widetilde M(1,y;2,z).
+\]
+We use the upper bound at the prescribed pair of duration three and the simultaneous lower bounds on the other two terms. We obtain a simultaneous upper bound $Ca$ on $I\times I$ except with probability at most $Ce^{-ca}$. The correction $(x-y)^2$ is bounded by one on this square. Rescaling $a$ and enlarging the constants for bounded $a$ proves \ref{T2}.
+\end{proof}
+
+\emph{Changing the centering at a prescribed pair.}
+
+\begin{proof}[Proof of \ref{T2} for the subsequential limit]
+We prove the estimate in \ref{T2} at each prescribed pair and then apply Lemma~\ref{thm:13.2}. Fix $h>0$ and let $T\coloneqq\lfloor Nh\rfloor$. We consider $N$ large enough that $T\ge1$. At layers $0$ and $T$ we introduce the grid positions
+\[
+X\coloneqq\frac{i}{\beta T^{2/3}}\quad\text{and}\quad Y\coloneqq\frac{j-vT}{\beta T^{2/3}}
+\]
+and use the scores $K^d_{0,T}(i,j)/(\alpha T^{1/3})$ interpolated in the two spatial variables. This field converges in law to $k_h$ along the chosen subsequence. Indeed its value at $(X,Y)$ equals
+\[
+(T/N)^{-1/3}M_N\big(0,(T/N)^{2/3}X;T/N,(T/N)^{2/3}Y\big).
+\]
+The changes of variables converge uniformly on compact sets and the durations stay bounded away from zero.
+
+For fixed $x,y$, we take grid pairs converging to $(x,y)$. We define $w\coloneqq(j-i)/T$. Then $w=v+\beta T^{-1/3}(Y-X)$, which is interior for large $N$. Let $q\coloneqq f'(w)$. By continuity of $f'$ we have $q\to d$, and $v(q)=w$. We work on a fixed compact neighborhood of $d$ containing all sufficiently late $q$. We have $b(q)=f(w)-qw$ and $b(d)=f(v)-dv$. Subtracting the two centerings, we find that
+\[
+\frac{K^d_{0,T}(i,j)-K^q_{0,T}(i,j)}{\alpha T^{1/3}}=\frac{T^{2/3}}{\alpha}\big(f(w)-f(v)-d(w-v)\big)\longrightarrow-(y-x)^2
+\]
+by Proposition~\ref{thm:12.1}. For the limit we used $f(w)-f(v)-d(w-v)=-\lambda(w-v)^2/2+o((w-v)^2)$ and $\lambda\beta^2=2\alpha$.
+
+At slope $q$ we have $j-i-v(q)T=0$. By \eqref{eq:11.9} and $A^q_T\asymp T^{1/3}$, the normalized $K^q$ has exponential tails in absolute value with uniform constants. Its limit in law is $k_h(x,y)+(x-y)^2$ by the preceding calculation. The open-set inequality \cite[Theorem 5.25]{Kal21} applied to absolute values greater than $a$ proves the required bound at $(x,y)$. The same compact neighborhood of $d$ works for all fixed $h,x,y$, although the first admissible $N$ may depend on the pair and duration. We conclude by Lemma~\ref{thm:13.2} that \ref{T2} holds.
+\end{proof}
+
+\emph{Localization in strips.}
+
+\begin{proof}[Proof of \ref{T4}]
+We first bound the probability that a geodesic leaves a neighborhood of its chord. We continue to use layers $0$ and $T$ and positions $X,Y$ as in the proof of \ref{T2}. For a pair in a fixed bounded set, changing the centering to $q=f'(w)$ leaves its geodesic unchanged. The moving coordinate with velocity $w=v(q)$ centered at the starting station $i$ is the deviation in stations from the chord joining the endpoints. If the deviation at some layer exceeds $uT^{2/3}$ in absolute value, the diameter in units of $W_T(q)$ is at least $cu$ by Proposition~\ref{thm:12.1}.
+
+We apply \eqref{eq:7.3} at slope $q$ with spatial origin at the start, taking the threshold to be a sufficiently small positive multiple of $u$. Except on an event of probability at most $Ce^{-cu}$, every path of such diameter has centered score at most $-c_1uA^q_T$. By \eqref{eq:11.9}, the probability that the optimal score is this low is at most $Ce^{-c'u}$, increasing the constant for bounded $u$. We conclude that for $u\ge1$ the probability that a geodesic leaves the $uT^{2/3}$ neighborhood of its chord is at most $Ce^{-cu}$. As in the proof of \ref{T2}, the constants depend only on a fixed compact neighborhood of $d$ once $N$ is sufficiently large for the set of positions.
+
+We now construct the coupling. Fix $r\ge1$ and a finite set $S\subset\mathbb{R}$. For each $y\in S$, we form an array of independent weights of the original law which agrees with the original array on the strip
+\[
+\Big|\frac{i-v\ell}{\beta T^{2/3}}-y\Big|\le r
+\]
+and uses a fresh independent array elsewhere. The fresh arrays are independent for different $y$ and independent of the original array. From this array we compute the restriction with terminal position $y$ and starting position $y+z$ with $|z|\le r/2$, by interpolation in the two spatial indices. Each such restriction has the original marginal law. Groups whose unions of strips are disjoint use disjoint sets of the original weights, and their fresh arrays are independent as well.
+
+For a fixed $y$, we consider all the grid neighbors needed to interpolate the starts and the end. We use two geodesics in each of the original and resampled arrays, one from the leftmost start to the leftmost end and the other from the rightmost start to the rightmost end. The pairs are feasible for large $N$. Their chords lie within $r/2+o(1)$ of $y$ in the scaled moving coordinate of the strip. For sufficiently large $N$, leaving the strip then requires an absolute deviation of at least $\beta rT^{2/3}/3$ in stations. Let $E_N(y)$ denote the event that all four paths remain in the strip. Taking $u=\beta r/3$ in the preceding estimate and adjusting the constant for bounded $r$, we have $\limsup_{N\to\infty}\mathbb{P}(E_N(y)^c)\le Ce^{-cr}$.
+
+In each array the geodesics with ordered starts and ordered ends respect this order at all intermediate layers. Indeed the station difference changes by at most one at each step. A strict reversal would require two meetings, possibly at the endpoints. This would give distinct optimizers between the two meetings, which is excluded almost surely by atomlessness of the weights and countability of the pairs. On $E_N(y)$, the extreme geodesics in each array confine every geodesic needed for interpolation to the strip. Both arrays then have the same optimal values on all the grid pairs in question, by testing each optimizer in the other array. Interpolation gives equality of the restrictions on the whole interval.
+
+We pass to a further joint subsequential limit of the normalized field and the finite list of restricted copies. The marginal tightness just proved for the fields, and restriction to compact intervals for the copies, imply joint tightness. Each copy has the required limiting law by the change of coordinates in the proof of \ref{T2}. For every collection of groups as in \ref{T4}, the marginal product law passes to the limit. Equality of a copy and the original restriction on the compact interval is a closed condition in the topology of locally uniform convergence. By the closed-set inequality \cite[Theorem 5.25]{Kal21}, the probability of equality is at least $1-Ce^{-cr}$ for each $y$, with no factor depending on the cardinality of $S$. This proves \ref{T4}.
+\end{proof}
+
+\subsection{Brownian equilibrium and the mean height}\label{sec:13.4}
+
+\begin{proof}[Proof of \ref{T3}]
+We first deduce convergence in law of the stationary profiles from the comparison of expected maxima in Proposition~\ref{thm:11.2}. We need this convergence also when the slopes of the profiles depend on the size of the system.
+
+\emph{Convergence of the initial profiles.} Let $e_n\to d$ be deterministic. We define $X_n$ by linear interpolation of the values $Z^{e_n}_i/\sqrt{n}$ at the points $x=i/n$. We claim that
+\[
+X_n\Longrightarrow\sqrt{D(d)}\,W\qquad\text{in }C_{\mathrm{loc}}(\mathbb{R}),
+\]
+where $W$ is standard two-sided Brownian motion. For $x,y$ on the grid, we have by stationarity and \eqref{eq:4.3} that
+\[
+\|X_n(x)-X_n(y)\|_4\le C(n|x-y|)^{1/2}/\sqrt{n}=C|x-y|^{1/2}.
+\]
+If $x,y$ are in the same mesh interval, we use linear interpolation to bound the left side by $C\sqrt{n}|x-y|\le C|x-y|^{1/2}$. For arbitrary positions, we split the difference at the first and last grid points between them, when present, and use the triangle inequality. Then $\mathbb{E}|X_n(x)-X_n(y)|^4\le C|x-y|^2$ for all $x,y$. Since $X_n(0)=0$, we have tightness by \cite[Theorem 23.7]{Kal21}.
+
+Fix distinct nonzero positions $x_1,\dots,x_l$, and let $i_j$ be a nearest integer to $nx_j$. We write $X_{n,j}\coloneqq X_n(i_j/n)$. For real numbers $a_1,\dots,a_l$, we define the convex function
+\[
+g_n(u)\coloneqq\mathbb{E}\max\Big(u,\max_{1\le j\le l}(X_{n,j}-a_j)\Big).
+\]
+The additional term $u$ in this maximum represents the value at the origin with a prescribed offset. It allows us to recover the joint distribution function of the other values by taking a derivative.
+
+We apply \eqref{eq:11.4} at slope $e_n$ on an interval of integer radius $\lceil Cn\rceil$ containing the tested sites. These sites and zero are distinct for sufficiently large $n$. We assign the offset $\sqrt{n}\,u$ at zero and $-\sqrt{n}\,a_j$ at site $i_j$. For each fixed $n$, we may send all the other offsets to $-\infty$ in both maxima. Indeed the window is finite, the original maximum with unused offsets zero is integrable, and the term at zero bounds the maximum below. The comparison is uniform in the offsets. After division by $\sqrt{n}$, it implies that
+\[
+\Big|g_n(u)-\mathbb{E}\max\Big(u,\max_{1\le j\le l}\big(\sqrt{D(e_n)}\,W(i_j/n)-a_j\big)\Big)\Big|\le C'n^{-\gamma'}.
+\]
+Here we used Brownian scaling and the bound $(\lceil Cn\rceil)^{1/2-\gamma'}/\sqrt{n}\le C'n^{-\gamma'}$. For this finite list, we write $X_j\coloneqq\sqrt{D(d)}\,W(x_j)$ for the limiting Gaussian coordinates. On a common Brownian space, the vector in the comparison converges in $L^1$ to $(X_j)_{j=1}^l$, since $D(e_n)\to D(d)$ and $\mathbb{E}|W(i_j/n)-W(x_j)|^2=|i_j/n-x_j|$. We define $g$ as in $g_n$, with $X_j$ in place of $X_{n,j}$. Then $g_n(u)\to g(u)$ for every $u$.
+
+Since the right difference quotients of the random maximum in $g_n$ are bounded by one, we have
+\[
+g'_{n,+}(u)=\mathbb{P}(X_{n,j}\le u+a_j\text{ for every }j).
+\]
+The random variable $\max_j(X_j-a_j)$ has no atoms. In fact each $X_j$ is a nondegenerate Gaussian, and an atom of the maximum would require an atom of one of the finitely many coordinates. Differentiating the limiting expression, we find that $g'(u)=\mathbb{P}(X_j\le u+a_j\text{ for every }j)$ for all $u$. For every $b>0$, convexity implies that
+\[
+\frac{g_n(u)-g_n(u-b)}{b}\le g'_{n,+}(u)\le\frac{g_n(u+b)-g_n(u)}{b}.
+\]
+Taking $n\to\infty$ and then $b\downarrow0$ proves convergence of the right derivatives to $g'(u)$. At $u=0$ this is convergence of the joint distribution functions at every choice of thresholds $a_j$. The value at the origin is deterministic, and replacing $i_j/n$ by $x_j$ incurs an error tending to zero in fourth norm by the increment bound. Combining tightness and finite-dimensional convergence \cite[Corollary 23.5]{Kal21}, we conclude that $X_n$ converges as claimed.
+
+\emph{The slope corresponding to a Brownian drift.} We choose the slope of the stationary profile so that its rescaling converges to $B_m$. Fix $h>0$ and $m\in\mathbb{R}$. In the rest of the proof we use the parameters
+\[
+T\coloneqq\lfloor Nh\rfloor\quad\text{and}\quad e\coloneqq d+\frac{\alpha m}{\beta N^{1/3}}\quad\text{and}\quad n\coloneqq\lfloor\beta N^{2/3}\rfloor.
+\]
+We define the rescaled input $F_N$ by linear interpolation, where for $x=i/(\beta N^{2/3})$ we set
+\[
+F_N(x)\coloneqq\frac{Z^e_i+(e-d)i}{\alpha N^{1/3}}.
+\]
+With this choice of $e$, the deterministic term in $F_N(x)$ is exactly $mx$. The coefficient of $Z^e_i/\sqrt{n}$ tends to $\sqrt{\beta}/\alpha$, and the argument $i/n$ of the interpolated profile differs from $x$ by a multiplicative factor tending to one. The proof for $X_n$ applies along any sequence of integer sizes tending to infinity and slopes tending to $d$, even when a size is repeated. Using $\beta D(d)/\alpha^2=2$, we conclude that $F_N$ converges locally uniformly in law to $B_m$. Further, since the initial profile pinned at zero is independent of the weights in the slab, we have joint convergence of $F_N$ and the scaled $K^d_{0,T}$ in units $\beta N^{2/3}$ and $\alpha N^{1/3}$ along the chosen subsequence to independent $B_m$ and $K_h$. Here the time cuts in $M_N$ are $0$ and $T/N$, and $T/N\to h$.
+
+\emph{Localization for the discrete and continuum maxima.} We show that the maximizing inputs are tight in the discrete setting and lie in a compact set in the limit. For any terminal station $j\in\mathbb{Z}$, we define
+\[
+O_N(j)\coloneqq\frac{1}{\alpha N^{1/3}}\max_{j-T\le i\le j}\{Z^e_i+(e-d)i+K^d_{0,T}(i,j)\}.
+\]
+Fix a finite list of output positions. For each position $y$ in the list, let $j_N(y)$ be a station nearest to $vT+\beta N^{2/3}y$. The identity
+\[
+(e-d)i+K^d_{0,T}(i,j)=K^e_{0,T}(i,j)+(e-d)j+T[b(e)-b(d)]
+\]
+implies that the maximizing stations for $O_N(j)$ and for the maximum of $Z^e_i+K^e_{0,T}(i,j)$ are the same. By Proposition~\ref{thm:12.1} we have $T|v(e)-v|\le CT|e-d|=O_{h,m}(N^{2/3})$ and $W_T(e)\asymp T^{2/3}$. Then $|j_N(y)-v(e)T|\le C_{h,m,y}N^{2/3}$. Applying \eqref{eq:11.10} at slope $e$ to each output, we find that the maximizing initial stations divided by $\beta N^{2/3}$ are jointly tight for this finite list.
+
+For the limiting kernel, \ref{T2} implies that almost surely
+\[
+\Big|K_h(x,y)+\frac{(x-y)^2}{h}\Big|\le C_h\log(2+|x|+|y|)\qquad\text{for }x,y\in\mathbb{R},
+\]
+with a finite random $C_h$. To see this, we apply \ref{T2} to the rectangles $[i,i+1]\times[j,j+1]$ for the normalized kernel $k_h$, with threshold $C\log(2+|i|+|j|)$. For sufficiently large $C$, the error probabilities are bounded by $C'(2+|i|+|j|)^{-4}$, which is summable over $(i,j)\in\mathbb{Z}^2$. We absorb the finitely many exceptional rectangles by continuity and use $K_h(x,y)=h^{1/3}k_h(h^{-2/3}x,h^{-2/3}y)$.
+
+We also have $B(x)=o(|x|)$ almost surely at both infinities. For example, by \cite[Theorem 9.17]{Kal21} on rational times and continuity, for any fixed $\varepsilon>0$ we have
+\[
+\mathbb{P}\Big(\max_{0\le x\le2^{a+1}}|B(x)|>\varepsilon2^a\Big)\le\frac{4\mathbb{E}B(2^{a+1})^2}{\varepsilon^22^{2a}}\le C\varepsilon^{-2}2^{-a},
+\]
+which is summable over $a\ge0$. Applying this argument to both sides and to a sequence of $\varepsilon$ decreasing to zero proves the claim.
+
+Combining the estimates for $B$ and $K_h$, we find that $B_m(x)+K_h(x,y)$ tends to $-\infty$ as $|x|\to\infty$, uniformly for $y$ in any compact interval. By testing $x=0$, we have a common finite lower bound on the supremum for these $y$. Then there exists a random compact interval of inputs on which all these suprema are attained. We conclude that $P_hB_m$ is finite and continuous. For measurability, we use the fact that the suprema may be taken over rational inputs.
+
+\emph{Convergence of the output and preservation of increments.} We show that the outputs converge in law to $P_hB_m$ and deduce the law identity in \ref{T3}. Fix a deterministic compact interval of starts with positive length. For large $N$, every grid point in this interval can reach each of the prescribed output stations, since all the corresponding velocities tend uniformly to $v\in(0,1)$. We first take the vector of maxima in $O_N(j_N(y))$ over the grid in this interval. It converges in law to the vector of corresponding restricted continuum maxima. Indeed, by \cite[Theorem 5.31]{Kal21} we may realize the input and kernel convergence locally uniformly almost surely. The mesh tends to zero and the scaled output positions tend to the prescribed $y$. Uniform convergence on compacts and uniform continuity of the limits there prove convergence of these restricted maxima.
+
+As the interval increases to $\mathbb{R}$, the discrete restrictions leave the maxima unchanged with probability tending to one uniformly for large $N$, by tightness of the maximizing starts. The continuum restrictions agree with the unrestricted maxima eventually almost surely by the localization just proved. Using approximation \cite[Theorem 5.29]{Kal21}, we conclude that $(O_N(j_N(y)))_y$ converges in law to $(P_hB_m(y))_y$ for the finite list.
+
+By the stationary recursion, we have the exact representation
+\[
+O_N(j)=\frac{H^e_j(T)-H^e_0(0)-dj-b(d)T}{\alpha N^{1/3}}.
+\]
+Indeed the expression being maximized in the numerator of the definition of $O_N(j)$ equals $H^e_i(0)-H^e_0(0)+L_{0,T}(i,j)-dj-b(d)T$. We include $y=0$ in the finite list and subtract $O_N(j_N(0))$ from each entry. By space-time stationarity of profile differences, the resulting vector has the law of $F_N$ at the positions $(j_N(y)-j_N(0))/(\beta N^{2/3})$. Here we used that the deterministic tilt in these differences is the same as in $F_N$. Since these positions tend to $y$, we conclude from convergence of $F_N$ that $P_hB_m-P_hB_m(0)$ has the finite-dimensional distributions of $B_m$. Both profiles are continuous, which proves the law identity in \ref{T3}.
+
+\emph{The mean at the origin.} We prove that $\mathbb{E}P_hB_m(0)=hm^2/4$. At $j=j_N(0)$, using \eqref{eq:12.1}, we have
+\[
+\mathbb{E}O_N(j)=\frac{(e-d)j+T[b(e)-b(d)]}{\alpha N^{1/3}}\longrightarrow\frac{h\alpha m^2}{2\beta^2\lambda}=\frac{hm^2}{4}.
+\]
+For the limit, we used $b'(d)=-v$ and $b''(d)=1/\lambda$ to write
+\[
+b(e)-b(d)=-v\,(e-d)+\frac{(e-d)^2}{2\lambda}+o((e-d)^2).
+\]
+The linear term combines with $(e-d)j$ to give $(e-d)(j-vT)$, with $|j-vT|\le1/2$. For the quadratic term we used $e-d=\alpha m/(\beta N^{1/3})$ together with $T/N\to h$ and $\lambda\beta^2=2\alpha$.
+
+To pass this expectation to the limit, we bound the second moment of $O_N(j)-\mathbb{E}O_N(j)$. By the identity for the two centerings, this variable equals
+\[
+\frac{1}{\alpha N^{1/3}}\max_{j-T\le i\le j}\{Z^e_i+K^e_{0,T}(i,j)\}.
+\]
+Testing $i=0$ bounds the second norm of the negative part uniformly by \eqref{eq:11.9}, since $|j-v(e)T|\le C_{h,m}T^{2/3}$ and $W_T(e)\asymp T^{2/3}$. For the positive part we first bound the kernel at the maximizing station by its supremum over all feasible inputs. The positive part of this supremum divided by $\alpha N^{1/3}$ has bounded second norm by \eqref{eq:7.3} with the fixed terminal at the center of the window, since $A^e_T\asymp T^{1/3}$.
+
+Let $I$ denote the maximizing initial station in the last display. For the input term we define
+\[
+U_a\coloneqq\frac{1}{\alpha N^{1/3}}\max_{|i|\le2^aT^{2/3}}|Z^e_i|\qquad\text{for }a=0,1,\dots.
+\]
+By \eqref{eq:4.3} we have $\|U_a\|_4\le C_h2^{a/2}$. Since $|j-v(e)T|\le C_{h,m}T^{2/3}$, for all sufficiently large $a$ we have $\mathbb{P}(|I|>2^aT^{2/3})\le C\exp(-c2^{a/2})$ by \eqref{eq:11.10}. Splitting into the central interval and the successive dyadic ranges and using Cauchy--Schwarz, we obtain
+\[
+\mathbb{E}\Big(\frac{Z^e_I}{\alpha N^{1/3}}\Big)^2\le\mathbb{E}U_0^2+\sum_{a\ge0}\|U_{a+1}\|_4^2\,\mathbb{P}(|I|>2^aT^{2/3})^{1/2}\le C_{h,m}.
+\]
+This proves uniform integrability of the outputs at the origin. Truncating at increasing constants in the convergence in distribution already proved gives $\mathbb{E}P_hB_m(0)=hm^2/4$.
+
+Finally, by reversal and time translation in \ref{T1}, the transposed kernel $(K_h(y,x))_{x,y}$ has the law of $(K_h(-x,-y))_{x,y}$. Since $B(-\cdot)$ has the law of $B$, we may change the maximizing input from $x$ to $-x$ and apply the profile identity at $m=0$. Reflecting the output, we conclude that the transposed kernel also preserves Brownian increments. This proves \ref{T3} and completes the proof of Theorem~\ref{thm:13.1}.
+\end{proof}

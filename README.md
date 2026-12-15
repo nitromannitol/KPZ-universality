@@ -8,11 +8,13 @@ The complete record of how these results were found is public in **[KPZ-universa
 
 ## The papers
 
-| Paper | Pages |
-|---|---|
-| [Strong KPZ universality for the last-passage percolation](lpp/paper.pdf) | 173 |
-| [Strong KPZ universality for the planar first-passage percolation](fpp/paper.pdf) | 247 |
-| [Convergence from Burgers equation to the directed landscape](burgers/paper.pdf) | 285 |
+| Paper | Pages | Source |
+|---|---|---|
+| [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 200 | [LaTeX](lpp/paper.tex) |
+| [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 247 | [LaTeX](fpp/paper.tex) |
+| [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 330 | [LaTeX](burgers/paper.tex) |
+
+Each folder holds the LaTeX source, which compiles with `latexmk -pdf paper.tex`. These versions replaced the PDFs first posted here on 13 December, which had no LaTeX source. AI agents rebuilt each paper in LaTeX from its PDF, keeping every statement, formula, proof step and number and rewriting the prose to be plainer. Then other AI agents compared every statement, display and proof step with the original. The first versions, the comparisons and the lists of suspected errors the agents found are in the history repository, in [work/latex-rewrite](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/latex-rewrite).
 
 ## Main results
 

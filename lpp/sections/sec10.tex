@@ -1,0 +1,448 @@
+\section{Overlap of the conditional laws}\label{sec:10}
+
+We continue to use the reports and the two densities in Section~\ref{sec:9}. In this section we make a comparison of two ordinary refinements given possibly different reports. For each report, we consider the conditional law of the \emph{pair} of densities after a fixed number of refinements. We have to compute the displaced density even though we sample the refinement according to the ordinary law.
+
+For a fixed level $i$, we abbreviate $T_i,W_i,A_i,h_i,D_i$ by $T,W,A,h,D$, respectively. We have $h=T/8$. We denote a report by $\mathfrak{h}$ and use the local coordinates $s,X$ of \eqref{eq:9.4}. Throughout the section we define the score $e(\pi)$ of a path $\pi$ to be its arrival weight sum minus the plane increment, divided by $A$. For the option with source $O$, we use the transitions in \eqref{eq:4.5} on its layer, with the two ranks as the arrival weights at the two distinguished sites. With this convention, scores add at a cut. The station changes by at most one in absolute value at each transition, also for the modified step. We write $\operatorname{diam} X(\pi)$ for the diameter of the range of $X$ on $\pi$.
+
+\begin{lemma}\label{thm:10.1}
+For every sufficiently small $\varepsilon>0$, we may choose the cells and boxes of Section~\ref{sec:9} so that the following holds. There exist measurable tests on individual reports with the following properties. Flagged reports fail the tests.
+\begin{enumerate}[label=(\roman*),ref=\thetheorem(\roman*)]
+\item\label{thm:10.1i} On each band the number of failures is at most an $\varepsilon$ fraction of the levels, except on a set of negligible ordinary probability and negligible $\nu$-mass. Every passing report satisfies $a(\mathfrak{h})\ge c\delta_i$.
+\item\label{thm:10.1ii} On the principal band, except with ordinary probability at most $Cn^{-\eta_1}$ for some $\eta_1>0$, at most an $\varepsilon$ fraction of levels are flagged or have $a(\mathfrak{h})>C_a\delta_i$.
+\item\label{thm:10.1iii} There exists a fixed positive integer $l_0$ with the following property. Let two passing reports be given at the same principal level $i\le J-l_0$, each with $a(\mathfrak{h})\le C_a\delta_i$, possibly for different terminal separations in $[n,n^2]$. The two ordinary conditional distributions of the pair of densities $(a,b)$ at level $i+l_0$ dominate a common measure of mass at least $c>0$.
+\end{enumerate}
+The conditional assertions hold up to null sets. All principal constants, including $l_0$ and $\eta_1$, can be chosen independently of $\zeta$.
+\end{lemma}
+
+\begin{proof}
+All estimates below hold for sufficiently large $n$ after we fix the constants. For a fixed band, we use the following convention for a requirement to hold on \emph{most levels}. For any fixed $\xi>0$, we can choose the constants such that, except on a negligible set, at most a fraction $\xi$ of the levels fail the requirement. We specify the measure when we only use the ordinary assertion. For a fixed finite collection of requirements we may allocate a smaller loss fraction to each one. We recall that each band has at least a fixed positive multiple of $N$ levels. We choose the constants for the fine band separately, after fixing the principal constants.
+
+\subsection{Tests on the original array and under interior resampling}\label{sec:10.1}
+The report reveals the exterior of a box which depends on the location of the meeting or source. We use estimates both for the original array and when we resample the interior independently given that exterior. To handle the selection of the box, we first fix a deterministic candidate vertex at time $u$ and consider its cells at the retained levels. We obtain an arbitrarily large power of $n^{-1}$ in the exceptional probability. Since there are at most polynomially many vertices in the retained cells, we can then sum over the vertices and over the possible sources as in Section~\ref{sec:9}. This proves the statements at the selected locations in both measures.
+
+\emph{Events separated from the central layers.} We first consider a test that, at each level, only uses layers at distances between $c_1T$ and $C_1T$ from every time in the cell. Here $0<c_1<C_1<\infty$ are fixed. We show that such a test holds on most levels if its failure probability under the product law is small. Let $\delta$ be an upper bound on the failure probability under the product law. By the geometric decrease of $T_i$, the layer sets are disjoint within each residue class of the levels modulo a sufficiently large fixed integer $m_0$. If there are $M$ levels and at least $\xi M$ failures, some residue class has at least $\xi M/m_0$ failures. By independence within a class, summing over the subsets of levels gives the upper bound $m_02^M\delta^{\xi M/m_0}$ on this probability. Since $M\ge cN$, taking $\delta$ sufficiently small gives any required inverse polynomial estimate.
+
+We may also use this argument for a test on the exterior. For example, given the exterior, we may require that the failure probability under fresh sampling in the box be at most $\eta_*>0$. By Markov's inequality, the set of exteriors failing this test has probability at most $\delta/\eta_*$. The test uses only the exterior on the same layers. Here and below the product sampling precedes the imposition of the cell and bin conditions in the report.
+
+\emph{Regularity in the central layers.} We next prove an estimate for which the layer sets of the tests need not be disjoint at any two levels. Fix $0<\rho_*,\gamma_*\le1$ and $B_*\ge1$. For each cell, let $\mathcal{K}(C)$ be the event that on all subintervals of $[-8T,8T]$ in local time, for the ordinary option and every option with one source in the cell, we have
+\begin{equation}\label{eq:10.1}
+\begin{aligned}
+&e(\pi)\le C-b_0\operatorname{diam} X(\pi)+\gamma_*|X_{\mathrm{start}}| &&\text{for every path},\\
+\max_{\pi\colon(i,s)\to(j,t)}\ &e(\pi)\ge -C &&\text{if } t-s\ge\rho_*T \text{ and } |X_{\mathrm{ends}}|\le B_*.
+\end{aligned}
+\end{equation}
+Here $|X_{\mathrm{ends}}|$ denotes the larger of the absolute values of the two endpoint coordinates, and $0<b_0\le1$ is a uniform constant specified below. We use the same notation for the test restricted to a time interval, or in the coordinates obtained by replacing $X$ throughout by $X-a$ for a deterministic line $X=a$, when we specify these changes. All estimates are independent of the chosen line and of the box radius. A test restricted to an interval depends only on its counted layers, by which we mean the layers strictly after its start up to and including its end.
+
+We claim that for every $\eta_*>0$ and $C$ sufficiently large, on most levels $\mathcal{K}(C)$ holds for the original array and has probability at least $1-\eta_*$ under fresh sampling inside $B_c$ given the exterior. We begin with the estimates for one deterministic cell.
+
+\emph{Uniformity over the possible modifications.} We first extend \eqref{eq:7.1} to all options with the same stretched exponential multiplier. Since $16T$ is comparable to $T$ it inherits the record bounds. For a path of length $m$ containing the modified step we split the score into the part before the step, the step itself and the part after it. The step has absolute score at most $C/A$ and diameter at most $2/W$. Both bounds are $O(T^{-2\theta})$ by \eqref{eq:6.20} with smaller height one, after decreasing the exponent $\theta$ in \eqref{eq:7.1}.
+
+For the two ordinary pieces we use \eqref{eq:7.1}, weakening the length factors to those at length $m$. If the first piece has diameter $d_1$, we can bound the second starting logarithm by the first plus $C(1+\sqrt{d_1})$, since the starting positions differ by at most $d_1+2/W$. Writing $Z$ for the multiplier, we bound the term from the square root by
+\[
+\tfrac{c}{2}(T/m)^\theta d_1+CZ^2(m/T)^{3\theta}
+\]
+using the quadratic inequality. The negative coefficient of $d_1$ absorbs the first term. Since $m\ge1$, both single-step errors, including the diameter times $(T/m)^\theta$, are at most $C(m/T)^\theta$. Adding the estimates and using that the sum of the three diameters bounds the full diameter, we obtain, after changing $Z$ and the constants,
+\[
+e(\pi)\le Z(m/T)^\theta\log(2+|X_{\mathrm{start}}|)-c(T/m)^\theta\operatorname{diam} X(\pi)
+\]
+for all positive lengths $m\le16T$. The new multiplier still has a stretched exponential tail. We may use the same argument in translated coordinates. Since $(T/m)^\theta\ge16^{-\theta}$, we may fix $b_0>0$ so that the coefficient of the diameter is at most $-2b_0$.
+
+For the second bound in \eqref{eq:10.1}, we first consider all ordinary geodesics with endpoints as indicated there. By Proposition~\ref{thm:7.1}, with probability as close to one as desired, these paths have a common lower bound on their scores. We may also require that they stay in a fixed larger window. If a modified step intervenes, we keep the shorter of the two ordinary portions on either side of it. On the modified step, we use a stay, which is allowed at every station in \eqref{eq:4.5}. For a lower bound on the score of the portion we keep, we subtract the upper bounds on the discarded portion and step from the full lower bound. For the other portion, the endpoints now belong to an enlarged fixed window, and its length is at least $\rho_*T/3$ for large $T$. Using \eqref{eq:7.2} to connect these endpoints, we obtain the desired lower bound for the modified path. By Proposition~\ref{thm:7.1}, all estimates used here are simultaneous on the specified intervals and windows.
+
+\emph{Short intervals with one prescribed endpoint.} We also need an estimate for intervals so short that two prescribed endpoints need not communicate. We claim that there exist $\theta_1,\theta_2>0$ such that for every sufficiently large integer $j$, except with probability $C\exp(-c2^{\theta_2j})$, we have the following property in every option. For any interval of length at most $2^{-j}T$, we may prescribe a site at either end satisfying $|X|\le B_*+1$. Then there exists a path through this site such that
+\[
+e\ge-2^{-\theta_1j} \quad\text{and}\quad \operatorname{diam} X\le2^{-\theta_1j}.
+\]
+
+For ordinary paths traced backwards, we allow the larger starting window $|X|\le B_*+3$. We use \eqref{eq:7.1} and the stationary estimate \eqref{eq:7.5} on $|X|\le B_*+6$ at scale $16T$ with multipliers at most $2^{\xi j}$ for $\xi>0$ small. The record and scale comparisons allow us to use a common $0<\theta<1$. We follow a stationary path until it first moves by more than one in the moving coordinate from its prescribed position, including the step across this threshold. Up to this time we have the lower bound $-C2^{\xi j}$ on its score, since the score is a centered stationary increment and the endpoints lie in $|X|\le B_*+6$. By \eqref{eq:7.1} the same score is bounded above by $C2^{\xi j}-c2^{\theta j}\operatorname{diam} X$. Comparing the bounds, we find that $\operatorname{diam} X\le C2^{-(\theta-\xi)j}$, which excludes the exit for large $j$. Inserting this bound and the duration bound $2^{-j}T$ into \eqref{eq:7.5}, we obtain the improved score lower bound $-C2^{(\xi-\theta(\theta-\xi))j}$. We take $\xi$ sufficiently small that this exponent is negative. By the stretched exponential bounds on the multipliers the exceptional probability has the claimed double exponential decay.
+
+Reversing space and time gives the assertion for a prescribed starting point at the cost of at most $1/A$ in the score due to the endpoint convention. If the path contains the modified step, we use the ordinary constructions successively from the prescribed end on either side of the step, inserting a stay on it. The restart positions lie in $|X|\le B_*+3$. For a positive length we have $T\ge2^j$, so by decreasing $\theta_1$ we absorb the rounding and single-step errors. Zero lengths satisfy the estimates directly. These are existence tests on the indicated intervals, even though we used stationary extensions to estimate the failure probabilities.
+
+\emph{Subdivision around the specified vertex.} We now return to the deterministic vertex at time $u$. We derive \eqref{eq:10.1} from requirements on dyadic pieces of the testing interval around $u$, each with small failure probability. We group the layers into intervals
+\[
+[u+2^m,u+2^{m+1}] \quad\text{and}\quad [u-2^{m+1},u-2^m] \qquad\text{for } m\ge0
+\]
+and include $[u-1,u+1]$ in the group $m=0$. At a shared endpoint we count the weight in the interval ending there. For each cell we intersect these intervals with its testing interval. For a group $m$ contributing positive length at this level we write $j=\log_2T-m$, which is at least $-4$. Let $j_0$ be a sufficiently large fixed integer and $Z_0$ a large constant to be chosen after $j_0$.
+
+On each resulting piece we require the preceding short interval estimate on all its subintervals of length at most $2^{-q}T$, where $q=\max(j_0,j-2)$. If $j\le j_0+2$, we also require the lower bound $-Z_0$ for connections with two prescribed endpoints in $|X|\le B_*+1$ at times separated by at least $2^{-j_0}T$. On all subpaths of the piece we require
+\[
+e\le z_j\log(2+|X_{\mathrm{start}}|)-2b_0\operatorname{diam} X \quad\text{with}\quad z_j\coloneqq
+\begin{cases}
+Z_0 & j\le j_0+2,\\
+C2^{-\theta'j} & j>j_0+2.
+\end{cases}
+\]
+When $j>j_0+2$, every length on the piece is at most $2^{1-j}T$. The multiplier estimate with the factor $(m'/T)^\theta$ for a subpath of length $m'$, together with the short interval estimate, implies that the total failure probability for the piece is at most $C\exp(-c2^{\theta'j})$ for some small $\theta'>0$. For $j\le j_0+2$ the short interval estimate has error at most $C\exp(-c2^{\theta_2j_0})$. By our estimates for the deterministic cell we can make all remaining errors arbitrarily small by taking $Z_0$ sufficiently large after $j_0$, and then $n$ sufficiently large.
+
+We verify that the requirements imply \eqref{eq:10.1}. Each signed $j$ occurs on at most three pieces and $\sum_{j\ge-4}z_j<\infty$. If $d_1'$ denotes the sum of the diameters of the pieces of a path, each starting logarithm is at most $\log(2+|X_{\mathrm{start}}|)+\log(2+d_1')$ in terms of the full starting position. We can bound the sum of the positive terms by a constant plus $\gamma_*|X_{\mathrm{start}}|+b_0d_1'$. Subtracting $2b_0d_1'$ and using $d_1'\ge\operatorname{diam} X(\pi)$ gives the first bound.
+
+For the second bound we subdivide an interval of length at least $\rho_*T$ by the same cuts. We call a piece \emph{long} if its length is at least $2^{-j_0}T$. By summing the lengths for $j>j_0+2$ and counting the other indices, we find that the total length of the short pieces is at most $C(1+j_0)2^{-j_0}T$. For large $j_0$ there exists at least one long piece. We reserve one such piece and construct paths towards it from the two prescribed endpoints. On every other long piece we use the lower bound with both ends prescribed, choosing the station on the opposite cut nearest to the current moving position. On a short piece we use the estimate with just one endpoint prescribed. The total drift from either prescribed position before reaching the reserved piece is at most
+\[
+C(1+j_0)(W^{-1}+2^{-\theta_1j_0})+C\sum_{j>j_0+2}2^{-\theta_1(j-2)}<1
+\]
+for large $j_0$ and then large $n$. This verifies that the endpoints needed in these applications lie in $|X|\le B_*+1$. On the reserved piece we can now join the two resulting sites. The total score loss is bounded by the same geometric sum plus $C(1+j_0)(1+Z_0)$. This proves the desired lower bound. We use the same specified option throughout, with the modification on the unique piece counting its layer when applicable.
+
+\emph{Counting failures for the original and resampled arrays.} We now prove the claim for $\mathcal{K}(C)$ by counting the levels at which some requirement fails. For each pair $(i,m)$ of a level and a group, we require both the actual tests on its pieces and the bound $c\eta_*(1+|j|)^{-2}$ on the conditional probability of failure of those tests under fresh sampling in the box. Here we take $c$ small enough that the bounds sum to at most $\eta_*$ over $m$ at each fixed $i$. By Markov's inequality the resulting failure bound for a pair is at most the preceding one times $1+C(1+|j|)^2/\eta_*$. For each $m$, let $B_m$ denote the largest $1+|j|$ among the failed pairs with this $m$, with $B_m=0$ when no pair fails.
+
+For any fixed $b>0$ we can make $\sup_m\mathbb{E}e^{bB_m}$ arbitrarily close to one. For fixed $m$ there is at most one level for each signed $j$. We may bound the excess over one by summing the individual failure bounds times $e^{b(1+|j|)}$. As $j_0$ increases, this sum over $j>j_0+2$ tends to zero by double exponential decay. The short interval errors on the $O(1+j_0)$ other indices also tend to zero with this weighting. We then take $Z_0$ and $n$ large enough to bound the remaining finite sum.
+
+The conditional probabilities used for a given $m$ depend only on the exterior weights belonging to this group of layers. By disjointness of the counted layers, the $B_m$ are independent for the fixed vertex. At most $2B_m$ levels fail due to this group, since a failure requires $1+|j|\le B_m$. We have $O(\log n)$ groups. Applying the exponential Markov inequality to $2\sum_mB_m$, first with $b$ large and then with the exponential moments sufficiently close to one, we obtain any prescribed inverse polynomial error for exceeding any fixed positive fraction of the levels. This proves the claim for $\mathcal{K}(C)$, including the conditional estimate by summing the allowed conditional errors. The argument applies to any fixed finite list of lines, windows and time restrictions.
+
+\subsection{The data at the boundary}\label{sec:10.2}
+We next describe the information we need about the input to the box and the two continuations from it. Although we only observe the exterior, we obtain this information by requiring that there exists a realization of the report with suitable bounds on the interior.
+
+\begin{definition}
+We call a realization of a report in either experiment an \emph{old realization} and call its option the \emph{selected option}. When we require that an old realization exist subject to given conditions, we mean that at least one of the integrals \eqref{eq:9.5} and \eqref{eq:9.6} with the additional conditions imposed is positive.
+\end{definition}
+
+This defines a measurable test on the report. To justify its use, we consider the set of reports for which both restricted integrals vanish. For either measure, the integral of the restricted density over this set is zero. It follows that, almost surely, the report passes the test whenever the actual outcome satisfies the conditions. Taking a finite union over the levels, we find that a requirement which holds on most levels in both measures gives a test which holds on most levels in both measures. We do not need a measurable choice of an old realization.
+
+\emph{Bounds using an old realization.} Fix an old realization. For each option $*$ at the given cell, let $Z^*(p)$ denote the height at the point $p=(j,t)$ of the old array evolved in this option, minus $dj+bt$. Here and below we also use $p$ to denote a point when it occurs as the argument of a height or a passage score. For the selected option, we omit the superscript and write $Z_Y\coloneqq Z(Y)$ for $Y=F,G$. We denote by $E^*(p,q)$ the maximal arrival score from $p$ to $q$ in the old array minus the plane increment, still in unscaled units. For a common height $P_0$ to be chosen below, we define
+\[
+P^*(p)\coloneqq\frac{Z^*(p)-P_0}{A} \quad\text{and}\quad R_Y^*(p)\coloneqq\frac{E^*(p,Y)+P_0-Z_Y}{A}.
+\]
+We assign the value $-\infty$ to an infeasible continuation.
+
+We claim that there exists $L_0$ with the following property. For any bounded range of radii $D\ge L_0+4$, there exists $B_0$ such that on most levels the report admits an old realization satisfying the following bounds. At the top cut we have $|X(l_F)|,|X(l_G)|\le L_0$ and \eqref{eq:9.9}. Further, we have simultaneously for all options
+\begin{equation}\label{eq:10.2}
+\begin{aligned}
+|P^*(p)|,\ R_Y^*(p)&\le B_0 &&\text{for } |s|\le2T \text{ and } |X|\le D+2,\\
+|R_Y^*(p)|&\le B_0 &&\text{for } s=2T \text{ and } |X|\le D+2, \text{ and}\\
+|Z^*(Y)-Z_Y|&\le A &&\text{for } Y=F,G.
+\end{aligned}
+\end{equation}
+Here $X(l)$ denotes the moving coordinate of station $l$ at the given cut. For the selected option we also obtain a two-sided bound on the continuation throughout the first window.
+
+By Lemma~\ref{thm:9.1} with $K=K_0+1$, on most levels the selected paths at $2T,4T$ and the common earlier path at $-4T$ in local time belong to a fixed window $|X|\le L_0$. In using the lemma, the vertex determining the cell has initial offset at most $\Lambda_x/2+o(1)$ in moving coordinates, and we allow at most two additional station units for the starting points of the segments. The indicated cuts are at distance at most $8T$ from these starts, and the backward segment of length $n$ suffices. Here we take the loss in the lemma sufficiently small using the lower bound on the number of levels in the band. Let $p_-$ denote the common site at $-4T$, and let $q_Y$ denote the selected site on the path to $Y$ at $4T$. We choose $P_0\coloneqq Z(p_-)$. By optimality along these paths we have
+\[
+Z(q_Y)-P_0=E(p_-,q_Y) \quad\text{and}\quad Z_Y-Z(q_Y)=E(q_Y,Y).
+\]
+For a point $p$ of the first window in \eqref{eq:10.2} we may test the path through $p_-$ in computing $Z(p)$, and the path through $p$ in computing $Z(q_Y)$. Further, in computing $E(p,Y)$ we may use the continuation through $q_Y$, and $Z(p)+E(p,Y)\le Z_Y$. Substituting the preceding identities, we obtain
+\begin{align*}
+E(p_-,p)\le Z(p)-P_0&\le E(p_-,q_Y)-E(p,q_Y) \quad\text{and}\\
+E(p,q_Y)-E(p_-,q_Y)\le AR_Y(p)&\le P_0-Z(p).
+\end{align*}
+For each of $E(p_-,p),E(p_-,q_Y),E(p,q_Y)$, the duration is at least $2T$. By \eqref{eq:10.1} with $\rho_*=1/2$ and a fixed window containing the endpoints, we have that all three maxima are bounded in absolute value by $CA$ on most levels. The lower comparisons also verify feasibility. We have the strict slack for the bin by \eqref{eq:9.9}.
+
+As in the proof of Lemma~\ref{thm:9.1}, we make a separate comparison of each old option with the ordinary evolution. For any fixed $D'>0$, except with probability $O(n^{-D'})$, we find that the heights in any two options differ by at most $C_{D'}\log n$ in the relevant cones. By \eqref{eq:6.20} applied with smaller height one and the lower bound on $T$ in each band, $\log n=o(A)$ uniformly over the band. This proves the required bounds on the heights in all options. For the upper bound on the continuations, we use $E^*(p,Y)\le Z^*(Y)-Z^*(p)$. At the top cut, the two-sided bound follows from the fact that the continuations agree for all options. This proves \eqref{eq:10.2}.
+
+\emph{Comparison after replacing all the weights of the box.} We now allow an arbitrary replacement of the weights of $B_c$ in $[0,1]$, leaving the initial layer and the exterior unchanged. For deterministic replacements we also use \eqref{eq:4.5} at the endpoint ranks zero and one. We call $B_c$ with the bottom face at $s=-2T$ adjoined the \emph{closed box}. For a candidate path from the initial profile to $Y$ in option $*$, we define its value by adding the raw score to the initial height, subtracting the plane at $Y$ and $Z_Y$, and dividing by $A$. A path missing the closed box has value at most one by the last inequality of \eqref{eq:10.2}.
+
+If the path meets the closed box, let $p_1$ denote the vertex one step before the first contact, with the convention that we use the contact itself if it occurs on the bottom face. Let $p_2$ denote the last contact. We claim that the value is at most
+\begin{equation}\label{eq:10.3}
+P^*(p_1)+e(\pi|_{[p_1,p_2]})+R_Y^*(p_2).
+\end{equation}
+To see this, note that the prefix through $p_1$ is available in the old array with the same option, as is the continuation strictly after $p_2$. The choice of $p_1$ ensures that any changed weight at the first contact is counted in the middle piece. On the modified layer both marked sites are strictly inside the box and the transitions elsewhere do not change on replacing the weights. Bounding the two exterior pieces by their old maxima gives \eqref{eq:10.3} by cancellation of $P_0$. By the step bound $p_1$ is within $2/W$ of a lateral face in the $X$ coordinate unless it lies on the bottom. The same assertion holds for $p_2$ unless it lies on the top.
+
+If the target is inside the box, we obtain the analogous bound for its centered height relative to $P_0$, in units of $A$, by using the first two terms of \eqref{eq:10.3} with $p_2$ the target. Conversely, for a path crossing from the bottom face to the top face we can attain both exterior terms at its endpoints by concatenation, since the counted layers of the two exterior pieces are unchanged.
+
+\subsection{Forcing a meeting and allowing arbitrary inner weights}\label{sec:10.3}
+We use two different facts about the weights around the cell. First, with probability bounded below we can arrange a meeting inside the cell by specifying only small windows for the two paths at cuts on either side of it. Second, for a comparison of the two refined densities we need bounds valid for \emph{every} filling of the part of the box that the refinement leaves unobserved. For this second assertion we isolate one common contribution to path scores, which may depend arbitrarily on the filling.
+
+\emph{An event giving an ordinary meeting.} Let $\Delta_*\in(0,1/64)$ be a small dyadic number and define
+\[
+a_*\coloneqq h/2+\Delta_*T \quad\text{and}\quad I\coloneqq[-a_*,a_*] \quad\text{and}\quad I_{\mathrm{in}}\coloneqq[-h/2+\Delta_*T,\,h/2-\Delta_*T].
+\]
+For large $n$ all cuts used here are integral. We consider an auxiliary ordinary product array on $I$ and the following joint event.
+\begin{enumerate}[label=(\alph*)]
+\item\label{it:10.3a} All geodesics across $I$ or $I_{\mathrm{in}}$ between ends in $|X|\le1$ stay in $|X|\le C_*$.
+\item\label{it:10.3b} Each of these geodesics across $I$ has diameter less than $z_0/4$ on the first $2\Delta_*T$ steps and on the last $2\Delta_*T$ steps separately.
+\item\label{it:10.3c} The kernel across $I_{\mathrm{in}}$ is additive on the rectangle with both windows $|X|\le3z_0$. That is, on this rectangle it equals a sum of a function of the input site and a function of the output site.
+\end{enumerate}
+
+We can choose the constants so that this event has probability at least $9/10$. Both interval lengths are between fixed positive multiples of $T$ uniformly in $\Delta_*$. By \eqref{eq:7.1} and \eqref{eq:7.2} we have, on an event of probability at least $0.97$, a fixed lower bound on the full scores and a fixed upper multiplier. These imply \ref{it:10.3a} with $C_*$ independent of $\Delta_*$. On the same event, subtracting the upper bound on the complementary part from the full lower bound gives a fixed lower bound on the score of either end piece of a geodesic across $I$. Since the length of each end piece is $2\Delta_*T$, \eqref{eq:7.1} now implies that its diameter is at most $C\Delta_*^\theta$.
+
+We fix $\Lambda_x$ to be a power of two larger than $10(C_*+1)$. By \eqref{eq:7.12} at duration $|I_{\mathrm{in}}|$, the failure probability in \ref{it:10.3c} is at most $C(z_0+1/W)$, since the width at this duration is comparable to $W$ with uniform constants. We first take $0<z_0<1/4$ sufficiently small and then take $\Delta_*$ sufficiently small for \ref{it:10.3b}. We also fix $0<\sigma<z_0/8$.
+
+Fix an ordinary array that agrees with this auxiliary array on $I$ in $|X|\le D$, where $D>C_*+1$. We consider two paths maximizing from a common input profile with unique predecessors. We assume that the paths stay in this region across $I$, start in $|X|\le\sigma$, and end within $\sigma$ of $-z_0$ and $z_0$, respectively. Each path has its auxiliary score. By \ref{it:10.3a}, all auxiliary optimizers between its endpoints are available in the agreeing region. This implies that each path attains the auxiliary maximum between its own endpoints. By \ref{it:10.3b} the two sites at the upper cut of $I_{\mathrm{in}}$ are distinct and all four sites at the two inner cuts belong to $|X|\le3z_0$.
+
+By \ref{it:10.3a}, we may connect either lower site to either upper site at the auxiliary optimum, and the two selected inner paths attain their respective auxiliary optima. If the lower sites were distinct, the difference of the two candidate heights at an upper site, obtained by continuing from the two lower sites, would be independent of the upper site by \ref{it:10.3c}. Selecting opposite lower sites at the two upper sites would then require a tie. By uniqueness, the paths agree at the lower inner cut and are separate at the upper one. Since they coalesce on meeting when traced backwards, their first backward meeting lies in $I_{\mathrm{in}}$. By \ref{it:10.3a}, they stay in $|X|\le C_*<\Lambda_x/4-o(1)$ there. The inclusion of sites in the cell proved after \eqref{eq:9.4} implies that the meeting belongs to the cell.
+
+\emph{A completion of the inner rectangle.} We define the closed rectangles
+\begin{align*}
+H^-&\coloneqq\{|s|\le h/2+\Delta_*T/4 \text{ and } |X|\le\Lambda_x+1\} \quad\text{and}\\
+H^+&\coloneqq\{|s|\le h/2+\Delta_*T/2 \text{ and } |X|\le R_0\}.
+\end{align*}
+We call the sites on the lower face of $H^+$ enlarged to $|X|\le R_0+1$ and those in the two lateral strips $\bigl||X|-R_0\bigr|\le1$ throughout its time range the \emph{entries}. For the \emph{exits} we use the upper face instead and the same lateral strips. The step bound implies that these sets include all first and last contacts from outside. For large $n$ both marked sites of every source in the cell lie inside $H^-$.
+
+On $I$ we use the tests in \eqref{eq:10.1} with $0<\gamma_*\le b_0/100$ and $0<\rho_*<\Delta_*/8$. For the translated tests centered at $X=\pm R_0,\pm2R_0$ we use window radius three and a common constant $C_0$. By the uniformity in the translated line we can fix $C_0$ before $R_0$. We take $R_0$ large enough that
+\[
+(2C_0+6)/b_0+\Lambda_x+3<R_0/4.
+\]
+For the test centered at zero we use radius $R_0+3$ and constant $C_1$, chosen after $R_0$. We take $D$ sufficiently large after these choices.
+
+\begin{definition}
+Given the weights outside $H^-$, we call a completion of the array inside $H^-$ a \emph{qualifying completion} if it satisfies all of these tests on $I$ simultaneously.
+\end{definition}
+
+We now assume that a qualifying completion exists. Under this assumption, we prove the next three bounds for every filling of $H^-$ in every option. The qualifying completion provides paths and score bounds on the parts of the array which agree for all the fillings.
+
+\emph{Connections to entries and from exits.} Given any site in $|X|\le2$ at $-a_*$ and any entry, there exists a path between them inside the box avoiding $H^-$ with $e\ge-C_0-C_1$. We have the same bound from any exit to a prescribed site of $|X|\le2$ at $a_*$. To prove this for an entry on the lower face, we use the centered test, since the connection ends before $H^-$. For a lateral entry, we first use the centered test to reach the station nearest the corresponding line $\pm R_0$ halfway between $-a_*$ and the lower face. From there we use the translated test on that side up to the entry. Both lengths are at least $\Delta_*T/4$. The translated upper bound and the lower bound $-C_0$ imply that the second leg has diameter at most $(2C_0+3)/b_0$. By the choice of $R_0$ it avoids $H^-$. For an exit we first use the translated test when needed, and then connect by the centered test in the time interval after the upper face. The centered upper and lower bounds confine all centered connections to a bounded window independent of $D$. These paths stay in the box for sufficiently large $D$. Since none of their counted vertices are changed, we can use the paths for any filling of $H^-$.
+
+\emph{Confinement by two paths outside the inner rectangle.} We claim that every optimizer on a subinterval of $I$ with both ends in $|X|\le R_0+1$ stays in $|X|\le D$. In the qualifying completion, by the translated lower tests we have two paths across $I$ between stations nearest $\pm2R_0$ on the respective sides with score at least $-C_0$. The translated upper bounds imply that they stay on their own sides between distances $3R_0/2$ and $5R_0/2$ from zero. By subtracting the upper bounds for the complementary pieces, each starting within a bounded distance of its translated center, we obtain a lower bound $-C'$ for the score of every subpiece of either path. We can use these paths as barriers with the same scores under any filling of $H^-$.
+
+A path with the indicated endpoints making an excursion beyond $D$ must meet the barrier on that side before and after the excursion. On an ordinary step order cannot reverse without a meeting. On the modified step the possible parents of distinct ordered sites are ordered, except for the two adjacent special children in \eqref{eq:4.5}, which are far from either barrier. Between the last meeting before a farthest point of the excursion and the first meeting after it the path stays on the outward side of the barrier and avoids $H^-$. We may apply the centered test from the qualifying completion to this piece. Its initial coordinate has modulus at most $3R_0$ and its diameter is at least $D-3R_0$, so its score is at most
+\[
+C_1+3\gamma_*R_0-b_0(D-3R_0).
+\]
+For $D$ sufficiently large this is smaller than $-C'$. Replacing the piece by the corresponding part of the barrier would strictly increase the score, which proves the claim.
+
+\emph{A common contribution to the score.} For the given filling and option we define $\beta^*$ to be the maximum of $e$ over paths in the box from an entry to a subsequent exit. We include the zero length path at a lateral site. In particular $\beta^*\ge0$ and it depends only on the box weights and the option. By joining the endpoints of a maximizing path to the two prescribed sites as above, we find that for any prescribed pair of sites in $|X|\le2$ across $I$ there exists a connection inside the box with
+\[
+e\ge\beta^*-2(C_0+C_1).
+\]
+Conversely, for any portion of a path in $I$ with both endpoints outside $H^+$ we have
+\[
+e\le\beta^*+C_2-b_0|X_{\mathrm{end}}-X_{\mathrm{start}}|+\gamma_*|X_{\mathrm{start}}|,
+\]
+with a fixed $C_2$ independent of $D$ and the filling. To see this, if the portion meets $H^+$ we use its first and last contacts. They lie outside $H^-$ by the margins between the rectangles and the step bound. By confinement, an optimizer between these contacts stays inside the box, so the intervening score is at most $\beta^*$. The pieces before and after the contacts avoid $H^-$ and satisfy the centered upper test from the qualifying completion. In adding these bounds the starting coordinate of the last piece has modulus at most $R_0+1$ and the loss in the estimate of the total displacement is at most $2(R_0+1)$. We absorb these errors into $C_2$. For a portion avoiding $H^+$ we use the centered test directly and $\beta^*\ge0$.
+
+\subsection{An upper bound on the ordinary report density}\label{sec:10.4}
+We prove Lemma~\ref{thm:10.1ii}. There is a difficulty with using a high probability event for the separation of the two ordinary paths in a fixed report. Even an event of small product probability may have large conditional probability given the cell and the bin. We first show that the separation needed to apply the tube density bound persists when we change the weights not observed at a finer level. This gives an event measurable at that level. We then estimate its conditional probability given the current report by a martingale argument over levels.
+
+\emph{Choice of radii.} We use a sufficiently large fixed radius on the fine band. On the principal band we define
+\[
+D_i\coloneqq\min\{D_{\max},W_{i-j_*}/W_i\},
+\]
+with the ratio interpreted as infinite for $i<j_*$. Here $j_*$ is a large fixed integer and $D_{\max}\ge8^{j_*}$ is sufficiently large depending on $j_*$. Both sequences in the minimum for $D_iW_i$ decrease by factors of at least eight where finite, and this also holds on first introducing the second sequence. The gap between the bands and \eqref{eq:6.20} give the required decrease between bands. We have $D_i\ge8^{j_*}$ on the principal band. For the upper estimate we discard $i<j_*$ and all indices where the ratio is truncated. By cancellation we have
+\[
+\sum_{i=j_*}^J\log(W_{i-j_*}/W_i)\le Cj_*\log n
+\]
+since the first and last $j_*$ logarithms are bounded in absolute value by $C\log n$. The number of truncations is at most $Cj_*\log n/\log D_{\max}$. Since $J+1\ge c\log n$, we can make the discarded fraction as small as desired.
+
+We claim that on the actual ordinary array, on most of the remaining levels and with a possibly different pin $P_0$, we have
+\[
+|R_Y(p)|\le C_3D_i^\beta \qquad\text{for } |s|\le2T \text{ and } |X|\le D_i+2, \text{ and for } Y=F,G,
+\]
+with $\beta<1$ from \eqref{eq:5.4} and $C_3$ independent of $j_*,D_{\max}$. To see this we use the two-sided continuation bound for the selected ordinary option proved at \eqref{eq:10.2}, now at level $i-j_*$. We use a fixed window of radius at least $\Lambda_x+5$ there, enlarged to contain the old selected sites if needed. This estimate on the actual array has no requirement on the radius used for resampling. The current center lies in the earlier cell and $D_iW_i=W_{i-j_*}$ on the retained indices. This implies that the displayed region is contained in the earlier window. Keeping the earlier pin, we only need to change the units of the continuation. By \eqref{eq:5.4}, we have
+\[
+A_{i-j_*}/A_i\le C(W_{i-j_*}/W_i)^\beta=CD_i^\beta.
+\]
+Since we use each earlier index at most once, this proves the claim. We also require the actual tests used for the connections to entries and from exits, and the centered $\mathcal{K}(C_1)$ test throughout $[-2T,2T]$. We can fix all constants in these requirements before $j_*$ and $D_{\max}$.
+
+\emph{A deterministic implication of a finer report.} We show that, under the preceding requirements, a change of the weights of a descendant box which keeps the first backward meeting in the descendant cell leaves the two paths in the half-radius interiors of a listed pair of disjoint tubes. We take $l_0$ sufficiently large that for any principal descendant $c'$ at lag $l_0$, the box $B_{c'}$ lies strictly inside $H^-$ of the current cell. The center of the descendant belongs to the cell up to rounding. The margins from the cell to the boundary of $H^-$ are at least $\Delta_*T/4$ in time and a fixed positive multiple of $W$ in stations. The descendant half-duration and spatial radius are at most $2T\,8^{-l_0}$ and $D_{\max}W\,8^{-l_0}$, respectively. This also gives the inclusion with one extra lattice step for large $n$.
+
+Fix a realization of the ordinary evolution satisfying the preceding bounds. We allow any change of the weights of $B_{c'}$ such that the resulting ordinary paths have their first backward meeting in $c'$. We leave all other weights unchanged. On either path from the meeting towards its terminal $Y$, let $p'$ be the last contact with $H^+$ and $p''$ the last contact with the closed box. Since the meeting lies in $H^-$ and $B_{c'}\subset H^-\subset H^+$, the last contact $p'$ is an exit and every weight counted after $p'$ is unchanged. From $p'$ we can also use the connection from the exit to the station nearest zero at $a_*$, then connect to the station $q$ nearest zero at $2T$, and take an optimal continuation to $Y$. The connection from the exit avoids $H^-$, and the next piece is later than $H^-$. This gives a path in the changed array with score through $q$ at least $-C_0-2C_1$. Since the chosen path after $p''$ has score at most the old optimum from $p''$, optimality from $p'$ implies that
+\[
+e(\pi|_{[p',p'']})+R_Y(p'')\ge-C_0-2C_1+R_Y(q).
+\]
+Using the bound on the absolute values of both continuation terms, we obtain a lower bound $-CD_i^\beta$ on the intervening score. On the other hand, in the original array the upper bound in \eqref{eq:10.1} applies to this piece, with $|X(p')|\le R_0+1$. Comparing these bounds shows that the piece lies in $|X|\le C_4D_i^\beta$ with $C_4$ independent of $j_*,D_{\max}$. Since $\beta<1$ and $D_i\ge8^{j_*}$, we may take $j_*$ large enough that $p''$ has to be on the top. Any other last contact would be within $2/W$ of a lateral face.
+
+It follows that the two paths are disjoint ordinary geodesics on $[T,3T/2]$ staying in this window. This interval has length $T/2$, with comparable scales and uniform record parameters. We use Corollary~\ref{thm:7.9} in the coordinates at that length, rounding the required radius up to an integer. The deterministic list of pairs of disjoint tubes in the corollary lies inside $|X|\le D_i$ for $j_*$ large, since its extent in the current units is at most $C(1+C_4D_i^\beta)$. We include success of the test of Corollary~\ref{thm:7.9} among the requirements on the original array. The layers of the test lie at distances comparable to $T$ from the cell, and are unchanged by the replacement. Once $D_{\max}$ is fixed we need only finitely many integer radii. By the argument for events separated from the central layers, taking the product error sufficiently small gives this requirement on most levels. We can bound the sizes of the lists and the tube parameters uniformly over this finite set. On success, the two paths in the changed array occupy the half-radius interiors of a listed pair throughout its specified interval.
+
+\emph{Projection onto the finer observations.} We let $\mathcal{T}_i'$ be the combined event on the ordinary experiment just used, excluding flags and the discarded indices, and define
+\[
+E_i\coloneqq\{\mathbb{P}(\mathcal{T}_i'\mid\mathcal{H}_{i+l_0})>0\} \qquad\text{for } 0\le i\le J-l_0.
+\]
+Up to a null set, $E_i$ contains $\mathcal{T}_i'$. On $E_i$ there exists a realization satisfying $\mathcal{T}_i'$ with the same descendant report, by the conditional integral in \eqref{eq:9.5} at that finer level. Such a realization has the same exterior of $B_{c'}$. We can use this realization as the original one in the preceding comparison and use the actual filling for the replacement. Since the actual meeting lies in $c'$, we conclude that on $E_i$ the actual paths lie in the half-radius interiors of one of the listed pairs on its interval. The list itself depends only on the level and cell and is available at the coarser report.
+
+Let $a_i^{\mathrm{obs}}$ denote the reported ordinary density at level $i$. We claim that off the flag,
+\[
+a_i^{\mathrm{obs}}\,\mathbb{P}(E_i\mid\mathcal{H}_i)\le C\ell/A_i.
+\]
+The left side is the fresh product probability in the current box of realizing the current report and $E_i$. By the implication just proved it suffices to impose the bin condition and the occupation of a listed pair of tubes. For each pair we condition on the exterior of the counted sites of the two tubes on their common interval. The input heights at the lower cut and the continuations after the upper cut use only this fixed data. On occupation, the height at either terminal is the maximum through the corresponding tube with these offsets, restricted to paths in that tube. The actual path attains this maximum in the half-radius interior.
+
+We now fix the weights of one tube as well. The bin condition places the restricted maximum through the other tube in a fixed interval of length $\ell$, since the deterministic plane corrections can be included in the offsets. We delete infeasible continuation sites from the lists, with an empty list giving zero probability of occupation. By Corollary~\ref{thm:7.3}, with the clearance from the boundary given by half the tube radius, we obtain the upper bound $C\ell/A_i$. Here the duration is a fixed fraction up to rounding of the interval of length $T/2$, and the widths and costs are comparable to those at level $i$. Both tubes lie wholly inside the fresh region. Summing over the bounded list of pairs and the two possible assignments gives the claim. In this argument we condition under the product law before imposing any selection on the cell or bin.
+
+\emph{Conditional probabilities on most levels.} We show that, outside an event of probability at most $C\exp(-cJ)$, we have $\mathbb{P}(E_i\mid\mathcal{H}_i)\ge1/2$ at all but an arbitrarily small fraction of the levels, and we deduce Lemma~\ref{thm:10.1ii}. In each residue class modulo $l_0$ the variables $\mathbf{1}_{E_i}-\mathbb{P}(E_i\mid\mathcal{H}_i)$ are bounded martingale differences for the reports at successive indices of that class, since $E_i$ is $\mathcal{H}_{i+l_0}$-measurable. By the martingale bounded differences inequality in \cite{Azu67} applied separately in each class, the probability that the total over all classes has absolute value larger than any fixed positive multiple of $J$ is at most $C\exp(-cJ)$. On most levels we have $\mathcal{T}_i'$ apart from the deterministic discards, whose fraction we can make arbitrarily small. We also discard the last $l_0$ levels. Using $\mathbf{1}_{\mathcal{T}_i'}\le\mathbf{1}_{E_i}$ almost surely, we find that up to the stated additional error we can make $\sum_{i\le J-l_0}(1-\mathbb{P}(E_i\mid\mathcal{H}_i))$ at most an arbitrarily small fixed multiple of $J$ by decreasing all loss fractions. Each conditional probability below $1/2$ contributes more than $1/2$ to this sum. At the other unflagged levels our product estimate gives $a_i^{\mathrm{obs}}\le2C\ell/A_i$. Since $J\ge c\log n$ and the choices in this argument concern only the principal band, this proves Lemma~\ref{thm:10.1ii}.
+
+\subsection{A common calculation inside the box}\label{sec:10.5}
+We now fix one unflagged report, or two unflagged principal reports at the same level, requiring that each admit an old realization as in \eqref{eq:10.2} and \eqref{eq:9.9} with the indicated top stations. When we have two reports, we translate the centers of their cells to coincide. We recall that this preserves the relative lattice coordinates and the candidate source locations. We use the same fresh box weights for both reports and keep the input profiles and the exterior weights separate. We call a path or value common if it agrees in the two experiments after this translation. The goal is to arrange that the two experiments use common paths through the cell even when their boundary heights are different.
+
+In this subsection and the next we specify events and prove their deterministic consequences. We verify the probabilities of the events and the order in which we can choose the constants afterwards.
+
+\emph{Intervals before the final two routes.} We specify the requirements below the final two routes and show that the additive kernels they prescribe agree with the kernels computed inside the shared region. On a reward interval we impose the conditions in Lemma~\ref{thm:8.1}. When we specify an additive rectangle at a center we require additivity of the ordinary kernel between the windows of radius $2\alpha$ about this center at both cuts. In the case of two centers we require this separately on the two same-side rectangles. We call the interval from $-2T$ to the cut $s_1$ below the prefix. We subdivide it as follows.
+\begin{center}
+\begin{tabular}{c|c|c}
+interval & duration & centers for rewards or rectangles\\
+\hline
+initial connection & $2T-a_*-2\tau-T/4$ & \\
+first reward & $\tau$ & $0$\\
+first rectangle & $T/4$ & $0$\\
+second reward & $\tau$ & $0$\\
+$I$ & $2a_*$ & \\
+paired rewards & $\tau$ & $-z_0$ and $z_0$\\
+last rectangles & $s_r$ & $-z_0$ and $z_0$
+\end{tabular}
+\end{center}
+Here $\tau<T/256$ and $s_r<T/16$. We use the cuts
+\[
+s_0\coloneqq-a_*-\tau\qquad\text{and}\qquad s_1\coloneqq a_*+\tau+s_r.
+\]
+We denote the output window of the first rectangle at $s_0$ by $J_0$ and those of the last rectangles at $s_1$ by $J_L$ and $J_R$ in increasing spatial order. We take $2\alpha<\sigma$. For large $n$ the tube of radius $\alpha$ about a rounded center at either end of a reward interval lies in the corresponding window of radius $2\alpha$.
+
+On $I$ we require the existence of a qualifying completion in $H^-$ for each exterior. On the initial interval and first rectangle interval we impose \eqref{eq:10.1} with window radius two and the same $\gamma_*,\rho_*$ as on $I$. Let $C$ be a common upper bound on the constants in these tests, on $C_2$, on $2(C_0+C_1)$ and on two. By the upper and lower tests all the required optimizers on the two intervals stay inside the box for $D$ sufficiently large, uniformly over the specified pairs of endpoints. Using $D_{\max}$ for an upper bound on the radii in the band, we define
+\[
+B\coloneqq100(1+C+B_0+D_{\max}).
+\]
+On the last rectangle interval we require the upper test of \eqref{eq:10.1} with constant one and the same $\gamma_*$, a lower bound of $-1$ in $A$ units on same-side maxima, and an upper bound strictly below $-200B$ on opposite-side maxima. For the same-side optimizers the upper diameter bound and the lower bound on the maximum imply confinement in $|X|\le D$. It follows that all the additive kernels prescribed above agree with the kernels computed inside the shared region.
+
+In Lemma~\ref{thm:8.1} for the rewards we use penalty parameter two, coefficient $\gamma_*$, paired mismatch at most one, and gain $F_0>100B$. Let $f^{(0)},f^{(1)},f_{2,L},f_{2,R}$ denote the free maxima in the respective tubes in units of $A$. These depend only on the shared weights. For each option we define
+\[
+P^*_\Sigma\coloneqq f^{(0)}+f^{(1)}+f_{2,L}+\beta^*.
+\]
+This quantity is common to both experiments for a given option and filling of $H^-$. Note that $\beta^*$ in this expression uses only paths inside the box. Its value may depend on the hidden weights, including the weights used to obtain the two source marks.
+
+\emph{An upper bound for an arbitrary part of the prefix.} We bound the score of any portion of a path in the prefix in terms of the free maxima of the rewards it uses. Fix any common filling of $H^-$ and any option. We consider the portion in the prefix of a path between the cuts of \eqref{eq:10.3}, or the analogous portion ending at a target in one of $J_0,J_L,J_R$. We subdivide the portion at the cuts in the table. We say that the path uses a reward if it covers that entire reward interval, visits a core, and stays throughout in the tube of that core. On such an interval its score is bounded by
+\[
+e\le f+2\alpha b_0-b_0|\Delta X|,
+\]
+where $f$ denotes the corresponding free maximum and $\Delta X$ denotes the displacement in moving coordinates. Here we used $e\le f$ and $|\Delta X|\le2\alpha$ inside the tube. On any other reward piece we have
+\[
+e\le1-b_0|\Delta X|+\gamma_*|X_{\mathrm{start}}|
+\]
+by \eqref{eq:8.6} and \eqref{eq:8.7}. For a partial piece starting or ending strictly inside a reward interval, the cut there is on or within $2/W$ of a lateral face of the box. If the piece visits a core, it must go outside its tube. By the same observation, any partial cut in the interior of $I$ lies outside $H^+$, so we may apply our upper bound with $\beta^*$ to the part of $I$ traversed by the path.
+
+We can bound the absolute starting position of each piece by $D+1$ plus the sum of the absolute displacements of preceding pieces. There are at most seven pieces. Since $7\gamma_*<b_0/2$, summing their upper bounds leaves at least half the penalty on the sum of absolute displacements. For the score $e_{\mathrm{prefix}}$ on the portion in question we obtain
+\begin{equation}\label{eq:10.4}
+\begin{aligned}
+e_{\mathrm{prefix}}&\le\sum_{\text{used}}f+\beta^*\mathbf{1}_{\{I\text{ traversed in part or whole}\}}+4C+10+7\gamma_*(D+1)\\
+&\qquad\qquad-\tfrac{b_0}{2}|X_{\mathrm{end}}-X_{\mathrm{start}}|\\
+&\le P^*_\Sigma+B-\tfrac{b_0}{2}|X_{\mathrm{end}}-X_{\mathrm{start}}|.
+\end{aligned}
+\end{equation}
+In the last inequality we used $\beta^*\ge0$, nonnegativity of the free maxima, and $|f_{2,L}-f_{2,R}|\le1$. We use zero for the contribution of an empty prefix.
+
+\emph{Forcing the three rewards.} We show that every optimizer at a site of $J_0$ crosses the first rectangle from its specified input window, and that every optimizer at a site of $J_L$ or $J_R$ takes the three required rewards and the correct side. For a site in $J_0$, we measure its new height after subtracting the plane and $P_0$, in units of $A$. We can start at the station nearest zero at the bottom, use the initial connection to reach an optimizer of the first free reward, and then use the first rectangle to reach the given site. The bottom height is at least $-B_0$ and both connections have scores at least $-C$. This gives the lower bound $f^{(0)}-2C-B_0$. A candidate missing the first reward has height at most the first bound in \eqref{eq:10.4} without any reward or $\beta^*$ term, plus the entrance bound $B_0$. This is strictly smaller, since $f^{(0)}\ge F_0>100B$. We conclude that every optimizer at $J_0$ crosses the first rectangle from its specified input window.
+
+We claim that the differences of heights on $J_0$ are common to the experiments. If we write the additive kernel as $a(i)+b(j)$ and the input heights as $h(i)$, then the output at $j$ is $\max_i(h(i)+a(i))+b(j)$. Subtracting the output at $j'$ leaves $b(j)-b(j')$, independently of the input.
+
+For a site of $J_L$ or $J_R$, we use a competitor attaining the first two free maxima and the corresponding one of the final pair. The initial and first rectangle connections cost at most $C$ each. On $I$ we may connect the required sites with score at least $\beta^*-2(C_0+C_1)\ge\beta^*-C$. The last same-side rectangle costs at most one, and replacing $f_{2,R}$ by $f_{2,L}$ costs at most one. The new normalized height is therefore at least
+\[
+P^*_\Sigma-3C-B_0-2.
+\]
+On the other hand, missing any reward reduces the sum of the available free maxima by at least $F_0-1$ relative to $f^{(0)}+f^{(1)}+f_{2,L}$. Inserting this in the first inequality of \eqref{eq:10.4} and adding the entrance bound $B_0$, we obtain a strict loss against the competitor. Using the opposite last reward would cost more than $200B$ on the last rectangle, which is also impossible by applying the first inequality of \eqref{eq:10.4} up to that rectangle. This argument uses the same term $\beta^*$ in both bounds. We do not need an estimate on the size of $\beta^*$.
+
+We have shown that all optimizers at these sites take the three required rewards and the correct side. By the first inequality of \eqref{eq:10.4}, the entrance bound $B_0$ and the lower competitor, their normalized heights differ from $P^*_\Sigma$ by at most $B$. Every such optimizer stays in the shared region between $s_0$ and $s_1$. To see this, note that it stays inside its two reward tubes there. Its piece on $I$ has both ends of modulus at most two and is confined by the barriers. On the last rectangle, we use the confinement specified above.
+
+\emph{Reference paths and relative heights.} We choose two reference sites and show that, for a fixed option, the difference of the two reference heights and the two paths to the reference sites traced back to $s_0$ agree in the two experiments. We use the sites of $J_L,J_R$ nearest their respective centers as reference sites, resolving ties by a translation-equivariant rule. For the option $*$ let $U^*,V^*$ be the two normalized reference heights, in that order, and let $m^*\coloneqq U^*-V^*$. For $p$ in either output window, we define $r_p$ to be its normalized height minus the reference height on its side. Since all these heights lie within $B$ of $P^*_\Sigma$, we have
+\[
+|m^*|,\ |r_p|\le2B.
+\]
+As in the computation at $J_0$, the lists $r_p$ depend only on the respective last additive kernels. It follows that they are visible outside $H^-$ and independent of the option.
+
+For a fixed option, $m^*$ and the two paths to the reference sites traced back to $s_0$ agree in the two experiments. In fact we may start from the common height differences on $J_0$ and maximize only over paths in $|X|\le D$. We just proved that this restriction retains all the optimizers. Adding a constant on $J_0$ changes both reference heights by the same amount and leaves the optimizing paths unchanged. No further data from before $s_0$ enter the calculation.
+
+On either side, every site of the output window has the same ancestor at $a_*+\tau$. By additivity, varying the output changes the objective in the maximization over inputs only by an additive constant. The assertion follows from the fact that the maximizing input is unique. The two sides have distinct ancestors, since their input windows are disjoint. If the paths to $F$ and $G$ use the two sides in order, their paths through the interval containing the cell agree with the corresponding reference paths. In the ordinary option the reference paths determine whether the meeting belongs to any specified descendant cell. If they are still separate at $s_0$, the meeting cannot be in that cell. For each source in the descendant its own two reference paths determine success in the corresponding option.
+
+\emph{Null sets in the path comparisons.} The score and confinement estimates above hold for every filling. We use assertions involving uniqueness for product-almost every filling for almost every exterior. To justify this convention, for a deterministic cell we first have uniqueness in the full product evolution with the independent pinned input simultaneously for its finitely many options. By Fubini's theorem we can disintegrate first over the exterior and then over any visible part of the interior used here. We need only countably many cells, bin labels and subregions. Since both report laws are absolutely continuous with respect to the corresponding reference measure by \eqref{eq:9.5} and \eqref{eq:9.6}, these exterior exceptions have zero measure under either law. Given two exteriors outside the exceptional sets, the union of the two null sets of common fresh weights is still null. We can make this choice of null sets without reference to any real threshold used below. We declare reports with any of these exceptional exteriors to fail the tests. This changes neither bound on the frequency of failures.
+
+\subsection{A scalar description of the terminal bin}\label{sec:10.6}
+We use Proposition~\ref{thm:8.2} on the suffix $(s_1,2T]$. The two centers have initial distances $z_0$ and final distances $L_0+1$ from zero. We use $L_0+1$ for the upper bound on center distances in that proposition and $z_{\min}\coloneqq z_0$ for the lower bound. We fix a tube radius $0<g<\min\{z_0/8,1/32\}$ and use penalty parameter two and price bound $B'\coloneqq4B$. All the tubes lie inside $|X|\le D$ by our choice of radii. We let $\mathcal{S}$ denote the two sets of requirements of Proposition~\ref{thm:8.2} together and write $Q$ for the sum of its left free reward maxima. Let $N_1$ be the number of connections and $K_1$ the constant in the upper bound \eqref{eq:8.8} for each connection. We require the parameters to satisfy
+\begin{gather*}
+(2N_1+1)N_1^{-3}<\min\{b_0/4,1/(D_{\max}+1)\}\qquad\text{and}\\
+F_0>1000(B'+1)(N_1+1)(1+K_1).
+\end{gather*}
+For $\iota=L,R$ and $Y=F,G$, we define
+\[
+V_{\iota,Y}\coloneqq\max_{\pi\text{ on route }\iota}\{r_{p_{\mathrm{in}}}+e(\pi)+R_Y(p_{\mathrm{out}})\}.
+\]
+Here $p_{\mathrm{in}}$ and $p_{\mathrm{out}}$ are free in the initial and final reward tubes on side $\iota$. Note that $p_{\mathrm{in}}$ belongs to the corresponding window at $s_1$. The price $R_Y(p_{\mathrm{out}})$ at the top agrees in all the options.
+
+\emph{Restriction to the two routes.} On the prefix requirements and $\mathcal{S}$, we claim that the new height at $Y$, after subtracting the plane and $Z_Y$ and dividing by $A$, equals
+\[
+\max\{U^*+V_{L,Y},\,V^*+V_{R,Y}\}.
+\]
+First, on either route the free maxima can be concatenated using the corresponding same-side connection kernels. By the requirements of Proposition~\ref{thm:8.2}, the sum of these free maxima differs from $Q$ by at most one. Each of the $N_1$ connection costs is at most $20B'/N_1$ in units of $A$. By the lower bound $P^*_\Sigma-B$ on the input heights and $-B_0$ on the continuations we have a competitor worth at least $P^*_\Sigma+Q-25B'>1$. By the comparison preceding \eqref{eq:10.3}, this implies that every optimizer meets the closed box.
+
+We use \eqref{eq:10.3} for any such path and \eqref{eq:10.4} for the part in the prefix. In the suffix, on a reward used in the sense defined above, the score is at most $f+2\alpha-|\Delta X|$. For every other reward piece we have the bound $1-|\Delta X|+N_1^{-3}|X_{\mathrm{start}}|$ by the reward penalties, since any partial cut inside a reward interval is lateral. On a connection piece we use the bound $K_1-|\Delta X|+N_1^{-3}|X_{\mathrm{start}}|$ from \eqref{eq:8.8}. If the path starts this calculation in the prefix, the first suffix position has modulus at most $D+1$ plus the absolute net prefix displacement. Otherwise it has modulus at most $D+1$. To bound later starting positions we add the subsequent absolute displacements. There are at most $2N_1+1$ terms with coefficient $N_1^{-3}$. By the first parameter bound above, their total is at most one plus $b_0/4$ times the sum of the absolute net prefix displacement and the absolute displacements in the suffix. We can absorb the latter terms by the negative displacement terms. Using $B_0$ for each of the two exterior bounds in \eqref{eq:10.3} gives the upper bound
+\[
+P^*_\Sigma+\sum_{\text{used suffix}}f+B+2B_0+4(N_1+1)+N_1K_1+2.
+\]
+This holds also for an empty prefix or suffix. If the path omits even one suffix reward, we have $\sum_{\text{used suffix}}f\le Q+1-F_0$. Inserting this inequality and using the lower bound on $F_0$ contradicts the lower competitor. We conclude that every optimizer uses all the suffix rewards. In particular it already lies inside a specified input tube at $s_1$ and reaches a specified output tube at the top.
+
+Each connection now has both endpoints in the prescribed windows. A switch of sides, or leaving the connection tube between windows on the same side, costs more than $200B'$ on that connection. The other connections together have score at most $20B'$, since they satisfy either the same-side bound or the stronger negative bound. With the upper bound on the input heights at $s_1$ this would give a total value at most
+\[
+P^*_\Sigma+B+Q+1-200B'+20B'+B_0,
+\]
+again smaller than the lower competitor. Thus every optimizer follows a single route. Conversely, on either route we can join an optimizer of the restricted problem to the best input and continuation at its ends. This proves the terminal formula.
+
+\emph{The two choices at the terminals.} We show that the raw terminal difference lies in the reported bin if and only if $m^*$ lies in an interval of length $\delta_i$. Let $H^{\mathrm{old}}_F,H^{\mathrm{old}}_G$ denote the raw terminal heights in the selected old realization. Since the old difference lies in $[z,z+\ell)$, we have
+\[
+z'\coloneqq(z-H^{\mathrm{old}}_F+H^{\mathrm{old}}_G)/A\in(-\delta_i,0].
+\]
+The left terminal tube at the top lies strictly to the left of $l_F$ and the right tube strictly to the right of $l_G$, by the outlet distances $L_0+1$, the radius bound, and the position condition at \eqref{eq:10.2}. Both continuations are finite at these sites by \eqref{eq:10.2}. For a top station $l$ we have
+\[
+R_F(l)-R_G(l)=\bigl(\Delta(l)-H^{\mathrm{old}}_F+H^{\mathrm{old}}_G\bigr)/A.
+\]
+Here the common input plane and pin cancel in the difference, and the two terminal plane terms cancel with those in $Z_F-Z_G$. By monotonicity of $\Delta$ and \eqref{eq:9.9}, the price difference is greater than $z'+\delta_i$ on the left and smaller than $z'$ on the right. Within each route the two objectives in the maximum defining $V_{\iota,Y}$ differ only in the top price. Testing the maximizer for $G$ in the left calculation for $F$ and the maximizer for $F$ in the right calculation for $G$, we obtain
+\[
+V_{L,F}-V_{L,G}>z'+\delta_i\qquad\text{and}\qquad V_{R,F}-V_{R,G}<z'.
+\]
+
+For each $Y$, the left term in the terminal formula is larger than the right term precisely when $m^*>V_{R,Y}-V_{L,Y}$. The preceding two inequalities imply that the threshold for $F$ is strictly smaller than that for $G$. When $m^*$ lies between the two thresholds the difference of the normalized terminal values is $m^*+V_{L,F}-V_{R,G}$. Below both thresholds it is $V_{R,F}-V_{R,G}$, and above both thresholds it is $V_{L,F}-V_{L,G}$. The formulas agree at the thresholds. It follows that the entire normalized bin $[z',z'+\delta_i)$ lies strictly between the two constant values. We conclude that the raw terminal difference belongs to the reported bin if and only if
+\begin{equation}\label{eq:10.5}
+m^*\in[q,q+\delta_i)\qquad\text{where}\qquad q\coloneqq z'-(V_{L,F}-V_{R,G}).
+\end{equation}
+On this event the choices of side are strict, left for $F$ and right for $G$.
+
+\emph{The law of the scalar threshold.} We need that $q$ is determined by the report, the visible lists $r_p$ and the suffix weights, even though we used an old realization to derive \eqref{eq:10.5}. Let $V'_{\iota,Y}$ denote the route value with top price $E(p_{\mathrm{out}},Y)/A$ in place of $R_Y(p_{\mathrm{out}})$. The continuation from the top uses only exterior weights. Since the plane values at $F$ and $G$ are $0$ and $dk$, respectively, we have
+\begin{gather*}
+V_{\iota,Y}=V'_{\iota,Y}+(P_0-Z_Y)/A\qquad\text{and}\qquad z'=(z+dk-Z_F+Z_G)/A,\\
+\text{and}\qquad q=(z+dk)/A-V'_{L,F}+V'_{R,G}.
+\end{gather*}
+The last line follows by substitution in \eqref{eq:10.5}. Both the common pin and the old heights cancel. The same threshold $q$ applies to every option for the given report and specified visible lists and suffix.
+
+Let $\Pi_+$ denote the fresh suffix product law inside the box for the fixed report exterior. We require the exterior test of Proposition~\ref{thm:8.2}. For every such visible list, we claim that the pushforward of the restriction to $\mathcal{S}$ satisfies
+\begin{equation}\label{eq:10.6}
+q_\#(\mathbf{1}_{\mathcal{S}}\Pi_+)\ \ge\ c\mathbf{1}_{\mathcal{I}}(q)\,dq\qquad\text{where}\qquad\mathcal{I}\coloneqq[-2B-2,2B+2].
+\end{equation}
+For this, we use Proposition~\ref{thm:8.2} with top prices $R_F$ on the left and $R_G$ on the right, and with the relative input heights $r_p$ on the corresponding sides. All prices are bounded in absolute value by $B'$, and for large $n$ we have $z'-\mathcal{I}\subset[-4B',4B']$. For a Borel set $U$ in $\mathcal{I}$, the event $q\in U$ is the event $V_{L,F}-V_{R,G}\in z'-U$. Since translation and reflection preserve Lebesgue measure, we obtain \eqref{eq:10.6} uniformly over the possible lists.
+
+\subsection{Selection of the tests and lower bounds}\label{sec:10.7}
+\begin{definition}
+We say that a report \emph{passes} if it is unflagged and satisfies the following requirements.
+\begin{enumerate}[label=(\alph*)]
+\item There exists an old realization satisfying \eqref{eq:10.2} with the indicated top positions and the slack in \eqref{eq:9.9}.
+\item The exterior tests of Lemma~\ref{thm:8.1} for the three prefix reward intervals and of Proposition~\ref{thm:8.2} for the suffix hold.
+\item On each of the initial interval, the first rectangle interval, the last rectangle interval and $I$, the specified tests on that interval have fresh product probability at least $0.99$ conditional on the exterior. On $I$ this requirement is for the joint regularity tests only, using the actual fresh filling in $H^-$. We impose the auxiliary meeting event later.
+\end{enumerate}
+\end{definition}
+
+The tests are measurable. In (a) we use the positive integral convention for an old realization. In (b) and (c) we can specify the windows, centers and interval lengths deterministically at each level and label. We take the product probabilities before requiring the reported cell or bin to be realized.
+
+\emph{Order of the parameter choices.} We fix the order of the parameter choices and prove the frequency assertion in part (i). We give the details of the choices since the upper bound in part (ii) and the lower bounds in parts (i) and (iii) use the same radii. We first fix the event giving a meeting, including $\Lambda_x,z_0,\Delta_*,\sigma$. In the regularity tests on $I$ we take $C_0$ first, then $R_0$ and $C_1$. We fix the constants for the initial interval and the first rectangle and the constant $C$ in \eqref{eq:10.4}. We can do this before specifying the precise intervals, since they are subintervals of the time range of the regularity tests with lower bounds on their lengths independent of the remaining choices. We fix $L_0$ from the deviation estimate and the constants needed in the proof of the upper density bound before the choice of radii there.
+
+We now choose the radii sufficiently large, using $j_*$ and $D_{\max}$ on the principal band as in the proof of part (ii) and a finite radius on the fine band. We require room for the tubes and confinements specified above. Only at this point do we take $B_0$ for the full boundary window and then $B$. To make $C_4D_i^\beta$ small relative to $D_i$ we used a continuation bound on a fixed window of the earlier level. The constant $C_4$ therefore does not depend on $B_0$.
+
+For the last rectangle interval we take $s_r$ by \eqref{eq:6.24} with a sufficiently large fixed parameter. This allows us to make $s_r/T$ small while retaining a fixed positive lower bound on this ratio. We claim that except with arbitrarily small product probability we have the upper test with constant one on all pieces of that interval and the bound $-200B$ with strict inequality on all opposite-side crossings. We take a large fixed multiplier in \eqref{eq:7.1} at scale $T$ and then take $s_r/T$ sufficiently small that the multiplier times $(s_r/T)^\theta\log(2+|X_{\mathrm{start}}|)$ is bounded by $1+\gamma_*|X_{\mathrm{start}}|$. The diameter coefficient remains at least $b_0$ in absolute value. For opposite-side crossings the starting coordinate is bounded and the displacement is at least $z_0$, so we use the full growing coefficient $c(T/s_r)^\theta$ for the strict bound. For the lower bounds, we use \eqref{eq:7.2} at scale $s_r$ centered at the two intended sides. We take a fixed large multiplier with arbitrarily small failure probability and require $2\alpha W\le w_{s_r}/4$ on the subsequent choice of $\alpha$. By \eqref{eq:6.20} we may take $A_{s_r}/A$ small enough that the resulting lower bound in units of $A$ is at least $-1$. The record parameters at the chosen smaller height are uniform.
+
+Next we take the connection parameter of Proposition~\ref{thm:8.2} large enough for the required exterior error and both bounds on $(2N_1+1)N_1^{-3}$. By \eqref{eq:6.24} the resulting $N_1$ belongs to a fixed finite range. We take $\alpha$ sufficiently small for the prefix geometry, the two routes, and the width condition for the last rectangles. We can also make the probability of failure of additivity on any rectangle as small as desired by \eqref{eq:7.12}. Since the durations are now bounded below by fixed positive multiples of $T$, we have that the failure probability on each rectangle is at most $C(\alpha+W^{-1})$. We take $F_0$ sufficiently large for both applications and then take $M$ in \eqref{eq:8.4} sufficiently large for the required gains, durations and exterior errors. We use the same $\tau$ in the prefix and suffix, with the shorter record chosen deterministically. The estimates on the suffix are uniform over lengths between the indicated positive multiples of $T$ and over the finite range of connection counts. We can specify $\tau$ last and use these estimates at the resulting cut $s_1$.
+
+For (a) we use the tests on actual arrays proved at \eqref{eq:10.2}. For the regularity probabilities in (c) we use the interior resampling estimates with $\eta_*$ sufficiently small for the finite collection of tests. The remaining exterior and probability tests only use strips at distances between $\Delta_*T/2$ and $3T$ from every time in the cell. We can apply the estimate for events separated from the central layers with an error target fixed once $\Delta_*$ and the loss fractions have been fixed. By Markov's inequality the conditional probability requirements cost at most a fixed factor, and we can assign smaller product errors to each member of the finite list. This proves the frequency assertion in part (i). We recall that we chose the lag $l_0$ in part (ii) after the principal radii. None of the principal choices requires a fine band constant.
+
+\emph{Positive probability of an ordinary meeting.} We prove the lower bound $a(\mathfrak{h})\ge c\delta_i$ in part (i). Given one or both passing reports as appropriate, we sample a single fresh prefix with product law $\Pi$ in the box. We define $\mathcal{E}$ to be the event that the prefix tests hold for all exteriors with the following convention on $I$. We require positive conditional probability, over a common product filling of $H^-$, that the joint regularity tests there hold for all exteriors. With this convention $\mathcal{E}$ is measurable in the prefix weights outside $H^-$. It supplies qualifying completions, so all the estimates allowing arbitrary fillings apply on $\mathcal{E}$.
+
+We augment the prefix with independent auxiliary randomness. We claim that there exists an event $\mathcal{E}_{\mathrm{full}}$ of probability at least a uniform $c>0$ such that $\mathcal{E}_{\mathrm{full}}\subset\mathcal{E}$ almost surely, and such that the ordinary reference paths first meet backwards in the cell. To define this event, we impose all the prefix tests. On $I$, for the regularity tests for all exteriors, we now use the actual fresh weights including those in $H^-$. We also impose the auxiliary meeting event on $I$, extending the common weights in $|X|\le D$ by independent product weights outside this region. The resulting auxiliary array has product law. Its meeting test has failure probability at most $0.10$, and the two regularity requirements together have failure probability at most $0.02$. Actual success of the regularity tests implies the conditional positivity required in $\mathcal{E}$ almost surely, by Fubini's theorem.
+
+On each prefix reward interval, Lemma~\ref{thm:8.1} gives a uniform positive probability that a single draw succeeds for both exteriors, since their fresh regions agree after translation. On each of the other intervals outside $I$ the probability of joint success is at least $0.98$ by the union bound. All these intervals have disjoint counted layers, so the lower bounds multiply. For the meeting assertion, by the second reward both ordinary reference paths start $I$ in $|X|\le\sigma$, and by the paired rewards they end $I$ within $\sigma$ of $-z_0$ and $z_0$, respectively. They stay in the shared region across $I$ by the barrier argument. We can apply the meeting assertion with the common input profile of these two paths separately in each experiment. The reference paths themselves agree between experiments back to $s_0$. This proves the claim.
+
+For a single passing report, we restrict to $\mathcal{E}_{\mathrm{full}}$ and denote the ordinary option by $o$. Given the prefix, the admissible interval for $q$ in \eqref{eq:10.5} is $(m^o-\delta_i,m^o]$. By $|m^o|\le2B$ it is contained in $\mathcal{I}$ for large $n$, and its length is $\delta_i$. Using \eqref{eq:10.6}, we find that the fresh suffix realizes $\mathcal{S}$ and this interval with probability at least $c\delta_i$. On that event the reported bin and the ordinary meeting in the cell both occur, since the terminal choices use the two prescribed sides. Integrating over the prefix and auxiliary randomness in \eqref{eq:9.5} gives $a(\mathfrak{h})\ge c\delta_i$. This finishes part (i).
+
+\emph{Identifying both refined densities.} We show that on $\mathcal{E}$ and $\mathcal{S}$ the finer report densities of the two reports are given by the same pair of functions. Fix two passing principal reports $\mathfrak{h}_1,\mathfrak{h}_2$ as in part (iii). We identify the boxes by the translation of their centers and identify the descendants $c'$ at lag $l_0$ under this translation. Since $B_{c'}$ is inside $H^-$, the product law for this summand in \eqref{eq:9.8} factors as
+\[
+\Pi_{c'}(du)\,\Pi_+,
+\]
+where we now use $u$ for the array of prefix weights in the current box outside $B_{c'}$, and $\Pi_{c'}$ for their product law. The two exteriors may have different suffix tests and different functions defining $q$, but the visible prefix has the same law $\Pi_{c'}$ in the two reference measures. Both $\mathcal{E}$ and the two lists $r_p$ on this event are measurable in $u$.
+
+For fixed $u$ on $\mathcal{E}$ and $q\in\mathcal{I}$ we fill the entire descendant box with product weights, denoting the integral by $\mathbb{E}_{c'}$. For each filling we compute the reference paths and $m^*$ from the prefix in every option. Let $M_{c'}$ be the event that the two ordinary reference paths first meet backwards in $c'$. For $O\in c'$ let $S_O$ be the event that the two reference paths in the option at $O$ use the respective children there. We need only the paths back to $s_0$ for these events. We denote by $u_O,w_O$ the two ranks at $O$, recomputed for each filling. We define
+\begin{align*}
+a'_{c'}(u,q)&\coloneqq\mathbb{E}_{c'}\bigl[\mathbf{1}_{M_{c'}}\mathbf{1}_{\{q\le m^o<q+\delta_i\}}\bigr]\qquad\text{and}\\
+b'_{c'}(u,q)&\coloneqq\sum_{O\in c'}\mathbb{E}_{c'}\bigl[K_F(u_O,w_O)\mathbf{1}_{S_O}\mathbf{1}_{\{q\le m^O<q+\delta_i\}}\bigr].
+\end{align*}
+We use zero for both functions off $\mathcal{E}$. These functions are common to the two reports. For each filling, the differences on $J_0$ and the optimization between $s_0$ and $s_1$ use the same weights with the same marked sites in corresponding options. These calculations are measurable, with deterministic choices in the case of ties on null sets.
+
+There is no restriction on the filling inside either integral. For either exterior, on $\mathcal{E}$ and $\mathcal{S}$ with its actual $q\in\mathcal{I}$, we claim that the finer report densities are exactly
+\[
+\bigl(a'_{c'}(u,q),b'_{c'}(u,q)\bigr)
+\]
+for almost every visible draw. To see this, note that in \eqref{eq:9.5} and \eqref{eq:9.6} at the finer level the integration is precisely over $B_{c'}$. For every option the bin condition is equivalent to \eqref{eq:10.5}, and on this condition the actual paths agree with their reference paths through the time range of $c'$. The ordinary meeting test and the success tests then agree with $M_{c'}$ and $S_O$, respectively. The interval width for the test is $\delta_i$, since the raw bin has remained the same and we computed the reference heights in units of $A_i$. The two ranks and their weight are integrated as in the finer displaced density. By the Fubini argument for uniqueness, any exceptional fillings have product measure zero. We used here that the scalar threshold in both integrals is independent of the hidden draw.
+
+\emph{The mass of the common measure.} We bound the two conditional laws from below by a common measure with uniformly positive mass. Let $\varphi$ be a nonnegative Borel function of the density pair. By \eqref{eq:9.8} the ordinary conditional law of a refinement of $\mathfrak{h}_j$ has density given by the finer ordinary density divided by $a(\mathfrak{h}_j)$ relative to the refinement reference measure, for $j=1,2$. We restrict the integral of the test function to $\mathcal{E}$ and $\mathcal{S}$ and to $q\in\mathcal{I}$. For each fixed visible prefix we substitute the preceding expression for the pair of densities, then push the suffix measure forward by $q$ and apply \eqref{eq:10.6}. Since $a(\mathfrak{h}_j)\le C_a\delta_i$ for both reports, we obtain the following common lower bound on the two conditional expectations:
+\[
+\frac{c}{C_a\delta_i}\sum_{c'}\int\int_{\mathcal{I}}a'_{c'}(u,q)\,\varphi\bigl(a'_{c'}(u,q),b'_{c'}(u,q)\bigr)\,dq\,d\Pi_{c'}(u).
+\]
+This defines a common measure on the space of density pairs.
+
+To compute a lower bound on its mass we set $\varphi=1$ and insert the hidden product integral defining $a'_{c'}$. For each descendant the product law of its hidden weights together with $\Pi_{c'}$ is exactly the same full prefix law $\Pi$. We may now integrate the auxiliary randomness as well and restrict to $\mathcal{E}_{\mathrm{full}}$. On this event exactly one descendant contains the ordinary reference meeting by the half-open partition of the current cell. For this descendant the admissible interval of $q$ has length $\delta_i$ inside $\mathcal{I}$. The sum of the integrals is therefore at least $\delta_i\mathbb{P}(\mathcal{E}_{\mathrm{full}})\ge c\delta_i$. This cancels the denominator independently of the number of descendants. We conclude that the common measure has uniformly positive mass, which proves part (iii) and finishes the proof.
+\end{proof}

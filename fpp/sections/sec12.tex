@@ -1,0 +1,127 @@
+\section{Location of three arms on a list of scales}\label{sec:12}
+
+We need to control all three paths at the fork simultaneously at many different heights. In this section $M$ denotes an error exponent, independently of the cap. We cannot condition on the location of the fork and then appeal to independence of the costs in disjoint regions. We instead fix a possible location, construct events in disjoint bands around that location and take a union bound over the possible locations only at the end.
+
+\begin{theorem}\label{st:12.1}
+Consider the systems in Proposition~\ref{st:11.1}, with two observations on row zero. We allow either the ordinary graph or one displaced option with its cut at the candidate fork $O$. In the latter case the graph is ordinary outside the cut and a bounded number of exceptional addresses within bounded distance of $O$. Let $s$ denote the depth of $O$, let $(x(O),t(O))$ be its coordinates and assume
+\[
+c_*n\le s\le n^K,\qquad c_*>0\qquad\text{and}\qquad K>3.
+\]
+Suppose the launch depth lies between $4n^K$ and a fixed polynomial in $n$. Fix $0<\gamma<\min(1/4,\kappa/4)$ with $\kappa$ from \eqref{eq:11.5}. Let $T_i=2^{r_i}$ with $1\le i\le J$ be a deterministic list of distinct dyadic records with fixed exponent $\alpha$ and constant as in \eqref{eq:8.7}. For fixed $a,c_J>0$, suppose
+\[
+n^a\le T_i\le n^{\gamma/2}\quad\text{and}\quad J\ge c_J\log_2n.
+\]
+Let $\rho\coloneqq v(d)$. For every $\varepsilon>0$ and $M<\infty$ there exists $C<\infty$ such that, except on an event of probability $O(n^{-M})$, the following assertion holds whenever the paths have their fork at $O$. At all but at most $\varepsilon J$ indices we have
+\begin{equation}\label{eq:12.1}
+|x-x(O)-\rho(t-t(O))|\le Cw_{T_i}\qquad(|t-t(O)|\le5T_i)
+\end{equation}
+for every vertex $(x,t)$ of the two outgoing arms and the incoming stem in the indicated levels. The assertion holds simultaneously for any deterministic list of polynomial length of systems, candidate centers and lists of heights. The exceptional indices may depend on the system and the center.
+\end{theorem}
+
+In particular, if we shift the transverse origin by $O(w_{T_i})$ and divide the displacement from that origin by $w_{T_i}$, the resulting coordinate stays bounded. This bound is independent of the radii of the boxes in which we later resample the costs.
+
+\begin{proof}
+\emph{Scales and orientations.} We write $H_m\coloneqq2^m$, $W_m\coloneqq w_{H_m}$, $F_m\coloneqq A_{H_m}$ and $R^*_m\coloneqq W_m/H_m$. For $0<\lambda<\alpha/4$ to be chosen, we use the record indices $\mathcal{R}_\lambda$ in \eqref{eq:8.18}. Recall that $j(m)$ denotes the last such index at or below $m$, and $g(m)=m-j(m)$. We set $j(0)=g(0)=0$ and $W_0=R^*_0=1$. We call each $r=r_i$ a target index. At a target index, $g(r)\le C$ as proved after \eqref{eq:8.18}. Further, $W_m/W_r\le C2^{-\kappa_0(r-m)}$ for $1\le m\le r$ by \eqref{eq:8.16} with $\kappa_0>0$ independent of $\lambda$. For a small $\nu>0$ we define
+\[
+N\coloneqq\lfloor\log_2n\rfloor,\qquad m_b\coloneqq\lceil2\nu\log_2n\rceil,\qquad m_c\coloneqq\lfloor\gamma N\rfloor\qquad\text{and}\qquad m_*\coloneqq\max\{m:16H_m\le s\},
+\]
+where $\nu$ is specified below. In particular $m_c<m_*$. We apply Proposition~\ref{st:11.1} with return bound $n^\nu$ and use \eqref{eq:11.5}. For each arm, we take $\iota$ as there. Throughout this proof we use unscaled coordinates. At the first hit of elapsed level $u=\iota(t-t(O))$ we define $X_O(u)\coloneqq\iota(x-x(O))-\rho u$, with $X_O(0)=0$. For $m_b\le m\le m_*$ any segment between first hits in $[H_m/2,4H_m]$ stays strictly inside the slab of elapsed levels $[H_m/4,5H_m]$. Indeed a larger excursion would require a return of length much greater than $n^\nu$. This slab misses the cut and is physical throughout. The segment minimizes against ordinary trials inside it.
+
+\emph{Deterministic tests for open crossings.} We fix the candidate $O$ before looking at paths. Let $J_1$ be a sufficiently large constant to be specified below and let $h\coloneqq H_m$. For each record index $j\in\mathcal{R}_\lambda$ with $j_0\le j<m$ we apply \eqref{eq:8.21} with $U=H_j$, $R_*=R^*_j$, $\Delta_*=F_j/W_j$, $l=m-j$ and each of the signs $\sigma=\pm1$. We take $j_0$ sufficiently large for \eqref{eq:8.21}. In particular we use the labels $e_l$ and the numbers
+\[
+q_l=\sigma(v(e_l)-\rho)\quad\text{and}\quad d_l=c'2^{-\varepsilon'l}R^*_j
+\]
+with $c',\varepsilon'>0$ chosen there. We suppress their dependence on $j$ and $\sigma$. For the next test, at every vertex $(x,t)$ in the indicated direction from $O$ we use $u=\iota(t-t(O))$ and transverse coordinate $\sigma(\iota(x-x(O))-\rho u)$. At first hits the latter equals $\sigma X_O(u)$.
+
+In these coordinates we take lines $z+q_lu$ with intercepts of mesh $d_lh/32$ covering
+\[
+|z|\le2^{J_1l}W_m+10(C+1)hR^*_j
+\]
+and one extra step at each end. We take $C$ to dominate the upper bound on $q_l/R^*_j$. We say that a line passes the test if there exists a simple optimal open crossing between some pair of boundary endpoints of $[h/4,5h]$ staying within $d_lh/32$ of that line at every vertex. This event depends only on the ordinary edges of the open slab. For the stem we rotate by a half turn, which gives the same forward velocity $\rho+\sigma q_l$.
+
+The failure probability per line is at most $C\exp(-c2^{cl})$. To see this, we use the open free optimizer at tilt $e_l$ from the lower station nearest the line. Let $H'\coloneqq19h/4$ denote the height of this slab. By \eqref{eq:4.13} its score has a stretched exponential lower tail in units $A_{H'}(e_l)$, since the expected negative part is at most this scale by definition and the positive part is controlled by \eqref{eq:4.12}. Let $w'\coloneqq w_{H'}(e_l)$. Applying \eqref{eq:4.12} to this optimizer, we obtain a stretched exponential tail for the diameter in the characteristic frame in units of $w'$, absorbing the $O(w')$ change of center by \eqref{eq:4.17}. The cap is admissible since $h\ge2^{m_b}$. By \eqref{eq:4.18} we have $w'\asymp w_h(e_l)$, so \eqref{eq:8.21} implies $d_lh/w'\ge c2^{3\varepsilon'l}$. This also absorbs rounding for large $l$, and one can increase the prefactor for bounded $l$. The free optimum minimizes for its own endpoints. On the event that the diameter and rounding error together are less than $d_lh/32$, it witnesses the test. The number of intercepts is at most $C2^{C(J_1)l}$ since $W_m\le C2^lW_j$ and $d_lh=c'2^{(1-\varepsilon')l}W_j$.
+
+Let $U_m$ be one plus the largest failed $l$ for either orientation or sign, or one if all pass. Summing the tails over intercepts and $l$ yields
+\begin{equation}\label{eq:12.2}
+\Pb(U_m>z)\le C\exp(-c2^{cz})\qquad(z\ge1).
+\end{equation}
+For fixed $O$ the slabs for distinct $m$ in one residue class modulo six are disjoint, so the variables in that class are independent. All these tests are for the deterministic range of $m$ of this candidate.
+
+\emph{A consequence of uniqueness.} Consider $h/2\le u<u'\le2h$ with $u'\ge h$ and $u'-u\ge h/2$, and suppose $|X_O(u')|\le2^{J_1l}W_m$. For $l\ge U_m$ in the tests,
+\begin{equation}\label{eq:12.3}
+\sigma\,\frac{X_O(u')-X_O(u)}{u'-u}\ge q_l+d_l\quad\Longrightarrow\quad\sigma\,\frac{X_O(4h)-X_O(u')}{4h-u'}>q_l-d_l.
+\end{equation}
+Indeed, suppose the hypothesis holds and the conclusion fails. We take a mesh line whose transverse coordinate at $u'$ is smaller than $\sigma X_O(u')$ by an amount between $d_lh/8$ and $d_lh/4$. The intercept lies in the tested range by the two bounds on $u'$ and $q_l$. At $u$ the arm lies to the left of the line by at least $d_l(u'-u)-d_lh/4\ge d_lh/4$. At $4h$ it lies to the left of the line by at least $d_l(4h-u')-d_lh/4$. At $u'$ it lies to the right by at least $d_lh/8$. The optimal crossing witnessing the test is simple and touches the boundary rows only at the ends. Each of the three arm points can be joined horizontally away from the tube to the corresponding side of a large rectangle containing both paths. By planar separation the arm intersects the crossing both before and after the middle point. These are distinct vertex contacts by simplicity. The intervening arm piece, which contains the middle point outside the tube, differs from the corresponding crossing subarc. Both minimize between the two contacts in the ordinary open graph, contrary to almost sure uniqueness. No monotonicity of the level along the arm was used.
+
+Figure~\ref{fig:6} illustrates the two intersections in the proof of \eqref{eq:12.3}. Both paths can move backwards in height. Using the horizontal segments to the boundary allows a comparison of their positions without ordering their visits to the same level.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.635cm,y=0.635cm]
+\fill[color={rgb,255:red,229;green,239;blue,239}] (2.85,0)--(4.05,0)--(8.37,7.10)--(7.20,7.10)--cycle;
+\draw[color={rgb,255:red,0;green,100;blue,91},line width=0.4pt,dash pattern=on 3pt off 2pt] (2.85,0)--(7.20,7.10);
+\draw[color={rgb,255:red,0;green,100;blue,91},line width=0.4pt,dash pattern=on 3pt off 2pt] (4.05,0)--(8.37,7.10);
+\draw[color={rgb,255:red,152;green,63;blue,37},line width=0.4pt,dash pattern=on 3pt off 2pt] (0,5.61)--(3.70,5.61);
+\draw[color={rgb,255:red,152;green,63;blue,37},line width=0.4pt,dash pattern=on 3pt off 2pt] (7.68,2.33)--(11.82,2.33);
+\draw[color={rgb,255:red,152;green,63;blue,37},line width=0.4pt,dash pattern=on 3pt off 2pt] (0.12,0.74)--(2.22,0.74);
+\draw[color={rgb,255:red,0;green,100;blue,91},line width=1.2pt,line join=round]
+  (3.30,0)--(3.93,0.63)--(3.93,1.01)--(4.60,1.48)--(4.50,2.01)--(4.90,2.48)--(5.47,2.96)--(5.58,3.68)--(6.15,4.01)--(6.20,4.68)--(6.83,5.11)--(7.12,5.79)--(7.07,6.29)--(7.76,7.10);
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.2pt,line join=round]
+  (2.22,0.74)--(2.85,1.23)--(3.73,1.11)--(4.85,1.58)--(6.15,1.73)--(7.68,2.33)--(8.03,2.68)--(6.53,3.06)--(6.63,3.39)--(4.95,3.84)--(5.10,4.46)--(3.70,5.61);
+\fill[color={rgb,255:red,22;green,59;blue,89}] (2.22,0.74) circle (2pt) (7.68,2.33) circle (2pt) (3.70,5.61) circle (2pt);
+\draw[color=black!55,line width=0.4pt] (0,0) rectangle (11.82,7.10);
+\node[anchor=west] at (11.9,7.10) {$5h$};
+\node[anchor=west] at (11.9,5.61) {$4h$};
+\node[anchor=west] at (11.9,2.33) {$u'$};
+\node[anchor=west] at (11.9,0.74) {$u$};
+\node[anchor=west] at (11.9,-0.05) {$h/4$};
+\node at (7.75,7.55) {open crossing};
+\node[color={rgb,255:red,22;green,59;blue,89}] at (3.05,5.96) {arm};
+\end{tikzpicture}
+\caption{Schematic of a configuration excluded by uniqueness. The shaded region consists of the points at horizontal distance at most $d_lh/32$ from the test line. The arm would cross the optimal open path on either side of the first hit of $u'$. The dashed horizontal segments indicate which side of that path contains each of the three selected vertices.}\label{fig:6}
+\end{figure}
+
+\emph{Propagation of a large displacement.} We fix $\chi>0$ with $5\chi<\min(1/6,\kappa_0/2)$ and take $J_1$ sufficiently large that $\vartheta\coloneqq1/J_1<\chi/4$. For $m_b\le p\le m_*$ we define
+\[
+b_p\coloneqq\log_2\left(1+\frac{\max_{0\le u\le2H_p}|X_O(u)|}{W_p}\right).
+\]
+By the length estimate, $b_p\le p+C$. We choose one lower record index $j$ for each $m$ in such a way that \eqref{eq:12.3} applies successively at $p=m,\dots,m_*$. There are two requirements. We need $p-j\ge U_p$ for the test to pass, and $J_1(p-j)\ge b_p$ for the intercepts to cover the observed displacement. For $m_b\le m\le m_c$ we set
+\[
+z_m\coloneqq j_0+2+\left\lceil\max_{m\le p\le m_*}\{U_p+\vartheta b_p-(p-m)\}\right\rceil\quad\text{and}\quad u_m\coloneqq(m-z_m)_+.
+\]
+We take $j\coloneqq j(u_m)$. If $j\ge j_0$ then $p-j\ge U_p+\vartheta b_p$ for all these $p$, ensuring the mesh bound in \eqref{eq:12.3} with $l=p-j$. A secant on $[H_m,2H_m]$ of duration at least $H_m/2$ and absolute slope above $(C+1)R^*_j$ would propagate in its own sign to index $m_*$. Indeed, we increase $C$ if necessary to start above $q_l+d_l$, and apply \eqref{eq:12.3}. The new endpoints $u',4H_p$ are admissible at index $p+1$, and $q_l-d_l>q_{l+1}+d_{l+1}$ by \eqref{eq:8.21}. At the final index \eqref{eq:11.5} is violated, since monotonicity of $f'$ and \eqref{eq:8.21} give derivative discrepancy at least $cF_j/W_j\ge c2^{-j}\ge cn^{-\gamma}$, while $s^{-\kappa}=O(n^{-\kappa})$. Here $F_j$ is bounded below and $W_j\le C2^j$. Comparing the two endpoints and each internal level to the farther endpoint bounds the oscillation on $[H_m,2H_m]$ by $CH_mR^*_j$. For $j<j_0$ this also holds by the length estimate and the positive lower bounds on the finitely many $R^*_j$.
+
+By \eqref{eq:8.18} at $u_m$ and $W_{u_m}\le CW_m$, we have
+\[
+H_mR^*_j\le CW_m2^{z_m+2\lambda g(u_m)},
+\]
+including $u_m=0$.
+
+\emph{Bounding the oscillation at a target scale.} The initial displacement up to $H_{m_b}$ is $O(2^{m_b})$. We sum the oscillations and divide by $W_p$. We use $W_p\ge c2^{p/3}$ and the second bound of \eqref{eq:8.18} on $W_m/W_p$. Reserving a factor $2^{-(p-m)/6}$ for summation, we have for $m_b\le p\le m_c$,
+\begin{equation}\label{eq:12.4}
+b_p\le C+\max\left\{0,m_b-p/3,\max_{m_b\le m\le p}\bigl[-(p-m)/6+2\lambda g(m)+z_m+2\lambda g(u_m)\bigr]\right\}.
+\end{equation}
+For each target $r$ we define
+\begin{align*}
+G_r&\coloneqq\max_{0\le m\le m_c}(2\lambda g(m)-\chi|m-r|)_+,\\
+U^*_r&\coloneqq\max_{m_b\le m\le m_*}(U_m-\chi|m-r|)_+\qquad\text{and}\qquad B_r\coloneqq\max_{m_b\le p\le m_c}(b_p-5\chi|p-r|)_+.
+\end{align*}
+We choose $\nu$ small depending on $\chi,a$ so that $m_b-p/3\le5\chi|p-r|$ throughout. For example, for $p\ge r/2$ we take $m_b\le r/6$, and otherwise take $m_b\le5\chi r/2$. To bound $z_m$, for $p\le m_c$ we use $b_p\le B_r+5\chi|p-r|$, and for $p>m_c$ we use $b_p\le p+C\le2|p-r|+C'$ since $r\le(\gamma/2)\log_2n$. It follows that
+\[
+z_m\le C+U^*_r+\vartheta B_r+2\chi|m-r|,
+\]
+using $|p-r|\le|m-r|+p-m$ and $2\chi<1$. The two gap terms in \eqref{eq:12.4} sum to at most $2G_r+2\chi|m-r|+\chi z_m$. We insert these bounds and use $|m-r|\le p-m+|p-r|$. Since $(4+2\chi)\chi<\min(1/6,5\chi)$, the distance terms are absorbed by the negative terms in \eqref{eq:12.4} and in $B_r$. Maximizing and absorbing the remaining $(1+\chi)\vartheta B_r$, we have
+\begin{equation}\label{eq:12.5}
+B_r\le C(1+G_r+U^*_r).
+\end{equation}
+
+\emph{Counting the exceptional indices.} We take $2\lambda<\chi$. A run of $l$ nonrecord indices in $[1,m_c]$ contributes positively to $G_r$ at an outside target only up to distance $2\lambda l/\chi$ on either side. For a target inside the run, $g(m)\le g(r)+|m-r|$ in it and $g(r)$ is bounded. Except at at most $4\lambda m_c/\chi$ targets, $G_r$ is bounded by a fixed constant. We take $\lambda$ small enough to make this count at most $\varepsilon J/2$. This choice precedes $j_0$ and the constants in \eqref{eq:12.2}, as $\kappa_0$ was independent of $\lambda$.
+
+The number of targets with $U^*_r>D$ is bounded by
+\[
+\sum_{m=m_b}^{m_*}\1_{\{U_m>D\}}\bigl(1+2(U_m-D)/\chi\bigr).
+\]
+By \eqref{eq:12.2}, for any fixed positive exponential parameter the exponential moments of these summands tend uniformly to one as $D\to\infty$. In each residue class modulo six we apply the exponential Markov inequality at threshold $\varepsilon J/12$. There are $O_K(\log n)$ summands and $J\ge c_J\log_2n$. We first take the parameter sufficiently large and then $D$ sufficiently large to make the error $O(n^{-M'})$ for any required $M'$. We sum over classes and over the polynomial list, choosing $M'$ to cover that list. The same tests in slabs of elapsed levels apply to all three arms.
+
+On the remaining targets $r$, the quantity $b_{r+2}$ is bounded by \eqref{eq:12.5} since $r+2\le m_c$. By $W_{r+2}\le CW_r$ this covers first hits through $5T_i$. Other visits to these levels are within $O(n^\nu)$ stations of the first hits by Proposition~\ref{st:11.1}. Visits on the wrong side of the fork are within $O(n^\nu)$ of it by the same return bound. This is $o(W_r)$ by $W_r\ge cn^{a/3}$ and the choice of $\nu$, proving \eqref{eq:12.1}.
+\end{proof}

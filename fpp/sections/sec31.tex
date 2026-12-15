@@ -1,0 +1,123 @@
+\section{Sharp moment criteria on compact sets}\label{sec:31}
+
+\begin{definition}
+Let $K$ be a nonempty compact subset of $\{(s,x;t,y)\in\R^4:s<t\}$. We write $\|\cdot\|_K$ for the supremum norm on the space $C(K)$ of continuous real functions on $K$. For finite products of such spaces we take the maximum of the component norms. For $1\le p<\infty$, we define the Wasserstein distance of order $p$ between two laws on a normed space to be $\inf(\E\|U-V\|^p)^{1/p}$, where the infimum runs over pairs of random elements $U,V$ with the prescribed laws.
+\end{definition}
+
+For $j\in\N$ and independent costs $\tau_1,\dots,\tau_j$ of law $\nu$, we define $Y_j\coloneqq\min_{1\le i\le j}\tau_i$. By independence $\Pb(Y_j>t)=S(t)^j$ for $t\ge0$. We fix one of the three passage rules of Theorem~\ref{st:1.1}. Let $j$ denote the number of admissible initial edges for lattice durations of at least two. Thus $j=4$ in the plane, $j=3$ in the closed slab and $j=1$ in the open strip.
+
+The minimum $Y_4$ enters the moment condition in the shape theorem of Cox and Durrett \cite{CD81} and the criterion for summability of probabilities of deviations of linear order in \cite[Theorem~1]{Ahl15}. For the field on $K$, we need to control the largest such minimum over $O_K(N^{5/3})$ possible endpoints on the scale $N^{1/3}$. This accounts for the exponent five in the following result. In the proof we separate the contribution of an endpoint minimum from the remaining cost of reaching a nearby square perimeter. We can bound the latter cost using a strictly higher moment.
+
+\begin{theorem}\label{st:31.1}
+Assume the hypotheses of Theorem~\ref{st:1.1} for field convergence, including \eqref{eq:2.6} for the chosen rule. For $0<p<5$ the family $\{\|M_N\|_K^p:N\ge N_0\}$ is uniformly integrable for some $N_0<\infty$. For $5\le p<\infty$ the same conclusion holds if and only if
+\begin{equation}\label{eq:31.1}
+\E Y_j^p=p\int_0^\infty t^{p-1}S(t)^j\,dt<\infty.
+\end{equation}
+In the cases of uniform integrability we have
+\[
+\lim_{N\to\infty}\E\|M_N\|_K^p=\E\|\mathcal{L}\|_K^p<\infty
+\]
+in time-first notation. For $p\ge1$ we also have convergence of laws on $C(K)$ in Wasserstein distance of order $p$ in these cases. If \eqref{eq:31.1} fails, the absolute $p$-th moment of $M_N$ at every prescribed argument in $K$ is infinite for all sufficiently large $N$.
+
+These conclusions hold for arbitrary deterministic sequences of lattice origins and velocities in a fixed compact velocity interval. For a finite list of fields with a joint weak limit, the conclusions about the norms and laws hold for the product space with its maximum norm, with the condition imposed on each component for its own passage rule and compact set.
+\end{theorem}
+
+\begin{proof}
+We couple the two cost tables by \eqref{eq:2.1} with $M=\log^2(2+N)$. We use the centering and scaling for the original law in both fields. We claim that
+\begin{equation}\label{eq:31.2}
+\sup_{N\text{ large}}\E\|M_N^{[M]}\|_K^q<\infty\qquad(1\le q<\infty).
+\end{equation}
+Indeed, by compactness, the interpolation vertices for $K$ have durations at least $c_KN$ for all large $N$, for some $c_K>0$, and transverse displacements from the central line of order at most $N^{2/3}$. After translating the origin to a lattice site within distance one of that line and taking $n$ a sufficiently large constant times $N$, all these vertices are in the range of \eqref{eq:24.5} in the proof of Theorem~\ref{st:24.1}, for fixed $B$ large enough and $\epsilon>0$ small enough in that estimate. The scale there is comparable with $N^{1/3}$. This proves the bound for the unrestricted grid values.
+
+For the restricted grids, \eqref{eq:23.8} bounds the difference of unnormalized scores by $C_K(M+1)\log^2(2+N)$ simultaneously at all the vertices, except on an event of probability $O_J(N^{-J})$ for every $J>0$. Even on this event, a path going vertically to an interior row, horizontally along it and vertically to the other endpoint bounds the cost by $C_KN(M+1)$. The absolute values of the centering terms are at most $C_KN$. Since interpolation uses convex combinations, we obtain \eqref{eq:31.2}. By Theorem~\ref{st:25.1} and truncation, $\|\mathcal{L}\|_K$ has moments of every finite order.
+
+We fix $p>0$, assuming \eqref{eq:31.1} if $p\ge5$. It suffices to prove that
+\begin{equation}\label{eq:31.3}
+\E\|M_N-M_N^{[M]}\|_K^p\longrightarrow0.
+\end{equation}
+To this end, we first give a deterministic bound.
+
+\emph{A path in a finite rectangle.} Let $x,y$ be two lattice sites with vertical separation at least five. We define a finite graph as follows. In all three cases the columns of the rectangle run from the leftmost endpoint column minus five to the rightmost endpoint column plus five. In the plane the rows extend five past the two endpoint levels in each direction. In the closed slab we take all rows between the endpoint levels, including both boundary rows. In the open strip we take only the strictly intermediate rows. We include all edges of the rectangle. For the open strip we also attach $x,y$ as leaves by the prescribed vertical edges.
+
+Let $m$ denote the number of edges in this graph. For nonnegative edge costs $w_e$, let $Y(x)$ and $Y(y)$ denote the least costs incident to $x$ and $y$, respectively. Let $L$ denote the $(j+1)$-st largest edge cost, counting multiplicities. We claim that the graph contains a path from $x$ to $y$ of cost at most
+\begin{equation}\label{eq:31.4}
+Y(x)+Y(y)+mL.
+\end{equation}
+
+We remove all edges whose cost is strictly greater than $L$. There are at most $j$ such edges. We first treat the plane and the closed slab. We call a row \emph{intact} if all its horizontal edges remain and use the analogous definition with vertical edges for a column. There are more than $j$ rows and more than $j$ columns. Thus at least one row and at least one column are intact. All intact rows and columns belong to a single component, since each intact row meets every intact column.
+
+Consider another component containing an endpoint. Let $a_1,a_2$ denote its numbers of occupied rows and columns. Neither an intact row nor an intact column can meet this component, so $a_1,a_2\le j$. Since the component is connected and the lateral margins have width five, it misses both lateral sides. In the plane it also misses the top and bottom sides. On each occupied row we must have removed horizontal edges just to the left and right of the extreme vertices of the component. The corresponding count for vertical edges on each occupied column is at least two in the plane and at least one in the slab. Indeed in the slab $a_1\le3$ precludes occupation of the whole column. We conclude that
+\[
+2a_1+2a_2\le4\quad\text{in the plane}\qquad\text{and}\qquad2a_1+a_2\le3\quad\text{in the slab}.
+\]
+In either case $a_1=a_2=1$, and every removed edge was incident to this isolated endpoint. All other vertices lie on intact rows or intact columns and hence are connected to each other. In the open strip at most one edge has been removed. Every edge of the interior rectangle belongs to a square, so only a leaf can be separated.
+
+If $x,y$ are disconnected, we now restore a cheapest incident edge at the isolated endpoint. A simple path between the endpoints then pays at most $mL$ on edges that were never removed and at most $Y(x)+Y(y)$ on the restored edge. This proves \eqref{eq:31.4}.
+
+\emph{Two estimates for the costs in \eqref{eq:31.4}.} We set $w_e=W_e+1$. This dominates the costs in both tables. Let $r_0\coloneqq\max(5,p)$. We have
+\[
+S(t)^j=o(t^{-r_0}).
+\]
+For $p<5$, this follows from \eqref{eq:2.6} and implies $\E Y_j^p<\infty$ by integration. For $p\ge5$, we use $t^p\Pb(Y_j>t)\le\E[Y_j^p\1_{\{Y_j>t\}}]$ and \eqref{eq:31.1}.
+
+Let $Z_N$ denote the maximum of at most $C_KN^{5/3}$ variables of law $1+Y_j$, with arbitrary dependence. We claim that
+\begin{equation}\label{eq:31.5}
+\E Z_N^p=o(N^{p/3}).
+\end{equation}
+For $p<5$ and each $u>0$, the union bound gives
+\[
+\Pb(Z_N>uN^{1/3})\le C_KN^{5/3}\Pb(1+Y_j>uN^{1/3})\longrightarrow0.
+\]
+The probability on the left is bounded by $\min(1,C_K'u^{-5})$, uniformly in $N$ and $u$. This bound is integrable against $pu^{p-1}\,du$ on $(0,\infty)$, so dominated convergence gives \eqref{eq:31.5}. For $p\ge5$, we fix $\varepsilon>0$ and bound $Z_N^p$ by $\varepsilon^pN^{p/3}$ plus the sum of the individual $p$-th powers exceeding this threshold. The expectation of the sum is bounded by
+\[
+C_KN^{5/3}\E[(1+Y_j)^p\1_{\{1+Y_j>\varepsilon N^{1/3}\}}]=o(N^{5/3}).
+\]
+Dividing by $N^{p/3}$ and letting $\varepsilon\downarrow0$ proves \eqref{eq:31.5}, including the case $p=5$.
+
+We next fix $q$ with $r_0<q<r_0(j+1)/j$. For the variable $L$ on any one of the graphs above, independence of the edges and a union bound over $(j+1)$-element subsets give, for $t\ge2$,
+\[
+\Pb(L>t)\le m^{j+1}S(t-1)^{j+1}\le Cm^{j+1}t^{-r_0(j+1)/j}.
+\]
+Integration of this tail bound gives $\E(mL)^q\le C_qm^{q+j+1}$. The strict inequality $q>r_0$ allows us to sum this estimate even when the sizes of the local rectangles increase as a power of $\log N$.
+
+\emph{Choice of rectangles.} For all large $N$, the endpoints used for interpolation on $K$ lie on $O_K(N)$ rows, with $O_K(N^{2/3})$ sites per row, in a translated box of radius $O_K(N)$. Let $R\coloneqq\lceil\log^{3/2}(2+N)\rceil$. From each possible initial site we take the graph of \eqref{eq:31.4} to a site in the same column $9R$ rows above it. From a terminal site we take the graph to the site $9R$ rows below it. We call these the \emph{local graphs}. Since $9R<c_KN$ for all large $N$, a path to the added site must meet every square perimeter of integer radius in $[4R,8R]$ about the original site, and respects the original passage rule up to the first such contact at each radius. For each pair of actual endpoints used in interpolation we also take the graph of \eqref{eq:31.4} between them. We call these the \emph{full graphs}.
+
+We now take $Z_N$ to be the maximum of the endpoint minima in all these graphs, including the minima at the added sites. Each has law $1+Y_j$, since the endpoint degree is $j$. At each site we need count a given set of incident directions only once, so there are $O_K(N^{5/3})$ minima. Hence \eqref{eq:31.5} applies. Let $L_{\mathrm{loc}}$ and $L_{\mathrm{all}}$ denote the maxima of $mL$ over the local and full graphs, respectively. There are $O_K(N^{5/3})$ local graphs with $m=O(R^2)$ and at most $O_K(N^{10/3})$ full graphs with $m=O_K(N^2)$. Bounding the $q$-th power of each maximum by the sum of the $q$-th powers gives
+\[
+\|L_{\mathrm{loc}}\|_q\le C_KN^{5/(3q)}R^{C_q}=o(N^{1/3})\qquad\text{and}\qquad\|L_{\mathrm{all}}\|_q\le C_KN^{C_q},
+\]
+where the little-$o$ estimate follows from $q>5$.
+
+\emph{Comparison on the interpolation grid.} For each pair we select an optimizer in whichever table gives the smaller passage time, with a fixed rule for ties. Its cost is bounded by $C_KN(M+1)$ by the path through an interior row in the modified table. Let $E_N$ denote the event that some selected optimizer leaves the concentric box of radius $N^3$ about the center of the translated box above, or that one of the tests of Lemma~\ref{st:2.2} at scales $R$ and $4R$ fails at some site of this larger box. Leaving the box requires at least $N^3/2$ steps. The bound on the cost is less than $c_1N^3/2$ for large $N$, with $c_1$ as in \eqref{eq:2.2}. Summing that estimate in both laws over all lengths at least $N^3/2$ and all possible starts, and adding the perimeter failure probabilities, gives
+\[
+\Pb(E_N)\le C_KN^{5/3}\sum_{r\ge N^3/2}e^{-cr}+CN^6\,4^{-R}=O_J(N^{-J})\qquad(J>0).
+\]
+
+We first show that the two tables agree along each selected optimizer away from its endpoints. We work on $E_N^c$. At each site the successful perimeters at the two scales have $W+1$ sums bounded by $C_2R$ and $4C_2R$, respectively, both strictly less than $M$ for large $N$. As in Theorem~\ref{st:2.4}, any edge at which the tables differ has cost at least $M$ in each table. If such an edge on the selected optimizer lies outside the two endpoint boxes of radius $2R+2$, we center a successful smaller perimeter at an end of the edge. Both endpoints of the path are outside it. The two contacts of the path immediately before and after the excursion containing this edge can be joined along the perimeter at cost less than $M$. Indeed at most one boundary cuts the square, so the allowed part of the perimeter is connected, even when we keep only strictly intermediate rows in the open strip. The resulting strict improvement is impossible.
+
+We next construct a trial path in the other table. For each endpoint we take a successful larger perimeter centered at that endpoint. The two perimeters are disjoint. We keep the part of the optimizer from its last contact with the initial perimeter to its first subsequent contact with the terminal perimeter. This part lies outside the smaller endpoint boxes and has the same cost in both tables. In the other table, we join each endpoint to the prescribed contact by taking the path given by \eqref{eq:31.4} in the local graph up to its first contact with the perimeter and then an allowed perimeter arc. In the open strip all these contacts are strictly interior. After erasing loops we obtain an admissible path. The two additions cost at most $4Z_N+2L_{\mathrm{loc}}+8C_2R$ in total. On $E_N$ we can instead bound both passage costs by $2Z_N+L_{\mathrm{all}}$ using the full graphs.
+
+Writing $T,T^{[M]}$ for the passage times under the chosen rule and taking the maximum over all interpolation pairs $x,y$, we obtain
+\[
+\max_{x,y}|T(x,y)-T^{[M]}(x,y)|\le4Z_N+2L_{\mathrm{loc}}+8C_2R+\1_{E_N}L_{\mathrm{all}}
+\]
+with no independence required between the graphs. By H\"older's inequality,
+\[
+\E[\1_{E_N}L_{\mathrm{all}}^p]\le\Pb(E_N)^{1-p/q}\|L_{\mathrm{all}}\|_q^p=o(1).
+\]
+The centering terms cancel in the difference of the two fields. The interpolation weights agree, and $\alpha$ is bounded away from zero. By \eqref{eq:31.5} and the bounds for the two maxima, the expectation of the $p$-th power of the right side of the comparison is $o(N^{p/3})$. Here we use that the $p$-th power of a sum of four nonnegative terms is bounded by $\max(1,4^{p-1})$ times the sum of their $p$-th powers. This proves \eqref{eq:31.3}.
+
+\emph{Consequences for moments and laws.} The $p$-th powers of the norm differences in \eqref{eq:31.3} converge to zero in $L^1$, so they are uniformly integrable for all large $N$. The same holds for the $p$-th powers of the modified norms by \eqref{eq:31.2} with an exponent greater than $p$. Using $(a+b)^p\le\max(1,2^{p-1})(a^p+b^p)$ for $a,b\ge0$, we obtain uniform integrability for the original fields. Weak convergence and truncation now give convergence of the moments. For a finite product we bound the power of the maximum by the sum of the component powers. The argument then applies to the joint weak limit.
+
+For $p\ge1$, convergence in Wasserstein distance now follows from \cite[Theorem~6.9]{Vil09}. We include the coupling argument. Let $\delta,\eta>0$. Our function space, or finite product of such spaces, is separable. About each point of a countable dense set we take a ball with radius in $(\delta/2,\delta)$ whose boundary has zero limiting mass. This is possible since the corresponding spheres are disjoint for different radii. Finitely many of these balls cover limiting mass greater than $1-\eta$. Subtracting from each ball the union of the preceding ones, we obtain disjoint sets of diameter at most $2\delta$ with boundaries of zero limiting mass. Their probabilities converge by \cite[Theorem~2.1]{Bil99}.
+
+In each of these sets we match the smaller of the two masses by taking that mass times the product of the normalized restrictions when both masses are positive. We couple the remainders by their normalized product times the common remaining mass, omitting this step if that mass vanishes. For large $N$ the remaining mass is at most $2\eta$. The matched contribution to the expected $p$-th power of the distance is at most $(2\delta)^p$. On the remaining part we use $2^{p-1}$ times the sum of the two norm powers. The contribution of terms larger than $B$ tends to zero uniformly as $B\to\infty$ by uniform integrability. The remaining terms contribute at most $2^{p+1}B\eta$. We first take $B$ large and then $\delta,\eta$ small to prove the assertion.
+
+Finally, suppose that \eqref{eq:31.1} fails. At any given argument in $K$, for all large $N$ each lattice passage cost in the interpolation is at least the minimum of the $j$ initial costs. At least one interpolation weight is strictly positive. Since the passage costs enter with the same sign, at this argument
+\[
+|M_N|\ge(c_NY-C_N)^+
+\]
+for a minimum $Y$ of law $Y_j$ at a vertex with positive weight and deterministic $c_N>0$ and $C_N<\infty$. The right side has infinite $p$-th moment. This proves necessity and also precludes finite Wasserstein distance of order $p$ to a limit with finite $p$-th moment.
+\end{proof}
+
+\paragraph{Short lattice durations} The restriction to large $N$ is necessary. Recall the zero convention for nonpositive durations and inaccessible open-strip pairs at height one. Even with this convention \eqref{eq:31.1} with $j=3$ need not give a finite $p$-th moment in a closed slab of height one. Between endpoints in different columns any path must cross a fixed intervening gap between columns on one of two rows. Its cost is at least the minimum of the two corresponding edge costs. For instance, $S(t)=(1+t)^{-2}$ for $t\ge0$ satisfies the closed-slab tail condition and \eqref{eq:31.1} for $p=5$ and $j=3$. For this law $\E Y_2^5=\infty$. For any fixed compact $K$ in the theorem, all contributing lattice durations tend to infinity uniformly.

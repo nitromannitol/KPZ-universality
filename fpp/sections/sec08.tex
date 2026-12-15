@@ -1,0 +1,704 @@
+\section{Comparison of scales and regularity at selected heights}\label{sec:8}
+
+Our goal in this section is to relate the typical size of a fluctuation and the width of the set of endpoints at different heights. We use the approach of \cite[Sections~13, 17--20, 24 and Appendix~K.1]{Fro26}. There are two changes to the argument. First, Theorem~\ref{st:7.1} allows us to use the same lower cutoff $h^\xi$ in $A_h$ at every height. Second, we obtain the comparison with larger heights by a variance bound at a single larger height.
+
+We retain the hypotheses of Proposition~\ref{st:4.1} and the notation of Section~\ref{sec:4}. In particular $\xi=1/16$. Recall that $a_h(y)$ denotes the negative expected score from $(0,0)$ to $(y,h)$ in the open strip. We use $U_i^h$ for the best score over all terminals from $(i,0)$. We recall that $A_h$ includes the minimum of $a_h$, the first absolute moment of $U_0^h$ and the cutoff $h^\xi$.
+
+\begin{definition}
+At a given label $d$, we call a displacement $y$ \emph{affordable} at height $h$ if $a_h(y)\le2A_h$. We refer to this interval of integers as the affordable interval. Its cardinality is $w_h$. When we specify the label in the notation of Section~\ref{sec:2.5}, we write $a_h(y;d)$, $R_i^h(y;d)$, $U_i^h(d)$, $A_h(d)$ and $w_h(d)$, and similarly for the other quantities there. Let
+\[
+\rho\coloneqq v(d),\qquad\Delta_h\coloneqq A_h/w_h,\qquad R_h\coloneqq w_h/h\qquad\text{and}\qquad s_h\coloneqq A_h/h.
+\]
+\end{definition}
+
+The width ratio $R_h$ has a single subscript. We retain $R(\pi)$ and $R_i^h(y)$ for scores. Until we have proved uniqueness, we take $\rho$ to be any contact for the label $d$. Constants are uniform on compact interior label intervals, enlarged slightly when perturbing the label. We take $M_0$ large enough for the common margin in Section~\ref{sec:2} and for Theorem~\ref{st:7.1}. We use an admissible cap for each probability estimate at the specified size. In proving deterministic assertions by transfer it suffices to test caps at most $\log^2(2+N)$ at the reference scale $N$, with a fixed increase of logarithmic exponent at the polynomially related scales used in the tests. We justify each transfer to larger caps.
+
+The main conclusions are the moment bound \eqref{eq:8.5}, the uniqueness of the contact in Section~\ref{sec:8.3}, and Theorem~\ref{st:8.3} on the choice of heights. The last two subsections give the corresponding estimates for rays and for passage times with both endpoints varying.
+
+\subsection{Relative growth and moments of stationary differences}\label{sec:8.1}
+There exists $\zeta_1>0$ such that for all caps through infinity,
+\begin{equation}\label{eq:8.1}
+\frac{\Delta_m}{\Delta_N}\ge c\biggl(\frac{A_N}{\max(A_m,N^\xi)}\biggr)^{\zeta_1}\qquad(2\le m\le N).
+\end{equation}
+Suppose otherwise. We take a sequence of positive exponents $\zeta$ decreasing to zero and choose parameters for which
+\[
+\Delta_m/\Delta_N<\zeta(A_N/\max(A_m,N^\xi))^\zeta.
+\]
+Writing $D\coloneqq\max(A_m,N^\xi)$ and $r\coloneqq A_N/D$, we obtain
+\[
+r\longrightarrow\infty\qquad\text{and}\qquad\log(\Delta_m/\Delta_N)=o(\log r).
+\]
+Here \eqref{eq:4.18} bounds $\Delta_m/\Delta_N$ below by a positive constant. If necessary, we raise $m$ to $\lfloor N^{\xi/2}\rfloor$. The denominator stays $N^\xi$ in that case by \eqref{eq:4.1}, and \eqref{eq:4.18} bounds the new ratio from above by a constant times the old one. By \eqref{eq:2.10} and the comparison of widths at the end of Section~\ref{sec:4} we can now pass to the single cap $\min(M,\log^2(2+N))$ at both heights. Factors bounded above and below do not affect the displayed limits. We redefine $D$ and $r$ at that cap.
+
+We next select heights along which the costs grow geometrically. For a sufficiently large fixed $K$ as in Section~\ref{sec:5} we take the first dyadic heights $m_j$ with $A_{m_j}\ge K^j$ for
+\[
+Dr^{1/3}\le K^j\le Dr^{2/3}.
+\]
+All these heights belong to $(m,N]$, since costs through $m$ are bounded by $CA_m$ and the cost at the last dyadic height through $N$ is at least $cA_N$. Doubling gives $A_{m_j}\le4K^j$. All $m_j\ge cN^\xi$, and $m_j^\xi/A_{m_j}\le r^{-1/3}$. By \eqref{eq:5.1} the ratio $m_{j+1}/m_j$ is at least $(K/(4C))^{1/(1-\eta)}$, hence $s_{m_{j+1}}\le s_{m_j}/2$ for large $K$. The increasing sequence $\log(\ell_d(s_{m_j})/s_{m_j})$ has variation at most $\log(\Delta_m/\Delta_N)+O(1)$ by \eqref{eq:4.17}--\eqref{eq:4.18}. Let $V$ denote this variation. The number of indices is of order $\log r$. Since $V=o(\log r)$, we can take integers $b$ tending to infinity such that $b(1+V)=o(\log r)$. We divide the middle half of the indices into consecutive blocks of $b$ indices, discarding any shorter final block. At least one full block has variation at most $CbV/\log r=o(1)$.
+
+We explain why the contradiction of Section~\ref{sec:5} applies to these indices. Let $j_*$ be a middle index of this block. We write $m'\coloneqq m_{j_*}$, $A\coloneqq A_{m'}$ and $W\coloneqq m'\ell_d(s_{m'})$. Each fixed index shift $a$ lies in the block eventually and the corresponding cost ratio is between $K^a/4$ and $4K^a$. Earlier fixed shifts with $s_{m_{j_*-a}}\ge2^as_{m'}$ give $\limsup W/m'\le C2^{-a}$ by the bounded length of the velocity sublevels. Letting $a\to\infty$ gives $W/m'\to0$. Theorem~\ref{st:5.1} gives $A/W\to0$. Each of the two lengths on the sides of $\rho$, divided by the sublevel parameter, is monotone in the same sense as their sum. Their normalized ratios at any fixed multiple of any of these levels therefore have the same subsequential limits as at the center. These are the hypotheses for the inversion \eqref{eq:5.2} and the tilted supporting slopes \eqref{eq:5.3}. Those slopes now stay at a positive margin since \eqref{eq:5.3} gives $|e-d|=O(A/W)$.
+
+We verify that the remaining estimates of Section~\ref{sec:5} apply with the height, cost scale and width there replaced by $m'$, $A$ and $W$, respectively. For a fixed negative shift $-a$, the height $h\coloneqq m_{j_*-a}$ satisfies $A/h\le4K^aA_h/h\to0$. Thus the budget $\epsilon A$ used in \eqref{eq:5.4} is $o(h)$ and dominates $A_h(e)$ for the chosen large fixed shift there, by the same first-moment comparison using \eqref{eq:5.3} and $h^\xi=o(A_h)$. The cap is admissible at each $h$ since $h\ge cN^\xi$. This gives the lower connection at each needed tilt, since each such tilt has a fixed positive margin. On $m'/2\le l\le2m'$ the scales satisfy $A_l\asymp A$ and $w_l\asymp W$, and the cap is again admissible. The translated tube tests in the proof of \eqref{eq:5.5} apply unchanged, as do the two exchanges there if one limiting length ratio is zero. The loss argument for \eqref{eq:5.6} uses $(m')^\xi=o(A)$ and another fixed negative shift, for which $w_h\asymp(W/A)A_h\ge c(a)W$ by the side length ratios. Finally at $l=m'-h$ the endpoint error in \eqref{eq:4.2} is $o(A_l)$, and $|\lfloor\rho l\rfloor-j_l|\le Cw_l$ by \eqref{eq:4.17}. These are precisely the comparisons in \eqref{eq:5.7} and the final comparison on an independent strip of Section~\ref{sec:5}. They bound the limiting sum in the first inequality of \eqref{eq:4.15} strictly below one for some fixed number of exits. This contradiction proves \eqref{eq:8.1}.
+
+\subsubsection*{Changing the label}
+For an integer $k\ge1$, let $m(k)$ denote the first dyadic height at least two for which $w_{m(k)}\ge2k+1$. From \eqref{eq:4.1}, \eqref{eq:4.14}, and \eqref{eq:4.18},
+\[
+ck\le m(k)\le Ck^3\qquad\text{and}\qquad w_{m(k)}\asymp k.
+\]
+We first relate the scales at nearby labels before estimating the centered increment over $k$ stations. For sufficiently small $c_1>0$,
+\begin{equation}\label{eq:8.2}
+\begin{aligned}
+|e-d|\le c_1\Delta_h(d)\quad\Longrightarrow\quad&A_h(e)\asymp A_h(d),\quad w_h(e)\asymp w_h(d)\\
+&\text{and}\quad|v(e)-\rho|\le CR_h(d).
+\end{aligned}
+\end{equation}
+Indeed \eqref{eq:4.17} implies $h|x-\rho|\le Cw_h(1+h\psi_d(x)/A_h)$. In
+\[
+h\psi_e(\rho)=\sup_x\bigl\{(d-e)h(x-\rho)-h\psi_d(x)\bigr\}
+\]
+the expression is bounded by $Cc_1A_h-(1-Cc_1)h\psi_d(x)$. Using also nonnegativity at the maximizing contact $v(e)$ gives $h\psi_e(\rho)+h\psi_d(v(e))\le C'c_1A_h$ and the speed bound. At displacement $y$ the change in mean deficit from $d$ to $e$ is
+\[
+(e-d)(y-h\rho)+h\psi_e(\rho).
+\]
+For $y$ affordable at $d$, meaning $a_h(y;d)\le2A_h(d)$, the absolute change is at most $Cc_1A_h$. At any label, $\E|R_0^h(y)|\le a_h(y)+2d_h$ and this same absolute moment bounds both $e_h$ and $d_h/2$ from above, by free domination and $\E U_0^h\le0$. Testing $j_h(d)$ at $e$ gives $A_h(e)\le CA_h$. For $y$ affordable at $e$, the general change bound $Cc_1(A_h+h\psi_d(y/h))$ and the lower bound $a_h(y;d)\ge h\psi_d(y/h)$ give $h\psi_d(y/h)\le CA_h$ by absorption. Thus the change is again at most $Cc_1A_h$. Testing $j_h(e)$ at $d$ yields $A_h\le CA_h(e)+Cc_1A_h$ with uniform constants. Taking $c_1$ small enough to absorb the last term gives $A_h(e)\asymp A_h(d)$. We have also shown that $a_h(y;e)\le CA_h(e)$ on the affordable interval at $d$, and conversely with $e$ and $d$ interchanged. For $D'\ge1$, contracting the $2D'A_h$ sublevel toward the integer minimizer by $1/(2D')$, rounding toward that minimizer, maps it into the $2A_h$ sublevel by discrete convexity. This bounds the ratio of their lengths by $O(D')$ and proves \eqref{eq:8.2}. By \eqref{eq:4.18} the same hypothesis with a reduced constant gives the comparison simultaneously at all earlier heights.
+
+We define $B\coloneqq A_{m(k)}+k^{3\xi}$ and $s\coloneqq c_2B/k$ with small fixed $c_2$. Then $B=o(k)$ uniformly by Theorem~\ref{st:5.1}. For $|e-d|\le s$ and $r\ge k$ let $h\coloneqq h_e(r)$ be the first dyadic height at least two with $w_h(e)\ge16r$. We have for some $0<\delta<1/2$
+\begin{equation}\label{eq:8.3}
+cr\le h\le Cr^3,\qquad w_h(e)\asymp r\qquad\text{and}\qquad A_h(e)\le CB(r/k)^{1-\delta}.
+\end{equation}
+Here the extra term in $B$ can exceed $A_{m(k)}$. To account for this, we take $V\coloneqq C_0B$ dominating $A_j$ for all $j\le m(k)$ and choose the first dyadic $l\ge2$ with $w_l[V]\ge2k+1$. We have $l\le m(k)$ and $l\ge ck$ because $w_l[V]\le C(l+V)$ by coercivity. For large $k$ we have $V=o(l)$, so \eqref{eq:4.17} at $l/2$ and $l$, together with monotonicity of $\ell_d$, gives $w_l[V]\asymp k$. Repeating the preceding estimate on $h\psi_e(\rho)$ with $(h,A_h)=(l,V)$ yields $l\psi_e(\rho)\le CV$ and $O(V)$ change of deficit on the $2V$ sublevel. It follows that $A_l(e)\le CB$ and $w_l[CB](e)\ge2k+1$ for large fixed $C$. Contraction as above yields $\Delta_l(e)\le CB/k$. For $h\le l$ we have $A_h(e)\le CA_l(e)$ by \eqref{eq:4.9}. For $h>l$ we use \eqref{eq:8.1} at $e$ and the first two estimates of \eqref{eq:8.3}, which follow as for $m(k)$, to obtain
+\[
+A_h(e)^{1+\zeta_1}\le CB(r/k)(B+r^{3\xi})^{\zeta_1}.
+\]
+Since $B\ge k^{3\xi}$, the exponent on $r/k$ after taking roots is $(1+3\xi\zeta_1)/(1+\zeta_1)<1$. It can be increased if needed to give the stated range of $\delta$.
+
+\subsubsection*{Propagation of a large spatial difference}
+We claim that for every $p\ge1$ we have $\|Z^d(k,0)\|_p\le C_pB$ at a cap admissible at $k$. The heights in \eqref{eq:8.3} are then admissible, with a fixed increase of the logarithmic exponent. We show that a difference larger than the asserted scale forces a large difference on a longer interval on a later row. The choice of this longer interval leaves one endpoint deterministic. This allows us to sum the error probabilities over all possible lengths.
+
+For a site $p_0$, define $H(p_0)$ to be the negative of the backward potential $H^d(-p_0)$ in the environment obtained by central reflection. Then $H(q_0)-H(p_0)\ge-T(p_0,q_0)$ for all sites $p_0,q_0$, with equality along the forward rays obtained by the same reflection. When we specify a row, we suppress its height in the argument of $H$. For a station $x\in\Z$ and positive integer $q$ on this row, we define
+\[
+S(x;q)\coloneqq H(x+q)-H(x)-dq.
+\]
+By translation and reflection each such increment has the law of $Z^d(q,0)$. Fix $\sigma=\pm1$, $0\le t\le s$ and $r\ge k$. Let $e\coloneqq d+\sigma t$ and $h\coloneqq h_e(r)$, and let $a_-<a_+$ denote the endpoints of the affordable interval at $h$ and $e$. We consider lengths $r\le q<2r$. We prescribe the right endpoint $x+q$ if $\sigma=1$ and the left endpoint $x$ otherwise. We use $a_\sigma$ to denote $a_+$ when $\sigma=1$ and $a_-$ when $\sigma=-1$. Let $S_{\mathrm{top}}$ denote the centered increment on the row $h$ levels later. For $z\ge CA_h(e)$ the following implication holds simultaneously for all these lengths outside a set of probability at most
+\[
+C\exp\bigl(-c(z/A_h(e))^{\omega_0}\bigr)+C_Jr^{-J}\qquad(J>0).
+\]
+If $\sigma S(x;q)-tq>3z$, there exists an interval $[x',x'+q']$ of length $q'\ge8r$ on the row $h$ levels later, with its specified endpoint shifted by $a_\sigma$, such that
+\[
+\sigma S_{\mathrm{top}}(x';q')-tq'\ge\sigma S(x;q)-tq-3z.
+\]
+
+To prove the implication, we use the initial row as time zero. Let $j\coloneqq j_h(e)$ and define, for $i,y\in\Z$,
+\begin{align*}
+F_i&\coloneqq H(j,h)-H(i,0)-e(j-i)-hb(e)\quad\text{and}\\
+P(y)&\coloneqq H(j,h)-H(y,h)-e(j-y).
+\end{align*}
+For all $y$ we have $F_i\ge R_i^h(y;e)+P(y)$. Let $Y_i$ denote the horizontal coordinate of the first hit of row $h$ by the forward ray from $(i,0)$. For $y=Y_i$, the reverse inequality holds with additive error at most $z$, by calibration and \eqref{eq:6.5}. Indeed, by Proposition~\ref{st:6.1} these chords satisfy the gradient condition at $d$ in \eqref{eq:6.5}, simultaneously for the $O(r)$ stations, with overwhelming probability. The difference between unrestricted cost and open cost for the same chord is independent of the score label, so we may take error $O(r^{\xi/2})=o(A_h(e))$ in a translated polynomial box. We impose $U_i^h(e)\le z$ for each possible starting station $i$. We also impose $R_{i_0}^h(i_0+a_\pm;e)\ge-z$ for the specified station $i_0$. The failure bound follows from \eqref{eq:4.12} on one window and \eqref{eq:4.13} at those two displacements.
+
+For $\sigma=1$, we have $F_x-F_{x+q}=S(x;q)-tq$. Suppose $Y_x\ge x+q+a_-$. We apply the ordered crossing inequality of Section~\ref{sec:2.4} to the starts $(x,x+q)$ and ends $(x+q+a_-,Y_x)$. Comparing the two variational bounds at $Y_x$, we obtain
+\[
+F_x-F_{x+q}\le z+U_x^h(e)-R_{x+q}^h(x+q+a_-;e)\le3z.
+\]
+This contradicts the hypothesis of the implication. We therefore have $Y_x<x+q+a_-$. Comparing the upper bound at $Y_x$ to the lower bound at $x+q+a_+$, we find
+\[
+P(Y_x)-P(x+q+a_+)\ge F_x-F_{x+q}-3z.
+\]
+We take $(x',q')=(Y_x,x+q+a_+-Y_x)$. Then the left side is $S_{\mathrm{top}}(x';q')-tq'$, and $q'\ge a_+-a_-+1=w_h(e)\ge16r$.
+
+For $\sigma=-1$, we have $F_{x+q}-F_x=-S(x;q)-tq$. If $Y_{x+q}\le x+a_+$, we apply the same crossing inequality to the starts $(x,x+q)$ and ends $(Y_{x+q},x+a_+)$. This would yield $F_{x+q}-F_x\le3z$. In the remaining case $Y_{x+q}>x+a_+$, comparison with the crossing from $x$ to $x+a_-$ gives
+\[
+P(Y_{x+q})-P(x+a_-)\ge F_{x+q}-F_x-3z.
+\]
+Here we take $(x',q')=(x+a_-,Y_{x+q}-x-a_-)$. The left side is $-S_{\mathrm{top}}(x';q')-tq'$, which proves the implication for this sign as well.
+
+We now iterate the implication over dyadic classes of lengths. Let $C_3$ be a sufficiently large constant. For $u$ sufficiently large and $j\ge0$, we define
+\[
+r_j\coloneqq2^jk,\qquad J_0\coloneqq\lceil\log_2\sqrt u\rceil\qquad\text{and}\qquad z_j\coloneqq C_3u^{\delta/8}B\,2^{(1-\delta/2)j}.
+\]
+We say that a length $q$ belongs to class $j$ if $r_j\le q<2r_j$. In class $j$ we use the preceding implication with $(r,z)=(r_j,z_j)$. We take $t=s$ for $j<J_0$ and $t=t_{j+1}$ for $j\ge J_0$, where for $j\ge J_0$ we define
+\[
+t_j\coloneqq s/2+\sum_{l\ge j}4z_l/r_l\le s.
+\]
+Indeed the sum at $J_0$ is $O((B/k)u^{-\delta/8})$. Starting from $\sigma S(0;k)>uB$, we apply the implication at the class of each successive length. The classes strictly increase. The losses through all classes below $J_0$ total at most $3\sum_{j<J_0}z_j=O(Bu^{1/2-\delta/8})$. Together with $sk=c_2B$ this is smaller than $uB$, so the input exceeds the needed $3z_j$ at each such stage and the first interval of a class at least $J_0$ has signed increment greater than $s$ times its length. In any class $j\ge J_0$ a signed increment above $t_jq$ has surplus over $t_{j+1}q$ greater than $4z_j$. For a successor of length $q'$ in class $j'>j$, the new signed increment exceeds $t_{j+1}q'\ge t_{j'}q'$. This proves the induction even when some classes are skipped.
+
+The probability that this construction continues indefinitely is zero. At class $j$ all tested sites and levels are within $Cr_j^3$ of the origin by \eqref{eq:8.3}, bounded affordable speeds and geometric summation. For any fixed $k$ and $u$, Theorem~\ref{st:6.3} with arbitrarily large fixed moment order and a polynomial union bound give, almost surely, centered increments $o(r_j)$ for all intervals of this class there. Indeed for moment order $p$ the cost of each test at a fixed positive fraction of $r_j$ is $O_p(r_j^{-p(1-\beta_0)})$, summable even after the polynomial count for $p$ large. This contradicts the positive lower slope $s/2$.
+
+We now sum the failure probabilities of the tests. At class $j$ the specified endpoint and the level are determined by the subset of earlier classes visited, since their shifts $a_\sigma$ and durations are deterministic at each class. For each sign there are at most $2^j$ possible tests, each simultaneous in the other endpoint. By \eqref{eq:8.3} the ratio $z_j/A_h(e)$ is at least $cu^{\delta/8}2^{j\delta/2}$. Summation gives
+\[
+\Pb(|Z^d(k,0)|>uB)\le C\exp(-cu^{\omega_0\delta/8})+C_Jk^{-J}.
+\]
+We integrate to $u=k^2$ with $J>2p+2$. Beyond that cutoff the deterministic bound $Ck(M+1)$ on the absolute increment and the tail probability there suffice, increasing $J$ first. This proves the moment estimate.
+
+We now deduce \eqref{eq:8.4}--\eqref{eq:8.6}. For $H$ large at an admissible cap we take $k=\lfloor c_4w_H\rfloor$ with fixed $c_4>0$ small enough that $m(k)\le H$, using \eqref{eq:4.18} at the last dyadic height through $H$. Here $k\ge cH^{1/3}$. Theorem~\ref{st:7.1} and the estimate at $p=2$ imply $k^{9/20}\le C(A_H+k^{3\xi})$. Since $3\xi<9/20$, this yields
+\begin{equation}\label{eq:8.4}
+A_H\ge cw_H^{9/20}\ge c'H^{3/20}.
+\end{equation}
+We transfer this estimate to every cap by \eqref{eq:2.10} and the width comparison in Section~\ref{sec:4}. At $H=m(k)$ this absorbs the extra term in $B$, so for caps admissible at $|k|$ we have
+\begin{equation}\label{eq:8.5}
+\|Z^d(k,0)\|_p\le C_pA_{m(|k|)}\qquad(k\ne0),
+\end{equation}
+using stationarity for negative $k$. Finally $N^\xi\le CA_N^{5/12}$, $A_m\le CA_N$ and $A_m\ge1$ give $\max(A_m,N^\xi)\le CA_m(A_N/A_m)^{5/12}$. Writing $\Delta_m/\Delta_N=(w_N/w_m)/(A_N/A_m)$, we see that \eqref{eq:8.1} implies, for some $\beta<1$ which we may increase toward one,
+\begin{equation}\label{eq:8.6}
+A_N/A_m\le C(w_N/w_m)^\beta\qquad\text{and}\qquad\Delta_m/\Delta_N\ge c(w_N/w_m)^{1-\beta}\qquad(N\ge m\ge2).
+\end{equation}
+
+\subsection{Unbounded support for limits of maxima of affine functions}\label{sec:8.2}
+We use the following lemma after conditioning on part of the edge costs. We follow the heat equation argument of \cite[pp.~37--38]{Fro26}.
+
+\begin{lemma}\label{st:8.1}
+For each term of a sequence indexed by $a>0$ tending to zero, let $I$ and $J$ be nonempty finite sets. For $i\in I$ and $j\in J$, let $b_i\in\R$ and $0\le c_{ij}\le a$ be deterministic. Let $(U_j)_{j\in J}$ be independent uniform random variables on intervals of uniformly bounded length. Define
+\[
+Y_a\coloneqq\max_{i\in I}\biggl\{b_i-\sum_{j\in J}c_{ij}U_j\biggr\}.
+\]
+The parameters and sets can depend on the term of the sequence. If $Y_a$ converges in distribution to a finite nonconstant random variable $Y$, then the support of $Y$ is unbounded above.
+\end{lemma}
+
+\begin{proof}
+We first write $Y_a$ as a function of independent standard normal variables. Let $\Phi$ denote the standard normal distribution function. For each finite problem we take a vector $G=(G_j)_{j\in J}$ of independent standard normals and write $U_j=u_j+l_j\Phi(G_j)$, where $u_j$ and $l_j$ denote the left endpoint and length of the $j$th interval. Let $F(x)$ denote the function of $x\in\R^J$ obtained by replacing $G$ by $x$ in the resulting expression for $Y_a$. Then $F$ is bounded and Lipschitz, with constants possibly depending on the finite problem.
+
+Fix $u>0$. For $r\in\R$, define
+\[
+f_0(r,x)\coloneqq(r-F(x))/u,\qquad L\coloneqq1/u\qquad\text{and}\qquad\epsilon\coloneqq Ca/u,
+\]
+where $C$ exceeds the common upper bound on $l_j\|\Phi''\|_\infty$. This function is $L$-Lipschitz in $r$, and $f_0-\epsilon|(r,x)|^2/2$ is concave. Indeed each function in the minimum defining $f_0$ has diagonal Hessian bounded above by $\epsilon I_{\mathrm{id}}$, where $I_{\mathrm{id}}$ denotes the identity matrix. A minimum of concave functions is concave. We smooth $f_0$ by convolution in all variables with a smooth compactly supported probability kernel. Both bounds persist by averaging the corresponding inequalities over translations. We continue to denote the resulting function by $f_0$.
+
+We next show that a Gaussian average of $f_0$ remains nearly concave. We define $B$ on $\R$ and choose a distribution function $\Psi$ by
+\[
+B(y)\coloneqq\log(1+e^y)-1\qquad\text{and}\qquad\Psi'(z)\coloneqq c\exp\biggl(-\int_0^zB(y)\,dy\biggr).
+\]
+The exponential decay at $-\infty$ and Gaussian decay at $+\infty$ allow us to normalize the density by the constant $c$. We have $B\ge-1$, $0\le B'\le1$ and $B''\ge0$. For $0\le t\le1$ we define
+\[
+h(t,r,x)\coloneqq\Psi^{-1}\E\Psi\bigl(f_0(r,x+\sqrt t\,G)\bigr),\qquad g\coloneqq\nabla_xh\qquad\text{and}\qquad\mathcal{D}\coloneqq\partial_t-\tfrac12\Delta_x+B(h)g\cdot\nabla_x.
+\]
+On every bounded $r$-interval, the arguments of $\Psi$ lie in a compact interval uniformly in $x$. The average defining $\Psi(h)$ is bounded away from zero and one, so all derivatives used below are bounded there for the smoothed problem. The heat equation for $\Psi(h)$ follows by differentiating the Gaussian convolution and integrating by parts, with right derivative at zero by Taylor expansion. Differentiating the composition gives
+\[
+h_t=\tfrac12\Delta_xh-\tfrac12B(h)|g|^2\qquad\text{and}\qquad\mathcal{D}h_r=-\tfrac12B'(h)|g|^2h_r.
+\]
+In particular $|h_r|\le L$ by comparison, justified below. For a constant unit vector $v=(v_r,v_x)$ in the $(r,x)$ variables let $q\coloneqq\partial_v^2h$. Twice differentiating gives
+\begin{align*}
+\mathcal{D}q={}&-\tfrac12B''(h)(\partial_vh)^2|g|^2-\tfrac12B'(h)q|g|^2\\
+&-2B'(h)(\partial_vh)g\cdot\nabla_x\partial_vh-B(h)|\nabla_x\partial_vh|^2.
+\end{align*}
+At a point where $q>0$ is the largest Hessian eigenvalue and $v$ is a corresponding eigenvector, we have $\nabla_x\partial_vh=qv_x$. Let $z\coloneqq g\cdot v_x$. Then $-2(z+h_rv_r)z\le(h_rv_r)^2/2\le L^2/2$. It follows that $\mathcal{D}q\le L^2q/2+q^2$ at such points.
+
+Let $b$ solve $b'=L^2b/2+b^2$ with $b(0)=\epsilon$. For small enough $\epsilon>0$ the solution exists through time one and $b(1)\to0$ with $\epsilon$, for instance by comparison to $b'=(1+L^2/2)b$ while $b\le1$. We claim that $D_{r,x}^2h\le b(t)I_{\mathrm{id}}$.
+
+We justify both comparisons at a fixed $r$. For $\lambda>0$ we define $P\coloneqq\lambda e^{Kt}(1+|x|^2)$. We add $P$ to the upper barrier. For any fixed $C_*$, taking $K$ large gives $\mathcal{D}P>C_*P$ by boundedness of the drift. For the first derivative, a first contact of either sign of $h_r$ with $L+P$ would have $\mathcal{D}$ of the difference nonnegative, contradicting its equation with $C_*=0$. Letting $\lambda\downarrow0$ proves $|h_r|\le L$.
+
+We next use the barrier $b(t)+P$ for $q$ simultaneously over unit $v$. A first contact, if any, exists in a bounded $x$-region by the derivative bounds and strict initial separation. At contact $v$ is a top eigenvector. With this $v$ held constant, $\mathcal{D}(q-b-P)\ge0$ there. We choose $C_*$ larger than the Lipschitz constant of $s\mapsto L^2s/2+s^2$ on the bounded range from zero up to the maximum of $b$ and the supremum of $|q|$. Then $\mathcal{D}(q-b-P)<0$ by the top eigenvalue inequality. Letting $\lambda\downarrow0$ proves the claim.
+
+At $t=1$ and $x=0$ the upper second derivative bound in $r$ persists in the form of concavity after subtracting $b(1)r^2/2$. We shrink the smoothing kernel to a point for each finite problem and then take the distributional limit. The expectations converge by bounded continuity and their limits belong to $(0,1)$. Pointwise passage in the concavity inequality gives concavity of $r\mapsto\Psi^{-1}\E\Psi((r-Y)/u)$ for every $u>0$. If $Y$ were bounded above, nonconstancy would allow two distinct ordered continuity points of its distribution function with values strictly between zero and one. We choose a third point above the support. Let $r_1<r_2<r_3$ denote the three chosen points and write $F_u(r)\coloneqq\Psi^{-1}\E\Psi((r-Y)/u)$. By bounded convergence, as $u\downarrow0$ we have $F_u(r_i)\to\Psi^{-1}(\Pb(Y\le r_i))$ at $i=1,2$, while $F_u(r_3)\to+\infty$. This contradicts
+\[
+\frac{F_u(r_3)-F_u(r_2)}{r_3-r_2}\le\frac{F_u(r_2)-F_u(r_1)}{r_2-r_1}.
+\]
+\end{proof}
+
+\subsection{Low and high crossing scores at selected heights}\label{sec:8.3}
+
+\begin{definition}
+Fix $0<\alpha<1/4$ and $B_0\ge1$. For $H\ge2$ let $A\coloneqq A_H$ and $W\coloneqq w_H$. We call $H$ a \emph{record} of exponent $\alpha$ and constant $B_0$ if
+\begin{equation}\label{eq:8.7}
+A_h\le B_0A(w_h/W)^\alpha\qquad(2\le h\le H).
+\end{equation}
+\end{definition}
+
+Constants in record estimates may depend on the two parameters. Replacing $H$ by a comparable height changes the required constant by a bounded factor, by \eqref{eq:4.18} and cost comparison, applying those estimates also to heights between the two. By \eqref{eq:8.2} and its earlier-height version, changing the label by at most $c_1\Delta_H$ has the same property.
+
+We first take caps admissible at $H$. For fixed $F,R>0$, for every interval $I$ of at most $RW$ stations and all sufficiently large records,
+\begin{equation}\label{eq:8.8}
+\Pb\Bigl(\max_{i\in I}U_i^H\le-FA\Bigr)\ge c_{R,F}>0.
+\end{equation}
+Heights used for probability estimates in the proof below have width at least a fixed multiple of $W$ and thus height at least $cH^{1/3}$, unless a larger height is used. All are admissible after a fixed increase in the logarithmic exponent.
+
+\subsubsection*{Obtaining a loss on one strip}
+First we prove \eqref{eq:8.8} at a height $l\le H$ of width comparable to $W$, with $U_i^l$ in place of $U_i^H$ and some fixed $F=\gamma>0$ independent of $R$. We choose $\epsilon>0$ small and let $s$ be the first dyadic height at least two with $A_s\ge\epsilon A$. By doubling and comparison at comparable heights,
+\[
+s\le H/2,\qquad\epsilon A\le A_s\le4\epsilon A\qquad\text{and}\qquad w_s\ge c_\epsilon W,
+\]
+the last by \eqref{eq:8.7}. Let $y_*$ be a median of the integer displacement of the free optimizer from zero at height $H$. Its score is at least $-8d_H$ with probability at least $7/8$. Its displacement lies within $CW$ of $j_H$ with probability at least $7/8$. Indeed the probability of a score below $-16d_H$ is at most $1/16$, and by \eqref{eq:4.12} a path above this latter threshold ending outside that range has probability at most $1/16$ for $C$ sufficiently large. The median is in this interval. On each side of the median inclusive, existence of a crossing satisfying the score and location bounds therefore has probability at least $1/4$. We rotate the left event by a half turn about the midpoint of the chord to $(y_*,H)$ and reverse the paths. This gives starts in $[0,2CW]$ and terminal $y_*$. Both this and the right event are decreasing in costs. By positive association \cite{Har60}, their intersection has probability at least $1/16$. On the intersection, the endpoints occur in the opposite order to the starts, allowing equality. Exchanging the paths after a common site gives
+\[
+\Pb\Bigl(R_0^H(y_*)+\max_{0\le i\le2CW}U_i^H\ge-16d_H\Bigr)\ge1/16.
+\]
+
+We next show that $d_m\ge cA$ for some $m\in\{s,H\}$. We cover these possible starts by $O_\epsilon(1)$ intervals of $w_s$ stations. For a single such interval we choose its maximizing station using only the $H$-strip. Beneath this strip we prepend an independent $s$-strip, choosing the initial station so that the interval is exactly reachable by affordable displacements. Given the upper strip, the negative part of the connector score to the selected station has expectation at most $2A_s+d_s\le3A_s$. If the interval maximum exceeds $8A_s+t$, the concatenation exceeds $t$ with conditional probability at least $5/8$. For $t>0$, the probability that this maximum exceeds $8A_s+t$ is at most $2d_{H+s}/t$. By the cover, with failure probability at most $1/32$ the whole maximum is bounded by $8A_s+C_\epsilon d_{H+s}$. Combining with the preceding display and applying \eqref{eq:4.4} to $R_0^H(y_*)$ gives
+\[
+A\le C(H^\xi+d_H+A_s)+C_\epsilon d_{H+s},
+\]
+where $C$ is independent of $\epsilon$. A free concatenation and the nonpositive mean give $d_{H+s}\le2(d_H+d_s)$ by bounding the negative part. We absorb $CA_s$ by the choice of $\epsilon$ and $CH^\xi$ by \eqref{eq:8.4}. It follows that for some $m\in\{s,H\}$ we have $d_m\ge cA$.
+
+For this $m$ we have $d_m\ge m^\xi$ for large $H$. Lemma~\ref{st:4.2} yields $\Pb(U_0^m\le-2\gamma A)\ge2\tau$ for some $\gamma,\tau>0$. Let $u$ denote the first dyadic height at least two with $A_u\ge\epsilon'A$ for a sufficiently small fixed $\epsilon'$. Then $u\le m/2$, $w_u\asymp W$ and $3A_u\le\tau\gamma A$. At height $l=m-u$, for each interval of $w_u$ starts, we prepend a connector to its maximizing station as before. Except with probability $\tau$ the loss is at most $\gamma A$. The interval maximum is at most $-\gamma A$ with probability at least $\tau$, by comparison to the full free score at $m$. We have $w_l\asymp W$ since $l\asymp m$ and $w_m\asymp W$. Association of increasing events in costs over a bounded cover proves the asserted preliminary estimate.
+
+\subsubsection*{Accumulating losses}
+Fix a large $K$, and let $m_0$ be the first dyadic height at least two with $w_{m_0}\ge W/K$. By \eqref{eq:4.18} we have $m_0\le H$ and $w_{m_0}\asymp W/K$ at large $H$, and \eqref{eq:8.6} gives $A_{m_0}\ge cK^{-\beta}A$. We choose $m$ to maximize $A_m/w_m^{\alpha/2}$ over dyadic heights from two through $m_0$. By rounding to comparable dyadic heights, $m$ is a record of exponent $\alpha/2$ with constant independent of $K$. Let $w\coloneqq w_m$. Then
+\[
+c_KW\le w\le CW/K\qquad\text{and}\qquad A_m\ge c(w/W)^\beta A.
+\]
+In fact \eqref{eq:4.18} gives the upper width bound and \eqref{eq:8.6} the cost bound. The maximizing property and \eqref{eq:8.7} at $H$ give $cK^{-\beta}(Kw/W)^{\alpha/2}\le A_m/A\le B_0(w/W)^\alpha$, proving the remaining assertion.
+
+We apply the preceding estimate for a loss on one strip at the record $m$ of exponent $\alpha/2$, obtaining $l\le m$ with $w_l\asymp w$ and loss $\gamma'A_m$, where $\gamma'$ is independent of $K$. Let $q\coloneqq\lfloor c_0W/w\rfloor$. We use $q$ consecutive strips of height $l$. By $W/w_l\le CH/l$ we may take $c_0$ small enough that $ql\le H/2$. At fixed $K$ we have $q=O_K(1)$ and $l\ge c_KW$.
+
+Let $i_*$ denote the leftmost station of $I$. For $R'>R$ we take the tube $\{(x,t):|x-i_*-\rho t|\le R'W\}$. We consider the intersection of the following events.
+\begin{enumerate}
+\item Every simple open crossing of height $H$ from $I$ leaving the tube has score at most $-(F+1)A$.
+\item Every simple crossing in the upper strip of height $H-ql$ from the tube at the cut has score at most $C_{R'}A$.
+\item Within each of the first $q$ strips all free scores from starts in the tube at the lower cut are at most $-\gamma'A_m$.
+\end{enumerate}
+By \eqref{eq:4.17} we have $|H\rho-j_H|\le CW$, so leaving the tube forces transverse diameter at least $(R'-R-C)W$. We apply \eqref{eq:4.12} at height $H$ with a bounded cover. The first event has probability at least $1/2$ for $R'$ large independently of $K$, and then the second has probability at least $1/2$ for $C_{R'}$ large. Each event in (iii) has probability at least $c_{K,R'}>0$ by the preliminary estimate. All events are increasing in costs. By positive association the joint probability is bounded below at fixed parameters. On this intersection, a concatenation staying in the tube has score bounded by
+\[
+-q\gamma'A_m+C_{R'}A\le(-cK^{1-\beta}+C_{R'})A\le-(F+1)A
+\]
+upon fixing $K$ large.
+
+An open score above $-FA$ would give a simple path confined by (i), with bounded speed between its endpoints. By \eqref{eq:2.8}, with overwhelming probability its normalized supporting deficit is $o(1)$ since $A=o(H)$. Hence by \eqref{eq:6.1} the chord qualifies for \eqref{eq:6.5}. We first minimize without restriction between those endpoints and then modify the path at all the cuts as in Section~\ref{sec:6}, with loss $O_K(H^{\xi/2})=o(A)$. All gaps are at least $c_KH^{1/3}$. These open crossings, chosen simple, concatenate to a simple crossing because successive paths can only meet at their shared boundary station. By (i) it stays in the tube, contradicting the score bound on concatenations. Subtracting the probability of the exceptional event proves \eqref{eq:8.8}.
+
+\subsubsection*{Slope and fixed-displacement estimates}
+For fixed $D\ge1$ we show that records satisfy the following implications for $x\in\R$ and $y\in\Z$.
+\begin{align}
+H\psi_d(x)\le DA\quad&\Longrightarrow\quad|f'(x)-d|\le C_DA/W\quad\text{and}\label{eq:8.9}\\
+H\psi_d(y/H)\le DA\quad&\Longrightarrow\quad a_H(y)\le C_DA\qquad(y\in\Z).\label{eq:8.10}
+\end{align}
+We first bound the scales at height $H$ at a nearby label. We continue to assume that the cap is admissible at $H$. For a nearby label $e$, let $\delta\coloneqq|e-d|$ and $L\coloneqq\delta W/A$, and suppose $L\ge c_0>0$. Let $h$ be the last dyadic height through $H$ with $\delta\le c_1\Delta_h$ at $d$. Height two qualifies for all sufficiently small $\delta$. Either the next dyadic height fails this test, or $h$ is comparable to $H$. By \eqref{eq:4.18} and $L\ge c_0$ we have $\Delta_h\asymp\delta$ in both cases. The two labels have comparable scales at $h$ by \eqref{eq:8.2}. Thus $w_h/W\asymp(A_h/A)/L$. Let $a\coloneqq\alpha/(1-\alpha)$. Substituting this relation into \eqref{eq:8.7} and \eqref{eq:8.6}, respectively, we obtain
+\[
+A_h/A\le C(1+L)^{-a}\qquad\text{and}\qquad w_h/W\ge c(1+L)^{-1/(1-\beta)}.
+\]
+Let $V\coloneqq A_H(e)$ and $W'\coloneqq w_H(e)$. Applying \eqref{eq:8.6} at $e$ from $h$ to $H$ and using $w_h\asymp A_h/\delta$ gives
+\begin{equation}\label{eq:8.11}
+V/A\le C(1+L)^{-a(1-\beta)}(\delta W'/A)^\beta\qquad\text{and}\qquad W'/W\ge c(1+L)^{-1/(1-\beta)}.
+\end{equation}
+
+We next prove \eqref{eq:8.9}. We now take $H\psi_d(x)\le DA$ and $e=(d+f'(x))/2$. The normalized support deficit is $O_D(A/H)$, so $\delta=o(1)$ uniformly by \eqref{eq:6.1}. We need only consider $\delta>0$ with $L\ge c_0$. Let $\sigma\coloneqq\operatorname{sgn}(x-\rho)$. Let $\rho_e$ denote any contact for $e$. By monotonicity of $f'$, this contact lies between $\rho$ and $x$, with $\psi_d'(\rho_e)=\sigma\delta$ and $\psi_d'(x)=2\sigma\delta$. This implies $\delta|x-\rho_e|\le DA/H$. For every $y$,
+\[
+\psi_e(y)=\psi_d(y)-\psi_d(\rho_e)-\sigma\delta(y-\rho_e)\ge\delta|y-\rho_e|-3DA/H.
+\]
+For $\sigma(y-\rho_e)\le0$ we use nonnegativity of $\psi_d$. For the opposite sign we use its tangent at $x$ and the bound on $|x-\rho_e|$. The entire affordable interval at $e$ lies in $H\psi_e(y/H)\le2V$, so $\delta W'\le C(V+DA)$, including rounding. If $V\le DA$, then \eqref{eq:8.11} bounds $V/A$ by $CD^\beta(1+L)^{-a(1-\beta)}$. If $V>DA$, division by $(V/A)^\beta$ first gives $V/A\le C(1+L)^{-a}$. In either case
+\begin{equation}\label{eq:8.12}
+V/A\le CD^\beta(1+L)^{-a(1-\beta)}.
+\end{equation}
+Were $L$ unbounded at fixed $D$, we could take $L\to\infty$. At $j_H(e)$ the score under $e$ would then have expected absolute value at most $e_H(e)+2d_H(e)=o(A)$. By the same tangent inequality, $\delta|j_H(e)-H\rho_e|\le V+3DA$. For the change back to $d$, the identity
+\[
+R_0^H(y;d)-R_0^H(y;e)=(e-d)(y-H\rho_e)-H\psi_d(\rho_e)
+\]
+bounds the loss at $y=j_H(e)$ by $V+4DA$, since $H\psi_d(\rho_e)\le DA$. The free score at $d$ would thus be greater than $-(4D+2)A$ with probability tending to one, contrary to \eqref{eq:8.8}. This proves \eqref{eq:8.9}.
+
+\subsubsection*{Strict convexity for all caps}
+Fix $M$ sufficiently high, possibly infinite, and suppose that $f(x)-dx$ at this cap has at least two maximizers. Let $[x_-,x_+]$ denote the full interval of maximizers. For each $N$ let $M_N\coloneqq\min(M,\log^2(2+N))$. We choose $H$ to maximize $A_h/w_h^\alpha$ at cap $M_N$ over $2\le h\le N$. By \eqref{eq:8.4} the quotient at $N$ is at least $cN^{(9/20-\alpha)/3}$, and by \eqref{eq:4.1} it is at most $Ch$ at height $h$. It follows that $H$ grows at least as a fixed power of $N$. In particular $M_N$ is admissible at $H$, and $H$ is a record with constant one.
+
+For this paragraph let $A$ and $W$ denote the scales of $H$, and let $\psi_N$ denote the support deficit, all at cap $M_N$. Define $s\coloneqq A/H$. We have $s\to0$ and $s\ge1/N$ by \eqref{eq:4.1} and the term $H^\xi$ in the definition of $A$. By \eqref{eq:2.4} and maximization over a common bounded set of speeds for the intercept, $\psi_N=o(s)$ uniformly on $[x_-,x_+]$. By \eqref{eq:4.17} we have $W\ge cH(x_+-x_-)$. Let $y_N$ denote the upper endpoint of $\{\psi_N\le s\}$. This endpoint is strictly larger than $x_+$ for large $N$ and converges to $x_+$ by coercivity and uniform convergence on compact sets. Indeed any larger subsequential limit would be a maximizer at cap $M$, contradicting the definition of $x_+$. By convexity and \eqref{eq:8.9} with $D=1$ we obtain
+\[
+s-o(s)\le\psi_N(y_N)-\psi_N(x_+)\le(y_N-x_+)\psi_N'(y_N)\le C\frac{y_N-x_+}{x_+-x_-}s=o(s),
+\]
+which is impossible.
+
+A compact interior label interval covers all derivatives in the diagonal charts $|x|\le1$ with a positive margin by Section~\ref{sec:5}. A straight segment of the boundary of a norm ball would contain a smaller segment in one of these charts after rotation and reflection. Indeed the supporting line misses the origin, so the radial directions range over a nontrivial interval. On this subsegment the supporting functional would be constant, giving a velocity contact interval. This proves strict convexity for every sufficiently high cap and for the original norm. The gradient map on the unit circle has uniformly continuous inverse over this family, in the sense that two directions for the same cap with gradients approaching each other must approach each other. Otherwise we take convergent subsequences of caps and directions. The norms converge by continuity at finite cutoffs and \eqref{eq:2.4} at infinity. Every limiting supporting vector supports at both limiting directions, contrary to strict convexity. It follows that Proposition~\ref{st:6.1} now estimates the difference between the directions themselves, and Proposition~\ref{st:6.2} gives the directional conclusion of Theorem~\ref{st:1.1}.
+
+Strict convexity makes $f$ strictly concave. The continuous strictly decreasing $f'$ ranges from $A_*$ to $-A_*$ by the asymptotic slopes. From this point on, we use $v$ for the inverse of $f'$. It gives the unique contact. By the same compactness argument, $v$ is uniformly continuous on compact interior label intervals. Testing the two maximizing velocities against each other's labels bounds the difference quotient of $b$ between the corresponding values of $-v$, so $b'(d)=-v(d)$. Derivatives at bounded speeds lie in a compact interior interval uniformly, again by compactness. In particular the estimate \eqref{eq:6.5} is valid for all chords of bounded speed, with a compact label interval chosen for that speed range.
+
+\subsubsection*{An upper bound away from the central velocities}
+We return to a record $H$ and an admissible cap. For each endpoint $x_0$ of $\{x:H\psi_d(x)\le DA\}$ we take the label $e=(d+f'(x_0))/2$. We retain the notation $\rho_e=v(e)$, $\delta=|e-d|$, $L=\delta W/A$, $V=A_H(e)$ and $W'=w_H(e)$. By \eqref{eq:4.17} we have $|x_0-\rho|\le CDW/H$. The absolute outer derivative is at least the absolute secant slope, so $L\ge c_0>0$ uniformly in $D\ge1$. The tangent at $x_0$ gives $\psi_d(x_0)-\psi_d(\rho_e)\le2\delta|x_0-\rho_e|$. Changing the label from $d$ to $e$ gains $H(\psi_d(\rho_e)+\delta|x_0-\rho_e|)\ge DA/2$ at the boundary. This gain is affine with outward slope $H\delta$, and persists on that side. Hence for any $W$ consecutive starts $I$ and large $H$ depending on $D$,
+\begin{equation}\label{eq:8.13}
+\Pb\bigl\{\exists i\in I,\ y\in\Z:\ H\psi_d(y/H)\ge DA,\ R_i^H(i+y)\ge-DA/4\bigr\}\le Ce^{-cD^{1-\beta}}.
+\end{equation}
+Indeed, on each side we cover $I$ by $C(1+L)^{1/(1-\beta)}$ intervals of width $W'$ by \eqref{eq:8.11}. A path as in \eqref{eq:8.13} scores at least $DA/4$ at the corresponding label $e$. We apply \eqref{eq:4.12} at $e$. By \eqref{eq:8.12}, the exponent in the resulting bound is at most $-cD^{1-\beta}(1+L)^{a(1-\beta)}$, which absorbs the factor for the number of intervals.
+
+To prove \eqref{eq:8.10}, we take $x=y/H$ and $\sigma=\operatorname{sgn}(y-j_H)$, and assume $a_H(y)>M_1A$ with $M_1>1$. This implies $\sigma\ne0$ since $a_H(j_H)\le A$. By \eqref{eq:8.9} at $D+1$, the point $x'\coloneqq x+\sigma\epsilon W/H$ lies in $H\psi_d\le(D+1)A$ for sufficiently small $\epsilon=\epsilon_D>0$. Indeed the increase of $H\psi_d$ up to a hypothetical first exit is at most $C_{D+1}\epsilon A$, less than $A$ for small $\epsilon$.
+
+We choose a large fixed $L$ and let $e=d-\sigma LA/W$, which stays nearby for large $H$ by Theorem~\ref{st:5.1}. We now take $\delta$, $V$ and $W'$ at this label $e$. For $\sigma(z-y)\le0$ the affine change of deficit, evaluated first at $x'$ with $\psi_e(x')\ge0$, gives
+\[
+a_H(z;e)\ge H\psi_e(z/H)\ge(L\epsilon-D-1)A+(LA/W)|z-y|.
+\]
+For $\sigma(z-y)>0$ we use discrete convexity. The distance $|y-j_H|$ is at most $C_DW$ by \eqref{eq:4.17}, so the secant from $j_H$ to $y$ in direction $\sigma$ has slope at least $2LA/W$ before the change if $M_1\ge1+2C_DL$. It retains slope at least $LA/W$ afterward. The same lower bound with the distance term therefore holds for these $z$ as well. It implies $V\ge c_DLA$ for large $L$ and $\delta W'\le CV$ by applying it throughout the affordable interval at $e$. Equation \eqref{eq:8.11} gives $V\le CA$ with constant independent of $L$. We choose $L$ to contradict the lower bound, then $M_1$ as required. This proves \eqref{eq:8.10}.
+
+\begin{lemma}\label{st:8.2}
+For fixed $D,F>0$ there are $R,p_0>0$ with the following property at all large records $H$ with admissible cap. For any $z\in\Z$, with probability at least $p_0$, every pair of stations $i,i+y$ with $z\le i<z+W$ and $H\psi_d(y/H)\le DA$ admits an open crossing from the first at time zero to the second at time $H$ with score at least $FA$, entirely in the tube $|x-z-\rho t|\le RW$.
+\end{lemma}
+
+\begin{proof}
+We first show that for any fixed $D',F'>0$, the probabilities $\Pb(R_0^h(y)>F'A)$ are bounded below by a positive constant on $H/2\le h\le H$ and $h\psi_d(y/h)\le D'A$. Height $h$ is a record with bounded change of constant and $A_h\asymp A$. By \eqref{eq:8.10} and free domination the scores divided by $A$ have bounded absolute first moments, hence are tight. We consider a weakly convergent subsequence along growing $H$, using tightness and the weak convergence inequalities \cite[Theorems~5.1 and~2.1]{Bil99} here and below. For each $K>0$, we apply \eqref{eq:8.8} at $h$ to the single start $0$, choosing the loss parameter so that the loss exceeds $KA$. The fixed score is at most the free score. The closed-set inequality for $(-\infty,-K]$ shows that the limit has unbounded lower support. In particular it is nonconstant.
+
+We next show that every limit has unbounded upper support. The allowed $|y|$ are $O(H)$. We restrict to a rectangle of sufficiently large horizontal radius $C_0H$ and height $h$, centered horizontally at zero. We then replace the costs by their proxies from Section~\ref{sec:3}. As in the proof of Lemma~\ref{st:4.2} the actual optimizer belongs to this rectangle with probability tending to one and the restricted maximum changes by at most a fixed constant. Let $Z_n$ denote the resulting score divided by $A$ for the $n$th member of our subsequence. As $A\to\infty$, these scores converge in law to the same limit. We claim this limit cannot be bounded above by any $b$. Suppose it were. By nonconstancy we can choose $x<y'$ and $\eta>0$ such that both tests
+\[
+Z_n\le x-\eta\qquad\text{and}\qquad Z_n\ge y'+\eta
+\]
+have probabilities bounded below by a common $p_*>0$ for large $n$, using open half-lines strictly within the tests. We apply \eqref{eq:3.8} with the \emph{same} observation $I$ of Lemma~\ref{st:3.6} for these two tests, using size parameter $H$, exponents $B=4$, $c=1/2$ and $0<2\delta<3/20$. Indeed the rectangle has $O(H^2)$ edges and every crossing has at least $H/2$ steps. By \eqref{eq:8.4} the normalized enlargements $H^{2\delta}/A$ are less than $\eta$ eventually. The inverse moment estimate and Markov's inequality give a fixed $d_0>0$ such that, outside observation probability $1/4$, both
+\[
+\Pb_I(Z_n\le x)\ge d_0\qquad\text{and}\qquad\Pb_I(Z_n\ge y')\ge d_0
+\]
+hold. Here the two exceptional sets in \eqref{eq:3.8} are included in that probability.
+
+We take $R_j\uparrow\infty$ with $\sup_n\Pb(|Z_n|>R_j)\le2^{-2j-4}$ for $j\ge1$. The conditional probabilities are at most $2^{-j}$ simultaneously outside observation probability at most $\sum_j2^{-j-4}$. Also
+\[
+\Pb_I(Z_n>b+1)\le\sqrt{\Pb(Z_n>b+1)+1/n}
+\]
+outside observation probability $o(1)$. For each large $n$ we select an observation satisfying all requirements and on which the conditional representation of Lemma~\ref{st:3.6} holds. These deterministic conditional laws are tight by the bounds at all $R_j$. A subsequential limit gives mass at least $d_0$ to each separated closed half-line and zero to $(b+1,\infty)$. Conditionally, the normalized proxy is a finite maximum of affine functions of the unrevealed sums of pairs of costs. These sums are independent and uniform on intervals of bounded length. Each cost coefficient belongs to $[0,1/A]$, since paths are simple and the proxy splits each sum evenly. Applying Lemma~\ref{st:8.1} with $a=1/A$, the index $i$ ranging over simple paths and the $U_j$ equal to these sums gives a contradiction. It follows that every limit has unbounded upper support. A sequence with the asserted one-pair probabilities tending to zero is therefore impossible by the open-set inequality for $(F',\infty)$.
+
+We now construct simultaneous connections. Let $r=2^J$ be the largest dyadic integer at most $\lambda W$ for small fixed $\lambda>0$. We build paths from every station in a block of $r$ consecutive starts to a single prescribed site. In successive strips we group the starts into disjoint consecutive blocks of size $2,4,\dots,r$, respectively, measured from the left end of the original block. At each stage we want a common terminal site for each block. At stage $l=2^j$ for $1\le j\le J$ we use the first dyadic height $h_l\ge2$ with $w_{h_l}\ge l$. The last dyadic height through $H$ qualifies if $\lambda$ is small. By \eqref{eq:4.18} and \eqref{eq:8.7},
+\[
+l\le w_{h_l}\le Cl,\qquad h_l\le C(l/W)H\qquad\text{and}\qquad A_{h_l}\le C(l/W)^\alpha A.
+\]
+Suppose that the two halves of a block of $l$ starts have been brought to sites $l/2$ stations apart, each at the same offset from the first start of its half. This holds for $l=2$ with offset zero. Let $y_l$ denote the leftmost affordable displacement at height $h_l$. We take displacements $y_l+l/2$ from the left site and $y_l$ from the right one. Both are affordable since $l/2\le l-1$. The two crossings end at the same site. Its offset from the first start of the block equals the previous offset plus $y_l+l/2$, as needed for the induction. Let $s$ denote the total height and $y_0$ the final offset, so that, summing over $l=2,4,\dots,r$, we have
+\[
+s=\sum_lh_l\le C\lambda H,\qquad y_0=\sum_l(y_l+l/2)\qquad\text{and}\qquad|y_0-\rho s|\le C\lambda W,
+\]
+by \eqref{eq:4.17} at the affordable displacements.
+
+We next bound the losses of these merging crossings. For $l\ge H^{1/32}$, the heights $h_l\ge cl$ are admissible. We require all $2^{1+J-j}$ scores at this stage to be at least $-C_12^{\alpha(J-j)/2}A_{h_l}$. By \eqref{eq:4.13}, using their absolute first moments at most $4A_{h_l}$, the probability of any violation over these stages is at most
+\[
+2C_pC_1^{-p}\sum_{i\ge0}2^{i(1-\alpha p/2)}\le1/2
+\]
+for $p>2/\alpha$ and then $C_1$ sufficiently large. The sum of allowed losses along a route is at most $CC_1A\sum_{i\ge0}2^{-\alpha i/2}$. For smaller $l$ we have $h_l\le Cl^3$ by \eqref{eq:4.14}, and the displacements are $O(h_l)$. Deterministic trials in those strips lose in total at most $C(M+1)H^{3/32}=o(A)$ per route by \eqref{eq:8.4}. With probability at least $1/2$, all the resulting paths have loss at most $C_2A$.
+
+We now join the constructions at the bottom and at the top by a middle crossing. By \eqref{eq:4.17} both starts and possible ends can be covered by boundedly many intervals of $r$ stations. For each pair of intervals containing an allowed pair, let $u$ be the first station of the starting interval and $v$ the last of the ending interval. We apply the construction at the bottom. We apply a half turn followed by path reversal to the same construction at the top. The common sites have coordinates $(u+y_0,s)$ and $(v-y_0,H-s)$, respectively. The middle crossing needs displacement $y'\coloneqq v-u-2y_0$ at height $h\coloneqq H-2s$. For an allowed pair of displacement $y$ in these intervals we have $|y-H\rho|\le C_DW$. It follows that
+\[
+|y'/h-y/H|\le C_D\lambda W/H.
+\]
+We choose $\lambda$ small enough that $h\ge H/2$ and $h\psi_d(y'/h)\le(D+1)A$, integrating \eqref{eq:8.9} to a possible first exit as above. The estimate for a single pair with displacement $y'$ at height $h$ and $(D',F')=(D+1,F+2C_2)$ applies independently of both merging tests. Thus with probability bounded below all pairs between the two intervals admit crossings with the required score. We take the intersection over the bounded list of interval pairs by association of the decreasing existence events. Each crossing may be taken simple by erasing loops within strips, which join only at shared boundary sites. Finally \eqref{eq:4.12} and $|j_H-H\rho|\le CW$ bound the probability that any simple crossing from the given starts with score at least $FA$ escapes the specified tube by $Ce^{-cR}$ for large $R$. We choose $R$ last to make this probability less than half the preceding lower bound.
+\end{proof}
+
+\subsection{Growth after a record}\label{sec:8.4}
+We relate the scales after a record to those at the record by estimating a variance from below. For a long maximizing path we find many segments whose endpoints satisfy the hypotheses of Lemma~\ref{st:8.2}. We then estimate the covariance of the optimal score with each of the events in that lemma. Since the events concern prescribed tubes, we can sum the squares of the covariances over disjoint tubes.
+
+For records $H$ with cap admissible at $H$ and any $T\ge H$ we have
+\begin{equation}\label{eq:8.14}
+T/H\le C(w_T/W)(A_T/A)^2\quad\text{and}\quad w_T/W\ge c(T/H)^{1/(1+2\beta)}.
+\end{equation}
+The second inequality follows from the first and \eqref{eq:8.6}. For bounded $H$ the first follows by \eqref{eq:4.14}. Let $H$ be large, let $P$ be the free optimizer from zero at height $T$, and let $X\coloneqq U_0^T$ and $q\coloneqq\lfloor T/H\rfloor$. By \eqref{eq:4.12}--\eqref{eq:4.13}, both $|X|/A_T$ and the diameter of $P$ in transverse coordinate $x-tj_T/T$ divided by $w_T$ have bounded moments of all fixed finite orders. Indeed if that diameter exceeds $Dw_T$, either $X<-cDA_T$ or the event in \eqref{eq:4.12} occurs with threshold a constant times $D$, taking $c$ small. Here $T$ is also admissible. We have $\E\cost(P)\le CT$ by the score formula, the bound on endpoint displacement and \eqref{eq:4.1}. The largest length of a simple path from zero of cost less than a sufficiently small multiple of its length has exponential tail by \eqref{eq:2.2}. Writing $|P|$ for its number of edges, we obtain $\E|P|\le CT$.
+
+\subsubsection*{Lengths and scores between successive visits to prescribed rows}
+Starting from zero on $P$, we stop each time the row first differs from the preceding stopped row by $H$. Let $N$ denote the number of completed pieces. We denote them by $\pi_0,\dots,\pi_{N-1}$ in order along $P$, and the final incomplete piece, possibly empty, by $\pi_N$. Then $N\ge q$ and $\E(N+1)\le Cq$, since each completed piece uses at least $H$ edges.
+
+For integers $l,b$, we call the set of stations on row $lH$ in $lj_H+[bW,(b+1)W)$ the \emph{bin} of index $b$ on that row. Let $L$ denote the sum of the absolute changes of bin index over completed pieces. This sum is integrable by the length estimate. For a piece $\pi$ of displacement $(\Delta x,\Delta t)$ and a small constant $c_0>0$, define
+\[
+Y(\pi)\coloneqq\bigl(R(\pi)/A+c_0|\Delta x-(j_H/H)\Delta t|/W\bigr)_+.
+\]
+By \eqref{eq:4.12}, for sufficiently small $c_0,\theta>0$ the expected supremum of $e^{\theta Y(\pi)}$ is bounded by a constant. We take the supremum over simple pieces starting in one prescribed bin and confined within $H$ levels of its row. Since a completed piece changing bin by $b'$ has absolute transverse displacement at least $(|b'|-1)W$, we have
+\[
+X/A+c_0(L-N)\le\sum_{a=0}^NY(\pi_a)
+\]
+for the actual pieces $\pi_a$.
+
+The pieces between stops can visit the same slab many times, so we must allow all such returns in counting the paths. Fix a list $\mathcal{L}$ comprising $n\ge0$ vertical signs and $n$ integer changes of bin index. Starting at row zero in bin zero, this fixes the successive rows and bins. Let $L(\mathcal{L})$ be the sum of the absolute changes in this list. Define
+\[
+D(\mathcal{L})\coloneqq\sup_{\pi_0,\dots,\pi_n}\prod_{a=0}^n\exp(\theta Y(\pi_a)).
+\]
+We take the supremum over edge-disjoint simple pieces. Each piece $\pi_a$ with $a<n$ has the start and end bins prescribed by the list, and $\pi_n$ starts in the last prescribed bin and may be empty. We require each piece to stay within $H$ levels of its starting row. We set the supremum over the empty family equal to zero.
+
+By the product estimate for disjoint occurrences in Section~\ref{sec:4.5}, based on \cite{vdBK85}, we have $\E D(\mathcal{L})\le C^{n+1}$. Indeed, for each prescribed path the factor in the product is decreasing in the costs of its own edges. Its strict upper level sets have disjoint witnesses for edge-disjoint paths, even with repeated visits to the same bins. For $u>0$ let
+\[
+D_u\coloneqq\sum_{n\ge0}\ \sum_{\mathcal{L}\colon|\mathcal{L}|=n}e^{-C_1(n+1)-\theta uL(\mathcal{L})}D(\mathcal{L}),
+\]
+where $|\mathcal{L}|$ denotes the number of entries, counting a vertical sign and its bin change as one entry. We choose $C_1=C_1(u)$ large enough for $\E D_u\le1$. This is possible because each additional entry multiplies the sum of the weights $e^{-\theta uL(\mathcal{L})}$ by $2\sum_{b\in\Z}e^{-\theta u|b|}$. The actual optimizer's list contributes to $D_u$ by simplicity. We therefore have
+\[
+\theta\sum_{a=0}^NY(\pi_a)\le C_1(N+1)+\theta uL+\log D_u.
+\]
+Taking expectations and using $\log^+x\le x$ gives
+\[
+\E\sum_{a=0}^NY(\pi_a)\le C_uq+u\E L.
+\]
+We take $u=c_0/2$ and use $\E|X|/A\le Cq$ by cost comparison. The previous lower bound on the sum yields $\E L\le Cq$. The positive scores divided by $A$ are bounded by the corresponding $Y$, and the scores sum to $X$. Therefore
+\begin{equation}\label{eq:8.15}
+\E L+\E\sum_{a=0}^N|R(\pi_a)|/A\le Cq.
+\end{equation}
+
+\subsubsection*{The displacements of the upward pieces}
+For $D\ge1$ we call a completed piece $\pi$ \emph{bad} if $\Delta t=H$, $H\psi_d(\Delta x/H)\ge DA$ and $R(\pi)\ge-DA/8$. For any prescribed starting bin and any $\epsilon>0$, we claim that the probability of existence of a bad piece is at most $\epsilon$ if $D$ is sufficiently large and $H$ is sufficiently large depending on $D$. We first observe that $W/H\to0$ uniformly by \eqref{eq:4.17}, $A/H\to0$ and strict convexity. Otherwise a limiting norm and label, after taking subsequences, would have two contacts separated by a fixed distance. It follows that \eqref{eq:4.12} excludes the event with $|\Delta x|>CH$ with probability tending to one at each fixed $D$, choosing $C$ above the bound on $|j_H|/H$. For the remaining endpoints in a translated box, unrestricted minimization and \eqref{eq:6.5} cost $o(A)$ with overwhelming probability. This gives an open crossing of score at least $-DA/4$, and \eqref{eq:8.13} applies.
+
+Fix $b_0>0$. For $D$ and then $H$ sufficiently large, the expected supremum of $\exp(b_0\1_{\mathrm{bad}})$ for a completed piece in any test above is at most two. The endpoint condition is deterministic for a given path, so the reward remains decreasing in its costs. We repeat the weighted sum over lists with these rewards, reward one for the unfinished piece and weights $\exp(-C_2(n+1)-L)$, now with $C_2$ absolute. Using \eqref{eq:8.15} bounds the expected number of bad pieces by $Cq/b_0$. We choose first $b_0$ large, then $D$ large, and finally $F_0$ large. By \eqref{eq:8.15} at most $q/2$ upward pieces in expectation fail at least one of
+\[
+H\psi_d(\Delta x/H)\le DA\quad\text{and}\quad R(\pi)\le F_0A.
+\]
+Indeed an excessive deficit on a piece not counted as bad requires an absolute score above $DA/8$, and scores above $F_0A$ cost the indicated amount as well. Each slab from $lH$ to $(l+1)H$ with $0\le l<q$ has a completed upward crossing. We denote by $K_l$ the starting station of its first such crossing and by $G_l$ the event that it satisfies both inequalities. Hence $\sum_l\Pb(G_l)\ge q/2$.
+
+\subsubsection*{The covariance estimate}
+For $0\le l<q$ and $z\in\Z$ let $E_{l,z}$ denote the translated event of Lemma~\ref{st:8.2} in this slab with $F=F_0+1$, and define $B_{l,z}\coloneqq\1_{E_{l,z}}-\Pb(E_{l,z})$. We claim
+\[
+\E[XB_{l,z}]\ge p_0A\,\Pb(G_l,\ z\le K_l<z+W).
+\]
+To prove this, we couple the original table to its law conditioned on $E_{l,z}$, decreasing costs. The event is decreasing and involves only finitely many edges in the open tube. We sample the original costs there from independent uniform quantile parameters. We fix a deterministic edge order in this finite set. In the conditional table we apply the successive conditional quantile functions to the same parameters. Given the new past, the law of the next cost has density relative to the original marginal proportional to the probability of the event over remaining entries, a decreasing function of this cost. It is therefore stochastically smaller, since its multiplier has nonpositive covariance with each upper interval indicator, as one sees by evaluating both at two independent draws. The new cost is no larger almost surely. The exterior remains unchanged. In particular the new free optimum has at least the original score. Let $X'$ denote the free score in the conditional table. On $G_l\cap\{z\le K_l<z+W\}$ in the original table, we replace the indicated piece between its two old endpoints by the crossing supplied in the new tube. This gains at least $A$, with no loss on the remaining edges. The resulting walk is admissible in the full open strip and loops can be erased. Since $X'\ge X$ everywhere and $X'\ge X+A$ on the indicated original event, the claim follows from
+\[
+\E[XB_{l,z}]=\Pb(E_{l,z})\E[X'-X].
+\]
+
+With probability at least $7/8$ all the $K_l$ lie within $Cw_T$ of $lHj_T/T$, by the diameter bound for $P$. Since $W\le Cw_T$, we sum the claim over $l$ and $|z-lHj_T/T|\le C'w_T$ for $C'$ sufficiently large. For each $l$ satisfying $G_l$ and $|K_l-lHj_T/T|\le Cw_T$, the sum counts the start $K_l$ exactly $W$ times. The expected number of these $l$ is at least $q/2-q/8$. The sum of inner products is at least $cqWA$ over $O(qw_T)$ terms. For each fixed residue of $z$ modulo $\lceil2RW\rceil+1$, the variables $B_{l,z}$ are orthogonal. Tubes at the same height are disjoint and even adjacent open slabs use disjoint edges. Their $L^2$ norms are at most one. The Cauchy--Schwarz inequality therefore gives the first inequality below. Bessel's inequality for $X-\E X$ applied separately in each of the $O(W)$ residue classes gives the second, and \eqref{eq:4.12}--\eqref{eq:4.13} give the last.
+\[
+cqW^2A^2/w_T\le\sum_{l,z}|\E[XB_{l,z}]|^2\le CW\Var(X)\le CWA_T^2.
+\]
+Since $q\ge T/(2H)$, this proves \eqref{eq:8.14}.
+
+\subsubsection*{Transfer to the full family}
+At any cap $M$ a record $H$ remains a record up to a constant factor at $L\coloneqq\min(M,\log^2(2+H))$. For $H^{1/32}\le h\le H$ we use the polynomial range comparison of Section~\ref{sec:4}. For smaller $h$ the left side of \eqref{eq:8.7} is at most $CH^{1/32}$ whereas the right side even with constant one is at least $cw_H^{9/20-\alpha}\ge c'H^{1/15}$ at either cap. We first transfer \eqref{eq:8.9}--\eqref{eq:8.10} to all caps. In fact any velocity tested there is bounded by coercivity. The deficits at bounded speeds differ by a rapid error, and so do their derivatives, using secants of length $H^{-b}$ with arbitrarily large fixed $b$ and the power modulus of Theorem~\ref{st:5.1}. This allows an increase of $D$ by a fixed factor before applying the estimates at $L$. For \eqref{eq:8.10} the mean score comparison \eqref{eq:2.10} costs $o(A)$.
+
+The deterministic conclusion of \eqref{eq:8.14} transfers for $H\le T\le H^{D_0}$ with any fixed $D_0$. For larger ratios, \eqref{eq:8.6} from height two implies $A_T\le Cw_T^\beta$, hence \eqref{eq:4.14} gives $w_T\ge cT^{1/(1+2\beta)}$. Since $1/(1+2\beta)>1/3$, choosing $D_0$ large makes
+\[
+w_T/w_H\ge c(T/H)^{1/3}\qquad(T>H^{D_0})
+\]
+even with just $w_H\le CH$. Combining the two ranges, we obtain $w_T/w_H\ge c(T/H)^{1/3}$ after every record for all $T\ge H$ at every cap. We use the stronger comparison \eqref{eq:8.14} at arbitrary caps only for $H\le T\le H^{D_0}$ with $D_0$ fixed.
+
+\subsection{Frequency of records and choice of separated labels}\label{sec:8.5}
+For each integer $j\ge1$ we define
+\[
+H_j\coloneqq2^j,\qquad W_j\coloneqq w_{H_j},\qquad\overline{W}_j\coloneqq\max_{1\le i\le j}W_i\qquad\text{and}\qquad F_j\coloneqq A_{H_j}.
+\]
+For $0<\lambda<1/4$ we define the running maximum $M_\lambda$ and the set $\mathcal{R}_\lambda$ of indices where the current value attains this maximum by
+\[
+M_\lambda(j)\coloneqq\max_{1\le i\le j}\log_2(F_i/\overline{W}_i^\lambda)\quad\text{and}\quad\mathcal{R}_\lambda\coloneqq\{j:\log_2(F_j/\overline{W}_j^\lambda)=M_\lambda(j)\}.
+\]
+We have $\overline{W}_j\asymp W_j$ by \eqref{eq:4.18}. By doubling $M_\lambda$ has bounded jumps. Rounding earlier heights to dyadic ones gives \eqref{eq:8.7} at $H_j$ for every $j\in\mathcal{R}_\lambda$ with uniform constant and exponent $\lambda$.
+
+\begin{theorem}\label{st:8.3}
+Fix $0<\alpha<1/4$ and $B_0\ge1$. Let $T$ be a record of exponent $\alpha$ and constant $B_0$, and let $A\coloneqq A_T$ and $W\coloneqq w_T$. There exists $0<\kappa<1/4$ independent of $T$ such that for $2\le h\le T$,
+\begin{equation}\label{eq:8.16}
+c(h/T)^{1-\kappa}\le\frac{w_h}{W},\frac{A_h}{A}\le C(h/T)^\kappa\quad\text{and}\quad\frac{\Delta_h}{\Delta_T}\ge c(T/h)^\kappa.
+\end{equation}
+Both ratios between the inequalities satisfy both bounds. For some fixed power $P$, if $L\ge2$ and $T\ge CL^P$, a dyadic record $U$ of exponent $\alpha/2$ and uniform constant can be chosen with
+\begin{equation}\label{eq:8.17}
+cTL^{-P}\le U\le T/L\quad\text{and}\quad R_U\ge LR_T.
+\end{equation}
+For each fixed $u>0$ and all sufficiently large $n$ there are at least $cu\log n$ dyadic records of exponent $\alpha$ with uniform constant in $[n^{u/100},n^u]$. Their heights and widths can both be required to increase by factors at least eight between retained records.
+\end{theorem}
+
+\begin{proof}
+We first prove the upper bound on width in \eqref{eq:8.16} for dyadic heights and deduce the bounds on cost and on $\Delta_h/\Delta_T$. Let $j\coloneqq\lfloor\log_2T\rfloor$. Since $H_j\asymp T$, the height $H_j$ is a record of the same exponent with a bounded change of constant. For $1\le m\le j$ let $l$ be the last index of $\mathcal{R}_{\alpha/2}$ through $m$, and write $X\coloneqq\overline{W}_j/\overline{W}_m$ and $Y\coloneqq\overline{W}_m/\overline{W}_l$. Then
+\[
+F_m/F_l\le Y^{\alpha/2},\qquad F_l/F_j\le C(XY)^{-\alpha}\qquad\text{and}\qquad F_j/F_m\le CX^\beta
+\]
+by $M_{\alpha/2}(m)=M_{\alpha/2}(l)$, \eqref{eq:8.7}, and \eqref{eq:8.6}, respectively. Multiplying yields $Y^{\alpha/2}\le CX^{\beta-\alpha}$. We take $\beta>\alpha$. By growth after the record $H_l$,
+\[
+2^{j-m}\le2^{j-l}\le C(XY)^3\le CX^{P_1}
+\]
+where we may take $P_1\coloneqq3(1+2(\beta-\alpha)/\alpha)$. This gives the upper bound on width in \eqref{eq:8.16} for dyadic heights, since $W_m/W_j\asymp X^{-1}\le C2^{-(j-m)/P_1}$. The upper bound on cost follows by \eqref{eq:8.7}, the lower bound on $\Delta_h/\Delta_T$ by \eqref{eq:8.6} and the lower bound on cost by \eqref{eq:5.1}, decreasing $\kappa$ as necessary.
+
+For a lower width bound, testing $j$ against $l$ gives
+\[
+M_{\alpha/2}(j)-M_{\alpha/2}(m)\ge(\alpha/2)\log_2X-C\ge c(j-m)-C.
+\]
+Indeed the test uses $F_j/F_l\ge c(XY)^\alpha$. Since jumps are bounded, there are at least $c'(j-m)-C'$ indices of $\mathcal{R}_{\alpha/2}$ in $[m,j]$. By \eqref{eq:8.9} at $D=2$, at each sufficiently large such index $i$ we have
+\[
+\ell_d(2s_{H_i})\ge(1+c)\ell_d(s_{H_i}).
+\]
+On either side the increase in length is at least $cW_i/H_i$ by integration of the derivative bound between the two boundaries, and \eqref{eq:4.17} bounds the smaller sublevel length. By \eqref{eq:5.1} we have $s_{H_b}/s_{H_a}\le C2^{-\eta(b-a)}$ for $b\ge a$. We retain indices separated by a sufficiently large fixed number of steps from each other and from the endpoints. There remain at least $c''(j-m)-C''$ and their intervals $[s_{H_i},2s_{H_i}]$ are disjoint inside $[s_{H_j},s_{H_m}]$ for large $j-m$. Multiplying the length increases and using \eqref{eq:4.17} at the endpoints gives $R_{H_j}/R_{H_m}\le C2^{-c'''(j-m)}$. For bounded $j-m$ this holds after changing the constant by \eqref{eq:4.18}. This proves the lower bound on width. Rounding and taking the common smaller exponent proves \eqref{eq:8.16}.
+
+For \eqref{eq:8.17}, indices at distance at least $C_2\log_2L$ below $j$ satisfy both $H_i\le T/L$ and $R_{H_i}\ge LR_T$ by \eqref{eq:8.16}. In the last $\lceil C_1\log_2L\rceil$ steps there are more than $C_2\log_2L+1$ indices of $\mathcal{R}_{\alpha/2}$ by the frequency just proved, for $C_1$ large enough. The lower bound on $T$ with $P$ large ensures this range exists, and gives the required lower bound on $U$.
+
+It remains to count the records in $[n^{u/100},n^u]$. Finally, \eqref{eq:8.4} implies $M_\alpha(j)\ge(9/20-\alpha)j/3-C$. The maximum through $\lceil j/100\rceil+1$ is at most $j/100+C$ by \eqref{eq:4.1}. Taking $j=\lfloor u\log_2n\rfloor$ and using boundedness of the jumps gives the asserted count. Thinning at fixed index spacing gives both factors of eight by \eqref{eq:8.16} at the later record. In particular this selection applies with exponent $1/40$ at any two fixed powers of $n$, with disjoint height bands when the smaller power is below one hundredth of the larger.
+\end{proof}
+
+\subsubsection*{Comparison at arbitrary dyadic heights}
+We also need a comparison of two heights when neither is a record. We keep track of how far the smaller height is from its most recent record. For $0<\lambda<\alpha/4$ and an integer $m\ge1$, let $j(m)\coloneqq\max(\mathcal{R}_\lambda\cap[1,m])$ and $g(m)\coloneqq m-j(m)$. With $j\coloneqq j(m)$ we have for all $p\ge m$
+\begin{equation}\label{eq:8.18}
+\frac{R_{H_j}}{R_{H_m}}\le C(F_m/F_j)^2\le C2^{2\lambda g(m)}\quad\text{and}\quad\frac{W_m}{W_p}\le C2^{-(p-m)/3+2\lambda g(m)}.
+\end{equation}
+In fact $j+C\ge M_\lambda(m)\ge(9/20-\lambda)m/3-C$, so $H_m$ is at most a fixed power of $H_j$ up to constants. The same applies to $H_p$ for $m\le p\le D_0m$, with $D_0$ as in the transfer after \eqref{eq:8.15}. We apply \eqref{eq:8.14} from $H_j$ to $H_m$, and use $F_m/F_j\le(\overline{W}_m/\overline{W}_j)^\lambda\le C2^{\lambda g(m)}$ to get the first bound. For the second inequality in this range we use
+\[
+2^{p-j}\le C(W_p/W_j)(F_p/F_j)^2\le C(W_p/W_m)^3\,2^{g(m)}2^{2\lambda g(m)},
+\]
+where we used $W_m/W_j\le C2^{g(m)}$ and $F_p/F_m\le CW_p/W_m$ from \eqref{eq:4.18}. Cancelling $2^{g(m)}$ and taking cube roots give the bound, even with exponent $(2\lambda/3)g(m)$ in place of $2\lambda g(m)$. Beyond $p=D_0m$ the bound without $2^{2\lambda g(m)}$ already follows from $w_{H_p}\ge cH_p^{1/(1+2\beta)}$, $w_{H_m}\le CH_m$ and the choice of $D_0$.
+
+Whenever $H_r$ is a record of exponent $\alpha$, the number $g(r)$ is bounded. Indeed for $j=j(r)$ we obtain from \eqref{eq:8.7} and the last maximum property that $c(W_r/W_j)^\alpha\le F_r/F_j\le C(W_r/W_j)^\lambda$, bounding the width ratio and hence the height ratio by \eqref{eq:8.14}. Also $W_m/W_r\le C2^{-\kappa(r-m)}$ for $m\le r$ by \eqref{eq:8.16}, where $\kappa$ was fixed independently of $\lambda$.
+
+\subsubsection*{Selection on the label axis}
+Let $U$ be a record of any of the fixed exponents, and let $R_*\coloneqq R_U$ and $\Delta_*\coloneqq\Delta_U$. We denote by $\nu_v$ the Stieltjes measure of $-v$. By continuity, $\nu_v([a,b])=v(a)-v(b)$ for any two interior labels $a\le b$. For small fixed $\gamma>0$ we have
+\begin{equation}\label{eq:8.19}
+\begin{gathered}
+\nu_v([d-10\gamma\Delta_*,d+10\gamma\Delta_*])\le CR_*\quad\text{and}\\
+\nu_v([e-u\Delta_*,e+u\Delta_*])\ge cu^PR_*\qquad(|e-d|\le4\gamma\Delta_*\text{ and }0<u\le\gamma).
+\end{gathered}
+\end{equation}
+The first bound is \eqref{eq:8.2}. The same comparison simultaneously through $U$ preserves the record at $e$, with changed constant. By \eqref{eq:8.6} and width growth after a record, $\Delta_h(e)\le C\Delta_*(h/U)^{-\omega_1}$ for some $\omega_1>0$ at all $h\ge U$. At large $h$ the middle half of the affordable interval in speed units has length at least $cw_h(e)/h$. At both ends of the full interval $\psi_e\le2A_h(e)/h$, and throughout it $\psi_e\ge0$. The secants to either end bound $|\psi_e'|$ on the middle half by $C\Delta_h(e)$. Taking $h=\lceil U(C'/u)^{1/\omega_1}\rceil$ for large $C'$ puts all derivatives $f'$ there in $[e-u\Delta_*,e+u\Delta_*]$. By inversion, the measure of the latter interval is at least $cw_h(e)/h\ge cw_U/h$. This proves the second bound with a fixed power $P$.
+
+Fix $\sigma=\pm1$ and let $J$ be any closed subinterval of $[\gamma,2\gamma]$ of length $a>0$. For $r\in J$, let $e(r)\coloneqq d-\sigma r\Delta_*$. We claim we can select $r$ such that, with $e\coloneqq e(r)$, we have
+\[
+\nu_v([e-u,e+u])\le CR_*u/(a\Delta_*)\qquad(0<u\le\gamma\Delta_*).
+\]
+Otherwise we cover the compact label interval of length $a\Delta_*$ by interiors of finitely many violating intervals centered there. We select the corresponding closed intervals in decreasing order of radius, discarding those meeting a selected one. Their concentric triples cover the original interval, so the sum of selected radii is at least $a\Delta_*/6$. Summing the violations over these disjoint intervals contradicts \eqref{eq:8.19} for large $C$. At the chosen label,
+\begin{equation}\label{eq:8.20}
+cR_*\le\sigma(v(e)-\rho)\le CR_*\quad\text{and}\quad w_h(e)\le Ca^{-1}hR_*(h/U)^{-\omega_1}\qquad(h\ge U).
+\end{equation}
+For the lower speed bound we apply \eqref{eq:8.19} with center $(d+e)/2$ and $u=\gamma/4$. For the width bound we take $u=C\Delta_h(e)$ in the selected estimate and use the middle-half derivative bound for large $h/U$. For bounded ratios we use \eqref{eq:4.18} and \eqref{eq:8.2}.
+
+At $U=H_j$ with sufficiently large $j\in\mathcal{R}_\lambda$, let $J_l$ denote the middle third of $[\gamma+\gamma/(l+1),\gamma+\gamma/l]$ for $l\ge1$. We apply the preceding selection with $(J,a)=(J_l,|J_l|)$, denote the resulting label by $e_l$, and let $q_l\coloneqq\sigma(v(e_l)-\rho)$. Consecutive parameter gaps are at least $c(l+1)^{-2}$. By \eqref{eq:8.19} the speed gaps are at least $c(l+1)^{-2P}R_*$ and all chosen speeds are separated by $cR_*$ from those with parameters in $[\gamma/4,\gamma/2]$. We choose first $\varepsilon'>0$ small and then $c'>0$ small. Let $d_l\coloneqq c'2^{-\varepsilon'l}R_*$. Then
+\begin{equation}\label{eq:8.21}
+\begin{gathered}
+cR_*\le q_l\le CR_*,\quad q_l-q_{l+1}\ge4d_l,\quad|f'(\rho+\sigma(q_l-d_l))-d|\ge c\Delta_*\quad\text{and}\\
+w_{H_{j+l}}(e_l)\le C2^{-4\varepsilon'l}H_{j+l}R_*.
+\end{gathered}
+\end{equation}
+The derivative bound follows by monotonicity and separation from the smaller parameters. The last inequality uses $4\varepsilon'<\omega_1$ in \eqref{eq:8.20} to absorb the inverse interval lengths.
+
+\subsection{Stationary profiles and transverse location of rays}\label{sec:8.6}
+We take a record $T$ and an admissible cap at $T$. Let $A\coloneqq A_T$ and $W\coloneqq w_T$. For a deterministic $c_*\in\R$, we define the scaled coordinates of a site $(i,t)$ by
+\[
+x(i,t)\coloneqq(i-\rho t-c_*)/W\quad\text{and}\quad s\coloneqq t/T.
+\]
+For finite $p\ge1$, $h\ge2$ and $|k|\ge T^{1/32}$, the moment bound \eqref{eq:8.5} implies
+\begin{equation}\label{eq:8.22}
+\|Z^d(k,0)\|_p\le C_pA_h(1+|k|/w_h)^\beta.
+\end{equation}
+Indeed we use cost comparison if $m(|k|)\le h$, and \eqref{eq:8.6} otherwise. At $h=T$ and $T^{1/32}\le|k|\le cW$ we have $m(|k|)\le T$ for small $c$, and \eqref{eq:8.7} gives $C_pA(|k|/W)^\alpha$. This improved bound holds also for $1\le|k|<T^{1/32}$ since $C(M+1)T^{1/32}=o(AW^{-\alpha})$ by \eqref{eq:8.4}.
+
+For a real function on a set we use \emph{oscillation} to mean the supremum of the absolute difference of its values at two points of the set. For an integer $k\ge1$, on any deterministic interval of $k$ horizontal steps, the oscillation of $Z^d$ therefore has $L^p$ norm at most
+\begin{equation}\label{eq:8.23}
+C_pA\bigl((k/W)^\alpha+(k/W)^\beta\bigr).
+\end{equation}
+We take $\beta>\alpha$. Enlarging the interval to the next dyadic length, we subdivide it into $2^j$ equal intervals at each successive depth $j$ down to the integer mesh. For $q\ge1$, at each depth the largest absolute increment on these intervals has $L^q$ norm at most $2^{j/q}$ times the estimate for a pair of stations at distance at most $2k\,2^{-j}$. We take $q\ge p$ with $q>2/\alpha$. Writing the increment to any point from the left end by successive dyadic approximations and summing over $j$ proves \eqref{eq:8.23}.
+
+We now fix $0<\alpha'<\alpha$ and $\beta<\beta'<1$. For any deterministic site $(i_0,t_0)$ we define the centered horizontal increments from this site by
+\[
+S_i\coloneqq Z^d(i_0+i,t_0)-Z^d(i_0,t_0)\qquad(i\in\Z).
+\]
+We call $(i_0,t_0)$ the reference site for these increments. There is a nonnegative random variable $X$ such that
+\[
+|S_i|/A\le X\bigl((|i|/W)^{\alpha'}+(|i|/W)^{\beta'}\bigr)\qquad(i\in\Z)
+\]
+and $\|X\|_p\le C_p$ for every finite $p\ge1$. Indeed, over each range $2^{j-1}<|i|\le2^j$ with $j\ge0$ we divide the oscillation on $[-2^j,2^j]$ about the reference site by $A$ and by $(2^{j-1}/W)^{\alpha'}+(2^{j-1}/W)^{\beta'}$. We may take $X$ to be the sum of the resulting random variables. By \eqref{eq:8.23}, each summand has $L^p$ norm at most $C_p(2^j/W)^{\alpha-\alpha'}$ below $W$, and at most $C_p(2^j/W)^{\beta-\beta'}$ above $W$. Both sums converge uniformly.
+
+\begin{proposition}\label{st:8.4}
+Fix a terminal site and let $D_h$ be the maximal horizontal distance of the backward $d$-ray from the line of speed $\rho$ through that site, up to and including its first hit $h$ levels earlier. Let $Y_h$ denote the increment of $Z^d$ from the nearest station to that line on the earlier row to the terminal site. We resolve ties by choosing the smaller station. For some $\theta>0$, $1\le h\le T$ and every finite $p\ge1$,
+\begin{equation}\label{eq:8.24}
+\|Y_h\|_p/A+\|D_h\|_p/W\le C_p(h/T)^\theta.
+\end{equation}
+On each compact box in scaled coordinates, for some fixed $\eta_0>0$, the oscillation and the H\"older seminorm of exponent $\eta_0$ of $Z^d/A$ have uniformly bounded moments of all orders. This includes interpolation linear first in space on each row and then in time at fixed $x$, and gives the same moment bounds for the supremum after subtracting its value at a mesh point in the box or a fixed enlargement.
+\end{proposition}
+
+\begin{proof}
+We first prove \eqref{eq:8.24} for $h<T^{1/32}$ and for bounded $T$. For $r\ge Ch$ a ray reaching distance $r$ from its origin before first hitting the earlier row violates the backward cone condition of Proposition~\ref{st:6.1} at radius $r$, up to unit rounding. Thus its maximal radius through the hit has $p$-norm at most $C_p(h+1)$. The potential increment has deterministic bound $C(M+1)(h+1)$ by a coordinate route. For $h<T^{1/32}$, after division by $W$ and $A$, respectively, these are bounded by $C_pT^{-1/10}$ in $p$-norm by \eqref{eq:4.14} and \eqref{eq:8.4}. These trials also suffice for bounded $T$.
+
+Suppose now that $h\ge T^{1/32}$ and $T$ is large. We use the line of speed $j_h/h$ through the terminal. Let $Y_h'$ and $D_h'$ denote the quantities in the statement defined with this new line. It passes through a lattice site on the earlier row. We use that site as the reference site for $S_i$. By domination of the open score at $j_h$ and \eqref{eq:4.13} we have $\|(Y_h')_-\|_p\le C_pA_h$. Except with probability $Ce^{-ch}$ the ray segment remains within $h$ levels of its terminal by Proposition~\ref{st:6.1} since a rise of $h$ units violates the cone condition. There $|D_h-D_h'|\le Cw_h$ by \eqref{eq:4.17}. The segment in upward order has score $Y_h'$ minus the centered spatial increment from the reference site to its actual initial station. This difference is bounded by the oscillation within $D_h'$ of the reference site. Let $X_1$ denote the positive part of the supremum in \eqref{eq:4.12} at height parameter $h$ with the terminal condition centered on our terminal site. Applying that bound to the segment gives
+\[
+Y_h'\le A_hX_1-c\Delta_hD_h'+\sup_{|i|\le D_h'}|S_i|,
+\]
+where $X_1$ has bounded moments of every fixed order. Let $L\coloneqq\Delta_h/\Delta_T$. By \eqref{eq:8.16} we have $L\ge c$. For each $b\in\{\alpha',\beta'\}$, we have
+\[
+\sup_{r\ge0}(Xr^b-cLr/4)\le C_bX^{1/(1-b)}L^{-b/(1-b)}
+\]
+by maximization. We take $r=D_h'/W$ in each estimate. Let $X_2\coloneqq C(1+X_1+X^{1/(1-\alpha')}+X^{1/(1-\beta')})$. By our bound for $S_i$ we have
+\[
+Y_h'/A+cLD_h'/(2W)\le X_2\bigl(A_h/A+L^{-\alpha'/(1-\alpha')}\bigr)
+\]
+with $\|X_2\|_p\le C_p$ for all finite $p\ge1$. The negative-part estimate and \eqref{eq:8.16} now bound both $|Y_h'|/A$ and $D_h'/W$ in $p$-norm on this event by a positive power of $h/T$ times $C_p$. Changing the line costs $Cw_h/W$, and changing the reference site is controlled by \eqref{eq:8.23} over a distance at most $Cw_h$. On the exceptional event, we use the initial radius and potential bounds in order $2p$ and Cauchy--Schwarz. Since $h\ge T^{1/32}$ the resulting unscaled $p$-norm error is bounded, which suffices by \eqref{eq:8.4} and \eqref{eq:4.14}. This proves \eqref{eq:8.24} for some common smaller $\theta$.
+
+We next bound the differences of $Z^d/A$ between two mesh points. For two mesh points in a compact box, let $\Delta x$ and $\Delta s$ denote the differences of their scaled coordinates. We use a temporal increment followed by a spatial increment of length at most $W|\Delta x|+1$. For distinct rows $1/W\le C|\Delta s|^{1/3}$ by \eqref{eq:4.14}. On a single row there is no rounding. If the time span exceeds $T$ rows, we split at multiples of $T$ with intermediate reference sites on the same line of speed $\rho$ up to rounding. By \eqref{eq:8.23}--\eqref{eq:8.24}, the $p$-norm of the scaled difference is bounded by $C_p$ times the scaled distance to some fixed power $\eta>0$.
+
+We give the details for the seminorm. At subdivision depth $j\ge0$ we choose one mesh representative in each occupied dyadic square of side $2^{-j}$. We test the representative of each square against that of its parent, and also test pairs of representatives at this depth within three side lengths. We include all pairs at depth zero. There are $O(4^j)$ tests, so their maximum absolute difference has $q$-norm at most $C_q4^{j/q}2^{-\eta j}$. We multiply by $2^{\eta'j}$ and sum over $j$ for fixed $0<\eta'<\eta$ using arbitrarily large $q$ with $2/q<\eta-\eta'$. This sum bounds the H\"older seminorm up to constants, by joining two mesh points through their representatives at the depth of their separation. The chains eventually reach the points themselves. Spatial linear interpolation preserves the bound up to constants, using the slope on a single mesh interval for separations below the spacing. At fixed $x$ two distinct interpolated rows therefore differ by at most the same random bound times $C(1/W+|\Delta s|)^{\eta'}\le C'|\Delta s|^{\eta'/3}$. Linear interpolation in time preserves this latter exponent by the same interval argument. Working on an enlarged box includes any needed adjacent stations and the reference site, proving all assertions.
+\end{proof}
+
+We also need control simultaneously for many rays at a height following a record. Let $U$ be a record at label $e$ and take the cap admissible at $U$. For $h\ge U$, let $u\coloneqq w_U(e)$, $w\coloneqq w_h(e)$ and $a\coloneqq A_h(e)$. We take $S_y$ to be the centered horizontal increment from a deterministic reference site, now at label $e$. Then
+\begin{equation}\label{eq:8.25}
+\Pb\biggl\{\sup_{y\in\Z}\frac{|S_y|}{a(1+|y|/w)^{\beta'}}>z\biggr\}\le C_b(1+h/U)z^{-b}\qquad(z\ge1\text{ and }b>0).
+\end{equation}
+Indeed we cover $|y|\le w$ and each successive shell $2^{j-1}w<|y|\le2^jw$ by $C(1+2^jh/U)$ intervals of $u$ steps using \eqref{eq:4.18}. We take $j=0$ for the first region. At the left endpoint $y$ of each interval the $L^p$ norm of $S_y$ is at most $C_pa\,2^{j\beta}$ by \eqref{eq:8.22} at $h$ with reference record $U$. For endpoints within $U^{1/32}$ steps of the reference site we use $C(M+1)U^{1/32}\le Ca$ by \eqref{eq:8.4}. The oscillation within the interval has norm at most $C_pA_U(e)\le C_pa$ by \eqref{eq:8.23}. We apply Markov's inequality and sum, taking $p\ge b$ with $p(\beta'-\beta)>1$.
+
+For any prescribed $w$ consecutive terminals on one row, all backward $e$-rays from them stay within $Cz^{1/(1-\beta')}w$ of their respective lines of speed $v(e)$ through their first hits $h$ levels earlier, except with probability at most
+\begin{equation}\label{eq:8.26}
+C_b(1+h/U)z^{-b}+C_bh^{-b}\qquad(z\ge1\text{ and }b>0).
+\end{equation}
+To verify this, we choose one terminal $(j,t)$ as reference site for the terminal row and $(j-j_h(e),t-h)$ as reference site for the earlier row. By \eqref{eq:4.13}, the open score between these sites is at least $-za$ except with probability at most $C_bz^{-b}$. The centered increment is at least this score. We impose the bound in \eqref{eq:8.25} at both reference sites. For any of the ray segments, let $D$ denote the range of $i-rj_h(e)/h$ over sites $(i,r)$ on that segment. The terminal is within $w$ of its reference site and the first hit within $w+D$ of its reference site. By calibration, the score of the segment in upward order is therefore at least $-Cza(1+D/w)^{\beta'}$.
+
+By Proposition~\ref{st:6.1}, all segments stay within $h$ levels of the terminals except with probability $Che^{-ch}$. We apply the terminal version of \eqref{eq:4.12} simultaneously, bounding the scores above by $Cza-caD/w$ with failure probability at most $Ce^{-cz}$. Comparing gives $D/w\le Cz^{1/(1-\beta')}$. Equation \eqref{eq:4.17} permits changing to the required lines, and all failure probabilities are covered by \eqref{eq:8.26}.
+
+\subsection{Regularity over all endpoint pairs}\label{sec:8.7}
+We keep the notation $T$, $A$, $W$ and $x(i,t)$ of Section~\ref{sec:8.6}, with $T$ a record and the cap admissible at $T$. In this subsection $s,t$ denote unscaled integer levels. For $t-s\ge2$ and $i,j\in\Z$ we define the open and unrestricted scores by
+\begin{align*}
+K_{s,t}(i,j)&\coloneqq-S_{s,t}(i,j)-d(j-i)-b(d)(t-s)\quad\text{and}\\
+\overline{K}_{s,t}(i,j)&\coloneqq-T((i,s),(j,t))-d(j-i)-b(d)(t-s).
+\end{align*}
+We write $K(u)$ and $\overline{K}(u)$ for these two scores when $u=((i,s),(j,t))$. Given $R\ge2$ and a deterministic interval of levels of length $T$, we consider all endpoint pairs $u$ with $s,t$ in this interval,
+\[
+|x(i,s)|,|x(j,t)|\le R\quad\text{and}\quad t-s\ge\max(2,T/R).
+\]
+To each pair $u$ we assign the vector of scaled coordinates
+\[
+\bigl(x(i,s),s/T,x(j,t),t/T\bigr).
+\]
+Let $d_*(u,u')$ denote the $\ell^1$ distance between the vectors assigned to $u$ and $u'$. We claim that for some $P<\infty$ and $\theta>0$ independent of $p\in[1,\infty)$,
+\begin{equation}\label{eq:8.27}
+\biggl\|\sup_u\frac{|K(u)|}{A}+\sup_{u\ne u'}\frac{|K(u)-K(u')|}{A\,d_*(u,u')^\theta}\biggr\|_p\le C_pR^P.
+\end{equation}
+The same holds for $\overline{K}$. At fixed $R$ the quantity $\sup_u|\overline{K}(u)-K(u)|/A$ tends to zero in every finite moment norm at a power rate. In the proof we may enlarge fixed polynomial powers or decrease positive continuity exponents finitely many times. All such choices are independent of the moment order.
+
+\subsubsection*{One pair}
+For fixed $C_0>0$, $\max(2,T/R)\le h\le T$ and $|y-\rho h|\le C_0RW$ we have
+\begin{equation}\label{eq:8.28}
+a_h(y)\le CR^PA.
+\end{equation}
+When $T$ exceeds a sufficiently large fixed power of $R$ times a constant, we take $U$ in \eqref{eq:8.17} with $L=C_1R^2$. We write $h$ as the sum of $\lfloor h/U\rfloor$ integers in $[U,2U]$ by distributing the remainder. At the cuts we round the line of speed $y/h$ to nearest integers. On every segment of length $l$ the rounded displacement differs from $\rho l$ by at most
+\[
+1+2C_0R^2UW/T\le c_0w_U
+\]
+with $c_0$ as small as desired, by first taking $C_1$ large and then ensuring $U$ large via the threshold on $T$. Each $l$ is a record with bounded change of constant and $w_l\asymp w_U$. Integrating \eqref{eq:8.9} from $\rho$ to a boundary point of $l\psi_d\le A_l$ shows that the distance from $\rho$ to that point is at least $cw_l/l$. For $c_0$ sufficiently small, each rounded displacement $y'$ therefore satisfies $l\psi_d(y'/l)\le A_l$ and \eqref{eq:8.10} bounds its mean deficit by $CA_l\le CA$. Concatenating gives \eqref{eq:8.28} since $T/U\le CR^P$. For $T$ below the threshold, both $T$ and $M+1$ are polynomially bounded in $R$, and $|y|\le CRT$. We use a coordinate trial with horizontal steps on an interior row. This proves \eqref{eq:8.28} in both regimes.
+
+For $T$ above the same threshold we can assume $h\ge T^{1/2}$, hence the cap is admissible at $h$. By \eqref{eq:8.28} and free domination $\E|K(u)|\le CR^PA$. Using \eqref{eq:4.12} and \eqref{eq:4.13} gives $\|K(u)\|_p\le C_pR^PA$ for each pair. Below the threshold the deterministic trial gives this as well, since nonnegativity of costs bounds the positive part.
+
+\subsubsection*{A bound for paths of arbitrary duration}
+Let $\pi$ be a finite path contained in the given level interval. Let $l$ denote one plus the range of its levels, and let $\operatorname{diam}_x\pi$ denote the range of $x(i,t)$ along $\pi$. We may take $x_{\mathrm{end}}$ equal to the scaled transverse coordinate of either endpoint. We claim that for some random variable $Y\ge1$ with $\|Y\|_p\le C_p$ for every finite $p\ge1$, all these paths satisfy
+\begin{equation}\label{eq:8.29}
+R(\pi)/A\le CY(l/T)^\theta\log(2+|x_{\mathrm{end}}|)-c(T/l)^\theta\operatorname{diam}_x\pi.
+\end{equation}
+We first prove this for simple paths. We group the paths according to $l$, starting with $h=\lceil T^{1/32}\rceil$ to include all ranges $l\le h$, then successive doubled $h$ to include $h/2<l\le h$ up to $T+1$. Each such range fits in a slab of height $2h$ from a mesh of lower levels spaced by $h$. There are at most $C(1+T/h)$ relevant slabs per group. The frame of velocity $j_h/h$ differs from that of $\rho$ by at most $Cw_h$ in unscaled transverse distance throughout a slab, matching them at the lower row, by \eqref{eq:4.17}. For an integer $b$, the interval $b\le x_{\mathrm{end}}<b+1$ can be covered by $C(1+W/w_h)$ windows for the chosen endpoint in this frame. The total number of tests per bin and group is polynomial in $1+T/h$ by \eqref{eq:4.18}. All heights here are admissible. We apply \eqref{eq:4.12} at threshold
+\[
+Cz\log\bigl(2+(2+|b|)^2T/h\bigr)\quad\text{with}\quad z\ge1.
+\]
+With $C$ large the sum over groups, bins, windows and both endpoint choices is at most $C'e^{-c'z}$ in probability, since the remaining terms can be bounded by $Ce^{-cz}(2+|b|)^{-2}(1+T/h)^{-2}$. The terminal test is obtained by a half-turn and reversal. The frame change costs only a bounded addition to the threshold.
+
+In units of $A$ the logarithmic term has coefficient at most $CzA_h/A$, and the penalty on $\operatorname{diam}_x$ at least $c\Delta_h/\Delta_T$. Equation \eqref{eq:8.16} and comparison at bounded ratios give $A_h/A\le C(h/T)^\kappa$ and $\Delta_h/\Delta_T\ge c(T/h)^\kappa$, including the last group. We reduce $\kappa$ first to absorb $\log(2+T/h)$ in the positive term, then by the factor $31/32$ since $h/T\le C(l/T)^{31/32}$ in every group. Taking the first integer threshold parameter for which the simultaneous bounds hold gives the required random multiplier, even with exponential tail at this step.
+
+For a general walk we let $D\coloneqq\operatorname{diam}_x\pi$ and split at a vertex farthest in transverse distance from the tested endpoint. We erase loops separately in the two parts, which can only increase the sum of scores. The part adjoining the tested endpoint retains at least half the original diameter $D$ by its endpoint displacement. We apply the simple-path bound on both pieces, enlarging their level ranges to $l$. For the other piece we use the split vertex as its tested endpoint, incurring an extra positive term at most $CY(l/T)^\theta\log(1+D)$. Since $\log(1+D)\le C\sqrt D$ and $l/T\le2$, this is absorbed into half of the retained penalty and a positive term $CY^2(l/T)^\theta$. Enlarging the multiplier to $C(1+Y^2)$ proves \eqref{eq:8.29}.
+
+\subsubsection*{Space variations at two fixed levels}
+Fix the levels $s,t$ with $h\coloneqq t-s\ge\max(2,T/R)$. We take $L=(CR)^{M_1}$ with a large fixed $M_1$, and $T\ge C'R^{P_1}$, where $P_1$ is chosen large enough that \eqref{eq:8.17} supplies $U\ge T^{1/2}$. In particular $U\le T/L\le h$. For each $\sigma=\pm1$ we choose the label $e$ in \eqref{eq:8.20} at $U$ with $J=[\gamma,2\gamma]$ and $a=\gamma$. For either such $e$ we let $q_*\coloneqq|v(e)-\rho|$. Then
+\[
+T/U,\quad W/w_U(e),\quad A_U(e)/A,\quad|e-d|W/A,\quad q_*T/W\ \le CR^P.
+\]
+Indeed $T/U$ is polynomial in $R$ by \eqref{eq:8.17}, and $w_U(e),A_U(e)$ are comparable to $w_U,A_U$ by \eqref{eq:8.2}. We now use \eqref{eq:4.18}, cost comparison and $q_*\asymp R_U$. Moreover
+\[
+q_*h\ge100RW\quad\text{and}\quad q_*h/w_h(e)\ge C_2R^{3/(1-\beta')}
+\]
+for any required fixed $C_2$ by choosing $M_1$ large. The first follows from $q_*\ge cLW/T$ and $h\ge T/R$. The second uses \eqref{eq:8.20} and $h/U\ge L/R$.
+
+We apply \eqref{eq:8.26} with $z=R$ on a polynomial number of windows of width $w_h(e)$ covering the terminals, using $w_h(e)\ge cw_U(e)$. The failure is at most $C_bR^{-b}$ for every $b$ by taking the exponent in that estimate large enough. On the resulting event, the first hit of row $s$ by the ray from station $j$ on row $t$ lies within $q_*h/2$ of $j-v(e)h$. Since each allowed input $i$ has $|j-\rho h-i|\le2RW$, the hits for $\sigma=1$ lie strictly to the left of every input, and those for $\sigma=-1$ strictly to the right. All hit chords have bounded speed, also following from Proposition~\ref{st:6.1} at the terminals. Their endpoints lie in a common translated polynomial box in $T$ since $R$ is bounded by a power of $T$. We require \eqref{eq:6.5} there with error $CT^{\xi/2}$. These additional requirements have the same failure bound.
+
+For terminals $j_1<j_2$ and input $i$, let $y$ denote the hit from $j_2$ for $\sigma=1$. Then $y<i$. Applying the ordered crossing inequality to starts $(y,i)$ and ends $(j_1,j_2)$ gives
+\[
+K_{s,t}(i,j_2)-K_{s,t}(i,j_1)\ge K_{s,t}(y,j_2)-K_{s,t}(y,j_1).
+\]
+In the first score on the right the unrestricted passage is calibrated at $e$ and the open score loses at most $CT^{\xi/2}$. In the second score domination by the potential holds directly. The difference is therefore at least
+\[
+H^e(j_2,t)-H^e(j_1,t)-d(j_2-j_1)-CT^{\xi/2}.
+\]
+For an upper bound we use the hit from $j_1$ for $\sigma=-1$ and its corresponding label, with the error now positive. This reverses the exchange inequality and calibrates the subtracted score. We apply the same comparisons in the half-turned environment after reversal for differences at the input level. This is a finite union of tests, with the same type of failure bound.
+
+The profiles centered at their own labels have spatial H\"older seminorms in units $A,W$ with $p$-norm at most $C_pR^P$ on these windows. Indeed we use \eqref{eq:8.23} and the dyadic argument of Proposition~\ref{st:8.4} at $U,e$ on each interval of length $w_U(e)$, in units $A_U(e),w_U(e)$. All scale conversions and the number of intervals needed are polynomial in $R$. For adjacent intervals we include the middle boundary point, and for longer increments we sum oscillations over the intervening intervals. The affine correction divided by $A$ is bounded by $CR^P|j_2-j_1|/W$, which also gives a H\"older bound on this window. Finally $T^{\xi/2}/A\le CW^{-\theta}$ for some fixed small $\theta>0$ by \eqref{eq:8.4} and $W\le CT$. The error is therefore absorbed at the spatial mesh. Combining input and terminal variations and taking one deterministic reference pair, controlled by \eqref{eq:8.28} and the ensuing moment estimate, proves the norm bound in \eqref{eq:8.27} restricted to these levels and multiplied by the success indicator.
+
+To remove the indicator, let $B_R$ denote the random quantity inside the norm in \eqref{eq:8.27} restricted to the fixed levels $s,t$, before multiplication by the indicator. We repeat the entire argument at radius $r\coloneqq R+z$ for $z\ge1$, keeping the same levels. While $T\ge C'r^{P_1}$, the resulting estimate and Markov's inequality at arbitrary higher order give
+\[
+\Pb(B_R>Cr^{P_2})\le C_br^{-b}\qquad(b>0)
+\]
+for a fixed $P_2$ larger than the preceding norm exponent. When $T<C'r^{P_1}$ every open score in question is deterministically bounded by a polynomial in $r$, since an explicit trial takes $O(rT)$ steps and $M+1$ is polynomial in $r$. The grid spacing is at least $c/T$, so the same tail estimate holds with a larger fixed $P_2$. Integration, or summation at dyadic multiples of $R$, yields $\|B_R\|_p\le C_pR^{P_2}$ without the success indicator.
+
+\subsubsection*{Time variations}
+We estimate the difference between the scores from starts $(i,s)$ and $(i',s+h)$, where $h\ge1$, to a common terminal $(j,t)$, with both pairs in the window. We define
+\[
+\delta\coloneqq h/T,\qquad D\coloneqq|x(i,s)-x(i',s+h)|,\qquad K_0\coloneqq K_{s,t}(i,j)\qquad\text{and}\qquad K_1(y)\coloneqq K_{s+h,t}(y,j).
+\]
+For a lower bound on $K_0-K_1(i')$, we define $y_0\coloneqq i+j_h$ and concatenate at this station on the later starting row, taking $j_1=0$ and a single vertical edge at height one. The negative part of the connector score in units $A$ has $p$-norm at most $C_p\delta^\theta$ by \eqref{eq:4.13}, \eqref{eq:8.16} and the choice of $j_h$ when $h\ge T^{1/32}$ and $h\ge2$. For smaller $h$ we use the coordinate trial of \eqref{eq:8.24}, decreasing $\theta$ if needed. By \eqref{eq:4.17} and \eqref{eq:8.16} the scaled distance to $i'$ on the later row is at most $D+C\delta^\kappa$, including $h=1$ by $1/W\le CT^{-1/3}$. The fixed-level estimate in a window enlarged by a constant now gives
+\[
+\|(K_0-K_1(i'))_-\|_p\le C_pAR^P(\delta+D)^\theta
+\]
+after another possible decrease of $\theta$. The joining of the two open paths is allowed in the original strip.
+
+For the other direction we take the earlier optimizer and let $y$ be its first hit on the later starting row. Its prefix stays within $h+1$ levels. Its suffix can return below this row. We apply \eqref{eq:8.29} to the prefix with the original start as tested endpoint and to the suffix with the fixed terminal as tested endpoint. Writing $D_y\coloneqq|x(y,s+h)-x(i,s)|$, we obtain
+\[
+R(\mathrm{prefix})/A\le CY\log(2+R)\delta^\theta-c\delta^{-\theta}D_y\quad\text{and}\quad R(\mathrm{suffix})/A\le CY\log(2+R).
+\]
+Since the sum of the two scores is $K_0$, the one-pair estimate gives $\|D_y\|_p\le C_pR^{P_3}\delta^\theta$ at every finite order, for fixed $P_3$.
+
+The suffix is bounded above by $\overline{K}_{s+h,t}(y,j)$. For $T\ge CR^{P_4}$ with $P_4$ sufficiently large, this is at most $K_1(y)+CT^{\xi/2}$ with overwhelming probability in $T$. In fact \eqref{eq:8.16} at height two gives $W/T\le CT^{-\kappa}$. We choose $P_4$ so that $R^{P_3}\le CT^{\kappa/4}$ and $R\le CT^{\kappa/4}$. The preceding all-order moment bound shows that $D_y\le T^{\kappa/2}$ with overwhelming probability. The remaining time is at least $T/R$, so the speed differs from $\rho$ by at most $(2R+T^{\kappa/2})RW/T\le C$. This permits a uniform comparison by \eqref{eq:6.5} on the resulting polynomial box. On the exceptional event we use Cauchy--Schwarz on the two original fixed scores at order $2p$. The resulting error divided by $A$ is at most $C_pR^P\delta^\theta$ since $\delta\ge1/T$. The normalized error in the comparison has the same bound by \eqref{eq:8.4} at a reduced exponent. For $T<CR^{P_4}$ direct deterministic bounds suffice since $1/\delta\le T$ is then polynomial in $R$.
+
+For completeness the fixed-level spatial estimate also applies at the random hit with polynomial losses in $R$. We take its random seminorm bound at a deterministic radius $r_0\coloneqq4R^{P_3+1}$ and then at $r_l\coloneqq2^lr_0$. On the event $r_{l-1}<R+D_y\le r_l$, the needed seminorm is bounded by $B_{r_l}$ for the later pair of levels. This event has probability at most $C_b2^{-lb}$ for arbitrary $b$, by the moment estimate for $D_y$. The chosen seminorm has $p$-norm at most $C_pR^P$ by Cauchy--Schwarz, the order $2p$ estimate for $B_{r_l}$, and summation with $b$ sufficiently large. The first radius uses its unconditional estimate. Multiplying by $(D+D_y)^\theta$ and applying H\"older's inequality gives the required spatial difference, with possibly smaller exponent. Together with the prefix and suffix estimates this proves
+\[
+\|K_0-K_1(i')\|_p\le C_pAR^P(\delta+D)^\theta.
+\]
+A half-turn and reversal give terminal time variations as well.
+
+For two endpoint pairs we first enlarge the time interval to the convex hull of the two intervals, using the appropriate endpoint from each pair. We then shorten to the other interval. At equal times we change the corresponding station by the spatial comparison. These comparisons keep all intermediate durations admissible and use only the original endpoints. We have proved the pair moment bound with $d_*$ in place of $\delta+D$. We apply the representative argument of Proposition~\ref{st:8.4} to the four scaled coordinates. At depth $l$ there are at most $CR^P2^{4l}$ tests including adjacent boxes and child-parent pairs, and polynomially many comparisons between all representatives at depth zero. For any fixed smaller positive exponent $\theta'<\theta$, choosing moment order $q$ with $4/q<\theta-\theta'$ gives a summable bound for the maxima multiplied by $2^{\theta'l}$. One reference pair and the depth-zero comparisons give the supremum bound as well. This proves \eqref{eq:8.27} for $K$.
+
+Finally if $T\ge CR^P$ with sufficiently large power, all original pairs have bounded speed by $W/T\le CT^{-\kappa}$. On the full polynomial box \eqref{eq:6.5} couples both fields with uniform normalized error at most $CT^{\xi/2}/A$, with overwhelming probability. This is bounded by $CT^{-\theta'}$ for some smaller $\theta'>0$ and can be absorbed in the modulus since distinct mesh pairs have $d_*\ge c/T$. Deterministic coordinate trials and nonnegativity of costs give polynomial bounds in $T,R$ for both fields and their mesh seminorms on failure, and handle the regime of smaller $T$ by a polynomial in $R$. This proves \eqref{eq:8.27} also for $\overline{K}$, and the same coupling at fixed $R$ gives the asserted power rate in every finite moment norm.

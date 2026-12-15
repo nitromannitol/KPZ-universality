@@ -1,0 +1,219 @@
+\section{Introduction}\label{sec:1}
+
+In first-passage percolation we assign random travel times to the edges of a graph and minimize the time required to travel between two vertices. In this paper we consider the square lattice with independent, identically distributed edge weights. We prove convergence of the centered and rescaled passage times, as a function of both endpoints and with the sign reversed, to the directed landscape. We use this name for the random field obtained by scaling Brownian last-passage percolation, defined in Section~\ref{sec:1.2}. A minimizing path can turn back, visit a horizontal line many times, and leave the region between the horizontal lines containing its endpoints. The convergence holds without restricting any of these movements.
+
+For example, for each positive integer $n$ let $T_n$ denote the minimum time to travel from $(0,0)$ to $(0,n)$ when the weights have the uniform distribution on $[0,1]$. Let $\mathcal{S}$ denote the Airy sheet, the random function defined in Section~\ref{sec:1.2}. We use $\Longrightarrow$ to denote convergence in distribution. There exist positive constants $m$ and $\alpha$ such that
+\[
+\frac{mn-T_n}{\alpha n^{1/3}}\implies\mathcal{S}(0,0).
+\]
+The law of $\mathcal{S}(0,0)$ is the Tracy--Widom law for the Gaussian unitary ensemble \cite{TW94,DOV22}. In this example all positive moments of the absolute value converge. In particular, writing $\Var$ for variance, we have
+\[
+\lim_{n\to\infty}\frac{\Var T_n}{n^{2/3}}=\alpha^2\Var\mathcal{S}(0,0)>0.
+\]
+We determine the fluctuation constant in terms of two quantities. One measures the cost of changing the direction of travel. The other measures the variance of the difference of the travel times to a distant point from two nearby starting points.
+
+\subsection{The model}\label{sec:1.1}
+Let $\R$, $\Z$ and $\N$ denote the real numbers, the integers and the positive integers, respectively. We use $|\cdot|$ for Euclidean length and $|\cdot|_1$ for the sum of the absolute values of the coordinates. Let $\mathcal{E}$ denote the set of unordered pairs of vertices of $\Z^2$ at distance one. We write $\Pb$ and $\E$ for probability and expectation, respectively. Let $(\tau_a)_{a\in\mathcal{E}}$ be independent random variables with common law $\nu$ on $[0,\infty)$. Throughout the paper we assume that $\nu$ is absolutely continuous with respect to Lebesgue measure, except where we indicate otherwise. Let $\tau$ have law $\nu$ and define $S(u)\coloneqq\Pb(\tau>u)$ for $u\ge0$.
+
+\begin{definition}
+For a finite walk $\pi=(p_0,\dots,p_r)$ on the lattice, we define its cost and the \emph{passage time} between two vertices $p,q$ by
+\[
+\cost(\pi)\coloneqq\sum_{a=1}^r\tau_{\{p_{a-1},p_a\}}\quad\text{and}\quad T(p,q)\coloneqq\inf_{\pi:p\to q}\cost(\pi).
+\]
+We call a path attaining this infimum a \emph{geodesic}. We refer to this choice of paths as the \emph{plane} or \emph{unrestricted} model.
+\end{definition}
+
+The sum counts repeated traversals separately. Positivity of the costs permits us to erase loops. We prove attainment and almost sure uniqueness in Section~\ref{sec:2}.
+
+\begin{definition}
+Let $p=(i,\ell)$ and $q=(j,k)$ with $\ell<k$. For the \emph{closed slab} we restrict all the vertices of the walk to heights in $[\ell,k]$. For the \emph{open strip} we require all vertices other than the initial and final vertices to have heights in $(\ell,k)$. We denote the two infima by $T_{\mathrm{cl}}(p,q)$ and $T_{\mathrm{op}}(p,q)$, respectively.
+\end{definition}
+
+We use the same costs for all three passage times. The restriction depends on the pair of endpoints. We allow signed permutations of the two lattice axes before imposing a restriction. We call the resulting choice of horizontal and vertical coordinates a \emph{chart}.
+
+\begin{definition}
+Under the assumption $\E\tau<\infty$, we define the \emph{time constant} and the \emph{limit shape} by
+\[
+\mu(z)\coloneqq\lim_{n\to\infty}\frac{\E T(0,\lfloor nz\rfloor)}{n}\quad(z\in\R^2)\qquad\text{and}\qquad\mathcal{B}\coloneqq\{z\in\R^2:\mu(z)\le1\}.
+\]
+We take integer parts coordinatewise. We define $A_*\coloneqq\mu(1,0)$ and
+\[
+f(v)\coloneqq-\mu(v,1)\quad(v\in\R)\qquad\text{and}\qquad b(e)\coloneqq\sup_{w\in\R}\{f(w)-ew\}\quad(|e|<A_*).
+\]
+We call $e$ a \emph{label} and any maximizer in the definition of $b(e)$ a \emph{contact} at $e$.
+\end{definition}
+
+We verify in Section~\ref{sec:2} that $\mu$ exists and is a norm. In particular, $f$ is concave. The line $w\mapsto ew+b(e)$ lies above the graph of $f$ and agrees with it at each contact. We use negative passage times so that the corresponding optimization in the limit is a maximum.
+
+\subsection{The limiting process}\label{sec:1.2}
+We give the normalization of the directed landscape from \cite{DOV22}. We use $\stackrel{\mathrm{law}}{=}$ for equality in distribution. By a standard two-sided Brownian motion we mean a continuous process on $\R$ which vanishes at zero and whose restrictions to the two half-lines, parametrized by distance from zero, are independent standard Brownian motions.
+
+\begin{definition}
+Let $(W_i)_{i\ge1}$ be independent standard two-sided Brownian motions. For $a\le b$ and $n\in\N$ define the Brownian last-passage value
+\[
+B_n(a,b)\coloneqq\max_{a=r_0\le r_1\le\dots\le r_n=b}\sum_{i=1}^n\bigl(W_i(r_i)-W_i(r_{i-1})\bigr).
+\]
+We use $\mathcal{S}$ to denote the \emph{Airy sheet}, with law given by the limit in distribution of the functions
+\[
+(x,y)\longmapsto n^{1/6}\bigl[B_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt{n}-2(y-x)n^{1/6}\bigr]
+\]
+for the topology of uniform convergence on compact subsets of $\R^2$.
+\end{definition}
+
+On each compact set we consider only $n$ large enough that the two arguments of $B_n$ are ordered. The convergence follows from \cite[Theorem 1.3]{DOV22}, since reversing the order of the $n$ Brownian motions does not change their joint law. At $x=y=0$, the identification of the limiting law used in our opening example follows from the connection between Brownian last-passage values and the largest eigenvalue of a Gaussian Hermitian matrix. This connection was obtained independently by Baryshnikov \cite{Bar01} and by Gravner, Tracy and Widom \cite{GTW01}.
+
+\begin{definition}
+We denote by $\mathcal{L}$ the \emph{directed landscape}. We specify its law as the law of a continuous random function $\mathcal{L}(x,s;y,t)$ of real $x,s,y,t$ with $s<t$ having the following properties.
+\begin{enumerate}
+\item For $s\in\R$ and $h>0$, as functions of $x,y$,
+\[
+\mathcal{L}(x,s;y,s+h)\stackrel{\mathrm{law}}{=}h^{1/3}\mathcal{S}(h^{-2/3}x,h^{-2/3}y).
+\]
+\item For any finite collection of disjoint open intervals $(s,t)$ the random functions $\mathcal{L}(\cdot,s;\cdot,t)$ are independent.
+\item Almost surely, for every $s<u<t$ and every $x,y\in\R$,
+\[
+\mathcal{L}(x,s;y,t)=\max_{z\in\R}\{\mathcal{L}(x,s;z,u)+\mathcal{L}(z,u;y,t)\}.
+\]
+\end{enumerate}
+\end{definition}
+
+Existence and uniqueness in law were proved by Dauvergne, Ortmann and Vir\'ag in \cite{DOV22}. We put time before space for the rescaled lattice fields and space before time in the arguments of $\mathcal{L}$.
+
+\subsection{Main result}\label{sec:1.3}
+Fix a deterministic direction. By choosing a chart and rescaling a vector in this direction by a positive constant we can represent the direction by $(v,1)$ for some $v\in\R$. This includes the coordinate and diagonal directions.
+
+\begin{definition}
+For a velocity $w\in\R$ we define $u(w)\coloneqq-(w,1)/|(w,1)|$. When the contact at $e$ is unique we denote it by $v(e)$ and let $u_e\coloneqq u(v(e))$. We define the pinned \emph{Busemann function} and its centered version, whenever the indicated limit exists, by
+\[
+H^e(p)\coloneqq\lim_{\substack{|z|\to\infty\\ z/|z|\to u_e}}\{T(0,z)-T(p,z)\}\qquad\text{and}\qquad Z^e(i,\ell)\coloneqq H^e(i,\ell)-ei-b(e)\ell.
+\]
+We take the limit over lattice points $z$. We say that a random function on the lattice has \emph{stationary increments} if the joint distribution of all its differences is invariant under simultaneous translation of the arguments.
+\end{definition}
+
+\begin{definition}
+Let $N\in\N$ and let $\alpha,\beta$ be positive constants. For the chosen velocity $v$ define the coordinates of $p=(i,\ell)$ and $q=(j,k)$ by
+\[
+(s,x)\coloneqq\left(\frac{\ell}{N},\frac{i-v\ell}{\beta N^{2/3}}\right)\qquad\text{and}\qquad(t,y)\coloneqq\left(\frac{k}{N},\frac{j-vk}{\beta N^{2/3}}\right).
+\]
+For real $d$ and $b_0$ we define the plane field at grid points with $\ell<k$ by
+\[
+M_N(s,x;t,y)\coloneqq\frac{-T(p,q)-d(j-i)-b_0(k-\ell)}{\alpha N^{1/3}}.
+\]
+We use $M_{N,\mathrm{cl}}$ and $M_{N,\mathrm{op}}$ for the same expression with $T_{\mathrm{cl}}$ and $T_{\mathrm{op}}$ in place of $T$. We assign value zero when $\ell\ge k$ and for inaccessible open pairs with $k-\ell=1$. We extend each field by multilinear interpolation in the original four indices $(i,\ell,j,k)$.
+\end{definition}
+
+Let $\mathcal{T}\coloneqq\{(s,x,t,y)\in\R^4:s<t\}$. We equip the space $C_{\mathrm{loc}}(\mathcal{T})$ of real continuous functions on $\mathcal{T}$ with the topology of uniform convergence on compact sets. On each fixed compact subset, the interpolation uses only lattice time differences greater than one for all sufficiently large $N$.
+
+\begin{theorem}\label{st:1.1}
+\begin{enumerate}[wide=0pt, listparindent=\parindent, label=\textup{(\roman*)}]
+\item Suppose $\E\tau^p<\infty$ for some $p>1$. On every compact interval $f$ is of class $C^{2,\delta_0}$ for some $\delta_0>0$, and $f''$ is strictly negative. The map $f'$ takes $\R$ bijectively onto $(-A_*,A_*)$. For each fixed $e$ in this interval, almost surely the limits defining $H^e$ exist simultaneously at all lattice sites. The function $H^e$ has stationary increments and $\E Z^e(i,\ell)=0$ for all $i,\ell\in\Z$.
+
+For $e\in(-A_*,A_*)$, whenever the following limit exists, define
+\[
+D(e)\coloneqq\lim_{n\to\infty}n^{-1}\E[Z^e(n,0)^2].
+\]
+The limit exists for every such $e$. On each compact subinterval of $(-A_*,A_*)$ there exist constants $c,C,\delta,\gamma>0$ such that for all $e$ in the subinterval and $k\in\N$,
+\begin{equation}\label{eq:1.1}
+c\le D(e)\le C\quad\text{and}\quad\bigl|k^{-1}\E[Z^e(k,0)^2]-D(e)\bigr|\le Ck^{-\delta}.
+\end{equation}
+The function $D$ is locally H\"older continuous. Let $W$ denote a standard two-sided Brownian motion. Then
+\begin{equation}\label{eq:1.2}
+\inf_{\text{couplings}}\E\max_{|i|\le k}|Z^e(i,0)-\sqrt{D(e)}W(i)|\le Ck^{1/2-\gamma}.
+\end{equation}
+The infimum ranges over joint laws with the prescribed marginals, separately for each $e$ and $k$.
+\item Suppose
+\begin{equation}\label{eq:1.3}
+S(u)=o(u^{-5/4})\qquad(u\to\infty).
+\end{equation}
+For the chosen $v$ define
+\[
+d\coloneqq f'(v),\qquad b_0\coloneqq b(d),\qquad\lambda\coloneqq-f''(v),\qquad\beta\coloneqq(2D(d)/\lambda^2)^{1/3}\quad\text{and}\quad\alpha\coloneqq\lambda\beta^2/2.
+\]
+With these parameters we have
+\begin{equation}\label{eq:1.4}
+M_N(s,x;t,y)\implies\mathcal{L}(x,s;y,t)\quad\text{in }C_{\mathrm{loc}}(\mathcal{T}).
+\end{equation}
+\item If $S(u)=o(u^{-5/3})$, the plane and closed slab fields converge jointly to the same copy of $\mathcal{L}$. If $S(u)=o(u^{-5})$, all three fields converge jointly to the same copy.
+\item Tightness of any of the three fields in $C_{\mathrm{loc}}(\mathcal{T})$ at one fixed velocity, for any fixed linear centering and positive finite scale constants, implies the corresponding tail condition in \textup{(ii)} or \textup{(iii)}.
+\end{enumerate}
+\end{theorem}
+
+The exceptional event in part (i) may depend on the direction. The three tail conditions imply the moment hypothesis of part (i), since for $p>0$ we have $\E\tau^p=p\int_0^\infty u^{p-1}S(u)\,du$. The hypotheses on the tails are needed for uniformity over the endpoints. We make no claim that they are necessary at a single pair of points.
+
+To see the choice of units, let $h\coloneqq t-s$ and $r\coloneqq\beta N^{-1/3}(y-x)/h$. For the grid points in the definition of $M_N$, the shape contribution to the centered numerator is
+\[
+Nh\{f(v+r)-f(v)-dr\}.
+\]
+After division by $\alpha N^{1/3}$ this tends to $-(y-x)^2/h$ at fixed rescaled endpoints, up to lattice rounding. Further, the variance per unit spatial distance in the rescaled stationary row tends to $\beta D(d)/\alpha^2=2$. These two relations determine $\alpha$ and $\beta$. In the uniform example above we take $v=0$, $m=\mu(0,1)$ and $\alpha$ as in part (ii). The moment assertion follows from Theorem~\ref{st:31.1}.
+
+\subsection{Examples and joint limits}\label{sec:1.4}
+Every absolutely continuous law of bounded support satisfies all three tail conditions. These conditions also hold for the gamma, lognormal and Weibull distributions with positive parameters, and for a survival function of the form $\exp(-\int_0^ur(x)\,dx)$ with measurable $r$ bounded above and bounded away from zero. For example, one can take $r(x)=a+b(1-e^{-x})$ with $a>0$ and $b\ge0$. For $S(u)=(1+u)^{-q}$ with $q>0$, convergence of the plane field holds exactly when $q>5/4$. At $q=5/4$ replacing $S(u)$ by $(1+u)^{-5/4}/\log(e+u)$ suffices.
+
+We do not require that the support contain an interval. For example, let $(r_j)_{j\ge1}$ enumerate the rationals in $(0,1)$. For each $j$ remove an open interval centered at $r_j$ of positive length at most $2^{-j-3}r_j$ from $[0,1]$. Let $\nu$ be normalized Lebesgue measure on the remaining set. For $0<t<1$, every removed interval meeting $(0,t)$ has center less than $2t$. The total length removed there is at most $t/4$. In particular the essential infimum is zero, and the support has empty interior.
+
+For the field comparisons below we assume \eqref{eq:1.3}. There are two different ways to vary the central direction. In a fixed chart let $M_N^v$ denote the plane field with the constants at $v$. For $a\in\R$ let $v_N(a)\coloneqq v+\beta aN^{-1/3}$. In Theorem~\ref{st:27.1} we prove, jointly in $a$ and the endpoints on compact sets,
+\[
+M_N^{v_N(a)}(s,x;t,y)\implies\mathcal{L}(x+as,s;y+at,t)+2a(y-x)+a^2(t-s).
+\]
+In particular all fixed $a$ use the same landscape. For $r=1,2$ let $v_{r,N}$ be velocities in a fixed compact interval. Let $u_{r,N}$ denote the unit vector obtained by normalizing $(v_{r,N},1)$ and undoing its chart. For two central directions through the same origin, if $N^{1/3}|\det(u_{1,N},u_{2,N})|\to\infty$, the two limiting landscapes are independent. We give the analogous result for moving origins and different charts in Theorem~\ref{st:29.2}.
+
+Theorems~\ref{st:28.1} and~\ref{st:30.1} include the Busemann functions and the geodesics in the convergence. For a finite lattice geodesic we record its first visit to each intermediate row. We also control the distance of the entire path from the graph obtained by joining the recorded points and the endpoints. Finally, for $j=4,3,1$ in the plane, closed slab and open strip, respectively, let $Y_j$ denote the minimum of $j$ independent copies of $\tau$. Under the corresponding tail assumption, convergence of the $p$th absolute moments of the uniform norm on any nonempty compact subset of $\mathcal{T}$ holds for $p>0$ precisely when $\E Y_j^p<\infty$. This last condition follows from the tail assumption for $p<5$.
+
+\subsection{Related work}\label{sec:1.5}
+
+\subsubsection*{Growth in a random medium}
+First-passage percolation was introduced by Hammersley and Welsh in \cite{HW65}. We can interpret the set of vertices reachable from the origin by time $t$ as a growing cluster. In the case of independent exponential passage times of mean one, each edge with exactly one endpoint in the cluster transmits the growth to the other endpoint at rate one, by the lack of memory of the exponential distribution. This gives the model of Richardson \cite{Ric73}. The shape theorem describes the cluster to first order. In particular, under the hypotheses of Theorem~\ref{st:1.1}(i), after division by $t$ the cluster, with a unit square added about each vertex, converges almost surely to $\mathcal{B}$. We refer to Cox and Durrett \cite{CD81} for the moment criterion, to Kesten \cite{Kes86} for the theory of passage times, and to Auffinger, Damron and Hanson \cite{ADH17} for a survey.
+
+In the physics literature there are two closely related problems. One concerns the displacement of an interface in a disordered material, and the other concerns fluctuations of a growing interface about its mean. Huse and Henley studied the first problem for a domain wall in a random Ising system in \cite{HH85}. In \cite{KPZ86}, Kardar, Parisi and Zhang proposed a stochastic equation for the second problem and related it to the problem of a directed polymer in a random medium. In one space dimension let $h(t,x)$ denote the interface height at time $t$ and position $x$. Fix constants $a,c>0$ and $b\ne0$ and let $\eta$ denote space-time white noise. The formal equation has the form
+\[
+\partial_th=a\partial_x^2h+\tfrac12b(\partial_xh)^2+c\,\eta.
+\]
+We use this equation only to describe the prediction. We abbreviate Kardar--Parisi--Zhang as KPZ and refer to \cite{Cor12} for the KPZ universality class.
+
+The prediction for a curved interface is that at time $t$ the height fluctuates on scale $t^{1/3}$ and the spatial correlation length is of order $t^{2/3}$. Takeuchi and Sano observed these fluctuations experimentally in turbulent liquid crystals \cite{TS10}. For first-passage percolation one can measure the time needed to reach a fixed point or the position of the boundary at a fixed time. C\'ordoba-Torres, Santalla, Cuerno and Rodr\'iguez-Laguna \cite{CTSCRL18} studied the former numerically, including the dependence of the approach to KPZ scaling on the direction. In \cite{ADRLC24}, \'Alvarez Domenech and coauthors studied the latter and separated the fluctuations of the boundary from the angular dependence of its mean. Theorem~\ref{st:1.1} concerns passage times. In particular, we center separately at each direction.
+
+\subsubsection*{The shape and its geodesics}
+Differentiability of the norm at a nonzero vector means that there is a unique supporting line to the boundary of $\mathcal{B}$ in that direction. Strict convexity means that no such line contains two distinct boundary points. These are different properties. Durrett and Liggett \cite{DL81} constructed examples with a flat segment when the distribution has an atom at its minimum. Auffinger and Damron \cite{AD13} studied differentiability at the ends of the flat segment.
+
+Recent work gives substantially more information in the absence of such an atom. The manuscript \cite{Ope26b} proves strict convexity and differentiability for exponential weights and differentiability for gamma weights. The work directed by Armstrong and Bou-Rabee \cite{Arm26} treats, in particular, independent weights with mass less than $1/2$ at the essential infimum and a finite moment of order greater than one. Shunia \cite{Shu26} also adapted the strict convexity argument of \cite{Ope26b} to absolutely continuous laws with a finite exponential moment. The qualitative shape conclusions in this paper are covered by \cite{Arm26}. What we need for the fluctuation problem is a quantitative comparison of the shape with its tangent. Even strict concavity and differentiability would allow the difference to be of order $|r|^4$ at a velocity increment $r$. Our estimate gives a strictly positive quadratic coefficient with a locally uniform power error. We derive quantitative estimates also for a family of bounded approximations to the original costs.
+
+The relation between the boundary of the limit shape and infinite geodesics was developed by Newman \cite{New95} and Licea and Newman \cite{LN96}. Here an infinite geodesic means an infinite path each of whose finite segments minimizes passage time between its endpoints. Hoffman used differences of passage times in the study of competing growth and geodesics \cite{Hof05,Hof08}. Damron and Hanson developed the construction of Busemann functions and the analysis of directed geodesics in \cite{DH14,DH17}. Ahlberg and Hoffman \cite{AH19} studied families of geodesics that agree from their first common point onwards. We also mention the quantitative study of coalescence and the probability that a geodesic visits a given intermediate site in \cite{DEP24}, and the recent results on doubly infinite geodesics in \cite{Ope26a,Arm26}. The estimate we require here is a coupling of a whole row of Busemann differences to Brownian motion with a power saving, uniformly as the supporting slope varies in a compact interval.
+
+\subsubsection*{Fluctuations}
+For passage times over distance $n$, a variance bound of order $n$ was obtained by Kesten \cite{Kes93}. Benjamini, Kalai and Schramm \cite{BKS03} improved this bound to order $n/\log n$ for two equally likely positive weights. Bena\"im and Rossignol \cite{BR08} and Damron, Hanson and Sosoe \cite{DHS14,DHS15} extended the range of distributions and proved concentration estimates. We refer to \cite{Ale97} for the related problem of estimating the difference between the mean and the time constant.
+
+In two dimensions Pemantle and Peres \cite{PP94} and Newman and Piza \cite{NP95} independently obtained logarithmic lower bounds on the variance. For exponential weights Pemantle and Peres proved more. For any fixed unit vector $u$ and deterministic intervals $I_n$ of length $o(\sqrt{\log n})$, they showed that
+\[
+\lim_{n\to\infty}\Pb\bigl(T(0,\lfloor nu\rfloor)\in I_n\bigr)=0.
+\]
+Under regularity and tail assumptions on the density, Chatterjee \cite{Cha19} bounded the probability of an interval of length $c\sqrt{\log n}$ away from one for some $c>0$. We refer to Bates and Chatterjee \cite{BC20} and Damron, Hanson, Houdr\'e and Xu \cite{DHHX20} for bounds under more general hypotheses. In the class of Theorem~\ref{st:1.1}(ii), the combination of the field and moment limits determines the asymptotic variance, including the multiplicative constant.
+
+Let $\chi$ and $\xi_{\mathrm{tr}}$ denote the putative exponents for passage-time fluctuations and transverse deviations of geodesics, respectively. The shape calculation after Theorem~\ref{st:1.1} explains the proposed relation $\chi=2\xi_{\mathrm{tr}}-1$. If the shape has positive curvature, the deterministic cost of a transverse deviation of order $n^{\xi_{\mathrm{tr}}}$ over distance $n$ is of order $n(n^{\xi_{\mathrm{tr}}}/n)^2$. Kardar and Zhang gave the corresponding scaling argument for directed polymers in \cite{KZ87}. The work of Licea, Newman and Piza \cite{LNP96} relates estimates for the two fluctuations. Chatterjee \cite{Cha13} proved the exponent relation under precise existence assumptions. See also the proof by Auffinger and Damron \cite{AD14}. Our argument uses neither an assumed exponent nor a curvature bound.
+
+In rotationally invariant models the time constant is a multiple of Euclidean distance. Basu, Sidoravicius and Sly \cite{BSS23} related the scales of the two fluctuations and proved concentration at the scale of the standard deviation in a class of planar models. For a class of rotationally invariant Riemannian models in the plane, they subsequently proved a variance bound of order $n^{1-\varepsilon}$ for some $\varepsilon>0$ \cite{BSS26}. Armstrong and Bou-Rabee \cite{ABR26} obtained fluctuation bounds in arbitrary dimension for rotationally invariant models. As in \cite{BSS23}, we work at scales defined by the passage problem before identifying their orders. On the square lattice we must also determine the transverse scale from the initially unknown shape.
+
+\subsubsection*{From one passage time to the field}
+In directed last-passage percolation one maximizes a sum along paths which move forward in a prescribed order. In several such models it is possible to compute the distribution of a passage time by an exact formula. The work of Baik, Deift and Johansson \cite{BDJ99} on increasing subsequences and of Johansson \cite{Joh00} on directed growth identified the one-point fluctuations with the random matrix distribution of Tracy and Widom \cite{TW94}. Pr\"ahofer and Spohn \cite{PS02} obtained the Airy process describing spatial correlations in the polynuclear growth model.
+
+Corwin, Quastel and Remenik \cite{CQR15} proposed a description of the limiting evolution acting on initial height functions. Matetski, Quastel and Remenik \cite{MQR21} constructed the KPZ fixed point as a limit of the totally asymmetric simple exclusion process. The random function constructed by Dauvergne, Ortmann and Vir\'ag \cite{DOV22} specifies a coupling of such evolutions. For example, for a bounded continuous initial function $g:\R\to\R$ at time $s$, the height at position $y$ and time $t>s$ is given by
+\[
+\sup_{x\in\R}\{g(x)+\mathcal{L}(x,s;y,t)\}.
+\]
+We refer to \cite{NQR20,DZ25} for the variational description and characterization. Convergence of passage fields in solvable models was established in \cite{DOV22,DV26}. For the KPZ equation Wu \cite{Wu23} proved convergence to the directed landscape locally uniformly in the two endpoints. Aggarwal, Corwin and Hegde \cite{ACH24} proved convergence to the directed landscape for the colored asymmetric simple exclusion and stochastic six-vertex models, with the initial and terminal times in a fixed countable set. Here we use an exactly solvable last-passage model only when comparing a subsequential limit to the directed landscape.
+
+\subsubsection*{Precedents for the proof}
+Our preprints \cite{BYZ26a,BYZ26c} and the unpublished manuscript \cite{Fro26} contain arguments that we use in the proof. We specify the dependence since several of the comparisons take different forms for directed and undirected paths. We give proofs of the estimates we need from these works.
+
+The preprint \cite{BYZ26a} treats directed last-passage percolation with weights of bounded interval support, a log-concave distribution function and a density in $L^{1+\eta}$ for some $\eta>0$. The ordered translation of a profile, the comparison of two measures at a point of separation and the use of this comparison to obtain Brownian increments follow the approach of \cite{BYZ26a}. For undirected paths we must include a separate term when one path passes through another observation site. We must also obtain conditional estimates when the original density can be unbounded and its support can have empty interior.
+
+The closest predecessor is the proposed proof for exponential first-passage percolation in \cite{Fro26}. It uses the geometry of the exponential model in \cite{Ope26b}. We adapt the displacement of a source and integration over the relative starting price from \cite{Fro26}, as well as its cutting of edges and comparison of conditional laws. One difficulty for general weights is that, after all but one edge cost are fixed, the value of the remaining cost needed to produce a tie may be outside the support of its distribution. Another is that an entire segment of a minimizing path can change its starting point in the comparison. We explain in the overview how to arrange the tie at bounded cost in probability and how to carry out the comparison of the two searches after the change of starting point.
+
+The passage from Brownian increments to curvature uses the comparison of nearby slopes in \cite{Fro26,BYZ26a}. The argument identifying the transition probabilities of a limiting field uses the changes of Brownian drift and the comparison with barriers in \cite{BYZ26c} and \cite{BYZ26a}. We verify the independence and localization properties for undirected passage times and include the comparison of the limiting evolutions. At the last step we apply the characterization in \cite{DZ25}.
+
+\paragraph{Organization of the proofs}
+The overview explains the proof of Theorem~\ref{st:1.1} independently of the notation in the later sections. For the detailed argument, the following are useful starting points.
+\begin{itemize}
+\item Sections~\ref{sec:2}--\ref{sec:5} give the finite estimates and differentiability of the norm. Sections~\ref{sec:6}--\ref{sec:8} construct the stationary differences, prove a lower bound on their variance and obtain strict convexity.
+\item Proposition~\ref{st:9.1} gives the translation identity. Theorem~\ref{st:10.3} reduces the Brownian approximation to the comparison in \eqref{eq:10.11}. The proof of that estimate occupies Sections~\ref{sec:11}--\ref{sec:22}. For the order in which the comparisons of one and two conditional laws are used, see Sections~\ref{sec:14}, \ref{sec:18} and~\ref{sec:20}.
+\item Sections~\ref{sec:23}--\ref{sec:26} give the curvature, tightness, identification and return to the original law. Sections~\ref{sec:27}--\ref{sec:31} give the joint limits, convergence of paths and moment criteria.
+\end{itemize}

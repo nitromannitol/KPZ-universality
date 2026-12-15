@@ -1,0 +1,659 @@
+\section{The fluctuation scale: definition and upper bounds}\label{sec:5}
+
+The goal of this section and of Section~\ref{sec:6} is to prove Proposition~\ref{st:5.2}. It states that the function $t\mapsto q_t$ defined in Definition~\ref{st:5.1} is continuous and increasing, that it is comparable to the standard deviation $h_t$ of $P_t$ for large $t$, and that it has the following properties, where $B_t=\sqrt{tq_t}$: the random fields $(x,y)\mapsto K_t(B_tx,B_ty)/q_t$ are tight, geodesics of duration $t$ stay within distance of order $B_t$ of their chords, and, for every $\mathfrak{H}>0$, with probability bounded below, all pairs of endpoints in an interval of length of order $B_t$ are joined by paths with score at least $gt+\mathfrak{H}q_t$. In this section, we define $q_t$ and prove the parts of Proposition~\ref{st:5.2} that rest on upper bounds for the fluctuations of $P_t$; we prove the remaining parts in Section~\ref{sec:6}. We use Lemma~\ref{st:4.5} and the tools of Appendix~\ref{sec:A}. Proposition~\ref{st:5.2} is used in almost every later section, and Lemmas~\ref{st:5.5}, \ref{st:5.6} and \ref{st:5.19} to~\ref{st:5.21} are also used in Section~\ref{sec:6}.
+
+In Section~\ref{sec:5.1}, we define $q_t$, state Proposition~\ref{st:5.2}, and prove elementary properties of $q_t$. In Section~\ref{sec:5.2}, we prove Lemma~\ref{st:5.5}, which bounds the displacement of a geodesic from a chord in terms of the fluctuations of $P_T$, by translating the configuration by a tent function; Lemma~\ref{st:5.6} deduces a bound on the distance between a geodesic and its chord. In Section~\ref{sec:5.3}, we show that exponential bounds on $P_v-gv$ for $v\le t$ imply bounds on the supremum and on the modulus of continuity of $K_t$ on squares of side of order $B_t$ (Lemma~\ref{st:5.8}). Section~\ref{sec:5.4} contains an estimate for maxima of sums of random variables along sequences of spatial cells (Lemma~\ref{st:5.14}). In Section~\ref{sec:5.5}, we combine these results in an induction over durations to prove Lemma~\ref{st:5.19}, which bounds $\|P_t-gt\|_{\psi_1}$ by a constant multiple of $q_t$, and we deduce Proposition~\ref{st:5.2}(c) and part of Proposition~\ref{st:5.2}(d). In Section~\ref{sec:5.6}, we prove the bound $h_{ns}\le C\sqrt{n}\,q_s$ of Lemma~\ref{st:5.21}.
+
+\subsection{The scale function}\label{sec:5.1}
+
+\begin{definition}\label{st:5.1}
+Let $\phi(z)\coloneqq\min(z^{1/10},z^{11/20})$ for $z>0$. We define the \emph{scale function} $q:(0,\infty)\to(0,\infty]$ by
+\[
+q_t\coloneqq\sup_{u\ge1}(1+h_u)\,\phi(t/u)\qquad\text{for } t>0,
+\]
+and we define $B_t\coloneqq\sqrt{t\,q_t}$ for $t>0$.
+\end{definition}
+
+Since $1/10<11/20$, we have $\phi(z)=z^{1/10}$ for $z\ge1$ and $\phi(z)=z^{11/20}$ for $z\le1$. By Lemma~\ref{st:5.3}(a) below, $q_t$ is finite for every $t>0$.
+
+\begin{proposition}\label{st:5.2}
+The scale function $q$ has the following properties, in which the constants $c,C,t_0$ and $s_0$ are absolute, and $C_{A,\mathfrak{H}}, p_{A,\mathfrak{H}}$ and $s_{A,\mathfrak{H}}$ depend only on $A$ and $\mathfrak{H}$.
+\begin{enumerate}[label=(\alph*)]
+\item The function $q:(0,\infty)\to(0,\infty)$ is continuous and strictly increasing, and $q_t\ge1+h_t$ for $t\ge1$. Further, there exist $t_0\ge1$ and $c>0$ such that $h_t\ge c\,q_t$ for $t\ge t_0$.
+\item For $t\ge s\ge1$, we have $(t/s)^{1/10}\le q_t/q_s\le(t/s)^{11/20}$. Further, there exist $s_0<\infty$ and $c,C>0$ such that $c(t/s)^{1/5}\le q_t/q_s\le C(t/s)^{1/2}$ for $t\ge s\ge s_0$.
+\item The random fields $(x,y)\mapsto K_t(B_tx,B_ty)/q_t$ for $t\ge1$ form a tight family in $C(\R^2)$, equipped with the topology of uniform convergence on compact sets. Further,
+\[
+\sup_{t\ge1}\sup_{Q}\Big\|\sup_{(x,y)\in Q}|K_t(B_tx,B_ty)|/q_t\Big\|_{\psi_1}\le C,
+\]
+where $Q$ ranges over the unit squares $[x_0,x_0+1]\times[y_0,y_0+1]$ with $x_0,y_0\in\R$.
+\item Let $s,x,y\in\R$ be deterministic and $t\ge1$. Then the almost surely unique geodesic $\gamma$ from $(s,x)$ to $(s+t,y)$ satisfies
+\[
+\Big\|\sup_{r\in[s,s+t]}|\gamma(r)-x-(y-x)(r-s)/t|\Big\|_{\psi_2}\le CB_t.
+\]
+Further, the almost surely unique backward semi-infinite geodesic $\gamma$ ending at $(s,y)$ (Definition~\ref{st:3.3}) satisfies $\|\sup_{r\in[s-t,s]}|\gamma(r)-y|\|_{\psi_2}\le CB_t$.
+\item Let $A,\mathfrak{H}>0$. Then there exist $C_{A,\mathfrak{H}},s_{A,\mathfrak{H}}<\infty$ and $p_{A,\mathfrak{H}}>0$ such that the following holds for every $t\ge s_{A,\mathfrak{H}}$. With probability at least $p_{A,\mathfrak{H}}$, for all $x,y\in[-AB_t,AB_t]$ there exists a path from $(0,x)$ to $(t,y)$ with values in $[-C_{A,\mathfrak{H}}B_t,C_{A,\mathfrak{H}}B_t]$ and score at least $gt+\mathfrak{H}q_t$. This event is increasing, in the sense defined at the beginning of Appendix~\ref{sec:A}, and measurable with respect to $\Pi\cap([0,t)\times[-C_{A,\mathfrak{H}}B_t,C_{A,\mathfrak{H}}B_t])$.
+\end{enumerate}
+\end{proposition}
+
+In this section, we prove the assertions of Proposition~\ref{st:5.2}(a) other than the lower bound $h_t\ge cq_t$, and the first assertion of Proposition~\ref{st:5.2}(b); both are contained in Lemma~\ref{st:5.3}. At the end of Section~\ref{sec:5.5}, we prove Proposition~\ref{st:5.2}(c) and the assertion of Proposition~\ref{st:5.2}(d) for geodesics between deterministic points. We prove the lower bound $h_t\ge cq_t$ in (a), the second assertion of (b), the assertion of (d) for backward semi-infinite geodesics, and (e) in Section~\ref{sec:6}, where we complete the proof of Proposition~\ref{st:5.2}.
+
+\begin{lemma}\label{st:5.3}
+The scale function has the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item For every $t>0$, we have $0<q_t<\infty$.
+\item For $\lambda\ge1$ and $z>0$, we have $\lambda^{1/10}\phi(z)\le\phi(\lambda z)\le\lambda^{11/20}\phi(z)$. Further, $(t/s)^{1/10}\le q_t/q_s\le(t/s)^{11/20}$ for all $t\ge s>0$, and $q_t\ge\phi(t/u)\,q_u$ for all $t,u>0$.
+\item The function $q$ is continuous and strictly increasing, and $|\log q_t-\log q_s|\le\frac{11}{20}|\log t-\log s|$ for all $s,t>0$.
+\item For $t\ge1$, we have $q_t\ge1+h_t$ and $q_t\ge(1+h_1)t^{1/10}\ge t^{1/10}$. In particular, $q_t\ge1$ for $t\ge1$.
+\item For $t\ge s>0$, we have $(t/s)^{11/20}\le B_t/B_s\le(t/s)^{31/40}$. In particular, $B$ is continuous and strictly increasing.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (a). By Lemma~\ref{st:4.5}(iv), there exists an absolute constant $C_{\mathrm{h}}$ such that $h_u\le C_{\mathrm{h}}\sqrt{u}$ for $u\ge1$. Let $t>0$. For $1\le u\le t$, we have $\phi(t/u)=(t/u)^{1/10}\le t^{1/10}$, so $(1+h_u)\phi(t/u)\le(1+C_{\mathrm{h}}\sqrt{t})t^{1/10}$. For $u>t$ with $u\ge1$, we have $1+h_u\le(1+C_{\mathrm{h}})\sqrt{u}$ and
+\[
+(1+h_u)\phi(t/u)\le(1+C_{\mathrm{h}})\sqrt{u}\,(t/u)^{11/20}=(1+C_{\mathrm{h}})\,t^{11/20}u^{-1/20}\le(1+C_{\mathrm{h}})\,t^{11/20}\max(1,t)^{-1/20},
+\]
+where we used that the exponent $-1/20$ is negative and $u\ge\max(1,t)$. These two bounds imply that $q_t<\infty$. Taking $u=1$ in the supremum gives $q_t\ge\phi(t)>0$.
+
+For (b), let $\vartheta(x)\coloneqq\log\phi(e^x)=\min(x/10,11x/20)$ for $x\in\R$. This function is continuous and piecewise linear, with slope $1/10$ on $(0,\infty)$ and slope $11/20$ on $(-\infty,0)$. Then $y/10\le\vartheta(x+y)-\vartheta(x)\le 11y/20$ for $x\in\R$ and $y\ge0$, which is the first claim. Applying the first claim with $\lambda=t/s$ to each term in the supremum defining $q_t$, we obtain the bounds on $q_t/q_s$. For the last claim, if $t\ge u$, then $q_t\ge(t/u)^{1/10}q_u=\phi(t/u)q_u$. If $t<u$, then $q_u\le(u/t)^{11/20}q_t$, that is, $q_t\ge(t/u)^{11/20}q_u=\phi(t/u)q_u$.
+
+Part (c) follows from (b), since $(t/s)^{1/10}>1$ for $t>s$. For (d), we take $u=t$, respectively $u=1$, in the supremum defining $q_t$, and we use that $\phi(1)=1$ and $\phi(t)=t^{1/10}$ for $t\ge1$. Finally, $B_t/B_s=(t/s)^{1/2}(q_t/q_s)^{1/2}$, so (e) follows from (b) and (c).
+\end{proof}
+
+The bounds in Lemma~\ref{st:5.3}(b) and (e) hold for all durations, with no threshold. We use them where the bounds of Proposition~\ref{st:5.2}(b) for $t\ge s\ge s_0$ are not available because a duration may be smaller than $s_0$.
+
+For $L\ge1$ and $t>0$, we define
+\[
+E_t\coloneqq L\,q_t\qquad\text{and}\qquad R_t\coloneqq\sqrt{tE_t}=\sqrt{L}\,B_t.
+\]
+We suppress the dependence of $E_t$ and $R_t$ on $L$ from the notation. By Lemma~\ref{st:5.3}, for $t\ge s>0$ the ratio $E_t/E_s=q_t/q_s$ lies in $[(t/s)^{1/10},(t/s)^{11/20}]$, and $E_t\ge Lt^{1/10}\ge t^{1/10}$ for $t\ge1$.
+
+The following elementary facts convert tail bounds into bounds on Orlicz norms.
+
+\begin{lemma}\label{st:5.4}
+Let $X$ be a random variable, and let $d>0$ and $A\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item For $x\ge0$, we have $\P(|X|\ge x)\le2e^{-x/\|X\|_{\psi_1}}$. Further, $\E|X|\le\|X\|_{\psi_1}$, and a constant $c$ satisfies $\|c\|_{\psi_1}=|c|/\log2$.
+\item If $\P(|X|\ge x)\le Ae^{-x/d}$ for all $x\ge0$, then $\|X\|_{\psi_1}\le(A+1)d$.
+\item If $\P(|X|\ge x)\le Ae^{-x^2/d^2}$ for all $x\ge0$, then $\|X\|_{\psi_2}\le\sqrt{A+1}\,d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), let $d'>\|X\|_{\psi_1}$. Markov's inequality applied to $e^{|X|/d'}$ gives $\P(|X|\ge x)\le2e^{-x/d'}$, and we let $d'\downarrow\|X\|_{\psi_1}$. Since $e^u\ge1+u$, we have $\E|X|/d'\le\E e^{|X|/d'}-1\le1$. Finally, $e^{|c|/d}\le2$ if and only if $d\ge|c|/\log2$. For (b), let $\bar d\coloneqq(A+1)d$. Then
+\[
+\E e^{|X|/\bar d}=1+\int_0^\infty\bar d^{-1}e^{x/\bar d}\,\P(|X|>x)\,\dd x\le1+\frac{A}{\bar d}\int_0^\infty e^{-xA/\bar d}\,\dd x=2,
+\]
+where we used that $1/d-1/\bar d=A/\bar d$. For (c), let $\bar d\coloneqq(A+1)d^2$. In the same way, we have
+\[
+\E e^{X^2/\bar d}=1+\int_0^\infty\bar d^{-1}e^{y/\bar d}\,\P(X^2>y)\,\dd y\le1+\frac{A}{\bar d}\int_0^\infty e^{-yA/\bar d}\,\dd y=2.\qedhere
+\]
+\end{proof}
+
+Recall that $\|X\|_p=(\E|X|^p)^{1/p}$ for $p\ge1$. We also use the following facts from Lemma~\ref{st:A.1}: the map $X\mapsto\|X\|_{\psi_j}$ is a norm, and it is subadditive also for countable sums of nonnegative random variables, by monotone convergence; for random variables $X_1,\dots,X_N$, we have $\|\max_{i\le N}|X_i|\|_{\psi_j}\le C(\log(2+N))^{1/j}\max_i\|X_i\|_{\psi_j}$; and $\|X\|_p\le C_p\|X\|_{\psi_1}$ for $p\ge1$.
+
+\subsection{Translating the configuration by a tent function}\label{sec:5.2}
+For $\alpha<c<\beta$ and $d\in\R$, we define the \emph{tent function of height $d$ at $c$ on $[\alpha,\beta]$} to be the continuous function $\chi:\R\to\R$ that vanishes outside $(\alpha,\beta)$, is affine on $[\alpha,c]$ and on $[c,\beta]$, and satisfies $\chi(c)=d$. Recall that the chord of a path is the affine function with the same values at the two end times. Let $\pi$ be a path defined on an interval containing $[\alpha,\beta]$, and let $t_1=c-\alpha$ and $t_2=\beta-c$. The chord of the restriction $\pi|_{[\alpha,\beta]}$ agrees with $\pi$ at $\alpha$ and at $\beta$, and its value at time $c$ is $(t_2\pi(\alpha)+t_1\pi(\beta))/(t_1+t_2)$.
+
+\begin{lemma}\label{st:5.5}
+Let $T>0$ and let $s,x,y\in\R$ be deterministic. Let $\gamma$ be the almost surely unique geodesic from $(s,x)$ to $(s+T,y)$. Let $s\le\alpha<c<\beta\le s+T$ be deterministic, let $t_1=c-\alpha$ and $t_2=\beta-c$, and let $\zeta=1/t_1+1/t_2$. We define
+\[
+D\coloneqq\gamma(c)-\frac{t_2\gamma(\alpha)+t_1\gamma(\beta)}{t_1+t_2},
+\]
+the displacement of $\gamma(c)$ from the chord of $\gamma|_{[\alpha,\beta]}$. Then for all $d>0$ and $m\in\R$, we have
+\begin{equation}\label{eq:5.1}
+\P(|D|\ge d)\le3\,\P\big(|P_T-m|\ge\zeta d^2/4\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{st:4.5}(vi), $D$ is a random variable. Let $\chi$ be the tent function of height $d$ at $c$ on $[\alpha,\beta]$. We define the maps $\Theta_\pm:\R^2\to\R^2$ by $\Theta_\pm(r,z)=(r,z\pm\chi(r))$. They are bijections of $\R^2$, and by Fubini's theorem they preserve Lebesgue measure. Let $\Pi_\pm=\Theta_\pm(\Pi)$. By the mapping theorem \cite[Theorem 5.1]{LP18}, $\Pi_+$ and $\Pi_-$ are Poisson processes on $\R^2$ with intensity Lebesgue measure. Let $\pi$ be a path from $(s,x)$ to $(s+T,y)$. Since $\chi$ vanishes at $s$ and at $s+T$, the path $\pi\pm\chi$ has the same endpoints as $\pi$, and $\pi\pm\chi$ visits $\Theta_\pm(p)$ if and only if $\pi$ visits $p$; see Figure~\ref{fig:4}. We define $D(\pi)$ like $D$, with $\pi$ in place of $\gamma$. Since $\dot\chi=d/t_1$ on $(\alpha,c)$ and $\dot\chi=-d/t_2$ on $(c,\beta)$, we have
+\begin{align*}
+\int_s^{s+T}\dot\pi(r)\dot\chi(r)\,\dd r&=\frac{d}{t_1}\big(\pi(c)-\pi(\alpha)\big)-\frac{d}{t_2}\big(\pi(\beta)-\pi(c)\big)=d\zeta\,D(\pi)\\
+\text{and}\qquad\mathcal{E}(\chi)&=\frac{d^2}{2}\Big(\frac1{t_1}+\frac1{t_2}\Big)=\frac{\zeta d^2}{2}.
+\end{align*}
+Expanding the square in the definition of the energy, we find $\mathcal{E}(\pi\mp\chi)=\mathcal{E}(\pi)\mp d\zeta D(\pi)+\zeta d^2/2$, and the score of $\pi\mp\chi$ for $\Pi_\mp$ equals $\mathcal{S}(\pi)\pm d\zeta D(\pi)-\zeta d^2/2$.
+
+Let $F, F_+$ and $F_-$ denote the value of $F_{s,s+T}(x,y)$ computed from $\Pi, \Pi_+$ and $\Pi_-$, respectively. If $D=D(\gamma)\ge d$, then the path $\gamma-\chi$ shows that $F_-\ge F+d\zeta D-\zeta d^2/2\ge F+\zeta d^2/2$. If $D\le-d$, then the path $\gamma+\chi$ shows that $F_+\ge F+\zeta d^2/2$. Let $m'=m-(y-x)^2/(2T)$. On the event $\{|D|\ge d\}$, we have $F\le m'-\zeta d^2/4$ or $\max(F_+,F_-)\ge m'+\zeta d^2/4$. By Lemma~\ref{st:4.5}(xi), each of $F, F_+$ and $F_-$ has the law of $F_{0,T}(0,0)-(y-x)^2/(2T)=P_T-(y-x)^2/(2T)$. We conclude that
+\begin{align*}
+\P(|D|\ge d)&\le\P(F\le m'-\zeta d^2/4)+\P(F_+\ge m'+\zeta d^2/4)+\P(F_-\ge m'+\zeta d^2/4)\\
+&\le3\,\P(|P_T-m|\ge\zeta d^2/4).\qedhere
+\end{align*}
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.847cm,y=0.847cm,line cap=round,line join=round]
+% vertical dotted lines at alpha, c, beta
+\foreach \u in {4.05,8.40,11.50}
+  \draw[gray!70,dotted,thin] (\u,-0.20) to (\u,-8.60);
+% the geodesic gamma
+\draw[thick] (1.58,-5.17) to (3.07,-4.14) to (5.30,-2.77) to (7.28,-0.72) to (9.63,-1.06) to (12.24,-2.42) to (13.97,-3.46);
+\foreach \p in {(3.07,-4.14),(5.30,-2.77),(7.28,-0.72),(9.63,-1.06),(12.24,-2.42)}
+  \fill \p circle (2.4pt);
+% the path gamma - chi on [alpha, beta]
+\draw[gray,thick] (4.05,-3.538) to (5.30,-3.060) to (7.28,-1.470) to (8.40,-1.892) to (9.63,-1.669) to (11.50,-2.034);
+\foreach \p in {(5.30,-3.060),(7.28,-1.470),(9.63,-1.669)}
+  \fill[gray] \p circle (2.4pt);
+% the chord of gamma on [alpha, beta]
+\draw[dashed] (4.05,-3.538) to (11.50,-2.034);
+% the displacement D
+\draw[{Straight Barb[length=3pt]}-{Straight Barb[length=3pt]}] (8.55,-0.882) to (8.55,-2.660);
+\node at (8.88,-1.30) {$D$};
+% labels
+\node at (5.80,-1.65) {$\gamma$};
+\draw[gray] (10.32,-1.80) to (10.57,-2.88);
+\node[gray] at (10.68,-3.18) {$\gamma-\chi$};
+\node[left] at (1.58,-5.17) {$(s,x)$};
+\node[right] at (13.97,-3.46) {$(s+T,y)$};
+% the tent function chi
+\draw[thin] (1.33,-7.73) to (14.22,-7.73);
+\draw[thick] (1.58,-7.73) to (4.05,-7.73) to (8.40,-6.72) to (11.50,-7.73) to (13.97,-7.73);
+\node at (8.15,-7.27) {$d$};
+\node at (10.62,-7.00) {$\chi$};
+% the time axis
+\draw[-{Straight Barb[length=4pt]}] (1.33,-8.60) to (14.70,-8.60) node[right] {time};
+\foreach \u/\l in {1.58/s,4.05/\alpha,8.40/c,11.50/\beta,13.97/s+T}
+  \draw (\u,-8.50) to (\u,-8.70) node[below] {$\l$};
+\end{tikzpicture}
+\caption{The construction in the proof of Lemma~\ref{st:5.5}. Time is horizontal and space is vertical. The black polygonal path is the geodesic $\gamma$ from $(s,x)$ to $(s+T,y)$, and the black dots are the points of $\Pi$ that it visits. The dashed segment is the chord of $\gamma|_{[\alpha,\beta]}$, and $D$ is the displacement of $\gamma(c)$ from it. The graph at the bottom is the tent function $\chi$ of height $d$ at $c$ on $[\alpha,\beta]$. The gray path is $\gamma-\chi$ on $[\alpha,\beta]$; outside $[\alpha,\beta]$ it agrees with $\gamma$. The gray dots are the images of the black dots under $\Theta_-$; they are points of $\Pi_-=\Theta_-(\Pi)$ visited by $\gamma-\chi$. In the situation shown, $D\ge d$, and the score of $\gamma-\chi$ for $\Pi_-$ exceeds the score of $\gamma$ for $\Pi$ by at least $\zeta d^2/2$.}
+\label{fig:4}
+\end{figure}
+
+\begin{lemma}\label{st:5.6}
+Let $T,E,C_0>0$ satisfy $\|P_T-gT\|_{\psi_1}\le C_0E$. Let $s,x,y\in\R$ be deterministic, and let $\gamma$ be the almost surely unique geodesic from $(s,x)$ to $(s+T,y)$. For $j\ge0$ and $0\le k<2^j$, let $[\alpha_{j,k},\beta_{j,k}]=s+T[k2^{-j},(k+1)2^{-j}]$, let $c_{j,k}$ be the midpoint of this interval, and let $D_{j,k}=\gamma(c_{j,k})-(\gamma(\alpha_{j,k})+\gamma(\beta_{j,k}))/2$. Then there exists an absolute constant $C$ such that, for every $j\ge0$,
+\[
+\Big\|\max_{k<2^j}|D_{j,k}|\Big\|_{\psi_2}\le C\sqrt{1+j}\,2^{-j/2}\sqrt{C_0TE},
+\]
+and
+\[
+\Big\|\sup_{r\in[s,s+T]}\big|\gamma(r)-x-(y-x)(r-s)/T\big|\Big\|_{\psi_2}\le C\sqrt{C_0TE}.
+\]
+\end{lemma}
+
+\begin{proof}
+For the interval $[\alpha_{j,k},\beta_{j,k}]$, we have $t_1=t_2=T2^{-j-1}$ and $\zeta=2^{j+2}/T$ in the notation of Lemma~\ref{st:5.5}, so that $\zeta d^2/4=2^jd^2/T$. By Lemma~\ref{st:5.5} with $m=gT$, and by Lemma~\ref{st:5.4}(a), we have
+\[
+\P(|D_{j,k}|\ge d)\le3\,\P(|P_T-gT|\ge2^jd^2/T)\le6\exp\big(-2^jd^2/(C_0TE)\big)\qquad\text{for all } d\ge0.
+\]
+By Lemma~\ref{st:5.4}(c), this gives $\|D_{j,k}\|_{\psi_2}\le\sqrt7\,2^{-j/2}\sqrt{C_0TE}$. The first claim follows from this bound and the maximal inequality of Lemma~\ref{st:A.1}(iv), applied to the $2^j$ values of $k$.
+
+For $j\ge0$, let $\gamma^{(j)}$ be the function on $[s,s+T]$ that agrees with $\gamma$ at the times $s+kT2^{-j}$ for $0\le k\le2^j$, and is affine between consecutive such times. Then $\gamma^{(0)}$ is the chord of $\gamma$. The function $\gamma^{(j+1)}-\gamma^{(j)}$ vanishes at the times $s+kT2^{-j}$, equals $D_{j,k}$ at $c_{j,k}$, and is affine in between. Its supremum norm is $\sup|\gamma^{(j+1)}-\gamma^{(j)}|=\max_k|D_{j,k}|$. Since $\gamma$ is continuous, $\gamma^{(j)}\to\gamma$ uniformly as $j\to\infty$, and $\sup|\gamma-\gamma^{(0)}|\le\sum_{j\ge0}\max_k|D_{j,k}|$. By the first claim and the subadditivity of the norm, we obtain
+\[
+\Big\|\sup_{r\in[s,s+T]}|\gamma(r)-\gamma^{(0)}(r)|\Big\|_{\psi_2}\le C\sqrt{C_0TE}\sum_{j\ge0}\sqrt{1+j}\,2^{-j/2}.
+\]
+The series converges. The supremum is a random variable, since it equals the supremum over dyadic times, at which $\gamma$ is measurable by Lemma~\ref{st:4.5}(vi).
+\end{proof}
+
+\subsection{From bounds at a point to bounds on spatial cells}\label{sec:5.3}
+For $t\ge1$ and $L\ge1$, we define the random field $X_t=X_{t,L}$ on $\R^2$ by
+\[
+X_t(x,y)\coloneqq\frac{K_t(R_tx,R_ty)}{E_t}=\frac{F_{0,t}(R_tx,R_ty)-gt}{E_t}+\frac{(y-x)^2}{2}.
+\]
+The two expressions agree because $R_t^2=tE_t$. By Lemma~\ref{st:4.5}(vi), $X_t$ is almost surely continuous. For a function $f$ on $[0,1]^2$ and $\delta>0$, we define the modulus of continuity
+\[
+\omega(f,\delta)\coloneqq\sup\big\{|f(z)-f(z')|:z,z'\in[0,1]^2\text{ and }|z-z'|_\infty\le\delta\big\}.
+\]
+
+\begin{definition}\label{st:5.7}
+Let $C_0\ge1$. We say that a pair $(t,L)$ with $t\ge1$ and $L\ge1$ satisfies \emph{condition} $\mathrm{H}(C_0)$ if $\|P_t-gt\|_{\psi_1}\le C_0E_t$ and $\|P_v-gv\|_{\psi_1}\le E_v$ for every $v\in[1,t/2]$.
+\end{definition}
+
+\begin{lemma}\label{st:5.8}
+For every $C_0\ge1$, there exists $C_1=C_1(C_0)$, and for all $\epsilon,\eta>0$ there exists $\delta=\delta(C_0,\epsilon,\eta)>0$, such that for every pair $(t,L)$ that satisfies $\mathrm{H}(C_0)$, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item We have $\|\sup_{[0,1]^2}|X_{t,L}|\|_{\psi_1}\le C_1$.
+\item We have $\P(\omega(X_{t,L},\delta)>\epsilon)\le\eta$.
+\item The bounds in (a) and (b) also hold when $[0,1]^2$ is replaced, in the supremum and in the definition of $\omega$, by any square $[x_0,x_0+1]\times[y_0,y_0+1]$ with $x_0,y_0\in\R$.
+\end{enumerate}
+\end{lemma}
+
+We prove Lemma~\ref{st:5.8} in the rest of this subsection. We first bound increments of $X_{t,L}$ over short distances (Claim~\ref{st:5.9}). For this, we use Lemma~\ref{st:5.5} to show that the relevant geodesics are close to their chords at a time $t-v$, and the supermodularity of $F$ to relate the increments to increments of $F_{t-v,t}$. Supermodularity also bounds every increment inside $[0,1]^2$ by increments on the boundary of $[0,1]^2$ (Claim~\ref{st:5.10}). A chaining argument over dyadic scales on the boundary (Claims~\ref{st:5.11} to~\ref{st:5.13}) then gives the lemma for large $t$, and a compactness argument gives it for bounded $t$.
+
+Fix $C_0\ge1$ and a pair $(t,L)$ that satisfies $\mathrm{H}(C_0)$. From now until the end of the proof of Lemma~\ref{st:5.8}, we write $X=X_{t,L}$ and $R=R_t$. For $(x_0,y_0)\in\R^2$ and $d>0$, we call $X(x_0,y_0+d)-X(x_0,y_0)$ the \emph{terminal increment} of $X$ of length $d$ at $(x_0,y_0)$, and $X(x_0+d,y_0)-X(x_0,y_0)$ the \emph{initial increment} of $X$ of length $d$ at $(x_0,y_0)$. By Lemma~\ref{st:4.5}(xi) and (x), every terminal or initial increment of length $d$ has the law of $X(0,d)-X(0,0)$.
+
+\begin{claim}\label{st:5.9}
+There exists $C_2=C_2(C_0)$ such that for all $d\in(0,1]$ with $td^{5/3}\ge1$, every terminal or initial increment $\Delta$ of $X$ of length $d$ satisfies $\|\Delta\|_{\psi_1}\le C_2d^{1/6}$.
+\end{claim}
+
+\begin{proof}
+It suffices to treat $\Delta=X(0,d)-X(0,0)$. Let $v=td^{5/3}$. If $v>t/2$, then $d>2^{-3/5}$ and $d^{1/6}>2^{-1/10}$. By Lemma~\ref{st:4.5}(xi), each of $X(0,d)$ and $X(0,0)$ has the law of $(P_t-gt)/E_t$, and condition $\mathrm{H}(C_0)$ implies that $\|\Delta\|_{\psi_1}\le2C_0\le2^{11/10}C_0d^{1/6}$.
+
+Let now $1\le v\le t/2$. Let $\gamma_0$ and $\gamma_1$ be the almost surely unique geodesics from $(0,0)$ to $(t,0)$ and to $(t,dR)$, respectively, and let $\sigma_i=\gamma_i(t-v)$ for $i=0,1$. For $\lambda>0$, let $w=\sqrt{\lambda vE_t}$, and let $s_-=-w$ and $s_+=dR+w$. We apply Lemma~\ref{st:5.5} to each of the two geodesics, with $[\alpha,\beta]=[0,t]$ and $c=t-v$. Then $\zeta=1/(t-v)+1/v\ge1/v$, and the chord at time $t-v$ takes the value $0$ for $\gamma_0$ and the value $dR(t-v)/t\in[0,dR]$ for $\gamma_1$. If $\sigma_i\notin[s_-,s_+]$, then the displacement of $\sigma_i$ from the chord exceeds $w$. Using Lemma~\ref{st:5.5} with $m=gt$ and with $d$ replaced by $w$, and then Lemma~\ref{st:5.4}(a) together with $\|P_t-gt\|_{\psi_1}\le C_0E_t$, we obtain
+\begin{equation}\label{eq:5.2}
+\P\big(\sigma_0\notin[s_-,s_+]\text{ or }\sigma_1\notin[s_-,s_+]\big)\le2\cdot3\,\P\big(|P_t-gt|\ge\lambda E_t/4\big)\le12e^{-\lambda/(4C_0)},
+\end{equation}
+where we used that $\zeta w^2/4\ge\lambda E_t/4$.
+
+Let $G(\sigma)=F_{t-v,t}(\sigma,dR)-F_{t-v,t}(\sigma,0)$ for $\sigma\in\R$. By Lemma~\ref{st:4.5}(viii), $G$ is nondecreasing. Since $t-v$ is deterministic, almost surely no point of $\Pi$ has time $t-v$. Let $\rho=F_{0,t}(0,dR)-F_{0,t}(0,0)$. By Lemma~\ref{st:4.2}(b), we have
+\[
+F_{0,t}(0,0)=F_{0,t-v}(0,\sigma_0)+F_{t-v,t}(\sigma_0,0)\qquad\text{and}\qquad F_{0,t}(0,dR)\ge F_{0,t-v}(0,\sigma_0)+F_{t-v,t}(\sigma_0,dR),
+\]
+and hence $\rho\ge G(\sigma_0)$. Similarly, we have
+\[
+F_{0,t}(0,dR)=F_{0,t-v}(0,\sigma_1)+F_{t-v,t}(\sigma_1,dR)\qquad\text{and}\qquad F_{0,t}(0,0)\ge F_{0,t-v}(0,\sigma_1)+F_{t-v,t}(\sigma_1,0),
+\]
+so $\rho\le G(\sigma_1)$. Since $G$ is nondecreasing, on the event $\{\sigma_0,\sigma_1\in[s_-,s_+]\}$ we have $G(s_-)\le\rho\le G(s_+)$.
+
+Let $K'=K^{[t-v,t)}$; explicitly, $K'(\sigma,y)=F_{t-v,t}(\sigma,y)-gv+(y-\sigma)^2/(2v)$. Then
+\[
+G(\sigma)=K'(\sigma,dR)-K'(\sigma,0)-\frac{d^2R^2-2\sigma dR}{2v}.
+\]
+For $\sigma=s_\pm$, we have $|d^2R^2-2\sigma dR|\le d^2R^2+2dRw$, and using $R^2=tE_t$ and $w=\sqrt{\lambda vE_t}$, we find
+\[
+\frac{|d^2R^2-2s_\pm dR|}{2vE_t}\le\frac{d^2t}{2v}+d\sqrt{\frac{\lambda t}{v}}.
+\]
+On the event $\{\sigma_0,\sigma_1\in[s_-,s_+]\}$, we have $|\rho|\le\max_\pm|G(s_\pm)|$. Since $\Delta=X(0,d)-X(0,0)=\rho/E_t+d^2/2$, we obtain, on this event,
+\[
+|\Delta|\le\frac{d^2}{2}+\frac{d^2t}{2v}+d\sqrt{\frac{\lambda t}{v}}+\frac{E_v}{E_t}\,V\qquad\text{where}\qquad V\coloneqq\frac1{E_v}\sum_\pm\big(|K'(s_\pm,dR)|+|K'(s_\pm,0)|\big).
+\]
+Since $v=td^{5/3}$, we have $d^2t/v=d^{1/3}$ and $d\sqrt{t/v}=d^{1/6}$, and by Lemma~\ref{st:5.3}(b), $E_v/E_t=q_v/q_t\le(v/t)^{1/10}=d^{1/6}$. Since $d\le1$, we have $d^2/2+d^{1/3}/2\le d^{1/6}$. On the same event, we conclude that $|\Delta|\le d^{1/6}(1+\sqrt\lambda+V)$.
+
+Each of the four values of $K'$ in the definition of $V$ is taken at deterministic points. By Lemma~\ref{st:4.5}(xi), it has the law of $P_v-gv$, whose $\psi_1$ norm is at most $E_v$ by condition $\mathrm{H}(C_0)$, since $v\in[1,t/2]$. Given $z\ge1$, let $\lambda=z^2$. On the event $\{\sigma_0,\sigma_1\in[s_-,s_+]\}$, the inequality $|\Delta|\ge d^{1/6}(1+2z)$ implies that $V\ge z$, and then one of the four values of $|K'|$ in the definition of $V$ is at least $zE_v/4$. By \eqref{eq:5.2} and Lemma~\ref{st:5.4}(a), we obtain
+\[
+\P\big(|\Delta|\ge d^{1/6}(1+2z)\big)\le12e^{-z^2/(4C_0)}+\sum_{4\text{ values}}\P\big(|K'|\ge zE_v/4\big)\le12e^{-z/(4C_0)}+8e^{-z/4}.
+\]
+Writing $x=1+2z$ and using $C_0\ge1$, we find $\P(|\Delta|/d^{1/6}\ge x)\le20e^{-(x-1)/(8C_0)}\le20e^{-(x-3)/(8C_0)}$ for $x\ge3$. Since the right-hand side of the bound $\P(|\Delta|/d^{1/6}\ge x)\le20e^{3/(8C_0)}e^{-x/(8C_0)}$ exceeds $1$ for $x<3$, this bound holds for all $x\ge0$, and Lemma~\ref{st:5.4}(b) gives $\|\Delta\|_{\psi_1}\le C_2d^{1/6}$.
+\end{proof}
+
+\begin{claim}\label{st:5.10}
+Surely, whenever the values of $F_{0,t}$ involved are finite, and hence almost surely, the following holds. For $x\in[0,1]$ and $0\le y<y'\le1$, we have
+\[
+X(0,y')-X(0,y)-(y'-y)\le X(x,y')-X(x,y)\le X(1,y')-X(1,y)+(y'-y),
+\]
+and for $y\in[0,1]$ and $0\le x<x'\le1$, we have
+\[
+X(x',0)-X(x,0)-(x'-x)\le X(x',y)-X(x,y)\le X(x',1)-X(x,1)+(x'-x).
+\]
+\end{claim}
+
+\begin{proof}
+Let $f(x)=X(x,y')-X(x,y)$ for $x\in[0,1]$. Then
+\[
+f(x)=\frac{F_{0,t}(Rx,Ry')-F_{0,t}(Rx,Ry)}{E_t}+\frac{(y'-y)(y'+y-2x)}{2}.
+\]
+The first term is nondecreasing in $x$ by Lemma~\ref{st:4.5}(viii), and the second term is affine in $x$ with slope $-(y'-y)$. It follows that $f(x)\ge f(0)-(y'-y)x\ge f(0)-(y'-y)$ and $f(x)\le f(1)+(y'-y)(1-x)\le f(1)+(y'-y)$; see Figure~\ref{fig:5}. For the second assertion, let $\tilde f(y)=X(x',y)-X(x,y)$ for $y\in[0,1]$. Then
+\[
+\tilde f(y)=\frac{F_{0,t}(Rx',Ry)-F_{0,t}(Rx,Ry)}{E_t}+\frac{(x-x')(2y-x-x')}{2}.
+\]
+Since $x\le x'$, the first term is nondecreasing in $y$ by Lemma~\ref{st:4.5}(viii), and the second term is affine in $y$ with slope $-(x'-x)$. As before, $\tilde f(y)\ge\tilde f(0)-(x'-x)y\ge\tilde f(0)-(x'-x)$ and $\tilde f(y)\le\tilde f(1)+(x'-x)(1-y)\le\tilde f(1)+(x'-x)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=3.2,line cap=round]
+\draw[thin] (0,0) rectangle (1,1);
+\draw[gray,densely dotted,very thin] (0.418,0) to (0.418,0.348);
+\draw[very thick] (0,0.348) to (0,0.601);
+\draw[very thick] (1,0.348) to (1,0.601);
+\draw[very thick,dashed] (0.418,0.348) to (0.418,0.601);
+\foreach \p in {(0,0.348),(0,0.601),(1,0.348),(1,0.601),(0.418,0.348),(0.418,0.601)}
+  \fill \p circle (0.75pt);
+\node at (-0.07,-0.07) {$0$};
+\node at (-0.07,1) {$1$};
+\node at (1,-0.075) {$1$};
+\node at (0.418,-0.06) {$x$};
+\node at (-0.085,0.348) {$y$};
+\node at (-0.09,0.601) {$y'$};
+\node at (0.5,-0.21) {initial point / $R_t$};
+\node[rotate=90] at (-0.31,0.5) {terminal point / $R_t$};
+\end{tikzpicture}
+\caption{The first assertion of Claim~\ref{st:5.10}. The square is $[0,1]^2$. The horizontal axis carries the first variable of $X$, which is the initial point $R_tx$ divided by $R_t$, and the vertical axis carries the second variable, which is the terminal point $R_ty$ divided by $R_t$. The terminal increment $X(x,y')-X(x,y)$ along the dashed segment is at least the terminal increment along the left side of the square and at most the terminal increment along the right side, up to the error $y'-y$.}
+\label{fig:5}
+\end{figure}
+
+For $t\ge2$, we define
+\[
+j_*\coloneqq\Big\lfloor\frac35\log_2t\Big\rfloor\qquad\text{and}\qquad h_*\coloneqq2^{-j_*},
+\]
+and we let $D_*\coloneqq h_*R$. Then $j_*\ge0$ and $h_*\le2t^{-3/5}$, and $D_*\le2t^{-3/5}\sqrt{tE_t}=2t^{-1/10}\sqrt{E_t}$. For $0\le j\le j_*$, we call the $4\cdot2^j$ increments
+\[
+X\big(x_0,(k+1)2^{-j}\big)-X\big(x_0,k2^{-j}\big)\qquad\text{and}\qquad X\big((k+1)2^{-j},y_0\big)-X\big(k2^{-j},y_0\big),
+\]
+for $x_0,y_0\in\{0,1\}$ and $0\le k<2^j$, the \emph{boundary increments of level $j$}, and we let $M_j$ denote the maximum of their absolute values. Further, we let $M_*$ denote the maximum, over $x_0,y_0\in\{0,1\}$ and $0\le k<2^{j_*}$, of the quantities
+\[
+\sup_{y\in[kh_*,(k+1)h_*]}|X(x_0,y)-X(x_0,kh_*)|\qquad\text{and}\qquad\sup_{x\in[kh_*,(k+1)h_*]}|X(x,y_0)-X(kh_*,y_0)|.
+\]
+
+\begin{claim}\label{st:5.11}
+There exists $C_3=C_3(C_0)$ such that for $t\ge2$ and $0\le j\le j_*$, we have $\|M_j\|_{\psi_1}\le C_3(1+j)2^{-j/6}$.
+\end{claim}
+
+\begin{proof}
+For $1\le j\le j_*$, the length $d=2^{-j}$ satisfies $td^{5/3}=t2^{-5j/3}\ge1$, because $j\le(3/5)\log_2t$. For $j=0$, we have $td^{5/3}=t\ge1$ as well. Then Claim~\ref{st:5.9} applies to each of the $4\cdot2^j$ boundary increments of level $j$, and the maximal inequality of Lemma~\ref{st:A.1}(iv) gives $\|M_j\|_{\psi_1}\le C\log(2+4\cdot2^j)\,C_22^{-j/6}$.
+\end{proof}
+
+\begin{claim}\label{st:5.12}
+There exists a bounded function $\rho_{C_0}:[2,\infty)\to[0,\infty)$ with $\rho_{C_0}(t)\to0$ as $t\to\infty$ such that, for $t\ge2$ and every $L\ge1$ for which $(t,L)$ satisfies $\mathrm{H}(C_0)$, we have $\|M_*\|_{\psi_1}\le\rho_{C_0}(t)$.
+\end{claim}
+
+\begin{proof}
+Let $N=4\cdot2^{j_*}$. There are $N$ suprema in the definition of $M_*$, and $N\le4t^{3/5}$. By Lemma~\ref{st:4.5}(xi) and (x), each of them has the law of
+\[
+M_*^0\coloneqq\sup_{y\in[0,h_*]}|X(0,y)-X(0,0)|=\sup_{0\le y\le D_*}\frac{|K_t(0,y)-K_t(0,0)|}{E_t}.
+\]
+We bound the tail of $M_*^0$; a union bound over the $N$ suprema then bounds the tail of $M_*$.
+
+Fix $\lambda>0$, let $w=\sqrt{\lambda E_t}$, and let $s_-=-w$ and $s_+=D_*+w$. Let $\gamma_0$ and $\gamma_*$ be the almost surely unique geodesics from $(0,0)$ to $(t,0)$ and to $(t,D_*)$, respectively. We apply Lemma~\ref{st:5.5} with $[\alpha,\beta]=[0,t]$ and $c=t-1$. Then $\zeta\ge1$, and the chords at time $t-1$ take the values $0$ and $D_*(t-1)/t\in[0,D_*]$. Let $\mathcal{G}$ denote the event
+\[
+\mathcal{G}\coloneqq\{\gamma_0(t-1)\ge s_-\text{ and }\gamma_*(t-1)\le s_+\}.
+\]
+Using Lemma~\ref{st:5.5} with $m=gt$ and with $d$ replaced by $w$, and condition $\mathrm{H}(C_0)$, we find that $\P(\mathcal{G}^c)\le12e^{-\lambda/(4C_0)}$, as in \eqref{eq:5.2}. Let $y\in[0,D_*]$, and let $\gamma_y$ be a geodesic from $(0,0)$ to $(t,y)$. Lemma~\ref{st:4.5}(ix) implies that $\gamma_0\le\gamma_y\le\gamma_*$, so on $\mathcal{G}$ we have $\gamma_y(t-1)\in[s_-,s_+]$. For $y\ge0$ and $\sigma\in\R$, let $G_y(\sigma)=F_{t-1,t}(\sigma,y)-F_{t-1,t}(\sigma,0)$. By Lemma~\ref{st:4.5}(viii), $G_y$ is nondecreasing. We now repeat the argument of the proof of Claim~\ref{st:5.9}: we decompose at the deterministic time $t-1$ using Lemma~\ref{st:4.2}(b), with $\gamma_0$ for the lower bound and $\gamma_y$ for the upper bound. On $\mathcal{G}$, this gives
+\[
+G_y(s_-)\le F_{0,t}(0,y)-F_{0,t}(0,0)\le G_y(s_+)\qquad\text{for all } y\in[0,D_*].
+\]
+Let $K''=K^{[t-1,t)}$. Then $G_y(\sigma)=K''(\sigma,y)-K''(\sigma,0)-(y^2-2\sigma y)/2$, and for $\sigma=s_\pm$ and $0\le y\le D_*$, we have $|y^2-2\sigma y|/2\le D_*^2/2+D_*(D_*+w)\le2D_*^2+D_*w$. Further, $K_t(0,y)-K_t(0,0)=F_{0,t}(0,y)-F_{0,t}(0,0)+y^2/(2t)$, and $y^2/(2tE_t)\le h_*^2/2$ since $y\le h_*R$. Combining these bounds, we find that on $\mathcal{G}$,
+\[
+M_*^0\le\frac{h_*^2}{2}+\frac{2D_*^2+D_*w}{E_t}+\frac{2}{E_t}\,Q\qquad\text{where}\qquad Q\coloneqq\max_\pm\sup_{0\le y\le D_*}|K''(s_\pm,y)|,
+\]
+and, by the bound on $D_*$, we have $(2D_*^2+D_*w)/E_t\le8t^{-1/5}+2t^{-1/10}\sqrt\lambda$.
+
+To bound $Q$, we cover $[0,D_*]$ by $\lceil D_*\rceil\le D_*+1$ intervals $[i,i+1]$. Let $Q_1=\sup_{u\in[0,1]}|K_1(0,u)|$ and $c_Q=\|Q_1\|_{\psi_1}$. By Lemma~\ref{st:4.5}(v), $c_Q$ is a finite absolute constant. By Lemma~\ref{st:4.5}(xi) and a translation in time, each supremum $\sup_{y\in[i,i+1]}|K''(s_\pm,y)|$ has the law of $Q_1$. In particular, $Q$ is a maximum of at most $2(D_*+1)$ random variables $V'$ with $\P(V'\ge x)\le2e^{-x/c_Q}$ for $x\ge0$.
+
+Given $z\ge0$, let $\lambda=4C_0(z+\log N)$ and $x=c_Q(z+\log(N(D_*+1)))$. Summing over the $N$ suprema in the definition of $M_*$, we obtain
+\begin{align*}
+&\P\Big(M_*\ge\frac{h_*^2}{2}+8t^{-1/5}+2t^{-1/10}\sqrt{4C_0(z+\log N)}+\frac{2c_Q(z+\log(N(D_*+1)))}{E_t}\Big)\\
+&\qquad\le N\big(12e^{-\lambda/(4C_0)}+4(D_*+1)e^{-x/c_Q}\big)\le16e^{-z}.
+\end{align*}
+We define
+\begin{align*}
+\rho_1&\coloneqq2t^{-6/5}+8t^{-1/5}+4\sqrt{C_0}\,t^{-1/10}\big(1+\sqrt{\log N}\big)+\frac{2c_Q\log(N(D_*+1))}{E_t}\\
+\text{and}\qquad\sigma_1&\coloneqq4\sqrt{C_0}\,t^{-1/10}+\frac{2c_Q}{E_t}.
+\end{align*}
+Using $h_*^2/2\le2t^{-6/5}$ and $\sqrt{z+\log N}\le1+z+\sqrt{\log N}$, the previous display gives $\P((M_*-\rho_1)_+\ge\sigma_1z)\le16e^{-z}$ for $z\ge0$. By Lemma~\ref{st:5.4}(a) and (b), we obtain $\|M_*\|_{\psi_1}\le\rho_1/\log2+17\sigma_1$. Now $N\le4t^{3/5}$, and we have $E_t\ge t^{1/10}\ge1$ and $D_*+1\le3\sqrt{E_t}$, so
+\[
+\frac{\log(N(D_*+1))}{E_t}\le\frac{\log(12t^{3/5})}{t^{1/10}}+\frac12\sup_{u\ge t^{1/10}}\frac{\log u}{u},
+\]
+where we used that $E_t\ge t^{1/10}$, and that $(\log u)/u$ is bounded on $[1,\infty)$ and decreasing on $[e,\infty)$. The sum $\rho_1/\log2+17\sigma_1$ is therefore bounded by an explicit function $\rho_{C_0}(t)$ of $t$ and $C_0$ alone, which is bounded on $[2,\infty)$ and tends to $0$ as $t\to\infty$.
+\end{proof}
+
+For $t\ge2$ and $0\le k\le j_*$, we define
+\[
+\Omega_k\coloneqq2\Big[M_k+2^{-k}+2\sum_{j=k+1}^{j_*}\big(M_j+2^{-j}\big)+2\big(M_*+h_*\big)\Big].
+\]
+
+\begin{claim}\label{st:5.13}
+Let $t\ge2$. Surely, whenever the values of $F_{0,t}$ involved are finite, and hence almost surely, we have
+\[
+\omega(X,2^{-k})\le\Omega_k\quad\text{for } 0\le k\le j_*\qquad\text{and}\qquad\sup_{[0,1]^2}|X|\le|X(0,0)|+\Omega_0,
+\]
+and $\omega(X,\delta)\le\Omega_{j_*}$ for $\delta\le2^{-j_*}$.
+\end{claim}
+
+\begin{proof}
+For $y\in[0,1]$ and $0\le j\le j_*$, let $\lfloor y\rfloor_j=2^{-j}\lfloor2^jy\rfloor$. Let $x\in[0,1]$. For $1\le j\le j_*$, the points $\lfloor y\rfloor_{j-1}$ and $\lfloor y\rfloor_j$ are equal or satisfy $\lfloor y\rfloor_j-\lfloor y\rfloor_{j-1}=2^{-j}$, and $\lfloor y\rfloor_{j-1}$ is a multiple of $2^{-j}$. By Claim~\ref{st:5.10}, applied with $\lfloor y\rfloor_{j-1}$ and $\lfloor y\rfloor_{j-1}+2^{-j}$ in place of $y$ and $y'$, the terminal increment of $X$ of length $2^{-j}$ at $(x,\lfloor y\rfloor_{j-1})$ lies between the boundary increments of level $j$ at $(0,\lfloor y\rfloor_{j-1})$ and at $(1,\lfloor y\rfloor_{j-1})$, up to the error $2^{-j}$. This gives
+\[
+|X(x,\lfloor y\rfloor_j)-X(x,\lfloor y\rfloor_{j-1})|\le M_j+2^{-j}.
+\]
+Likewise, $y$ lies in the interval $[\lfloor y\rfloor_{j_*},\lfloor y\rfloor_{j_*}+h_*]$, or $y=1=\lfloor y\rfloor_{j_*}$, and Claim~\ref{st:5.10} gives $|X(x,y)-X(x,\lfloor y\rfloor_{j_*})|\le M_*+h_*$. Summing these bounds, we obtain
+\[
+|X(x,y)-X(x,\lfloor y\rfloor_k)|\le\sum_{j=k+1}^{j_*}\big(M_j+2^{-j}\big)+M_*+h_*\qquad\text{for } 0\le k\le j_*.
+\]
+If $|y-y'|\le2^{-k}$, then $|\lfloor y\rfloor_k-\lfloor y'\rfloor_k|<|y-y'|+2^{-k}\le2^{1-k}$ is a multiple of $2^{-k}$, so it equals $0$ or $2^{-k}$, and by Claim~\ref{st:5.10} again, $|X(x,\lfloor y\rfloor_k)-X(x,\lfloor y'\rfloor_k)|\le M_k+2^{-k}$. Combining the last two bounds, we find that $|X(x,y)-X(x,y')|\le\Omega_k/2$. The same bound holds for $|X(x,y')-X(x',y')|$ when $|x-x'|\le2^{-k}$, by the same argument with the initial increments and the second part of Claim~\ref{st:5.10}. Adding the two bounds gives $\omega(X,2^{-k})\le\Omega_k$. The bound on $\sup|X|$ is the case $k=0$, since every point of $[0,1]^2$ is within $\ell^\infty$-distance $1$ of $(0,0)$. The last claim follows since $\omega(X,\delta)$ is nondecreasing in $\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:5.8}]
+We distinguish large $t$, bounded $t$ with large $E_t$, and a compact set of pairs $(t,L)$.
+
+\emph{Large $t$.} We prove (a) for $t\ge2$ and (b) for $t\ge t_1$, where $t_1$ depends on $C_0, \epsilon$ and $\eta$. For $k\ge0$ and $t\ge2$, let
+\[
+\xi_k(t)\coloneqq\sum_{j\ge k}(1+j)2^{-j/6}+2^{-k}+\rho_{C_0}(t)+t^{-3/5}.
+\]
+For $t\ge2$, Claims~\ref{st:5.11} and~\ref{st:5.12} and Lemma~\ref{st:5.4}(a) imply that there exists $C_4=C_4(C_0)$ such that $\|\Omega_k\|_{\psi_1}\le C_4\xi_k(t)$ for $0\le k\le j_*$. Here we used the subadditivity of the norm, the bound $h_*\le2t^{-3/5}$, and that the $\psi_1$ norm of a constant $c\ge0$ is $c/\log2$. Since $X(0,0)$ has the law of $(P_t-gt)/E_t$, we have $\|X(0,0)\|_{\psi_1}\le C_0$, and Claim~\ref{st:5.13} gives (a) for $t\ge2$, with the constant $C_0+C_4\sup_{t\ge2}\xi_0(t)<\infty$. Given $\epsilon$ and $\eta$, we choose $k$ and then $t_1\ge2$ such that $C_4\xi_k(t)\le\epsilon/\log(2/\eta)$ for $t\ge t_1$; this is possible since the terms of $\xi_k(t)$ that depend on $k$ tend to $0$ as $k\to\infty$, and the other terms tend to $0$ as $t\to\infty$. Enlarging $t_1$, we may assume that $j_*\ge k$ for $t\ge t_1$. For $t\ge t_1$, Claim~\ref{st:5.13} and Lemma~\ref{st:5.4}(a) give
+\[
+\P(\omega(X,2^{-k})>\epsilon)\le\P(\Omega_k>\epsilon)\le2e^{-\epsilon/(C_4\xi_k(t))}\le\eta.
+\]
+Let $\delta_1=2^{-k}$.
+
+\emph{Bounded $t$.} We bound $\sup_{[0,1]^2}|X|$ for $t\le t_1$, which gives (a) for $t\in[1,2]$ and (b) when $E_t$ is large. Let $t\in[1,t_1]$. The square $[0,R]^2$ is covered by at most $(R+1)^2\le2t_1E_t+2\le4t_1E_t$ unit squares $[k,k+1]\times[l,l+1]$. By Lemma~\ref{st:4.5}(xi), the supremum of $|K_t|$ over each of them has the law of $\sup_{[0,1]^2}|K_t|$, whose $\psi_1$ norm is at most a constant $c(t_1)$ by Lemma~\ref{st:4.5}(v), applied with $A=1$ and the interval of durations $[1,t_1]$. By the maximal inequality of Lemma~\ref{st:A.1}(iv), we have
+\[
+\Big\|\sup_{[0,1]^2}|X|\Big\|_{\psi_1}\le C\,c(t_1)\,\frac{\log(2+4t_1E_t)}{E_t}.
+\]
+For $t_1=2$, this bounds the left-hand side for $t\in[1,2]$ by an absolute constant, since $E_t\ge1$. Together with the case $t\ge2$, this proves (a). For (b), we use that $\omega(X,\delta)\le2\sup_{[0,1]^2}|X|$. Since the right-hand side of the last display tends to $0$ as $E_t\to\infty$, there exists $E_1=E_1(\epsilon,\eta,t_1)$ such that $\P(\omega(X,\delta)>\epsilon)\le\eta$ for all $\delta>0$ whenever $t\le t_1$ and $E_t\ge E_1$.
+
+\emph{Compactness.} It remains to treat the pairs $(t,L)$ with $t\in[1,t_1]$ and $E_t\le E_1$. Since $E_t\ge L$, these pairs lie in the compact set $[1,t_1]\times[1,E_1]$. We show that there exists $\delta_2>0$ with $\P(\omega(X_{t,L},\delta_2)>\epsilon)\le\eta$ for all $(t,L)\in[1,t_1]\times[1,E_1]$. Suppose that this is false. Then there exist $(t_n,L_n)\in[1,t_1]\times[1,E_1]$ and $\delta_n\downarrow0$ with $\P(\omega(X_{t_n,L_n},\delta_n)>\epsilon)>\eta$ for all $n$. Passing to a subsequence, we may assume that $(t_n,L_n)\to(t_\infty,L_\infty)$. Since $q$ is continuous (Lemma~\ref{st:5.3}(c)), the quantities $R_{t_n}$ and $E_{t_n}$, computed with $L_n$, converge to $R_\infty$ and $E_\infty$, computed at $t_\infty$ with $L_\infty$, and they are bounded by some constant $A$. By Lemma~\ref{st:4.5}(vi), applied at the deterministic time $t_\infty$, almost surely there exists $\delta'>0$ such that the map $(t,x,y)\mapsto K_t(x,y)=F_{0,t}(x,y)-gt+(y-x)^2/(2t)$ is continuous, and in particular uniformly continuous, on $[t_\infty-\delta',t_\infty+\delta']\times[-A,A]^2$. Then almost surely $X_{t_n,L_n}\to X_{t_\infty,L_\infty}$ uniformly on $[0,1]^2$, and
+\[
+\omega(X_{t_n,L_n},\delta_n)\le2\sup_{[0,1]^2}|X_{t_n,L_n}-X_{t_\infty,L_\infty}|+\omega(X_{t_\infty,L_\infty},\delta_n)\to0
+\]
+almost surely, because $X_{t_\infty,L_\infty}$ is almost surely continuous on the compact set $[0,1]^2$. Since almost sure convergence implies convergence in probability, this contradicts $\P(\omega(X_{t_n,L_n},\delta_n)>\epsilon)>\eta$ for all $n$.
+
+Let $\delta=\min(\delta_1,\delta_2)$. Then (b) holds: for $t\ge t_1$ by the first step, for $t<t_1$ and $E_t\ge E_1$ by the second step, and otherwise by the third step. The constants $t_1, E_1, \delta_1$ and $\delta_2$ depend only on $C_0, \epsilon$ and $\eta$. Finally, (c) holds because, by Lemma~\ref{st:4.5}(xi), the restriction of $X_{t,L}$ to a square $[x_0,x_0+1]\times[y_0,y_0+1]$, translated back to $[0,1]^2$, has the law of the restriction of $X_{t,L}$ to $[0,1]^2$.
+\end{proof}
+
+\subsection{Counting choices of strips and cells}\label{sec:5.4}
+In Sections~\ref{sec:5.5} and~\ref{sec:5.6}, we divide a strip of duration $T$ into $n$ strips of equal duration and the space axis into intervals of equal length. For the $i$-th of these strips, over a time interval $[\alpha,\beta)$, we consider the suprema of $|K^{[\alpha,\beta)}(x,y)|$ over $x$ in one of these intervals and $y$ in another one, and we bound sums of such suprema over $i$, along sequences of intervals. This subsection contains the counting estimate used there.
+
+For $R>0$ and $k\in\Z$, we call the interval $[kR,(k+1)R]$ the \emph{$k$-th spatial cell of width $R$}. Let $n\ge1$. We call a sequence $j=(j_0,j_1,\dots,j_n)\in\Z^{n+1}$ with $j_0=0$ a \emph{chain of length $n$}. For a chain $j$, we write $\Delta j_i=j_i-j_{i-1}$ for $1\le i\le n$, and we define
+\[
+\Phi(j)\coloneqq\frac1n\Big(\sum_{i=1}^n(|\Delta j_i|-1)_+\Big)^2.
+\]
+By the Cauchy--Schwarz inequality, we have $\sum_iu_i^2\ge\Phi(j)$ for all real $u_1,\dots,u_n$ with $|u_i|\ge|\Delta j_i|-1$ for all $i$. In particular, $\sum_i\Delta j_i^2\ge\Phi(j)$.
+
+\begin{lemma}\label{st:5.14}
+Let $Z_1,\dots,Z_n$ be independent random arrays of nonnegative random variables $Z_i(k,l)$ with $k,l\in\Z$, with arbitrary dependence within each array, such that $\|Z_i(k,l)\|_4\le\kappa$ for all $i,k,l$. For a chain $j$ of length $n$, let $S(j)=\sum_{i=1}^nZ_i(j_{i-1},j_i)$. For $r\ge0$, let $S_r^*$ be the maximum of $S(j)$ over the chains $j$ of length $n$ with $n+\sum_i|\Delta j_i|\le r$, and let $S_r^*=0$ if $r<n$. Then there exists an absolute constant $C$ such that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For every $r\ge0$, we have $\|S_r^*\|_3\le Cr\kappa$.
+\item For every $\lambda>0$, we have
+\[
+\E\sup_j\big[S(j)-\lambda\Phi(j)\big]\le C(1+\lambda^{-2})\,n(\kappa+\kappa^3),
+\]
+where the supremum is over all chains $j$ of length $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (a). Let $r\ge n$. Since the set of chains with $n+\sum_i|\Delta j_i|\le r$ is finite, $S_r^*$ is a random variable. For $z>0$, let $H_z$ be the maximum, over the chains with $n+\sum_i|\Delta j_i|\le r$, of the number of indices $i$ with $Z_i(j_{i-1},j_i)>z$. Let $1\le h\le n$. If $H_z\ge h$, then there exist such a chain and indices $i_1<\dots<i_h$ with $Z_{i_m}(j_{i_m-1},j_{i_m})>z$ for $1\le m\le h$. We call the pair formed by the set $\{i_1,\dots,i_h\}$ and the $2h$ successive signed jumps of the sequence
+\[
+0,\ j_{i_1-1},\ j_{i_1},\ j_{i_2-1},\ j_{i_2},\ \dots,\ j_{i_h-1},\ j_{i_h}
+\]
+the \emph{record} of the chain $j$ and the indices $i_1,\dots,i_h$; here a jump is a difference of consecutive terms. Each jump is a sum of increments $\Delta j_i$ over a set of indices, and these sets are disjoint. The absolute values of the jumps therefore sum to at most $\sum_i|\Delta j_i|\le r$. The number of records that arise in this way from chains with $n+\sum_i|\Delta j_i|\le r$ is at most $\binom nh4^h\binom{\lfloor r\rfloor+2h}{2h}$. Indeed, a record consists of the set $\{i_1,\dots,i_h\}$, a sign for each jump and an absolute value for each jump, and the absolute values form a sequence of $2h$ nonnegative integers with sum at most $\lfloor r\rfloor$. A record determines the $h$ pairs $(j_{i_m-1},j_{i_m})$, and the corresponding $h$ random variables lie in distinct, hence independent, arrays. By Markov's inequality applied to the fourth powers, the probability that all of them exceed $z$ is at most $\min(1,\kappa^4/z^4)^h$. By a union bound over the records, and using $h\le n\le r$ and the bounds $\binom nh\le(er/h)^h$ and $\binom{\lfloor r\rfloor+2h}{2h}\le(3er/(2h))^{2h}$, we obtain
+\[
+\P(H_z\ge h)\le\Big[\frac{9e^3r^3\min(1,(\kappa/z)^4)}{h^3}\Big]^h=\Big(\frac{u_z}{h}\Big)^{3h}\qquad\text{where}\qquad u_z\coloneqq(9e^3)^{1/3}r\min\big(1,(\kappa/z)^{4/3}\big).
+\]
+We claim that $\E H_z^3\le\sum_{h\ge1}3h^2\P(H_z\ge h)\le Cu_z^3$. Indeed, if $u_z\ge1/2$, the terms with $h\le2u_z$ contribute at most $24u_z^3$, and the other terms contribute at most $\sum_h3h^22^{-3h}\le C\le8Cu_z^3$. If $u_z<1/2$, then $(u_z/h)^{3h}\le u_z^32^{-3(h-1)}$ for all $h\ge1$. For every chain $j$ with $n+\sum_i|\Delta j_i|\le r$, we have
+\[
+S(j)=\int_0^\infty\#\{i:Z_i(j_{i-1},j_i)>z\}\,\dd z\le\int_0^\infty H_z\,\dd z,
+\]
+so $S_r^*\le\int_0^\infty H_z\,\dd z$. Here $H_z$ is jointly measurable in $z$ and the configuration, since it is right-continuous and nonincreasing in $z$. By Minkowski's integral inequality, we obtain
+\[
+\|S_r^*\|_3\le\int_0^\infty\|H_z\|_3\,\dd z\le C\int_0^\infty r\min\big(1,(\kappa/z)^{4/3}\big)\,\dd z=4Cr\kappa.
+\]
+
+We now prove (b). Since the supremum is over countably many chains, it is a random variable, and it is at least $S(0,\dots,0)\ge0$. Let $r_k=2^{k+1}n$ for $k\ge1$. If $n+\sum_i|\Delta j_i|<4n$, then $S(j)-\lambda\Phi(j)\le S_{4n}^*$. If $r_k\le n+\sum_i|\Delta j_i|<2r_k$ for some $k\ge1$, then $\sum_i(|\Delta j_i|-1)_+\ge\sum_i|\Delta j_i|-n\ge r_k-2n\ge r_k/2$. In this case, $\Phi(j)\ge r_k^2/(4n)$ and $S(j)-\lambda\Phi(j)\le S_{2r_k}^*-\lambda r_k^2/(4n)$. Since $r_1=4n$, every chain falls into one of these cases, and we obtain
+\[
+\sup_j\big[S(j)-\lambda\Phi(j)\big]\le S_{4n}^*+\sum_{k\ge1}\big(S_{2r_k}^*-\lambda r_k^2/(4n)\big)_+.
+\]
+For $x\ge0$ and $\alpha>0$, we have $(x-\alpha)_+\le x^3/\alpha^2$. By (a), we have $\E S_{4n}^*\le4Cn\kappa$ and
+\[
+\E\big(S_{2r_k}^*-\lambda r_k^2/(4n)\big)_+\le\frac{(2Cr_k\kappa)^3(4n)^2}{\lambda^2r_k^4}=\frac{128C^3\kappa^3n^2}{\lambda^2r_k}.
+\]
+Since $\sum_{k\ge1}1/r_k=1/(2n)$, the claim follows.
+\end{proof}
+
+\subsection{An exponential bound for \texorpdfstring{$P_t-gt$}{Pt-gt}}\label{sec:5.5}
+In this subsection, we prove Lemma~\ref{st:5.19} by induction over durations, and we deduce Proposition~\ref{st:5.2}(c) and the assertion of Proposition~\ref{st:5.2}(d) for geodesics between deterministic points. For $L\ge1$ and $T\ge1$, we say that $(T,L)$ satisfies \eqref{eq:5.3} if
+\begin{equation}\label{eq:5.3}
+\|P_v-gv\|_{\psi_1}\le Lq_v\qquad\text{for every } v\in[1,T/2].
+\end{equation}
+For $T<2$, this condition is vacuous. Recall that $E_v=Lq_v$ and $R_v=\sqrt{vE_v}$. For every deterministic interval $[\alpha,\alpha+u)$ with $u\ge1$, by Lemma~\ref{st:4.5}(xi), the random field $(x,y)\mapsto K^{[\alpha,\alpha+u)}(R_ux,R_uy)/E_u$ has the law of $X_{u,L}$.
+
+\begin{claim}\label{st:5.15}
+There exist an integer $m\ge4$ and constants $C_m<\infty$ and $C_0(m)\ge1$, all absolute, such that for every $L\ge1$ and every $T\ge m$ for which $(T,L)$ satisfies \eqref{eq:5.3}, we have
+\[
+\E e^{16|P_T-gT|/E_T}\le C_m\qquad\text{and}\qquad\|P_T-gT\|_{\psi_1}\le C_0(m)E_T.
+\]
+\end{claim}
+
+\begin{proof}
+Let $\kappa_1=C_1(1)$ be the constant of Lemma~\ref{st:5.8}(a) for $C_0=1$. Let $m\ge4$ be an integer, which we fix below, let $T\ge m$, and let $t=T/m$. Then $t\in[1,T/4]$. Suppose that $(T,L)$ satisfies \eqref{eq:5.3}. Then the pair $(t,L)$ satisfies $\mathrm{H}(1)$, since the bound at $t$ and the bounds on $[1,t/2]$ are contained in \eqref{eq:5.3}, because $t\le T/2$. For $1\le i\le m$, let $F^{(i)}=F_{(i-1)t,it}$ and $K^{(i)}=K^{[(i-1)t,it)}$, and for $k,l\in\Z$ let
+\[
+Z_i(k,l)\coloneqq\frac1{E_t}\sup\big\{|K^{(i)}(x,y)|:x\in[kR_t,(k+1)R_t]\text{ and }y\in[lR_t,(l+1)R_t]\big\},
+\]
+the supremum of $|K^{(i)}|/E_t$ over the product of the $k$-th and the $l$-th spatial cells of width $R_t$. The arrays $Z_1,\dots,Z_m$ are independent. Since the field $(x,y)\mapsto K^{(i)}(R_tx,R_ty)/E_t$ has the law of $X_{t,L}$, and $(t,L)$ satisfies $\mathrm{H}(1)$, Lemma~\ref{st:5.8}(a) and (c) give $\|Z_i(k,l)\|_{\psi_1}\le\kappa_1$, that is, $\E e^{Z_i(k,l)/\kappa_1}\le2$.
+
+\emph{Upper tail.} We bound $\P(P_T-gT>zE_t)$. By Lemma~\ref{st:4.2}(b), surely
+\[
+P_T=\sup\Big\{\sum_{i=1}^mF^{(i)}(x_{i-1},x_i):x_1,\dots,x_{m-1}\in\R\Big\}\qquad\text{where}\qquad x_0=x_m=0.
+\]
+We write $F^{(i)}(x,y)=gt+K^{(i)}(x,y)-(y-x)^2/(2t)$, and we let $j_i=\lfloor x_i/R_t\rfloor$ for $0\le i\le m$. Then $j=(j_0,\dots,j_m)$ is a chain of length $m$, and $|x_i-x_{i-1}|/R_t\ge|\Delta j_i|-1$. Since $(|\Delta j_i|-1)_+^2\ge\Delta j_i^2/2-1$, we obtain
+\[
+\frac{(x_i-x_{i-1})^2}{2tE_t}\ge\frac12(|\Delta j_i|-1)_+^2\ge\frac{\Delta j_i^2}{4}-\frac12,
+\]
+and hence
+\[
+\frac{P_T-gT}{E_t}\le\sup_j\sum_{i=1}^m\Big[Z_i(j_{i-1},j_i)+\frac12-\frac{\Delta j_i^2}{4}\Big],
+\]
+where the supremum is over chains of length $m$. Let $z\ge0$. By a union bound over chains, the exponential Markov inequality and the independence of the arrays $Z_i$, we have
+\[
+\P\Big(\frac{P_T-gT}{E_t}>z\Big)\le e^{-z/\kappa_1}\sum_j\prod_{i=1}^m2e^{1/(2\kappa_1)}e^{-\Delta j_i^2/(4\kappa_1)}=e^{-z/\kappa_1}A^m,
+\]
+where we write $A=2e^{1/(2\kappa_1)}\sum_{k\in\Z}e^{-k^2/(4\kappa_1)}$. In the last step, the sum over chains factorizes because a chain is determined by its increments $\Delta j_1,\dots,\Delta j_m$.
+
+\emph{Lower tail.} We bound $\P(P_T-gT<-zE_t)$. By Lemma~\ref{st:4.2}(b), we have $P_T\ge\sum_{i=1}^mF^{(i)}(0,0)$. For $1\le i\le m$, let $W_i=(F^{(i)}(0,0)-gt)/E_t$. The random variables $W_1,\dots,W_m$ are independent, and $\|W_i\|_{\psi_1}\le1$ by Lemma~\ref{st:4.5}(xi) and condition $\mathrm{H}(1)$. The exponential Markov inequality and independence imply that
+\[
+\P\Big(\frac{P_T-gT}{E_t}<-z\Big)\le e^{-z}\prod_{i=1}^m\E e^{|W_i|}\le2^me^{-z}.
+\]
+
+Let $c_1=\min(1,1/\kappa_1)$ and $C_7=\log(2\max(A,2))$. Combining the two tails, we find $\P(|P_T-gT|>zE_t)\le e^{C_7m-c_1z}$ for $z\ge0$. We now fix an integer $m\ge4$ with $c_1m^{1/10}\ge32$; then $m, c_1$ and $C_7$ are absolute. Since $E_T/E_t=q_T/q_t\ge m^{1/10}$ by Lemma~\ref{st:5.3}(b), we obtain $\P(|P_T-gT|>yE_T)\le e^{C_7m-32y}$ for $y\ge0$, and
+\[
+\E e^{16|P_T-gT|/E_T}\le1+\int_0^\infty16e^{16y}\min\big(1,e^{C_7m-32y}\big)\,\dd y,
+\]
+and we let $C_m<\infty$ denote the right-hand side. By Jensen's inequality, we have
+\[
+\E e^{|P_T-gT|/(dE_T)}\le C_m^{1/(16d)}\qquad\text{for } d\ge1/16.
+\]
+Let $C_0(m)=\max(1,\log C_m/(16\log2))$. For $d=C_0(m)$, the right-hand side is at most $2$, which proves the second bound.
+\end{proof}
+
+From now on, $m, C_m$ and $C_0(m)$ are fixed as in Claim~\ref{st:5.15}. For $L\ge1$, let $\mathcal{I}_L$ be the set of $T\ge m$ for which $(T,L)$ satisfies \eqref{eq:5.3}. By Claim~\ref{st:5.15}, for $T\in\mathcal{I}_L$ the pair $(T,L)$ satisfies $\mathrm{H}(C_0(m))$. For $T\in\mathcal{I}_L$, let $\mu_T=\E P_T-gT$, and define
+\[
+Z_T(x,y)\coloneqq\frac{K_T(R_Tx,R_Ty)-\mu_T}{E_T}=X_{T,L}(x,y)-\frac{\mu_T}{E_T}\qquad\text{and}\qquad\kappa(T,L)\coloneqq\Big\|\sup_{[0,1]^2}|Z_T|\Big\|_4.
+\]
+Lemma~\ref{st:4.5}(xi) implies that $\E K_T(x,y)=\mu_T$ and $\Var K_T(x,y)=h_T^2$ for all $x,y\in\R$.
+
+\begin{claim}\label{st:5.16}
+For $L\ge1$, let $\kappa^*(L)=\sup_{T\in\mathcal{I}_L}\kappa(T,L)$, with the convention that $\sup\emptyset=0$. Then $\kappa^*(L)\to0$ as $L\to\infty$.
+\end{claim}
+
+\begin{proof}
+Fix $\epsilon\in(0,1)$, and let $\delta=\delta(C_0(m),\epsilon,\epsilon)$ be given by Lemma~\ref{st:5.8}(b). Let $\Xi$ be a finite subset of $[0,1]^2$ with $\#\Xi\le(1+1/\delta)^2$ such that every point of $[0,1]^2$ is within $\ell^\infty$-distance $\delta$ of $\Xi$. Let $L\ge1$ and $T\in\mathcal{I}_L$. Since $\omega(Z_T,\delta)=\omega(X_{T,L},\delta)$, we have $\sup_{[0,1]^2}|Z_T|\le\max_\Xi|Z_T|+\omega(X_{T,L},\delta)$. Each value $Z_T(z)$ with $z\in[0,1]^2$ has mean $0$ and variance $h_T^2/(Lq_T)^2\le L^{-2}$, because $q_T\ge1+h_T$ by Lemma~\ref{st:5.3}(d). By Chebyshev's inequality and the choice of $\delta$, we obtain
+\[
+\P\Big(\sup_{[0,1]^2}|Z_T|>2\epsilon\Big)\le\frac{\#\Xi}{L^2\epsilon^2}+\epsilon.
+\]
+Further, $|\mu_T|\le\E|P_T-gT|\le C_0(m)E_T$ by Lemma~\ref{st:5.4}(a), so $\|\sup|Z_T|\|_{\psi_1}\le C_1(C_0(m))+C_0(m)/\log2$ by Lemma~\ref{st:5.8}(a). By Lemma~\ref{st:A.1}, this implies that $\E\sup|Z_T|^8\le C_m'$, where $C_m'$ depends only on $m$. We obtain
+\[
+\kappa(T,L)^4\le(2\epsilon)^4+\Big(\E\sup_{[0,1]^2}|Z_T|^8\Big)^{1/2}\P\Big(\sup_{[0,1]^2}|Z_T|>2\epsilon\Big)^{1/2}\le16\epsilon^4+(C_m')^{1/2}\Big(\epsilon+\frac{\#\Xi}{L^2\epsilon^2}\Big)^{1/2},
+\]
+where in the first inequality we split the expectation according to whether $\sup|Z_T|\le2\epsilon$, and used the Cauchy--Schwarz inequality on the complementary event. The right-hand side does not depend on $T$, and $\#\Xi$ depends only on $\epsilon$ and $m$. We conclude that $\limsup_{L\to\infty}\kappa^*(L)^4\le16\epsilon^4+(C_m'\epsilon)^{1/2}$ for every $\epsilon\in(0,1)$, and letting $\epsilon\to0$ proves the claim.
+\end{proof}
+
+\begin{claim}\label{st:5.17}
+There exists an absolute constant $C_6$ such that for $L\ge1$ and $T\in\mathcal{I}_L$, with $\kappa=\kappa(T,L)$, we have
+\[
+0\le gT-\E P_T\le C_6(\kappa+\kappa^3)E_T.
+\]
+\end{claim}
+
+\begin{proof}
+The lower bound holds because $g=\sup_{s>0}\E P_s/s$ by Lemma~\ref{st:4.5}(iii). For the upper bound, let $n\ge1$. For $1\le i\le n$, let $F^{(i)}=F_{(i-1)T,iT}$ and $K^{(i)}=K^{[(i-1)T,iT)}$. These random fields are independent. Let $Z^{(i)}(x,y)=(K^{(i)}(R_Tx,R_Ty)-\mu_T)/E_T$, and for $k,l\in\Z$ let $Z_i(k,l)=\sup_{[k,k+1]\times[l,l+1]}|Z^{(i)}|$. By Lemma~\ref{st:4.5}(xi), the random field $Z^{(i)}$ has the law of $Z_T$, and each $Z_i(k,l)$ has the law of $\sup_{[0,1]^2}|Z_T|$. By the definition of $\kappa(T,L)$, we have $\|Z_i(k,l)\|_4=\kappa$, and the arrays $Z_1,\dots,Z_n$ are independent. By Lemma~\ref{st:4.2}(b), with $x_0=x_n=0$, we have
+\[
+P_{nT}-n(gT+\mu_T)=\sup_{x_1,\dots,x_{n-1}\in\R}E_T\sum_{i=1}^n\Big[Z^{(i)}\Big(\frac{x_{i-1}}{R_T},\frac{x_i}{R_T}\Big)-\frac{u_i^2}{2}\Big]\qquad\text{where}\qquad u_i\coloneqq\frac{x_i-x_{i-1}}{R_T},
+\]
+and where we used that $(x_i-x_{i-1})^2/(2T)=E_Tu_i^2/2$. Let $j_i=\lfloor x_i/R_T\rfloor$ for $0\le i\le n$. Then $|Z^{(i)}(x_{i-1}/R_T,x_i/R_T)|\le Z_i(j_{i-1},j_i)$ and $|u_i|\ge|\Delta j_i|-1$. Since $\sum_iu_i^2\ge\Phi(j)$, we obtain $P_{nT}-n(gT+\mu_T)\le E_T\sup_j[S(j)-\Phi(j)/2]$, where the supremum is over chains of length $n$. By Lemma~\ref{st:5.14}(b) with $\lambda=1/2$, we obtain
+\[
+\E P_{nT}\le n(gT+\mu_T)+C_6n(\kappa+\kappa^3)E_T.
+\]
+We divide by $nT$ and let $n\to\infty$. By Lemma~\ref{st:4.5}(iii), this gives $g\le g+\mu_T/T+C_6(\kappa+\kappa^3)E_T/T$, that is, $gT-\E P_T=-\mu_T\le C_6(\kappa+\kappa^3)E_T$.
+\end{proof}
+
+\begin{claim}\label{st:5.18}
+There exists an absolute constant $L^*<\infty$ such that for every $L\ge L^*$ and every $T\in\mathcal{I}_L$, we have $\|P_T-gT\|_{\psi_1}\le E_T$.
+\end{claim}
+
+\begin{proof}
+For $L\ge1$, let $\epsilon(L)\ge0$ be given by $\epsilon(L)^2=L^{-2}+C_6^2(\kappa^*(L)+\kappa^*(L)^3)^2$. Then Claim~\ref{st:5.16} implies that $\epsilon(L)\to0$ as $L\to\infty$. Let $T\in\mathcal{I}_L$, and let $Y=(P_T-gT)/E_T$. By Claim~\ref{st:5.17} and since $h_T\le q_T$, we have
+\[
+\E Y^2=\frac{h_T^2}{E_T^2}+\frac{\mu_T^2}{E_T^2}\le\epsilon(L)^2.
+\]
+By Claim~\ref{st:5.15} and Jensen's inequality, we have $(\E e^{2|Y|})^{1/2}\le(\E e^{16|Y|})^{1/16}\le C_m^{1/16}$. By the Cauchy--Schwarz inequality and Chebyshev's inequality, this gives
+\[
+\E e^{|Y|}\le e^{1/2}+\big(\E e^{2|Y|}\big)^{1/2}\P(|Y|>1/2)^{1/2}\le e^{1/2}+2C_m^{1/16}\epsilon(L).
+\]
+Since $\epsilon(L)\to0$, there exists $L^*$ such that $2C_m^{1/16}\epsilon(L)\le2-e^{1/2}$ for all $L\ge L^*$. Then $\E e^{|Y|}\le2$ for $L\ge L^*$, that is, $\|Y\|_{\psi_1}\le1$.
+\end{proof}
+
+\begin{lemma}\label{st:5.19}
+There exists an absolute constant $L_*$ such that for every $t\ge1$, we have
+\[
+\|P_t-gt\|_{\psi_1}\le L_*q_t\qquad\text{and}\qquad0\le gt-\E P_t\le L_*q_t.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $L_0=\sup_{v\in[1,m]}\|P_v-gv\|_{\psi_1}/q_v$. Let $M$ be the random variable of Lemma~\ref{st:4.5}(v) for $A=1$ and the interval of durations $[1,m]$. Since $q_v\ge1$ for $v\ge1$ and $|P_v-gv|\le M+gm$ for $v\in[1,m]$, we have $L_0\le\|M\|_{\psi_1}+gm/\log2<\infty$. Let $L_*=\max(1,L_0,L^*)$, and let $L=L_*$. We show by induction on $k\ge0$ that $\|P_v-gv\|_{\psi_1}\le Lq_v$ for all $v\in[1,m2^k]$. For $k=0$, this holds by the definition of $L_0$. Suppose that it holds for some $k\ge0$, and let $T\in(m2^k,m2^{k+1}]$. Since $T\ge m$ and $T/2\le m2^k$, the pair $(T,L)$ satisfies \eqref{eq:5.3}, and Claim~\ref{st:5.18} implies that $\|P_T-gT\|_{\psi_1}\le Lq_T$. This completes the induction and proves the first bound. The second bound follows from $0\le gt-\E P_t\le\E|P_t-gt|\le\|P_t-gt\|_{\psi_1}$, where we used Lemma~\ref{st:4.5}(iii) and Lemma~\ref{st:5.4}(a).
+\end{proof}
+
+The constants are fixed in the following order, and none of them depends on $L$ or $T$: the constant $\kappa_1=C_1(1)$ of Lemma~\ref{st:5.8}; then $c_1, C_7$ and $m$; then $C_m$ and $C_0(m)$ in Claim~\ref{st:5.15}; then the constants $C_1(C_0(m))$ and $\delta(C_0(m),\cdot,\cdot)$ of Lemma~\ref{st:5.8}, which determine the function $\kappa^*$ of Claim~\ref{st:5.16}; then $L^*$ in Claim~\ref{st:5.18}; and finally $L_0$ and $L_*$. In particular, the argument is not circular, and the induction runs over real durations with a fixed constant.
+
+\begin{proof}[Proof of Proposition~\ref{st:5.2}(c) and of part of Proposition~\ref{st:5.2}(d)]
+We prove (c), and the assertion of (d) for geodesics between deterministic points. Fix $L=L_*$. Then Lemma~\ref{st:5.19} implies that every pair $(t,L)$ with $t\ge1$ satisfies $\mathrm{H}(1)$. For $t\ge1$, let $\widetilde K_t(x,y)=K_t(B_tx,B_ty)/q_t$. Since $R_t=\sqrt L\,B_t$ and $E_t=Lq_t$, we have
+\[
+\widetilde K_t(x,y)=L\,X_{t,L}(x/\sqrt L,y/\sqrt L).
+\]
+The map $(x,y)\mapsto(x,y)/\sqrt L$ maps a unit square $Q$ onto a square of side $L^{-1/2}\le1$, which is covered by at most four squares $[k,k+1]\times[l,l+1]$. By Lemma~\ref{st:5.8}(a) and (c) and the subadditivity of the norm, we obtain $\|\sup_Q|\widetilde K_t|\|_{\psi_1}\le4LC_1(1)$ for all $t\ge1$ and all unit squares $Q$. This is the bound in (c).
+
+For tightness, let $n\in\N$ and $\epsilon,\eta>0$. For $k,l\in\Z$, let $Q_{k,l}=[k/2,k/2+1]\times[l/2,l/2+1]$, and let $N_n=(4n+4)^2$. Any two points at $\ell^\infty$-distance at most $1/2$ lie in a common square $Q_{k,l}$, and at most $N_n$ of these squares meet $[-n,n]^2/\sqrt L$. Let $\delta'=\min(1/2,\delta(1,\epsilon/L,\eta/N_n))$. By Lemma~\ref{st:5.8}(b) and (c), applied to each of these squares, and a union bound, the following holds for every $t\ge1$: with probability at least $1-\eta$, we have $|\widetilde K_t(z)-\widetilde K_t(z')|\le\epsilon$ for all $z,z'\in[-n,n]^2$ with $|z-z'|_\infty\le\sqrt L\,\delta'$. Indeed, for such $z,z'$, the points $z/\sqrt L$ and $z'/\sqrt L$ lie in a common square $Q_{k,l}$ that meets $[-n,n]^2/\sqrt L$, and $|\widetilde K_t(z)-\widetilde K_t(z')|=L|X_{t,L}(z/\sqrt L)-X_{t,L}(z'/\sqrt L)|$. Further, $\sup_{[-n,n]^2}|\widetilde K_t|$ is a maximum of at most $4n^2$ suprema over unit squares. By the bound in (c), it is tight uniformly in $t\ge1$. By Prokhorov's theorem (Lemma~\ref{st:A.6}(ii)), the family $\{\widetilde K_t\}_{t\ge1}$ is tight as soon as every sequence $(\widetilde K_{t_k})_{k\ge1}$ has a subsequence that converges in law. By the two uniform bounds just proved and the criterion of Lemma~\ref{st:A.6}(vii), every such sequence is tight, and hence, by Lemma~\ref{st:A.6}(ii) again, it has such a subsequence. This proves (c).
+
+For the assertion of (d) for geodesics between deterministic points, we apply Lemma~\ref{st:5.6} with $T=t$ and $E=E_t$ and $C_0=1$. It gives the bound $C\sqrt{tLq_t}=C\sqrt L\,B_t$ on the $\psi_2$ norm, and $L=L_*$ is absolute.
+\end{proof}
+
+\subsection{An upper bound on the variance}\label{sec:5.6}
+This subsection uses Lemma~\ref{st:5.19} and the bound of Proposition~\ref{st:5.2}(c) on unit squares, both of which we proved above for every $t\ge1$ with absolute constants.
+
+Let $s\ge1$, let $n\ge1$ be an integer, and let $T=ns$. For $1\le i\le n$, let $F^{(i)}=F_{(i-1)s,is}$ and $K^{(i)}=K^{[(i-1)s,is)}$, and for $k,l\in\Z$ let
+\[
+Z_i(k,l)\coloneqq\frac1{q_s}\sup\big\{|K^{(i)}(x,y)|:x\in[kB_s,(k+1)B_s]\text{ and }y\in[lB_s,(l+1)B_s]\big\},
+\]
+the supremum of $|K^{(i)}|/q_s$ over the product of the $k$-th and the $l$-th spatial cells of width $B_s$. The arrays $Z_1,\dots,Z_n$ are independent. Lemma~\ref{st:4.5}(xi) and Proposition~\ref{st:5.2}(c) imply that $\|Z_i(k,l)\|_{\psi_1}\le C$, and hence $\|Z_i(k,l)\|_p\le C_p$ for $p\ge1$. Let $\gamma$ be the almost surely unique geodesic from $(0,0)$ to $(T,0)$, and for $0\le i\le n$ let
+\[
+x_i\coloneqq\gamma(is)\qquad\text{and}\qquad j_i\coloneqq\lfloor x_i/B_s\rfloor.
+\]
+Then $j_0=j_n=0$, and $j=(j_0,\dots,j_n)$ is a chain of length $n$: $j_i$ is the index of the spatial cell of width $B_s$ that contains the position of $\gamma$ at time $is$. We write $\Delta j_i=j_i-j_{i-1}$ as in Section~\ref{sec:5.4}. By Lemma~\ref{st:4.5}(vi), the $x_i$ and $j_i$ are random variables.
+
+\begin{lemma}\label{st:5.20}
+There exists an absolute constant $C$ such that for all $s\ge1$ and all integers $n\ge1$, we have
+\[
+\E\sum_{i=1}^n\big(|\Delta j_i|^2+Z_i(j_{i-1},j_i)\big)\le Cn.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{st:4.2}(b), applied at the times $is$, we have $P_T=\sum_{i=1}^nF^{(i)}(x_{i-1},x_i)$. Let $u_i=(x_i-x_{i-1})/B_s$. Then $|u_i|\ge|\Delta j_i|-1$, and since $B_s^2=sq_s$, we have
+\[
+\frac{P_T-ngs}{q_s}=\sum_{i=1}^n\Big[\frac{K^{(i)}(x_{i-1},x_i)}{q_s}-\frac{u_i^2}{2}\Big]\le\sum_{i=1}^n\Big[Z_i(j_{i-1},j_i)+\frac12-\frac{\Delta j_i^2}{4}\Big],
+\]
+where we used that $u_i^2/2\ge(|\Delta j_i|-1)_+^2/2\ge\Delta j_i^2/4-1/2$. In this proof, we write $\bar Z_i=Z_i(j_{i-1},j_i)$. We have $\sum_i(\bar Z_i+\Delta j_i^2/8)=\sum_i(2\bar Z_i-\Delta j_i^2/8)-\sum_i(\bar Z_i-\Delta j_i^2/4)$. Combining this identity with the previous display, we obtain
+\[
+\sum_{i=1}^n\Big(\bar Z_i+\frac{\Delta j_i^2}{8}\Big)\le V+\frac n2-\frac{P_T-ngs}{q_s}\qquad\text{where}\qquad V\coloneqq\sup_{j'}\sum_{i=1}^n\Big[2Z_i(j'_{i-1},j'_i)-\frac{(\Delta j'_i)^2}{8}\Big],
+\]
+and where the supremum is over chains $j'$ of length $n$. We apply Lemma~\ref{st:5.14}(b) to the arrays $2Z_i(\cdot,\cdot)$, with $\kappa=\sup_{i,k,l}\|2Z_i(k,l)\|_4\le C$ and $\lambda=1/8$. Since $\sum_i(\Delta j'_i)^2\ge\Phi(j')$, this gives $\E V\le Cn$. By Lemma~\ref{st:4.5}(iii) and Lemma~\ref{st:5.19}, we have $\E P_T\ge n\E P_s\ge n(gs-L_*q_s)$. Taking expectations, we obtain $\E\sum_i(\bar Z_i+\Delta j_i^2/8)\le Cn+n/2+nL_*$, which implies the claim.
+\end{proof}
+
+\begin{lemma}\label{st:5.21}
+There exists an absolute constant $C$ such that $h_{ns}\le C\sqrt n\,q_s$ for all $s\ge1$ and all integers $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $1\le i\le n$, let $\Pi_i=\Pi_{[(i-1)s,is)}$, and let $\Pi_1',\dots,\Pi_n'$ be independent copies of $\Pi_1,\dots,\Pi_n$, independent of $\Pi$. Let $P_T^{(i)}$ denote the value of $F_{0,T}(0,0)$ computed from the configuration in which $\Pi_i$ is replaced by $\Pi_i'$. Let $F'^{(i)}, K'^{(i)}$ and $Z_i'$ be defined like $F^{(i)}, K^{(i)}$ and $Z_i$, with $\Pi_i'$ in place of $\Pi_i$. By Lemma~\ref{st:4.5}(i), almost surely $F'^{(i)}(x_{i-1},x_i)$ is attained by some path $\beta$. The path that follows $\gamma$ outside $[(i-1)s,is]$ and $\beta$ on $[(i-1)s,is]$ is a path from $(0,0)$ to $(T,0)$. By the half-open convention and Lemma~\ref{st:4.2}(b), its score for the new configuration is $P_T-F^{(i)}(x_{i-1},x_i)+F'^{(i)}(x_{i-1},x_i)$. Since the terms $-gs+(x_i-x_{i-1})^2/(2s)$ in the definitions of $K^{(i)}$ and $K'^{(i)}$ cancel, we obtain
+\[
+P_T-P_T^{(i)}\le F^{(i)}(x_{i-1},x_i)-F'^{(i)}(x_{i-1},x_i)=K^{(i)}(x_{i-1},x_i)-K'^{(i)}(x_{i-1},x_i)\le q_s\big(Z_i+Z_i'\big)(j_{i-1},j_i).
+\]
+For $k,l\in\Z$, let $W_i(k,l)=(Z_i(k,l)+Z_i'(k,l))^2$. The arrays $W_1,\dots,W_n$ are independent, since the $i$-th one is a function of $(\Pi_i,\Pi_i')$, and $\|W_i(k,l)\|_4=\|Z_i(k,l)+Z_i'(k,l)\|_8^2\le C$. Along the chain $j=(j_0,\dots,j_n)$, we have
+\[
+\sum_{i=1}^nW_i(j_{i-1},j_i)\le\sup_{j'}\sum_{i=1}^n\big[W_i(j'_{i-1},j'_i)-(\Delta j'_i)^2\big]+\sum_{i=1}^n\Delta j_i^2,
+\]
+where the supremum is over chains $j'$ of length $n$. By Lemma~\ref{st:5.14}(b) with $\lambda=1$, together with $\sum_i(\Delta j'_i)^2\ge\Phi(j')$, and by Lemma~\ref{st:5.20}, the expectation of the right-hand side is at most $Cn$. Since $\E P_T^2<\infty$ by Lemma~\ref{st:4.5}(ii), the Efron--Stein inequality (Lemma~\ref{st:A.4}) gives
+\[
+h_T^2=\Var P_T\le\sum_{i=1}^n\E\big[(P_T-P_T^{(i)})_+^2\big]\le q_s^2\,\E\sum_{i=1}^nW_i(j_{i-1},j_i)\le Cnq_s^2.\qedhere
+\]
+\end{proof}

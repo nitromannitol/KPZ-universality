@@ -1,0 +1,349 @@
+\section{Probabilistic tools}\label{sec:A}
+
+This appendix contains the probabilistic tools that we use: bounds for Orlicz norms (Lemma~\ref{st:A.1}), the Mecke equations for Poisson processes (Lemma~\ref{st:A.2}), the Harris--FKG inequality (Lemma~\ref{st:A.3}), the Efron--Stein inequality (Lemma~\ref{st:A.4}), Fekete's lemma (Lemma~\ref{st:A.5}), facts on convergence in law (Lemma~\ref{st:A.6}) and on consistent families of laws (Lemma~\ref{st:A.7}), a bound for non-colliding Brownian motions (Lemma~\ref{st:A.8}), and the Cameron--Martin theorem (Lemma~\ref{st:A.9}). These statements are standard. We include proofs of the forms that we use when they are not stated in this form in the references.
+
+Let $K\subset\R^2$ be a Borel set. Recall from Section~\ref{sec:3.1} that $\Pi_K$ denotes the restriction of $\Pi$ to $K$; for $K=\R^2$, we have $\Pi_K=\Pi$. By \cite[Theorem 5.2]{LP18}, $\Pi_K$ is a Poisson process with intensity Lebesgue measure restricted to $K$, and it is independent of $\Pi_{\R^2\setminus K}$. We regard $\Pi_K$ as a random element of the space $\mathsf{N}$ of Section~\ref{sec:3.1}. Let $f:\mathsf{N}\to\R$ be measurable. We say that $f$ is \emph{increasing on $K$} if $f(\mu+\delta_x)\ge f(\mu)$ for all $\mu\in\mathsf{N}$ and $x\in K$, and that $f$ is \emph{increasing} if this holds for all $x\in\R^2$. We say that $f$ is \emph{decreasing}, respectively \emph{decreasing on $K$}, if $-f$ is increasing, respectively increasing on $K$. We call an event $E$ \emph{increasing on $K$} if $\1_E=h(\Pi)$ for a measurable function $h:\mathsf{N}\to\{0,1\}$ that is increasing on $K$.
+
+\subsection{Orlicz norms}\label{sec:A.1}
+
+Recall the Orlicz norms $\|X\|_{\psi_1}$ and $\|X\|_{\psi_2}$ of a random variable $X$ from \eqref{eq:3.1}.
+
+\begin{lemma}\label{st:A.1}
+Let $j\in\{1,2\}$, and let $X$ and $Y$ be random variables.
+\begin{enumerate}[label=(\roman*)]
+\item If $0<\|X\|_{\psi_j}<\infty$, then the infimum in \eqref{eq:3.1} is attained. The map $\|\cdot\|_{\psi_j}$ is a norm on the space of random variables $X$ with $\|X\|_{\psi_j}<\infty$, modulo almost sure equality. If $|X|\le|Y|$ almost surely, then $\|X\|_{\psi_j}\le\|Y\|_{\psi_j}$. For $d>0$, we have $\|X\|_{\psi_j}\le d$ if and only if $\E\exp((|X|/d)^j)\le2$. For a deterministic $a\in\R$, we have $\|a\|_{\psi_j}=|a|(\log2)^{-1/j}$.
+\item If $\|X\|_{\psi_j}\le d$, then $\P(|X|\ge u)\le2e^{-(u/d)^j}$ for all $u\ge0$. Conversely, if there exist $A\ge1$ and $d>0$ such that $\P(|X|\ge u)\le Ae^{-(u/d)^j}$ for all $u\ge0$, then $\|X\|_{\psi_j}\le(1+A)^{1/j}d$.
+\item For $p\ge1$, we have $\E|X|^p\le2\Gamma(1+p/j)\|X\|_{\psi_j}^p$. In particular, $\|X\|_p\le C_p\|X\|_{\psi_j}$ with $C_p\coloneqq(2\Gamma(1+p))^{1/p}$. Further, $\|X\|_{\psi_1}\le2\|X\|_{\psi_2}$.
+\item For random variables $X_1,\dots,X_N$, which need not be independent, we have
+\[
+\Big\|\max_{i\le N}|X_i|\Big\|_{\psi_j}\le3\,(\log(2+N))^{1/j}\max_{i\le N}\|X_i\|_{\psi_j}.
+\]
+\item Let $I$ be a countable set, and let $(X_i)_{i\in I}$ be random variables. Let $d_i>0$ and $a_i\ge0$ for $i\in I$ satisfy $\|X_i\|_{\psi_j}\le d_i$ for all $i\in I$ and $\sum_{i\in I}e^{-a_i}\le1$. Let $S\coloneqq\sup_{i\in I}\big((|X_i|/d_i)^j-a_i\big)_+$. Then $\P(S>z)\le2e^{-z}$ for all $z\ge0$, and $\|S\|_{\psi_1}\le3$ and $|X_i|\le d_i(a_i+S)^{1/j}$ for all $i\in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (i). The function $d\mapsto\E\exp((|X|/d)^j)$ is nonincreasing on $(0,\infty)$, and if $d_n\downarrow d>0$, then $\E\exp((|X|/d_n)^j)\uparrow\E\exp((|X|/d)^j)$ by monotone convergence. In particular, the infimum is attained when it is positive, and $\|X\|_{\psi_j}\le d$ if and only if $\E\exp((|X|/d)^j)\le2$. If the infimum is $0$, then $X=0$ almost surely, since otherwise $\E\exp((|X|/d)^j)\to\infty$ as $d\downarrow0$ by monotone convergence. The homogeneity $\|\lambda X\|_{\psi_j}=|\lambda|\|X\|_{\psi_j}$ for $\lambda\in\R$ and the monotonicity in $|X|$ follow directly from the definition. For the triangle inequality, let $d_1\coloneqq\|X\|_{\psi_j}$ and $d_2\coloneqq\|Y\|_{\psi_j}$. If one of them is zero, the corresponding variable is almost surely zero, and there is nothing to prove. Otherwise, let $\lambda\coloneqq d_1/(d_1+d_2)$. Since $x\mapsto e^{x^j}$ is convex and nondecreasing on $[0,\infty)$ and $|X+Y|/(d_1+d_2)\le\lambda|X|/d_1+(1-\lambda)|Y|/d_2$, we have
+\[
+\exp\big((|X+Y|/(d_1+d_2))^j\big)\le\lambda\exp((|X|/d_1)^j)+(1-\lambda)\exp((|Y|/d_2)^j).
+\]
+By the attainment of the infimum, the expectation of the right side is at most $2$, and the equivalence proved above implies that $\|X+Y\|_{\psi_j}\le d_1+d_2$. For a deterministic $a\ne0$, we have $\E\exp((|a|/d)^j)=2$ exactly when $d=|a|(\log2)^{-1/j}$, and the function $d\mapsto\exp((|a|/d)^j)$ is decreasing; this gives $\|a\|_{\psi_j}=|a|(\log2)^{-1/j}$.
+
+For (ii), we use Markov's inequality and (i):
+\[
+\P(|X|\ge u)\le e^{-(u/d)^j}\E e^{(|X|/d)^j}\le2e^{-(u/d)^j}.
+\]
+Conversely, let $D\coloneqq(1+A)^{1/j}d$ and $\theta\coloneqq(d/D)^j=1/(1+A)$. We write
+\[
+e^{(|X|/D)^j}=1+\int_0^{|X|}ju^{j-1}D^{-j}e^{(u/D)^j}\,\dd u.
+\]
+Taking expectations and using Fubini's theorem, the assumed tail bound, and the substitution $v=(u/d)^j$, we obtain
+\[
+\E e^{(|X|/D)^j}=1+\int_0^\infty\frac{ju^{j-1}}{D^j}e^{(u/D)^j}\P(|X|\ge u)\,\dd u\le1+A\theta\int_0^\infty e^{-(1-\theta)v}\,\dd v=1+\frac{A\theta}{1-\theta}=2.
+\]
+In the inequality, we used that $ju^{j-1}D^{-j}\,\dd u=\theta\,\dd v$ and $(u/D)^j-(u/d)^j=-(1-\theta)v$.
+
+For (iii), let $d\coloneqq\|X\|_{\psi_j}$. The bound of (ii) and the substitution $w=(u/d)^j$ yield
+\[
+\E|X|^p=\int_0^\infty pu^{p-1}\P(|X|\ge u)\,\dd u\le2\int_0^\infty pu^{p-1}e^{-(u/d)^j}\,\dd u=2d^p\Gamma(1+p/j).
+\]
+Since $\Gamma$ is nondecreasing on $[3/2,\infty)$ and $3/2\le1+p/j\le1+p$ for $p\ge1$, we have $\Gamma(1+p/j)\le\Gamma(1+p)$. For the last claim, let $d\coloneqq\|X\|_{\psi_2}$ and $w\coloneqq|X|/d$. Then $w/2\le w^2/2+1/8$, since $(w-1/2)^2\ge0$. Using this inequality in the first step, Jensen's inequality in the second and (i) in the third, we find
+\[
+\E e^{w/2}\le e^{1/8}\E e^{w^2/2}\le e^{1/8}\big(\E e^{w^2}\big)^{1/2}\le e^{1/8}\sqrt2<2.
+\]
+By (i), we conclude that $\|X\|_{\psi_1}\le2d$.
+
+For (iv), let $d\coloneqq\max_i\|X_i\|_{\psi_j}$. If $d=0$ or $d=\infty$, the claim is trivial. We assume that $d\in(0,\infty)$. Let $M\coloneqq\max_i|X_i|$, let $D\ge d$, and let $\theta\coloneqq(d/D)^j\le1$. By Jensen's inequality for the concave map $x\mapsto x^\theta$, we have
+\[
+\E e^{(M/D)^j}=\E\Big[\big(e^{(M/d)^j}\big)^\theta\Big]\le\Big(\E\max_{i\le N}e^{(|X_i|/d)^j}\Big)^\theta\le\Big(\sum_{i\le N}\E e^{(|X_i|/d)^j}\Big)^\theta\le(2N)^\theta.
+\]
+The right side is at most $2$ if $D^j=d^j\log(2N)/\log2$, and this choice satisfies $D\ge d$ since $N\ge1$. Since $2N\le(2+N)^2$, we have $\log(2N)/\log2\le2\log(2+N)/\log2\le3\log(2+N)$, and $3^{1/j}\le3$. By (i), we conclude that $\|M\|_{\psi_j}\le D\le3(\log(2+N))^{1/j}d$, which is (iv).
+
+For (v), (ii) implies that $\P((|X_i|/d_i)^j-a_i>z)\le2e^{-a_i-z}$ for every $i\in I$ and $z\ge0$. Since $z\ge0$, the event $\{S>z\}$ is the union of these events over $i\in I$, and summing over $i$ and using $\sum_ie^{-a_i}\le1$, we obtain $\P(S>z)\le2e^{-z}$. Then (ii), applied with $j=1$ and with $A=2$ and $d=1$, implies that $\|S\|_{\psi_1}\le3$. The last claim follows from the definition of $S$.
+\end{proof}
+
+\subsection{Mecke equations}\label{sec:A.2}
+
+The next lemma collects the forms of the Mecke equation that we use. For a configuration $\mu$ and $k\ge1$, we write $\sum^{\neq}_{(p_1,\dots,p_k)\in\mu^k}$ for a sum over the $k$-tuples of pairwise distinct points of $\mu$.
+
+\begin{lemma}\label{st:A.2}
+Let $K\subset\R^2$ be a Borel set, and let $k\ge1$.
+\begin{enumerate}[label=(\roman*)]
+\item For every measurable function $f:(\R^2)^k\times\mathsf{N}\to[0,\infty]$, we have
+\[
+\E\sum^{\neq}_{(p_1,\dots,p_k)\in\Pi_K^k}f(p_1,\dots,p_k;\Pi_K)=\int_{K^k}\E f\Big(x_1,\dots,x_k;\Pi_K+\sum_{i\le k}\delta_{x_i}\Big)\,\dd x_1\cdots\dd x_k.
+\]
+\item For every measurable function $f:(\R^2)^k\times\mathsf{N}\to[0,\infty]$, we have
+\[
+\E\sum^{\neq}_{(p_1,\dots,p_k)\in\Pi_K^k}f\Big(p_1,\dots,p_k;\Pi_K-\sum_{i\le k}\delta_{p_i}\Big)=\int_{K^k}\E f(x_1,\dots,x_k;\Pi_K)\,\dd x_1\cdots\dd x_k.
+\]
+\item Let $\mathcal{G}\subset\mathcal{F}$ be a $\sigma$-field that is independent of $\Pi_K$, let $\zeta$ be a $\mathcal{G}$-measurable random element of a measurable space $(\mathsf{V},\mathcal{V})$, and let $f:(\R^2)^k\times\mathsf{N}\times\mathsf{V}\to[0,\infty]$ be measurable. Then almost surely
+\[
+\E\Big[\sum^{\neq}_{(p_1,\dots,p_k)\in\Pi_K^k}f(p_1,\dots,p_k;\Pi_K,\zeta)\,\Big|\,\mathcal{G}\Big]=\int_{K^k}\E\Big[f\Big(x_1,\dots,x_k;\Pi_K+\sum_{i\le k}\delta_{x_i},\zeta\Big)\,\Big|\,\mathcal{G}\Big]\,\dd x_1\cdots\dd x_k,
+\]
+where the integrand is the version $(x,\omega)\mapsto\E f(x;\Pi_K+\sum_{i\le k}\delta_{x_i},z)|_{z=\zeta(\omega)}$, which is jointly measurable. In particular, this applies to $\sigma$-fields $\mathcal{G}\supset\sigma(\Pi_{\R^2\setminus K})$ that are independent of $\Pi_K$ and to functionals of the whole process $\Pi=\Pi_K+\Pi_{\R^2\setminus K}$, with $\zeta=(\Pi_{\R^2\setminus K},\zeta')$.
+\item Let $\mathsf{A}\subset\mathsf{N}$ be measurable with $\P(\Pi\in\mathsf{A})=0$. Then, for Lebesgue-almost every $(x_1,\dots,x_k)\in(\R^2)^k$, we have $\P(\Pi+\sum_{i\le k}\delta_{x_i}\in\mathsf{A})=0$. Further, almost surely, $\Pi-\sum_{i\le k}\delta_{p_i}\notin\mathsf{A}$ for all pairwise distinct points $p_1,\dots,p_k$ of $\Pi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) is the multivariate Mecke equation \cite[Theorem 4.4]{LP18} for the Poisson process $\Pi_K$, whose intensity measure $\mathrm{Leb}|_K$ is $\sigma$-finite; for $k=1$, it is the Mecke equation \cite[Theorem 4.1]{LP18}. The left side of (i) is the integral of $f$ against the $k$-th factorial measure of $\Pi_K$, which for a simple process is the sum over $k$-tuples of pairwise distinct points.
+
+For (ii), let $\tilde{f}(x;\mu)\coloneqq f(x;\mu-\sum_{i\le k}\delta_{x_i})$ if $\mu\ge\sum_{i\le k}\delta_{x_i}$, and $\tilde{f}(x;\mu)\coloneqq0$ otherwise. The function $\tilde{f}$ is measurable, and $\tilde{f}(x;\mu+\sum_{i\le k}\delta_{x_i})=f(x;\mu)$. Further, for pairwise distinct points $p_1,\dots,p_k$ of $\Pi_K$, we have $\Pi_K\ge\sum_{i\le k}\delta_{p_i}$. Inserting $\tilde{f}$ into (i), we obtain (ii).
+
+For (iii), for $z\in\mathsf{V}$, let
+\[
+L(z)\coloneqq\E\sum^{\neq}_{(p_1,\dots,p_k)\in\Pi_K^k}f(p_1,\dots,p_k;\Pi_K,z)\qquad\text{and}\qquad R(z)\coloneqq\int_{K^k}\E f\Big(x;\Pi_K+\sum_{i\le k}\delta_{x_i},z\Big)\,\dd x.
+\]
+Both functions are measurable in $z$ by Fubini's theorem, and $L=R$ by (i). Similarly, the map $(x,z)\mapsto\E f(x;\Pi_K+\sum_{i\le k}\delta_{x_i},z)$ is jointly measurable; in particular, the version of the integrand in (iii) is jointly measurable in $(x,\omega)$, and by Tonelli's theorem the right side of (iii) equals $R(\zeta)$. Since $\Pi_K$ is independent of $\mathcal{G}$ and $\zeta$ is $\mathcal{G}$-measurable, for every $G\in\mathcal{G}$, Fubini's theorem applied to the product law of $\Pi_K$ and $(\zeta,\1_G)$ shows that
+\[
+\E\Big[\1_G\sum^{\neq}_{(p_1,\dots,p_k)\in\Pi_K^k}f(p_1,\dots,p_k;\Pi_K,\zeta)\Big]=\E[\1_GL(\zeta)].
+\]
+The same argument, applied for fixed $x$, shows that the version of the integrand is a version of the conditional expectation. Since $L(\zeta)=R(\zeta)$ is $\mathcal{G}$-measurable, both sides of (iii) are almost surely equal to $L(\zeta)$.
+
+For (iv), we apply (i) with $K=\R^2$ and $f(x;\mu)=\1\{x_1,\dots,x_k\in[-n,n]^2\}\1_{\mathsf{A}}(\mu)$ for $n\in\N$. With the notation $m^{(k)}\coloneqq m(m-1)\cdots(m-k+1)$, the left side equals $\E[\Pi([-n,n]^2)^{(k)}\1\{\Pi\in\mathsf{A}\}]=0$. Then (i) implies that $\P(\Pi+\sum_{i\le k}\delta_{x_i}\in\mathsf{A})=0$ for Lebesgue-almost every $(x_i)_{i\le k}\in([-n,n]^2)^k$, and letting $n\to\infty$ gives the first claim. For the second claim, we apply (ii) to the same $f$. Then the expected number of $k$-tuples of pairwise distinct points of $\Pi$ in $[-n,n]^2$ with $\Pi-\sum_{i\le k}\delta_{p_i}\in\mathsf{A}$ is $\int_{([-n,n]^2)^k}\P(\Pi\in\mathsf{A})\,\dd x=0$. Letting $n\to\infty$, we obtain the second claim.
+\end{proof}
+
+\subsection{Positive association}\label{sec:A.3}
+
+The next lemma is the Harris--FKG inequality for Poisson processes, together with a conditional form.
+
+\begin{lemma}\label{st:A.3}
+Let $K\subset\R^2$ be a Borel set.
+\begin{enumerate}[label=(\roman*)]
+\item Let $f,g:\mathsf{N}\to\R$ be measurable, and assume that $\E f(\Pi_K)^2+\E g(\Pi_K)^2<\infty$. If $f$ and $g$ are increasing on $K$, then $\E[f(\Pi_K)g(\Pi_K)]\ge\E f(\Pi_K)\,\E g(\Pi_K)$. If $f$ is increasing and $g$ is decreasing on $K$, then the reverse inequality holds.
+\item Let $f,g:\mathsf{N}\to\R$ be measurable, and assume that $\E f(\Pi)^2+\E g(\Pi)^2<\infty$. If $f$ and $g$ are increasing on $K$, then almost surely
+\[
+\E\big[f(\Pi)g(\Pi)\,\big|\,\Pi_{\R^2\setminus K}\big]\;\ge\;\E\big[f(\Pi)\,\big|\,\Pi_{\R^2\setminus K}\big]\,\E\big[g(\Pi)\,\big|\,\Pi_{\R^2\setminus K}\big],
+\]
+and the reverse inequality holds if $f$ is increasing and $g$ is decreasing on $K$. In particular, let $E$ be an event that is increasing on $K$ and belongs to $\sigma(\Pi_K)$. If $f$ is increasing on $K$, then $\E[f(\Pi)\1_E]\ge\P(E)\,\E f(\Pi)$, and if $f$ is decreasing on $K$, then $\E[f(\Pi)\1_E]\le\P(E)\,\E f(\Pi)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) is \cite[Theorem 20.4]{LP18}, applied to the Poisson process $\Pi_K$ on the state space $K$ with intensity $\mathrm{Leb}|_K$, with $B=K$ in the notation there; the assumption that $f$ and $g$ are increasing on $K$ is exactly the monotonicity assumed there. For the second statement of (i), we apply the first to $f$ and $-g$.
+
+For (ii), let $\nu\coloneqq\Pi_{\R^2\setminus K}$. Then $\nu$ is independent of $\Pi_K$, and $\Pi=\Pi_K+\nu$. For $\eta\in\mathsf{N}$, let $f_\eta(\mu)\coloneqq f(\mu+\eta)$ and $g_\eta(\mu)\coloneqq g(\mu+\eta)$. These functions are increasing on $K$. By Fubini's theorem, for $\P_\nu$-almost every $\eta$ we have $\E f_\eta(\Pi_K)^2+\E g_\eta(\Pi_K)^2<\infty$. For $h\in\{f,g,fg\}$ and such $\eta$, let $\Phi_h(\eta)\coloneqq\E h(\Pi_K+\eta)$; here $fg$ is integrable by the Cauchy--Schwarz inequality. Then (i) implies that $\Phi_{fg}(\eta)\ge\Phi_f(\eta)\Phi_g(\eta)$ for $\P_\nu$-almost every $\eta$. By independence and Fubini's theorem, $\E[h(\Pi)\mid\nu]=\Phi_h(\nu)$ almost surely for $h\in\{f,g,fg\}$. This gives the conditional inequality, and the reverse inequality follows in the same way from the second statement of (i). For the last claim, let $h$ be as in the definition of an event increasing on $K$, so that $\1_E=h(\Pi)$. We apply the conditional inequality to $f$ and $h$. Since $E\in\sigma(\Pi_K)$ is independent of $\nu$, we have $\E[\1_E\mid\nu]=\P(E)$, and taking expectations, we obtain the claim.
+\end{proof}
+
+\subsection{Variance of functions of independent strips}\label{sec:A.4}
+
+The next lemma is the Efron--Stein inequality.
+
+\begin{lemma}\label{st:A.4}
+Let $\xi_1,\dots,\xi_n$ be independent random elements of measurable spaces $\mathsf{S}_1,\dots,\mathsf{S}_n$, let $f:\prod_{i\le n}\mathsf{S}_i\to\R$ be measurable, and assume that $Z\coloneqq f(\xi_1,\dots,\xi_n)$ is square integrable. For $i\le n$, let $\xi_i'$ be a random element with the law of $\xi_i$ that is independent of $(\xi_1,\dots,\xi_n)$, and let $Z^{(i)}\coloneqq f(\xi_1,\dots,\xi_{i-1},\xi_i',\xi_{i+1},\dots,\xi_n)$. Then
+\[
+\Var Z\le\frac12\sum_{i=1}^n\E\big[(Z-Z^{(i)})^2\big]=\sum_{i=1}^n\E\big[(Z-Z^{(i)})_+^2\big].
+\]
+In particular, this holds if $s_0<\dots<s_n$ and $Z$ is a square integrable function of the restrictions $\xi_i=\Pi_{[s_{i-1},s_i)}$ of $\Pi$ to the strips over $[s_{i-1},s_i)$ for $i\le n$.
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem 3.1]{BLM13} (see also \cite{ES81}); we include the short argument. For $0\le i\le n$, let $\mathcal{F}_i\coloneqq\sigma(\xi_1,\dots,\xi_i)$, and for $1\le i\le n$, let $\Delta_i\coloneqq\E[Z\mid\mathcal{F}_i]-\E[Z\mid\mathcal{F}_{i-1}]$. Since martingale increments are orthogonal, we have $\Var Z=\sum_i\E\Delta_i^2$. For $i\le n$, let $\E^{(i)}Z\coloneqq\E[Z\mid\xi_l,\,l\ne i]$. Since $\E^{(i)}Z$ is a function of $(\xi_l)_{l\ne i}$ and $\xi_i$ is independent of $(\xi_l)_{l\ne i}$, we have
+\[
+\E[\E^{(i)}Z\mid\mathcal{F}_i]=\E[\E^{(i)}Z\mid\mathcal{F}_{i-1}]=\E[Z\mid\mathcal{F}_{i-1}],
+\]
+where the second equality is the tower property. This implies that $\Delta_i=\E[Z-\E^{(i)}Z\mid\mathcal{F}_i]$, and by Jensen's inequality, we have $\E\Delta_i^2\le\E(Z-\E^{(i)}Z)^2$. Conditionally on $(\xi_l)_{l\ne i}$, the variables $Z$ and $Z^{(i)}$ are independent and have the same law. Hence
+\[
+\E\big[(Z-\E^{(i)}Z)^2\,\big|\,\xi_l,\,l\ne i\big]=\frac12\E\big[(Z-Z^{(i)})^2\,\big|\,\xi_l,\,l\ne i\big].
+\]
+Taking expectations and summing over $i$, we obtain the inequality. Finally, since $(Z,Z^{(i)})$ and $(Z^{(i)},Z)$ have the same law, we have $\E(Z-Z^{(i)})_+^2=\E(Z^{(i)}-Z)_+^2$. Since $(Z-Z^{(i)})_+^2+(Z^{(i)}-Z)_+^2=(Z-Z^{(i)})^2$, each of these two terms equals $\E(Z-Z^{(i)})^2/2$, which gives the equality in the lemma. For the last statement, we use that the restrictions of $\Pi$ to the strips over disjoint time intervals are independent \cite[Theorem 5.2]{LP18}.
+\end{proof}
+
+\subsection{Superadditive sequences and functions}\label{sec:A.5}
+
+The next lemma is Fekete's lemma \cite{Fek23} for superadditive sequences, together with a version for functions on $(0,\infty)$.
+
+\begin{lemma}\label{st:A.5}
+\begin{enumerate}[label=(\roman*)]
+\item Let $(a_n)_{n\ge1}$ be a real sequence with $a_{m+n}\ge a_m+a_n$ for all $m,n\ge1$. Then $\lim_{n\to\infty}a_n/n=\sup_{n\ge1}a_n/n\in(-\infty,\infty]$.
+\item Let $a:(0,\infty)\to[0,\infty)$ satisfy $a(s+t)\ge a(s)+a(t)$ for all $s,t>0$. Then $\lim_{t\to\infty}a(t)/t=\sup_{s>0}a(s)/s\in[0,\infty]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+See \cite{Fek23}. We begin with (i). Fix $m\ge1$, and let $\underline{a}\coloneqq\min_{1\le r\le m}a_r$. For $n>m$, we write $n=km+r$ with $k\ge1$ and $1\le r\le m$. Superadditivity implies that $a_n\ge ka_m+a_r\ge ka_m+\underline{a}$. Since $k/n\to1/m$ and $\underline{a}/n\to0$ as $n\to\infty$, we obtain $\liminf_na_n/n\ge a_m/m$. Taking the supremum over $m$, we conclude that $\liminf_na_n/n\ge\sup_ma_m/m\ge\limsup_na_n/n$.
+
+For (ii), fix $s>0$, and for $t\ge s$ let $k\coloneqq\lfloor t/s\rfloor$. Then $a(ks)\ge ka(s)$ by induction. If $t>ks$, we also have $a(t)\ge a(ks)+a(t-ks)\ge a(ks)$, since $a\ge0$. Then $a(t)\ge ka(s)$, that is, $a(t)/t\ge(ks/t)\,a(s)/s$, and the right side tends to $a(s)/s$ as $t\to\infty$. We conclude as in (i).
+\end{proof}
+
+\subsection{Convergence in law}\label{sec:A.6}
+
+For a metric space $S$, we write $X_n\Rightarrow X$ for convergence in law of random elements of $S$, with its Borel $\sigma$-field. We call a family of random elements of $S$ tight if the family of their laws is tight. Let $E$ be a $\sigma$-compact metric space with metric $d_E$, and let $K_1\subset K_2\subset\cdots$ be compact subsets of $E$ such that every compact subset of $E$ lies in some $K_m$. We equip the space $C(E)$ of continuous functions $E\to\R$ with the metric
+\[
+\varrho(f,h)\coloneqq\sum_{m\ge1}2^{-m}\Big(1\wedge\sup_{K_m}|f-h|\Big).
+\]
+This metric induces the topology of uniform convergence on compact sets, and with this metric $C(E)$ is Polish. For a compact set $K\subset E$, for $f\in C(E)$ and for $\delta>0$, we define the modulus of continuity
+\[
+w_K(f,\delta)\coloneqq\sup\{|f(x)-f(y)|:x,y\in K,\ d_E(x,y)\le\delta\}.
+\]
+We use these definitions for $E=\mathcal{D}$ of Definition~\ref{st:3.7}, with $K_m=\{(s,x;t,y):|s|,|x|,|t|,|y|\le m,\ t-s\ge1/m\}$, for $E=\R^d$, with $K_m=[-m,m]^d$, and for $E=[0,\infty)$, with $K_m=[0,m]$.
+
+\begin{lemma}\label{st:A.6}
+Let $S$ be a Polish space with metric $d$, and let $X_n,Y_n,X$ be random elements of $S$.
+\begin{enumerate}[label=(\roman*)]
+\item We have $X_n\Rightarrow X$ if and only if $\limsup_n\P(X_n\in F)\le\P(X\in F)$ for all closed sets $F\subset S$, and if and only if $\liminf_n\P(X_n\in G)\ge\P(X\in G)$ for all open sets $G\subset S$; this is the portmanteau theorem \cite[Theorem 2.1]{Bil99}. If $X_n\Rightarrow X$, then $\E f(X)\le\liminf_n\E f(X_n)$ for every continuous function $f:S\to[0,\infty]$.
+\item A family of laws on $S$ is tight if and only if it is relatively compact, that is, every sequence of laws from the family has a weakly convergent subsequence; this is Prokhorov's theorem \cite[Theorems 5.1 and 5.2]{Bil99}. The weak topology on the set of laws on $S$ is metrizable, by the Prokhorov metric, and separable; see \cite{Bil99}.
+\item If $X_n\Rightarrow X$, then there exist random elements $X_n'$ and $X'$ of $S$, defined on a common probability space, such that $X_n'\overset{d}{=}X_n$ for every $n$ and $X'\overset{d}{=}X$, and $X_n'\to X'$ almost surely; this is Skorokhod's representation theorem \cite[Theorem 6.7]{Bil99}.
+\item Let $S'$ be a metric space, and let $h:S\to S'$ be measurable and continuous at $\P_X$-almost every point. If $X_n\Rightarrow X$, then $h(X_n)\Rightarrow h(X)$.
+\item If $X_n\Rightarrow X$ and $d(X_n,Y_n)\to0$ in probability, then $Y_n\Rightarrow X$. The same holds jointly: if $Z_n$ and $Z$ are random elements of a metric space $S''$ and $(X_n,Z_n)\Rightarrow(X,Z)$ in $S\times S''$, then $(Y_n,Z_n)\Rightarrow(X,Z)$.
+\item Let $S=\R^d$, and let $0<p<q$. If $X_n\Rightarrow X$ and $\sup_n\E|X_n|^q<\infty$, then $\E\varphi(X_n)\to\E\varphi(X)$ for every continuous function $\varphi:\R^d\to\R$ with $|\varphi(x)|\le C(1+|x|^p)$ for all $x$.
+\item Let $E$ be as above. Random elements $X_n$ of $C(E)$ are tight if and only if, for every $m\ge1$, the family $(\sup_{K_m}|X_n|)_n$ is tight and $\lim_{\delta\downarrow0}\limsup_n\P(w_{K_m}(X_n,\delta)>\epsilon)=0$ for every $\epsilon>0$. For $E=[0,1]$, see \cite[Theorem 7.3]{Bil99}.
+\item Let $E$ be as above. A set $\mathcal{K}\subset C(E)$ is relatively compact if and only if, for every $m\ge1$, we have $\sup_{f\in\mathcal{K}}\sup_{K_m}|f|<\infty$ and $\lim_{\delta\downarrow0}\sup_{f\in\mathcal{K}}w_{K_m}(f,\delta)=0$; this is the Arzel\`a--Ascoli theorem, and for $E=[0,1]$ we refer to \cite[Theorem 7.2]{Bil99}. In particular, a compact subset of $C(E)$ is equicontinuous and uniformly bounded on each compact subset of $E$.
+\item A family of laws on a countable product $\prod_kS_k$ of Polish spaces, with the product topology, is tight if and only if, for every $k$, the family of its marginal laws on $S_k$ is tight. If every subsequence of $(X_n)$ has a further subsequence that converges in law to $X$, then $X_n\Rightarrow X$. The same holds for a family $(X_N)_{N\ge1}$ indexed by real numbers, as $N\to\infty$, if this holds along every sequence $N_k\to\infty$. Further, assume that the Borel $\sigma$-field of $S$ is generated by a family $(\ell_i)_{i\in I}$ of continuous maps $S\to\R$, that $(X_n)$ is tight, and that $(\ell_{i_1}(X_n),\dots,\ell_{i_k}(X_n))\Rightarrow(\ell_{i_1}(X),\dots,\ell_{i_k}(X))$ for all $k\ge1$ and $i_1,\dots,i_k\in I$. Then $X_n\Rightarrow X$. The assumption on the Borel $\sigma$-field holds, for instance, for $S=C(E)$ and the evaluations at the points of $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (ii) and (iii) are the cited theorems. We begin with the second claim of (i). For $L>0$, the function $\min(f,L)$ is bounded and continuous. By the definition of convergence in law and by monotone convergence, we have
+\[
+\E f(X)=\lim_{L\to\infty}\E\min(f(X),L)=\lim_{L\to\infty}\lim_{n\to\infty}\E\min(f(X_n),L)\le\liminf_{n\to\infty}\E f(X_n).
+\]
+
+For (iv), we realize $X_n'\to X'$ almost surely as in (iii). Since $h$ is continuous at $\P_X$-almost every point, $h(X_n')\to h(X')$ almost surely. Almost sure convergence implies convergence in law, by dominated convergence, and $h(X_n')\overset{d}{=}h(X_n)$ and $h(X')\overset{d}{=}h(X)$.
+
+For (v), let $F\subset S$ be closed, let $\epsilon>0$, and let $F^\epsilon\coloneqq\{x\in S:d(x,F)\le\epsilon\}$, which is closed. Then $\P(Y_n\in F)\le\P(X_n\in F^\epsilon)+\P(d(X_n,Y_n)>\epsilon)$. Then (i) implies that $\limsup_n\P(Y_n\in F)\le\P(X\in F^\epsilon)$, and $\P(X\in F^\epsilon)\downarrow\P(X\in F)$ as $\epsilon\downarrow0$, since $F$ is closed. By (i), $Y_n\Rightarrow X$. The joint statement follows from the same argument in $S\times S''$ with the metric $\max(d,d'')$, where $d''$ is the metric of $S''$; here we use that the portmanteau theorem \cite[Theorem 2.1]{Bil99} holds in every metric space.
+
+For (vi), by (iii) we have $\varphi(X_n')\to\varphi(X')$ almost surely. Since $|\varphi(x)|^{q/p}\le C(1+|x|^q)$ for a constant $C$ depending on $\varphi,p,q$, we have $\sup_n\E|\varphi(X_n')|^{q/p}<\infty$. In particular, $(\varphi(X_n'))_n$ is uniformly integrable. Vitali's convergence theorem implies the claim.
+
+For (vii), we first prove necessity. If the family is tight, then for every $\eta>0$ there exists a compact set $\mathcal{K}\subset C(E)$ with $\P(X_n\notin\mathcal{K})\le\eta$ for all $n$. The Arzel\`a--Ascoli theorem (viii) implies that $\sup_{f\in\mathcal{K}}\sup_{K_m}|f|<\infty$ and $\sup_{f\in\mathcal{K}}w_{K_m}(f,\delta)\to0$ as $\delta\downarrow0$, and the two conditions follow. Next, we prove sufficiency. For each fixed $n$, we have $w_{K_m}(X_n,\delta)\to0$ almost surely as $\delta\downarrow0$, by uniform continuity on $K_m$. Then, for every $\epsilon,\eta>0$, there exist $\delta_0>0$ and $n_0$ such that $\P(w_{K_m}(X_n,\delta_0)>\epsilon)\le\eta$ for $n\ge n_0$, and by decreasing $\delta_0$ we may achieve this also for the finitely many $n<n_0$. In other words, the $\limsup_n$ in the condition may be replaced by $\sup_n$. Given $\eta>0$, we choose $M_m<\infty$ and $\delta_{m,k}>0$ such that
+\[
+\sup_n\P\Big(\sup_{K_m}|X_n|>M_m\Big)\le\eta2^{-m-1}\qquad\text{and}\qquad\sup_n\P\big(w_{K_m}(X_n,\delta_{m,k})>1/k\big)\le\eta2^{-m-k-1}
+\]
+for all $m,k\ge1$. The set
+\[
+\mathcal{K}\coloneqq\Big\{f\in C(E):\sup_{K_m}|f|\le M_m\text{ and }w_{K_m}(f,\delta_{m,k})\le1/k\text{ for all }m,k\ge1\Big\}
+\]
+is closed, and by the Arzel\`a--Ascoli theorem on each $K_m$ and a diagonal argument it is compact in $C(E)$, since every compact subset of $E$ lies in some $K_m$. Finally, $\P(X_n\notin\mathcal{K})\le\sum_m\eta2^{-m-1}+\sum_{m,k}\eta2^{-m-k-1}\le\eta$ for all $n$.
+
+For (viii), since the restriction maps $C(E)\to C(K_m)$ are continuous, the restrictions of a relatively compact set $\mathcal{K}$ to $K_m$ are relatively compact in $C(K_m)$. The Arzel\`a--Ascoli theorem on the compact metric space $K_m$ gives the two conditions; here we use that, on a compact space, an equicontinuous family is uniformly equicontinuous, which is the condition on $w_{K_m}$. Conversely, under the two conditions, by the Arzel\`a--Ascoli theorem on each $K_m$ and a diagonal argument, every sequence in $\mathcal{K}$ has a subsequence that converges uniformly on every $K_m$. The limit is continuous on $E$, since a convergent sequence in $E$ together with its limit is compact and hence lies in some $K_m$, and the convergence is uniform on every compact subset of $E$.
+
+For (ix), assume first that the marginal families are tight. Given $\eta>0$, we choose compact sets $\mathsf{C}_k\subset S_k$ whose complements have probability at most $\eta2^{-k}$ under every law of the $k$-th marginal family. The set $\prod_k\mathsf{C}_k$ is compact by Tychonoff's theorem, and its complement has probability at most $\sum_k\eta2^{-k}=\eta$ under every law of the family. Conversely, the coordinate projections are continuous and map compact sets to compact sets. Next, assume that $X_n\not\Rightarrow X$. Then there exist a bounded continuous function $G:S\to\R$, a number $\epsilon>0$ and a subsequence $(n_j)$ with $|\E G(X_{n_j})-\E G(X)|\ge\epsilon$ for all $j$, and no further subsequence of $(X_{n_j})$ converges in law to $X$. For a family indexed by real numbers, $X_N\not\Rightarrow X$ gives in the same way a function $G$, a number $\epsilon>0$ and a sequence $N_k\to\infty$ with $|\E G(X_{N_k})-\E G(X)|\ge\epsilon$ for all $k$, no subsequence of which converges in law to $X$. Finally, assume the last hypotheses of (ix). By (ii), every subsequence of $(X_n)$ has a further subsequence that converges in law to some random element $Y$ of $S$. By (iv) and the hypothesis, $(\ell_{i_1}(Y),\dots,\ell_{i_k}(Y))$ has the law of $(\ell_{i_1}(X),\dots,\ell_{i_k}(X))$ for all $k$ and $i_1,\dots,i_k$. The events $\{\ell_{i_1}\in A_1,\dots,\ell_{i_k}\in A_k\}$, with $A_1,\dots,A_k\subset\R$ Borel, form a $\pi$-system that generates the Borel $\sigma$-field of $S$. By Dynkin's $\pi$--$\lambda$ theorem, $Y\overset{d}{=}X$, and the previous assertion applies. For $S=C(E)$, the evaluations generate the Borel $\sigma$-field. Indeed, for a countable dense subset $Q_m\subset K_m$, we have $\sup_{K_m}|f-h|=\sup_{Q_m}|f-h|$. It follows that every open $\varrho$-ball is measurable with respect to the $\sigma$-field generated by the evaluations, and every open set is a countable union of such balls, since $C(E)$ is separable. Conversely, the evaluations are continuous.
+\end{proof}
+
+\subsection{Consistent families of laws}\label{sec:A.7}
+
+\begin{lemma}\label{st:A.7}
+\begin{enumerate}[label=(\roman*)]
+\item Let $I$ be an index set, and let $(S_i)_{i\in I}$ be Polish spaces. For every finite set $J\subset I$, let $\mu_J$ be a probability measure on $\prod_{i\in J}S_i$, and assume that $\mu_J\circ\pi_{J,J'}^{-1}=\mu_{J'}$ for all finite sets $J'\subset J\subset I$, where $\pi_{J,J'}$ denotes the coordinate projection. Then there exists a unique probability measure $\mu$ on $\prod_{i\in I}S_i$, with the product $\sigma$-field, whose finite-dimensional marginals are the measures $\mu_J$; this is Kolmogorov's extension theorem, see \cite[Chapter 8]{Kal21}.
+\item Let $X$ be a random element of a measurable space, and let $Y$ be a random element of a Polish space $T$, or of a standard Borel space $T$, that is, a Borel subset of a Polish space $\bar{T}$ with its Borel $\sigma$-field. Then there exists a probability kernel $\kappa$ with $\P(Y\in\cdot\mid X)=\kappa(X,\cdot)$ almost surely \cite[Chapter 8]{Kal21}. We call $\kappa$ a regular conditional law of $Y$ given $X$. Conversely, for a law $\P_X$ and a probability kernel $\kappa$, there exists a pair $(X,Y)$ with joint law $\P_X(\dd x)\kappa(x,\dd y)$. Let $(X,Y_1)$ and $(X,Y_2)$ be pairs with the same law of $X$, where $Y_1$ and $Y_2$ take values in Polish spaces, and let $\kappa_l$ be a regular conditional law of $Y_l$ given $X$ for $l\in\{1,2\}$. Then the law $\P_X(\dd x)\kappa_1(x,\dd y_1)\kappa_2(x,\dd y_2)$ has the laws of $(X,Y_1)$ and $(X,Y_2)$ as marginals.
+\item An arbitrary product of compact topological spaces is compact, by Tychonoff's theorem, and every net in a compact space has a convergent subnet. Let $(\nu_n)_{n\ge1}$ be a sequence in a product $\prod_{i\in I}\mathcal{K}_i$ of compact spaces. We call the limits of subnets of $(\nu_n)$ the cluster points of $(\nu_n)$. If a closed subset $\mathsf{C}$ of the product contains all $\nu_n$, then every cluster point of $(\nu_n)$ lies in $\mathsf{C}$. If, for some $i_0\in I$, the coordinates $\nu_n^{i_0}$ converge to $\nu^{i_0}$, then every cluster point of $(\nu_n)$ has $i_0$-coordinate $\nu^{i_0}$. Together with Lemma~\ref{st:A.6}(ii), this applies when each $\mathcal{K}_i$ is the closure of a tight family of laws.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Parts (i) and (ii) are standard; see \cite[Chapter 8]{Kal21} for the extension theorem and for conditional distributions, and \cite[Chapter 3]{Kal21} for kernels and disintegration. For a standard Borel space $T$ in (ii), we take the kernel into $\bar{T}$; it charges $T$ for $\P_X$-almost every $x$, and we modify it on a $\P_X$-null measurable set. A pair $(X,Y)$ with joint law $\P_X(\dd x)\kappa(x,\dd y)$ is given by the coordinate maps on the product of the two spaces, equipped with this law. For the last statement of (ii), integrating out $y_2$ in $\P_X(\dd x)\kappa_1(x,\dd y_1)\kappa_2(x,\dd y_2)$ gives $\P_X(\dd x)\kappa_1(x,\dd y_1)$, which is the law of $(X,Y_1)$, and integrating out $y_1$ gives $\P_X(\dd x)\kappa_2(x,\dd y_2)$, which is the law of $(X,Y_2)$.
+
+For (iii), Tychonoff's theorem and the characterization of compactness by convergent subnets are standard facts of general topology. If $\nu_{n_\alpha}\to\nu$ along a subnet, then $\nu\in\mathsf{C}$, since $\mathsf{C}$ is closed. Further, $\nu^{i_0}=\lim_\alpha\nu_{n_\alpha}^{i_0}=\lim_n\nu_n^{i_0}$, since the coordinate projections are continuous and a subnet of a convergent sequence converges to the same limit.
+\end{proof}
+
+\subsection{Non-colliding Brownian motions}\label{sec:A.8}
+
+For $\sigma>0$, let $\phi_\sigma(z)\coloneqq(2\pi\sigma^2)^{-1/2}e^{-z^2/(2\sigma^2)}$ for $z\in\R$ denote the centered Gaussian density with variance $\sigma^2$. For $\sigma>0$ and $x\in\R$, we call the process $(x+\sigma\mathbb{B}(s))_{s\ge0}$, where $(\mathbb{B}(s))_{s\ge0}$ is a standard Brownian motion, a Brownian motion with variance parameter $\sigma^2$ started at $x$. Part (i) of the next lemma is the Karlin--McGregor formula \cite{KM59}; we include its proof for completeness.
+
+\begin{lemma}\label{st:A.8}
+Let $\sigma>0$ and $x_1<x_2<x_3$, and let $B_1,B_2,B_3$ be independent Brownian motions with variance parameter $\sigma^2$, started at $x_1,x_2,x_3$, respectively. Let $\mathsf{W}\coloneqq\{y\in\R^3:y_1<y_2<y_3\}$.
+\begin{enumerate}[label=(\roman*)]
+\item For every Borel set $A\subset\mathsf{W}$, we have
+\[
+\P\big(B_1(s)<B_2(s)<B_3(s)\text{ for all }s\in[0,1]\text{ and }(B_i(1))_{i\le3}\in A\big)=\int_A\det\big[\phi_\sigma(y_j-x_i)\big]_{i,j=1}^3\,\dd y.
+\]
+\item We have $12e^{-1/2}/\pi<3$ and
+\[
+\P\big(B_1(s)<B_2(s)<B_3(s)\text{ for all }s\in[0,1]\big)\le\frac{12e^{-1/2}}{\pi}\,\sigma^{-3}(x_2-x_1)(x_3-x_2)(x_3-x_1).
+\]
+In particular, if $x_2-x_1\le\epsilon$ and $x_3-x_2\le\epsilon$, then this probability is at most $6\epsilon^3/\sigma^3$.
+\item Let $(X_1,X_2)$ be a two-dimensional Brownian motion started at $0$ with $\Var X_i(s)=2\sigma^2s$ for $i\in\{1,2\}$ and $\Cov(X_1(s),X_2(s))=-\sigma^2s$, so that the correlation is $-1/2$. Then, for every $\epsilon>0$,
+\[
+\P\big(X_1(s)>-\epsilon\text{ and }X_2(s)>-\epsilon\text{ for all }s\in[0,1]\big)\le6\epsilon^3/\sigma^3.
+\]
+\item The bounds of (ii) and (iii) also hold for the events $\{B_1(s)\le B_2(s)\le B_3(s)\text{ for all }s\in[0,1]\}$ and $\{X_1(s)\ge-\epsilon\text{ and }X_2(s)\ge-\epsilon\text{ for all }s\in[0,1]\}$, which are defined by weak inequalities.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (i). Let $B\coloneqq(B_1,B_2,B_3)$. For $z\in\R^3$, we write $\P_z$ and $\E_z$ for the probability and the expectation under which $B$ has independent coordinates that are Brownian motions with variance parameter $\sigma^2$ started at $z_1,z_2,z_3$. Let $\tau\coloneqq\inf\{s\ge0:B_i(s)=B_j(s)\text{ for some }i\ne j\}$. Then $\tau$ is a stopping time, as the hitting time of a closed set by a continuous process. For a permutation $\pi$ of $\{1,2,3\}$, let $A^\pi\coloneqq\{z\in\R^3:(z_{\pi^{-1}(l)})_{l\le3}\in A\}$; that is, $z\in A^\pi$ if and only if the vector $y$ with $y_{\pi(i)}=z_i$ for all $i$ lies in $A$. By independence and the substitution $z_i=y_{\pi(i)}$, we have $\P_x(B(1)\in A^\pi)=\int_A\prod_i\phi_\sigma(y_{\pi(i)}-x_i)\,\dd y$. Expanding the determinant over permutations, we obtain
+\[
+\sum_\pi\operatorname{sgn}(\pi)\,\P_x(B(1)\in A^\pi)=\int_A\det[\phi_\sigma(y_j-x_i)]_{i,j=1}^3\,\dd y.
+\]
+On the event $\{\tau>1\}$, the order of the coordinates is preserved up to time $1$, and in particular $B(1)\in\mathsf{W}$. Since $A\subset\mathsf{W}$, we have $A^\pi\cap\mathsf{W}=\emptyset$ for $\pi\ne\mathrm{id}$. Then the contribution of $\{\tau>1\}$ to the left side of the last display is $\P_x(\tau>1,B(1)\in A)$, which is the left side of (i). It remains to show that
+\[
+\sum_\pi\operatorname{sgn}(\pi)\,\P_x(\tau\le1,B(1)\in A^\pi)=0.
+\]
+For $s\ge0$ and $z\in\R^3$, let $G_\pi(s,z)\coloneqq\P_z(B(s)\in A^\pi)$; this function is jointly measurable in $(s,z)\in[0,\infty)\times\R^3$. By the strong Markov property of Brownian motion (see \cite{MP10}), we have $\P_x(\tau\le1,B(1)\in A^\pi)=\E_x[\1\{\tau\le1\}G_\pi(1-\tau,B(\tau))]$. On $\{\tau\le1\}$, by continuity and since the coordinates are ordered before $\tau$, we have $B_\kappa(\tau)=B_{\kappa+1}(\tau)$ for some $\kappa\in\{1,2\}$. Let $z\in\R^3$ with $z_\kappa=z_{\kappa+1}$, and let $T$ be the transposition of the coordinates $\kappa$ and $\kappa+1$. The law of $B$ under $\P_z$ is invariant under $T$, and $Tz'\in A^\pi$ if and only if $z'\in A^{\pi\circ T}$, for every $z'\in\R^3$. This implies that $G_\pi(s,z)=G_{\pi\circ T}(s,z)$ for all $s\ge0$. Since $\pi\mapsto\pi\circ T$ is a bijection of the permutations that reverses signs, we find $\sum_\pi\operatorname{sgn}(\pi)G_\pi(s,z)=-\sum_\pi\operatorname{sgn}(\pi)G_\pi(s,z)$, that is, $\sum_\pi\operatorname{sgn}(\pi)G_\pi(s,z)=0$. Applying this with $z=B(\tau)$ on $\{\tau\le1\}$ proves the last display, and (i) follows.
+
+For (ii), let $f_y(w)\coloneqq\phi_\sigma(y-w)$ for $y,w\in\R$, let $a_1\coloneqq x_2-x_1$ and $a_2\coloneqq x_3-x_2$, and let $R_i(y)\coloneqq f_y(x_i)$ for $i\le3$. Then $R_1,R_2,R_3$ are the rows of the matrix in (i), viewed as functions of the column variable, and we write $\det(R_1,R_2,R_3)$ for the function $(y_1,y_2,y_3)\mapsto\det[R_i(y_j)]_{i,j=1}^3$. By multilinearity of the determinant, we have
+\[
+\det(R_1,R_2,R_3)=\det(R_1,R_2-R_1,R_3-R_1)=a_1(a_1+a_2)\det(R_1,D_1,E_1),
+\]
+where $D_1\coloneqq(R_2-R_1)/a_1$ and $E_1\coloneqq(R_3-R_1)/(a_1+a_2)$. Further, we have $\det(R_1,D_1,E_1)=a_2\det(R_1,D_1,D_2)$, where $D_2\coloneqq(E_1-D_1)/a_2$. Here $D_1(y)=\int_0^1f_y'(x_1+\theta a_1)\,\dd\theta$, where $f_y'$ denotes the derivative of $f_y$, and
+\[
+E_1(y)-D_1(y)=\int_0^1\big(f_y'(x_1+\theta(a_1+a_2))-f_y'(x_1+\theta a_1)\big)\,\dd\theta=\int_0^1\int_{x_1+\theta a_1}^{x_1+\theta(a_1+a_2)}f_y''(w)\,\dd w\,\dd\theta.
+\]
+Since $\int_\R|f_y^{(l)}(w)|\,\dd y=\|\phi_\sigma^{(l)}\|_1$ for every $w\in\R$ and $l\ge0$, and the inner integral in the last display runs over an interval of length $\theta a_2$, by Tonelli's theorem we have
+\[
+\|R_1\|_1=1\qquad\text{and}\qquad\|D_1\|_1\le\|\phi_\sigma'\|_1\qquad\text{and}\qquad\|D_2\|_1\le\frac12\|\phi_\sigma''\|_1.
+\]
+Expanding $\det(R_1,D_1,D_2)$ over the six permutations and integrating the absolute values over $\R^3$, we obtain
+\[
+\int_{\mathsf{W}}\big|\det[\phi_\sigma(y_j-x_i)]\big|\,\dd y\le a_1a_2(a_1+a_2)\cdot6\|R_1\|_1\|D_1\|_1\|D_2\|_1\le3a_1a_2(a_1+a_2)\|\phi_\sigma'\|_1\|\phi_\sigma''\|_1.
+\]
+Now $\|\phi_\sigma'\|_1=2\phi_\sigma(0)=\sqrt{2/\pi}\,\sigma^{-1}$. The function $\phi_\sigma''$ changes sign exactly at $\pm\sigma$. Hence
+\[
+\|\phi_\sigma''\|_1=4|\phi_\sigma'(\sigma)|=4e^{-1/2}(2\pi)^{-1/2}\sigma^{-2}.
+\]
+The product of the constants is $3\sqrt{2/\pi}\cdot4e^{-1/2}(2\pi)^{-1/2}=12e^{-1/2}/\pi$, and we have $12e^{-1/2}/\pi<3$ since $e^{1/2}\pi>4$. We apply (i) with $A=\mathsf{W}$ and bound the integral by the integral of the absolute value; since $a_1+a_2=x_3-x_1$, this gives the bound in (ii). If both gaps are at most $\epsilon$, then $a_1a_2(a_1+a_2)\le2\epsilon^3$, and $24e^{-1/2}/\pi<6$.
+
+For (iii), let $B_1,B_2,B_3$ be as above with $(x_1,x_2,x_3)=(-\epsilon,0,\epsilon)$. The process $(B_2-B_1-\epsilon,B_3-B_2-\epsilon)$ is a continuous centered Gaussian process started at $0$ with independent increments and with the covariance of $(X_1,X_2)$. In particular, it has the law of $(X_1,X_2)$ on $C([0,1])^2$. The event in (iii) becomes $\{B_1(s)<B_2(s)<B_3(s)\text{ for all }s\in[0,1]\}$, and (ii) applies with $a_1a_2(a_1+a_2)=2\epsilon^3$. This gives the bound $24e^{-1/2}\epsilon^3/(\pi\sigma^3)\le6\epsilon^3/\sigma^3$.
+
+For (iv), let $\delta>0$. The event $\{B_1(s)\le B_2(s)\le B_3(s)\text{ for all }s\in[0,1]\}$ is contained in the event that $B_1(s)-\delta<B_2(s)<B_3(s)+\delta$ for all $s\in[0,1]$. By (ii), applied to the Brownian motions $B_1-\delta,B_2,B_3+\delta$, which are started at $x_1-\delta<x_2<x_3+\delta$, the latter event has probability at most $12e^{-1/2}\pi^{-1}\sigma^{-3}(a_1+\delta)(a_2+\delta)(a_1+a_2+2\delta)$. Letting $\delta\downarrow0$, we obtain the bounds of (ii) for the event defined by weak inequalities. Similarly, for $\epsilon'>\epsilon$, the event $\{X_1(s)\ge-\epsilon\text{ and }X_2(s)\ge-\epsilon\text{ for all }s\in[0,1]\}$ is contained in the event $\{X_1(s)>-\epsilon'\text{ and }X_2(s)>-\epsilon'\text{ for all }s\in[0,1]\}$, which by the proof of (iii) has probability at most $24e^{-1/2}\epsilon'^3/(\pi\sigma^3)$. Letting $\epsilon'\downarrow\epsilon$ gives the bound of (iii) for the event defined by weak inequalities.
+\end{proof}
+
+\subsection{Gaussian shifts}\label{sec:A.9}
+
+Recall from Section~\ref{sec:1} that we call a process $(\mathbb{B}(x))_{x\in\R}$ a standard two-sided Brownian motion if $(\mathbb{B}(x))_{x\ge0}$ and $(\mathbb{B}(-x))_{x\ge0}$ are independent standard Brownian motions. In particular, $\mathbb{B}(0)=0$. For $\sigma>0$, we call $B=\sigma\mathbb{B}$ a two-sided Brownian motion with variance parameter $\sigma^2$. Let $h\in L^2(\R)$. For a step function $\sum_lc_l\1_{[a_l,b_l)}$ with finitely many disjoint bounded intervals $[a_l,b_l)$, the random variable $\sum_lc_l(B(b_l)-B(a_l))$ is centered Gaussian with variance $\sigma^2\|\sum_lc_l\1_{[a_l,b_l)}\|_2^2$. Since step functions are dense in $L^2(\R)$, these random variables converge in $L^2$ along every sequence of step functions that converges to $h$ in $L^2(\R)$, and the limit does not depend on the sequence. We define the Wiener integral $\int h\,\dd B$ to be this limit. It is a centered Gaussian random variable with variance $\sigma^2\|h\|_2^2$. We equip $C(\R)$ with the topology of uniform convergence on compact sets. The next lemma is a quantitative form of the Cameron--Martin theorem.
+
+\begin{lemma}\label{st:A.9}
+Let $B$ be a two-sided Brownian motion with variance parameter $\sigma^2$, let $h\in L^2(\R)$, and let $f(x)\coloneqq\int_0^xh(y)\,\dd y$ for $x\in\R$. Let
+\[
+Z_f\coloneqq\exp\Big(\sigma^{-2}\int h\,\dd B-(2\sigma^2)^{-1}\|h\|_2^2\Big).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item For every bounded measurable function $G:C(\R)\to\R$, we have $\E G(B+f)=\E[G(B)Z_f]$.
+\item For $q\ge1$, we have $\|Z_f\|_q=\exp\big((q-1)\|h\|_2^2/(2\sigma^2)\big)$. In particular, for every Borel set $\mathsf{E}\subset C(\R)$,
+\[
+\P(B+f\in\mathsf{E})\le\exp\big((q-1)\|h\|_2^2/(2\sigma^2)\big)\,\P(B\in\mathsf{E})^{1-1/q}.
+\]
+The same holds for finitely many independent two-sided Brownian motions $B^{(l)}$ with variance parameter $\sigma^2$ and shifts $f^{(l)}(x)=\int_0^xh^{(l)}(y)\,\dd y$, with $\|h\|_2^2$ replaced by $\sum_l\|h^{(l)}\|_2^2$. If $f$ is affine with slope $m$ on $[-R,R]$ and constant outside $[-R,R]$, then $\|h\|_2^2=2Rm^2$.
+\item If $V\in L^2(\Omega,\sigma(B),\P)$ and $\E[V\exp(\int h\,\dd B)]=0$ for all step functions $h$ with compact support, then $V=0$ almost surely.
+\item Let $\Psi$ be a measurable map from $C(\R)$ into a measurable space. Then the law of $\Psi(B+f)$ has a density $\varrho$ with respect to the law of $\Psi(B)$, given by $\varrho(\Psi(B))=\E[Z_f\mid\Psi(B)]$, and $\E[\varrho(\Psi(B))^q]^{1/q}\le\|Z_f\|_q$ for $q\ge1$. The same holds for finitely many independent copies, with the product of the densities $Z_{f^{(l)}}$ in place of $Z_f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The equivalence of the laws of $B+f$ and $B$ is \cite[Theorem 1.38]{MP10}; we derive the explicit density.
+
+We begin with (i). First, let $h=\sum_lc_l\1_{I_l}$ be a step function with finitely many disjoint bounded intervals $I_l$, and let $G$ depend only on $(B(y_1),\dots,B(y_r))$ for some $y_1,\dots,y_r\in\R$. We choose a partition of a bounded interval that contains $0$, all $y_i$ and all $I_l$ into intervals $J_1,\dots,J_M$ such that $0$ and all $y_i$ are endpoints of these intervals and $h$ is constant on each $J_m$, say $h=h_m$ on $J_m$. The increments $\xi_m$ of $B$ over the intervals $J_m$ are independent with law $N(0,\sigma^2|J_m|)$, each $B(y_i)$ is a signed sum of them, and $B+f$ has increments $\xi_m+h_m|J_m|$. The density of $N(h_m|J_m|,\sigma^2|J_m|)$ with respect to $N(0,\sigma^2|J_m|)$ at $\xi$ is $\exp(\sigma^{-2}h_m\xi-h_m^2|J_m|/(2\sigma^2))$. Since $\int h\,\dd B=\sum_mh_m\xi_m$ and $\|h\|_2^2=\sum_mh_m^2|J_m|$, the product of these densities over $m$, evaluated at the increments of $B$, is $Z_f$. This proves (i) for such $h$ and $G$. Since the Borel $\sigma$-field of $C(\R)$ is generated by the evaluations, the $\pi$--$\lambda$ theorem implies (i) for such $h$ and all bounded measurable $G$. For general $h$, we take step functions $h_n\to h$ in $L^2(\R)$, and we write $f_n(x)\coloneqq\int_0^xh_n(y)\,\dd y$. Then $\int h_n\,\dd B\to\int h\,\dd B$ in $L^2$, which implies that $Z_{f_n}\to Z_f$ in probability. Further, $\E Z_{f_n}^2=\exp(\|h_n\|_2^2/\sigma^2)$ is bounded, so the family $(Z_{f_n})_n$ is uniformly integrable and $Z_{f_n}\to Z_f$ in $L^1$. Also, $\sup_{|x|\le r}|f_n(x)-f(x)|\le\sqrt r\|h_n-h\|_2\to0$ for every $r>0$, and we conclude that $B+f_n\to B+f$ in $C(\R)$. For bounded continuous $G$, we obtain
+\[
+\E G(B+f)=\lim_{n\to\infty}\E G(B+f_n)=\lim_{n\to\infty}\E[G(B)Z_{f_n}]=\E[G(B)Z_f].
+\]
+Two finite Borel measures on a metric space that agree on bounded continuous functions are equal, and this gives (i).
+
+For (ii), since $\int h\,\dd B$ is centered Gaussian with variance $\sigma^2\|h\|_2^2$, a direct computation gives
+\[
+\E Z_f^q=\exp\big(q^2\|h\|_2^2/(2\sigma^2)-q\|h\|_2^2/(2\sigma^2)\big),
+\]
+which gives the formula for $\|Z_f\|_q$. By (i) and H\"older's inequality with exponents $q$ and $q/(q-1)$, we have
+\[
+\P(B+f\in\mathsf{E})=\E[Z_f\1\{B\in\mathsf{E}\}]\le\|Z_f\|_q\,\P(B\in\mathsf{E})^{1-1/q}.
+\]
+For independent copies, the density is the product of the $Z_{f^{(l)}}$, and its $L^q$ norm is the product of their $L^q$ norms. If $f$ is affine with slope $m$ on $[-R,R]$ and constant outside $[-R,R]$, then $h=m\1_{[-R,R]}$ almost everywhere, and $\|h\|_2^2=2Rm^2$.
+
+For (iii), let $y_1<\dots<y_r$ be points one of which is $0$, and let $\xi=(\xi_1,\dots,\xi_{r-1})$ be the increments of $B$ between consecutive points. By the Doob--Dynkin lemma, $V_r\coloneqq\E[V\mid\xi]=\psi(\xi)$ for a measurable function $\psi$. The hypothesis with $h=\sum_l\lambda_l\1_{[y_l,y_{l+1})}$ implies that $\E[\psi(\xi)e^{\langle\lambda,\xi\rangle}]=0$ for all $\lambda\in\R^{r-1}$. Since $\xi$ is Gaussian and $\psi(\xi)\in L^2$, the function $\lambda\mapsto\E[\psi(\xi)e^{\langle\lambda,\xi\rangle}]$ extends to an entire function on $\mathbb{C}^{r-1}$, by dominated convergence and since $\E e^{c|\xi|}<\infty$ for all $c>0$. This function vanishes on $\R^{r-1}$, hence identically. At $\lambda=i\theta$ with $\theta\in\R^{r-1}$, this says that the Fourier transform of the finite signed measure $\psi(u)\P_\xi(\dd u)$ vanishes. It follows that $\psi(\xi)=0$ almost surely. Now we take an increasing sequence of finite point sets that contain $0$ and whose union is dense in $\R$. The $\sigma$-fields generated by the corresponding increments increase to $\sigma(B)$, since $B$ is continuous, and the martingale convergence theorem implies that $V=\lim_{r\to\infty}V_r=0$ almost surely.
+
+For (iv), by (i), we have, for every measurable set $A$ in the target space of $\Psi$,
+\[
+\P(\Psi(B+f)\in A)=\E[Z_f\1\{\Psi(B)\in A\}]=\E\big[\E[Z_f\mid\Psi(B)]\1\{\Psi(B)\in A\}\big].
+\]
+By the Doob--Dynkin lemma, $\E[Z_f\mid\Psi(B)]=\varrho(\Psi(B))$ for a measurable function $\varrho\ge0$, and the bound on the $L^q$ norm follows from the conditional Jensen inequality. For independent copies, we apply (i) to each coordinate and use Fubini's theorem.
+\end{proof}

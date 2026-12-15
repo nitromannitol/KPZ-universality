@@ -1,0 +1,253 @@
+\section{Basic properties of the variational problem}\label{sec:4}
+
+In this section we prove Lemma~\ref{st:4.5}, which collects the basic properties of the point-to-point problem $F_{s,t}(x,y)$. It states, in particular, that almost surely $F_{s,t}(x,y)$ is finite and is attained by a path through finitely many points of $\Pi$, and that geodesics between deterministic points are almost surely unique. Further, the map $(x,y)\mapsto F_{s,t}(x,y)$ is supermodular, geodesics are ordered according to their endpoints, and the first and second moments of the number of points visited by the geodesic from $(0,0)$ to $(t,0)$ are at most $Ct$ and $Ct^2$ for $t\ge1$. Finally, for deterministic $s<t$, the law of the random field $(x,y)\mapsto F_{s,t}(x,y)$ does not change when the two arguments are exchanged, and the law of the random field $(x,y)\mapsto F_{s,t}(x,y)+(y-x)^2/(2(t-s))$ is invariant under separate translations of $x$ and $y$. These two properties follow from the invariance of the law of $\Pi$ under time reversal and under shears. We also prove Lemma~\ref{st:4.4}, which bounds the expected number of sets of $j$ points of $\Pi$ that can be visited, in increasing order of time, by a polygonal path from a given point whose kinetic energy up to its last visit is at most $j$. The proofs use Definition~\ref{st:3.1}, the Mecke equation (Lemma~\ref{st:A.2}) and the Efron--Stein inequality (Lemma~\ref{st:A.4}), and the results of this section are used throughout the paper. In Section~\ref{sec:4.1}, we fix conventions and prove two auxiliary lemmas, on polygonal paths and on measurability. In Section~\ref{sec:4.2}, we prove Lemmas~\ref{st:4.4} and~\ref{st:4.5}.
+
+\subsection{Conventions}\label{sec:4.1}
+We use the objects of Definition~\ref{st:3.1}. Recall that $P_t=F_{0,t}(0,0)$ and that $h_t=\sd(P_t)$ denotes the standard deviation of $P_t$. Recall also that, for an interval $J\subset\R$, we call $J\times\R$ the strip over $J$, and we write $\Pi_J=\Pi\cap(J\times\R)$ for the restriction of $\Pi$ to this strip. Restrictions of $\Pi$ to the strips over disjoint deterministic intervals are independent, and, by the translation invariance of the law of $\Pi$, the configuration $\Pi_{[s,s+t)}$, translated by $-s$ in time, has the law of $\Pi_{[0,t)}$.
+
+Throughout the paper, we work on the event of probability one on which $\Pi$ is locally finite and no two points of $\Pi$ have the same time coordinate or the same space coordinate. For every deterministic time $s$, almost surely no point of $\Pi$ has time $s$. For brevity, we also call the kinetic energy $\mathcal{E}(\pi)$ of a path $\pi$ its \emph{energy}.
+
+We recall the Mecke equation (Lemma~\ref{st:A.2}(i)). Let $\Pi^k_{\ne}$ denote the set of ordered $k$-tuples of pairwise distinct points of $\Pi$. For $k\ge1$ and every measurable function $f\ge0$ on $(\R^2)^k\times\mathsf{N}$, we have
+\[
+\E\sum_{(p_1,\dots,p_k)\in\Pi^k_{\ne}}f(p_1,\dots,p_k;\Pi)=\int_{(\R^2)^k}\E f\Bigl(p_1,\dots,p_k;\Pi+\sum_{i\le k}\delta_{p_i}\Bigr)\,\dd p_1\cdots\dd p_k.
+\]
+When $f$ does not depend on the configuration, this identity states that the $k$-th factorial moment measure of $\Pi$ is Lebesgue measure on $(\R^2)^k$.
+
+\begin{definition}\label{st:4.1}
+Let $s<t$ and $x,y\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item We call a finite set $\ell=\{p_1,\dots,p_j\}$ of points of $\Pi$, with $p_i=(r_i,z_i)$ and $s<r_1<\dots<r_j<t$, a \emph{list for the strip over $[s,t)$}. We allow $j=0$, and we write $\#\ell=j$ for the number of points of $\ell$.
+\item Let $\ell$ be a list as in (a), and let $(r_0,z_0)\coloneqq(s,x)$ and $(r_{j+1},z_{j+1})\coloneqq(t,y)$. We define the \emph{polygon} $\pi_\ell$ of $\ell$ to be the path from $(s,x)$ to $(t,y)$ that satisfies $\pi_\ell(r_i)=z_i$ for $1\le i\le j$ and is affine on each interval $[r_{i-1},r_i]$ for $1\le i\le j+1$.
+\item We define the \emph{listed score} of $\ell$ to be $\#\ell-\mathcal{E}(\pi_\ell)$, and the \emph{open energy} of $\ell$ to be
+\[
+\mathcal{E}^\circ_x(\ell)\coloneqq\sum_{i=1}^j\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}.
+\]
+\end{enumerate}
+\end{definition}
+
+The polygon $\pi_\ell$ and the listed score depend on the endpoints $(s,x)$ and $(t,y)$; these are always clear from the context. The energy of the polygon is
+\[
+\mathcal{E}(\pi_\ell)=\sum_{i=1}^{j+1}\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}.
+\]
+The open energy omits the last term of this sum, which is the energy of the last segment of $\pi_\ell$. In particular, $\mathcal{E}^\circ_x(\ell)\le\mathcal{E}(\pi_\ell)$, and $\mathcal{E}^\circ_x(\ell)$ does not depend on $(t,y)$.
+
+\begin{lemma}\label{st:4.2}
+Let $s<t$ and $x,y\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that no point of $\Pi$ has time $s$. Let $\pi$ be a path from $(s,x)$ to $(t,y)$, and let $\ell$ be the set of points of $\Pi$ visited by $\pi$. Then $\ell$ is a list for the strip over $[s,t)$, and $\mathcal{S}(\pi)\le\#\ell-\mathcal{E}(\pi_\ell)$, with equality if and only if $\pi=\pi_\ell$. For every list $\ell$ for the strip over $[s,t)$, we have $\mathcal{S}(\pi_\ell)\ge\#\ell-\mathcal{E}(\pi_\ell)$. In particular, $F_{s,t}(x,y)$ is the supremum of the listed scores of all lists for the strip over $[s,t)$. A path from $(s,x)$ to $(t,y)$ is a geodesic if and only if it is the polygon of a list whose listed score equals this supremum.
+\item Surely, for every $r\in(s,t)$, we have
+\[
+F_{s,t}(x,y)=\sup_{z\in\R}\{F_{s,r}(x,z)+F_{r,t}(z,y)\}.
+\]
+If $\pi$ is a geodesic from $(s,x)$ to $(t,y)$ and $r\in(s,t)$, then $F_{s,t}(x,y)=F_{s,r}(x,\pi(r))+F_{r,t}(\pi(r),y)$, and the restrictions of $\pi$ to $[s,r]$ and to $[r,t]$ are geodesics.
+\end{enumerate}
+\end{lemma}
+
+Since the proof below uses only that $\Pi$ is locally finite, Lemma~\ref{st:4.2} holds for every locally finite configuration in place of $\Pi$, with lists, polygons and listed scores defined in the same way.
+
+\begin{proof}
+We begin with (a). Since $\pi$ has bounded range on $[s,t]$ and $\Pi$ is locally finite, $\pi$ visits finitely many points of $\Pi$. These points have pairwise distinct times, and since no point of $\Pi$ has time $s$, their times lie in $(s,t)$. In other words, $\ell$ is a list. We write $\ell=\{p_1,\dots,p_j\}$ with $p_i=(r_i,z_i)$ as in Definition~\ref{st:4.1}. By the Cauchy--Schwarz inequality, we have
+\[
+\int_{r_{i-1}}^{r_i}|\dot\pi(r)|^2\,\dd r\ge\frac{(z_i-z_{i-1})^2}{r_i-r_{i-1}}
+\]
+for each $1\le i\le j+1$, with equality if and only if $\pi$ is affine on $[r_{i-1},r_i]$. Summing over $i$, we obtain $\mathcal{E}(\pi)\ge\mathcal{E}(\pi_\ell)$, with equality if and only if $\pi=\pi_\ell$. Since $\mathcal{S}(\pi)=\#\ell-\mathcal{E}(\pi)$, we obtain $\mathcal{S}(\pi)\le\#\ell-\mathcal{E}(\pi_\ell)$, with equality if and only if $\pi=\pi_\ell$. The polygon $\pi_\ell$ of an arbitrary list $\ell$ visits every point of $\ell$, and possibly further points of $\Pi$, so $\mathcal{S}(\pi_\ell)\ge\#\ell-\mathcal{E}(\pi_\ell)$. These two inequalities give the formula for $F_{s,t}(x,y)$. If $\pi$ is a geodesic and $\ell$ is the set of points visited by $\pi$, then
+\[
+F_{s,t}(x,y)=\mathcal{S}(\pi)\le\#\ell-\mathcal{E}(\pi_\ell)\le\mathcal{S}(\pi_\ell)\le F_{s,t}(x,y).
+\]
+Equality holds throughout, which gives $\pi=\pi_\ell$, and the listed score of $\ell$ equals $F_{s,t}(x,y)$. Conversely, if the listed score of a list $\ell$ equals $F_{s,t}(x,y)$, then $F_{s,t}(x,y)\ge\mathcal{S}(\pi_\ell)\ge F_{s,t}(x,y)$, so $\pi_\ell$ is a geodesic.
+
+We now prove (b). Let $\pi$ be a path from $(s,x)$ to $(t,y)$. Since $[s,t)$ is the disjoint union of $[s,r)$ and $[r,t)$, and since the energies of the two restrictions add, the half-open convention gives $\mathcal{S}(\pi)=\mathcal{S}(\pi|_{[s,r]})+\mathcal{S}(\pi|_{[r,t]})$. Then $\mathcal{S}(\pi)\le F_{s,r}(x,\pi(r))+F_{r,t}(\pi(r),y)$, and taking the supremum over $\pi$ shows that the right side of the claimed identity is at least $F_{s,t}(x,y)$. Conversely, let $z\in\R$, let $\pi_1$ be a path from $(s,x)$ to $(r,z)$ and let $\pi_2$ be a path from $(r,z)$ to $(t,y)$. Their concatenation is a path from $(s,x)$ to $(t,y)$ with score $\mathcal{S}(\pi_1)+\mathcal{S}(\pi_2)$, by the same splitting of $[s,t)$. Taking the supremum over $\pi_1$ and $\pi_2$, we find $F_{s,t}(x,y)\ge F_{s,r}(x,z)+F_{r,t}(z,y)$, which proves the identity. If $\pi$ is a geodesic, then
+\[
+F_{s,t}(x,y)=\mathcal{S}(\pi|_{[s,r]})+\mathcal{S}(\pi|_{[r,t]})\le F_{s,r}(x,\pi(r))+F_{r,t}(\pi(r),y)\le F_{s,t}(x,y),
+\]
+where the last inequality is the identity just proved. Equality holds throughout, and both restrictions of $\pi$ are geodesics.
+\end{proof}
+
+We often need that quantities defined through lists of points of $\Pi$ are random variables. The following lemma provides this.
+
+\begin{lemma}\label{st:4.3}
+Let $Q\subset\R^2$ be a bounded rectangle, that is, a product of two bounded intervals, and let $k\ge0$. On the event $\{\Pi(Q)=k\}$, let $(r_1,z_1),\dots,(r_k,z_k)$ be the points of $\Pi\cap Q$, in increasing order of time. Then $(r_1,z_1),\dots,(r_k,z_k)$ are random variables on the event $\{\Pi(Q)=k\}$. Further, let $Y$ be a quantity that equals, on each event $\{\Pi(Q)=k\}$, a maximum over finitely many subsets of $\{1,\dots,k\}$ of Borel functions of $(r_1,z_1),\dots,(r_k,z_k)$. Then $Y$ is a random variable. A supremum of countably many such quantities, associated with countably many bounded rectangles, is a random variable as well.
+\end{lemma}
+
+\begin{proof}
+For $m\ge1$, we partition $Q$ into the intersections of $Q$ with the dyadic squares of side $2^{-m}$, relative to a fixed corner of $Q$, and we list those parts $D$ of the partition with $\Pi(D)\ge1$ in lexicographic order with time first and space second, each repeated $\Pi(D)$ times. Let $(r_i^{(m)},z_i^{(m)})$ be the lower left corner of the $i$-th entry of this list. Since they are functions of finitely many counts $\Pi(D)$, they are random variables. Since $\Pi\cap Q$ is finite and its points have pairwise distinct times, for all sufficiently large $m$ each part $D$ with $\Pi(D)\ge1$ contains exactly one point, and the projections of these parts on the time axis are pairwise disjoint. For such $m$, the lexicographic order of the parts is the time order of the points they contain, and $(r_i^{(m)},z_i^{(m)})$ differs from $(r_i,z_i)$ by at most $2^{-m}$ in each coordinate. As a pointwise limit of random variables, $(r_i,z_i)$ is a random variable on $\{\Pi(Q)=k\}$. The remaining assertions follow, since Borel functions and finite maxima of random variables are random variables, and since a countable supremum of random variables is a random variable.
+\end{proof}
+
+We use Lemma~\ref{st:4.3} for quantities such as listed scores, a list with maximal listed score, the positions of its polygon, and the number of points that a polygon visits in a given strip.
+
+\subsection{Preliminary estimates}\label{sec:4.2}
+
+\begin{lemma}\label{st:4.4}
+Let $(s,x)\in\R^2$ be deterministic, let $t>0$ and let $j\ge1$. Then the expected number of lists $\ell$ for the strip over $[s,s+t)$ with $\#\ell=j$ and $\mathcal{E}^\circ_x(\ell)\le j$ is at most
+\[
+e^j\,\frac{t^j}{j!}\Bigl(\frac{2\pi t}{j}\Bigr)^{j/2}\le\bigl[e^2\sqrt{2\pi}\,(t/j)^{3/2}\bigr]^j.
+\]
+\end{lemma}
+
+\begin{proof}
+By the translation invariance of the law of $\Pi$, we may assume that $(s,x)=(0,0)$. Each list with $j$ points corresponds to exactly one ordered $j$-tuple $(p_1,\dots,p_j)$ of distinct points of $\Pi$ with $0<r_1<\dots<r_j<t$, where $p_i=(r_i,z_i)$. We apply the Mecke equation to these $j$-tuples, and we bound the indicator of $\{\mathcal{E}^\circ_0\le j\}$ by $e^{j-\mathcal{E}^\circ_0}$. With $z_0=0$ and $r_0=0$, this shows that the expectation is at most
+\begin{align*}
+&e^j\int_{0<r_1<\dots<r_j<t}\int_{\R^j}\prod_{i=1}^j\exp\Bigl(-\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}\Bigr)\,\dd z_j\cdots\dd z_1\,\dd r_1\cdots\dd r_j\\
+&\qquad=e^j\int_{0<r_1<\dots<r_j<t}\prod_{i=1}^j\sqrt{2\pi(r_i-r_{i-1})}\,\dd r_1\cdots\dd r_j,
+\end{align*}
+where we integrate first over $z_j$, then over $z_{j-1}$, and so on. By the inequality between the arithmetic and the geometric mean, we have $\prod_{i=1}^j(r_i-r_{i-1})\le(r_j/j)^j\le(t/j)^j$, and the simplex $\{0<r_1<\dots<r_j<t\}$ has volume $t^j/j!$. This gives the first bound. The second bound follows from $j!\ge(j/e)^j$.
+\end{proof}
+
+Before stating Lemma~\ref{st:4.5}, we introduce the notions that appear in it. We call a function $f:\R^2\to\R$ \emph{supermodular} if
+\[
+f(x_1,y_1)+f(x_2,y_2)\ge f(x_1,y_2)+f(x_2,y_1)\qquad\text{for all }x_1\le x_2\text{ and }y_1\le y_2.
+\]
+For two functions $\pi,\pi'$ on an interval $[s,t]$, we write $\pi\le\pi'$ if $\pi(r)\le\pi'(r)$ for all $r\in[s,t]$. We say that a random field $(Z(x,y))_{x,y\in\R}$ is \emph{invariant under separate translations of its arguments} if, for all $u,w\in\R$, the random field $(Z(x+u,y+w))_{x,y\in\R}$ has the same law as $(Z(x,y))_{x,y\in\R}$. For $s<t$ and $x,y\in\R$, we define
+\[
+K^{[s,t)}(x,y)\coloneqq F_{s,t}(x,y)-g(t-s)+\frac{(y-x)^2}{2(t-s)}.
+\]
+Here $g$ is the constant defined in Section~\ref{sec:3.2}, that is, $g=\lim_{t\to\infty}\E P_t/t$. Lemma~\ref{st:4.5}(iii) below proves the existence of this limit, and its proof does not use $K^{[s,t)}$. Note that $K^{[0,t)}=K_t$. Recall the Orlicz norms $\|X\|_{\psi_j}$ for $j\in\{1,2\}$ from~\eqref{eq:3.1} and Lemma~\ref{st:A.1}.
+
+\begin{lemma}\label{st:4.5}
+The following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Almost surely the following holds for all $A>0$ and $0<t_0\le t_1$. There exists a finite set $\Lambda$ of lists for the strip over $[0,t_1)$ with the following property: if $t\in[t_0,t_1]$ and $x,y\in[-A,A]$, and if $\ell$ is a list for the strip over $[0,t)$ whose listed score for the endpoints $(0,x)$ and $(t,y)$ is at least $-(y-x)^2/(2t)$, then $\ell\in\Lambda$. In particular, for such $t,x,y$, the value $F_{0,t}(x,y)$ is the maximum of the listed scores of the lists of $\Lambda$ for the strip over $[0,t)$. The geodesics from $(0,x)$ to $(t,y)$ exist, and they are exactly the polygons of the lists with maximal listed score. The same holds with any deterministic start time in place of $0$. Further, almost surely, for all real $s<t$ and $x,y\in\R$, deterministic or not, the value $F_{s,t}(x,y)$ is finite and there exists a geodesic from $(s,x)$ to $(t,y)$. Every such geodesic visits finitely many points of $\Pi$, and it is affine between consecutive visit times and between each end time and the adjacent visit time. Here, if $(s,x)$ is a point of $\Pi$, then it is visited by every path from $(s,x)$ and counted in its score.
+\item Let $N_t$ denote the largest number of points of a list for the strip over $[0,t)$ whose listed score for the endpoints $(0,0)$ and $(t,0)$ equals $P_t$. Then $P_t\le N_t$, and $\E N_t\le Ct$ and $\E N_t^2\le Ct^2$ for $t\ge1$.
+\item For all $s,t>0$, we have $\E P_{s+t}\ge\E P_s+\E P_t$. Further, the limit $g=\lim_{t\to\infty}\E P_t/t$ exists, and $g=\sup_{s>0}\E P_s/s\in(0,\infty)$.
+\item For $t\ge1$, we have $h_t^2\le\E N_t\le Ct$. For every $t>0$, we have $h_t>0$.
+\item Let $A>0$ and $0<t_0\le t_1$. Then there exists a random variable $M\ge0$ with $\E e^{\lambda M}<\infty$ for every $\lambda>0$ such that, almost surely, $|F_{0,t}(x,y)|\le M$ for all $t\in[t_0,t_1]$ and $x,y\in[-A,A]$. In particular, $\|\sup_{x,y\in[-A,A]}|K_t(x,y)|\|_{\psi_1}\le C(A,t_0,t_1)$ for $t\in[t_0,t_1]$.
+\item For deterministic $s<t$, almost surely the map $(x,y)\mapsto F_{s,t}(x,y)$ is continuous on $\R^2$. For deterministic $s$ and $t_*>s$, almost surely, for every $A>0$ there exists $\delta>0$ such that the map $(t,x,y)\mapsto F_{s,t}(x,y)$ is continuous on $[t_*-\delta,t_*+\delta]\times[-A,A]^2$. For deterministic $s<t$ and $x,y\in\R$, the value $F_{s,t}(x,y)$ is a random variable. On the event where the list with maximal listed score for these endpoints is unique, this list, the geodesic from $(s,x)$ to $(t,y)$, and the position of this geodesic at a deterministic time are random variables. For deterministic $s<t$ and every Borel set of endpoints $(x,y)$, the supremum of $|F_{s,t}|$ over this set is a random variable.
+\item Let $(s,x)$ and $(t,y)$ be deterministic with $s<t$. Almost surely, distinct lists for the strip over $[s,t)$ have distinct listed scores. In particular, almost surely there exist a unique list with maximal listed score and a unique geodesic from $(s,x)$ to $(t,y)$. Almost surely, the same holds simultaneously for all configurations $\Pi\setminus\{p_1,\dots,p_k\}$ obtained from $\Pi$ by deleting finitely many of its points. For every $k\ge1$ and Lebesgue-almost every $(p_1,\dots,p_k)\in(\R^2)^k$, the same holds almost surely for the configuration $\Pi\cup\{p_1,\dots,p_k\}$. Deleting deterministic points does not change $\Pi$, almost surely. Further, almost surely, for all points $p,p'$ of $\Pi$ with $t_p<t_{p'}$, there exists a unique geodesic from $p$ to $p'$. Finally, let $\mathcal{Q}\subset\R^2$ be a fixed countable deterministic set. Almost surely, for every point $p$ of $\Pi$ and every $q\in\mathcal{Q}$, there exists a unique geodesic from the earlier to the later of the two points $p$ and $q$.
+\item Surely, for all $s<t$, the function $(x,y)\mapsto F_{s,t}(x,y)$ is supermodular wherever its values are finite: we have $F_{s,t}(x_1,y_1)+F_{s,t}(x_2,y_2)\ge F_{s,t}(x_1,y_2)+F_{s,t}(x_2,y_1)$ for all $x_1\le x_2$ and $y_1\le y_2$ for which these four values are finite. In particular, almost surely this holds for all $s<t$ and all $x_1\le x_2$ and $y_1\le y_2$. Equivalently, for $x_1\le x_2$ the map $y\mapsto F_{s,t}(x_2,y)-F_{s,t}(x_1,y)$ is nondecreasing, and for $y_1\le y_2$ the map $x\mapsto F_{s,t}(x,y_2)-F_{s,t}(x,y_1)$ is nondecreasing.
+\item Let $s<t$ be deterministic, let $x_-\le x_+$ and $y_-\le y_+$ be deterministic, and let $\gamma_\pm$ be the almost surely unique geodesics from $(s,x_\pm)$ to $(t,y_\pm)$. Almost surely, every geodesic $\gamma$ from $(s,x)$ to $(t,y)$ with $x\in[x_-,x_+]$ and $y\in[y_-,y_+]$ satisfies $\gamma_-\le\gamma\le\gamma_+$. More generally, for arbitrary $s<t$ and arbitrary $x_-\le x_+$ and $y_-\le y_+$, this conclusion holds for every configuration for which the geodesics from $(s,x_\pm)$ to $(t,y_\pm)$ exist and are unique.
+\item For deterministic $s<t$, the random fields $(x,y)\mapsto F_{s,t}(x,y)$ and $(x,y)\mapsto F_{s,t}(y,x)$ have the same law. Further, almost surely, for all $x,y\in\R$, a path $\pi$ from $(s,x)$ to $(t,y)$ is a geodesic for $\Pi$ if and only if the path $r\mapsto\pi(s+t-r)$ from $(s,y)$ to $(t,x)$ is a geodesic for the configuration $\{(s+t-t_p,z_p):p\in\Pi\}$.
+\item Let $s<t$ be deterministic, let $\tau\coloneqq t-s$, and let $u,v\in\R$. Let $\Psi$ denote the shear $(r,z)\mapsto(r,z+u+v(r-s))$ of $\R^2$. Then $\Psi$ preserves the law of $\Pi$. It maps the graphs of the paths from $(s,x)$ to $(t,y)$ bijectively onto the graphs of the paths from $(s,x+u)$ to $(t,y+u+v\tau)$. A path visits a point $p$ if and only if its image visits $\Psi(p)$. The image of a path from $(s,x)$ to $(t,y)$ has energy larger by $v(y-x)+\tau v^2/2$. The random field $K^{[s,t)}$ is invariant under separate translations of its arguments, and it has the law of $K_\tau$. In particular, $K_\tau(x,y)$ has the law of $P_\tau-g\tau$ for all $x,y\in\R$.
+\end{enumerate}
+\end{lemma}
+
+The proof of Lemma~\ref{st:4.5} uses (vii) in the proof of (iv), and the proof of (vii) does not use (iv). We now prove the items in order.
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(i)]
+Fix $A,t_0$ and $t_1$, and let $C_A\coloneqq2A^2/t_0$. Let $\Lambda$ be the set of lists $\ell$ for the strip over $[0,t_1)$ such that $\min_{|x|\le A}\mathcal{E}^\circ_x(\ell)\le\#\ell+C_A$. For a list $\ell$ with $j$ points, written as in Definition~\ref{st:4.1}, we have
+\[
+\min_{|x|\le A}\mathcal{E}^\circ_x(\ell)=\frac{\operatorname{dist}(z_1,[-A,A])^2}{2r_1}+\sum_{i=2}^j\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}.
+\]
+We apply the Mecke equation, bound the indicator of $\{\min_{|x|\le A}\mathcal{E}^\circ_x(\ell)\le j+C_A\}$ by $\exp(j+C_A-\min_{|x|\le A}\mathcal{E}^\circ_x(\ell))$, and integrate first over $z_j,\dots,z_2$ and then over $z_1$. The integral over $z_i$ for $i\ge2$ equals $\sqrt{2\pi(r_i-r_{i-1})}\le\sqrt{2\pi t_1}$, and the last integral is $\int_\R e^{-\operatorname{dist}(z,[-A,A])^2/(2r_1)}\,\dd z=2A+\sqrt{2\pi r_1}$. Since the times range over a simplex of volume $t_1^j/j!$, we obtain
+\begin{equation}\label{eq:4.1}
+\E\#\{\ell\in\Lambda:\#\ell=j\}\le e^{j+C_A}\bigl(2A+\sqrt{2\pi t_1}\bigr)(2\pi t_1)^{(j-1)/2}\frac{t_1^j}{j!}.
+\end{equation}
+The right-hand side is summable in $j$. Summing over $j$, we find $\E\#\Lambda<\infty$; in particular, $\Lambda$ is almost surely finite.
+
+Let $t\in[t_0,t_1]$ and $|x|,|y|\le A$, and let $\ell$ be a list for the strip over $[0,t)$ whose listed score is at least $-(y-x)^2/(2t)$. Since $(y-x)^2/(2t)\le(2A)^2/(2t_0)=C_A$, we have $\mathcal{E}^\circ_x(\ell)\le\mathcal{E}(\pi_\ell)\le\#\ell+C_A$, which means that $\ell\in\Lambda$. The empty list has listed score $-(y-x)^2/(2t)$. Since almost surely no point of $\Pi$ has time $0$, Lemma~\ref{st:4.2}(a) implies that $F_{0,t}(x,y)$ is the maximum of the listed scores of the finitely many lists of $\Lambda$ for the strip over $[0,t)$, and that the geodesics from $(0,x)$ to $(t,y)$ are the polygons of the lists whose listed score is maximal. Taking $A\in\N$ and $t_1\in\N$ and $t_0=1/k$ with $k\in\N$, and intersecting countably many events of probability one, we obtain the statement simultaneously for all $A,t_0$ and $t_1$. A translation in time gives the statement for other deterministic start times.
+
+For the last assertion, fix $S\in\N$ and let $C_S\coloneqq2S^3$ and $a_j\coloneqq S+\sqrt{2S(j+C_S)}$ for $j\ge0$. Let $\Lambda'_S$ be the set of finite sets $\{p_1,\dots,p_j\}$ of points of $\Pi$ in $[-S,2S)\times\R$, with $p_i=(r_i,z_i)$ and $r_1<\dots<r_j$, such that $|z_1|\le a_j$ and
+\[
+\sum_{i=2}^j\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}\le j+C_S.
+\]
+By the Mecke equation, integrating over $z_j,\dots,z_2$ and then over $z_1\in[-a_j,a_j]$ as above, we find that the expected number of sets with $j$ elements in $\Lambda'_S$ is at most $e^{j+C_S}\,2a_j\,(6\pi S)^{(j-1)/2}(3S)^j/j!$. This is summable in $j$, and $\Lambda'_S$ is almost surely finite. Let $s\in[-S,S]$ and $t$ with $t-s\in[1/S,S]$, and let $|x|,|y|\le S$. The affine path from $(s,x)$ to $(t,y)$ has score at least $-(y-x)^2/(2(t-s))\ge-C_S$. Let $\pi$ be a path from $(s,x)$ to $(t,y)$ with $\mathcal{S}(\pi)\ge-C_S$. Since $\pi$ has bounded range, it visits finitely many points $p_1,\dots,p_j$ of $\Pi$, with times $r_1<\dots<r_j$ in $[s,t)\subset[-S,2S)$. By the Cauchy--Schwarz inequality on each segment between consecutive visit times, we have
+\[
+\frac{(z_1-x)^2}{2(r_1-s)}+\sum_{i=2}^j\frac{(z_i-z_{i-1})^2}{2(r_i-r_{i-1})}\le\mathcal{E}(\pi)=j-\mathcal{S}(\pi)\le j+C_S,
+\]
+where the first term is read as $0$ if $r_1=s$, in which case $z_1=x$. Since $r_1-s\le S$, this implies that
+\[
+|z_1|\le|x|+\sqrt{2(r_1-s)(j+C_S)}\le a_j,
+\]
+and $\{p_1,\dots,p_j\}\in\Lambda'_S$. Since the polygon $\pi'$ from $(s,x)$ through $p_1,\dots,p_j$ to $(t,y)$ visits these points, we have $\mathcal{S}(\pi')\ge j-\mathcal{E}(\pi')\ge j-\mathcal{E}(\pi)=\mathcal{S}(\pi)$. By the equality case of the Cauchy--Schwarz inequality, $\mathcal{E}(\pi')<\mathcal{E}(\pi)$ unless $\pi=\pi'$. We conclude that $F_{s,t}(x,y)$ is the maximum of the scores of the polygons from $(s,x)$ to $(t,y)$ through those of the finitely many sets of $\Lambda'_S$ for which such a polygon exists. This shows that $F_{s,t}(x,y)$ is finite and attained, and every geodesic coincides with the polygon through the points it visits. Intersecting over $S\in\N$ gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(ii)]
+Since the constant path $0$ from $(0,0)$ to $(t,0)$ has score at least $0$, we have $P_t\ge0$. By (i), almost surely there exist lists for the strip over $[0,t)$ whose listed score for the endpoints $(0,0)$ and $(t,0)$ equals $P_t$, and there are finitely many of them. Let $\ell$ be such a list. Then $\#\ell-\mathcal{E}(\pi_\ell)=P_t\ge0$, which gives $P_t\le\#\ell$ and $\mathcal{E}^\circ_0(\ell)\le\mathcal{E}(\pi_\ell)\le\#\ell$. The definition of $N_t$ implies that $P_t\le N_t$. Further, on the event $\{N_t\ge k\}$ there exists a list $\ell$ for the strip over $[0,t)$ with $j=\#\ell\ge k$ points and $\mathcal{E}^\circ_0(\ell)\le j$. Bounding the probability of this event by the expected number of such lists, we obtain from Lemma~\ref{st:4.4} that
+\[
+\P(N_t\ge k)\le\sum_{j\ge k}\bigl[e^2\sqrt{2\pi}\,(t/j)^{3/2}\bigr]^j.
+\]
+Let $j_0\coloneqq\lceil(2e^2\sqrt{2\pi})^{2/3}t\rceil$. For $j\ge j_0$, we have $e^2\sqrt{2\pi}\,(t/j)^{3/2}\le1/2$, so $\P(N_t\ge k)\le2^{1-k}$ for $k\ge j_0$. We conclude that
+\[
+\E N_t=\sum_{k\ge1}\P(N_t\ge k)\le j_0+1\qquad\text{and}\qquad\E N_t^2=\sum_{k\ge1}(2k-1)\P(N_t\ge k)\le j_0^2+\sum_{k\ge1}4k2^{-k},
+\]
+and both bounds hold for every $t>0$. For $t\ge1$, they give $\E N_t\le Ct$ and $\E N_t^2\le Ct^2$. Finally, $N_t$ is a random variable by Lemma~\ref{st:4.3}. Indeed, by (i), $N_t$ is the almost surely eventually constant limit, as $n\to\infty$, of the largest number of points of a list for the strip over $[0,t)$ contained in $[0,t)\times[-n,n]$ whose listed score is maximal among such lists.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(iii)]
+Let $a(t)\coloneqq\E P_t$ for $t>0$. Let $s,t>0$. Almost surely no point of $\Pi$ has time $s$, and by Lemma~\ref{st:4.2}(b), we have $P_{s+t}\ge F_{0,s}(0,0)+F_{s,s+t}(0,0)$. Since $F_{s,s+t}(0,0)$ has the law of $P_t$, we obtain $a(s+t)\ge a(s)+a(t)$. By the proof of (ii), we have $0\le a(t)\le\E N_t<\infty$ for every $t>0$.
+
+Fix $s>0$. For $t\ge s$, we write $t=ks+r$ with $k\in\N$ and $r\in[0,s)$. Since $a$ is superadditive and nonnegative, we have $a(t)\ge ka(s)$. Dividing by $t$ and letting $t\to\infty$, we obtain $\liminf_{t\to\infty}a(t)/t\ge a(s)/s$. Since $s>0$ is arbitrary, $\liminf_{t\to\infty}a(t)/t\ge\sup_{s>0}a(s)/s\ge\limsup_{t\to\infty}a(t)/t$, and the limit $g=\lim_{t\to\infty}a(t)/t$ exists and equals $\sup_{s>0}a(s)/s$. This is Fekete's lemma, Lemma~\ref{st:A.5}(ii). By (ii), we have $g\le\limsup_{t\to\infty}\E N_t/t\le C$.
+
+To show that $g>0$, fix $s>0$ and let
+\[
+D\coloneqq\Bigl\{(r,z):0<r<s\text{ and }\frac{z^2}{2r}+\frac{z^2}{2(s-r)}<1\Bigr\}.
+\]
+The set $D$ has positive area. On the event $\{\Pi(D)\ge1\}$, the list consisting of one point of $\Pi$ in $D$ has positive listed score for the endpoints $(0,0)$ and $(s,0)$, and Lemma~\ref{st:4.2}(a) implies that $P_s>0$. Since $\P(\Pi(D)\ge1)>0$, we have $P_s>0$ with positive probability. Since $P_s\ge0$, we conclude that $g\ge\E P_s/s>0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(iv)]
+Fix $t\ge1$ and $n\ge1$. For $1\le i\le n$, let $\Pi_i\coloneqq\Pi_{[(i-1)t/n,it/n)}$. These configurations are independent. The variable $P_t$ is a function of $(\Pi_1,\dots,\Pi_n)$, and $\E P_t^2\le\E N_t^2<\infty$ by (ii). Let $P_t^{(i)}$ denote the value of $F_{0,t}(0,0)$ computed from the configuration in which $\Pi_i$ is replaced by an independent copy. Part (vii), whose proof does not use (iv), implies that the geodesic $\gamma$ from $(0,0)$ to $(t,0)$ is almost surely unique. Let $N_i$ be the number of points of $\Pi$ visited by $\gamma$ in the strip over $[(i-1)t/n,it/n)$. In the new configuration, $\gamma$ has the same energy and the same visits outside this strip. Its score in the new configuration is at least $P_t-N_i$, which gives $P_t^{(i)}\ge P_t-N_i$. By the Efron--Stein inequality (Lemma~\ref{st:A.4}), we have
+\[
+\Var P_t\le\sum_{i=1}^n\E\bigl[(P_t-P_t^{(i)})_+^2\bigr]\le\E\sum_{i=1}^nN_i^2.
+\]
+Let $N'_t$ denote the number of points visited by $\gamma$. Lemma~\ref{st:4.2}(a) implies that the set of these points is a list whose listed score equals $P_t$, and we have $N'_t\le N_t$ by the definition of $N_t$. As $n\to\infty$, almost surely each of the strips eventually contains at most one point visited by $\gamma$, since these points have distinct times. Then $\sum_iN_i^2\to N'_t$ almost surely, and $\sum_iN_i^2\le(N'_t)^2\le N_t^2$, which is integrable. By dominated convergence, we obtain $h_t^2\le\E N'_t\le\E N_t\le Ct$.
+
+To show that $h_t>0$, fix $t>0$, and fix $k\in\N$ and $\epsilon>0$ with $8k(k+1)\epsilon^2\le t$, and for $1\le i\le k$ let
+\[
+D_i\coloneqq\bigl[(i-1)t/k+t/(4k),\,(i-1)t/k+3t/(4k)\bigr)\times[-\epsilon,\epsilon].
+\]
+Suppose that each $D_i$ contains a point of $\Pi$, and consider the list that consists of one point of $\Pi$ from each $D_i$. It has $k$ points, the time gaps between consecutive points of the polygon, including the endpoints $(0,0)$ and $(t,0)$, are at least $t/(4k)$, and the spatial increments are at most $2\epsilon$. The energy of its polygon is at most $(k+1)(2\epsilon)^2\cdot2k/t\le1$, and $P_t\ge k-1$. This event has positive probability. Since $k$ is arbitrary, $P_t$ is not almost surely bounded. A random variable that is not almost surely bounded is not almost surely constant, and we conclude that $h_t>0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(v)]
+Let $\Lambda$ and $C_A$ be as in the proof of (i), and let $M\coloneqq\max\{\#\ell:\ell\in\Lambda\}+C_A$. Let $t\in[t_0,t_1]$ and $|x|,|y|\le A$. The path with constant velocity gives $F_{0,t}(x,y)\ge-(y-x)^2/(2t)\ge-C_A$, and $F_{0,t}(x,y)\le\#\ell\le M$ for a list $\ell\in\Lambda$ with maximal listed score. We conclude that $|F_{0,t}(x,y)|\le M$. By~\eqref{eq:4.1}, we have $\P(M-C_A\ge k)\le\sum_{j\ge k}C'(C'')^j/j!$, where $C'$ and $C''$ depend only on $A,t_0$ and $t_1$. Since the right-hand side decays faster than exponentially in $k$, we have $\E e^{\lambda M}<\infty$ for every $\lambda>0$. Since $|K_t(x,y)|\le|F_{0,t}(x,y)|+gt_1+2A^2/t_0$, the last claim follows from $\|M\|_{\psi_1}<\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(vi)]
+Fix deterministic $s<t$ and $A>0$. By (i) with start time $s$, the map $(x,y)\mapsto F_{s,t}(x,y)$ on $[-A,A]^2$ is a maximum of finitely many functions $(x,y)\mapsto\#\ell-\mathcal{E}(\pi_\ell)$. Since almost surely no point of $\Pi$ has time $s$, all the lists involved lie in $(s,t)\times\R$, and each of these functions is a polynomial in $(x,y)$. A maximum of finitely many continuous functions is continuous, and $A$ is arbitrary.
+
+For the joint statement, fix $A\in\N$ and apply (i) with start time $s$, spatial bound $A$ and durations in $[t_0,t_1]$, where $0<t_0<t_*-s<t_1$. Since $t_*$ is deterministic, almost surely no point of $\Pi$ has time $t_*$. Since $\Lambda$ is finite, almost surely there exists $\delta>0$ with $s+t_0\le t_*-\delta<t_*+\delta\le s+t_1$ such that no point of a list of $\Lambda$ has time in $[t_*-\delta,t_*+\delta]$. For $t$ in this interval, the lists of $\Lambda$ contained in $[s,t)\times\R$ are those contained in $[s,t_*-\delta)\times\R$. For each of them, $\mathcal{E}(\pi_\ell)$ is continuous in $(t,x,y)$, since the last segment has duration at least $t-r_j>0$, where $r_j$ is the time of the last point of $\ell$. It follows that $(t,x,y)\mapsto F_{s,t}(x,y)$ is continuous on $[t_*-\delta,t_*+\delta]\times[-A,A]^2$. Intersecting over $A\in\N$ gives the claim.
+
+Measurability follows from Lemma~\ref{st:4.3}. Indeed, $F_{s,t}(x,y)$ is the nondecreasing limit, as $n\to\infty$, of the maximal listed score over the lists contained in $[s,t)\times[-n,n]$. The list with maximal listed score is the almost surely eventually constant limit of the maximizing lists of these finite problems, and the position of its polygon at a deterministic time is a Borel function of its points. Finally, since $F_{s,t}$ is almost surely continuous, the supremum of $|F_{s,t}|$ over a Borel set of endpoints equals the supremum over a countable dense subset of this set.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(vii)]
+Fix $k\ge1$ and subsets $I\ne I'$ of $\{1,\dots,k\}$ with $I\cup I'=\{1,\dots,k\}$. Consider ordered $k$-tuples $(u_1,\dots,u_k)$ of distinct points of $\Pi$, with $u_i=(r_i,z_i)$ and $s<r_1<\dots<r_k<t$, and the lists $\ell_I\coloneqq\{u_i:i\in I\}$ and $\ell_{I'}\coloneqq\{u_i:i\in I'\}$. Every pair of distinct lists arises in this way for some $(k,I,I')$. By the Mecke equation, the expected number of such tuples for which $\ell_I$ and $\ell_{I'}$ have equal listed scores is
+\[
+\int_{s<r_1<\dots<r_k<t}\int_{\R^k}\1\bigl\{\mathcal{E}(\pi_{\ell_I})-\mathcal{E}(\pi_{\ell_{I'}})=|I|-|I'|\bigr\}\,\dd z_1\cdots\dd z_k\,\dd r_1\cdots\dd r_k.
+\]
+Let $i_0\in I\triangle I'$; by symmetry we may assume that $i_0\in I\setminus I'$. We fix all coordinates other than $z_{i_0}$. Then $\mathcal{E}(\pi_{\ell_{I'}})$ does not depend on $z_{i_0}$, while $\mathcal{E}(\pi_{\ell_I})$ is a quadratic polynomial in $z_{i_0}$ with leading coefficient
+\[
+\frac{1}{2(r_{i_0}-r_-)}+\frac{1}{2(r_+-r_{i_0})}>0,
+\]
+where $r_-$ and $r_+$ are the times of the neighbours of $u_{i_0}$ in $\ell_I$, or $s$, respectively $t$, if there is no such neighbour. The indicator vanishes for all but at most two values of $z_{i_0}$, and the integral is zero by Fubini's theorem. Taking the countable union over $(k,I,I')$, we find that almost surely distinct lists have distinct listed scores. By (i), a list with maximal listed score exists, and we have just shown that it is unique. Since almost surely no point of $\Pi$ has time $s$, Lemma~\ref{st:4.2}(a) implies that the geodesic is unique as well.
+
+Let $\mathsf{A}\subset\mathsf{N}$ be the set of configurations $\mu$ such that, for the endpoints $(s,x)$ and $(t,y)$, either $\mu$ has two distinct lists with equal listed scores or $\mu$ has no list with maximal listed score. The set $\mathsf{A}$ is measurable by Lemma~\ref{st:4.3}, because a list with maximal listed score exists if and only if, for some $n$, the maximal listed score over the lists contained in $[s,t)\times[-n,n]$ equals the supremum over all lists. By (i) and the first part of this proof, $\P(\Pi\in\mathsf{A})=0$. If $\mu\notin\mathsf{A}$, then $\mu$ has a unique list with maximal listed score; if, in addition, $\mu$ has no point at time $s$, then the geodesic in $\mu$ from $(s,x)$ to $(t,y)$ is unique by Lemma~\ref{st:4.2}(a), applied to the configuration $\mu$. Below, the condition that $\mu$ has no point at time $s$ holds outside a null set of configurations, respectively of inserted points. For deletions, the removal form of the Mecke equation (Lemma~\ref{st:A.2}(ii)) gives
+\[
+\E\sum_{(p_1,\dots,p_k)\in\Pi^k_{\ne}}\1\Bigl\{\Pi-\sum_{i\le k}\delta_{p_i}\in\mathsf{A}\Bigr\}=\int_{(\R^2)^k}\P(\Pi\in\mathsf{A})\,\dd p_1\cdots\dd p_k=0.
+\]
+For insertions, let $Q\subset\R^2$ be a bounded rectangle. By the Mecke equation, we have
+\[
+\int_{Q^k}\P\Bigl(\Pi+\sum_{i\le k}\delta_{p_i}\in\mathsf{A}\Bigr)\,\dd p_1\cdots\dd p_k=\E\bigl[\Pi(Q)(\Pi(Q)-1)\cdots(\Pi(Q)-k+1)\1\{\Pi\in\mathsf{A}\}\bigr]=0.
+\]
+Exhausting $(\R^2)^k$ by countably many sets of the form $Q^k$, we obtain the claim for almost every $(p_1,\dots,p_k)$ with respect to Lebesgue measure; this is Lemma~\ref{st:A.2}(iv). A deterministic finite set is almost surely disjoint from $\Pi$, and deleting it does not change $\Pi$.
+
+Finally, let $p,p'$ be points of $\Pi$ with $t_p<t_{p'}$. By the half-open convention, a path from $p$ to $p'$ visits $p$ and does not visit $p'$. By the last assertion of (i), there exists a geodesic from $p$ to $p'$, and every such geodesic is the polygon from $p$ to $p'$ through the points it visits in $(t_p,t_{p'})\times\R$. Two distinct geodesics give two distinct lists $\ell\ne\ell'$ of points in $(t_p,t_{p'})\times\R$ with $\#\ell-\mathcal{E}(\pi_\ell)=\#\ell'-\mathcal{E}(\pi_{\ell'})$, where the polygons run from $p$ to $p'$. As in the first part of this proof, this yields $k\ge1$, subsets $I\ne I'$ with $I\cup I'=\{1,\dots,k\}$, and a $(k+2)$-tuple of distinct points $(p,u_1,\dots,u_k,p')$ of $\Pi$, with $t_p<r_1<\dots<r_k<t_{p'}$ and $\mathcal{E}(\pi_{\ell_I})-\mathcal{E}(\pi_{\ell_{I'}})=|I|-|I'|$. This is a Borel condition on the tuple alone, and it does not involve the rest of the configuration. By the Mecke equation for $(k+2)$-tuples, the expected number of such tuples equals the Lebesgue integral over $(\R^2)^{k+2}$ of the indicator of this condition. This integral vanishes by the argument of the first part, integrating first over $z_{i_0}$. The countable union over $(k,I,I')$ gives the claim for pairs of points of $\Pi$. Let $q\in\mathcal{Q}$. Almost surely, $q$ is not a point of $\Pi$, and no point of $\Pi$ has the same time as $q$. For a point $p$ of $\Pi$, the same argument with the $(k+1)$-tuples $(p,u_1,\dots,u_k)$ if $t_p<t_q$, or $(u_1,\dots,u_k,p)$ if $t_q<t_p$, applies to each $q\in\mathcal{Q}$, and $\mathcal{Q}$ is countable.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(viii)]
+We write $F\coloneqq F_{s,t}$. We assume that the four values $F(x_1,y_1),\allowbreak F(x_2,y_2),\allowbreak F(x_1,y_2)$ and $F(x_2,y_1)$ are finite. Let $\epsilon>0$, and let $\pi$ and $\pi'$ be paths from $(s,x_1)$ to $(t,y_2)$ and from $(s,x_2)$ to $(t,y_1)$ with $\mathcal{S}(\pi)\ge F(x_1,y_2)-\epsilon$ and $\mathcal{S}(\pi')\ge F(x_2,y_1)-\epsilon$. Since $\pi(s)\le\pi'(s)$ and $\pi(t)\ge\pi'(t)$, by continuity there exists $r\in[s,t]$ with $\pi(r)=\pi'(r)$. Let $\sigma$ follow $\pi$ on $[s,r]$ and $\pi'$ on $[r,t]$, and let $\sigma'$ follow $\pi'$ on $[s,r]$ and $\pi$ on $[r,t]$. These are paths from $(s,x_1)$ to $(t,y_1)$ and from $(s,x_2)$ to $(t,y_2)$. Splitting $[s,t)$ into $[s,r)$ and $[r,t)$, we see that the visits of $\sigma$ and $\sigma'$ together are the visits of $\pi$ and $\pi'$ together, and that $\mathcal{E}(\sigma)+\mathcal{E}(\sigma')=\mathcal{E}(\pi)+\mathcal{E}(\pi')$. It follows that
+\[
+F(x_1,y_1)+F(x_2,y_2)\ge\mathcal{S}(\sigma)+\mathcal{S}(\sigma')=\mathcal{S}(\pi)+\mathcal{S}(\pi')\ge F(x_1,y_2)+F(x_2,y_1)-2\epsilon.
+\]
+Letting $\epsilon\to0$ gives the inequality. Part (i) implies that almost surely all values of $F_{s,t}$ are finite, for all $s<t$. The equivalent forms are rearrangements of the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(ix)]
+Parts (i) and (vii) imply that, almost surely, all geodesics exist and $\gamma_\pm$ are unique. We argue on an arbitrary configuration with these properties; this also proves the general form. Let $\gamma$ be a geodesic from $(s,x)$ to $(t,y)$ with $x\in[x_-,x_+]$ and $y\in[y_-,y_+]$, and suppose that $\gamma(r)>\gamma_+(r)$ for some $r$. Since $\gamma(s)=x\le x_+$ and $\gamma(t)=y\le y_+$, the maximal open interval $(r_1,r_2)$ containing $r$ on which $\gamma>\gamma_+$ satisfies $\gamma(r_i)=\gamma_+(r_i)$ for $i=1,2$. Let $\gamma'_+$ be the path that equals $\gamma$ on $[r_1,r_2]$ and $\gamma_+$ elsewhere, and let $\gamma'$ be the path that equals $\gamma_+$ on $[r_1,r_2]$ and $\gamma$ elsewhere. Then $\gamma'_+$ is a path from $(s,x_+)$ to $(t,y_+)$, and $\gamma'$ is a path from $(s,x)$ to $(t,y)$. Splitting $[s,t)$ at $r_1$ and $r_2$ as in the proof of (viii), we have $\mathcal{S}(\gamma'_+)+\mathcal{S}(\gamma')=\mathcal{S}(\gamma_+)+\mathcal{S}(\gamma)$. Since $\gamma_+$ and $\gamma$ are geodesics, we also have $\mathcal{S}(\gamma'_+)\le\mathcal{S}(\gamma_+)$ and $\mathcal{S}(\gamma')\le\mathcal{S}(\gamma)$. Combining these relations, we find $\mathcal{S}(\gamma'_+)=\mathcal{S}(\gamma_+)$. In other words, $\gamma'_+$ is a geodesic from $(s,x_+)$ to $(t,y_+)$ that differs from $\gamma_+$ at time $r$. This contradicts the uniqueness of $\gamma_+$. If $\gamma(r)<\gamma_-(r)$ for some $r$, the same exchange on the maximal open interval containing $r$ on which $\gamma<\gamma_-$, at whose ends $\gamma=\gamma_-$ since $\gamma(s)\ge x_-$ and $\gamma(t)\ge y_-$, produces a second geodesic from $(s,x_-)$ to $(t,y_-)$, again a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(x)]
+The map $(r,z)\mapsto(s+t-r,z)$ preserves the law of $\Pi$. It maps a path $\pi$ from $(s,x)$ to $(t,y)$ to the path $\pi'(r)=\pi(s+t-r)$ from $(s,y)$ to $(t,x)$, which has the same energy. A visit of $\pi$ to a point of $\Pi$ at time $r\in[s,t)$ corresponds to a visit of $\pi'$ to the image point at time $s+t-r\in(s,t]$. Since almost surely no point of $\Pi$ has time $s$ or $t$, almost surely the score of $\pi$ for $\Pi$ equals the score of $\pi'$ for the image configuration, simultaneously for all paths $\pi$. Let $F'$ denote the function $F$ computed from the image configuration. Then almost surely $F_{s,t}(x,y)=F'_{s,t}(y,x)$ for all $x,y$, and geodesics are mapped to geodesics. Since the image configuration has the law of $\Pi$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:4.5}(xi)]
+The shear $\Psi$ is an affine map with determinant one, and it preserves Lebesgue measure. By the mapping theorem \cite[Theorem 5.1]{LP18}, it preserves the law of $\Pi$. It maps the graph of a path $\pi$ onto the graph of the path $\pi'$ defined by $\pi'(r)\coloneqq\pi(r)+u+v(r-s)$. The path $\pi'$ visits $\Psi(p)$ if and only if $\pi$ visits $p$. Further,
+\[
+\mathcal{E}(\pi')=\mathcal{E}(\pi)+v\int_s^t\dot\pi(r)\,\dd r+\frac{\tau v^2}{2}=\mathcal{E}(\pi)+v(y-x)+\frac{\tau v^2}{2}.
+\]
+Let $F'$ and $K'$ denote $F_{s,t}$ and $K^{[s,t)}$ computed from the image configuration. Then $F'(x+u,y+u+v\tau)=F_{s,t}(x,y)-v(y-x)-\tau v^2/2$. Since
+\[
+\frac{(y+v\tau-x)^2}{2\tau}=\frac{(y-x)^2}{2\tau}+v(y-x)+\frac{\tau v^2}{2},
+\]
+we obtain $K'(x+u,y+u+v\tau)=K^{[s,t)}(x,y)$ for all $x,y\in\R$. Given $u,w\in\R$, let $v\coloneqq(w-u)/\tau$. Since $K'$ has the law of $K^{[s,t)}$ as a random field, we find that $(K^{[s,t)}(x+u,y+w))_{x,y\in\R}$ has the law of $(K^{[s,t)}(x,y))_{x,y\in\R}$. A translation by $-s$ in time shows that $K^{[s,t)}$ has the law of $K_\tau$. Finally, $K_\tau(0,0)=P_\tau-g\tau$.
+\end{proof}

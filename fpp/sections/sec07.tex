@@ -1,0 +1,496 @@
+\section{A lower bound on the variance of a stationary difference}\label{sec:7}
+
+In Section~\ref{sec:6} we proved an upper bound on the fluctuations of the stationary differences by comparing them to the costs of finite paths. Here we prove a lower bound by studying how the second moment changes when we separate the two initial points. We continue to assume the moment condition of Theorem~\ref{st:1.1}(i).
+
+Throughout this section we leave a bounded law unchanged. For an unbounded law we use \eqref{eq:2.1}. All quantities, including the norm and the centering of $Z^d$, refer to the selected law $\nu_M$. We write $A_*=\mu(1,0)$. We let $\tau$ denote a cost with the original law $\nu$, reserving $W$ in this section for a table of costs. We keep the notation $a$ for the essential infimum of $\tau$. For an integer $k\ge0$ and an interior label $d$, we define
+\[
+V_d^{[M]}(k)\coloneqq\E[Z^d(k,0)^2].
+\]
+We omit $[M]$ except when specifying the uniformity in $M$.
+
+\begin{theorem}\label{st:7.1}
+Fix a compact interval of interior labels of the original norm and $C<\infty$ with $C>0$. For $M_0$ sufficiently large there exists $C_*>0$ such that, uniformly for these labels, $M_0\le M\le\log^C(2+k)$ and integers $C_*\log(2+k)\le m\le3C_*\log(2+k)$,
+\begin{equation}\label{eq:7.1}
+\begin{aligned}
+V_d^{[M]}(k+m)-V_d^{[M]}(k)&\ge k^{-o(1)}\quad\textup{and}\\
+V_d^{[M]}(k)&\ge k^{1-o(1)}.
+\end{aligned}
+\end{equation}
+Each $o(1)$ in these lower bounds may be replaced by any fixed positive number for all sufficiently large $k$. For bounded support both assertions use the original law.
+\end{theorem}
+
+The first bound in \eqref{eq:7.1} suffices, since we can sum it over disjoint intervals of length of order $\log k$. Following \cite[Sections~31--32]{Fro26}, we integrate the difference between two minima over a relative price assigned to the starting points. The integral recovers the difference between the second moments, up to a small error. We couple the two minima for each value of this price.
+
+The difficulty is to obtain a strict improvement with sufficiently large probability. When the two paths meet, we could try to change the cost of an incoming edge by a small amount. However, our assumption on the law does not imply a lower bound on the density on any interval. In Sections~\ref{sec:7.3}--\ref{sec:7.9} we make the change on a pair of edges selected along the paths. We control both the cost of changing the measure and the possibility that some other path becomes optimal. In Sections~\ref{sec:7.10}--\ref{sec:7.12} we use this construction to bound the difference between the two minima. In the coupling, the entire path after the change follows the same rule for assigning costs as the path from the other source.
+
+\subsection{Launch values and intersection}\label{sec:7.1}
+We choose $c>0$ with $|d|\le A_*-2c$ throughout. This is possible by the norm comparison in Section~\ref{sec:2}. For $y\in\Z$ and positive integers $L$ we define
+\[
+Q_y(L)\coloneqq\min_{x\in\Z}\{T((y,0),(x,-L))-dx\}\quad\text{and}\quad X_y(L)\coloneqq Q_y(L)+dy-Q_0(L).
+\]
+Fix a sufficiently large constant $B$ and let $L\coloneqq\lceil k^B\rceil$. Applying Theorem~\ref{st:6.3} with $(n,J,p)=(k,13,2)$ to the approximation and with arbitrary $p\ge2$ to the moment bound, we obtain for $0\le y\le2k$
+\[
+\|X_y(L)+Z^d(y,0)\|_2\le C_Bk^{-13}\quad\text{and}\quad\|Z^d(y,0)\|_p\le C_pk^{\beta_0}\qquad(2\le p<\infty)
+\]
+with $\beta_0<1$ independent of $p$. Here we applied the theorem on the window of radius $k$ centered at $k$, subtracting the value at zero. Negating the maximal score gives $Q$ and the deterministic shift of the launch prices on translation cancels. For the moment estimate we use stationarity of the increments. We use these estimates at two depths in the same undirected environment.
+
+\begin{definition}
+We call the array of arc costs in the ordered model an \emph{ordered table}. We call the four costs of arcs leaving a vertex its \emph{row} in the table. The four column indices refer to the four coordinate directions. We form the \emph{transposed table} by replacing each arc cost by the cost of the reverse arc.
+\end{definition}
+
+We use the exploration in the proof of Proposition~\ref{st:6.1} with finitely many initial vertices, called roots. Each root has a prescribed real initial price. We give each site the smallest sum of a root price and the cost of a path from that root. We call the resulting value its label in the search. This use of label for a site differs from the label $d$ of a Busemann function.
+
+We start with the root prices as our tentative offers. At each step we \emph{settle} a site, meaning that we finalize its least offer, and read the costs of its arcs to unsettled neighbors to make new offers. We always settle a site with the smallest tentative offer, using a fixed order in the event of a tie. We call the preceding vertex on its selected path its parent, unless the site was settled by its initial offer. By the argument in Section~\ref{sec:6}, the labels and parent paths in one such search have the same joint law in the two models. We can also read the rest of the outgoing row at settlement in the ordered table.
+
+We justify applying the search in the plane by exhaustion. For a cost $Y$ with the selected law and upper bound $U=O(1+\log^C(2+k))$ we have $\E e^{Y/U}\le1+(e-1)\E Y/U$, with $\E Y\le1+\E\tau$. A fixed simple path of at most $r$ edges has cost at most $C_1r$ off an event of probability $\exp(-c_1r/U)$. Also one can choose $b$ large and $c_0>0$ small with $4e^{bc_0}\E e^{-bY}<1$ uniformly, since the costs agree near zero and have no atom there. Counting paths shows that some simple $n$-step path from a specified site costs $\le c_0n$ with probability at most $e^{-c_2n}$. In particular, only finitely many sites can be settled below any fixed price, and a fixed finite trial to each vertex ensures that it is reached.
+
+In comparisons at a single depth we suppress $L$ in $X_y(L)$ and $Q_y(L)$. We call the vertex $(x,-L)$ giving the minimum in $Q_y$ the winning launch, and the minimizer the winning path. For $r\ge L$, the vertical trial gives $Q_y+dy\le C_1r$ with the preceding accuracy. Reflection and convexity give $\mu(x-y,-L)\ge A_*|x-y|$. A winning launch with $|x-y|>C_2r$, for large $C_2$, requires a downward deviation by a fixed fraction of the displacement. We sum \eqref{eq:2.5} over these endpoints, using the law of one search in the ordered model. Among remaining competitors a path costs at most $(C_1+|d|C_2)r$ before the launch charge, and the lower path count bounds its length by $C_3r$ with the same accuracy. In particular the minimum is attained, the minimum and its optimizer stabilize as we increase finite sets of launches to the whole row, and summing these bounds at dyadic $r\ge L$ gives $\|Q_y+dy\|_2\le C_4L$. Absolute continuity gives uniqueness by a countable union over distinct simple competitors. We now perform a single search in the transposed table from finitely many launches with prices $-dx$. We reverse the resulting paths and increase the finite set of launches to the entire row. This proves that the vector of values and winning paths for the specified stations has the joint undirected law. We only transfer a single depth at a time. When comparing two depths below, we work first in the undirected model.
+
+Translation gives $\E X_y=0$. In both models, uniformly at the above depths,
+\begin{equation}\label{eq:7.2}
+\E X_y^2=V_d(y)+O(k^{-10})\quad\text{and}\quad\E[(|X_y|-ck)_+^2]=O(k^{-10}).
+\end{equation}
+The first estimate is Cauchy--Schwarz. For the second we use the Lipschitz map $z\mapsto(|z|-ck)_+$ and the bound $C_pk^{2-p(1-\beta_0)}$ for the corresponding second moment at $Z^d$, choosing $p$ large.
+
+\emph{Intersection before the launch row.} Let $i\coloneqq(0,0)$ and $j\coloneqq(k,0)$. We choose $B_0>1$ large enough for the finite approximation and require $B>B_0+1$. Let $L_0\coloneqq\lceil k^{B_0}\rceil$. We use depth to mean minus the vertical coordinate. Let $P_i$ and $P_j$ denote the winning paths from $i$ and $j$, respectively, to depth $L$. We claim that with probability $1-o(1)$ these paths first meet within $O(L_0)$ of the origin and continue together.
+
+We work first with undirected edges. Let $X_k^\circ(L_0)$ denote the difference $X_k(L_0)$ when we restrict both paths to the square of maximum-norm radius $C_5L_0$ about the origin. Taking $C_5$ large enough, we have $X_k^\circ(L_0)=X_k(L_0)$ with probability $1-o(1)$ by the preceding localization bound. Define
+\[
+A\coloneqq\{|X_k(L)-X_k^\circ(L_0)|\le k^{-2}\}.
+\]
+Approximating the two differences by the same $-Z^d(k,0)$, we obtain $\Pb(A)=1-o(1)$.
+
+Let $R\coloneqq\lceil2C_5L_0\rceil$, $a=\operatorname{ess\,inf}\tau$ and $\omega_M(t)\coloneqq\sup_x\nu_M([x,x+t])$. For an edge $f$ in $[-C_6R,C_6R]\times[-3R,-2R]$ with cost $W_f$ and for fixed $\xi>a$ sufficiently close to $a$,
+\begin{equation}\label{eq:7.3}
+\Pb(A,\ f\in P_i\setminus P_j,\ W_f\ge\xi)\le\frac{\omega_M(2k^{-2})}{\nu([a,\xi])}\Pb(f\in P_i).
+\end{equation}
+To prove this, we fix the other costs in a full-measure set and discard the null set of values of $W_f$ giving ties. Between any two values in the indicated event the minimum from $i$ changes by exactly the change of cost, by testing each winner at the other value. The minimum from $j$ is constant by the same argument, and the short problem excludes $f$. On $A$ the difference $X_k(L)$ is restricted to an interval of length $2k^{-2}$, with fixed center $X_k^\circ(L_0)$. The set of values of $W_f$ under consideration has diameter at most $2k^{-2}$. If it is nonempty, lowering the cost from one of its points to below $\xi$ forces use by $P_i$, since every avoiding path retains its old cost. This proves \eqref{eq:7.3} by integration. The ratio is $o(1)$ uniformly, as $\omega_M(t)\le\sup_x\nu([x,x+t])+t$.
+
+We record explicitly the directional control used here and below. Recall that $p_d=(d,b(d))$. For some $\epsilon>0$ and $0<b_0<1$ the bound $|\nabla\mu(e)-p_d|\le6\epsilon$ for a unit vector $e$ implies $-e_2\ge b_0$. In fact $\mu(e)-p_d\cdot e$ is bounded away from zero on the closed upper semicircle by the horizontal slope margin, $\mu(e)\ge A_*|e_1|$ and the uniform strict negativity of $b(d)$. The claim follows by Euler's identity and continuity. The winning launch displacements have bounded speed by localization. Comparing their costs with the rounded contact trial by \eqref{eq:2.8} shows that their deficits divided by length tend to zero, outside events smaller than any inverse power of $k$. By \eqref{eq:6.1} their gradients are within $\epsilon$ of $p_d$. Applying Proposition~\ref{st:6.1} to the two starts with tolerance $\epsilon$, we obtain a downward component at least $b_0$ times length of displacement for every prefix of displacement at least $R$, with the same accuracy.
+
+In particular $P_i$ stays in the indicated horizontal range until its first hit of depth $3R$ for $C_6$ large. Its expected number of edges in the rectangle is $O(R)$. Indeed, we apply the trial and the path count to geodesics to all possible last visits, bounding the count by $O(R^2)$ on failure. We choose $\xi$ so close to $a$ that $O(R^2)\sum_{n\ge R}8^n\nu([a,\xi])^{n/2}=o(1)$. Then every simple path of length $n\ge R$ in the rectangle has at least $n/2$ costs above $\xi$, except with probability $o(1)$. Between the last visit to depth $2R$ before the first hit of $3R$ and that hit, a segment sharing no edge with $P_j$ yields at least $R/2$ occurrences on the left of \eqref{eq:7.3} on $A$ outside the exceptional events just described. The sum of the right sides of \eqref{eq:7.3} over the rectangle is $o(1)O(R)=o(R)$. Dividing by $R/2$, we find that the two paths meet within $O(R)$ of the origin with probability $1-o(1)$. From a common vertex the continuation is unique. We transfer this conclusion to the ordered table by transposition.
+
+\subsection{A price integral}\label{sec:7.2}
+For the rest of the proof of the first bound in \eqref{eq:7.1}, we take $m$ in the range of Theorem~\ref{st:7.1}. We now work with two ordered tables, $\widetilde{W}$ and $W$. Each has the product law. We construct their coupling in Section~\ref{sec:7.12}. We put tildes on distances and launch values computed using $\widetilde{W}$. Within this section we use $g$ for a price function and write the gradient of the norm as $\nabla\mu$.
+
+Let $\Lambda\coloneqq[-L^2,L^2]^2\cap\Z^2$. In the first search we use $\widetilde{W}$ restricted to $\Lambda$ and allow all launches in $\Lambda$ on the row $-L$. For $s\in[-ck,ck]$, we assign initial prices $0$ and $dk+s$ to the roots $i$ and $j$, respectively. Let $\widetilde{T}$ in the following display denote the distance restricted to $\Lambda$. For $x\in\Lambda$, we define
+\[
+g(x)\coloneqq\min\{\widetilde{T}(i,x),dk+s+\widetilde{T}(j,x)\}
+\]
+to be the least price at $x$.
+
+\begin{definition}
+We color $i$ red and $j$ blue as sources. We call a root \emph{strict} if its initial offer is strictly smaller than the arrival price from the other root. We give each vertex the color of the minimizing root, taking red in the case of a tie unless otherwise specified. By an \emph{ancestral path} to a vertex we mean the path of chosen parents read in order from its root. We call the path minimizing $g((x,-L))-dx$ over the launch points the winner of the search.
+\end{definition}
+
+For fixed $s$ the minimizing paths are unique almost surely at each site and in the launch problem. Optimality of prefixes implies that the color is constant along each ancestral path.
+
+Fix $J_0>20B+100$. We specify a good event $\mathcal{G}$ of failure $O(k^{-J_0})$ which works for all these prices. We require the following conditions.
+\begin{enumerate}[label=(\alph*)]
+\item We fix $\eta>0$ small. In each ball of radius $2\eta k$ about a root we require that all sites have the color of that root strictly, meaning that the price from the other root is strictly larger. Indeed both root-to-root distances are at least $(A_*-c/4)k$ except with exponentially small error. In either direction between a root and each site of its ball a coordinate trial costs at most $ck/4$ with the required accuracy by taking $\eta$ small. The triangle inequality now suffices since $|dk+s|\le(A_*-c)k$.
+\item We impose the preceding localization and gradient conclusions on the two individual launch paths. Fix $K$ so large that they and their $(3m+3)$-neighborhoods lie in $[-KL/4,KL/4]^2$. We also require that all full-plane geodesics from either root to sites of $[-KL,KL]^2$ stay inside $\Lambda$. This follows with the required accuracy by coordinate trials and the lower count. Thus both the launch minima and all these paths and labels agree with their full-plane versions.
+\item Let $\sigma\coloneqq b_0/100$ and $r\coloneqq\lfloor b_0m/100\rfloor$. We impose the subchord gradient bound of Proposition~\ref{st:6.1} with tolerance $\epsilon$ and radius $r$ at each vertex of $\Lambda$. Its extra failure probability is at most $CL^4e^{-c_\epsilon r}$, absorbed by taking $C_*$ large. The estimate concerns the full geodesics, including all their parts outside $[-KL,KL]^2$.
+\end{enumerate}
+We say that a path passes the following test if, for all $u,u'$ in path order,
+\begin{equation}\label{eq:7.4}
+|u'-u|\ge r\quad\Longrightarrow\quad u_2-u_2'\ge b_0|u'-u|.
+\end{equation}
+On $\mathcal{G}$ the test holds on both individual winning paths, and on each original ancestral path ending in $[-KL,KL]^2$ whose whole-chord gradient is within $3\epsilon$ of $p_d$. To see this, we apply the gradient estimate at the initial vertex of each subchord. Let $D$ consist of vertices whose original settled path passes \eqref{eq:7.4}. The decision is made before reading their outgoing row, and $D$ contains the ancestors of each of its members. When we mark a tie below, we give blue precedence at the meeting vertex.
+
+We relate this search to one in $W$ with sources $(0,0)$ and $(k+m,0)$ and prices $0$ and $d(k+m)+s$. The coupling may depend measurably on $s,m$. For the next calculation we use full-plane values at depth $L$ in \emph{both} searches. We define
+\[
+G(s)\coloneqq\min(\widetilde{Q}_0,\widetilde{Q}_k+dk+s)-\min(Q_0,Q_{k+m}+d(k+m)+s).
+\]
+The expectation does not depend on the coupling. Indeed, writing a minimum as its first argument minus the positive part of the difference, we obtain
+\[
+\E G(s)=\E(-X_{k+m}-s)_+-\E(-X_k-s)_+.
+\]
+For $x\in\R$, splitting the integral at $s=-x$ when this point is in the interval gives
+\[
+\biggl|\int_{-ck}^{ck}(-x-s)_+\,ds-\frac{(ck-x)^2}{2}\biggr|\le\frac{(|x|-ck)_+^2}{2}.
+\]
+We apply this bound with $x=X_{k+m}$ and $x=X_k$. Since $\E X_y=0$, using \eqref{eq:7.2} and $\|G(s)\|_2=O(L)$ gives
+\begin{equation}\label{eq:7.5}
+\frac{V_d(k+m)-V_d(k)}{2}=\int_{-ck}^{ck}\E[\1_{\mathcal{G}}G(s)]\,ds+O(k^{-10}).
+\end{equation}
+Here we used Cauchy--Schwarz to bound the error from restricting to $\mathcal{G}$ by $O(kLk^{-J_0/2})$. We may use this identity for any coupling as above. In particular, we can construct a different coupling at each $s$ without relating the joint laws at two different prices.
+
+Let $q_i$ and $q_j$ denote the two individual minima in the first square, including the launch charge and excluding the root prices. We define $s_*\coloneqq q_i-q_j-dk$. This makes the two individual optima equal after including the root prices. With probability $1-o(1)$ we have $s_*=-\widetilde{X}_k(L)\in[-ck,ck]$ by \eqref{eq:7.2} and localization. On the intersection event just proved they have a common launch and meet first at a vertex $v_0$ within $o(L)$ of the origin. Every prefix realizes the joint minimum, since an improvement could be continued to a winning launch. On $\mathcal{G}$ the meeting therefore lies outside both strict root balls. In particular it is at least a constant times $k$ from the roots, the launch row and the boundary of $\Lambda$, and the common suffix has positive length.
+
+\subsection{The density of a marked parent}\label{sec:7.3}
+We choose a finite Borel version $\rho$ of the density of $\nu$. We use the corresponding version $\rho_M$ of the density of $\nu_M$ specified after \eqref{eq:2.1}. Define $S_M(t)\coloneqq\nu_M((t,\infty))$ and $r_M(t)\coloneqq\rho_M(t)/S_M(t)$ wherever $S_M(t)>0$. We set the density and the ratio to zero where the survival vanishes.
+
+At a deterministic $s$ we call the collection of selected parent arcs the \emph{forest}. Let $P$ be a possible forest with both roots strict. For an arc from $x$ to $y$ we write $xy$ and define $\Delta_{xy}\coloneqq g(y)-g(x)$ and $a_{xy}\coloneqq(\Delta_{xy})_+$. With respect to Lebesgue measure in the nonroot labels, the joint density for this forest and these labels equals
+\begin{equation}\label{eq:7.6}
+w_P(g)\coloneqq\prod_{xy\in P}\rho_M(\Delta_{xy})\prod_{xy\notin P}S_M(a_{xy})
+\end{equation}
+when the parent differences are positive, and equals zero otherwise. Indeed, in tree order the map to parent costs is triangular with diagonal one. Other costs must exceed the thresholds, also on arcs into roots. Conversely these inequalities certify minimality by summation along each competing path. Conditional on the forest and labels, the other costs are independent with excess survivals $S_M(a_{xy}+t)/S_M(a_{xy})$ for $t\ge0$ wherever the denominators are positive. This conditional description precedes any extra restrictions on those costs.
+
+\begin{lemma}\label{st:7.2}
+At $s_*$ we restrict to strict roots and a common winning launch, with first meeting $v$ distinct from the roots and the launch. We choose the blue incoming parent at $v$ and mark the red incoming arc $wv$. For this forest and mark, the joint density in $s$ and the nonroot labels equals $w_P(g)r_M(\Delta_{wv})$ on the corresponding forest and price event. The launch is a strict descendant of $v$, the vertex $w$ belongs to red, and $\Delta_{wv}>0$.
+\end{lemma}
+
+\begin{proof}
+We use the unique individual minimizing paths to choose the forest, with blue continuation at $v$. We complete the forest by minimizing parents elsewhere. At fixed $s$ we use the substitution giving \eqref{eq:7.6}. Keeping the resulting tree costs fixed, $g(v)$ now has derivative one in $s$ and $g(w)$ has derivative zero. We exchange $s$ for the cost $\Delta_{wv}$, with absolute Jacobian one. In reverse, both winning paths are certified by the parent constraints and this one additional equality, hence their individual costs recover $s_*$. Any further nonparent equality has zero measure since its separate cost would also be fixed. There are finitely many choices of forest and mark. Another winning launch would violate individual uniqueness. Integrating out the other costs therefore replaces precisely $S_M(a_{wv})$ in \eqref{eq:7.6} by $\rho_M(\Delta_{wv})$, proving the assertion.
+\end{proof}
+
+\subsection{Changes of individual costs}\label{sec:7.4}
+We next construct a change of costs near the meeting vertex. We need two properties of the resulting configuration. First, the density ratio in Lemma~\ref{st:7.2} should be small. Second, there should be positive mass on both sides of the costs that we subsequently vary. The following definition specifies both requirements.
+
+\begin{definition}
+Let $l\coloneqq\log k$, $I_-\coloneqq[-2/5,-3/10]$ and $I_+\coloneqq[1/20,1/10]$. For $h>0$, we call a cost $x$ \emph{eligible} if
+\begin{equation}\label{eq:7.7}
+\begin{gathered}
+x\ge a+16h,\qquad\rho_M(x)>0,\quad S_M(x)>0,\quad r_M(x)\le l^4,\\
+\nu_M(x+hI_-)\ge h^2\quad\text{and}\quad\nu_M(x+hI_+)\ge h^2.
+\end{gathered}
+\end{equation}
+\end{definition}
+
+The measure in the following result includes the auxiliary randomness of the change. More precisely, for a Borel set $E$ of tables we integrate the conditional probability that the output belongs to $E$ against the original measure restricted to the input event. We do not normalize this restriction.
+
+\begin{lemma}\label{st:7.3}
+For some $h\downarrow0$ with $h\ge l^{-1/4}$ and $|\log\nu([a,a+h])|=o(l)$ there exists a randomized map on a restriction of the finite product law of mass $1-o(1)$. Its output measure is at most $\exp(o(l))$ times that product law. In the output the individual winners tie at the original $s_*\in[-ck,ck]$, the roots are strict and the launch is common. Their first meeting $v$ is within $O(l)$ of $v_0$, still at distance at least a fixed positive multiple of $k$ from each root, the launch row and the boundary of $\Lambda$. Both entering costs and the first common cost are eligible. All outgoing costs at $v$ are at least $a+16h$.
+\end{lemma}
+
+We prove Lemma~\ref{st:7.3} in several steps. In this subsection we describe the allowed changes of one cost. In Section~\ref{sec:7.5} we bound the cost of going around an exceptional set of arcs. In Sections~\ref{sec:7.6}--\ref{sec:7.8} we select a pair of arcs, one on each path, and ensure that after the changes both paths still minimize at the original relative price. In Section~\ref{sec:7.9} we complete the comparison of the two measures.
+
+\emph{The probability of eligibility.} Ineligibility has probability $o(1)$ uniformly as $h\downarrow0$ and $l\to\infty$. For $\nu$-almost every sample the density is finite, positive and has the sample as a Lebesgue point, and the survival is positive by absolute continuity. By \cite[Theorems~3.20--3.21]{Fol99}, the two interval masses divided by $h$ tend to $|I_\pm|\rho(x)$. Below $M-h$ the same tests work without change. The part just below $M$ has mass at most $\sup_x\nu([x,x+h])$. In the uniform replacement part the two end pieces cost at most $2h$ in probability. On the remainder the two masses are $h|I_\pm|S(M)$, sufficient unless $S(M)<20h$, in which case we discard the entire replacement part. Its ratio $r_M(x)$ is $(M+1-x)^{-1}$, so the ratio test loses at most a further $l^{-4}$.
+
+For a sequence of stages indexed by $t\downarrow0$, we choose $0<u_0<u_1<u_2<t<1$ with
+\[
+A_0\coloneqq\nu([a+u_0,a+u_1])>0\quad\text{and}\quad A_1\coloneqq\nu((a+u_2,a+t])>0
+\]
+by atomlessness and the definition of $a$. At each stage we take $h$ small, then $l$ large, so the ineligible probability is at most $\min(A_0,A_1)/2$. We move to the next stage slowly enough that the two bounds on $h$ in Lemma~\ref{st:7.3} hold, possible since $\nu([a,a+h])>0$ at every fixed stage. We take $M_0>a+3$. Let $b\coloneqq t$ and $\delta\coloneqq\sqrt b$.
+
+\emph{Two ways to replace an ineligible cost.} Let $X$ denote a cost with law $\nu_M$. We first consider the event that $X>a+u_2$ is ineligible. We draw a new value independently from $\nu$ conditioned on the eligible part of $[a+u_0,a+u_1]$. We call this change a \emph{redraw}. The cost strictly decreases. The conditioning event has mass at least $A_0/2$. We compensate for the factor $2/A_0$ in the density by integrating over the ineligible input in Section~\ref{sec:7.9}.
+
+We next consider the event that $X\le a+u_2$ is ineligible. Let $F$ denote the distribution function of $\nu$ and define $G_l(x)\coloneqq\nu\{X\le x,\ X\text{ eligible}\}$ for $x\le a+t$, using the original law in the definition of $G_l$. For a nondecreasing function $H$ we use the convention $H^{-1}(s)\coloneqq\inf\{x:H(x)\ge s\}$. We replace $X$ by $G_l^{-1}(F(X))$.
+
+Indeed $G_l(a+t)>F(a+u_2)$. On the entire lower range $F(X)$ has Lebesgue measure as its unnormalized distribution on $[0,F(a+u_2)]$ by continuity. Its image under $G_l^{-1}$ is dominated by the unnormalized eligible law. The inverse is $F^{-1}(G_l(y))$ almost surely because $G_l(G_l^{-1}(s))=s$ on these positive quantiles and $F^{-1}(F(X))=X$ almost surely. Gaps in the support cause no problem. Since $G_l\le F$, the change is upwards by at most $b$, and is strict almost surely on ineligible inputs by eligibility of the output. Further restrictions preserve these measure bounds.
+
+We also want to decrease the cost of a typical arc by the same deterministic amount $\delta$ while controlling the ratio of the densities at the original and reduced costs. Let $\lambda_k$ and $\epsilon_k$ denote positive sequences tending to zero, to be chosen below.
+
+\begin{definition}
+We call a cost $X$ \emph{regular} if $X\ge a+\lambda_k$, both $X$ and $X-\delta$ are eligible, and
+\begin{equation}\label{eq:7.8}
+\rho_M(X)\le(1+\epsilon_k)\rho_M(X-\delta).
+\end{equation}
+\end{definition}
+
+We choose $\lambda_k$ with $\delta=o(\lambda_k)$ and $\epsilon_k$ tending to zero sufficiently slowly. For densities extended by zero, the truncation boundary and the replacement interval give
+\[
+\|\rho_M-\rho_M(\cdot-\delta)\|_1\le\|\rho-\rho(\cdot-\delta)\|_1+\sup_x\nu([x,x+\delta])+2\delta=o(1)
+\]
+by continuity of translations in $L^1$, which follows by approximating the density in $L^1$ by continuous compactly supported functions and using uniform continuity. This bounds the extra failure of the shifted eligibility test and, multiplied by $(1+\epsilon_k)/\epsilon_k$, the probability that \eqref{eq:7.8} fails. It follows that regularity has probability $1-o(1)$ uniformly.
+
+\subsection{Detours at logarithmic distance}\label{sec:7.5}
+
+\begin{lemma}\label{st:7.4}
+Fix a box of polynomial side length in the ordered model, $P>0$ and a fixed positive multiple of $k$ as a minimum distance from the walls. The following two assertions hold outside an event of probability $O(k^{-P})$. For $T_0$ sufficiently large and $J\coloneqq\lceil Dl\rceil$ with $D$ sufficiently large, around every square of maximum-norm radius $J$ respecting the prescribed distance there exists a closed nearest-neighbor walk within distance $O(J)$ of its center, of length $O(J)$ and step costs $\le T_0$ in either direction, meeting every path from the square to the exterior of that neighborhood. This also holds for radii from $J$ to any fixed multiple of $J$, with proportional bounds.
+
+For each $\xi>0$, taking $T_1$ and then $D$ sufficiently large, every $J$-step segment of a simple minimizing path at distance at least a fixed positive multiple of $k$ from the two endpoints and walls spends at most $\xi J$ on costs above $T_1$. This includes paths minimizing a priced problem. All choices are uniform in $M$.
+\end{lemma}
+
+\begin{proof}
+We first show that all bad components intersecting the box have size $O(l)$. We extend the table if necessary. We call a site \emph{bad} if at least one of its eight incident costs exceeds $T_0$, and good otherwise. Let $p\coloneqq8\Pb(\tau+1>T_0)$. For $n$ distinct sites the probability all are bad is at most $p^{n/4}$, by considering the largest of the four coordinate parity classes. We take two sites to be adjacent for this argument if their maximum-norm distance equals one, and use the term \emph{star-connected} for connectivity with this adjacency. A depth-first traversal of a spanning tree encodes each connected set of size $n$ containing a given vertex in $C^n$ possibilities. Taking $T_0$ large makes all bad components intersecting the box of size $O(l)$ with the stated accuracy.
+
+We next enclose each finite star-connected set by a closed walk. For a finite star-connected set $K$ we take the union of closed squares of radius $3/5$ about its vertices. The interiors connect. The outer boundary is a simple rectilinear circuit of length $O(|K|)$, since the side length is nonintegral and hence on the grid of sides there can be no corner at which opposite occupied sectors touch only at the corner. The boundary cycles are disjoint and connectedness gives a single outer cycle. We traverse it, rounding to nearest lattice sites. Each change of rounded site is a unit step since no straight segment has fixed coordinate half-integral. Each square side accounts for boundedly many steps. All resulting sites have maximum-norm distance one from $K$. Any lattice step crossing the circuit has one of its endpoints as a rounded site there, proving separation. For a bad component the walk is good at every site.
+
+We now prove the first assertion. We adjoin to the square boundary all bad components at star distance at most one from it. The outer walk just constructed is good and encircles the square. If the augmented set has size more than a large multiple of the radius, at least half of a connected set rooted at a specified boundary point is bad. We sum $C^n2^np^{n/8}$ over such sizes, enlarging $T_0$ first. Taking $D$ large enough, we may sum over the polynomially many centers and radii.
+
+We now prove the second assertion. For each bad component $K$ met on the segment in the second assertion, the endpoints of the full optimizer are outside its enclosing walk. Between the first and last contacts with this walk the optimizer spends at most $CT_0|K|$, by replacement. This accounts for all visits to $K$, even with repeated excursions. For a large positive integer $L_0'$, both endpoints of any arc on the segment costing more than $CT_0L_0'$ are in a common bad component of size at least $L_0'$. We bound the total size $n$ of distinct such components touching a $J$-step segment. If $n\ge\epsilon_0J$, we order one root per component by first visit. For $r\le n/L_0'$ roots there are at most $k^{C_1}4^r\binom{J+2r}{2r}$ choices, since the absolute coordinate changes have sum at most $J$. Compositions of $n$ and the connected sets give at most $C_2^n$ more choices, against probability $p^{n/4}$ for the distinct sites. First we make $C_2p^{1/4}$ small. Then
+\[
+\log\biggl(4^r\binom{J+2r}{2r}\biggr)\le Cr(1+\log(1+J/r))=o_{L_0'\to\infty}(n)
+\]
+uniformly for fixed $\epsilon_0$. We sum over $r,n$ and choose $D$ large. Taking $\epsilon_0<\xi/(CT_0)$ and $T_1=CT_0L_0'$ proves the result.
+\end{proof}
+
+\subsection{Two arcs at each of a sequence of prices}\label{sec:7.6}
+We work at the tie $s_*$. We write $Y$ for the initial ordered table, $P_1$ and $P_2$ for the two individual winners, and $q$ for the common optimum including the two prices. We keep the root prices fixed as we vary the table. For $x\in\Lambda$, define $C_0(x)$ to be the least cost from $x$ to the launch row in $Y$, including the terminal charge $-dz$ at a launch $(z,-L)$. Optimality of the two paths implies
+\[
+g(x)+C_0(x)=q\quad\text{for}\quad x\in P_1\cup P_2.
+\]
+In Sections~\ref{sec:7.6}--\ref{sec:7.9} we use $D$ for the constant in Lemma~\ref{st:7.4}. Let $J\coloneqq\lceil Dl\rceil$. Let $B_0$ and $B$ denote the maximum-norm squares centered at $v_0$ of radii $RJ$ and $RJ+\lceil l\rceil$, respectively, for a fixed large integer $R$ to be specified. These symbols for squares are used only in the proof of Lemma~\ref{st:7.3}. We impose the tests below simultaneously at all possible locations inside the box having the indicated distance from the walls. This allows us to use them at the random point $v_0$.
+
+\emph{The arcs on the two paths.}
+
+We call the portions of $P_1$ and $P_2$ up to $v_0$ the two incoming arms. We consider the last $J$ steps of each arm and the first $J$ of the common portion. Each list has total cost at least $c_0J/2$ by the path count with $D$ large. We require on each list that entries outside the following moderate class have total cost $\le c_0J/50$. For unbounded support we take $b_1$ large by Lemma~\ref{st:7.4} so that costs above $b_1$ contribute at most $c_0J/200$. For bounded support we take $b_1$ close enough to the essential supremum from below, charging the supremum for each such exclusion in the count below. We increase $M_0$ beyond $b_1+a+3$. Fix $a_1>a$ close to $a$, small $m_1>0$, large $M_1$ and then $0<d_0<\min(c_0,a_1-a,1)/200$ sufficiently small.
+
+\begin{definition}
+We call $X$ a \emph{moderate} cost if
+\begin{gather*}
+a_1\le X\le b_1,\qquad\rho(X),\rho(X-d_0)\in[m_1,M_1],\\
+|\{t\in[0,4d_0]:\rho(X-t)\notin[m_1,M_1]\}|<d_0/100\qquad\text{and}\qquad X,\ X-d_0\text{ eligible}.
+\end{gather*}
+\end{definition}
+
+On $[a,b_1]$ the excluded probability can be made arbitrarily small. We first restrict the density at the sample and stay away from $a$. For the shifted test we use $L^1$ translation continuity of the indicator of the density range on an enlarged compact interval and the bound $M_1$ on the input density. One-sided differentiation of this indicator and bounded convergence give the exceptional length test. Finally the Lebesgue measure of ineligible points in the density range on $[a_1-4d_0,b_1]$ tends to zero by the proof of \eqref{eq:7.7}, so both eligibility tests cost $o(1)$. All these windows lie below the cap. For any test of single-arc failure probability $p$ the probability of $\zeta J$ failures on some simple $J$-step path is at most $k^{C'}8^Jp^{\zeta J}$. Choosing $\zeta$ small, $p$ sufficiently small and then $D$ large establishes the required bound on the sum of the costs outside the moderate class.
+
+In the next construction indices $i=1,2$ indicate arms and $j$ numbers successive prices. We select at least $c_*l$ levels $t_1>t_2>\cdots$ with separations at least $4b_1$ and a pair of moderate arcs $f_{ij}=x_{ij}y_{ij}$ at each, one per incoming arm, satisfying
+\begin{equation}\label{eq:7.9}
+g(v_0)-c_0J/2<t_j<g(v_0)\quad\text{and}\quad g(x_{ij})<t_j<g(y_{ij})-4d_0.
+\end{equation}
+Indeed each incoming list covers this price range before exclusions. Each loses length at most $c_0J/50+4d_0J$, leaving an intersection of length at least a fixed multiple of $J$. We repeatedly take a rational point by a fixed enumeration and remove its $4b_1$-neighborhood. We call the resulting arcs \emph{gates}. They are distinct, in reverse path order on each arm. Both endpoint prices are within $b_1$ of their level, so the earlier pair has both tails above the next level.
+
+\emph{Uniform bounds for sets of arcs.} We use two further uniform counts. When testing connectivity of an arc set we ignore orientation but opposite arcs count separately. There are at most $k^{C'}C_7^n$ connected sets of $n$ arcs by doubled traversals. With failure $O(k^{-P})$ for arbitrary fixed $P$,
+\begin{enumerate}
+\item each such set has at most $\epsilon_k'(l+n)$ nonregular arcs with $\epsilon_k'\downarrow0$,
+\item each of size $n\ge C_8l$ has at least half its arcs eligible and of cost at least $2c'$ for some small fixed $c'>0$ and large $C_8$.
+\end{enumerate}
+For (i) we sum $k^{C'}(2C_7)^np_k^{\epsilon_k'(l+n)}$ with $p_k=o(1)$ and $\epsilon_k'$ tending to zero slowly. For (ii) we use the same count with sufficiently small constant failure probability. We take $c'$ below half the smallest moderate output after a reduction up to $4d_0$. Every arc counted in (ii) stays above $c'$ even in the pointwise minimum of all tables used below, since redraws apply only to ineligible arcs and regular reductions vanish.
+
+We apply Lemma~\ref{st:7.4} around the square of radius $(R+2)J$. Its walk costs $O_R(J)$ in either direction in every modified table, since increases are at most $b$. For any priced optimizer, the portion containing its visits to $B$ and neighboring sites, including departing steps, has length at most $C_RJ$. Indeed, we substitute the enclosing walk between first and last contacts and apply (ii). The same argument at radius $2J$ bounds the original cost between any gate tail and each of the first $J$ common suffix tails on its path by $C_1J$ independently of $R$.
+
+\emph{The successive changes.} Let $m_s$ be a positive integer with $m_s=o(l)$. We fix it in Section~\ref{sec:7.8}. We refer to the first $m_s$ moderate arcs on the common suffix as the \emph{reserved arcs}. They occur within the first $J$ steps of the suffix. Indeed, the sum of the moderate costs on this list is at least $c_0J/2-c_0J/50$ and each is at most $b_1$. We decrease each of these $m_s$ costs by $d_0$. Let $\Delta_s\coloneqq m_sd_0$ denote their total decrease. We exclude these arcs and all gates from the following operation.
+
+Let $t_0\coloneqq\infty$. At step $j$ we consider all remaining arcs with tails $x\in B$ satisfying $t_j<g(x)\le t_{j-1}$. We apply the following rules to their original costs $X$.
+\begin{enumerate}[label=(\alph*)]
+\item If $X$ is ineligible and $X>a+u_2$, we redraw it.
+\item If $X$ is regular, we decrease it by $\delta$.
+\item If $X$ is ineligible and $X\le a+u_2$, we replace it by $G_l^{-1}(F(X))$ when $x\in B_0$.
+\end{enumerate}
+All other costs remain as they were after step $j-1$. By construction, the processed arcs in $B_0$ are now eligible and all increases are in $B_0$.
+
+Let $Y_j$ denote the resulting table just before we decide how to change the gates at level $t_j$. We define $C_j(y)$ as we defined $C_0(y)$, now using $Y_j$. Let $F_j$ denote $q$ minus the minimum in $Y_j$ including both charges. For $i=1,2$ we define
+\begin{equation}\label{eq:7.10}
+b_{ij}\coloneqq q-g(x_{ij})-Y_{f_{ij}}-C_j(y_{ij}).
+\end{equation}
+Here $b_{ij}$ denotes the decrease in price if we follow the old path to $x_{ij}$, traverse the gate and then take the best continuation from $y_{ij}$. We illustrate the choices of the gates in Figure~\ref{fig:4}. No change has tail of old price $\le t_j$. All prefixes to such sites survive, and a trial using a change already has price above $t_j$ at the first changed tail. It follows that prices there are unchanged and $b_{ij}\le F_j$ by testing the concatenation in \eqref{eq:7.10}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.847cm,y=-0.847cm,
+  bl/.style={color={rgb,255:red,22;green,59;blue,89}},
+  rd/.style={color={rgb,255:red,152;green,63;blue,37}},
+  tl/.style={color={rgb,255:red,0;green,100;blue,91}},
+  thin path/.style={line width=0.9pt},
+  thick arrow/.style={line width=1.6pt,-{Stealth[length=3.2mm,width=2.4mm]}},
+  dot/.style={circle,fill,inner sep=0pt,minimum size=4pt}]
+\draw[-{Stealth[length=2mm,width=1.6mm]}] (0.87,0.68) -- (0.87,5.80);
+\node at (0.87,6.05) {$g$};
+\draw[gray,dashed,line width=0.6pt] (1.28,1.78) -- (9.90,1.78);
+\node[anchor=west] at (9.95,1.78) {$t_{j+1}$};
+\draw[gray,dashed,line width=0.6pt] (1.28,3.04) -- (9.90,3.04);
+\node[anchor=west] at (9.95,3.04) {$t_j$};
+\draw[bl,thin path] (2.70,0.98) -- (2.92,1.27);
+\draw[bl,thick arrow] (2.92,1.27) -- (3.60,2.18);
+\draw[bl,thin path] (3.60,2.18) -- (3.93,2.49);
+\draw[bl,thick arrow] (3.93,2.49) -- (4.28,3.43);
+\draw[bl,thin path] (4.28,3.43) -- (4.83,4.11) -- (5.98,4.70);
+\draw[rd,thin path] (9.25,0.98) -- (8.95,1.45);
+\draw[rd,thick arrow] (8.95,1.45) -- (8.32,2.07);
+\draw[rd,thin path] (8.32,2.07) -- (7.95,2.34) -- (7.60,2.68);
+\draw[rd,thick arrow] (7.60,2.68) -- (7.37,3.55);
+\draw[rd,thin path] (7.37,3.55) -- (6.95,4.30) -- (5.98,4.70);
+\draw[thin path] (5.98,4.70) -- (6.20,5.12);
+\draw[tl,thick arrow] (6.20,5.12) -- (6.76,5.83);
+\node[dot] at (2.92,1.27) {};
+\node[dot] at (3.93,2.49) {};
+\node[dot] at (8.95,1.45) {};
+\node[dot] at (7.60,2.68) {};
+\node[dot] at (6.20,5.12) {};
+\node[circle,fill,inner sep=0pt,minimum size=6pt] at (5.98,4.70) {};
+\node[bl] at (2.70,0.68) {$P_1$};
+\node[rd] at (9.25,0.68) {$P_2$};
+\node[anchor=east] at (3.85,2.47) {$x_{1j}$};
+\node[anchor=east] at (4.12,3.45) {$y_{1j}$};
+\node[anchor=west] at (7.68,2.65) {$x_{2j}$};
+\node[anchor=west] at (7.45,3.55) {$y_{2j}$};
+\node[anchor=east] at (5.88,4.68) {$v_0$};
+\node[anchor=west] at (6.85,5.88) {reserved arc};
+\end{tikzpicture}
+\caption{Selection of the gates in \eqref{eq:7.9}. The vertical coordinate denotes increasing arrival price $g$ down the page, independently of lattice height. Each dashed line passes through one gate on each incoming arm. We consider the pairs in order of decreasing price, starting near the meeting $v_0$. The reserved arcs lie on the common continuation.}\label{fig:4}
+\end{figure}
+
+We say that pair $j$ \emph{succeeds} if $F_j-b_{ij}\le d_0$ for both $i$. If the pair fails, we decrease by $d_0$ the cost of each gate with $F_j-b_{ij}>d_0$ and proceed to the next level. We claim that this decrease preserves the optimum. Even after the reduction the first changed gate takes the price strictly above $t_j$ by \eqref{eq:7.9}. Thus old prices up to $t_j$ persist and no minimizing path can use two gates of this pair, since its second tail has price below $t_j$. Using a newly discounted gate would then cost at least $q-b_{ij}-d_0>q-F_j$.
+
+At the first success we stop the iteration. We prove that this happens within the available list of pairs in Lemma~\ref{st:7.6}. Let $\Delta\coloneqq b_{1j}+2d_0$ and $d_i\coloneqq\Delta-b_{ij}$. Then $d_i\in[d_0,3d_0]$ and $\Delta\ge F_j+d_0$. We decrease the cost of gate $i$ by $d_i$ to obtain $Y^*$. The old prefixes through the gate tails, the gates and the $Y_j$-optimal continuations give walks of price at most $q-\Delta$. As before, a minimizing path uses at most one of the pair. With that gate it costs at least $q-b_{ij}-d_i=q-\Delta$, without either it costs at least $q-F_j$. Both walks are optimal and loop-free. After the gates their vertices have $g>t_j$, since lower labels have retained their prices. We use a common continuation after the first contact and denote the union of these two selected paths by $\Gamma$.
+
+Neither continuation can meet either prefix through a gate tail, since the old price along these prefixes is below $t_j$.
+
+\subsection{Control of all accumulated decreases}\label{sec:7.7}
+We must bound $F_j$ even if an optimizer uses several gates at earlier levels. The estimate below is uniform in the number of reserved arcs. This lets us choose $m_s$ only after we have bounded the other contributions to $F_j$.
+
+For each $j$, define $F_j^0$ as the gain $q$ minus the minimum when we remove from $Y_j$ all decreases on reserved arcs and gates, keeping every other change.
+
+\begin{lemma}\label{st:7.5}
+Outside a further event of probability $O(k^{-P})$ for any prescribed $P$, the following bounds hold simultaneously at all reached indices, with deterministic errors independent of $m_s$.
+\[
+F_j\le\Delta_s+o(l)\quad\textup{and}\quad F_j^0\le o(l).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Squares containing the ineligible arcs.} Fix a large constant $C_2$. We claim that for each connected set of at most $C_2l$ arcs within $O(l)$ of $B$ we can cover the endpoints of its ineligible arcs by interiors of integer squares with pairwise maximum-norm distance greater than one and total original boundary cost $o(l)$ in both directions. The claim is simultaneous over these arc sets. By count (i) in Section~\ref{sec:7.6}, there are $o(l)$ ineligible arcs in each set. We start one square at the tail of each of these arcs with a common integer radius $r_l\to\infty$ so slow that their total initial radius is $o(l)$. We merge any two at distance at most one into a containing square of radius the sum plus one. For this we round the midpoint of each coordinate range. When no two squares need to be merged, we inspect an unaccepted boundary. We accept it if its two-direction cost is at most $C_5$ times the radius, and on failure we record the boundary and enlarge its radius by one. We require inspection again after merger or enlargement. We use fixed deterministic choices.
+
+Failed boundaries are disjoint since each becomes strictly interior and all subsequent mergers preserve containment. The failure probability of any fixed boundary of radius at least $r_l$ is at most $p_l=o(1)$. Indeed, we truncate at a fixed height, use the variance estimate for the bounded independent sum, and bound the remainder by uniform integrability and Markov's inequality, taking $C_5$ larger than the uniform expected cost per unit radius. We stop at $\lceil\eta l\rceil$ failures, for fixed $\eta>0$. For the count, we specify the connected set, the initial ineligible subset and one bit per inspection. The number of acceptances is bounded by the number of initial squares plus the number of mergers. Thus the number of records is $\exp(O_\eta(l))$. For each record we drop the acceptance and original selection tests. The prescribed disjoint failed boundaries cost at most $p_l^{\lceil\eta l\rceil}$ in probability. This proves the assertion by choosing $\eta\downarrow0$ slowly, since every enlargement and merger adds only one to the total radius. The final squares avoid the roots, walls and launch row.
+
+\emph{Comparison with an earlier stage.} We start from a simple optimizer in $Y_j$. Among its previously discounted gates we choose the first in path order, of index $i<j$, after which the path uses no decrease made strictly after the decision at $i$. If none exists this comparison is terminal. Otherwise we denote the gate tail by $x$ and the actual prefix price there by $p$. In the table just after decision $i$ we use the original minimizing prefix to $x$ followed by the current continuation starting with the gate. The prefix was unchanged there, and every later change on this continuation was an increase. The optimum just after the decision was $q-F_i$. Thus $q-F_i\le g(x)+q-F_j-p$, or
+\begin{equation}\label{eq:7.11}
+F_j-F_i\le g(x)-p.
+\end{equation}
+We iterate from $i$ to get a strictly descending chain of indices.
+
+For each nonterminal comparison we take the portion from the first decreased tail to $x$, possibly empty. Its entry price $p_0$ is at least the old label there, hence above $t_j$. Its cost is at most $t_i-t_j-(F_j-F_i)$ by \eqref{eq:7.11} and $g(x)<t_i$. Summed over the chain these costs are $O(l)$ by telescoping. Indeed the levels span $O(l)$ and $|F_j|=O(l)$ by testing the old path for one direction and replacing the portion of a new path in the changed region by the enclosing walk in the original table for the other. For a terminal comparison we include the part from the first visit to $B$ through the last departing arc, of length $O_R(l)$ if present.
+
+The union of the nonterminal portions has $O(l)$ distinct arcs. To see this, we connect them by the old arm pieces to $v_0$, adding $O(l)$ arcs, and use count (ii) for the pointwise minimum table and the bound on total cost. We join the terminal portion by a coordinate path of length $O_R(l)$ if needed. The boundary assertion applies for a fixed large enough $C_2$, and encloses every redraw on the portions. Even counted with multiplicity, regular reductions sum to $o(l)$, since each is at most $2\delta/\lambda_k$ times the new cost and the terminal portion can be charged by its length times $\delta$.
+
+\emph{A modification of the price function.} The preceding argument bounds the cost decreases on regular arcs. To account for the redraws, we modify the price function so that it is constant on each of the squares just constructed. We want the modified function to retain enough of the price decrease between two successive gates to control their contributions.
+
+For every enclosing square we take the interval of old labels from the minimum to the maximum on its boundary. Let $E$ denote their union. It has length $o(l)$ by the boundary cost in both directions. Define $\phi(s)\coloneqq s-|E\cap(-\infty,s]|$. It is increasing in the weak sense, $1$-Lipschitz, and constant on each such interval. Let $H\coloneqq\phi(g)$ off square interiors and extend by the constant boundary value inside each. Then $H\le\phi(g)$, with equality on both old paths. Indeed a minimizing priced prefix to an interior site crosses its boundary with no higher label, and on the old paths a later crossing has no lower label. Every original cost bounds the corresponding rise of $H$ because an edge touching an interior stays in the closed square. A redraw on the portions has zero rise. Both properties continue to hold after imposing an upper cap.
+
+In a nonterminal comparison let $H_1\coloneqq H\wedge\phi(t_i+4d_0)$. In the terminal comparison we use $H_1\coloneqq H$ and take the segment from the first decreased tail to the launch $w$, with entry price $p_0$ as above. If the path uses no decrease, then $F_j\le0$ and we need no further estimate at this step. In the nonterminal case let $z_*\coloneqq g(x)$ and $I_j\coloneqq[t_j,t_i+4d_0]$. In the terminal case let $z_*\coloneqq g(w)$ and $I_j\coloneqq[t_j,\infty)$. The last vertex in the former case belongs to an old path and in the latter case lies outside the squares. Hence the final value of $H_1$ is $\phi(z_*)$ in both cases. Its entry value is at most $\phi(p_0)$. We obtain
+\[
+z_*-p_0\le H_1(\text{last})-H_1(\text{entry})+|E\cap I_j|.
+\]
+This holds also for $z_*<p_0$ by monotonicity of $s-\phi(s)$. We subtract the actual cost of this segment from both sides. The left side now bounds $F_j-F_i$ by \eqref{eq:7.11}, or $F_j$ in the terminal case since $q$ is bounded by $g(w)$ plus the launch charge.
+
+In the sum of rises less costs only decreases can contribute positively. Redraws have zero rise and regular reductions have already been bounded. The reserved arcs have zero rise under a nonterminal cap, as their endpoints lie on the old suffix above $t_i+4d_0$. In the terminal comparison they cost at most $\Delta_s$ in total. Earlier discounted gates of index $r<i$ likewise have zero rise in a nonterminal comparison.
+
+Every remaining discounted gate in the segment has index $i\le r<j$ in a nonterminal comparison, or $r<j$ in a terminal one. After its head the path must visit a tail of a decrease made after decision $r$, hence of old label at most $t_r$, or this gate would have been selected first. In a nonterminal comparison this happens by the time the path reaches $x$, since the rest has no decrease later than decision $i$, and $i\le r$. At the head of the gate, $H_1$ is at least $\phi(t_r+4d_0)$, by \eqref{eq:7.9} and equality of $H$ and $\phi(g)$ on the old paths. At the subsequent tail, $H_1$ is at most $\phi(t_r)$. The downward variation of $H_1$ therefore covers $[\phi(t_r),\phi(t_r+4d_0)]$. These intervals have disjoint interiors across indices. A downward step gives surplus at least its drop and cannot itself be a gate on an old path. At most two gates per index contribute losses totaling $\le2d_0$, while the drop covers $4d_0-|E\cap[t_r,t_r+4d_0]|$. The uncovered loss is therefore bounded by that intersection length. These original intervals are disjoint within $I_j$. Along the chain the $I_j$ have multiplicity at most two by level spacing. Telescoping gives $F_j\le\Delta_s+4|E|+o(l)$ at the starting index. For $F_j^0$ we use the terminal comparison alone with no gate or reserved reductions. All size bounds used here can charge the reserves by $Jd_0$ in the rough estimates, independently of $m_s$.
+\end{proof}
+
+\subsection{Selection and restoration}\label{sec:7.8}
+The construction up to this point can change many coordinates of the table. We need to specify, from the output, the locations at which we changed the original costs. In the next lemma, given the two selected paths, we call the list of locations and rules for the retained increases outside those paths a \emph{record}. All probability assertions in the lemma refer to the simultaneous events constructed in Sections~\ref{sec:7.5}--\ref{sec:7.7}.
+
+\begin{lemma}\label{st:7.6}
+A fixed $R$ and $m_s=o(l)$ can be chosen so that a pair succeeds after $o(l)$ decisions. The two paths meet at a vertex $v$ at distance at least $3J$ from the complement of $B_0$. Off $\Gamma$ all entries may be restored to their initial values except $o(l)$ increases, with $\exp(o(l))$ possible records, keeping the paths optimal at unchanged prices. From the successful gates through the first common step the path costs, except possibly the successful gates, are eligible. Every outgoing arc at $v$ costs at least $a+16h$.
+\end{lemma}
+
+\begin{proof}
+\emph{An upper bound on the number of unsuccessful pairs.} We define $\bar b_{ij}$ by \eqref{eq:7.10} requiring the continuation to stay in $g>t_j$. The old path is allowed. Then $\bar b_{ij}\le b_{ij}$, with equality when $F_j-b_{ij}\le d_0$. Indeed, if an optimal continuation for $b_{ij}$ reaches a vertex with $g\le t_j$, the price of the path through the gate at that vertex exceeds $t_j+4d_0$ by \eqref{eq:7.9}. Substituting the old minimizing prefix would give a path of total price less than $q-b_{ij}-4d_0\le q-F_j-3d_0$, a contradiction.
+
+If another pair is reached, we follow the old arm from the next gate through gate $j$ and then the restricted continuation. This gives
+\[
+\bar b_{i,j+1}\ge\bar b_{ij}+d_0\1_{\{F_j-b_{ij}>d_0\}}-e_{ij},
+\]
+where we write $e_{ij}$ for the sum of the increases on the intervening old arm. Indeed all vertices after the next gate lie above $t_{j+1}$ in old price and the restricted continuation undergoes no further increases. We erase loops if needed. Thus $\sum_je_{ij}\le Jb$ by disjointness. Testing the old suffix at the first pair gives $\bar b_{i1}\ge\Delta_s-C_RJb$. We write $E_l=o(l)$ for the uniform upper error in Lemma~\ref{st:7.5}. Since $\bar b_{ij}\le F_j\le\Delta_s+E_l$, the total number of earlier gate reductions is at most $2(E_l+(C_R+1)Jb)/d_0=o(l)$. Every failure requires a reduction and there are at least $c_*l$ pairs, proving success.
+
+\emph{Location of the new meeting.} We take $m_s=\lceil\sqrt{l(1+E_l+Jb)}\rceil$. Then $1+E_l+Jb=o(m_s)$ and $m_s=o(l)$. Testing the old paths gives $\Delta\ge\Delta_s-O_R(Jb)$. Without gate and reserve reductions the gain is at most $E_l$. Hence every selected optimizer uses more than half of the reserves, or its gain would be at most $E_l+\Delta_s/2+o(m_s)$ by the gate count including the two final changes. Since the two sets of reserved arcs used have nonempty intersection, the paths share a reserved tail $z_0$ after both successful gates. From a successful tail $x$ to $z_0$ the new cost is at most $g(z_0)-g(x)+C_RJb\le C_1J+C_RJb$, by testing the old path and using the unchanged price at $x$. Count (ii) in Section~\ref{sec:7.6} bounds the new length by $C_2J$ with $C_2$ independent of $R$ since $C_Rb\le1$ eventually for each fixed $R$. We may therefore choose $R>C_2+5$ from the outset. The common meeting and the portions through its first common step have the required margin. All tails after the gates in these portions have $g>t_j$, so every outgoing arc there is eligible. Earlier gates and reserved arcs have this property by the definition of moderate costs whether reduced or left alone.
+
+\emph{Restoration of costs outside the selected paths.} We call a tail $x$ \emph{active} when $g(x)>t_j$. To start the restoration, we define a table $Y'$ by retaining $Y^*$ on $\Gamma$ and reverting to $Y$ elsewhere, with the exception that we also retain every increase at a tail on $\Gamma$.
+
+For regular off-path arcs at active tails in $B$ we have $Y_f'-Y_f^*=\delta$ except for $o(l)$ earlier gates or reserves. Later gates are inactive. A negative difference can occur only on a nonregular arc in $B_0$ and is bounded below by $-b$.
+
+We first let $D'$ denote the set of vertices of $\Gamma$. We consider simple directed paths of positive length ending in $D'$, with no internal vertex there, all tails active and in $B$, and using no arc of $\Gamma$. The initial vertex is allowed to belong to $D'$. If one has $\sum_f(Y_f'-Y_f^*)<0$, we add its vertices to $D'$ and retain all its increases at their auxiliary values in $Y'$. We iterate by a deterministic rule. Each step retains a new increase. Previously selected arcs have both endpoints in $D'$ and cannot occur again, since a one-step negative path must retain a new increase.
+
+All visits of $\Gamma$ to $B$ and its immediate neighbors lie on two subpaths connected through $v$, of total length $O_R(l)$ by the surrounding walk bound. Each added path connects to them directly or through previous additions. Let $N$ denote the total length of the added paths. By count (i), the nonregular count is at most $\epsilon_k'(O_R(l)+N)$, and the global $o(l)$ exceptions to the regular rule are counted only once. Since $b=o(\delta)$ at least half the arcs on each negative path must be nonregular or exceptional. Writing $r_l=o(l)$ for the number of exceptions, we have
+\[
+N/2\le\epsilon_k'(O_R(l)+N)+r_l.
+\]
+Since $\epsilon_k'\to0$, this implies $N=o(l)$. The initial retained increases at tails of $\Gamma$ are also $o(l)$ by count (i) applied after adjoining neighboring arcs. To specify the additions we choose one root per connected component among $O_R(l)$ possible path sites. Choosing $o(l)$ roots costs $\exp(o(l))$ by the binomial bound. Doubled traversals, lengths, orientations and bits for retained increases cost at most $C^N$ more. Choosing the initial increases costs $\exp(o(l))$ as well. We do not need the order of the additions.
+
+We now show that the two paths in $\Gamma$ remain optimal in $Y'$. Old prices up to $t_j$ still hold. Indeed the first change on a trial either has an active tail or is a successful gate crossing strictly above $t_j$, and all old prefixes up to that price survive. Active vertices still have price above $t_j$. A minimizing path for $Y'$ therefore cannot return to an inactive vertex from an active one. We split the path at contacts with $\Gamma$. Off $\Gamma$ the difference $Y'-Y^*$ vanishes on any initial inactive part. We divide the active remainder into maximal stretches with tails in $B$ and stretches outside, where the differences vanish. A stretch ending outside $B$ can have negative total only if it meets $B_0$. In this case its length is at least $l-1$. On such a connected stretch count (i) and the global $o(l)$ exceptions leave a majority of regular nonexceptional arcs, which compensate for every loss. This covers exits to launches. A remaining stretch ends on $\Gamma$ and splits at visits to $D'$ into parts of nonnegative total by termination. The competitor pays at least its $Y^*$ price. Both paths in $\Gamma$ retain their costs and optimality. At $v$ every increase was kept, and restoring a decrease only raises the cost.
+\end{proof}
+
+\subsection{The final common displacement}\label{sec:7.9}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{st:7.3}]
+Let $X_i$ be the original successful costs. We decrease both of their current values by a common $U$, uniform on the subset of $[0,d_0/2]$ where $X_i-d_i-U$ is eligible and has density in $[m_1,M_1]$ on each arm. The moderate tests lose length at most $2d_0/100$. The remaining eligibility exclusion has length $o(1)$ by the Lebesgue measure estimate on $[a_1-4d_0,b_1]$. These bounds hold for each selected pair since the displacement has unit speed and total reduction at most $3.5d_0$. In particular the conditional density is bounded by $3/d_0$ for large $k$. The gates still cross strictly above $t_j$ and other changes have active tails. The previous argument for prices up to $t_j$ and use of at most one gate shows that the optimum falls by exactly $U$ on both paths. Both roots stay strict since their prices are below the gate level and all their old competing prefixes of low price are unchanged. Lemma~\ref{st:7.6} gives the location and the remaining eligibility assertions.
+
+We verify the measure comparison before appealing to any uniqueness in the output. We generate all redraws independently in advance. We bound the density of $U$ by $3/d_0$ on the allowed set and fix $U$ for now. We partition the original data by the output paths, the two successful gate locations and the types and locations of the retained changes. We keep each old value at a retained redraw as an extra integration variable. On a fixed piece all other coordinates apart from the two successful ones are identities, regular or fixed moderate decreases, upward maps, or retained redraws. These coordinate maps are independent of the two successful inputs, though the piece itself may depend on them.
+
+We write $f_i=x_iy_i$ for the two successful gates. By \eqref{eq:7.10} and $q=g(x_i)+Y_{f_i}+C_0(y_i)$, we have
+\[
+b_{ij}=C_0(y_i)-C_j(y_i).
+\]
+The first term can be computed in the old table with both gates deleted. The old suffix is optimal and avoids both by increasing labels through the common level. We compute the second term in the output with both gates deleted. The chosen continuation avoids them and still costs $C_j(y_i)$, and any improvement there would improve a priced winner. Thus the translation amounts are determined by the other coordinates, including retained old values, with no need to recover undecided histories. The two maps are
+\[
+X_1\longmapsto X_1-2d_0-U\quad\text{and}\quad X_2\longmapsto X_2-2d_0-U-b_{1j}+b_{2j}.
+\]
+We apply Fubini, translating these two coordinates on the measurable piece with absolute determinant one. Their density ratio is at most $(M_1/m_1)^2$. Each other fixed moderate decrease contributes a factor of at most $M_1/m_1$, and each regular decrease contributes a factor of at most $1+\epsilon_k$. The increasing map has domination factor one. For $r$ retained redraws the factor $(2/A_0)^r$ is canceled by integrating the old values after dropping every condition on them except ineligibility, of mass at most $(A_0/2)^r$. Unused redraws integrate to one. In particular every piece has absolutely continuous image.
+
+For counting, almost surely in the output product law the two individual optimal paths are unique. They recover $\Gamma$ and the price difference, hence also the new meeting. There are $O_R(l^2)$ possibilities for the old center and then $O_R(l)$ arcs of the paths in $B$. We specify the successful gates by two positions. Their preceding prefixes are unchanged. On the remaining path arcs with tail in $B$, all tails are active and the default transformation is the regular decrease. Exceptions are $o(l)$ nonregular arcs, earlier gates and reserves. The choices of positions and change types including identities cost $\exp(o(l))$ by the binomial bound. Off the paths the record of Lemma~\ref{st:7.6} suffices. All histories with the same data give the same coordinate transformation, and we take their union as one piece. The bound on the number of pieces at an output, the $o(l)$ fixed moderate changes and the factor $(1+\epsilon_k)^{O_R(l)}$ give total domination $\exp(o(l))$. Integrating $U$ over $[0,d_0/2]$ adds only a fixed factor. The retained original probability was $1-o(1)$, as required.
+\end{proof}
+
+\subsection{The last possible change of source}\label{sec:7.10}
+We return to the notation $i=(0,0)$ and $j=(k,0)$ for the roots, $D$ for the set determined by \eqref{eq:7.4}, and $B$ for the exponent in $L=\lceil k^B\rceil$. We use the original search at a fixed price $s$.
+
+\begin{definition}
+We call an ordered pair of neighbors $(v,w)$ admissible when $v,w\in D$ and $v\in[-KL/2,KL/2]^2$. We say that a blue vertex $v$ offers an \emph{opportunity} to change source if it has a red neighbor $w$ such that $(v,w)$ is admissible and
+\begin{equation}\label{eq:7.12}
+g(w)<g(v)\quad\text{and}\quad0<g(w)+\widetilde{W}_{wv}-g(v)\le h/10.
+\end{equation}
+We call such a neighbor $w$ a witness for $v$. Let $E_s$ denote the event that the winner is blue and contains before its final vertex an opportunity $v$ at which
+\begin{equation}\label{eq:7.13}
+\widetilde{W}_{vx}\ge a+15h\qquad\text{for all neighbors }x.
+\end{equation}
+\end{definition}
+
+The price integral in \eqref{eq:7.5} uses Lebesgue measure in $s$, whereas the change of costs in Lemma~\ref{st:7.3} applies at one random price. We now pass from a tie to a strict inequality by removing the constraint on the marked cost. This first gives a lower bound on the expected number of opportunities, integrated in $s$. To bound the probability that at least one occurs, we decrease one further cost so that, in the new table, the selected opportunity is the last one on the winner.
+
+\begin{lemma}\label{st:7.7}
+Uniformly in the stated laws and labels, $\int_{-ck}^{ck}\Pb(E_s)\,ds\ge\exp(-o(l))$.
+\end{lemma}
+
+\begin{proof}
+We use the image in Lemma~\ref{st:7.3} at its own value of $s_*$, keeping the blue parent and marking the red arc $wv$. We impose the individual launch bounds, the two ancestral tests and the strict colors of the doubled root balls. These finite tests fail with product probability $O(k^{-J_0})$, hence with image mass $o(1)$. Then $v$ and $w$ are admissible as read from their parents, and the common path continues past $v$. We retain just the parent and label tests for this marked tie, the price range, admissibility, eligibility of $\alpha\coloneqq g(v)-g(w)$ and of the first common cost, and the condition that every child of $v$ has entering cost at least $a+16h$. In particular, we drop any other conditions on nonparent excesses. The resulting product mass at the random tie is at least $\exp(-o(l))$ by domination.
+
+We forget the red equality, leaving the blue winner and its labels. For fixed forest, labels and $(v,w)$, the additional equality at $wv$ is uniquely specified. Let $r_M$ denote the ratio in Section~\ref{sec:7.3}, as before. By Lemma~\ref{st:7.2}, the density with the marked equality is at most $l^4$ times the ordinary forest density times $ds$, since $r_M(\alpha)\le l^4$. It follows that the expected \emph{number} of pairs satisfying the retained tests, integrated over $s$, is at least $l^{-4}\exp(-o(l))=\exp(-o(l))$. Given the ordinary forest and labels we now require $\widetilde{W}_{wv}\in\alpha+hI_+$, of probability at least $h^2$ by \eqref{eq:7.7}, and require every nonparent cost leaving $v$ to be at least $a+16h$. The latter tests each have probability at least $S_M(a+16h)=1-o(1)$, since conditioning only truncates below. These distinct nonparent tests are independent by \eqref{eq:7.6}. This gives \eqref{eq:7.12} with all outgoing costs at least $a+16h$.
+
+We next make the opportunity the last one on the winner. Fix $s$ and let $u$ denote the next vertex after $v$ on the blue winner. Let $\gamma\coloneqq\widetilde{W}_{vu}$. We replace this cost by an independent draw conditional on $\gamma$ with law $\nu_M$ restricted to $\gamma+hI_-$ and normalized to be a probability measure. Let $D'$ denote the amount of the reduction. Then $D'\in[3h/10,2h/5]$. We write $g'$ for the new labels.
+
+Every simple competitor saves at most $D'$, and the winner saves it all. The labels and paths to $v$ and $w$ are unchanged since using the altered cost requires first paying for arrival at $v$ and then paying a positive cost. Thus the opportunity remains and \eqref{eq:7.13} holds. Every later site $y$ on the winner now has $g'(y)=g(y)-D'$. Any vertex $z$ that is red after the change has a minimizing prefix avoiding $vu$ since $v$ stays blue. Thus $g'(z)=g(z)$, with $z$ originally red, off null sets. For a red neighbor of such $y$,
+\[
+g'(z)+\widetilde{W}_{zy}\ge g(y)\ge g'(y)+3h/10.
+\]
+It follows that $v$ is the last opportunity on the winner.
+
+Finally we bound the image measure. For fixed $v$, $u$ and $w$ the redraw kernel is at most $h^{-2}\nu_M$ by eligibility, and the old cost integrates to at most one on dropping the other input restrictions. For given input and these sites the forest and chart were unique. This proves absolute continuity on each piece and justifies uniqueness in the output. The last opportunity recovers $v$ and the winner recovers $u$, leaving at most four choices for $w$. The total image of the count measure is therefore bounded by $4h^{-2}$ times the ordinary law restricted to $E_s$. We integrate in $s$ and use $h\ge l^{-1/4}$, since all redraws preserve total mass.
+\end{proof}
+
+\subsection{Separation of the requested rows}\label{sec:7.11}
+Let $e_1\coloneqq(1,0)$. We obtain the coupling in \eqref{eq:7.5} by assigning different rows of the second table $W$ to successive vertices of the first search. For this we need a planar separation argument.
+
+\begin{definition}
+By a \emph{red request} at $p$ we mean a request for the row of $W$ at $p$. By a \emph{blue request} at $x$ we mean a request for the row at $x+me_1$. We call the location of the requested row its address. We use the same order of the four outgoing directions in both tables.
+\end{definition}
+
+The next lemma is deterministic on $\mathcal{G}$. It holds for all the indicated choices, irrespective of how these choices depend on the costs.
+
+\begin{lemma}\label{st:7.8}
+At each originally blue vertex $v$ with an admissible originally red neighbor $w$, we permit at most one attempt at changing color. At a vertex with an attempt we request both rows. If the attempt succeeds, we assign red to the entire original subtree at $v$ and prohibit attempts at all strict descendants of $v$. All other sites of $D$ request only the resulting color. There is no request outside $D$, and original red sites stay red. On $\mathcal{G}$ for large $k$, for every such choice of attempts and outcomes, every red request at $p$ and blue one at $x$ satisfy
+\begin{equation}\label{eq:7.14}
+|p-x-me_1|>\sigma m.
+\end{equation}
+Thus all requested addresses are distinct.
+\end{lemma}
+
+\begin{proof}
+A violation gives
+\begin{equation}\label{eq:7.15}
+p_1-x_1\ge(1-\sigma)m,\quad|p_2-x_2|\le\sigma m\quad\text{and}\quad|p-x|\le(1+\sigma)m.
+\end{equation}
+We use the original blue path $j\to x$. If $p$ was red, we take $i\to p$. Neither endpoint can be within $\eta k$ of either root since then both would be in one strict-color ball. Thus both are below height zero by \eqref{eq:7.4}, and the paths are disjoint by their original colors.
+
+If $p$ was blue, we use $i\to w\to v\to p$ for the attempt responsible for its red request. Either $p=v$ or $v$ succeeded and $p$ is a strict descendant. Original colors put $w$ and $v$ at distance at least $2\eta k-1$ from either root. Thus $-v_2\ge b_0(2\eta k-1)$ and likewise for $w$. Every vertex from $v$ through $p$ has depth at least $-v_2-r$ by \eqref{eq:7.4} on $j\to p$, so $x$ is below zero too. If $v$ is on $j\to x$ and $p=v$, the subpath $v\to x$ gains depth at least $b_0(1-\sigma)m>\sigma m$. If $p\ne v$ and $v$ belongs to $j\to x$, success at $v$ leaves only the duplicate blue request at $x=v$ on this subtree, and $v\to p$ gives the same contradiction. If $v$ is absent, ancestry excludes all intersections of $j\to x$ with $v\to p$, original color excludes $i\to w$, and the joining edge has no internal vertices.
+
+On any original path here, \eqref{eq:7.4} implies $z_2-b_2\ge b_0|z-b|-2r$ for every visited $z$, reading backwards from endpoint $b$. Combining across the joining edge gives on the red path $z_2-p_2\ge b_0|z-p|-4r-1-b_0$. By \eqref{eq:7.15}, at $z_1=x_1$ the right side is greater than $\sigma m$ for large $k$. Thus the red path misses the vertical extension down from $x$, and the blue one misses that down from $p$. At nonnegative heights the original paths are within $r$ of their respective roots by \eqref{eq:7.4}, and the switched part stays strictly below zero. They therefore miss the opposite upward root extensions.
+
+We extend down from the endpoints and up from the roots to a rectangle strictly containing the paths. Opposite extensions do not meet since the lower endpoints are strictly below the roots and there are strict horizontal gaps at each end. Loop erasure gives two disjoint simple arcs with alternating boundary points, impossible by planar separation \cite[Section~63]{Mun00}. This proves \eqref{eq:7.14}. Requests of the same color are distinct by translation injectivity and the one-request rule.
+\end{proof}
+
+\subsection{The coupled exploration}\label{sec:7.12}
+
+\begin{proof}[Proof of Theorem~\ref{st:7.1}]
+Fix $s,m$. We settle the sites of $\Lambda$ in the search from the two roots. At boundary sites we use rows of four costs but ignore the exterior arcs when updating prices. We keep the colors, labels and parents of this original search throughout. In addition to its original color, we assign a second color to each site when it is settled. We use this second color only to decide which row to request in the coupling.
+
+An originally red site stays red. A blue site with a successful strict ancestor inherits red, even if the site is outside $D$. At all other blue sites we attempt a change exactly when there exists an admissible witness for \eqref{eq:7.12}. We use the first witness in a fixed order. The label of a possible witness is smaller than that of the site in question, which implies that we already know its color and have read its outgoing row. In particular, we can decide whether to attempt the change before reading either new row.
+
+We use the requests in Lemma~\ref{st:7.8}. On an attempt at $v$, let $\widetilde{W}_v$ denote the blue row used in the original search and $U_v$ the extra red row. We declare the attempt successful if
+\[
+(U_v)_j\le(\widetilde{W}_v)_j-2h\quad\text{in all four directions }j,
+\]
+and in this case the second color of $v$ is red. Otherwise it remains blue. Only the row $\widetilde{W}_v$ enters the search. When there is no attempt we use the single row requested, or an independent row if $v$ is outside $D$.
+
+To verify the coupling, we start with an unrestricted product table $W$. We use the prescribed address if it is unused and otherwise take a fresh independent reserve for that request. The collision decision is made before the draws. At a settlement without an attempt we supply an additional independent second row. Conditional on everything already exposed, the next pair consists of independent product rows, and the other unread addresses of $W$ remain independent. Equivalently, we can start with two independent product lists $(\widetilde{W}_v,U_v)$ indexed by sites and run the original search on the first. We write requested entries into previously unused shifted addresses, writing nothing for repeated requests. We complete unused addresses independently. These constructions have identical laws by induction on settlements using the conditional kernel just described and then the independent completion. We complete the unshifted table outside the square independently as well. In particular $W$ is product and, given the entire unshifted table, the list $U_v$ is independent product. The finite choices are measurable in $s$.
+
+We next bound $G(s)$ from below. On $\mathcal{G}$ Lemma~\ref{st:7.8} excludes every collision. The original winner lies in $D$. We can copy a red winner unchanged. A blue winner without success before its last vertex is copied translated by $me_1$, as the additional source charge $dm$ cancels the change in launch price. The final vertex needs no outgoing row. If there is a first success at $v$ before the last vertex of the blue winner, we take the original red path to its witness $w$, the step $wv$, then the remaining winner, all without translation. The witness belongs to $D$, as do all its ancestors. Arrival at $v$ costs at most $g(v)+h/10$. The first departure saves at least $2h$, and every later row is copied without translation by inheritance. This unrestricted trial is valid even if it intersects itself. Thus $G(s)\ge0$ on $\mathcal{G}$, with $G(s)\ge h$ in the success case.
+
+Finally we bound the probability of success and complete the proof. On $E_s$ we select an opportunity satisfying \eqref{eq:7.13} deterministically from the complete unshifted table. If a strict ancestor succeeded there is already a saving. Otherwise this vertex has an attempt, and by \eqref{eq:7.13} it succeeds when all entries of $U_v$ are at most $a+h$. Conditional on the complete unshifted table the latter event has probability $\nu([a,a+h])^4$. The selection is used only in this estimate, after constructing the coupling. By \eqref{eq:7.5},
+\[
+\frac{V_d(k+m)-V_d(k)}{2}\ge h\nu([a,a+h])^4\biggl(\int_{-ck}^{ck}\Pb(E_s)\,ds-O(k^{1-J_0})\biggr)-O(k^{-10}).
+\]
+Lemma~\ref{st:7.3} ensures that $h\ge l^{-1/4}$ and $|\log\nu([a,a+h])|=o(l)$. Combining these bounds with Lemma~\ref{st:7.7} proves the difference estimate. We apply it with logarithmic exponent $C+1$ and the corresponding step constant $C_*$, taking steps of size $\lceil2C_*\log(2+k)\rceil$ backwards from $k$ while staying in $[k/2,k]$. At each starting point the step is admissible for large $k$ and $M\le\log^C(2+k)$ meets the enlarged cap bound. Summing $\asymp k/\log k$ differences and using nonnegativity at the left end gives the second assertion of \eqref{eq:7.1}.
+\end{proof}

@@ -1,0 +1,784 @@
+\section{Overview of the proof}\label{sec:2}
+
+We prove Theorem~\ref{thm:1.1}. Under \eqref{eq:B}, the function $f$ is twice continuously differentiable on $(0,1)$, and on each compact subinterval of $(0,1)$ the second derivative $f''$ is H\"older continuous with some positive exponent and $-f''$ is bounded away from zero. For $v\in(0,1)$ with $d=f'(v)$ and $\lambda=-f''(v)$, the variance rate $D=D(d)$ of the Busemann function exists and satisfies $d^2<D<\infty$, and the rescaled passage values $M_N$ of \eqref{eq:1.2} converge in distribution to the directed landscape. Thus over $N$ layers in direction $(v,1-v)$ the passage values have fluctuations of order $N^{1/3}$ over transversal distances of order $N^{2/3}$. The two scales are $\alpha N^{1/3}$ and $\beta N^{2/3}$, and the constants $\alpha$ and $\beta$ are determined by $\lambda$ and $D$.
+
+There are two main difficulties. To see the first, let $T$ be a large time, and suppose that a maximizing path can change its starting point by a distance of order $W$ in a stationary system. Let $A$ denote the expected order of the fluctuations in the passage value. If the stationary increments have Brownian fluctuations on intervals of length $W$, and if the shape has nonzero curvature, the two comparisons we expect are
+\[
+A\asymp\sqrt{W} \quad\text{and}\quad A\asymp W^2/T.
+\]
+Here and below we write $u\asymp w$ for the two inequalities $cu\le w\le Cu$ with positive constants $c$ and $C$. Solving gives $W\asymp T^{2/3}$ and $A\asymp T^{1/3}$. However, to prove the Brownian approximation we need estimates on the locations of the maximizing paths, and to prove curvature we need the Brownian approximation. We prove estimates at scales defined by the passage values themselves, and determine the growth of these scales only at the end of the argument.
+
+The second difficulty remains even if we know the scales and the convergence of the stationary increments. We must determine how a stationary profile at one time is coupled to the profile at a later time. We use the whole family of stationary laws obtained by varying the mean increment. The change in mean height as a function of this increment determines a transform, which we use for a comparison of two such evolutions over short time intervals.
+
+\subsection{Coordinates and notation}\label{sec:2.1}
+We recall the model here so that we can give the argument independently of the technical sections. Let $\omega_z$ for $z\in\mathbb{Z}^2$ be independent with common log-concave distribution function $F$, support $[0,1]$ and density in $L^{1+\eta}$ for some $\eta>0$. Log-concavity refers to concavity of $\log F$ with $\log0=-\infty$. We use $\mathbb{R}$ for the reals, $\mathbb{Z}$ for the integers and $\mathbb{N}$ for the positive integers. We write $a\wedge b$ and $a\vee b$ for the minimum and maximum of $a$ and $b$, and $|I|$ for the length of an interval $I$. We use $O(w)$ for quantities bounded in absolute value by $Cw$ and $o(w)$ for quantities whose ratio to $w$ tends to zero. We write $\mathbb{P}$ for probability, $\mathbb{E}$ for expectation and $\Var$ for variance, and use $\|Y\|_r\coloneqq(\mathbb{E}|Y|^r)^{1/r}$ for $r\ge1$. We denote the indicator of an event $E$ by $\mathbf{1}_E$. By dyadic scales we mean powers of two. For a Borel subset $U$ of the line we write $|U|$ for Lebesgue measure. For a finite list or set of sites $O$ we use $|O|$ for its cardinality. We allow positive constants $c$ and $C$ and positive exponents in estimates to change from line to line. Unless indicated otherwise we can choose the constants uniformly on compact intervals of slopes. We say a nonnegative variable $X$ has a stretched exponential tail if $\mathbb{P}(X>z)\le C\exp(-cz^\theta)$ for $z\ge1$ and some $\theta>0$.
+
+We consider paths with steps $e_1=(1,0)$ and $e_2=(0,1)$. For coordinatewise ordered points $x\le y$ we let $L(x,y)$ denote the maximum sum of weights along a path from $x$ to $y$, omitting the last point. We call a maximizing path a geodesic. We use $\ell$ for the layer, or sum of the two coordinates, and $i$ for the station, or first coordinate. We write $\mathbf{x}(i,\ell)\coloneqq(i,\ell-i)$. We denote the maximum with the first point omitted instead by $L_{\ell,k}(i,j)$ for paths from $\mathbf{x}(i,\ell)$ to $\mathbf{x}(j,k)$.
+
+\begin{definition}
+We call a horizontal line of lattice sites a row. We use columns for the first coordinates on a row. By a profile we mean a function giving the heights on a row or layer. We call a consecutive group of rows or layers a slab, and an interval of columns or stations a window. By a tube of radius $r$ about a line we mean the sites whose first coordinates differ by at most $r$ from that of the line at the same row or layer.
+\end{definition}
+
+Let $g$ denote the shape, given on integer vectors $z\ge0$ by the limit of $n^{-1}L(0,nz)$ and extended by homogeneity and continuity. We define
+\[
+f(v)\coloneqq g(v,1-v)\ \text{ for } 0\le v\le1 \quad\text{and}\quad G(x)\coloneqq g(x,1)\ \text{ for } x\ge0,
+\]
+and
+\[
+b(d)\coloneqq\max_{0\le u\le1}\{f(u)-du\}\ \text{ for } d\in\mathbb{R}.
+\]
+For the moment we fix a slope $d$ and choose any maximizing $v$ in the definition of $b(d)$. All these maximizers belong to $(0,1)$. We let $p\coloneqq d+b(d)$ and $\rho\coloneqq v/(1-v)$, and we define
+\[
+q(p)\coloneqq\max_{x\ge0}\{G(x)-px\} \quad\text{and}\quad \psi_p(x)\coloneqq px+q(p)-G(x).
+\]
+By homogeneity, $q(p)=b(d)$ and $\psi_p(\rho)=0$. We call any such zero a contact of $p$. We call the horizontal coefficient $p$ the label of the supporting plane. To pass between the descriptions, for a horizontal displacement $i$ and a vertical displacement $m$ we use
+\[
+pi+q(p)m=di+b(d)(i+m).
+\]
+We call the sum of weights less this linear function of the displacement the centered score. The centering uses the supporting plane, so the centered score need not have mean zero.
+
+We show that $d=f'(v)$ and that the following quantities are well defined. We write $|\cdot|_1$ for the sum of absolute coordinates. For lattice points $x,y$ and a sequence $(z_n)$ of lattice points tending to infinity in direction $(v,1-v)$, we define the Busemann function by
+\[
+B(x,y)\coloneqq\lim_{n\to\infty}\bigl(L(x,z_n)-L(y,z_n)\bigr) \quad\text{where}\quad \frac{z_n}{|z_n|_1}\longrightarrow(v,1-v) \quad\text{and}\quad |z_n|_1\longrightarrow\infty.
+\]
+We let
+\[
+D(d)\coloneqq\lim_{k\to\infty}k^{-1}\Var B(0,(k,-k)) \quad\text{and}\quad \lambda\coloneqq-f''(v),
+\]
+and we define
+\[
+\alpha\coloneqq\Bigl(\frac{D(d)^2}{2\lambda}\Bigr)^{1/3} \quad\text{and}\quad \beta\coloneqq\Bigl(\frac{2D(d)}{\lambda^2}\Bigr)^{1/3}.
+\]
+For $N\in\mathbb{N}$ and $\ell,k,i,j\in\mathbb{Z}$, we take times $s\coloneqq\ell/N$ and $t\coloneqq k/N$ with $s<t$, and positions $x\coloneqq(i-v\ell)/(\beta N^{2/3})$ and $y\coloneqq(j-vk)/(\beta N^{2/3})$. We define
+\[
+M_N(s,x;t,y)\coloneqq\frac{L_{\ell,k}(i,j)-d(j-i)-b(d)(k-\ell)}{\alpha N^{1/3}}.
+\]
+We use the grid points with $0\le j-i\le k-\ell$, extend by zero at the other grid points and interpolate multilinearly in the indices.
+
+By the kernel on $(s,t)$ we mean the function of the two endpoint positions with those times fixed.
+
+Let $\mathcal{L}$ denote the directed landscape in the normalization of \cite{DOV22}. To specify its law, let $\mathcal{S}$ denote the Airy sheet, the limit in law of the following Brownian last-passage values. For independent standard two-sided Brownian motions $W_j$ starting at zero, we take
+\[
+n^{1/6}\Biggl(\max_{2xn^{-1/3}=t_0\le\cdots\le t_n=1+2yn^{-1/3}}\ \sum_{j=1}^n[W_j(t_j)-W_j(t_{j-1})]-2\sqrt{n}-2(y-x)n^{1/6}\Biggr)
+\]
+as a function of real $x$ and $y$ on compact sets for sufficiently large $n$. By the directed landscape we mean the continuous field with independent kernels on disjoint open time intervals, with duration-$h$ kernel distributed as $h^{1/3}\mathcal{S}(h^{-2/3}x,h^{-2/3}y)$ for $h>0$, and with the composition law
+\[
+\mathcal{L}(x,s;y,t)=\max_{z\in\mathbb{R}}\{\mathcal{L}(x,s;z,u)+\mathcal{L}(z,u;y,t)\}\quad\text{for } s<u<t.
+\]
+Our goal is to prove convergence in distribution
+\[
+M_N\Longrightarrow\bigl((s,x;t,y)\mapsto\mathcal{L}(x,s;y,t)\bigr)
+\]
+for the topology of locally uniform convergence with $s<t$.
+
+We obtain the coefficient one of the parabola $(y-x)^2/(t-s)$ and the Brownian variance rate two from the respective equalities $\lambda\beta^2=2\alpha$ and $\beta D(d)=2\alpha^2$.
+
+\subsection{The scales of the passage values and the stationary increments}\label{sec:2.2}
+Let $m$ be a positive integer. One difficulty in studying the fluctuations of the passage values is that the range of endpoints contributing to a maximum depends on the regularity of the shape. Indeed, if $G$ had a strictly negative second derivative at the contact $\rho$, then for all sufficiently small $u$ we would have
+\[
+m\psi_p(\rho+u)\asymp mu^2.
+\]
+Comparing $mu^2$ with the size of a fluctuation would indicate how far the terminal column could vary from $m\rho$ without incurring too large a cost. However, at the beginning of the proof we do not even know that $G$ is differentiable. We define both scales using the passage values at finite heights.
+
+For this purpose we work in the original lattice coordinates. For integers $i\le y$ we consider paths from $(i,0)$ to $(y,m-1)$ and include a last upward step to enter row $m$. We denote by $R_i^m(y)$ the maximum departure sum over these paths, less $p(y-i)+mq(p)$. We define
+\[
+U_i^m\coloneqq\max_{y\ge i}R_i^m(y) \quad\text{and}\quad a_m(y)\coloneqq-\mathbb{E}R_0^m(y),
+\]
+and
+\[
+e_m\coloneqq\min_{y\ge0}a_m(y) \quad\text{and}\quad d_m\coloneqq\mathbb{E}|U_0^m|.
+\]
+We use $j_m$ for the smallest minimizer in the definition of $e_m$. We define the scales for the passage value and the horizontal displacement, respectively, by
+\[
+A_m\coloneqq e_m+d_m \quad\text{and}\quad w_m\coloneqq\#\{y\ge0:a_m(y)\le2A_m\}.
+\]
+For $V\ge A_m$ we use $w_m[V]$ for the same count with $2A_m$ replaced by $2V$. By exchanging the portions of two paths after their first intersection, we find that $a_m$ is convex on the integers. In particular, the set defining $w_m$ is an interval.
+
+We require estimates for paths whose two endpoints, and even the rows in which they start and end, may depend on all the weights. To state one of these estimates, we denote by $R(\pi)$ the score of any path $\pi$ with both endpoint weights included, less the value of the supporting plane on its displacement with a last upward step added. With this convention the scores add exactly when we start a new piece at first entrance to a given row. Let $b_0$ be real and let the supremum below be over paths in rows $[0,2m)$ whose first vertex $(x,r)$ satisfies $|x-\rho r-b_0|\le w_m$. In Proposition~\ref{thm:3.5} we show that for $z\ge0$,
+\[
+\mathbb{P}\biggl\{\sup_\pi\biggl(\frac{R(\pi)}{A_m}+c\max_{(x,r)\in\pi}\frac{|x-\rho r-b_0|}{w_m}\biggr)>z\biggr\}\le Ce^{-cz}.
+\]
+We lose no factor depending on $m$ by taking the supremum. To explain how we avoid this loss, suppose that with probability $\eta$ some path in a prescribed region has score above a threshold. Among the successful paths, we select one starting as late as possible and one ending as early as possible. The first selection leaves the weights below its starting row independent of the choice, and the second has the analogous property above its ending row. This allows us to extend the paths to prescribed outer rows at a controlled cost. Further, the probability of two disjoint successes is at most $\eta^2$. If the paths intersect we can exchange their final portions and make both extensions on a single path, since the score of the other path is bounded by the maximum in the region. We can now apply a bound for paths between fixed rows. For this bound, the observation is that any rule for selecting a path which stops after a bounded number of slabs of a common height at a stopping time for the rows revealed slab by slab has nonpositive expected centered score. Here we require that the path start at a prescribed vertex on the first row and end at first entrance to the next slab, that its displacement and score be integrable, and that it be chosen using only the rows revealed by the stop. If the expected centered score were positive, repeating the rule in fresh rows would contradict the shape limit.
+
+We first carry out this argument with $j_m/m$ in place of $\rho$. We then concatenate paths across many disjoint groups of $m$ rows and use the shape limit. Writing $\ell_p(s)$ for the length of the set of $x\ge0$ with $\psi_p(x)\le s$, we obtain
+\[
+|j_m-m\rho|\le Cw_m \quad\text{and}\quad w_m\asymp m\ell_p(A_m/m).
+\]
+Thus we relate the two scales to the shape before proving regularity.
+
+By stationarity we mean invariance in law under lattice translations. We construct a stationary field $C(x,y)$ of increments with means $p$ and $q(p)$ on the two coordinate edges, respectively. For all $x,y,z$ we require that
+\[
+C(x,y)+C(y,z)=C(x,z) \quad\text{and}\quad \min_{i=1,2}C(x,x+e_i)=\omega_x.
+\]
+We call the second identity the recovery property. We call a path recovering if it always takes an edge attaining this minimum. We prove that
+\[
+\|C(0,ke_1)-pk\|_r\le Cr\sqrt{k}\quad\text{for } k\ge1 \text{ and } r\ge1.
+\]
+One difficulty is that we do not have an explicit stationary distribution for the increments. To construct such a distribution, we reverse both axes, add one to each weight and start a row of heights with slope $P\coloneqq p+1$. If $h$ denotes the current row and $W$ the next row of shifted weights, we update the heights according to $y_i=W_i+\max(h_i,y_{i-1})$. We translate the input by changing $h_i$ to $h_{i+1}$, one site at a time, from left to right. We make a comparison of the integral of a nondecreasing function of an output difference with the motion of the right output, when the translation is made before and after one update.
+
+The sign in this comparison comes from two observations. First, the paths with distinct maximizing origins have these origins in the same order as their endpoints. Second, for any shifted weight we have
+\[
+\mathbb{P}(W_0\ge u)\mathbb{P}(W_0\ge v)\ge\mathbb{P}(W_0\ge u+v)\quad\text{for } u,v\ge0.
+\]
+In fact, since $1\le W_0\le2$, either one factor on the left is one or the right side vanishes. To use the integral comparison, let $E$ be exponential of mean $P$. Given a convex Lipschitz function $a_0$, we define $a_1(x)\coloneqq\mathbb{E}a_0(x+E)$. The identity $a_1-Pa_1'=a_0$ allows us to use $a_1'$ as the nondecreasing function in the integral. Specifically, if we write $X_k\coloneqq h_k-h_0$ for the horizontal difference of length $k$ after any number of updates, the comparison implies that $\mathbb{E}a_0(X_{k+1})\le\mathbb{E}a_1(X_k)$. Iterating, we obtain a comparison with a sum of independent exponentials. We prove the moment bound in Lemma~\ref{thm:3.1} by undoing the shift and taking a stationary limit.
+
+If $A_m$ were much larger than $\sqrt{w_m}$, we could replace $U_i^m$ by a centered stationary increment to $(i+j_m,m)$ with an error small relative to $A_m$. To see this, let $K$ denote the entrance column of the recovering path on row $m$, and let $J$ denote the maximizing column for $U_i^m$. For $y=J$ and $y=K$, we write $S_y$ for the centered field increment from $(y,m)$ to $(i+j_m,m)$. By using these two paths as candidates in the opposite maxima, we have
+\[
+S_J\le C((i,0),(i+j_m,m))-pj_m-mq(p)-U_i^m\le S_K.
+\]
+The estimate on the supremum over paths, together with the moment bound on the field, controls both distances to $i+j_m$ on scale $w_m$. The $L^2$ norms of $S_J$ and $S_K$ are then $O(\sqrt{w_m})$. By additivity the difference of the two stationary increments from starts $Lw_m$ apart is a difference of two horizontal increments of length $Lw_m$. Then the two free maxima have asymptotically the same value on scale $A_m$ for any fixed positive integer $L$. However, as $L$ grows, the two optimal paths are disjoint with probability tending to one. By the disjoint occurrence inequality in Lemma~\ref{thm:3.4}, any subsequential limit $Y$ in law of $U_0^m/A_m$ satisfies $\mathbb{P}(Y>u)\le\mathbb{P}(Y>u)^2$ at every continuity point $u$, on letting $L$ tend to infinity. This implies that the limit is constant, and comparison with the centered increment shows that the constant is zero. By crossing paths on opposite sides of a median of the free terminal we also find that $e_m\le C(d_m+\sqrt{w_m})$. Since the convergence to zero holds in first absolute moment, we have $e_m+d_m=o(A_m)$, a contradiction.
+
+Combining $A_m\le C\sqrt{w_m}$ with the estimate $d_m^2w_m\ge cm$, proved by marking sites according to their optimal free terminals, we find that $w_m^3\ge cmA_m^2$. Substituting this lower bound for $w_m$ in the estimate for $\ell_p(A_m/m)$ and comparing successive dyadic heights, we obtain $\ell_p(s)\ge cs^{2/3}$ for small $s$. Two different supporting slopes at the same point would give an upper bound of order $s$ at the intermediate slope. By considering supporting slopes at two nearby points we prove local $1/2$-H\"older continuity of $G'$ and $f'$. We can now bracket passage differences using recovering paths at nearby slopes. For each coordinate edge these bounds contain the stationary increment as well as the lower and upper limits of the passage differences. The widths of the intervals are nonnegative and their expectations tend to zero. The infimum of the widths is therefore zero almost surely, which identifies $C$ with the Busemann function $B$. We give these arguments in Proposition~\ref{thm:4.1}.
+
+\subsection{A translation identity for the stationary profile}\label{sec:2.3}
+We next work on antidiagonals. Recalling $\mathbf{x}(i,t)=(i,t-i)$, we define $H_i(t)\coloneqq B(-\mathbf{x}(i,t),0)$ and $W_i(t)\coloneqq\omega_{-\mathbf{x}(i,t)}$. By recovery,
+\[
+H_i(t)=W_i(t)+\max(H_{i-1}(t-1),H_i(t-1)).
+\]
+The differences within a layer depend only on the weights through that layer. We now write $H\coloneqq H(0)$. We define
+\[
+J_i\coloneqq H_{i+1}-H_i \quad\text{and}\quad Z_i\coloneqq H_i-H_0-di,
+\]
+and we let $V(k)\coloneqq\mathbb{E}Z_k^2$. We have $\mathbb{E}J_i=d$. Our goal is to study $V(k)-V(k-1)$ and, more generally, correlations between an increment and a function of the profile. We again translate a profile in order of increasing station. This time the segments can have either sign. For $j\in\mathbb{Z}$ and $0\le t\le1$, we define the intermediate profile $H^{j,t}$ along the segment at $j$ by
+\[
+H^{j,t}_l\coloneqq
+\begin{cases}
+H_{l+1} & \text{if } l<j,\\
+H_j+tJ_j & \text{if } l=j,\\
+H_l & \text{if } l>j.
+\end{cases}
+\]
+Let $T$ be a continuously differentiable function of finitely many heights, with bounded first derivatives and invariant under addition of a common constant. We define
+\[
+M_j(T)\coloneqq\mathbb{E}\Bigl[J_j\int_0^1T(H^{j,t})\,dt\Bigr].
+\]
+This formula lets us translate the entire two-sided profile without having to choose a starting station.
+
+For a comparison of translations on successive layers, we need to consider what happens at two adjacent sites. Indeed, when we move the height at $x$ to that at $x+1$, the new noise at $x$ agrees with the noise still present at $x+1$. If we translate before updating, the two noises at the update are independent. The difference between the two calculations involves the covariance of two threshold indicators of the same weight. In the following calculation $v$ denotes a second threshold. For $u,v\in(0,1)$, we denote this covariance by
+\[
+K_F(u,v)\coloneqq F(u\wedge v)(1-F(u\vee v)).
+\]
+For integers $s\ge0$ and $x$ we take $h_l\coloneqq H_l(-s-1)-H_0(-s-1)$. Subtracting the value at station zero makes this input independent of the subsequent weights. In this calculation we use $A_l$ for $\max(h_{l-1},h_l)$, reserving the notation $A_m$ for the cost scale elsewhere. At layer $-s$ we use the modified heights shown in Figure~\ref{fig:1}, given by
+\[
+L_l\coloneqq
+\begin{cases}
+A_{l+1}+W_l(-s) & \text{if } l<x,\\
+A_{x+1}+u & \text{if } l=x,\\
+A_{x+1}+v & \text{if } l=x+1,\\
+A_l+W_l(-s) & \text{if } l>x+1.
+\end{cases}
+\]
+We denote by $Q$ the output after $s$ ordinary updates and by $P(i)$ the station on layer $-s$ from which the maximizing path to $i$ starts. For $i<j$ we define a measure $D_{ij}$ by
+\[
+D_{ij}(T)\coloneqq\sum_{s\ge0}\sum_{x\in\mathbb{Z}}\int_{(0,1)^2}K_F(u,v)\,\mathbb{E}\bigl[T(Q)\mathbf{1}_{\{P(i)=x\text{ and }P(j)=x+1\}}\bigr]\,du\,dv.
+\]
+We call $D_{ij}$ the displaced measure. We use this formula also for nonnegative measurable tests of all the data inside the sum and integrals, in place of $T(Q)$. In particular we can record the source $(x,-s)$ as well as the output. We use the term ordinary law for the stationary evolution with no modified update.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.26cm,y=1.4cm,
+  dot/.style={circle,fill=black,inner sep=0pt,minimum size=4.2pt},
+  hollow/.style={circle,draw={rgb,255:red,155;green,62;blue,20},line width=0.8pt,fill=white,inner sep=0pt,minimum size=6.2pt},
+  ord/.style={draw={rgb,255:red,30;green,77;blue,115},line width=0.5pt,-{Stealth[length=5pt,width=3.6pt]},shorten >=0.6pt},
+  mdf/.style={draw={rgb,255:red,155;green,62;blue,20},line width=0.85pt,-{Stealth[length=5.5pt,width=4pt]},shorten >=0.6pt},
+  lab/.style={text={rgb,255:red,155;green,62;blue,20}}]
+\node at (2.5,1.64) {Ordinary update};
+\node[anchor=east] at (-0.22,1) {$-s$};
+\node[anchor=east] at (-0.12,0) {$-s-1$};
+\foreach \i/\t in {0/{x-2},1/{x-1},2/{x},3/{x+1},4/{x+2}}
+  \node[dot,label={[label distance=1pt]below:{$\t$}}] (b\i) at (\i,0) {};
+\foreach \i/\t in {1/{x-1},2/{x},3/{x+1},4/{x+2}}
+  \node[dot,label={[label distance=1pt]above:{$W_{\t}$}}] (t\i) at (\i,1) {};
+\foreach \j/\i in {0/1,1/2,2/3,3/4} {
+  \draw[ord] (b\j) to (t\i);
+  \draw[ord] (b\i) to (t\i);
+}
+\begin{scope}[xshift=5.74*1.26cm]
+\node at (1.5,1.64) {Modified update};
+\foreach \i/\t in {0/{x-1},1/{x},2/{x+1},3/{x+2}}
+  \node[dot,label={[label distance=1pt]below:{$\t$}}] (rb\i) at (\i,0) {};
+\node[dot,label={[label distance=1pt]above:{$W_{x-1}$}}] (rt0) at (0,1) {};
+\node[hollow,label={[lab,label distance=1pt]above:{$u$}}] (rt1) at (1,1) {};
+\node[hollow,label={[lab,label distance=1pt]above:{$v$}}] (rt2) at (2,1) {};
+\node[dot,label={[label distance=1pt]above:{$W_{x+2}$}}] (rt3) at (3,1) {};
+\draw[ord] (rb0) to (rt0);
+\draw[ord] (rb1) to (rt0);
+\draw[ord] (rb2) to (rt3);
+\draw[ord] (rb3) to (rt3);
+\draw[mdf] (rb1) to (rt1);
+\draw[mdf] (rb2) to (rt1);
+\draw[mdf] (rb1) to (rt2);
+\draw[mdf] (rb2) to (rt2);
+\end{scope}
+\end{tikzpicture}
+\caption{The arrows give the two candidates in each maximum, and we suppress the layer argument $-s$ of the weights. On the right the marked sites have the same two candidate parents, and the crossing of the arrows between the layers does not represent a vertex.}
+\label{fig:1}
+\end{figure}
+
+The restriction on the origins comes from differentiating two outputs with respect to $u$ and $v$. The determinant of these derivatives vanishes if the outputs use the same origin. At almost every $(u,v)$ the opposite order of the two marked origins is impossible.
+
+In Proposition~\ref{thm:4.2} we make a comparison of successive translations and sum the resulting identities over the layers. Writing $\partial_lT$ for the derivative in entry $l$, we obtain
+\[
+M_j(T)-d\,\mathbb{E}T(H)=\sum_{l>j}D_{jl}(\partial_lT)-\sum_{l<j}D_{lj}(\partial_lT).
+\]
+To justify the term $d\,\mathbb{E}T(H)$ we need to control the translation made $n$ layers in the past. We bound the output differences during the entire translation between stationary differences at slopes $d\pm n^{-1/12}$ outside an event of small probability. Here we use the H\"older estimate on $f'$ to separate the maximizing origins. An average over nearby translates then allows us to replace the test by its mean. We write $q_k$ for the mass of $D_{0k}$. Applying the identity at $j=k>0$ to $T(H)=H_0-H_k+dk$, we obtain
+\[
+V(k)-V(k-1)=d^2+2q_k\quad\text{where}\quad q_k=D_{0k}(1).
+\]
+In fact we show that the contribution to $q_k$ of $s\ge n$ is at most $Ckn^{-\gamma}$ for some $\gamma>0$ and $n\ge8k$. The next issue is to bound $q_k$ from below, since positivity alone gives no lower bound on the growth of $V(k)$ at $d=0$.
+
+\subsection{A lower bound at zero drift and the growth of the two scales}\label{sec:2.4}
+To see how to bound $q_k$ from below, suppose first that $d=0$. When translating a profile we now move the height at station $i$ to the height at $i+1$ \emph{plus} a small constant $a\in(0,1/8]$. In the variance calculation the mean displacement along this segment is now $a$, and its square is strictly positive. We must estimate the additional terms introduced by the change.
+
+For the modified layer at $-s$ in the preceding subsection, we denote by $P_{sx}(\alpha,\beta)$ the probability that the maximizing origins of $0$ and $k$ are $x$ and $x+1$, respectively, when $u$ and $v$ are two independent weights increased by amounts $\alpha$ and $\beta$ in that order. More generally, for $d\ge0$ the mean displacement is $d+a$. The calculation for the shifted translation gives an upper bound on $((d+a)^2-V(k)+V(k-1))/2$. Substituting $V(k)-V(k-1)=d^2+2q_k$, we obtain for $n\ge8k$
+\[
+da+a^2/2-q_k\le Ckn^{-\gamma}+\sum_{s=0}^{n-1}\sum_{x=-s}^{0}\int_0^a\int_0^\alpha P_{sx}(\alpha,\beta)\,d\beta\,d\alpha.
+\]
+By reflection we can always take $d\ge0$. If the two integrals were bounded by a constant times the corresponding summand of $q_k$, we would have $a^2\le C(q_k+kn^{-\gamma})$. However, the two increased weights can exceed one, where $K_F$ vanishes. Even in the interior we have no uniform bound on the ratio of the densities.
+
+The main idea of the comparison in Section~\ref{sec:5} is to change the heights in a neighborhood of the two sites while preserving all choices of maximizing parents. Suppose, for example, that we change the heights throughout the neighborhood by contracting them towards a profile which is constant on each layer. For a large integer $R$, we let $a_0\coloneqq F^{-1}(e^{-R})$ be its increase between layers. A weight $w$ is the difference of a height and the larger of its two parent heights. For a contraction of size $\theta$ this difference becomes
+\[
+w'=(1-\theta)w+\theta a_0.
+\]
+For an ordinary weight $w\ge a_0$, log-concavity of $F$ and the monotonicity of $(\log F)'_+$ imply that its density at $w'$ is at least $e^{-\theta R}$ times its density at $w$. At the two specified sites we take $\theta=8a$, which suffices to move even a weight of size $1+a$ into the interior.
+
+To make the change local, we vary the contraction from vertex to vertex. We require equal contractions at parents with nearly equal heights, and across edges on which a small change of the increment could decrease the density by too large a factor. We can control the latter edges because $\log F+\log((\log F)'_+)$ has bounded variation away from the two endpoints. By the $L^{1+\eta}$ assumption on the density, we can bound the conditional probability of each restriction as we reveal the heights in order of increasing layer. We show that the probability that there exists a simple path of $R$ edges from either specified site along which all the edges impose such a restriction decays exponentially in $R$. We can then perform the change on $O(R^2)$ sites with Jacobian bounded below when $a=cR^{-9}$. To see how the factor $K_F$ enters, we enlarge the triangle of additions to $[0,a]^2$. Integrating out each addition gives the density factor $F(w)-F(w-a)$ at a marked site. After the change of variables both $F(w')$ and $1-F(w')$ dominate a constant times this factor. In particular the factor $K_F$ at the two transformed marks dominates a constant times the product of the two original factors. The resulting comparison has an additive error of order $a^2e^{-cR}$ per summand. Taking $n$ to be a large power of $2+k$ and $R$ a large multiple of $\log n$ gives
+\[
+q_k\ge c\log^{-18}(2+k) \quad\text{and}\quad c\sqrt{w_m}\log^{-27}(2+m)\le A_m\le C\sqrt{w_m}.
+\]
+For the lower bound on $A_m$, we sum the variance increments and interpolate with the fourth moment estimate to bound $\mathbb{E}|Z_k|$ from below. For $k$ a small multiple of $w_m$, we split the increment between $(0,k)$ and $(k,0)$ at $(k+j_k,k)$. The horizontal increment has length less than $w_m$, and we show that every such centered increment has first norm at most $12A_m$. The increment from $(k,0)$ to the splitting point, after centering, dominates a score at the minimizing displacement $j_k$. Its first norm is at most $2A_k$. Since $A_k\le CA_m$, we obtain $\mathbb{E}|Z_k|\le CA_m$.
+
+We now use $\eta$ and $\beta$ for exponents in the growth estimates.
+
+The logarithmic loss prevents us from comparing $A_m$ at two widths with a fixed large ratio. We require such a comparison even when the smaller width tends to infinity. We prove that there exist $\eta>0$ and $1/2<\beta<1$ such that for $N\ge m$,
+\[
+c\le\frac{A_N}{A_m}\le C\min\bigl\{(N/m)^{1-\eta},(w_N/w_m)^\beta\bigr\} \quad\text{and}\quad c\le\frac{w_N}{w_m}\le CN/m.
+\]
+To explain the argument, suppose first that the bound in terms of heights fails. The sum of the minimum mean cost $e_m$ and the expected negative part of $U_0^m$ is subadditive and comparable to $A_m$. Failure of the bound forces near equality in subadditivity over many consecutive scales. By concatenating independent free optimizers through a large number of shorter slabs, we find a sequence on which $U_0^m/A_m$ converges in probability to a nonpositive constant. If the constant were strictly negative, we could use short connections from a common point to make the same upper bound, with a smaller absolute constant, hold simultaneously over any fixed multiple of $w_m$ starting points at a slightly smaller height. Summing over the possible entrances to successive slabs would give a strictly negative limiting mean score per row, contradicting the shape theorem. In the case of a zero limit, we use the same connections and the crossing argument at a median of the free terminal to obtain $d_m+e_m=o(A_m)$.
+
+For the bound in terms of widths, we show that $w_m/A_m$ must grow if $A_m$ grows by a sufficiently large factor. Otherwise, since $w_m/A_m\asymp\ell_p(s_m)/s_m$ for $s_m\coloneqq A_m/m$, we could find many scales on which the nonincreasing function $s\mapsto\ell_p(s)/s$ has arbitrarily small relative variation. The same monotonicity holds separately for the lengths on either side of a contact. On a side contributing a positive fraction of the length, the rescaled function $\psi_p$ then converges to a linear function. Subtracting its tangent at distance of order $w_m/m$ from the contact amounts to changing the label. At this new label we can connect to arbitrarily many intervals of width $w_m$ at a small cost relative to $A_m$. If a path of score greater than $uA_m$, for fixed $u>0$, were available with probability bounded below on that side, we could test independent translates in disjoint tubes. Joining a successful translate to the common start would give positive expected free score at the new label. This contradicts the fact that the expected free score is nonpositive. On a side contributing a vanishing fraction of the length, we instead find that the rescaled shape cost at every fixed positive distance diverges. By crossing a path with one having displacement $j_m$, we exclude high scores with endpoints at distance at least $\varepsilon w_m$ from the contact displacement for each fixed $\varepsilon>0$. Closer to this displacement the change to the label from the other side costs only $O(\varepsilon A_m)+o(A_m)$. We conclude that every limit of $U_0^m/A_m$ along the sequence under consideration is supported on $(-\infty,0]$.
+
+To conclude that the limit is constant, we use Lemma~\ref{thm:5.1}. It states that any nonconstant weak limit of maxima of affine functions of $N$ weights, with linear coefficients in $[0,\varepsilon]$ and $\varepsilon\log(2+N)\to0$, has unbounded support above. For the free score divided by $A_m$, we can restrict to $N=O(m^2)$ weights and take $\varepsilon=1/A_m$ by the logarithmic estimate above and $w_m\ge c\sqrt{m}$. We prove the lemma by expressing the weights as increasing functions of independent Gaussians. On a set of large probability the transformed maximum becomes convex on adding a quadratic function with coefficient $o(1)$. Using Brownian motion, we couple a standard Gaussian vector with one conditioned on a low value of the maximum, keeping the squared distance bounded in probability. We can restore the Gaussian law at a fixed intermediate point of the segment by a change of measure with density bounded in second moment. If the limiting upper endpoint were finite, the convexity inequality would place the value at this point a fixed positive distance below that endpoint with probability tending to one. Applying the lemma now gives a subsequential constant limit for $U_0^m/A_m$. The same argument using short connections as in the proof of the height bound rules this out.
+
+\subsection{Records and estimates for nearby directions}\label{sec:2.5}
+For a real width $r\ge1$, we denote by $\Lambda(r)$ the scale $A_m$ at the first dyadic height $m$ such that $w_m\ge r$. By the preceding estimates, $\Lambda(w_m)\asymp A_m$ at every height. For integers $i$ we write $S_1(i)\coloneqq B(0,ie_1)-pi$. In Lemma~\ref{thm:6.2} we prove that the variables
+\[
+\frac{|S_1(r)|+\max_{|i|\le r}(-S_1(i))}{\Lambda(r)}\quad\text{for } r\in\mathbb{N}
+\]
+have uniform stretched exponential tails. Indeed, if the average increment differs too much from its mean, we can make a comparison of paths from the two endpoints using the supporting plane of a nearby label. By crossing, either a passage score violates one of our estimates or we find a longer interval on a later row with a comparable deviation of its average increment. We can specify one endpoint of the new interval in advance. This limits the number of comparisons in the iteration. Since $\Lambda(Lr)\le CL^\beta\Lambda(r)$ for $L\ge1$ and $\beta<1$, we can sum the losses in the average increment over geometrically increasing lengths. Using the resulting maximal inequality in the recovery formula, we localize recovering paths through $m$ rows within order $w_m$ of the line of slope $\rho$.
+
+For $H$ a positive integer, we write $W\coloneqq w_H$ and $A\coloneqq A_H$. Here $\alpha$ denotes an exponent in $(0,1/3)$. For fixed $\alpha$ and a fixed constant $B_0$, we call $H$ a record if
+\[
+\Lambda(r)\le B_0(r/W)^\alpha A\quad\text{for } 1\le r\le W.
+\]
+For any fixed $D,F_*\ge1$, we show that each of the following two events has probability bounded below uniformly over all sufficiently large records. The first event is
+\[
+\max_{0\le i<W}U_i^H\le-F_*A.
+\]
+We obtain this by requiring simultaneous low scores in a sequence of shorter slabs. On the second event, every one of these starts can connect to every displacement $y$ with $H\psi_p(y/H)\le DA$ at score at least $F_*A$, using paths confined to a prescribed tube of width $O(W)$. To see why this is possible, we first use the low score event to show that every weak limit of $R_0^H(y)/A$ at such displacements has unbounded support below. By comparing the mean cost at a nearby label, we prove that these normalized scores are tight. We can now use Lemma~\ref{thm:5.1} to conclude that each limit has unbounded support above. We connect intervals of starts and ends to common points by successively doubling the number of stations connected. The record property makes the sum of the costs of these connections bounded by $CA$.
+
+Using the event of simultaneous high scores in Lemma~\ref{thm:6.6}, we show in Proposition~\ref{thm:6.7} that for any record $H$ and every height $T\ge H$,
+\[
+\frac{T}{H}\le C\frac{w_T}{W}\biggl(\frac{A_T}{A}\biggr)^2.
+\]
+Indeed, we sum the centered stationary increments from $(i,0)$ to $(i+j_T,T)$ over many consecutive $i$, subtracting their conditional means given the weights on and above row $T$. By localization and conditional independence in disjoint tubes, the variance per summand is at most $Cw_TA_T^2$. For a lower bound we project the sum onto centered indicators of the simultaneous high scores in disjoint tubes of height $H$. Conditioning on this increasing event can only increase the weights in a suitable coupling. If the recovering path enters the slab in the prescribed interval and its displacement and score in this slab satisfy the required bounds, replacing just this segment improves the full score by at least $A$. We show that these bounds hold on average in a positive fraction of the slabs. We sum the squared projections for each of $O(W)$ families of disjoint tubes separately and average over the families. This gives a lower bound of order $(T/H)WA^2$ per summand.
+
+Combining the growth bound with the logarithmic estimate, we find that for $B_0$ sufficiently large and fixed $0<u<v$, there are at least $cN$ records among $2^j$ with $uN\le j\le vN$ for large $N$. At a record $H$ we obtain, for some $\kappa>0$ and $1\le h\le H$,
+\[
+c(h/H)^{1-\kappa}\le\min\{w_h/W,A_h/A\}\le\max\{w_h/W,A_h/A\}\le C(h/H)^\kappa.
+\]
+In particular, we can show that $w_h/h\to0$ at a power rate at all heights. This implies that each label has a unique contact $\rho(p)$.
+
+Finally, for a large record $H$, we need to vary the velocity $v_p\coloneqq\rho(p)/(1+\rho(p))$ by order $W/H$ while retaining these estimates. Labels within a small multiple of $A/W$ of $p$ have comparable widths and scales through height $H$. To choose among them we use the measure $\nu$ on labels given by $\nu([a,b])\coloneqq\rho(a)-\rho(b)$. For $s>0$ small let $D\coloneqq\ell_p(s)$. Using secants from the contact and from points on the longer side of this sublevel to the corresponding endpoints, we find that
+\[
+\nu([p-s/(2D),p+s/(2D)])\le D \quad\text{and}\quad \nu([p-4s/D,p+4s/D])\ge D/4.
+\]
+These inequalities allow us to select labels on either side of $p$ by controlling the measure of small intervals about each label. We obtain a sequence of labels $b_l$ with $l\ge1$ on each side. For some $\varepsilon>0$ they satisfy
+\[
+|v_{b_l}-v_{b_{l+1}}|\ge c2^{-\varepsilon l}W/H \quad\text{and}\quad \frac{w_{2^lH}(b_l)}{2^lH}\le C2^{-4\varepsilon l}W/H.
+\]
+Here we indicate the dependence of the width on the label. The distance between the corresponding lines at height $2^lH$, divided by the width at that height, grows at least as $c2^{3\varepsilon l}$.
+
+\subsection{The density of a passage time and the separation of geodesics}\label{sec:2.6}
+In comparing the stationary law with the measure $D_{ij}$, we encounter the following difficulty. We must estimate the probability that the difference between the scores of two maximizing paths lies in a prescribed interval, given part of the array of weights. The length of the interval can be much smaller than one, and the two paths are selected using the same weights. We explain how we address these difficulties in Section~\ref{sec:7} and Section~\ref{sec:8}.
+
+We return to the notation $v$ for the maximizing velocity at slope $d$. For the estimates in layer coordinates we use the arrival convention with $W_i(s)\coloneqq\omega_{-(i,s-i)}$. Reflection of the whole array preserves its law. In this discussion $(i,s)$ denotes station $i$ on layer $s$. We now use $x(i,s)$ for a real spatial coordinate in a moving frame. Let $T$ be a large record, and write $W\coloneqq w_T$ and $A\coloneqq A_T$. We recall that at a record the scale of the score at a smaller width is bounded by $A$ times a positive power of the ratio of the widths, up to a constant. We measure distances from the line of speed $v$ in units of $W$. For a path $\pi$ from $(i,s)$ to $(j,t)$, with $s<t$, we denote its station at layer $r$ by $\pi(r)$. We define the coordinate $x$ and the centered score $R$ by
+\[
+x(i,s)\coloneqq\frac{i-vs}{W} \quad\text{and}\quad R(\pi)\coloneqq\sum_{r=s+1}^{t}W_{\pi(r)}(r)-d(j-i)-b(d)(t-s),
+\]
+and the kernel $K$ by
+\[
+K_{s,t}(i,j)\coloneqq\max_{\pi:(i,s)\to(j,t)}R(\pi).
+\]
+We may translate the line used to define $x$. We call a maximizing path between its endpoints a geodesic.
+
+Two regularity estimates enter the proof. Let $h\coloneqq t-s$, and let $a$ denote the diameter of the set of $x$ coordinates of the path. For some $\theta,c>0$ and a random variable $X$ with a stretched exponential upper tail, we have
+\[
+\frac{R(\pi)}{A}\le X(h/T)^\theta\log(2+|x(i,s)|)-c(T/h)^\theta a
+\]
+simultaneously for all path segments in $[0,T]$ of positive duration. For a path starting in a bounded window, moving a fixed distance in $x$ in a short time requires a large loss in its score. For any fixed $C\ge2$, we also prove that for $h\ge T/C$ and all pairs of endpoints with $|x|\le C$ at the two cuts $s$ and $t$ in $[0,T]$, we have
+\[
+\frac{|K_{s,t}(i,j)|}{A}\le X \quad\text{and}\quad \frac{|K_{s,t}(i,j)-K_{s,t}(i',j')|}{A}\le X\biggl(\frac{|i-i'|+|j-j'|}{W}\biggr)^\theta.
+\]
+Here and below $X$ may change from line to line. To bound the change in the kernel when we increase $j$, we use stationary paths in two directions close to $v$. We arrange that a path traced backwards from the larger output station in the faster direction crosses the geodesic to the smaller station. Exchanging the two paths after a meeting bounds the change from below by a stationary increment, with a correction for the centering. We use the slower direction for the reverse bound.
+
+\emph{Conditioning on a small interval.} Suppose that $t-s\ge T/C$ and that we have exposed all weights outside the layers $(s,t]$. For any choice of stations $i$ and $j$ at the two cuts, the best possible contributions before and after this interval depend only on $i$ and $j$, respectively. We allow arbitrary such functions of $i$ and $j$, denoted by $p_i$ and $q_j$, and call their values prices. On any two nonempty lists of stations with $|x|\le C$ we define
+\[
+V\coloneqq\max_{i,j}(p_i+K_{s,t}(i,j)+q_j) \quad\text{and}\quad m\coloneqq\max_ip_i+\max_jq_j,
+\]
+and we let $Y\coloneqq(V-m)/A$. Let $G_1$ be an event on the first or the second half of the interval, and let $|E|$ denote the Lebesgue measure of a Borel set $E$. Conditional on the prices and lists, we show that for each fixed $D>0$ and all $E\subset[-D,D]$,
+\[
+c_D|E|\le\mathbb{P}(Y\in E)\le C'|E| \quad\text{and}\quad \mathbb{P}(G_1\mid Y\in E)\le C_D\,\mathbb{P}(G_1)^{1/2}\ \text{ if } |E|>0.
+\]
+The constants may depend on $C$ and are uniform in the prices and lists. The upper bound on the density holds on the whole line.
+
+To see the relevance of the centering by $m$, we note that $AY$ is bounded below by the kernel entry corresponding to a pair attaining $m$ and above by the largest kernel entry. We use the first bound to show that $Y>D$ with probability bounded below, and the second to prove the analogous assertion for $Y<-D$. The distribution function of $Y$ is log-concave. Indeed, we can represent the weights as $F^{-1}(e^\xi)$ for independent variables $\xi$ with $-\xi$ exponential of mean one. Since $F^{-1}(e^\xi)$ is convex and increasing in $\xi$, the maximum is convex in variables with a log-concave joint density. Integrating this density on its sublevel sets gives the assertion by \cite{Pre73}. Comparing the derivative of its logarithm with slopes of secants on either side, we obtain the density bounds. For the global upper bound we also need quantitative estimates on the left tail. We prove these by imposing low scores in successive groups of rows.
+
+For the conditional estimate we divide the possible stations at the middle layer into intervals of width $W$. After fixing the half on which $G_1$ depends, we can regard the best scores in that half as prices at the middle layer. Applying the density bound in the other half produces a factor of $|E|$. The bound grows polynomially in the distance to the interval at the middle layer. However, a path contributing to $Y\in E$ and passing far from the origin must violate the diameter bound in at least one half. We can again apply the density bound in the opposite half. Taking the geometric mean of the two estimates gives a summable bound with a factor of $\mathbb{P}(G_1)^{1/2}|E|$.
+
+Let $z\in\mathbb{R}$ and $0<\delta<r$. We call the region $|x-z|\le r$ over a time interval a tube. We denote the maximum defining $V$ with paths restricted to this tube by $V_{\mathrm{loc}}$. By the exterior we mean all the weights except those inside the tube on layers $(s,t]$. For fixed $r$ and $\delta$, in Corollary~\ref{thm:7.3} we prove that for any Borel set $U$,
+\[
+\mathbb{P}\{V_{\mathrm{loc}}\in U\text{ and some maximizer stays in } |x-z|\le r-\delta\mid\text{exterior}\}\le C'|U|/A.
+\]
+To do so, we divide part of the time interval into successive intervals of geometrically decreasing lengths. On each interval we extend the tube weights by independent weights. Two stationary paths, one on each side in the region $r-\delta<|x-z|<r$, prevent a geodesic joining interior points from leaving the tube. The probability that this argument fails decreases faster than any power of the relative length. This compensates for the loss in the density bound when we apply it on the first interval where the unrestricted and restricted kernels agree between the interior points.
+
+\emph{Finding two disjoint tubes.} We now consider the kernel $K\coloneqq K_{0,T}$ on a product of two small intervals of stations with bounded $x$ coordinates. We say that $K$ is additive on the product if there exist functions $a_1$ and $a_2$ such that $K(i,j)=a_1(i)+a_2(j)$ there. To show that this occurs with high probability, we first bound the number of vertex-disjoint geodesics with endpoints in a bounded window. Except on an event of small probability, each such geodesic must have a sufficiently high score on at least one of a collection of shorter intervals. Having a high score is an increasing event, to which we can apply the inequality for disjoint occurrence. Next, we observe that if additivity fails, there exists a rectangle on which
+\[
+K(i,j)+K(i',j')>K(i',j)+K(i,j')\quad\text{with } i<i' \text{ and } j<j'.
+\]
+For each of a collection of ordered, disjoint translates of the windows where this occurs, we select a geodesic from $i$ to $j$ for one such rectangle. By exchanging paths at a meeting, we see that all the selected geodesics must be disjoint. Counting the translates bounds the probability of failure by $C'm/W$ when each window has at most $m$ sites. The benefit of additivity is that for arbitrary input heights on the first interval, the differences of the output heights after maximization over that interval depend only on $a_2$.
+
+The bound on the number of geodesics still allows two disjoint geodesics to stay very close for their entire duration. In this case it would be difficult to apply the interior density bound to one path while fixing the score of the other. We prove that with arbitrarily high probability, any two disjoint geodesics in a bounded window stay in the interiors of disjoint tubes for a positive fraction of the time. The tubes and time interval can be selected from a deterministic list of bounded size.
+
+We first work in two independent arrays as in Lemma~\ref{thm:7.7} and fix $\varepsilon>0$. In the first array we consider all paths with endpoints in a bounded window and scores within $\varepsilon A$ of the optimum between their endpoints. We record their positions at the $M+1$ times $0,H,\dots,MH$, where $H$ is a shorter record and $M\coloneqq\lfloor T/H\rfloor$. For this argument $M$ is large and bounded independently of $T$. The main observation is that as $\varepsilon$ tends to zero and $T$ tends to infinity, two such paths are unlikely to alternate in order with an appreciable separation at many of these times. Indeed, each alternation forces a meeting. By exchanging portions between meetings, we find many paths with the same endpoints, each differing from the first in a separate time interval and each within $2\varepsilon A$ of the optimum. The interior density bound in disjoint tubes then gives a factor of $C'\varepsilon$ for each exchange. For sufficiently many exchanges this compensates for approximating the two endpoints by a net of cardinality $O(\varepsilon^{-2/\theta})$, where $\theta$ is the spatial exponent above.
+
+To see how this restricts the number of possible lists, we record which thresholds, spaced at order $1/M$, a path exceeds at each of the $M+1$ times. For a maximal family of lists at mutual distance at least $c/M$ in the maximum norm, we can shift the thresholds to avoid all the recorded values by a small fixed margin. Outside the event of small probability just estimated, no sufficiently large collection of tests can realize every pattern of exceedances. Indeed, the two complementary alternating patterns would produce two paths with too many alternations. The counting lemma of Vapnik and Chervonenkis, Sauer, and Shelah \cite{VC71,Sau72,She72} then shows that the lists have a net of size polynomial in $M$, at accuracy $c/M$ in the $x$ coordinate. For a path in the second array to remain within this distance of a path in the first array, it must pass through the prescribed small windows about one of these lists. We prove that in units of $A_H$, the maximum between two successive windows has mean bounded above by a strictly negative constant. For a single pair of endpoints we make a comparison of two widely separated translates over many intervals. Taking the better of the two paths increases the expected score by an amount proportional to the square root of the number of intervals, at a bounded cost for joining their endpoints to common outer stations. Since the stationary increment bounds the mean score between the outer stations by zero, this gives the strict deficit. We then use the spatial estimate to vary the endpoints within the windows. We truncate each such maximum in $A_H$ units from below at $-a_0$, where $a_0$ is a sufficiently large fixed number. The resulting upper bounds on the $M$ intervals are independent. They have means at most $-c$ and a uniformly bounded positive exponential moment. We use here $W/M\le Cw_H$ and take the constant in the width $c/M$ sufficiently small. By the exponential Markov inequality the probability of following a given list with score at least $-CA$ is at most
+\[
+C\exp(C'A/A_H-c'M).
+\]
+The growth estimate $A/A_H\le CM^{1-\eta}$ for some $\eta>0$ allows us to sum over the net. We then remove the hypothesis of near optimality by showing that paths of score at least $-CA$ are nearly optimal on most short intervals. At this point both conditions on the scores are increasing, and the inequality for disjoint occurrence allows us to return to a single array.
+
+\subsection{Prescribing the difference of two scores}\label{sec:2.7}
+We next require a lower bound for the probability of a specified score difference when we resample only part of the array. In Section~\ref{sec:8} we construct two disjoint routes, each consisting of successive narrow tubes with short connections between them. We call the intervals with narrow tubes reward intervals. We require the largest normalized scores in the two tubes on each such interval to be large and nearly equal. We accomplish this by concatenating paths of high score in smaller concentric tubes. The two maxima are independent and identically distributed under the corresponding conditions in these smaller tubes. Partitioning a bounded range of values into short intervals gives a positive probability that the two maxima lie in the same interval. We also impose upper bounds on all other paths, which make it expensive to change sides or leave a tube after visiting its central region.
+
+Let $N$ denote the number of connections. Fix $z_1,z_2>0$. For reward interval $j$ with $0\le j\le N$, we take centers at $\pm((1-j/N)z_1+(j/N)z_2)$ in the moving coordinate, up to rounding. We keep the tubes disjoint. We say that a path follows one route if it stays in its tube on each reward interval and in the corresponding connecting tube between intervals.
+
+Fix $B\ge2$. Let $V_L,V_R$ denote the two route maxima in units of $A$, including prices of absolute value at most $B$ at the two ends. In the next comparison we write $\mathcal{E}$ for the following requirements. On each reward interval, let $f_L,f_R$ denote the maxima in the two tubes with both endpoints free, divided by $A$. For a path segment let $e$ denote its centered score divided by $A$, let $x_0$ denote its initial moving coordinate and let $a$ denote its diameter in this coordinate. We choose a smaller concentric tube, called the core, on each side. For large fixed $F_0,R_0$ we require
+\[
+\min(f_L,f_R)\ge F_0 \quad\text{and}\quad |f_L-f_R|\le 1/(N+1),
+\]
+and, on the same interval,
+\[
+e\le
+\begin{cases}
+N^{-3}(1+|x_0|)-R_0a & \text{for segments avoiding both cores,}\\
+-R_0(1+a) & \text{for segments visiting a core and leaving its tube.}
+\end{cases}
+\]
+In the last condition the outside site can also precede the visit. On each connection between successive reward intervals we require that the best scores from the initial to the final cut of the connection, between sites of the adjoining tubes on the same side, in units of $A$, belong to $[-20B/N,20B/N]$. We also require $e<-200B$ for paths connecting opposite sides or leaving the connecting tube between such sites on the same side. Proposition~\ref{thm:8.2} imposes further upper bounds, so its conclusion applies in particular with these requirements.
+
+We resample a region containing all the counted sites used by the routes and call the remaining weights the exterior. We prove that for a set of exteriors of arbitrarily high probability and all Borel sets $U\subset[-4B,4B]$,
+\[
+\mathbb{P}\{\mathcal{E},\ V_L-V_R\in U\mid\text{exterior}\}\ge c|U|.
+\]
+The difficulty is that subtracting even a small fixed error probability for failure of the other conditions is insufficient when $|U|$ is very small.
+
+We first consider nonempty sets $U$ of diameter at most $N^{-3}$. Let $V_L^0,V_R^0$ denote the two maxima with all connection kernels replaced by zero. For $y_0\in U$ we define $b_*\coloneqq y_0-V_L^0+V_R^0$. On the first $N-1$ connections we prescribe the targets $Ab_*/N$ and zero in the left and right tubes, respectively, in the original units. We require each kernel entry to be within $N^{-3}A_s$ of its target, with $s$ denoting the length of that connection. On the last connection, after sampling the right tube, we incorporate all other contributions to the left maximum in the prices. Let $m$ denote the sum of the two maximal prices and $V_{\mathrm{loc}}$ the maximum in the left tube with these prices, both in unscaled units. Then the remaining condition on the left is exactly
+\[
+V_{\mathrm{loc}}-m\in A(U+V_R)-m,
+\]
+since the left maximum with these prices is $V_{\mathrm{loc}}=AV_L$. For $y\in U$ we have $y+V_R-m/A=b_*/N+O(N^{-2})$ on these events, with the last right target again set to zero. Dividing the required value by $A_s$ gives a quantity of order at most $A/(NA_s)\le CN^{-\eta}$ for some $\eta>0$. Hence the lower density estimate on a fixed interval suffices. We impose this condition first in a full independent array and then use its weights in the left tube. The estimate for events on a half interval, applied successively to the two arrays used in the two tubes, allows us to impose the bounds preventing excursions with uniformly positive conditional probability, independently of $|U|$. This preserves the factor of $|U|$ in the lower bound. For an arbitrary Borel set we partition $[-4B,4B]$ into disjoint intervals of diameter at most $N^{-3}$ and sum the estimates for their intersections with $U$.
+
+\subsection{Observations around the point of separation}\label{sec:2.8}
+We relate the displaced measure $D_{0k}$ to the ordinary stationary law. We need this both to study the mass $q_k$ of $D_{0k}$ and to integrate functions of the stationary profile against this measure. We fix the slope $d$ and consider separations $P\le k\le P^2$ for a large integer $P$.
+
+We denote the terminals at stations $0$ and $k$ on layer zero by $F$ and $G$, respectively, keeping $F(\cdot)$ for the distribution function. We define the age of a vertex to be the negative of its layer. In the ordinary evolution, we trace the maximizing paths backwards from $F$ and $G$. We call their first common vertex the meeting. By uniqueness of predecessors they agree further backwards.
+
+For the displaced measure, we specify a vertex $O=(x,-s)$ with $s\ge0$, which we call the source. We call the sites at stations $x$ and $x+1$ on layer $-s$ the children. As in Figure~\ref{fig:1}, we modify the update on this layer, using the same predecessor maximum for both children. At stations to their left, we shift both candidate predecessors one station to the right. At the two children, in order, we use the marks
+\[
+u\coloneqq F(W_x(-s)) \quad\text{and}\quad w\coloneqq F(W_{x+1}(-s)).
+\]
+We insert $u,w$ themselves as the two weights in the update. These marks are independent uniforms, and the two weights defining them occur nowhere else in the modified evolution. We say that the modification succeeds at $O$ if the maximizing paths to $F$ and $G$ use the children at $x$ and $x+1$, respectively. We obtain the displaced measure by weighting the ordinary array law for each $O$ by $K_F(u,w)$ times the indicator of success and summing over $O$. We retain $O$ as a coordinate. By an option on this array we mean the ordinary evolution or the modification at a specified source.
+
+An apparent difficulty is that the location of the meeting or of a successful source depends on the maximization all the way to the terminals. Even the weights close to the point of separation may have very different laws after this selection. Our first comparison therefore concerns the laws of observations which leave a neighborhood of this point unobserved. The size of the neighborhood decreases with each observation.
+
+\emph{The reports and their densities.} In Section~\ref{sec:9} we take a decreasing sequence of record lengths $T_i$, with corresponding widths $W_i\coloneqq w_{T_i}$ and score scales $A_i\coloneqq A_{T_i}$. We recall that a length $T_i$ is a record if the cost scale at any smaller width $r$, divided by $A_i$, is bounded above by a fixed constant times a positive power of $r/W_i$. We use two bands, each with at least $c\log P$ levels. We use the principal levels for the comparison of two observations. The subsequent fine levels allow us to account for mass of the displaced measure on reports of zero ordinary density.
+
+We partition the array at level $i$ into cells of duration $T_i/8$ and width comparable to $W_i$ moving at a rounded velocity close to $v$. Around each cell $c$ we take a larger box $B_c$ with the same center, duration $4T_i$ and width a large bounded multiple of $W_i$, moving at velocity $v$. We call a cell $c'$ a descendant of $c$ if it belongs to a finer level and is contained in $c$. We use nested partitions with $B_{c'}\subset B_c$ for all such descendants. By truncating the age of the meeting or source, we can use finitely many candidate cells with a loss of at most $CP^{-10}$ in each measure. We flag the discarded ordinary outcomes and retain all their data.
+
+We pin the profile on an initial layer before all the retained boxes by subtracting its height at station zero. For an unflagged outcome, we define the report $\mathfrak{h}$ at level $i$ to consist of this input, the cell $c$ containing the meeting or source, the exterior weights, and a bin. By exterior weights we mean all the weights outside $B_c$ after the initial layer through layer zero. We set $\ell\coloneqq P^{-P_*}$ with $P_*$ a sufficiently large fixed constant. We define the bin to be the unique interval $[z,z+\ell)$ with $z\in\ell\mathbb{Z}$ containing the raw height at $F$ minus the raw height at $G$. We denote this difference by $D^o$ in the ordinary option and $D^O$ in the option with source $O$.
+
+Given the input and exterior weights, let $\mathbb{P}_c$ and $\mathbb{E}_c$ denote probability and expectation for independent product sampling in $B_c$, before we impose the cell and bin conditions. Relative to counting measure on cells and bins times the original law of the input and exterior weights for each cell, the two report densities are
+\begin{align*}
+a(\mathfrak{h})&\coloneqq\mathbb{P}_c\{\text{meeting in } c,\ D^o\in[z,z+\ell)\} \quad\text{and}\\
+b(\mathfrak{h})&\coloneqq\sum_{O\in c}\mathbb{E}_c\bigl[K_F(u,w)\mathbf{1}_{\{\text{success at } O,\ D^O\in[z,z+\ell)\}}\bigr].
+\end{align*}
+On success, the common parent height cancels from $D^O$, leaving $u-w$ plus the difference of the two continuations. Given $w$ and the other weights, the admissible set for $u$ has length at most $\ell$. We obtain $b(\mathfrak{h})\le CT_i^2\ell$ by counting the possible sources.
+
+By a refinement to a given finer level we mean the additional information consisting of the descendant cell $c'$ at that level and the weights in $B_c\setminus B_{c'}$. We denote these data by $y$ and use $(\mathfrak{h},y)$ for the refined report. Let $M_{\mathfrak{h}}$ denote counting measure on the descendants at the specified level times the respective product laws. The bin is unchanged. Partitioning the meeting and source conditions according to $c'$ gives
+\[
+(a(\mathfrak{h}),b(\mathfrak{h}))=\int(a(\mathfrak{h},y),b(\mathfrak{h},y))\,dM_{\mathfrak{h}}(y).
+\]
+This implies that for $\mathfrak{h}$ such that $a(\mathfrak{h})>0$, the ordinary conditional law of $y$ has density $a(\mathfrak{h},y)/a(\mathfrak{h})$ with respect to $M_{\mathfrak{h}}$.
+
+\subsection{Overlap of the laws of the two densities}\label{sec:2.9}
+We write $\delta_i\coloneqq\ell/A_i$. In Lemma~\ref{thm:10.1} we give tests on the reports which pass on all but a small fraction of the levels in each band, except for a loss at most $CP^{-10}$ in either measure. Every passing report has $a(\mathfrak{h})\ge c\delta_i$. Under the ordinary law we also have $a(\mathfrak{h})\le C_a\delta_i$ on all but a small fraction of the principal levels, except with probability at most $CP^{-\eta_1}$ for some $\eta_1>0$.
+
+For the main assertion, we consider two reports $\mathfrak{h}_1$ and $\mathfrak{h}_2$ that pass at the same principal level $i$ and satisfy the upper bound. We allow different terminal separations in $[P,P^2]$. We show that there exists a fixed positive integer $l_0$ such that the following holds whenever $i+l_0$ is still a principal level. We refine both reports to level $i+l_0$. Let $\mu_j$ denote the ordinary conditional law given $\mathfrak{h}_j$ of the \emph{pair} of densities at this finer level. We prove that there exists a measure $\mu$ on pairs of nonnegative real numbers such that
+\[
+\mu_1\ge\mu \quad\text{and}\quad \mu_2\ge\mu \quad\text{and}\quad \mu([0,\infty)^2)\ge c>0.
+\]
+We understand these conditional assertions up to ordinary null sets. In particular, we may couple the two pairs to be exactly equal with uniformly positive probability.
+
+\emph{Control of the selected paths.} For these assertions, we need estimates at the random location of the meeting or source. In Lemma~\ref{thm:9.1} we show that the three paths incident to this location stay within $CW_i$ of the line of velocity $v$ through that location over distances of order $T_i$ on most levels. The proof uses a comparison with geodesics in nearby directions on successive dyadic intervals. If the slope of a secant is too large on one interval and decreases too much on the next, the path must cross one of these geodesics twice. By uniqueness this is impossible. Iterating the comparison propagates a large slope to the scale of the entire path, where we already have a deviation estimate. We can count failures of the comparisons at a deterministic starting vertex using independence on disjoint intervals, with enough precision to sum over all candidate vertices.
+
+Using this estimate, we obtain bounds on the incoming heights and continuation scores at the boundary of the box. For the upper bound on $a$, we also show that if we change the weights in a descendant box and retain the meeting there, then both paths stay in a controlled window on a later interval. By Corollary~\ref{thm:7.9}, we can find a finite list of pairs of disjoint tubes such that the paths lie in one of these pairs for a positive fraction of the interval. Fixing one tube and applying Corollary~\ref{thm:7.3} in the other, we obtain a product probability at most $C\delta_i$ for the two paths to occupy the narrower interiors of the tubes and realize the reported bin.
+
+Let $E_i$ denote the event that, given the finer report, the conditions ensuring this confinement and separation have positive conditional probability. Since all realizations of this report agree outside the descendant box, the tube bound applies on $E_i$. Writing $\mathcal{H}_i$ for the information in the current report, we obtain
+\[
+a(\mathfrak{h})\mathbb{P}(E_i\mid\mathcal{H}_i)\le C\delta_i.
+\]
+The events $E_i$ hold on most levels, and are measurable at level $i+l_0$. Applying a martingale estimate separately in each residue class modulo $l_0$, we find that the conditional probabilities are at least $1/2$ on most levels with the stated error probability.
+
+\emph{A common calculation of the finer densities.} We identify the two boxes by translation and retain the input and exterior data of each report separately. We divide the box at a cut after the cell. We call the part through that cut the prefix and the remaining part the suffix. We sample common weights in the prefix. At station $l$ on layer $t$, we define the centered height by subtracting $dl+b(d)t$ from the raw height. In the prefix we always take differences of centered heights. The bin continues to refer to the raw terminal difference.
+
+Using the reward intervals of Lemma~\ref{thm:8.1} before the cell, we force both paths through a rectangle with an additive kernel. If this kernel has the form $a_0(i)+b_0(j)$, maximization with any input heights $h(i)$ gives output $\max_i(h(i)+a_0(i))+b_0(j)$. All differences at the output are therefore common to the two experiments. After the cell we force a choice between a left and a right rectangle, each with an additive kernel. At the end of the prefix the kernel of each side fixes the relative heights within that side. We fix one reference site on each side of this last cut. For each option $*$, we define $m^*$ to be the centered height at the left reference site minus that at the right reference site, divided by $A_i$. This difference can depend on the option and on the filling of the box.
+
+Figure~\ref{fig:2} shows the locations of the rectangles used to prescribe the two routes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.00847cm,y=-0.00847cm,
+  dblue/.style={draw={rgb,255:red,30;green,77;blue,115}},
+  dorange/.style={draw={rgb,255:red,155;green,62;blue,20}},
+  route/.style={dblue,line width=0.8pt,line join=round},
+  addrect/.style={dblue,line width=0.4pt,fill={rgb,255:red,228;green,234;blue,238}},
+  hsrect/.style={dorange,dotted,line width=0.7pt,fill={rgb,255:red,245;green,236;blue,231}},
+  leader/.style={draw={rgb,255:red,140;green,140;blue,140},line width=0.3pt},
+  lab/.style={anchor=west,font=\scriptsize,inner sep=0pt}]
+% left panel: frame and time axis
+\draw[draw={rgb,255:red,109;green,139;blue,164},line width=0.4pt] (90,35) rectangle (652,965);
+\draw[line width=0.6pt,-{Stealth}] (55,960) to (55,40);
+\node[rotate=90,font=\scriptsize] at (28,500) {time};
+\draw[draw={rgb,255:red,131;green,157;blue,178},line width=0.4pt,dashed] (90,259) to (652,259);
+% rectangles
+\draw[addrect] (151,259) rectangle (302,360);
+\draw[addrect] (439,259) rectangle (590,360);
+\draw[hsrect] (173,362) rectangle (279,418);
+\draw[hsrect] (461,362) rectangle (568,418);
+\draw[draw={rgb,255:red,115;green,115;blue,115},line width=0.5pt] (145,419) rectangle (597,648);
+\draw[line width=0.5pt,fill={rgb,255:red,245;green,245;blue,245}] (216,467) rectangle (525,605);
+\node[font=\scriptsize] at (240,487) {$c$};
+\draw[hsrect] (317,650) rectangle (424,705);
+\draw[addrect] (295,707) rectangle (446,809);
+\draw[hsrect] (317,810) rectangle (424,867);
+% the forced paths
+\draw[route] (228,965) to (270,937) to (277,915) to (350,867) to (370,833) to (350,809) to (380,766) to (380,707) to (349,670) to (372,649) to (333,583) to (355,549) to (373,535);
+\draw[route] (373,535) to (315,505) to (298,467) to (234,418) to (221,360) to (245,323) to (228,259) to (201,207) to (214,170) to (155,94) to (137,35);
+\draw[route] (373,535) to (428,505) to (443,467) to (506,418) to (519,360) to (496,323) to (515,259) to (541,207) to (526,170) to (586,94) to (604,35);
+\fill[fill={rgb,255:red,155;green,62;blue,20}] (373,535) circle (8);
+% labels of the left panel
+\draw[leader] (550,141) to (657,141); \node[lab] at (685,141) {two routes};
+\draw[leader] (590,310) to (657,310); \node[lab] at (685,310) {additive rectangles};
+\draw[leader] (568,390) to (657,390); \node[lab] at (685,390) {high scores};
+\draw[leader] (525,540) to (657,540); \node[lab] at (685,540) {cell of separation};
+\draw[leader] (424,676) to (657,676); \node[lab] at (685,676) {high score};
+\draw[leader] (446,759) to (657,759); \node[lab] at (685,759) {additive rectangle};
+\draw[leader] (424,840) to (657,840); \node[lab] at (685,840) {high score};
+% right panel: refinement of the observation
+\node[font=\scriptsize] at (1383,211) {Refinement of the observation};
+\draw[dblue,line width=0.6pt,fill={rgb,255:red,244;green,246;blue,248}] (1142,262) rectangle (1624,818);
+\node[font=\scriptsize,text={rgb,255:red,30;green,77;blue,115}] at (1196,300) {$B_c$};
+\draw[draw={rgb,255:red,109;green,139;blue,164},line width=0.4pt,fill=white] (1214,435) rectangle (1552,645);
+\node[font=\scriptsize] at (1249,466) {$c$};
+\draw[dorange,dashed,line width=0.9pt,fill={rgb,255:red,245;green,236;blue,231}] (1344,384) rectangle (1516,617);
+\node[font=\scriptsize,text={rgb,255:red,155;green,62;blue,20}] at (1428,418) {$B_{c'}$};
+\draw[line width=0.4pt,fill=white] (1389,470) rectangle (1470,533);
+\node[font=\scriptsize] at (1429,502) {$c'$};
+\draw[dblue,line width=0.5pt,-{Stealth}] (1393,757) to (1289,568);
+\node[font=\scriptsize,text={rgb,255:red,30;green,77;blue,115}] at (1393,787) {revealed};
+\draw[dorange,line width=0.5pt,-{Stealth}] (1530,700) to (1467,578);
+\node[font=\scriptsize,text={rgb,255:red,155;green,62;blue,20}] at (1530,728) {hidden};
+\end{tikzpicture}
+\caption{On the left we show the order of the intervals used to force a meeting in the ordinary evolution, with schematic vertical lengths and horizontal displacements, and the dotted rectangles indicate where we impose a high score. On the right, refining the cell $c$ to $c'$ reveals the weights in $B_c\setminus B_{c'}$, and we need a comparison of the two densities for a common realization of these weights, integrating over every possible filling of $B_{c'}$.}
+\label{fig:2}
+\end{figure}
+
+The difficulty is that, to evaluate the finer densities, we have to integrate over \emph{all} fillings of $B_{c'}$. If we imposed a high probability event on those weights, we could lose the exact equality of the densities. By taking $l_0$ sufficiently large, we can fit all the descendant boxes in a rectangle $H^-$ inside the prefix. We surround it by a larger rectangle $H^+$, and use two paths outside $H^+$ to exclude long excursions. We use the lower face and lateral strips of $H^+$ for entries, and the upper face and the same strips for exits. For each filling and option, let $\beta^*$ be the largest centered score in units of $A_i$ over paths in $B_c$ from an entry to a subsequent exit of $H^+$. We include paths of zero length at lateral sites, so $\beta^*\ge0$. The gap between the two rectangles allows us to connect either prescribed route to an optimizer at bounded cost, using only paths that avoid $H^-$. Conversely, the score between first and last contacts with $H^+$ is at most $\beta^*$, since the two exterior paths confine an optimizer between the contacts to $B_c$. The same contribution therefore occurs in both comparisons, however large it may be. This allows the reward intervals to force the indicated choices uniformly in the filling.
+
+For each report we fix an old realization, meaning a realization of the report in either measure satisfying the boundary bounds. Let $Z_Y$ denote the old centered height at $Y=F,G$, and let $P_0$ denote the centered height on the common part of the two old paths at the layer $4T_i$ steps before the center of the cell. We write $D_{\mathrm{old}}$ for the old raw terminal difference and $D^*$ for the new raw difference in option $*$.
+
+In the suffix we use the two routes of Proposition~\ref{thm:8.2}. For $\iota=L,R$, let $V'_{\iota,Y}$ denote the maximum on route $\iota$ of the centered score plus two prices, all in units of $A_i$. We take as input price the centered height relative to the reference site on that side. For the price at the top we take the centered continuation score to $Y$. We define $V_{\iota,Y}\coloneqq V'_{\iota,Y}+(P_0-Z_Y)/A_i$. With this convention we subtract $P_0$ from the two centered reference heights before dividing by $A_i$. Subtracting the resulting right reference height from both terminal maxima, we find that $(D^*-D_{\mathrm{old}})/A_i$ equals
+\[
+\max\{m^*+V_{L,F},V_{R,F}\}-\max\{m^*+V_{L,G},V_{R,G}\}.
+\]
+
+Let $l_F,l_G$ be the stations selected by the paths to $F,G$ at the top of the box in the old realization. For a station $l$ at that cut which can reach both terminals, we write $\Delta(l)$ for the raw continuation score from $l$ to $F$ minus that to $G$. By uniqueness, $\Delta(l_F)>D_{\mathrm{old}}>\Delta(l_G)$. Conditioning on all but one weight at the cut allows us to require $\Delta(l_F)>z+\ell$ and $\Delta(l_G)<z$ with negligible loss. We place the two outlets to the left of $l_F$ and to the right of $l_G$, respectively. Since $\Delta$ is nonincreasing by exchange at a crossing, the same comparisons hold at the two outlets. This implies that the whole centered bin lies strictly between the two constant values of the displayed expression as a function of $m^*$. For $D^*$ in the bin, the paths must use opposite sides. With $z'\coloneqq(z-D_{\mathrm{old}})/A_i$, we conclude that the bin condition is equivalent to
+\[
+q\le m^*<q+\delta_i, \quad\text{where}\quad q\coloneqq z'-V_{L,F}+V_{R,G}.
+\]
+Since $F,G$ are at stations $0,k$ on layer zero, we have $Z_F-Z_G=D_{\mathrm{old}}+dk$. Substituting the formulas for $z'$ and $V_{\iota,Y}$, we obtain
+\[
+q=\frac{z-D_{\mathrm{old}}+Z_F-Z_G}{A_i}-V'_{L,F}+V'_{R,G}=\frac{z+dk}{A_i}-V'_{L,F}+V'_{R,G}.
+\]
+The old heights and $P_0$ cancel. For each descendant $c'$, we call the prefix weights outside $B_{c'}$ visible and the weights inside $B_{c'}$ hidden. For fixed visible prefix data, $q$ is independent of the hidden filling and the option. By Proposition~\ref{thm:8.2}, the law of $q$ under fresh product sampling on the suffix, restricted to the required suffix events, dominates $c\,dq$ on a fixed interval $\mathcal{I}$ containing $(m^*-\delta_i,m^*]$ for every option and filling.
+
+For a fixed $c'$, let $u$ now denote the visible prefix weights and let $\Pi_{c'}$ be their product law. We call the maximizing paths to the two reference sites the reference paths. When the required events on the visible prefix and suffix hold, for given $u,q$ we can compute both finer densities by integrating over the hidden filling using these paths. Indeed, on the bin the two paths to the terminals agree through the cell with the corresponding reference paths, by additivity of the two final rectangles and uniqueness of predecessors. We denote these densities by $a'_{c'}(u,q)$ and $b'_{c'}(u,q)$, setting both equal to zero if the visible prefix fails our tests. Substituting the lower bound $c\,dq$ in the conditional law of a refinement, we find that for any Borel set $U$ the two laws dominate
+\[
+\mu(U)\coloneqq\frac{c}{C_a\delta_i}\sum_{c'}\int\int_{\mathcal{I}}a'_{c'}(u,q)\mathbf{1}_{\{(a'_{c'}(u,q),b'_{c'}(u,q))\in U\}}\,dq\,d\Pi_{c'}(u).
+\]
+Here we use the upper bound $C_a\delta_i$ for both normalizing densities. To bound the mass below, we restore the hidden integral in the finer ordinary density. With uniformly positive probability the ordinary reference paths have their first backward meeting in the current cell. To show this, we impose additivity on an inner time interval and separation at its upper cut. Additivity implies that both paths must use the same site at its lower cut. On this event exactly one descendant contains the meeting. For that descendant the admissible interval in $q$ has length $\delta_i$, which cancels the factor $\delta_i$ in the denominator independently of the number of descendants. For a single passing report, the same meeting event and the suffix bound on an interval of length $\delta_i$ give the claimed lower bound $a(\mathfrak{h})\ge c\delta_i$.
+
+\subsection{Comparison of the stationary profile with Brownian motion}\label{sec:2.10}
+The conditional laws in the comparison above concern only the two densities of a report. We now use this comparison to study the entire stationary profile. Fix a slope $d$. Recall that $H$ denotes the stationary profile on layer zero, that $Z_i=H_i-H_0-di$, and that the total mass of the displaced measure $D_{0k}$ is $q_k$. In this comparison we use $\rho$ for a positive exponent. We first show that there exist $\delta(d)>0$ and $\rho>0$ such that
+\[
+|q_k-\delta(d)|\le Ck^{-\rho}.
+\]
+We also need the corresponding comparison for functions of the profile, since the translation identity for $M_j(T)$ involves these functions integrated against the displaced measure.
+
+\emph{Coupling the two densities.} Let $P$ be large, and fix two separations $k_1,k_2\in[P,P^2]$ between terminals. In each experiment we reveal the cell of the separation and the weights outside the associated box, successively decreasing the size of the box. We also record the initial profile and a short interval containing the height difference of the two terminals. Let $\mathfrak{h}_i$ denote the report at level $i$. We write $a(\mathfrak{h}_i)$ and $b(\mathfrak{h}_i)$ for the ordinary and displaced densities of this information, respectively. Under the ordinary law we define $Y_i\coloneqq b(\mathfrak{h}_i)/a(\mathfrak{h}_i)$, with value zero when $a(\mathfrak{h}_i)=0$ or the report is flagged.
+
+There are two difficulties in comparing the initial values of $Y_i$. First, the ratios form a supermartingale. Indeed in the refinement formula for the displaced density we only integrate over those refinements for which the ordinary density is positive. We could lose displaced mass on the complementary set. Second, we need to estimate the ratios on the event that every attempt at coupling the densities fails. To address both difficulties, we continue the observations past the last principal level $J$ to a band of finer levels. Let $\nu$ denote the displaced measure restricted to the retained source cells. We use fine levels with $P^\zeta\le T_i\le P^{9\zeta/5}$ up to constant factors, for a small fixed $\zeta>0$. At the first fine level where the report passes, we have $a\ge c\ell/A_i$ and $b\le CT_i^2\ell$ by counting the $O(T_iW_i)$ possible sources and integrating over one mark in an interval of length at most $\ell$. Since $A_i\le CT_i$, we have $b/a\le P^{6\zeta}$ for large $P$. Accounting for the exceptional set with no such level, we find that
+\[
+\nu(A)\le P^{6\zeta}\mathbb{P}(A)+CP^{-10}
+\]
+for any event $A$ determined by the level-$J$ report. Taking $A$ to have ordinary probability zero, we see that at most $CP^{-10}$ mass is lost through level $J$. With $A=\{Y_J>P^{6\zeta}\}$, this gives $\mathbb{E}(Y_J-P^{6\zeta})_+\le CP^{-10}$.
+
+We start with independent reports under the two ordinary laws. Whenever both satisfy the hypotheses of Lemma~\ref{thm:10.1}, we couple the pairs of densities a fixed number of levels later, so that they agree with conditional probability at least $c>0$. On failure we sample independently from the two residual laws. The joint law before the next trial is absolutely continuous with respect to the product of the ordinary laws. This permits us to discard the null sets in the overlap statement at every trial. Except with probability polynomially small in $P$, there are at least $c'\log P$ opportunities for such a coupling if we have not succeeded earlier. We show that the probability of failure throughout is at most $CP^{-\eta_0}$ for some $\eta_0>0$ independent of $\zeta$. Let $S$ denote the level of the first successful coupling, or $J$ on failure. Writing superscripts for the two experiments, we have
+\[
+\mathbb{E}|Y_0^1-Y_0^2|\le\mathbb{E}|Y_S^1-Y_S^2|+O(P^{-10})\le CP^{6\zeta-\eta_0}+O(P^{-10}).
+\]
+For the first inequality we multiply the differences by the sign of the initial difference and use the bound on expected loss. For the second we use that the ratios agree on success and truncate only on failure. Since we may take $6\zeta<\eta_0$, independence at level zero implies that both initial ratios are close in $L^1$ to the same constant. Their means agree with $q_{k_1}$ and $q_{k_2}$, respectively, up to $O(P^{-10})$. The errors in comparing $q_k$ over successive intervals with endpoints $k,k^2,k^4,\dots$ are summable and give the claimed rate of convergence. If $\delta(d)=0$, we would have $c\log^{-18}(2+k)\le q_k\le Ck^{-\rho}$ for arbitrarily large $k$. This proves strict positivity.
+
+\emph{The covariance in Gaussian integration by parts.} For any profile $h$ and integer $n\ge1$, we write $\mathcal{Z}_n(h)$ for the vector with entries $(h_i-h_0-di)/\sqrt{n}$ for $|i|\le n$. We approximate this vector for the ordinary profile $H$ and the displaced profile $Q$ from the first report by filling the unobserved box with zeros. For $P=k\le 2n$ sufficiently large, the duration of the box is smaller than $n^{1/16}$, and changing the displaced update back to an ordinary one costs at most $C\log(2+n)$ in integrated absolute error before normalization. For terminals $j<l$ in the window with $k=l-j$, we prove in Section~\ref{sec:11} that for any bounded Lipschitz function $G$,
+\[
+\bigl|D_{jl}\bigl(G(\mathcal{Z}_n(Q))\bigr)-\delta(d)\mathbb{E}G(\mathcal{Z}_n(H))\bigr|\le Ck^{-\rho}\|G\|_\infty+Cn^{-7/16}\operatorname{Lip}(G).
+\]
+We write $\|G\|_\infty$ for the supremum of $|G|$ and $\operatorname{Lip}(G)$ for the Lipschitz constant in the supremum norm.
+
+To see how this estimate enters the Gaussian comparison, let $X\coloneqq Z_n/\sqrt{n}$ and fix a smooth test $T$ with bounded derivatives. We apply the translation identity for $M_j$ with the function $H\mapsto T((H_n-H_0-dn)/\sqrt{n})$, sum over $0\le j<n$ and divide by $\sqrt{n}$. The derivative of $T(X)$ in the height variables is supported at $0$ and $n$. At each interior index the two endpoints contribute with the same sign, giving $2\delta(d)\mathbb{E}T'(X)$ to leading order after summation. On the other side we evaluate the test along the ordered translation. At every interior index the height at $0$ has already changed by $J_0=H_1-H_0$, while that at $n$ has not moved. Expanding the test at $X$ gives
+\[
+\mathbb{E}[XT(X)]-d^2\mathbb{E}T'(X)=2\delta(d)\mathbb{E}T'(X)+o(1).
+\]
+Here the term $d^2$ comes from replacing the average of the increments $J_j$ by $d$ and then applying the translation identity once more to replace $J_0$ against $T'(X)$ by its mean. The variance differences satisfy $V(k)-V(k-1)=d^2+2q_k$. Taking averages, we obtain $D(d)=d^2+2\delta(d)$.
+
+We also need regularity in the slope. With the two profiles constructed from the same weights, the increments are ordered with the slopes $d,e$. This gives the first absolute moment $k|d-e|$ for the difference of the uncentered increments over $k$ sites. Interpolating with a fourth moment bound for the centered increments and using the estimate on $q_k$, we obtain
+\[
+|D(e)-D(d)|\le Ck^{-\rho}+C\sqrt{k}\,|e-d|^{1/3}.
+\]
+Taking $k$ of order $|e-d|^{-1/3}$ gives local H\"older continuity.
+
+We prove a quantitative version for a growing number of coordinates. Let $W$ be a standard two-sided Brownian motion and let $c_i$ be arbitrary real offsets for $|i|\le n$. Interpolating with a Gaussian vector and approximating a maximum by the logarithm of a sum of exponentials, we find that for some $\gamma'>0$,
+\[
+\Bigl|\mathbb{E}\max_{|i|\le n}(Z_i+c_i)-\mathbb{E}\max_{|i|\le n}\bigl(\sqrt{D(d)}W(i)+c_i\bigr)\Bigr|\le Cn^{1/2-\gamma'}.
+\]
+Since the estimate is uniform in the $c_i$, we can condition on a slab of future weights and use its passage values as the offsets.
+
+\subsection{Curvature and the properties of a subsequential limit}\label{sec:2.11}
+We write $Z_i^e$ for the centered stationary profile at slope $e$. Fix a duration of $T$ layers and a terminal station $j$. The proof of curvature starts from the identity
+\[
+\mathbb{E}\max_{j-T\le i\le j}\{Z_i^e+ei+L_{0,T}(i,j)\}=ej+Tb(e),
+\]
+which follows by evolving the stationary profile for $T$ layers. A difficulty in using this formula to differentiate $b$ is that the law of $Z_i^e$ also depends on $e$. We use the Brownian comparison to replace these profiles for all the slopes in a short interval by a single Brownian motion in the expected maximum.
+
+We explain the choice of scales. Let $v(d)$ denote the unique maximizer in the definition of $b(d)$. Uniqueness and compactness imply continuity of $v(d)$, since any subsequential limit of maximizers must again be a maximizer at the limiting slope. For $a>0$, testing the two maxima at each other's maximizers gives
+\[
+-v(d)\le\frac{b(d+a)-b(d)}{a}\le-v(d+a).
+\]
+Applying this also at $d-a$ and taking $a$ to zero gives $b'(d)=-v(d)$. We denote the row width $w_T$ at label $p=d+b(d)$ by $W_T$. For $r>0$ we define $M_d(r)\coloneqq v(d-r)-v(d+r)$. The positive lower bound on $D(d)$ implies that $A_T\asymp\sqrt{W_T}$, removing the logarithmic loss in the lower bound on $A_T$. Then every height satisfies the record condition, which bounds the cost on smaller widths by a positive power of their relative size. Comparing the length of a shape sublevel to the variation of the contact point on the corresponding interval of slopes, we obtain
+\[
+M_d(W_T^{-1/2})\asymp W_T/T \quad\text{and}\quad M_d(2r)\le CM_d(r)
+\]
+for large $T$ and small $r>0$. We take $n=r^{-2}$ and the first dyadic $T$ with $W_T\ge n$. Then $W_T\asymp n$ and $r^2TM_d(r)\asymp1$.
+
+Let $v\coloneqq v(d)$, and let $j$ be nearest to $vT$. We write $K_i\coloneqq L_{0,T}(i,j)-d(j-i)-Tb(d)$ and take $W$ independent of the slab. We use $p$ temporarily as a perturbation parameter and set $L\coloneqq\log^4(2+n)$ and $a\coloneqq\lceil nL\rceil$. For all real $p$ we define
+\[
+B_r(p)\coloneqq rT\{b(d+rp)-b(d)+rpv\} \quad\text{and}\quad F_r(p)\coloneqq\mathbb{E}\max_{|i|\le a}\Bigl\{rK_i+r\sqrt{D(d)}W(i)+\frac{pi}{n}\Bigr\}.
+\]
+Substituting $e=d+rp$ in the stationary identity and multiplying by $r$, we obtain the exact equality
+\[
+\mathbb{E}\max_{j-T\le i\le j}\Bigl\{rK_i+rZ_i^e+\frac{pi}{n}\Bigr\}=B_r(p)+pr^2(j-vT).
+\]
+The last term accounts for rounding $vT$. For $|p|\le2$ we obtain $B_r(p)=F_r(p)+O(r^\varepsilon)$ for some $\varepsilon>0$. Here we use localization of the maximizing start to restrict the maximum to $[-a,a]$, the Brownian comparison conditional on the slab, and H\"older continuity of $D$ to pass from $D(e)$ to $D(d)$.
+
+Let $G$ denote the sum of the $2a$ increments of $W$ on this interval divided by $\sqrt{2a}$. The projection of $W(i)$ onto $G$ equals $iG/\sqrt{2a}$, which replaces $p$ in the expected maximum by $p+sG$, where $s^2=D(d)n/(2a)\asymp1/L$ and $s>0$. Since $G$ is standard normal and independent of the residual increments and the slab, $F_r$ is a Gaussian convolution of a convex function. We show that
+\[
+0\le F_r''\le CL^{3/2} \quad\text{and}\quad \|F_r'''\|_\infty\le CL^2 \quad\text{and}\quad F_r''(p)^2\le e^{p^2/s^2}F_r''(0)F_r''(2p).
+\]
+The derivative of the convex function takes values in $[-a/n,a/n]$, since every affine function in the maximum has slope in this interval. Its second derivative measure is positive of mass at most $2a/n=O(L)$. Convolving it with the Gaussian density of standard deviation $s$ and with the derivative of this density gives the first two estimates. For the last we use the Cauchy--Schwarz inequality against the same positive measure. By the doubling estimate for $M_d$, the symmetric second difference of $B_r$ at radius $s$ is bounded below by a power of $s$. This implies a lower bound on $F_r''$ somewhere in $[-s,s]$, and the last display lets us transfer it to $0$, giving $F_r''(0)\ge cL^{-C}$. For $x>0$, let $Q_d(x)$ denote the symmetric second difference of $b$ at $d$ with radius $x$, divided by $x^2$. In Section~\ref{sec:12} we prove that for $0<u\le1$,
+\[
+r^3TQ_d(ru)=F_r''(0)+O\bigl(uL^2+r^\varepsilon u^{-2}\bigr).
+\]
+Taking $u=r^{\varepsilon/4}$ and $u=r^{\varepsilon/4}/2$ at the same $r$ and $T$, we can cancel $r^3T$ by division. The lower bound on $F_r''(0)$ implies that $Q_d(x/2)/Q_d(x)=1+O(x^\tau)$ for some $\tau>0$, where $x=r^{1+\varepsilon/4}$. The errors are summable over dyadic scales. In particular the dyadic quotients converge locally uniformly to a positive continuous limit. Testing against a smooth function of compact support and moving the differences to the test function identifies this limit with $b''$. We have an error $O(x^\tau)$ at radius $x$, whereas the difference of the quotients at slopes $d,e$ is $O(|d-e|/x^2)$ by local Lipschitz continuity of $b$. Taking $x$ of order $|d-e|^{1/(2+\tau)}$ gives local H\"older continuity of $b''$. Since $-f''(v)=1/b''(d)$ and $M_d(r)\asymp r$, we obtain the corresponding regularity of $f$ and the scales $W_T\asymp T^{2/3}$ and $A_T\asymp T^{1/3}$.
+
+\emph{Limits of the passage values.} In Section~\ref{sec:13} we use these scales to prove tightness of $M_N$. For the spatial modulus we use the estimate on differences of $K_{s,t}$ in the moving coordinates. For the time modulus we cut a short piece from an optimizing path. Its score cannot be too negative since we have an upper bound on the remaining piece. The upper bound on $R(\pi)$ in terms of the diameter of the path then forces the cut to be close to the line of velocity $v$ through the prescribed endpoint. We then use the spatial modulus to move the cut.
+
+Let $M$ denote a subsequential limit of $M_N$. We prove four properties, denoted by T1--T4 in Theorem~\ref{thm:13.1}. First, the law is invariant under common space-time translations and $(s,x;t,y)\mapsto(-t,-y;-s,-x)$. The restrictions to time intervals with disjoint interiors are independent. Almost surely, for all $s<u<t$ and $x,y\in\mathbb{R}$ we have
+\[
+M(s,x;t,y)=\max_{z\in\mathbb{R}}\{M(s,x;u,z)+M(u,z;t,y)\}.
+\]
+These assertions constitute T1. To pass the maximum to the limit we use the diameter bound to restrict $z$ to a compact interval with high probability.
+
+For $h>0$ we define $k_h(x,y)\coloneqq h^{-1/3}M(0,h^{2/3}x;h,h^{2/3}y)$. Centering at the slope of each prescribed pair and using the quadratic expansion of $f$, we first bound $|k_h(x,y)+(x-y)^2|$ at a single pair. By composition along dyadic grids we obtain T2. For any unit intervals $I,J\subset\mathbb{R}$, any $h>0$ and any $a\ge1$, we have
+\[
+\mathbb{P}\Bigl(\sup_{(x,y)\in I\times J}|k_h(x,y)+(x-y)^2|>a\Bigr)\le Ce^{-ca}.
+\]
+
+We return to the height and spatial constants $\alpha,\beta$ defined at the start of the overview. In the rest of this section we use $B$ for a two-sided Brownian motion of variance rate two started at zero, independent of the field. For $m\in\mathbb{R}$ we define $B_m(x)\coloneqq B(x)+mx$ and
+\[
+P_hB_m(y)\coloneqq\sup_{x\in\mathbb{R}}\{B_m(x)+M(0,x;h,y)\}.
+\]
+Using the comparison for expected maxima, we prove convergence of the stationary profiles. With $e=d+\alpha m/(\beta N^{1/3})$, the rescaled input converges to $B_m$. By stationarity and the expansion of $b$,
+\[
+P_hB_m-P_hB_m(0)\stackrel{\mathrm{law}}{=}B_m \quad\text{and}\quad \mathbb{E}P_hB_m(0)=hm^2/4.
+\]
+Here we use $\beta D(d)/\alpha^2=2$ for the variance and $\alpha b''(d)/(2\beta^2)=1/4$ for the quadratic term in the expansion of the mean height. These are the equilibrium and mean identities in T3. By reversal we have equilibrium also for the transposed kernel when $m=0$. Finally, for $r\ge1$ we resample outside strips of radius $r$ in the coordinates of $k_h$. For a finite set $S\subset\mathbb{R}$ and $y\in S$ we denote by $k_y^r$ the resulting copy of $k_h(y+\cdot,y)$ on $[-r/2,r/2]$. For $G\subset S$ we write $G+[-r,r]\coloneqq\bigcup_{y\in G}[y-r,y+r]$. The groups of copies indexed by different $G$ are independent when these unions are pairwise disjoint. Using ordered geodesics we need only control paths from the two extreme starting points to $y$ in each array to obtain
+\[
+\mathbb{P}\{k_y^r\ne k_h(y+\cdot,y)\text{ on }[-r/2,r/2]\}\le Ce^{-cr}.
+\]
+This coupling gives T4.
+
+\subsection{Identifying the law of the limit}\label{sec:2.12}
+Finally, we use the stationary Brownian motions to identify the law of a subsequential limit $M$ of $M_N$. In this part of the overview $f$ denotes a continuous initial condition on $\mathbb{R}$ of at most linear growth. For a duration $h>0$ we define
+\[
+P_hf(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+M(0,x;h,y)\} \quad\text{and}\quad Q_hf(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+\mathcal{L}(x,0;y,h)\}.
+\]
+We use the identity map at time zero. We denote by $B$ a two-sided Brownian motion of variance rate two, pinned at zero and independent of the fields. For $m\in\mathbb{R}$ we write $B_m(x)=B(x)+mx$. Recall that
+\[
+P_hB_m-P_hB_m(0)\stackrel{\mathrm{law}}{=}B_m \quad\text{and}\quad \mathbb{E}P_hB_m(0)=hm^2/4.
+\]
+These are the two identities in T3 of Theorem~\ref{thm:13.1}. In Section~\ref{sec:14} we verify T1--T4 also for the directed landscape. There is an apparent difficulty in using these identities for a comparison of the two fields. Even if we know the laws of the increments of both $B$ and $P_hB$, we do not know how they are coupled. For instance, we would like to determine the joint probability that $B$ lies above one prescribed function and $P_hB$ lies below another.
+
+We first describe the information we can recover about this coupling by varying the slope $m$. We write $K_h(x,y)$ for either $M(0,x;h,y)$ or $\mathcal{L}(x,0;y,h)$, and use the normalization $k_h(x,y)\coloneqq h^{-1/3}K_h(h^{2/3}x,h^{2/3}y)$. We define the normalized output $Af$ and the change in height $Df$ by
+\[
+Af(y)\coloneqq\sup_{x\in\mathbb{R}}\{f(x)+k_h(x,y)\} \quad\text{and}\quad Df\coloneqq Af-f.
+\]
+By Brownian scaling, the slope corresponding to $m$ in the original coordinates is $mh^{-1/3}$. In particular, the mean of $DB_m(0)$ equals $h^{-1/3}h(mh^{-1/3})^2/4=m^2/4$.
+
+For $r\ge1$ and finitely many sites $x$, we use the copies of the sections $w\mapsto k_h(x+w,x)$ on $[-r/2,r/2]$ supplied by T4, independently of the input. We denote these copies by $k_h^{x,r}$ and define $D^rf(x)$ by truncating
+\[
+\max_{|w|\le r/2}\{f(x+w)-f(x)+k_h^{x,r}(w)\}
+\]
+to $[-r,r]$. Suppose that $f$ is Brownian motion plus a deterministic piecewise linear function with bounded slopes. By T2 the supremum of $|k_h(x,y)+(x-y)^2|$ on any unit square has a uniform exponential tail. Comparing the quadratic loss with the Brownian increments, we obtain an exponential tail for $|Df(x)|$ and a bound $Ce^{-cr}$ on the probability that a maximizing start is farther than $r/2$ from $x$. Together with the error bound in T4 this gives $\mathbb{P}(D^rf(x)\ne Df(x))\le Ce^{-cr}$. For sites separated by more than $2r$, the local changes are independent, since the copies and the increments used at the sites are independent.
+
+\emph{Changing the slope on the two sides of a point.} For two parameters $p,q\in\mathbb{C}$ we define
+\[
+J_r(p,q)\coloneqq\mathbb{E}\exp\left(\frac{p-q}{2}D^rB(0)+\frac{-pB(-r)+qB(r)}{2}-\frac{r}{4}(p^2+q^2)\right).
+\]
+For real $p,q$, weighting by the exponential of the last two terms changes the drift of the Brownian motion to $p$ on $[-r,0]$ and $q$ on $[0,r]$. We show that for both models, uniformly in $h$ and for $|p|,|q|\le\varepsilon$ with $\varepsilon>0$ sufficiently small,
+\[
+J_r(p,q)=\exp((p^3-q^3)/24)+O(e^{-cr}).
+\]
+First, for $r\le r'\le2r$ we couple the two copies using the same full kernel. In $J_r$ we may use the Brownian weight for $r'$ in place of that for $r$, since the additional factor is independent and has expectation one. The fourth norm of the weight is at most $e^{C\varepsilon^2r}$, and the exponentials of the local changes have bounded fourth norms for small $\varepsilon$. By H\"older's inequality the exponentially small probability that the two changes differ gives $|J_r-J_{r'}|\le Ce^{-cr}$. Summing over successive doublings of $r$, we obtain a holomorphic limit $J$ with this error bound.
+
+To identify $J$, let $k\in\{2,3\}$ and let $p_0,\dots,p_k=p_0$ be small real slopes. For $1\le j\le k$ we write $x_j\coloneqq4rj$ and $\lambda_j\coloneqq(p_{j-1}-p_j)/2$. By T3, since $\sum_j\lambda_j=0$,
+\[
+\mathbb{E}\exp\left(\sum_{j=1}^k\lambda_jAB_{p_0}(x_j)\right)=\mathbb{E}\exp\left(\sum_{j=1}^k\lambda_jB_{p_0}(x_j)\right).
+\]
+We substitute $Af=f+Df$ on the left and divide by the right side. For $1\le j<k$ this changes the input slope on $[x_j,x_{j+1}]$ to $p_j$, since the coefficient of that increment is $\sum_{l=j+1}^k\lambda_l=(p_j-p_0)/2$. Replacing the changes by the independent local changes and using spatial translation invariance in T1, we obtain in the limit
+\[
+\prod_{j=1}^kJ(p_{j-1},p_j)=1\quad\text{for } k=2,3.
+\]
+For $k=2$ we get $J(p,q)J(q,p)=1$, so $J$ is positive for these real arguments. We define $j(p)\coloneqq\log J(p,0)$. Using the slopes $p,q,0,p$ for $k=3$ now gives $\log J(p,q)=j(p)-j(q)$. Differentiating in $p$ at $p=q=m$ gives $j'(m)=\mathbb{E}DB_m(0)/2=m^2/8$, since the Brownian weight alone has constant mean one. This explains the factor $1/24$. Analytic continuation gives the result for complex parameters.
+
+\emph{Comparing output increments and two input heights.} This choice of transform allows a joint comparison of an entire interval of output increments and two values of the input outside the interval. Let $r\ge2$ and $a\le b$, and let $O\subset[a,b]$ be a finite set containing $a$ and $b$. We define $x\coloneqq a-2r$ and $y\coloneqq b+2r$, and we define $A'f\coloneqq f+D^{r/2}f$ on $O\cup\{x,y\}$. In Lemma~\ref{thm:14.2} we show that the laws of
+\[
+\bigl(A'B(a)-B(x),\ (A'B(t)-A'B(a))_{t\in O},\ B(y)-A'B(b)\bigr)
+\]
+in the two models differ in total variation by at most $C|O|e^{-cr}$. We take the Fourier transform in the first and last coordinates, using the positive sign in the exponential and an arbitrary Borel test of modulus at most one in the middle coordinate. Replacing $B(x)$ and $B(y)$ by $A'B(x)$ and $A'B(y)$ multiplies the transform at real frequencies $\xi$ and $\zeta$ by
+\[
+J_{r/2}(0,2i\xi)J_{r/2}(2i\zeta,0).
+\]
+Indeed, at $x$ we weight the increment from $x$ to $x+r/2$ by its Fourier exponential and subtract the change at $x$. At $y$ we use the increment from $y-r/2$ to $y$ and add the change at $y$. These two pairs of variables are independent of one another and of the remaining increments and copies. After the replacement we have only output increments, whose law is known up to the local approximation error. Since both factors are bounded away from zero at small frequencies, we can divide by them there. For larger frequencies the original transform is bounded by $\exp(-3r(\xi^2+\zeta^2)/2)$, using the independent increments on $[x,a-r/2]$ and $[b+r/2,y]$. Fourier inversion gives a bound $C|O|e^{-cr}$ on the difference of the weighted densities at every point, uniformly in the middle test. We can therefore vary this test with the two exterior coordinates and integrate the bound over $[-2r,2r]^2$. The remaining probability is exponentially small by the Gaussian tails and the truncation at $r/2$.
+
+\subsection{Comparison between two barriers}\label{sec:2.13}
+We next explain why it suffices to observe the input and output on different spatial intervals. For $S=P,Q$ we use the same symbol $S_h$ for the transition operator on nonnegative measurable tests of profiles, defined by $(S_h\Psi)(f)\coloneqq\mathbb{E}\Psi(S_hf)$. By time stationarity, composition and independence on disjoint time intervals in T1, both families of operators are semigroups. We define the measure $\mu$ and the operator $R$ by
+\[
+\mu(\Phi)\coloneqq\int_{\mathbb{R}}\mathbb{E}\Phi(B+c)\,dc \quad\text{and}\quad (R\Phi)(f)\coloneqq\Phi(-f).
+\]
+We prove the adjoint identity
+\[
+\int\Phi\,Q_h\Psi\,d\mu=\int(RQ_hR\Phi)\,\Psi\,d\mu
+\]
+by reversing the stationary evolution of exponential last-passage percolation after integrating the height at a single site.
+
+For $t>0$ we show that $\int\Phi P_t\Psi\,d\mu=\int\Phi Q_t\Psi\,d\mu$. For arbitrary $c_1,c_2\in\mathbb{R}$, we take independent functions $L_0,V_0$ with bounded densities relative to the laws of $B(x)-|x|+c_1$ and $B(x)-|x|+c_2$, respectively. We take them independent of the fields and input. We first use tests $\Phi(f)=\mathbb{P}(f\ge L_0)$ and $\Psi(f)=\mathbb{P}(f\le-V_0)$, with inequalities at every point of $\mathbb{R}$.
+
+Let $\delta\coloneqq t/n$ for $n\in\mathbb{N}$. We replace the $n$ transitions of length $\delta$ one at a time. For $0\le j<n$, in the term with $j$ transitions already replaced we have $u=j\delta$ and $v=(n-1-j)\delta$ units of time before and after the next replacement. By the adjoint identity it suffices to prove that
+\[
+\int(RQ_uR\Phi)(P_\delta-Q_\delta)P_v\Psi\,d\mu=o(\delta)\quad\text{for } 0\le u,v\le t
+\]
+uniformly in $u,v$. We denote by $S_h^\top$ the map on profiles obtained by interchanging the two spatial arguments of its kernel, again using the identity at time zero. With independent kernels we define the barriers $L\coloneqq Q_u^\top L_0$ and $U\coloneqq-P_v^\top V_0$. For example, the condition $P_vf\le-V_0$ amounts to $f\le U$, by taking the infimum over all terminal sites. Similarly the condition $-Q_u(-f)\ge L_0$ amounts to $f\ge L$. Writing $x_+\coloneqq\max(x,0)$, we obtain the two terms for $S=P,Q$ in the form
+\[
+\int_{\mathbb{R}}\mathbb{P}\{L\le B+c,\ S_\delta B+c\le U\}\,dc=\mathbb{E}\bigl[\bigl(\inf(U-S_\delta B)-\sup(L-B)\bigr)_+\bigr].
+\]
+We take the kernel of duration $\delta$ independent of both barriers. The positive part in the expectation gives the length of the interval of admissible heights $c$.
+
+\emph{Switching between the input and the output.} Let $\rho\coloneqq\delta^{1/3}$ and $r\coloneqq\log^2(1/\delta)$, and let $\eta\coloneqq\rho r$. We call an error negligible if it is $O_m(\delta^m)$ for every $m>0$. Except on an event of negligible probability, we have $\sup_{[-r-2,r+2]}|S_\delta B-B|\le\eta$, and each of $L,U,B,S_\delta B$ on this interval oscillates by at most $\eta$ over distances at most $4r\rho^2$. The barriers satisfy $L(x)=-|x|+o(|x|)$ and $U(x)=|x|+o(|x|)$ at infinity. Using tail bounds on these errors and the test at zero, we restrict the tests to $[-r,r]$ with negligible error. A further oscillation bound of $\delta^3$ at distances at most $\delta^{10}$ allows us to use a mesh of spacing at most $\delta^{10}$ containing zero and the endpoints, with error $o(\delta)$ in the integral. We take the number of sites polynomial in $\delta^{-1}$.
+
+Suppose first that $U-L\ge10\eta$ throughout $[-r,r]$. Near the lower barrier it suffices to test the input, and near the upper barrier it suffices to test the output. We divide space by $\rho^2$ and height by $\rho$, obtaining the interval $[a,b]=[-r/\rho^2,r/\rho^2]$. We write $L,U$ temporarily for the rescaled barriers. Their gap is at least $10r$. To prescribe the input height at $a-2r$, we translate the variable of integration by setting $c'\coloneqq c+B(-r-2r\rho^2)$. We may restrict to $|c'|\le\delta^{-1}$ with negligible error, by the test at zero and the Gaussian tail of the translation. For fixed $c'$ the rescaled input has the law of
+\[
+f=B-B(a-2r)+c'/\rho.
+\]
+We use the local approximation $A'f$ at duration $h=\delta$ in the normalized coordinates. At the mesh sites and at the sites of a grid of spacing $2r$ starting at $a$, including $a-2r$ and shortening the final interval as necessary, we have $A'f=Af$ and $|A'f-f|\le r/10$ except on an event of negligible probability. The oscillations of $f$ and $A'f$ between such sites at distance at most $4r$ are also at most $r/10$ with this error, by T3 and Gaussian tails.
+
+We begin by testing the output $A'f\le U$ if $f(a-2r)-L(a)\ge5r$, and the input $f\ge L$ otherwise. We define the margin to be $A'f-L$ while observing the output, and $U-f$ while observing the input. At the left endpoint of each grid interval, if the margin exceeds $4r$, we test the inequality on the observed profile at the mesh sites of this interval. Otherwise we skip the interval and switch to the other profile at its right endpoint.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.00847cm,y=-0.00847cm,
+  inrow/.style={draw={rgb,255:red,30;green,77;blue,115},line width=1pt},
+  outrow/.style={draw={rgb,255:red,155;green,62;blue,20},line width=1pt},
+  shade/.style={fill={rgb,255:red,237;green,237;blue,237}},
+  edge/.style={draw={rgb,255:red,138;green,138;blue,138},line width=0.5pt,dashed},
+  switch/.style={draw={rgb,255:red,64;green,64;blue,64},line width=0.8pt,-{Stealth}},
+  lab/.style={font=\footnotesize}]
+% skipped intervals
+\fill[shade] (695,170) rectangle (784,403);
+\fill[shade] (1493,170) rectangle (1581,403);
+\draw[edge] (695,170) to (695,403);
+\draw[edge] (784,170) to (784,403);
+\draw[edge] (1493,170) to (1493,403);
+\draw[edge] (1581,170) to (1581,403);
+% input row
+\draw[inrow] (342,214) to (695,214);
+\draw[inrow] (1581,214) to (1935,214);
+\foreach \x in {342,430,518,607,695,1581,1669,1758,1847,1935}
+  \fill[fill={rgb,255:red,30;green,77;blue,115}] (\x,214) circle (7.5);
+% output row
+\draw[outrow] (784,361) to (1493,361);
+\foreach \x in {784,873,961,1050,1138,1227,1315,1404,1493}
+  \fill[fill={rgb,255:red,155;green,62;blue,20}] (\x-7.5,353.5) rectangle (\x+7.5,368.5);
+% switches
+\draw[switch] (702,226) to (778,350);
+\draw[switch] (1500,350) to (1574,226);
+% labels
+\node[lab,anchor=east,text={rgb,255:red,30;green,77;blue,115}] at (305,214) {Input $f$};
+\node[lab,anchor=east,text={rgb,255:red,155;green,62;blue,20}] at (305,361) {Output $A'f$};
+\node[lab] at (695,133) {$U-f\le4r$};
+\node[lab] at (1493,133) {$A'f-L\le4r$};
+\node[lab,text={rgb,255:red,30;green,77;blue,115}] at (518,257) {$f\ge L$};
+\node[lab,text={rgb,255:red,30;green,77;blue,115}] at (1758,257) {$f\ge L$};
+\node[lab,text={rgb,255:red,155;green,62;blue,20}] at (1138,315) {$A'f\le U$};
+\node[lab] at (695,440) {$u{-}2r$};
+\node[lab] at (784,440) {$u$};
+\node[lab] at (1493,440) {$v$};
+\node[lab] at (1581,440) {$v{+}2r$};
+\end{tikzpicture}
+\caption{The two rows show which profile we observe at successive spatial sites spaced $2r$ apart, and each arrow starts where the indicated inequality triggers a switch. We skip the interior of each shaded interval, and our comparison treats the output on $[u,v]$ jointly with the input heights $f(u-2r)$ and $f(v+2r)$.}
+\label{fig:3}
+\end{figure}
+
+On the event of the preceding bounds the initial margin is at least $4.8r$, and each margin changes by at most $1.1r$ in a grid interval. Thus on an interval where we make tests, the inequality for the unobserved profile holds. At the first grid point where the margin is at most $4r$ it still exceeds $2.9r$. On the skipped interval it stays between $1.8r$ and $5.1r$. The two margins sum to at least $10r-r/10$, so the other margin is at least $9.9r-5.1r=4.8r$. Both inequalities hold at the sites in the skipped interval and we can repeat the argument.
+
+We prove the comparison for this procedure in Lemma~\ref{thm:14.3}. The skipped intervals give exactly the separation needed to apply Lemma~\ref{thm:14.2}. Here we condition only on the barriers and use $u,v$ for spatial sites. At the beginning $u$ of a stretch of output tests we know $f(u-2r)$. For each possible start $u$, the observations determining this start use only increments up to $u-2r$ and copies with centers at most $u-4r$. Thus we have independence of the later increments and the copies needed on this stretch from these observations. For each possible last observed site $v$ of the stretch the lemma gives a joint comparison of the output values used on $[u,v]$ and, if the input tests resume, the height $f(v+2r)$. We restrict this law to the event selecting $v$, without dividing by the probability of this event. On a stretch of input tests we use only fresh Brownian increments. Summing over the possible sites and switches and integrating in $c'$ costs at most a polynomial in $\delta^{-1}$. Thus the total error from the comparison remains negligible.
+
+Figure~\ref{fig:3} illustrates the change of observations.
+
+The remaining difficulty is that the barriers can approach one another. We return to the original scales and the tests on the full line. On the event of the oscillation and height bounds above, if the gap at some point of $[-r,r]$ is less than $10\eta$ and the tests hold, then at a nearby point $x\in\rho^2\mathbb{Z}$ the interval of admissible heights has length at most $13\eta$. On $[x-1,x+1]$ the increments of $B-L$ and $U-B$ from $x$ are both bounded below by $-13\eta$. For three independent Brownian motions the probability of this event is $O(\eta^6)$, since the probability of remaining ordered for one unit of time starting at $-13\eta$, $0$ and $13\eta$ is $O(\eta^3)$ on each side. We localize the starts defining the barriers on this unit scale to within $\log^{2/3}(1/\delta)$ of $x$ with negligible error. The density for changing the Brownian drift on this interval has sixth norm at most $\exp(C\log^{2/3}(1/\delta))=\delta^{-o(1)}$. By T3 for the transposed kernels, at zero drift the barrier increments have the required Brownian laws. Thus H\"older's inequality gives the bound $C\delta^{-o(1)}\eta^5$ up to negligible errors. Summing over $x$ and using the bound on the length, we bound the contribution of the small gaps by
+\[
+Cr\rho^{-2}\eta^6\delta^{-o(1)}=\delta^{4/3-o(1)}=o(\delta).
+\]
+This step uses the integration in the initial height.
+
+Summing over the $n$ replacements proves the equality of the two integrals. We call a continuous function $g$ sublinear if $g(x)=o(|x|)$ at infinity and use the norm $\sup_x|g(x)|/(1+|x|)$ on this space. By varying the densities and initial heights in the tests, we concentrate $L_0$ and $V_0$ near prescribed functions of the form $-|x|+g(x)$ with $g$ sublinear, using this norm for the differences. Sharp peaks in $L_0$ and $V_0$ recover lower and upper bounds at finitely many input and output sites, respectively. This determines the joint law integrated in the initial height. Since $\mu$ has full support in the sublinear space and the output laws depend continuously on the input, they agree for every sublinear input. Finally, we approximate initial conditions which are finite on a nonempty finite set and equal $-\infty$ elsewhere by such inputs. This gives the fixed-time marginals required in \cite[Theorem 1.3]{DZ25}. By this result of Dauvergne and Zhang, together with composition and independence on disjoint intervals, $M$ has the law of the directed landscape.

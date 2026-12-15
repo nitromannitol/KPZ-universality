@@ -1,0 +1,359 @@
+\section{Comparison of two short time steps}\label{sec:19}
+
+The goal of this section is to prove Lemma~\ref{st:19.8}, which states the following. Let two unit kernels satisfy the hypotheses of Definition~\ref{st:19.1} with the same $\sigma^2$, let the input be a Brownian motion, and let $\Theta\ge1$ be a parameter. Then the probability that, at prescribed sites in an interval, the input stays above a lower barrier and the output stays below an upper barrier is the same for both kernels up to an error $O(\Theta^{-N})$ for every $N$, provided the number of sites and the length of the interval are polynomial in $\Theta$, the barriers are separated by $10(\log\Theta)^4$, and they oscillate little on scale $(\log\Theta)^4$. The hypotheses consist of spatial stationarity, the invariance of Brownian inputs with small constant slope, exponential tails and a local coupling; by Lemma~\ref{st:19.2}, they hold for the kernels of Section~\ref{sec:18}. The main step is Lemma~\ref{st:19.6}, which computes an exponential moment of the height change at a change of slope of the input; this moment is the same for both kernels, and Lemma~\ref{st:19.7} uses it to relate the laws of the outputs on an interval. Lemma~\ref{st:19.8} is used in Section~\ref{sec:20}.
+
+In Section~\ref{sec:19.1}, we state the hypotheses and verify them for the kernels of Section~\ref{sec:18}. Section~\ref{sec:19.2} proves Lemma~\ref{st:19.6}, Section~\ref{sec:19.3} treats the outputs on an interval, and Section~\ref{sec:19.4} proves Lemma~\ref{st:19.8}.
+
+Throughout this section, $\sigma^2>0$ is fixed, and $B$ denotes a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$. We use the unit kernels $K$, the functions $\bar K$, the outputs $A^f$ and the height changes $D^f$ of Definition~\ref{st:18.1}, and the notation $G+[-r,r]$ of Section~\ref{sec:18}. In Lemmas~\ref{st:19.7} and~\ref{st:19.8}, $a\le b$ denote the endpoints of an interval. The constants $a,b$ of \eqref{eq:18.4} do not appear in this section. For $m_0>0$ we let $\mathrm{PL}(m_0)$ denote the set of continuous piecewise linear functions $\varphi:\R\to\R$ with finitely many breakpoints and $|\varphi'|\le m_0$ off the breakpoints. In this section, we call a random function $f=c+B+\varphi$ an \emph{input} for a unit kernel $K$ if $c\in\R$ and $\varphi\in\mathrm{PL}(m_0)$ are deterministic and $B$ is independent of $K$. Since $A^{f+c'}=A^f+c'$ for constants $c'$, the height change $D^f$ does not depend on $c$. For $r>0$ and $d\in\R$ we write $\operatorname{cl}_r(d)\coloneqq\max(-r,\min(r,d))$. For probability measures $\mu,\nu$ on a measurable space, we define
+\[
+d_{TV}(\mu,\nu)\coloneqq\sup\Big\{\Big|\int\Psi\,\dd\mu-\int\Psi\,\dd\nu\Big|:\ \Psi\text{ measurable},\ |\Psi|\le1\Big\}.
+\]
+This is twice the usual total variation distance. For $e\in\R$ and $v>0$ we write $\mathcal{N}(e,v)$ for the normal law with mean $e$ and variance $v$.
+
+\subsection{The hypotheses}\label{sec:19.1}
+
+\begin{definition}\label{st:19.1}
+Let $m_0\in(0,1]$ and $C_a,c_a>0$. We call a unit kernel $K$ \emph{$(\sigma^2,m_0,C_a,c_a)$-admissible} if the following hold.
+\begin{enumerate}[label=(H\arabic*),start=0]
+\item For every $\alpha\in\R$, we have $(K(x'+\alpha,x+\alpha))_{x',x\in\R}\stackrel{d}{=}K$; and for every input $f$, almost surely $A^f(x)<\infty$ for all $x\in\R$.
+\item For every $m\in[-m_0,m_0]$ and the input $f=B+m\,\cdot$, we have $(A^f(t)-A^f(0))_{t\in F}\stackrel{d}{=}(f(t)-f(0))_{t\in F}$ for every finite set $F\subset\R$, and $\E D^f(x)=m^2/2$ for every $x\in\R$.
+\item The height changes have exponential tails, and they can be coupled with local versions:
+\begin{enumerate}[label=(\alph*)]
+\item For every input $f$, every $x\in\R$ and every $u\ge0$, we have $\P(|D^f(x)|>u)\le C_ae^{-c_au}$.
+\item For every $r\ge1$, there exist a Polish space $\Xi_r$, a probability measure $\vartheta_r$ on $\Xi_r$ and a measurable map $\Phi_r:C([-r,r])\times\Xi_r\to\R$ with the following property. For every finite set of sites $S\subset\R$, there exists one probability space carrying a unit kernel with the law of $K$, a Brownian motion $B$ as above, independent of everything else, and random elements $\omega_x\in\Xi_r$ for $x\in S$, such that:
+\begin{enumerate}[label=(\roman*)]
+\item $\omega_x$ has the law $\vartheta_r$ for each $x\in S$;
+\item for all pairwise disjoint sets $G_1,\dots,G_k\subset S$ such that the sets $G_i+[-r,r]$ for $i\le k$ are pairwise disjoint, the families $(\omega_x)_{x\in G_i}$ for $i\le k$ are mutually independent;
+\item for every input $f=c+B+\varphi$ and every $x\in S$, the \emph{local height change}
+\[
+D^f_r(x)\coloneqq\Phi_r\big((f(x+z)-f(x))_{|z|\le r},\ \omega_x\big)
+\]
+satisfies $\P(D^f_r(x)\ne D^f(x))\le C_ae^{-c_ar}$.
+\end{enumerate}
+\end{enumerate}
+\end{enumerate}
+We call a probability space as in (H2)(b) a \emph{coupling of $K$ at radius $r$ for $S$}.
+\end{definition}
+
+The restriction of a coupling of $K$ at radius $r$ for $S$ to a subset $S'\subset S$, obtained by forgetting $\omega_x$ for $x\notin S'$, is a coupling of $K$ at radius $r$ for $S'$. One coupling serves all inputs at once, and for a given input $f$, the local height change $D^f_r(x)$ is a function of $\omega_x$ and of the increments of $B$ on $[x-r,x+r]$ only. We define the \emph{clipped local height change} $D^{f,\flat}_r(x)\coloneqq\operatorname{cl}_r(D^f_r(x))$ and the \emph{clipped local output} $A^{f,\flat}_r(x)\coloneqq f(x)+D^{f,\flat}_r(x)$, for $x\in S$.
+
+\begin{lemma}\label{st:19.2}
+Let $\sigma^2$ be the constant of Theorem~\ref{st:17.1}. For every $m_0\in(0,1]$, there exist $C_a,c_a>0$, depending only on $m_0,\sigma$ and the constants of Theorems~\ref{st:12.3} and~\ref{st:13.5} and Proposition~\ref{st:5.2}, such that the reference kernel $\mathcal{L}_\sigma(0,\cdot\,;1,\cdot)$ of \eqref{eq:18.4} and, for every $h>0$, the kernel $K^{(h)}$ of Proposition~\ref{st:18.7} are $(\sigma^2,m_0,C_a,c_a)$-admissible.
+\end{lemma}
+
+\begin{proof}
+Let $K$ be one of these kernels. We begin with (H0). The stationarity is Lemma~\ref{st:18.4}(i) with $v=0$ for the reference kernel, since the correction $(x-x')^2/2$ is itself invariant under $(x',x)\mapsto(x'+\alpha,x+\alpha)$, and it is (M3) of Section~\ref{sec:18.4} with $v=0$ for $K^{(h)}$. The finiteness is Lemma~\ref{st:18.2}(b), which applies by Lemma~\ref{st:18.4}(iv), respectively by (M2), since $\mathrm{PL}(m_0)\subset\mathrm{Lip}(m_0)$ and the constant $c$ does not affect finiteness. Hypothesis (H1) is Lemma~\ref{st:18.8}. Hypothesis (H2)(a) is Lemma~\ref{st:18.2}(c) for $u\ge1$; for $u<1$ it holds after enlarging $C_a$ so that $C_ae^{-c_a}\ge1$.
+
+For (H2)(b), let $\Xi_r=C([-r/2,r/2])$, let $\vartheta_r$ be the law of $K(\cdot,0)|_{[-r/2,r/2]}$, and let $\Phi_r(g,k)=\max_{|z|\le r/2}\{g(z)+k(z)\}$, which is continuous. Given $S$, we take the coupling of Lemma~\ref{st:18.6}, respectively of Proposition~\ref{st:18.7}, we adjoin $B$ independently, and we let $\omega_x=K^r_x$. By the stationarity in (H0), $K(x+\cdot\,,x)|_{[-r/2,r/2]}\stackrel{d}{=}K(\cdot,0)|_{[-r/2,r/2]}$, which gives (i). Property (ii) is part (ii) of those statements. Finally, $D^f_r(x)$ is the quantity of \eqref{eq:18.7}, so (iii) follows from \eqref{eq:18.8}, since $e^{-cr^2}\le e^{-cr}$ for $r\ge1$. By Proposition~\ref{st:18.7}, all constants are independent of $h$.
+\end{proof}
+
+From now until the end of this section, $K,K^{[1]}$ and $K^{[2]}$ denote $(\sigma^2,m_0,C_a,c_a)$-admissible unit kernels. Unless stated otherwise, constants depend only on $\sigma,m_0,C_a$ and $c_a$.
+
+\begin{lemma}\label{st:19.3}
+Let $r\ge1$, fix a coupling of $K$ at radius $r$ for a finite set $S$, and let $x\in S$. For every input $f$ and every $u\ge0$, we have
+\[
+\P\big(D^{f,\flat}_r(x)\ne D^f(x)\big)\le2C_ae^{-c_ar}\quad\textup{and}\quad\P\big(|D^{f,\flat}_r(x)|>u\big)\le3C_ae^{-c_au}.
+\]
+Further, for $0\le\theta\le c_a/2$, we have $\E e^{\theta|D^f(x)|}\le1+3C_a$ and $\E e^{\theta|D^{f,\flat}_r(x)|}\le1+3C_a$.
+\end{lemma}
+
+\begin{proof}
+We abbreviate $D=D^f(x)$ and $D^\flat=D^{f,\flat}_r(x)$, and we let $D_r=D^f_r(x)$. If $D_r=D$ and $|D|\le r$, then $D^\flat=D$. This gives the inclusion $\{D^\flat\ne D\}\subset\{D_r\ne D\}\cup\{|D|>r\}$, and (H2)(b)(iii) and (H2)(a) give the first bound. For the second, if $u\ge r$, then $\P(|D^\flat|>u)=0$, since $|D^\flat|\le r$. If $u<r$, then
+\[
+\P(|D^\flat|>u)\le\P(|D|>u)+\P(D^\flat\ne D)\le C_ae^{-c_au}+2C_ae^{-c_ar}\le3C_ae^{-c_au}.
+\]
+Finally, for a random variable $X$ with $\P(|X|>u)\le3C_ae^{-c_au}$ for all $u\ge0$ and for $0\le\theta\le c_a/2$, we have
+\[
+\E e^{\theta|X|}=1+\int_0^\infty\theta e^{\theta u}\P(|X|>u)\,\dd u\le1+\frac{3C_a\theta}{c_a-\theta}\le1+3C_a.
+\]
+This applies to $X=D$ by (H2)(a) and to $X=D^\flat$ by the second bound.
+\end{proof}
+
+\begin{lemma}\label{st:19.4}
+Let $r,s\ge1$, and fix couplings of $K$ at radius $r$ and at radius $s$ for $S=\{0\}$. There exists a probability space carrying random elements $(K,B,\omega^r_0,\omega^s_0)$ such that $(K,B,\omega^r_0)$ has the law of $(K,B,\omega_0)$ in the coupling at radius $r$, and $(K,B,\omega^s_0)$ has the law of $(K,B,\omega_0)$ in the coupling at radius $s$.
+\end{lemma}
+
+\begin{proof}
+Let $Y=(K,B)$. Then $Y$ is a random element of the Polish space $C(\R^2)\times C(\R)$, and its law $\lambda$ is the same in both couplings. By Lemma~\ref{st:A.7}(ii), there exist regular conditional laws $\eta_r(y,\cdot)$ of $\omega_0$ given $Y=y$ in the first coupling and $\eta_s(y,\cdot)$ in the second. The probability measure $\lambda(\dd y)\,\eta_r(y,\dd\omega)\,\eta_s(y,\dd\omega')$ has the required marginals.
+\end{proof}
+
+\subsection{An exponential moment at a change of slope}\label{sec:19.2}
+
+The exponential moments in Lemma~\ref{st:19.6} are defined for real arguments in the case of the true height change and for complex arguments in the case of the clipped local height change.
+
+\begin{definition}\label{st:19.5}
+For $p,q\in\R$, let $\varphi_{p,q}(x)=px$ for $x\le0$ and $\varphi_{p,q}(x)=qx$ for $x\ge0$. For $|p|,|q|\le m_0$, we write $\P_{p,q}$ and $\E_{p,q}$ for probabilities and expectations that refer to the input $f=B+\varphi_{p,q}$. Under $\P_{p,q}$, we write $D(0)$ for $D^f(0)$. We define
+\[
+\mathcal{J}(p,q)\coloneqq\E_{p,q}\exp\Big(\frac{p-q}{\sigma^2}D(0)\Big)\in(0,\infty].
+\]
+For $r\ge1$, let $\Delta^r_-=B(0)-B(-r)$ and $\Delta^r_+=B(r)-B(0)$, and for $(p,q)\in\mathbb{C}^2$ let
+\[
+G_r(p,q)\coloneqq\exp\Big(\frac{p\Delta^r_-+q\Delta^r_+}{\sigma^2}-\frac{r(p^2+q^2)}{2\sigma^2}\Big).
+\]
+Fix a coupling of $K$ at radius $r$ for $S=\{0\}$, and let $D^\flat_r(0)=D^{B,\flat}_r(0)$ be the clipped local height change at $0$ of the input $B$. For $(p,q)\in\mathbb{C}^2$, we define
+\[
+\mathcal{J}_r(p,q)\coloneqq\E\Big[\exp\Big(\frac{p-q}{\sigma^2}D^\flat_r(0)\Big)G_r(p,q)\Big].
+\]
+\end{definition}
+
+Since $|D^\flat_r(0)|\le r$ and $\Delta^r_\pm$ are Gaussian, the expectation that defines $\mathcal{J}_r(p,q)$ converges absolutely for every $(p,q)\in\mathbb{C}^2$. By Lemma~\ref{st:19.6}(b) below, $\mathcal{J}_r$ does not depend on the choice of the coupling. Under $\P_{p,q}$, the clipped local height change $D^\flat_r(0)$ refers to the input $B+\varphi_{p,q}$.
+
+\begin{lemma}\label{st:19.6}
+There exists $\epsilon_0\in(0,m_0]$, depending only on $\sigma,m_0,C_a$ and $c_a$, such that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For real $p,q$ with $|p|,|q|\le\epsilon_0$, we have
+\[
+\mathcal{J}(p,q)=\exp\Big(\frac{p^3-q^3}{6\sigma^2}\Big).
+\]
+\item For every $r\ge1$, the function $\mathcal{J}_r$ is an entire function on $\mathbb{C}^2$ that is determined by $\sigma^2,\vartheta_r$ and $\Phi_r$. There exist $C,c>0$ such that $|\mathcal{J}_r(p,q)-\exp((p^3-q^3)/(6\sigma^2))|\le Ce^{-cr}$ for all $r\ge1$ and all complex $p,q$ with $|p|,|q|\le\epsilon_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Throughout, $D^\flat_r(0)$ is computed in a coupling at radius $r$ for $S=\{0\}$, or for several sites in Step~5. Since $D^\flat_r(0)$ is a function of $((B(z)-B(0))_{|z|\le r},\omega_0)$, and $B$ and $\omega_0$ are independent with $\omega_0\sim\vartheta_r$, the function $\mathcal{J}_r$ is determined by $\sigma^2,\vartheta_r$ and $\Phi_r$. It is entire, because the integrand is an entire function of $(p,q)$, and on compact subsets of $\mathbb{C}^2$ it is dominated by $e^{C(r+|\Delta^r_-|+|\Delta^r_+|)}$, which is integrable; here we use that $|D^\flat_r(0)|\le r$. For $(p,q)\in\mathbb{C}^2$ we write $\lambda=(p-q)/\sigma^2$. We choose $\epsilon_1\in(0,m_0]$ with $24\epsilon_1\le c_a\sigma^2/2$ and $2\epsilon_1^2\le c_a\sigma^2/12$, and we let $\mathcal{U}=\{(p,q)\in\mathbb{C}^2:|p|<\epsilon_1,\ |q|<\epsilon_1\}$. Then $\mathcal{U}$ is a connected open set, and $\mathcal{U}\cap\R^2=(-\epsilon_1,\epsilon_1)^2$. For $(p,q)\in\mathcal{U}$ we have $|\lambda|\le2\epsilon_1/\sigma^2$, and therefore $6|\lambda|\le c_a/2$.
+
+\emph{Step 1.} We show that for real $p,q$ the factor $G_r(p,q)$ is a change of measure that turns the input $B$ into the input $B+\varphi_{p,q}$ near $0$. For a random variable $Y'\sim\mathcal{N}(0,v)$ and $\theta\in\mathbb{C}$, we have $\E e^{\theta Y'-\theta^2v/2}=1$, and for real $\theta$ the density $e^{\theta Y'-\theta^2v/2}$ turns $\mathcal{N}(0,v)$ into $\mathcal{N}(\theta v,v)$. Given $\Delta^r_\pm$, the processes $(B(z)-B(0))_{z\in[0,r]}$ and $(B(z)-B(0))_{z\in[-r,0]}$ are independent Brownian bridges plus the linear interpolations of $\Delta^r_\pm$, and $\omega_0$ is independent of $B$. Then, for real $p,q$, the random variable $G_r(p,q)$ is a probability density under which $((B(z)-B(0))_{|z|\le r},\omega_0)$ has the law of $(((B+\varphi_{p,q})(z)-(B+\varphi_{p,q})(0))_{|z|\le r},\omega_0)$ under $\P$. Since $D^\flat_r(0)$ depends only on these data, we have
+\[
+\mathcal{J}_r(p,q)=\E_{p,q}\exp\Big(\frac{p-q}{\sigma^2}D^\flat_r(0)\Big)\qquad\text{for real }p,q\text{ with }|p|,|q|\le m_0.
+\]
+
+\emph{Step 2.} We bound the difference between $\mathcal{J}_r$ and $\mathcal{J}$ for real arguments. Let $(p,q)\in\mathcal{U}\cap\R^2$. Then $2|\lambda|\le c_a/2$, and Lemma~\ref{st:19.3} implies that the random variables $e^{\lambda D^\flat_r(0)}$ and $e^{\lambda D(0)}$ have second moments at most $1+3C_a$ under $\P_{p,q}$. Using Step~1, the Cauchy--Schwarz inequality and Lemma~\ref{st:19.3}, we obtain
+\[
+|\mathcal{J}_r(p,q)-\mathcal{J}(p,q)|\le\E_{p,q}\Big[\big(e^{\lambda D^\flat_r(0)}+e^{\lambda D(0)}\big)\1\{D^\flat_r(0)\ne D(0)\}\Big]\le2(1+3C_a)^{1/2}(2C_a)^{1/2}e^{-c_ar/2}.
+\]
+In particular, $\mathcal{J}(p,q)$ is finite.
+
+\emph{Step 3.} We bound the difference between $\mathcal{J}_r$ and $\mathcal{J}_s$ for $1\le r\le s\le2r$ and $(p,q)\in\mathcal{U}$. We work on the probability space of Lemma~\ref{st:19.4}, and we write $X=D^\flat_s(0)$ and $Y=D^\flat_r(0)$, both for the input $B$, and $D=D^B(0)$. Let
+\[
+G'\coloneqq\exp\Big(\frac{p(B(-r)-B(-s))+q(B(s)-B(r))}{\sigma^2}-\frac{(s-r)(p^2+q^2)}{2\sigma^2}\Big).
+\]
+Then $G_s(p,q)=G_r(p,q)\,G'$. The random variable $G'$ is a function of the increments of $B$ outside $[-r,r]$, while $(Y,\Delta^r_-,\Delta^r_+)$ is a function of $\omega^r_0$ and of the increments of $B$ on $[-r,r]$. Since $B$ is independent of $\omega^r_0$, the random variable $G'$ is independent of $(Y,\Delta^r_-,\Delta^r_+)$. Further, $\E G'=1$. This gives $\mathcal{J}_r(p,q)=\E[e^{\lambda Y}G_s(p,q)]$, and by definition $\mathcal{J}_s(p,q)=\E[e^{\lambda X}G_s(p,q)]$. By H\"older's inequality with exponents $(4,4,2)$, we have
+\[
+|\mathcal{J}_s(p,q)-\mathcal{J}_r(p,q)|\le\big(\|e^{|\lambda||X|}\|_4+\|e^{|\lambda||Y|}\|_4\big)\|G_s(p,q)\|_4\,\P(X\ne Y)^{1/2}.
+\]
+Here $4|\lambda|\le c_a/2$, and Lemma~\ref{st:19.3} implies that the first factor is at most $2(1+3C_a)^{1/4}$. Further, $\P(X\ne Y)\le\P(X\ne D)+\P(Y\ne D)\le4C_ae^{-c_ar}$ by Lemma~\ref{st:19.3}. For $Y'\sim\mathcal{N}(0,v)$ and $\theta\in\mathbb{C}$, we have $\E|e^{4\theta Y'}|=e^{8(\operatorname{Re}\theta)^2v}$ and $|e^{-2\theta^2v}|=e^{-2v\operatorname{Re}(\theta^2)}$. Since $8(\operatorname{Re}\theta)^2-2\operatorname{Re}(\theta^2)\le6|\theta|^2$, these identities imply that $\E|G_s(p,q)|^4\le\exp(6s(|p|^2+|q|^2)/\sigma^2)$. Since $s\le2r$ and $2\epsilon_1^2\le c_a\sigma^2/12$, this gives
+\[
+\|G_s(p,q)\|_4\le\exp\big(3r(|p|^2+|q|^2)/\sigma^2\big)\le e^{c_ar/4}.
+\]
+We conclude that $|\mathcal{J}_s-\mathcal{J}_r|\le Ce^{-c_ar/4}$ on $\mathcal{U}$.
+
+\emph{Step 4.} We construct a holomorphic limit of $\mathcal{J}_r$ as $r\to\infty$. For $r_0\ge1$, Step~3 gives
+\[
+\sum_{k\ge0}\sup_{\mathcal{U}}|\mathcal{J}_{2^{k+1}r_0}-\mathcal{J}_{2^kr_0}|\le\sum_{k\ge0}Ce^{-c_a2^kr_0/4}\le C'e^{-c_ar_0/4}.
+\]
+Then $\mathcal{J}_{2^kr_0}$ converges uniformly on $\mathcal{U}$, as $k\to\infty$, to a holomorphic function $\mathcal{J}^{(r_0)}_\infty$ with $\sup_{\mathcal{U}}|\mathcal{J}_{r_0}-\mathcal{J}^{(r_0)}_\infty|\le C'e^{-c_ar_0/4}$. By Step~2, we have $\mathcal{J}^{(r_0)}_\infty=\mathcal{J}$ on $\mathcal{U}\cap\R^2$. Two holomorphic functions on the connected set $\mathcal{U}$ that agree on the open set $\mathcal{U}\cap\R^2\subset\R^2$ coincide: their Taylor coefficients at a real point are real partial derivatives of the common restriction, which implies that they agree near that point and, by the identity theorem, on $\mathcal{U}$. We conclude that $\mathcal{J}^{(r_0)}_\infty$ does not depend on $r_0$. We denote this function by $\mathcal{J}_\infty$. Then $\sup_{\mathcal{U}}|\mathcal{J}_r-\mathcal{J}_\infty|\le C'e^{-c_ar/4}$ for all $r\ge1$, and $\mathcal{J}_\infty=\mathcal{J}$ on $\mathcal{U}\cap\R^2$. In particular, $\mathcal{J}>0$ there, and $\mathcal{J}_\infty$ has no zeros near $\mathcal{U}\cap\R^2$.
+
+\emph{Step 5.} We show that $\prod_j\mathcal{J}(p_{j-1},p_j)=1$ for every cycle of slopes $p_0,p_1,\dots,p_k=p_0$ of length $k\in\{2,3\}$. Let $p_0,\dots,p_k=p_0$ be real numbers in $(-\epsilon_1,\epsilon_1)$, and let $\lambda_j=(p_{j-1}-p_j)/\sigma^2$ for $1\le j\le k$. Then $\sum_j\lambda_j=0$. Let $\ell\ge4$ and $x_j=j\ell$, and let $\varphi\in\mathrm{PL}(m_0)$ be the function with $\varphi(0)=0$, with $\varphi'=p_j$ on $(x_j,x_{j+1})$ for $1\le j<k$, and with $\varphi'=p_0$ on $(-\infty,x_1)\cup(x_k,\infty)$. Let $f_0=B+p_0\,\cdot$ and $Z=\exp(\sum_j\lambda_jf_0(x_j))$, and let $\theta_i=(p_i-p_0)/\sigma^2$ for $1\le i<k$. By Abel summation, we have
+\[
+\sum_{j=1}^k\lambda_jB(x_j)=\sum_{i=1}^{k-1}\theta_i\big(B(x_{i+1})-B(x_i)\big),
+\]
+so $Z/\E Z$ is the product over $1\le i<k$ of the Gaussian densities of Step~1, applied to the independent increments $B(x_{i+1})-B(x_i)\sim\mathcal{N}(0,\sigma^2\ell)$. Let $\mathbb{Q}$ be the probability measure with $\dd\mathbb{Q}/\dd\P=Z/\E Z$. Under $\mathbb{Q}$, these increments are independent with laws $\mathcal{N}((p_i-p_0)\ell,\sigma^2\ell)$, while the Brownian bridges of $B$ between consecutive points $x_i$ and the increments of $B$ outside $[x_1,x_k]$ keep their joint law and stay independent of them. It follows that, under $\mathbb{Q}$, the process $f_0$ has the law of $B+\varphi$ under $\P$. Since $Z$ is a function of $B$, under $\mathbb{Q}$ the kernel $K$ is still independent of $B$ and has the same law. By (H1) at slope $p_0$ with $F=\{0,x_1,\dots,x_k\}$, and since $\sum_j\lambda_j=0$ and $f_0(0)=0$, the random variable $\sum_j\lambda_jA^{f_0}(x_j)=\sum_j\lambda_j(A^{f_0}(x_j)-A^{f_0}(0))$ has the law of $\sum_j\lambda_jf_0(x_j)$. This gives
+\[
+\E\Big[Z\exp\Big(\sum_j\lambda_jD^{f_0}(x_j)\Big)\Big]=\E\exp\Big(\sum_j\lambda_jA^{f_0}(x_j)\Big)=\E Z<\infty.
+\]
+Dividing by $\E Z$, we see that the expectation of $\exp(\sum_j\lambda_jD^{f_0}(x_j))$ under $\mathbb{Q}$ equals one. Since $D^{f_0}(x_j)$ is a measurable function of the input and the kernel, and since under $\mathbb{Q}$ the pair $(f_0,K)$ has the law of $(B+\varphi,K)$ under $\P$, this says that
+\[
+\E\exp\Big(\sum_j\lambda_jD^{B+\varphi}(x_j)\Big)=1.
+\]
+Now take a coupling of $K$ at radius $r=\ell/4$ for $S=\{x_1,\dots,x_k\}$, and consider the input $B+\varphi$. Let $X=\sum_j\lambda_jD(x_j)$ and $X_r=\sum_j\lambda_jD^\flat_r(x_j)$, where $D=D^{B+\varphi}$ and $D^\flat_r=D^{B+\varphi,\flat}_r$. Since $2k|\lambda_j|\le c_a/2$, H\"older's inequality and Lemma~\ref{st:19.3} give $\E e^{2X}\le1+3C_a$ and $\E e^{2X_r}\le1+3C_a$. Using the Cauchy--Schwarz inequality and Lemma~\ref{st:19.3} once more, we find
+\[
+|\E e^X-\E e^{X_r}|\le2(1+3C_a)^{1/2}\big(2kC_ae^{-c_ar}\big)^{1/2}.
+\]
+Since the intervals $[x_j-r,x_j+r]$ are pairwise disjoint, the increments of $B$ on them and, by (H2)(b)(ii) with the singletons $G_j=\{x_j\}$, the random elements $\omega_{x_j}$ are mutually independent. Further, $D^\flat_r(x_j)$ is a function of the $j$-th of these pairs. On $[x_j-r,x_j+r]$, the function $\varphi$ has slope $p_{j-1}$ to the left of $x_j$ and slope $p_j$ to the right of $x_j$. By Step~1, the stationarity of the increments of $B$ and $\omega_{x_j}\sim\vartheta_r$, we have $\E e^{X_r}=\prod_j\mathcal{J}_r(p_{j-1},p_j)$. Letting $\ell\to\infty$ and using Step~2, we conclude that $\prod_{j=1}^k\mathcal{J}(p_{j-1},p_j)=1$.
+
+\emph{Step 6.} We conclude the proof. Step~5 with $k=2$ gives $\mathcal{J}(p,q)\mathcal{J}(q,p)=1$, and Step~5 with $k=3$ and the cycle $(p,q,0,p)$ gives $\mathcal{J}(p,q)\mathcal{J}(q,0)\mathcal{J}(0,p)=1$. Let $j(p)=\log\mathcal{J}(p,0)$ for $p\in(-\epsilon_1,\epsilon_1)$. The two identities imply that $\log\mathcal{J}(p,q)=j(p)-j(q)$ on $(-\epsilon_1,\epsilon_1)^2$. By Step~4, the function $j$ is real analytic, and $j(0)=0$. For real $m\in(-\epsilon_1,\epsilon_1)$, we have $\mathcal{J}(m,m)=1$ and
+\[
+j'(m)=\partial_p\log\mathcal{J}(p,m)\big|_{p=m}=\partial_p\mathcal{J}_\infty(m,m)=\lim_{r\to\infty}\partial_p\mathcal{J}_r(m,m),
+\]
+where the last step uses the uniform convergence of the holomorphic functions $\mathcal{J}_r$ on $\mathcal{U}$ and Cauchy's estimates. The integrand is dominated as above, so we may differentiate under the expectation, and we find
+\[
+\partial_p\mathcal{J}_r(m,m)=\sigma^{-2}\E\big[(D^\flat_r(0)+\Delta^r_{-}-rm)G_r(m,m)\big]=\sigma^{-2}\E_{m,m}\big[D^\flat_r(0)\big].
+\]
+The last equality uses Step~1 and the fact that under the density $G_r(m,m)$ the random variable $\Delta^r_-$ has the law $\mathcal{N}(rm,\sigma^2r)$. Under $\P_{m,m}$ the input is $B+m\,\cdot$. By Lemma~\ref{st:19.3} and (H1), we have
+\[
+\Big|\E_{m,m}D^\flat_r(0)-\frac{m^2}{2}\Big|\le\big(\|D^\flat_r(0)\|_2+\|D(0)\|_2\big)\,\P_{m,m}\big(D^\flat_r(0)\ne D(0)\big)^{1/2}\to0\quad\text{as }r\to\infty.
+\]
+Combining the last three displays, we find $j'(m)=m^2/(2\sigma^2)$. Since $j(0)=0$, this implies that $j(m)=m^3/(6\sigma^2)$, which gives $\mathcal{J}(p,q)=\exp((p^3-q^3)/(6\sigma^2))$ on $(-\epsilon_1,\epsilon_1)^2$. By the identity theorem, $\mathcal{J}_\infty(p,q)=\exp((p^3-q^3)/(6\sigma^2))$ on $\mathcal{U}$, and Step~4 gives (b). We take $\epsilon_0=\epsilon_1/2$.
+\end{proof}
+
+\subsection{Comparison of the outputs on an interval}\label{sec:19.3}
+
+\begin{lemma}\label{st:19.7}
+Let $K^{[1]}$ and $K^{[2]}$ be $(\sigma^2,m_0,C_a,c_a)$-admissible with the same $\sigma^2$, and let $\kappa\ge1$ and $N\ge1$. There exists $C_{\kappa,N}$, depending only on $\kappa,N,\sigma,m_0,C_a,c_a$, with the following property. Let $\Theta\ge4$ and $r=(\log\Theta)^4$; note that $r/2\ge1$. Let $a\le b$, let $O\subset[a,b]$ be a finite set with $a,b\in O$ and $|O|\le\Theta^\kappa$, and let $x=a-2r$ and $y=b+2r$. For $i\in\{1,2\}$, take a coupling of $K^{[i]}$ at radius $r/2$ for a finite set $S_i\supset O\cup\{x,y\}$, and an input $f=c+B$ with $c\in\R$. Let $A'=A^{f,\flat}_{r/2}$ be the clipped local output at radius $r/2$, and let
+\[
+V^{[i]}\coloneqq\Big(A'(a)-f(x),\ \big(A'(t)-A'(a)\big)_{t\in O},\ f(y)-A'(b)\Big).
+\]
+Then $d_{TV}(\Law V^{[1]},\Law V^{[2]})\le C_{\kappa,N}\Theta^{-N}$. The same holds for the vector $V^{[i]}_{\mathrm{true}}$ defined with the output $A=A^f$ in place of $A'$.
+\end{lemma}
+
+\begin{proof}
+Since $d_{TV}\le2$, it suffices to consider $\Theta\ge\Theta_0$, where $\Theta_0$ depends only on $\kappa,N,\sigma,m_0,C_a,c_a$. We take $\Theta_0$ so large that the error bound of Lemma~\ref{st:19.6}(b) at radius $r/2$ is at most $1/4$. Fix $i$. We drop $i$ from the notation until we treat both kernels together. We write $V=(T_1,Z,T_2)$, we let $D'=D^{f,\flat}_{r/2}$, and we let $\mu$ be the law of $(B(t)-B(a))_{t\in O}$. Then $A'=f+D'$ on $S_i$. All components of $V$ are increments of $f$ or height changes. They do not depend on $c$, and we take $c=0$.
+
+\emph{Characteristic functions.} We show that for $\xi,\eta\in\R$ and measurable $\psi$ with $|\psi|\le1$ the quantity $\E[e^{i\xi T_1+i\eta T_2}\psi(Z)]$ nearly agrees for the two kernels when $|\xi|$ and $|\eta|$ are small, which is \eqref{eq:19.3}, and that it satisfies the Gaussian decay bound \eqref{eq:19.4}. Let $\xi,\eta\in\R$, let $\lambda=i\xi$ and $\nu=i\eta$, and let $\psi:\R^O\to\mathbb{C}$ be measurable with $|\psi|\le1$. We define $\Lambda(\xi,\eta;\psi)\coloneqq\E[e^{\lambda T_1+\nu T_2}\psi(Z)]$. First, we have $A'(a)-A'(x)=T_1-D'(x)$ and $A'(y)-A'(b)=T_2+D'(y)$, and we claim that
+\begin{equation}\label{eq:19.1}
+\E\Big[e^{\lambda(A'(a)-A'(x))+\nu(A'(y)-A'(b))}\psi(Z)\Big]=e^{-\sigma^2r(\xi^2+\eta^2)}\mu(\psi)+R\quad\text{with}\quad|R|\le4C_a(|O|+2)e^{-c_ar/2}.
+\end{equation}
+Indeed, since the integrand has modulus at most one, replacing $A'$ by $A$ at the sites of $O\cup\{x,y\}$ changes the left side by at most twice the probability that $D'(t)\ne D^f(t)$ for some such $t$. By Lemma~\ref{st:19.3}, this probability is at most $(|O|+2)\cdot2C_ae^{-c_ar/2}$. By (H1) at slope $0$, the increments of $A$ at the sites of $O\cup\{x,y\}$ have the law of the increments of $B$ at these sites. The increments of $B$ over $[x,a]$, over $[a,b]$ and over $[b,y]$ are independent, and the first and the last have the law $\mathcal{N}(0,2\sigma^2r)$. This proves \eqref{eq:19.1}.
+
+Second, the left side of \eqref{eq:19.1} factorizes exactly. Let $\delta_x=B(x+r/2)-B(x)$ and $\delta_y=B(y)-B(y-r/2)$. The exponent on the left side of \eqref{eq:19.1} equals
+\[
+\big[\lambda\delta_x-\lambda D'(x)\big]+\big[\lambda(T_1-\delta_x)+\nu(T_2-\delta_y)\big]+\big[\nu\delta_y+\nu D'(y)\big].
+\]
+The first bracket is a function of the increments of $B$ on $[x-r/2,x+r/2]$ and of $\omega_x$. Since $T_1-\delta_x=B(a)-B(x+r/2)+D'(a)$ and $T_2-\delta_y=B(y-r/2)-B(b)-D'(b)$, the second bracket, together with $Z$, is a function of the increments of $B$ on $[x+r/2,y-r/2]$ and of $(\omega_t)_{t\in O}$. The third bracket is a function of the increments of $B$ on $[y-r/2,y+r/2]$ and of $\omega_y$. The sets $\{x\}+[-r/2,r/2]$ and $\{y\}+[-r/2,r/2]$ and the set $O+[-r/2,r/2]\subset[a-r/2,b+r/2]$ are pairwise disjoint. By (H2)(b)(ii), the independence of $B$ from the random elements $\omega_t$, and the independence of the increments of $B$ over disjoint intervals, the three groups are independent. In the same way, since $\lambda T_1+\nu T_2=\lambda\delta_x+[\lambda(T_1-\delta_x)+\nu(T_2-\delta_y)]+\nu\delta_y$, we have
+\[
+\Lambda(\xi,\eta;\psi)=\E e^{\lambda\delta_x}\,\E e^{\nu\delta_y}\,\E\Big[e^{\lambda(T_1-\delta_x)+\nu(T_2-\delta_y)}\psi(Z)\Big],
+\]
+with $\E e^{\lambda\delta_x}=e^{\lambda^2\sigma^2r/4}$ and $\E e^{\nu\delta_y}=e^{\nu^2\sigma^2r/4}$. By the definition of $\mathcal{J}_{r/2}$ with $(p,q)=(0,\sigma^2\lambda)$, for which $(p-q)/\sigma^2=-\lambda$ and $q\Delta^{r/2}_+/\sigma^2=\lambda\Delta^{r/2}_+$, we have
+\[
+\mathcal{J}_{r/2}(0,\sigma^2\lambda)=\E\Big[e^{-\lambda D^\flat_{r/2}(0)+\lambda\Delta^{r/2}_+}\Big]e^{-\sigma^2\lambda^2r/4},
+\]
+where $D^\flat_{r/2}(0)$ is the clipped local height change at $0$ for the input $B$. Since $\omega_x\sim\vartheta_{r/2}$ is independent of $B$ and $B$ has stationary increments, $(D'(x),\delta_x)$ has the law of $(D^\flat_{r/2}(0),\Delta^{r/2}_+)$. This gives $\E[e^{\lambda\delta_x-\lambda D'(x)}]=\mathcal{J}_{r/2}(0,\sigma^2\lambda)\,\E e^{\lambda\delta_x}$. Similarly, using $(p,q)=(\sigma^2\nu,0)$ and $(D'(y),\delta_y)\stackrel{d}{=}(D^\flat_{r/2}(0),\Delta^{r/2}_-)$, we have $\E[e^{\nu\delta_y+\nu D'(y)}]=\mathcal{J}_{r/2}(\sigma^2\nu,0)\,\E e^{\nu\delta_y}$. Multiplying the three factors, we obtain
+\begin{equation}\label{eq:19.2}
+\E\Big[e^{\lambda(A'(a)-A'(x))+\nu(A'(y)-A'(b))}\psi(Z)\Big]=\mathcal{J}_{r/2}(0,\sigma^2\lambda)\,\mathcal{J}_{r/2}(\sigma^2\nu,0)\,\Lambda(\xi,\eta;\psi).
+\end{equation}
+
+Let $\epsilon_2=\epsilon_0/\sigma^2$, where $\epsilon_0$ is as in Lemma~\ref{st:19.6}, and let $u_\xi=e^{i\sigma^4\xi^3/6}$ and $v_\eta=e^{-i\sigma^4\eta^3/6}$. These numbers have modulus one, and they are the same for both kernels. For $|\xi|,|\eta|\le\epsilon_2$, Lemma~\ref{st:19.6}(b) gives $|\mathcal{J}_{r/2}(0,\sigma^2\lambda)-u_\xi|\le Ce^{-cr/2}$ and $|\mathcal{J}_{r/2}(\sigma^2\nu,0)-v_\eta|\le Ce^{-cr/2}$. For $i\in\{1,2\}$, let $\mathcal{J}^{[i]}_{r/2}$ denote the function $\mathcal{J}_{r/2}$ of Definition~\ref{st:19.5} for the kernel $K^{[i]}$, and let $\Upsilon^{[i]}=\mathcal{J}^{[i]}_{r/2}(0,\sigma^2\lambda)\mathcal{J}^{[i]}_{r/2}(\sigma^2\nu,0)$ be the product of the two factors in \eqref{eq:19.2} for $K^{[i]}$. Since the errors above are at most $1/4$, we have $|\Upsilon^{[i]}|\ge9/16$ and $|\Upsilon^{[i]}-u_\xi v_\eta|\le3Ce^{-cr/2}$. By \eqref{eq:19.1} and \eqref{eq:19.2}, we have $\Lambda^{[i]}=(e^{-\sigma^2r(\xi^2+\eta^2)}\mu(\psi)+R^{[i]})/\Upsilon^{[i]}$, where $R^{[i]}$ is the error term of \eqref{eq:19.1} for $K^{[i]}$. Taking the difference for the two kernels, we find
+\begin{equation}\label{eq:19.3}
+|\Lambda^{[1]}(\xi,\eta;\psi)-\Lambda^{[2]}(\xi,\eta;\psi)|\le C(|O|+2)e^{-cr}\qquad\text{for }|\xi|,|\eta|\le\epsilon_2.
+\end{equation}
+Let $Y_1=B(a-r/2)-B(x)$ and $Y_2=B(y)-B(b+r/2)$, let $\zeta_1=T_1-Y_1$ and $\zeta_2=T_2-Y_2$, and let $\mathcal{G}$ be the $\sigma$-field generated by the increments of $B$ on $[a-r/2,b+r/2]$ and by $(\omega_t)_{t\in O}$. Since $\zeta_1=B(a)-B(a-r/2)+D'(a)$ and $\zeta_2=B(b+r/2)-B(b)-D'(b)$, the random variables $\zeta_1,\zeta_2$ and $Z$ are $\mathcal{G}$-measurable. The random variables $Y_1$ and $Y_2$ are independent, with law $\mathcal{N}(0,v)$ for $v=3\sigma^2r/2$, and they are independent of $\mathcal{G}$. This gives
+\begin{equation}\label{eq:19.4}
+\Lambda(\xi,\eta;\psi)=e^{-v(\xi^2+\eta^2)/2}\,\E\big[e^{i\xi\zeta_1+i\eta\zeta_2}\psi(Z)\big]\quad\text{and}\quad|\Lambda(\xi,\eta;\psi)|\le e^{-3\sigma^2r(\xi^2+\eta^2)/4}.
+\end{equation}
+
+\emph{Inversion.} We now transfer these bounds to the laws of $V$. Let $n_v$ be the density of $\mathcal{N}(0,v)$, and define $\rho_\psi(t_1,t_2)\coloneqq\E[n_v(t_1-\zeta_1)n_v(t_2-\zeta_2)\psi(Z)]$ for $(t_1,t_2)\in\R^2$. Then $\rho_\psi$ is a bounded continuous integrable function on $\R^2$. By Fubini's theorem, its Fourier transform is $\Lambda(\cdot,\cdot\,;\psi)$, which is integrable by \eqref{eq:19.4}. By Fourier inversion, we have
+\[
+\rho_\psi(t)=\frac{1}{(2\pi)^2}\int_{\R^2}e^{-i(\xi t_1+\eta t_2)}\Lambda(\xi,\eta;\psi)\,\dd\xi\,\dd\eta\qquad\text{for every }t=(t_1,t_2)\in\R^2.
+\]
+Using \eqref{eq:19.3} on $[-\epsilon_2,\epsilon_2]^2$ and \eqref{eq:19.4} outside this square, where $\xi^2+\eta^2\ge\epsilon_2^2$, we obtain
+\[
+\sup_{t\in\R^2}|\rho^{[1]}_\psi(t)-\rho^{[2]}_\psi(t)|\le C(|O|+2)e^{-cr}+\frac{C}{r}e^{-3\sigma^2r\epsilon_2^2/8}\le C(|O|+2)e^{-cr},
+\]
+uniformly over measurable $\psi$ with $|\psi|\le1$. Now let $\Psi:\R\times\R^O\times\R\to[-1,1]$ be measurable. Conditioning on $\mathcal{G}$ and using Fubini's theorem, we have $\E\Psi(T_1,Z,T_2)=\int_{\R^2}\rho_{\Psi(t_1,\cdot,t_2)}(t)\,\dd t$, where for each $t=(t_1,t_2)$ we use the function $\psi=\Psi(t_1,\cdot,t_2)$. We split the integral at the square $R_0=[-2r,2r]^2$. On $R_0$, the integrals for the two kernels differ by at most $16r^2C(|O|+2)e^{-cr}$. Off $R_0$, we have $|\int_{\R^2\setminus R_0}\rho_{\Psi(t_1,\cdot,t_2)}(t)\,\dd t|\le\P((T_1,T_2)\notin R_0)$. Since $|D'|\le r/2$, we have $|T_1|\le|B(a)-B(x)|+r/2$, and similarly for $T_2$. By the Gaussian tail bound, we obtain $\P((T_1,T_2)\notin R_0)\le4e^{-9r/(16\sigma^2)}$. Combining the bounds on $R_0$ and off $R_0$ for both kernels, we find
+\[
+d_{TV}(\Law V^{[1]},\Law V^{[2]})\le Cr^2(\Theta^\kappa+2)e^{-cr}+8e^{-9r/(16\sigma^2)}.
+\]
+Since $r=(\log\Theta)^4$, we have $e^{-cr}=\Theta^{-c(\log\Theta)^3}$, and the right side is at most $C_{\kappa,N}\Theta^{-N}$.
+
+Finally, $V^{[i]}$ and $V^{[i]}_{\mathrm{true}}$ coincide unless $D'(t)\ne D^f(t)$ for some $t\in O$. By Lemma~\ref{st:19.3}, this has probability at most $2C_a|O|e^{-c_ar/2}$, which gives the last claim.
+\end{proof}
+
+\subsection{Comparison between two barriers}\label{sec:19.4}
+
+In the following lemma, we call deterministic functions $L$ and $U$ on an interval $[a,b]$ with $L<U$ a \emph{lower barrier} and an \emph{upper barrier}. The event $E$ of the lemma requires the input to stay above $L$ and the output to stay below $U$ at prescribed sites. For $i\in\{1,2\}$, we write $\P^{[i]}$ and $\E^{[i]}$ for probabilities and expectations that refer to the output computed with the kernel $K^{[i]}$.
+
+\begin{lemma}\label{st:19.8}
+Let $K^{[1]}$ and $K^{[2]}$ be $(\sigma^2,m_0,C_a,c_a)$-admissible, and let $\kappa\ge1$ and $N\ge1$. There exists $C_{\kappa,N}$, depending only on $\kappa,N,\sigma,m_0,C_a,c_a$, such that the following holds. Let $\Theta\ge1$ and $r=(\log\Theta)^4$, and let $a\le b$ with $b-a\le\Theta^\kappa$. Let $L,U:[a,b]\to\R$ be deterministic functions with $U-L\ge10r$ on $[a,b]$, and with $|L(s)-L(t)|\le r$ and $|U(s)-U(t)|\le r$ for all $s,t\in[a,b]$ with $|s-t|\le4r$. Let $z\in\R$, let $O_A,O_f\subset[a,b]$ be deterministic sets with at most $\Theta^\kappa$ elements each, and let $f=z+B-B(a-2r)$ be the input. Let $A=A^f$ be the output, and let
+\[
+E\coloneqq\big\{A(t)\le U(t)\text{ for all }t\in O_A,\ \text{and }f(t)\ge L(t)\text{ for all }t\in O_f\big\}.
+\]
+Then $|\P^{[1]}(E)-\P^{[2]}(E)|\le C_{\kappa,N}\Theta^{-N}$.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.425cm,y=1.425cm,font=\footnotesize]
+  \foreach \x in {0,1,...,8,8.53}
+    \draw[thin] (\x,2pt) -- (\x,-2pt);
+  \foreach \x in {1,...,8}
+    \draw[gray,very thin] (\x,0) -- (\x,3.73);
+  \draw[thin,->] (-0.267,0) -- (9.06,0) node[right] {space};
+  \draw[thin,->] (-0.267,0) -- (-0.267,3.925) node[above] {height};
+  \foreach \x/\t in {0/a-2r,1/a,2/a+2r,3/a+4r,8.53/b}
+    \node[below] at (\x,-2pt) {$\t$};
+  \draw[thick] plot[smooth] coordinates {(1,3.50) (2,3.633) (3,3.467) (4,3.604) (5,3.503) (6,3.633) (7,3.467) (8,3.604) (8.53,3.538)} node[right] {$U$};
+  \draw[dotted] plot[smooth] coordinates {(1,2.70) (2,2.833) (3,2.667) (4,2.804) (5,2.703) (6,2.833) (7,2.667) (8,2.804) (8.53,2.738)} node[right] {$U-4r$};
+  \draw[dotted] plot[smooth] coordinates {(1,1.30) (2,1.171) (3,1.338) (4,1.237) (5,1.367) (6,1.201) (7,1.335) (8,1.237) (8.53,1.30)} node[right] {$L+4r$};
+  \draw[thick] plot[smooth] coordinates {(1,0.50) (2,0.371) (3,0.538) (4,0.437) (5,0.567) (6,0.401) (7,0.535) (8,0.437) (8.53,0.50)} node[right] {$L$};
+  \draw[gray,semithick] plot[smooth] coordinates {(0,2.267) (1,2.065) (2,1.73) (3,1.10) (4,1.55) (5,2.448) (6,2.97) (7,2.092) (8,1.835) (8.53,1.963)};
+  \draw[thick,dashed] plot[smooth] coordinates {(1,2.165) (2,1.83) (3,1.20) (4,1.635) (5,2.535) (6,3.07) (6.5,2.645) (7,2.195)};
+  \draw[line width=2.2pt] plot[smooth] coordinates {(1,2.165) (1.25,2.094) (1.5,2.017) (1.75,1.931) (2,1.83) (2.25,1.708) (2.5,1.557) (2.75,1.384) (3,1.20)};
+  \draw[line width=2.2pt] plot[smooth] coordinates {(7,2.195) (7.25,2.112) (7.5,2.035) (7.75,1.976) (8,1.936) (8.25,1.976) (8.5,2.056) (8.53,2.066)};
+  \draw[gray,line width=2.2pt] plot[smooth] coordinates {(4,1.54) (4.25,1.753) (4.5,1.967) (4.75,2.207) (5,2.44) (5.25,2.614) (5.5,2.769) (5.75,2.876) (6,2.965)};
+  \fill[gray] (6,2.965) circle (2pt);
+  \fill (0,2.267) circle (2pt) node[above] {$z$};
+\end{tikzpicture}
+\caption{The procedure in the proof of Lemma~\ref{st:19.8}. The horizontal axis is space and the vertical axis is height. The picture is not to scale. The solid black curves are the lower barrier $L$ and the upper barrier $U$, and the dotted curves are $L+4r$ and $U-4r$. The gray curve is the input $f$, which starts at $f(a-2r)=z$, and the dashed curve is the clipped local output $A'$. The vertical lines are the grid points $a+2rj$ and $b$ of the proof, and $I_j$ denotes the interval between two consecutive grid points. On the thick black parts, the procedure follows the output, which is above $L+4r$ at the left end of each interval $I_j$, and it checks $A'\le U$ on the corresponding intervals $I_j$. At $a+4r$ the output is below $L+4r$; the procedure checks nothing on the next interval $I_j$ and then follows the input along the thick gray part, where the input is below $U-4r$ at the left ends, and checks $f\ge L$. At the gray dot the input is above $U-4r$; the procedure checks nothing on the next interval $I_j$ and then follows the output again. When it starts to follow the output, the procedure uses $z$, respectively the value of $f$ at the gray dot, together with increments of $A'$ only.}
+\label{fig:24}
+\end{figure}
+
+\begin{proof}
+It suffices to treat $\Theta\ge\Theta_0$ for a constant $\Theta_0\ge4$ depending only on $\kappa,N,\sigma,m_0,C_a,c_a$, since the left side is at most $1\le\Theta_0^N\Theta^{-N}$ for $\Theta<\Theta_0$. Note that $f(a-2r)=z$, and that $\P^{[i]}(E)$ depends only on the law of $(B,K^{[i]})$. Since $f-B$ is a random constant, we have $A^f=A^B+(f-B)$ pathwise. Then $D^f=D^B$, and the local height changes of $f$ and of $B$ coincide, since they depend only on increments. In particular, all vectors of height changes and increments below are the same for $f$ and for $B$, and Lemma~\ref{st:19.7} applies to them.
+
+Let $\Gamma=\{a+2rj:j\in\Z,\ j\ge0,\ a+2rj\le b\}\cup\{b\}$, and write $\Gamma=\{\gamma_0<\gamma_1<\dots<\gamma_n\}$. We call the elements of $\Gamma$ grid points. For $j<n$ let $I_j=[\gamma_j,\gamma_{j+1}]$. Each $I_j$ has length at most $2r$, and the intervals $I_j$ cover $[a,b]$ if $n\ge1$. Let
+\[
+S\coloneqq O_A\cup O_f\cup\Gamma\cup(\Gamma-2r)\cup(\Gamma+2r).
+\]
+Since $|\Gamma|\le\Theta^\kappa+2$, we have $|S|\le6\Theta^\kappa$ for $\Theta\ge\Theta_0$. For $i\in\{1,2\}$, we fix a coupling of $K^{[i]}$ at radius $r/2$ for $S$, and we let $A'=A^{f,\flat}_{r/2}$ on $S$. From now on, $\P^{[i]}$ and $\E^{[i]}$ refer to this probability space. This is legitimate, since $\P^{[i]}(E)$ depends only on the law of $(B,K^{[i]})$.
+
+\emph{A good event.} Let $\Omega_0$ be the event on which the following three conditions hold:
+\begin{enumerate}[label=(g\arabic*)]
+\item $A'(t)=A(t)$ for all $t\in S$;
+\item $|A'(t)-f(t)|\le r/10$ for all $t\in S$;
+\item $|f(s)-f(t)|\le r/10$ for all $s,t\in S\cup\{a-2r\}$ with $|s-t|\le4r$, and $|A'(s)-A'(t)|\le r/10$ for all $s,t\in S$ with $|s-t|\le4r$.
+\end{enumerate}
+We bound the probability of each failure. By Lemma~\ref{st:19.3}, (g1) fails at a given site with probability at most $2C_ae^{-c_ar/2}$, and (g2) fails at a given site with probability at most $3C_ae^{-c_ar/10}$, by (H2)(a) and Lemma~\ref{st:19.3}. For $|s-t|\le4r$, we have $\P(|f(s)-f(t)|>r/10)\le2e^{-r/(800\sigma^2)}$, by the Gaussian tail bound for $\mathcal{N}(0,4\sigma^2r)$. On (g1), we have $A'(s)-A'(t)=A(s)-A(t)$, which by (H1) at slope $0$ has the law of $f(s)-f(t)$. By a union bound, we have
+\[
+\P(\Omega_0^c)\le|S|\big(2C_ae^{-c_ar/2}+3C_ae^{-c_ar/10}\big)+4(|S|+1)^2e^{-(\log\Theta)^4/(800\sigma^2)}\le C_{\kappa,N}\Theta^{-N}.
+\]
+
+\emph{A procedure that reads the input or the output.} We now define a procedure that reads $z$, values of $f$ at points of $S$ and values of $A'$ at points of $S$, and that decides on $\Omega_0$ whether $E$ occurs; see Figure~\ref{fig:24}. We define inductively $\iota_j\in\{0,1\}$ and $m_j\in\R$ for $j=0,\dots,n$. Let $\iota_0=1$ if $z-L(a)\ge5r$, and $\iota_0=0$ otherwise. Given $\iota_j$, let
+\[
+m_j\coloneqq A'(\gamma_j)-L(\gamma_j)\quad\text{if }\iota_j=1\qquad\text{and}\qquad m_j\coloneqq U(\gamma_j)-f(\gamma_j)\quad\text{if }\iota_j=0,
+\]
+and, if $j<n$, let $\iota_{j+1}=\iota_j$ if $m_j>4r$, and $\iota_{j+1}=1-\iota_j$ if $m_j\le4r$. We call $m_j$ the margin at $\gamma_j$. In words, $\iota_j=1$ means that at $\gamma_j$ the procedure follows the output and measures its distance $m_j$ from the lower barrier, and $\iota_j=0$ means that it follows the input and measures its distance $m_j$ from the upper barrier. For $j<n$ with $m_j>4r$, the constraints of index $j$ are the inequalities $A'(t)\le U(t)$ for $t\in O_A\cap I_j$ if $\iota_j=1$, and the inequalities $f(t)\ge L(t)$ for $t\in O_f\cap I_j$ if $\iota_j=0$. For $j<n$ with $m_j\le4r$, there are no constraints of index $j$. If $n=0$, that is, $a=b$, the constraints of index $0$ are the inequality $A'(a)\le U(a)$ in the case $\iota_0=1$ and $a\in O_A$, and the inequality $f(a)\ge L(a)$ in the case $\iota_0=0$ and $a\in O_f$. Let $\chi=1$ if all constraints of all indices hold, and $\chi=0$ otherwise.
+
+\emph{Claim 1: on $\Omega_0$, we have $\chi=\1_E$.} Since $A'=A$ on $S$ on the event $\Omega_0$, a constraint of some index fails if and only if the corresponding inequality in the definition of $E$ fails. It suffices to show that on $\Omega_0$ every inequality in the definition of $E$ at a site $t\in I_j$ that is not a constraint of index $j$ holds. All distances between the points used below are at most $4r$, and we use (g2), (g3) and the bounds on the oscillations of $L$ and $U$ without further mention. We show by induction over $j$ that $m_j>2.9r$, and that $m_j>4r$ if $j=0$ or if $m_{j-1}\le4r$. For $j=0$: if $\iota_0=1$, then $m_0\ge z-0.2r-L(a)\ge4.8r$; if $\iota_0=0$, then $m_0\ge U(a)-z-0.1r>U(a)-L(a)-5.1r\ge4.9r$. Now let $j<n$ and $t\in S\cap I_j$. We distinguish four cases.
+\begin{itemize}
+\item $\iota_j=1$ and $m_j>4r$. Then $f(t)\ge A'(\gamma_j)-0.2r>L(\gamma_j)+3.8r\ge L(t)+2.8r$, and in particular the inequality $f(t)\ge L(t)$ holds. Further, $m_{j+1}\ge m_j-1.1r>2.9r$, and $\iota_{j+1}=1$.
+\item $\iota_j=1$ and $m_j\le4r$. By the induction hypothesis, $2.9r<m_j\le4r$ and $j\ge1$. Then
+\[
+A(t)=A'(t)\le A'(\gamma_j)+0.1r\le L(\gamma_j)+4.1r\le U(\gamma_j)-5.9r\le U(t)-4.9r
+\]
+and $f(t)\ge A'(\gamma_j)-0.2r>L(\gamma_j)+2.7r\ge L(t)+1.7r$. Further, $\iota_{j+1}=0$, and the new margin is $m_{j+1}=U(\gamma_{j+1})-f(\gamma_{j+1})\ge U(\gamma_j)-r-A'(\gamma_j)-0.2r\ge U(\gamma_j)-L(\gamma_j)-5.2r\ge4.8r$.
+\item $\iota_j=0$ and $m_j>4r$. Then $A(t)=A'(t)\le f(\gamma_j)+0.2r<U(\gamma_j)-3.8r\le U(t)-2.8r$, and in particular the inequality $A(t)\le U(t)$ holds. Further, $m_{j+1}\ge m_j-1.1r>2.9r$, and $\iota_{j+1}=0$.
+\item $\iota_j=0$ and $m_j\le4r$. By the induction hypothesis, $2.9r<m_j\le4r$. Then
+\[
+f(t)\ge f(\gamma_j)-0.1r\ge U(\gamma_j)-4.1r\ge L(\gamma_j)+5.9r\ge L(t)+4.9r
+\]
+and $A(t)\le f(\gamma_j)+0.2r<U(\gamma_j)-2.7r\le U(t)-1.7r$. Further, $\iota_{j+1}=1$, and the new margin is $m_{j+1}=A'(\gamma_{j+1})-L(\gamma_{j+1})\ge f(\gamma_j)-0.2r-L(\gamma_j)-r\ge U(\gamma_j)-L(\gamma_j)-5.2r\ge4.8r$.
+\end{itemize}
+This completes the induction. In the case $n=0$, the inequality at $a$ that is not a constraint of index $0$ holds by the same computation with $m_0\ge4.8r$. Since the intervals $I_j$ cover $[a,b]$, Claim~1 follows.
+
+\emph{Decomposition of the procedure.} We now suppose that $n\ge1$. We call an index $j\in\{0,\dots,n-1\}$ initial if $j=0$ or $\iota_j\ne\iota_{j-1}$. Let $j(1)<\dots<j(\ell)$ be the initial indices, and let $j(\ell+1)=n$. For $k\le\ell$, we call the set of indices $j$ with $j(k)\le j<j(k+1)$ the $k$-th stretch, and we say that it has the value $\iota_{j(k)}$. On the $k$-th stretch, $\iota_j$ is constant, and $m_j>4r$ for every index $j$ of the stretch except possibly the last one. If $m_j\le4r$ for the last index $j$ of the $k$-th stretch, we let $v_k=\gamma_j$; otherwise we let $v_k=b$. We say that the $k$-th stretch starts at $u_k=\gamma_{j(k)}$ and ends at $v_k$. Then $j(k+1)<n$ if and only if $v_k<b$ and $v_k+2r<b$, and in this case $\gamma_{j(k+1)}=v_k+2r$. For $k\le\ell$, let $\beta_k=f(u_k-2r)$ if $\iota_{j(k)}=1$ and $\beta_k=f(u_k)$ if $\iota_{j(k)}=0$, and let $\phi_k\in\{0,1\}$ be the indicator that some constraint of some index $j<j(k)$ fails. If $\iota_{j(k)}=1$ and $k\ge2$, then the $(k-1)$-th stretch has the value $0$ and ends at $v_{k-1}=u_k-2r$, where the procedure reads $f(u_k-2r)$; if $\iota_{j(1)}=1$, then $\beta_1=z$. If $\iota_{j(k)}=0$, then $\beta_k=f(u_k)$ is read at $u_k$. Let $\dagger$ be an auxiliary symbol. We call the quadruples $(u,\iota,\beta,\phi)$ with $u\in\Gamma$, with $\iota,\phi\in\{0,1\}$ and with $\beta\in\R$, and the pairs $(\dagger,\phi)$ with $\phi\in\{0,1\}$, states. We define $R_k=(u_k,\iota_{j(k)},\beta_k,\phi_k)$ for $k\le\ell$, and $R_k=(\dagger,1-\chi)$ for $k>\ell$.
+
+Consider a stretch with the value $1$ that starts at a grid point $u$, and let $\beta=f(u-2r)$. For grid points $u\le v$ we define the vector
+\[
+V_{u,v}\coloneqq\Big(A'(u)-f(u-2r),\ \big(A'(t)-A'(u)\big)_{t\in S\cap[u,v]},\ f(v+2r)-A'(v)\Big).
+\]
+This is the vector of Lemma~\ref{st:19.7} for the interval $[u,v]$, the set $S\cap[u,v]$ and the sites $u-2r$ and $v+2r$, which belong to $S$. Writing $V_{u,v}=(T_1,Z,T_2)$, we have $A'(t)=\beta+T_1+Z_t$ for $t\in S\cap[u,v]$ and $f(v+2r)=\beta+T_1+Z_v+T_2$. It follows that there exist measurable functions $\mathsf{e}_{u,v}(\beta,V)$ and $\mathsf{c}_{u,v}(\beta,V)$ with values in $\{0,1\}$ and a measurable function $\mathsf{n}_{u,v}(\beta,V)$ with the following meaning: $\mathsf{e}_{u,v}=1$ if all margins $\beta+T_1+Z_\gamma-L(\gamma)$ at grid points $\gamma\in[u,v)$ exceed $4r$, and $v=b$ or the margin at $v$ is at most $4r$; $\mathsf{c}_{u,v}=1$ if some $t\in O_A\cap I_j$ with $\gamma_j\in[u,v)$ has $\beta+T_1+Z_t>U(t)$; and $\mathsf{n}_{u,v}=(v+2r,0,\beta+T_1+Z_v+T_2)$ if $v<b$ and $v+2r<b$, and $\mathsf{n}_{u,v}=\dagger$ otherwise. On the event that a stretch with the value $1$ starts at $u$ and $f(u-2r)=\beta$, it ends at $v$ if and only if $\mathsf{e}_{u,v}(\beta,V_{u,v})=1$, and then some constraint of an index in this stretch fails if and only if $\mathsf{c}_{u,v}(\beta,V_{u,v})=1$, and the next state, without its last coordinate, is $\mathsf{n}_{u,v}(\beta,V_{u,v})$. For a fixed $\beta$, the events $\{\mathsf{e}_{u,v}(\beta,V_{u,v})=1\}$ for $v\in\Gamma\cap[u,b]$ are disjoint and cover the probability space, since the margin at a grid point $\gamma$ is the same when computed from $V_{u,v}$ for any $v\ge\gamma$. The same holds for stretches with the value $0$, with $\beta=f(u)$, the increments $(f(t)-f(u))_{t\in S\cap[u,b]}$ in place of $V_{u,v}$, the margins $U(\gamma)-\beta-(f(\gamma)-f(u))$, the inequalities $f(t)\ge L(t)$ on $O_f$, and the next state $(w+2r,1,f(w))$ for a stretch that ends at $w$ with $w+2r<b$.
+
+\emph{The transition kernels.} For $i\in\{1,2\}$ and grid points $u\le v$, let $\nu^{[i]}_{u,v}$ be the law of $V_{u,v}$ in the coupling for $K^{[i]}$. For a state $s=(u,1,\beta,\phi)$ and a measurable set $F$ of states, we define
+\[
+Q^{[i]}(s,F)\coloneqq\sum_{v\in\Gamma\cap[u,b]}\nu^{[i]}_{u,v}\Big(V:\ \mathsf{e}_{u,v}(\beta,V)=1\ \text{and}\ \big(\mathsf{n}_{u,v}(\beta,V),\phi\vee\mathsf{c}_{u,v}(\beta,V)\big)\in F\Big),
+\]
+where we identify $(\mathsf{n},\phi')$ with the state obtained by appending $\phi'$ to $\mathsf{n}$. As shown above, for fixed $\beta$ the events $\{\mathsf{e}_{u,v}(\beta,V_{u,v})=1\}$ for $v\in\Gamma\cap[u,b]$ are disjoint and cover the probability space. It follows that $Q^{[i]}(s,\cdot)$ is a probability measure. For states $s=(u,0,\beta,\phi)$, we define $Q^{[i]}(s,\cdot)$ by the analogous formula with the law of the Brownian increments $(f(t)-f(u))_{t\in S\cap[u,b]}$, which is the same for $i=1,2$. On the states $(\dagger,\phi)$, we let $Q^{[i]}$ be the identity. The initial state $R_1$ is $(a,1,z,0)$ if $z-L(a)\ge5r$ and $(a,0,f(a),0)$ otherwise, and $f(a)-z$ has the law $\mathcal{N}(0,2\sigma^2r)$ for both kernels. In particular, the law of $R_1$ is the same for both kernels. We denote this law by $\pi$.
+
+\emph{Claim 2: under $\P^{[i]}$, the sequence $(R_k)_{k\ge1}$ is a Markov chain with transition kernel $Q^{[i]}$.} Fix $k$ and a deterministic grid point $u$. Let $\mathcal{P}_u$ be the $\sigma$-field generated by the increments of $B$ on $(-\infty,u-2r]$ and by $\omega_t$ for $t\in S\cap(-\infty,u-4r]$, and let $\mathcal{F}_u$ be the $\sigma$-field generated by the increments of $B$ on $[u-2r,\infty)$ and by $\omega_t$ for $t\in S\cap[u,\infty)$. The sets $(S\cap(-\infty,u-4r])+[-r/2,r/2]$ and $(S\cap[u,\infty))+[-r/2,r/2]$ are disjoint. By (H2)(b)(ii), the independence of $B$ from the random elements $\omega_t$, and the independence of the increments of $B$ on disjoint intervals, the $\sigma$-fields $\mathcal{P}_u$ and $\mathcal{F}_u$ are independent. Each $V_{u,v}$ is $\mathcal{F}_u$-measurable. On the event that $R_k$ has the form $(u,1,\beta,\phi)$, all earlier stretches end at grid points $\le u-2r$, the last earlier stretch with the value $1$ ends at a grid point $\le u-4r$, and the data read so far are $z$, values $f(t)$ with $t\le u-2r$, and values $A'(t)$ with $t\le u-4r$; each such $A'(t)$ depends on the increments of $B$ on $[t-r/2,t+r/2]$ and on $\omega_t$. Decomposing according to the finitely many possible values of the earlier starting grid points and ends, we find that $(R_1,\dots,R_k)\1\{R_k\text{ has the form }(u,1,\beta,\phi)\}$ is $\mathcal{P}_u$-measurable. On the event that $R_k=(u,1,\beta_k,\phi_k)$ and $\mathsf{e}_{u,v}(\beta_k,V_{u,v})=1$, the state $R_{k+1}$ is obtained by appending $\phi_k\vee\mathsf{c}_{u,v}(\beta_k,V_{u,v})$ to $\mathsf{n}_{u,v}(\beta_k,V_{u,v})$. Summing over $v$ and using the independence of $\mathcal{P}_u$ and $\mathcal{F}_u$, we obtain, for measurable sets $G$ and $F$,
+\begin{multline*}
+\P^{[i]}\big((R_1,\dots,R_k)\in G\text{ and }R_k\text{ has the form }(u,1,\beta,\phi)\text{ and }R_{k+1}\in F\big)\\
+=\E^{[i]}\big[\1\{(R_1,\dots,R_k)\in G\text{ and }R_k\text{ has the form }(u,1,\beta,\phi)\}\,Q^{[i]}(R_k,F)\big].
+\end{multline*}
+For states of the form $(u,0,\beta,\phi)$, the same argument applies with the $\sigma$-field $\mathcal{P}'_u$ generated by the increments of $B$ on $(-\infty,u]$ and by $\omega_t$ for $t\in S\cap(-\infty,u-2r]$, and with the $\sigma$-field $\mathcal{F}'_u$ generated by the increments of $B$ on $[u,\infty)$; here the preceding stretch has the value $1$, ends at $u-2r$ and determines $f(u)$. For the states $(\dagger,\phi)$ the claim is immediate. Summing over $u$ proves Claim~2.
+
+\emph{Claim 3: we have $|\P^{[1]}(\chi=1)-\P^{[2]}(\chi=1)|\le C_{\kappa,N}\Theta^{-N}$.} If $n=0$, then $\chi$ is a function of $z$ and $V_{a,a}$ in the case $\iota_0=1$, and of $f(a)$ alone in the case $\iota_0=0$. This implies that $|\P^{[1]}(\chi=1)-\P^{[2]}(\chi=1)|\le d_{TV}(\nu^{[1]}_{a,a},\nu^{[2]}_{a,a})$, and Lemma~\ref{st:19.7} applies. Let $n\ge1$. Since each stretch ends at a grid point not smaller than its starting grid point, and the next stretch starts at a larger grid point, $R_k$ has the form $(\dagger,\phi)$ for $k>|\Gamma|$. This gives
+\[
+\P^{[i]}(\chi=1)=\int\pi(\dd s)\,(Q^{[i]})^{|\Gamma|}\big(s,\{(\dagger,0)\}\big).
+\]
+Let $s=(u,1,\beta,\phi)$. Since the function $V\mapsto\1\{\mathsf{e}_{u,v}(\beta,V)=1\}\Psi(\mathsf{n}_{u,v}(\beta,V),\phi\vee\mathsf{c}_{u,v}(\beta,V))$ is measurable and bounded by one for every measurable $\Psi$ with $|\Psi|\le1$, Lemma~\ref{st:19.7} with $\kappa+2$ in place of $\kappa$, which applies since $|S\cap[u,v]|\le6\Theta^\kappa\le\Theta^{\kappa+2}$, and with $N'$ in place of $N$ gives
+\[
+d_{TV}\big(Q^{[1]}(s,\cdot),Q^{[2]}(s,\cdot)\big)\le\sum_{v\in\Gamma}d_{TV}\big(\nu^{[1]}_{u,v},\nu^{[2]}_{u,v}\big)\le|\Gamma|\,C_{\kappa+2,N'}\Theta^{-N'}.
+\]
+For the other states the two kernels agree. Let $n'=|\Gamma|$. Writing
+\[
+(Q^{[1]})^{n'}-(Q^{[2]})^{n'}=\sum_{k=1}^{n'}(Q^{[1]})^{k-1}\big(Q^{[1]}-Q^{[2]}\big)(Q^{[2]})^{n'-k},
+\]
+and using that Markov kernels do not increase the supremum norm, we obtain $|\P^{[1]}(\chi=1)-\P^{[2]}(\chi=1)|\le|\Gamma|^2C_{\kappa+2,N'}\Theta^{-N'}$. Since $|\Gamma|\le\Theta^\kappa+2$, the choice $N'=N+2\kappa+2$ gives the claim.
+
+\emph{Conclusion.} By Claim~1, we have $|\P^{[i]}(E)-\P^{[i]}(\chi=1)|\le\P^{[i]}(\Omega_0^c)$ for $i\in\{1,2\}$. Combining this with the bound on $\P(\Omega_0^c)$ and Claim~3, we obtain the assertion. All constants are uniform in $z,a,b,L,U,O_A$ and $O_f$.
+\end{proof}

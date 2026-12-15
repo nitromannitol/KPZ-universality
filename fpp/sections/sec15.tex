@@ -1,0 +1,481 @@
+\section{Comparison in two prescribed exterior configurations}\label{sec:15}
+
+The goal of this section is to verify \eqref{eq:14.4} and \eqref{eq:14.5} under hypotheses on the costs outside the two boxes being resampled. We state the precise result in Proposition~\ref{st:15.1}. Recall that the reports may concern different pairs of terminals. Even after we identify the boxes by translation and sample the same costs in both boxes, there is no reason for the paths to the two pairs to agree inside the boxes.
+
+We arrange that all the paths pass through a prescribed vertex below the possible meetings. Above the possible meetings we require two such vertices, one for each terminal. The vertices are random, but we determine them using only the costs in the common part of the two boxes. The segments between these vertices determine the meeting and the local factors in the density. The terminal price difference must lie in a specified interval whose length can be much smaller than the errors in our path estimates. We use the estimates only to show which paths can be optimal. We then express the two optimal prices as maxima over these paths, without an error term. By changing the costs in a region above the three vertices we obtain a density lower bound for the difference of two of the terms in these maxima. This gives the common interval of thresholds required in Section~\ref{sec:14.3}.
+
+\subsection{Estimates for crossings and the choice of cuts}\label{sec:15.1}
+We use the construction in \cite[(Y25)--(Y29)]{Fro26} with a change in the way we produce the threshold. In \cite[(U10)--(U11)]{Fro26} one varies a connection using two lists of offsets at the ends of the connection. In Section~\ref{sec:15.3} we leave sums of costs unobserved throughout one interval and apply \eqref{eq:13.3} directly to the difference of the two maxima.
+
+We first work with the ordinary edge costs. We use the conditional observation of Section~\ref{sec:13.1} throughout the construction.
+
+\begin{definition}
+Let $T$ denote a record height as in \eqref{eq:8.7}. We write $W\coloneqq w_T$, $A\coloneqq A_T$, $v\coloneqq v(d)$ and $b\coloneqq b(d)$. We measure time from a fixed row and let $x_0$ denote a fixed station on that row. Let $(i,t)$ denote a site and let $\Delta i,\Delta t$ be the horizontal and vertical displacements of a walk $\pi$. We define
+\[
+X(i,t)\coloneqq\frac{i-x_0-vt}{W},\qquad R(\pi)\coloneqq-\cost(\pi)-d\Delta i-b\Delta t\qquad\text{and}\qquad e(\pi)\coloneqq R(\pi)/A.
+\]
+We call $e(\pi)$ the normalized score of $\pi$. The notation $e(\pi)$ for a function of a walk is distinct from the scalar tilt $e=-d$. We write $\operatorname{diam}\pi$ for the difference between the largest and smallest values of $X$ along $\pi$, and $X_{\mathrm{start}}$ and $X_{\mathrm{end}}$ for its endpoint coordinates. For $a>0$ and $z\in\R$, we define the tube of radius $a$ about $X=z$ to consist of the vertices with $|X-z|\le a$ and the edges between them in the graph under consideration.
+\end{definition}
+
+Unless we specify lattice units, we measure lengths across a tube in the $X$ coordinate and scores in units of $A$. We round a prescribed station to the nearest integer, breaking ties towards the smaller integer. We use the same convention for prescribed times. In particular, these choices commute with integer translations. By a \emph{trial} we mean an admissible walk used to bound an optimum from below in score. We allow bounded rounding errors only where we have a strict margin. All constants are uniform over the compact set of labels under consideration.
+
+We collect four estimates used repeatedly below.
+\begin{enumerate}
+\item For a fixed $\kappa>0$ we have $T^\kappa\le A,W\le T^{1-\kappa}$. For every sufficiently large fixed $L$, we use \eqref{eq:8.17} to choose a smaller record height $s$. Let $P_0$ denote the power in that estimate and let $m\coloneqq T/s$. Then $L\le m=T/s\le CL^{P_0}$. Writing $u\coloneqq w_s$ and $F\coloneqq A_s$, we have
+\begin{equation}\label{eq:15.1}
+cm^{-1+\kappa}\le\min(F/A,u/W)\le\max(F/A,u/W)\le Cm^{-\kappa}\quad\text{and}\quad\frac{FW}{Au}\ge cm^\kappa.
+\end{equation}
+Heights comparable with $s$ by prescribed constants have comparable parameters. We can make the same selections at the smaller heights. Only a bounded number of iterations is used. These properties follow from \eqref{eq:8.16}, \eqref{eq:8.17} and the comparisons at heights of bounded ratio. Here we decrease $\kappa$ to the minimum over the finitely many choices of record exponents, and decrease it once more to absorb fixed multiplicative constants.
+\item On a band of length $s$ the open optimum between fixed stations, centered by subtracting the linear terms as in $R$ and divided by $F$, is tight on bounded windows in $u$ units. For any fixed positive tolerance the probability that its oscillation exceeds this tolerance in sufficiently small windows about a prescribed pair can be made arbitrarily small, uniformly on such bounded windows. For all pairs in $|X|\le D$ in an interval of length $O(T)$ at time separation at least $T/D$, the open scores are at least $-C_DA$ with probability arbitrarily close to one by increasing $C_D$. These assertions follow from \eqref{eq:8.27}, including after a fixed change of height. For each fixed $D>0$, with probability at least $p_D>0$ all open crossings of the $s$-band from a specified window of radius $Du$ have $R\le-DF$, by \eqref{eq:8.8}. Conversely, for displacement within $c_0u$ of $vs$ there exists, with probability at least $p_0>0$, an open trial with $R\ge3F$ in a tube of lattice radius $C_0u$ about the line of velocity $v$ through its start. Indeed, up to the first exit from $s\psi_d(y/s)\le F$ the derivative in $y$ is bounded in modulus by $CF/u$ by \eqref{eq:8.9}. Integration from $vs$ gives $s\psi_d(y/s)\le F$ when $|y-vs|\le c_0u$ and $c_0$ is sufficiently small. We apply Lemma~\ref{st:8.2} with height $s$, sublevel parameter one, requested score $3F$ and $z$ the starting station.
+\item In a time interval of length $s$, with failure probability at most $Ce^{-z}$ for $z\ge1$, all finite walks there satisfy, for fixed $0<\gamma\le1$,
+\begin{align}
+e(\pi)\le{}&C\frac{F}{A}\bigl(1+z+\log(2+m)+|\log\gamma|\bigr)\notag\\
+&-c\frac{FW}{Au}\operatorname{diam}\pi+\gamma|X_{\mathrm{start}}|.\label{eq:15.2}
+\end{align}
+Either endpoint can be used in the last term. We first prove the bound for simple paths. By \eqref{eq:4.17} the correction in lattice displacement in replacing the reference velocity in \eqref{eq:4.12} by $v$ is $O(u)$. We apply \eqref{eq:4.12} at height $s$ and score scale $F$ on successive transverse bins of width $u$, using parameter $C_1(z+\log(2+|k|))$ on bin $k\in\Z$ and summing. Since $W/u\le Cm$, the additional logarithm costs at most a constant times $1+\log(2+m)+\log(2+|X_{\mathrm{start}}|)$. We absorb the last term by using
+\[
+C(F/A)\log(2+x)\le C'(F/A)(1+|\log\gamma|)+\gamma x\qquad(x\ge0).
+\]
+For a walk, we split at a transverse minimum and maximum in the order visited and erase loops separately on the resulting pieces. The middle piece retains the full diameter, the sum of scores can only increase, and each new initial position has absolute value at most $|X_{\mathrm{start}}|+\operatorname{diam}\pi$. We apply the simple path estimate with a sufficiently small fixed multiple of $\gamma$ and use \eqref{eq:15.1} to absorb the resulting diameter cost. The event that \eqref{eq:15.2} holds on the open subgraph is measurable on its open edges and has at least the same probability.
+\item Fix $r\coloneqq\lfloor T^\epsilon\rfloor$ for a sufficiently small fixed $\epsilon>0$. We take $\epsilon$ small enough relative to the exponent $\delta$ in Section~\ref{sec:13} that $r\log^2T=o(A)$, $r=o(W)$ and $r=o(T^{2\delta})$, with $T^{2\delta}=o(A)$. We say that a path satisfies the \emph{bridge condition} if every subpath with nonpositive time increment has at most $r/10$ steps, and every subpath with positive time increment has length at most $C\Delta t+r/10$. Proposition~\ref{st:11.1}, used with a smaller exponent, gives this condition simultaneously for the ordinary bounded-speed geodesics under consideration, the displaced winners and the optimizers with a first-hit cap, up to errors smaller than any fixed negative power of $T$. The corresponding edge bounds are $O(\log^2T)$. For ordinary bounded-speed pairs the open and plane optima differ simultaneously by $o(A)$ by \eqref{eq:6.5}. These conclusions allow polynomial lists and all the fixed positive fractions of the selected heights used below.
+\end{enumerate}
+
+\begin{definition}
+We call each row at which we divide an interval a \emph{cut}. We omit the horizontal edges on that row from both adjacent open graphs. Consider a portion of a walk between a vertex on a lower cut and a vertex on an upper cut more than $4r$ levels higher. We call it a \emph{padded piece} if it visits levels at or below the lower cut only in its first $r$ steps and levels at or above the upper cut only in its last $r$ steps. To \emph{trim} such a piece means to keep the segment from the last visit to the lower cut through the first visit to the upper cut.
+\end{definition}
+
+The trimmed piece is an open crossing. Both discarded portions have zero net time and at most $r$ steps each. By nonnegativity the original score $e$ exceeds the trimmed score by at most $2|d|r/A$, and the endpoint errors in $X$ are $O(r/W)$. These statements do not impose an upper cost bound on the discarded edges.
+
+For a path satisfying the bridge condition, we divide the path at the first hits of the intervening cuts in increasing order. In each piece of positive duration we apply the same trimming at its own endpoint levels, including when the first or last piece traverses part of an interval. The visit rules follow by applying the nonpositive-time condition between a visit and the corresponding end. Pieces of positive duration at most $4r$ have $O(r)$ steps and can be omitted in upper bounds at cost $O(r/A)$ and diameter error $O(r/W)$. The same holds for a piece of nonpositive net duration. This also accounts for excursions using horizontal edges on a cut, which do not occur in either open subgraph. With a fixed number of cuts these errors are $o(1)$. All equalities about a specified gap interval below use the untrimmed prices.
+
+\subsection{An interval on which a prescribed tube gives a large score}\label{sec:15.2}
+We need a positive probability of obtaining a large score in a narrow tube. It would not suffice to give a lower bound on this score. We also need an upper bound on the score in the tube and a penalty for leaving it.
+
+\begin{definition}
+Fix a small $a>0$ and either one line $X=z_1$ or two lines $X=z_-$ and $X=z_+$ in a bounded set. In the latter case suppose that $z_+-z_->6a$. We index the lines by $\sigma$. Let $\tau$ denote the duration of a time interval divided into equal subintervals, which we call slices. On each line we use the open tube of radius $a/2$ as the core in Section~\ref{sec:13.1}. We use a fixed lateral enlargement in lattice units and independent auxiliary randomness for each tube. We define the \emph{reward} $f_\sigma$ to be the maximum of $e(\pi)$ over simple open crossings of the entire interval inside the core, with both endpoints free. We require the permitted traversals and the span bounds at the ends from Section~\ref{sec:13.1}. On every internal row separating slices we require at most $r$ steps between the first and last visits. We assign the value $-\infty$ to an empty list.
+\end{definition}
+
+The enlarged tubes are disjoint for large $T$. We call the following pieces in the open graph of the entire interval \emph{exceptional}.
+\begin{enumerate}[label=(\alph*)]
+\item Full open crossings with the internal slice spans which are not contained in the radius-$a/4$ tube of any one line.
+\item Partial pieces satisfying the bridge length conditions for all subpaths, with at least one endpoint at transverse distance at least $3a/4$ from every line.
+\end{enumerate}
+
+In these two families we impose the permitted traversal rule at every internal occurrence of a retained center. If an endpoint of a partial piece is such a center, we replace its incident initial or final cost by zero whenever this cost is hidden. Write $\widetilde{e}$ for the resulting score. Recall that $U_0$ bounds an individual active cost. Then $0\le\widetilde{e}-e\le2U_0/A$. All complete internal traversals are paid. The upper inequalities on these fixed lists of pieces, at fixed types, are increasing convex conditions on the remaining sums.
+
+\subsubsection*{A simultaneous estimate in one or two environments}
+Fix $2\le H_0<H_1$, $0<w\le1$, $R'\ge2$ and $0<\gamma\le1$. We resample the costs on a deterministic set containing the enlarged tubes. We call the data outside the resampled set the \emph{exterior}. We call a draw of the data in the resampled set a \emph{filling}. We call an exterior \emph{passing} if it satisfies the tests specified in the proof below. The term \emph{fresh} means sampled from the product distribution, independently of the exterior.
+
+We claim that for any $\eta,\rho>0$ we may choose the interval, its slices and the exterior tests so that $0<c_\rho\le\tau/T\le\rho$ for a fixed $c_\rho$ and the probability of a failing exterior is at most $\eta$. The constant $c_\rho$ may depend on the other fixed parameters, including $\eta$. For a passing exterior and any prescribed values $H_0\le h_\sigma\le H_1$, the following event then has probability bounded below by a positive constant under the fresh draw.
+\begin{align}
+h_\sigma\le f_\sigma\le h_\sigma+w&\quad\text{for each }\sigma\text{, and}\label{eq:15.3}\\
+\widetilde{e}(\pi)\le\gamma(1+|X_{\mathrm{start}}|)-R'\operatorname{diam}\pi&\quad\text{for all exceptional pieces.}\label{eq:15.4}
+\end{align}
+When two passing exteriors are identified by translation on the fresh set, with the same tubes, we may require one common filling to satisfy both sets of inequalities with a uniform positive probability. We refer to this assertion as the \emph{reward estimate}.
+
+For actual optimizers the traversals hold by local replacements. On trimming a full piece, either \eqref{eq:15.4} gives its upper estimate to $o(1)$, or it stays within radius $a/3$ of one line including the trimmed ends and its score is at most $f_\sigma+o(1)$. In the latter case we say the piece uses that reward. The end spans follow from the bridge condition. A partial piece with a lateral endpoint at distance at least $a$ from every line still has an endpoint at distance $3a/4$ after trimming, unless the whole piece has $O(r)$ steps and can be discarded at the stated small error. The trial paths used for lower bounds always pay their actual costs.
+
+\begin{proof}[Proof of the reward estimate]
+We begin by proving a stronger form of \eqref{eq:15.4} to accompany the event of high scores. For this step we drop the traversal restrictions, use the actual costs, and replace $(R',\gamma)$ by $(R'+1,\gamma')$. Here we define
+\[
+L_{\mathrm{pos}}\coloneqq1+\max_\sigma|z_\sigma|\qquad\text{and}\qquad\gamma'\coloneqq\min\{\gamma/4,1/(8+8L_{\mathrm{pos}})\}.
+\]
+These stronger inequalities imply the desired ones even after dropping the two dangling costs.
+
+We use $M$ locally as a large scale ratio, independent of the cap on the costs. With $L=M$ in \eqref{eq:15.1}, we take the corresponding $s,u,F$ and define
+\[
+P\coloneqq\left\lceil(H_1+3)A/F\right\rceil\qquad\text{and}\qquad\tau\coloneqq Ps.
+\]
+Then $P\le CM^{P_0}$ and $\tau/T\le CM^{-\kappa}$, with a positive lower bound at fixed $M$. In each of the $P$ slices of length $s$ we require a simple open trial of $R\ge F$ between the nearest stations on each line, within $C_0u$ in lattice units, increasing $C_0$ for rounding. These trials use only two disjoint sets of fresh edges per slice in the two-line case, and the open slices are disjoint. By Section~\ref{sec:15.1}(ii) the total probability is at least $p_0^{2P}$, taking $p_0\le1$ also in the one-line case. The concatenations are simple and have score $e\ge H_1+3$. The tubes of twice the trial radius are contained within radius $a/16$ for large $M$.
+
+We apply \eqref{eq:15.2} on each open slice, with coefficient $M^{-K}$ for $K>10+3P_0$, and $z=C_K\log M$ large enough that the error per slice is at most $M^{-8K}$. Independently of these trial costs, we draw a second set of costs in the trial regions. With this replacement, and leaving the other costs unchanged, we require \eqref{eq:15.2} with position coefficient $\gamma'/4$ at a height selected from $T$ with parameter $M^\lambda$, where $0<\lambda P_0<\kappa$. This height exceeds $\tau$ for large $M$, and we use the test only on walks in the actual open interval. Increasing $C_K$ if necessary, we retain the same error bound. The constant in \eqref{eq:15.2} is then $o_M(1)$ and the diameter coefficient tends to infinity with $M$. Every walk avoiding the tubes of twice the trial radius therefore satisfies the stronger bound.
+
+We divide a piece meeting one of these tubes at the slice boundaries. The full crossings need only the visit spans at the cuts for this trimming. On a partial piece we also use the bridge condition at both ends. We retain the open portions, discarding any short end fragments as above. The sum of the retained diameters is at least $\operatorname{diam}\pi-O(Pr/W)$. The total position charge is at most $C(P+2)M^{-K}(1+\operatorname{diam}\pi)$ since one point of the piece has bounded transverse coordinate. On summing \eqref{eq:15.2}, using \eqref{eq:15.1} and $PF/A\le H_1+3+F/A$, we get
+\[
+e(\pi)\le C(H_1+3)(1+\log M)-cM^\kappa\operatorname{diam}\pi+o_T(1).
+\]
+Each exceptional piece meeting one of these tubes has diameter at least $a/8$. This proves the strengthened inequalities by taking $M$ large and then $T$ large.
+
+For the exterior to pass we require each of these tests to have conditional failure probability at most $M^{-3K}$ before imposing any crossing event, including the independent auxiliary replacement in the whole-interval test. By Markov's inequality the cost in product probability is at most $C(P+1)M^{-5K}$. Upon conditioning on all trial events the possible inflation of the error for one slice is at most $p_0^{-2}$, by independence of the other slices. The auxiliary test is independent of all the trial events. Both error estimates may be added for the two exteriors.
+
+On each line we also require the actual optimal open crossing on the whole interval, between the two outer stations used in the concatenation, to obey the bridge condition. At fixed $M$ the unconditional failure probability decreases faster than every power of $T^{-1}$. We may therefore require, with negligible additional loss in the exterior test, that the conditional probability of any such bridge failure in one history be at most $p_0^{2P}/10$. The score of the actual optimum exceeds $H_1+1$ on the trial event. The strengthened inequalities exclude every excursion of this optimum out of its radius-$a/4$ tube, since its starting point excludes the other tube and the exceptional upper bound at that point is less than one. The actual optimizer satisfies the collar rules and the local traversal restrictions. We use the forcing paths only to lower bound this optimum, so their traversals at the joins need no test.
+
+Let $S$ denote the event consisting only of the exceptional inequalities \eqref{eq:15.4} for the permitted pieces with the stated convention for dangling costs, in each exterior being tested. Dropping the extra events, and integrating out the auxiliary replacement gives the following uniform estimate for $p_2\coloneqq p_0^{2P}/2$ and large $M$,
+\[
+\Pb\{S,\ f_\sigma>H_1+1\text{ for every }\sigma\}\ \ge\ p_2.
+\]
+In particular we are free to vary the actual costs without imposing any of the trial or bridge tests.
+
+We next estimate the tails of each reward $f_\sigma$. Before restricting to $S$, each $f_\sigma$ uses only its fresh enlarged tube and its own auxiliary randomness. It has a uniformly vanishing upper tail by \eqref{eq:15.2} in an ordinary completion. For the lower tail we use a comparison with the full open rectangle of Section~\ref{sec:13} with the same endpoint windows and no slice conditions. The whole-interval estimate at the larger height used above, now in an ordinary independent array, bounds all these scores by $1/2$ with probability at least $1/2$ for large $M$. In fact the position term is bounded by $\gamma'L_{\mathrm{pos}}/4$, and the constant tends to zero. By \eqref{eq:13.1} and the restoration of exposed pairs there, for any fixed small tolerance the conditional probability of $f_\sigma\le1$ is bounded below by a fixed positive number except on a set of exposed data of measure below that tolerance. This uses the end collar spans to make the restoration error $o(1)$. It is uniform under exposure of the other tube.
+
+We now obtain \eqref{eq:15.3} by applying \eqref{eq:13.3} on each line in turn. We expose everything except the first enlarged tube and its randomization. In that tube we then expose the types and the data prescribed by Section~\ref{sec:13.1}. The hidden sums have their product law. In a realization by a kernel given the actual costs we integrate out the uniforms generating this kernel when conditioning on the types. The event $S$ is increasing convex in the remaining sums, as is its intersection with the event that the reward on the other line exceeds $H_1+1$, which has now been fixed. Let $\mathcal{C}$ denote this intersection, or $S$ alone when there is one line. We take $D_0$ sufficiently large that $\Pb(\mathcal{C},H_1+1<f_\sigma\le D_0)\ge p_2/2$ and require that the lower bound on the conditional probability of $f_\sigma\le1$ fail with probability at most $p_2/8$. We apply \eqref{eq:13.3} with
+\[
+(X,s,r_1,u,D)=(f_\sigma,1,H_1+1,p_2/2,[h_\sigma,h_\sigma+w]).
+\]
+Here $D$ denotes the Borel set in \eqref{eq:13.3}, and we use that $h_\sigma+w\le H_1+1$. We obtain probability at least $cw$ for \eqref{eq:15.3} on the first line jointly with $S$ and, when present, a reward exceeding $H_1+1$ on the second line. If there are two lines, we integrate again in the original joint law. This time we fix the first tube, including its interval test, and expose only the prescribed data in the second. The probability of a reward exceeding $H_1+1$ on the second line jointly with the other conditions is therefore at least $cw$. With $\mathcal{C}$ now the intersection of $S$ and the first interval constraint, we repeat this application with $u=cw/2$ for the second line. We increase the upper cutoff and take the exceptional probability in the conditional lower estimate smaller than $cw/8$. This proves the simultaneous assertion.
+\end{proof}
+
+\subsection{Connecting the rewards and varying a price}\label{sec:15.3}
+Let $s$ be given by \eqref{eq:15.1} with a large fixed selection parameter. In this section we write $N\coloneqq\lfloor T/s\rfloor$. We divide an interval of length comparable to $T$ into $2N+1$ consecutive intervals, alternating between two kinds of intervals. We call the first, third and subsequent odd intervals \emph{reward intervals}. In each such interval we use the construction of Section~\ref{sec:15.2}. We call the intervening intervals \emph{connectors}. We choose the common reward duration $\tau$ last, requiring that $(N+1)\tau$ be less than one quarter of the total duration. We divide the remaining time as equally as possible between the connectors. Then their lengths are comparable with $s$, uniformly over these choices.
+
+Fix $g>0$ and $L_0'>4g$. For $0\le j\le N$ let $-z_j$ and $z_j$ be the transverse coordinates of the two lines of reward interval $j$, counting from zero. We require
+\[
+4g<z_j\le L_0'\qquad\text{and}\qquad|z_j-z_{j-1}|\le L_0'/N
+\]
+with the second inequality imposed for $1\le j\le N$. We refer to the negative and positive lines as the left and right sides, respectively, and index them by $\sigma=-,+$. For the connector between intervals $j-1$ and $j$, we take the tubes of radius $g$ about $X=\pm z_{j-1}$. Fix bounds $B\ge10$ for prices and $D>L_0'+2$ for contact positions. We take $N$ sufficiently large depending on these constants, then the reward radius $a$ sufficiently small. Although $N$ may vary with $T$, it belongs to a bounded range once the selection parameter is fixed.
+
+\subsubsection*{The test on a connector}
+On each open connector we impose \eqref{eq:15.2} at the height of the connector, with $\gamma=N^{-4}$ and with $z$ a sufficiently large multiple of $\log N$ that the failure probability is at most $N^{-60}$. The constant in that estimate is $O(N^{-\kappa}(1+\log N))$ and the diameter coefficient is at least $cN^\kappa$. Thus for crossings between the radius-$a$ endpoint windows the score is at most $-200B$ whenever the crossing joins opposite sides or exits the tube corresponding to its starting side. We call the former event a \emph{switch}. We take $N$ large enough to allow for the $o(1)$ error in trimming. Indeed either event forces diameter at least $g/2$ for large $N$ and small $a$. We also require that for all pairs of endpoints in corresponding windows on the same side, the open optimum has $|e|\le1/N$ and equals the optimum in its tube. We prove a uniform positive probability for both requirements on one or two passing exteriors with these tubes fresh.
+
+We begin with one ordinary connector and its two central stations on a given side, one at each end. In the following calculation let $u$ and $F$ denote the width and score scale at the connector height. In units of $u$, the error in the displacement relative to the line of velocity $v$ is at most
+\[
+CL_0'W/(Nu)+O(1/u)=O(N^{-\kappa})+o_T(1)
+\]
+by \eqref{eq:15.1}. We take the tube of radius $g/2$ as the core in Section~\ref{sec:13.1}. Let $X_{\mathrm{c}}$ be the maximum of $R/F$ for the two central stations in this core with the traversal and span restrictions of that section. By Section~\ref{sec:15.1}(ii), the maximum of $R/F$ in the entire ordinary rectangle is at most $-2$ with probability bounded below. The two enlargements of the threshold in Section~\ref{sec:13.1} cost $o(1)$ in these units. By \eqref{eq:13.1} and Markov's inequality, the conditional probability of $X_{\mathrm{c}}\le-1$ has a positive lower bound outside a set of arbitrarily small fixed probability.
+
+The unrestricted open optimum has score $R/F\ge3$ with probability at least $p_0$ by the same part of Section~\ref{sec:15.1}. On \eqref{eq:15.2} and the bridge condition, such a crossing stays in the core, has the required spans at both ends and uses the permitted traversals. The probability lost is at most $N^{-60}+o_T(1)$. The upper quantile of the restricted maximum is bounded by that of the full optimum. We take $D_0$ large enough that $\Pb(1<X_{\mathrm{c}}\le D_0)\ge p_0/2$ and make the preceding exceptional probability smaller than $p_0/8$. Applying \eqref{eq:13.3} with $(X,s,r_1,u)=(X_{\mathrm{c}},-1,1,p_0/2)$ and $\mathcal{C}$ the full space, we obtain that $X_{\mathrm{c}}$ belongs to
+\[
+[-N^{-3}/3,N^{-3}/3]
+\]
+with probability at least $cN^{-3}$ for a constant independent of large $N$. Both probability bounds were uniform in $N$ since we used the two central stations throughout. The full optimum has at least the restricted value. On \eqref{eq:15.2} and the bridge condition any full optimum above the lower end of the interval must lie in the core and meet the traversal and span rules. The two values then coincide, so the same lower bound, with reduced constant, holds for the full optimum.
+
+By Section~\ref{sec:15.1}(ii) we may decrease $a$ at this fixed $N$ so that the probability of oscillation larger than $N^{-3}/3$ in connector units is below $cN^{-3}/4$. The diameter term of \eqref{eq:15.2} again confines all these optima to their tube. We conclude that the test on the tube alone, asking that all restricted open values have modulus at most $2N^{-3}/3$ in connector units, has probability at least $c'N^{-3}$. The simultaneous test in the two disjoint tubes costs at most a product loss, so has probability at least $c''N^{-6}$. For the exterior to pass we require the conditional probability that \eqref{eq:15.2} fails to be at most $N^{-24}$, costing at most $N^{-36}$ in product probability. The lower bound for the probability of simultaneous success on two such exteriors is then $c''N^{-6}-2N^{-24}$. On the intersection the full optima agree with the tube optima by the excursion bound, and the tolerances are at most $1/N$ in parent units. All these tests use just the open edges of the connector.
+
+\subsubsection*{The price on each side}
+We choose $H$ and define $H_0,H_1,w$ by imposing
+\[
+H>1000(N+1)(B+D+1),\quad H_0\coloneqq H,\quad H_1\coloneqq H+20B\quad\text{and}\quad w\coloneqq(N+1)^{-1}.
+\]
+We apply the reward estimate with $R'=2$ and $\gamma=N^{-4}$. Fix an index $k\in\{1,\dots,N-1\}$. Let $f_{j,\sigma}$ denote the reward on side $\sigma$ of interval $j$. We require $f_{j,\sigma}\in[H,H+w]$ except for $f_{k,-}$, for which the target interval is $[H+20B,H+20B+w]$. We also require \eqref{eq:15.4} on each reward interval and the tests on each connector. We call their intersection with the prescribed reward constraints the \emph{preliminary event}. Its probability is bounded below uniformly on the passing exteriors. Indeed the relevant open intervals are disjoint and the number of intervals is bounded.
+
+\begin{definition}
+For each side $\sigma$, let $p_\sigma(i)$ and $p_\sigma'(j)$ be the prescribed input and output prices at stations $i,j$ in the respective windows of radius $a$ on the initial and final cuts. We include the linear centerings in these prices. We assume that the prices are bounded by $B$ in absolute value and have oscillation $o(1)$ at lattice distances at most $2r$. We call the two strips of thickness $r$ immediately outside the interval its \emph{buffers}. We include the horizontal edges on the initial and final cuts in the buffers. We fix their costs. They may have arbitrary nonnegative costs. The first and last vertical steps inside the interval are fresh. When a horizontal cut row at the initial cap belongs to a later draw, we may condition on this row and then average the bound. No buffer or price uses the interior tube to be varied.
+
+We call a sequence of simple padded pieces $\pi_0,\dots,\pi_{2N}$ meeting at consecutive cuts a \emph{route on side $\sigma$} if it satisfies the following conditions. A reward piece stays in the radius-$a/2$ tube of its own side, including during padding. It must satisfy its internal slice and end collar spans. Each connector piece stays in its radius-$g$ tube, using the continuation of the same lines for the padding. The stations at the two outer ends lie in the corresponding reward tubes. At every visit by the \emph{whole walk} to a retained reward center we impose the traversal rule, also during padding. There is no simplicity requirement across joins. Let $\mathcal{P}_\sigma(i,j)$ denote the set of these routes with endpoints $i,j$. We define
+\[
+V_\sigma\coloneqq\max_{i,j}\ \max_{\pi\in\mathcal{P}_\sigma(i,j)}\left(p_\sigma(i)+\sum_{\ell=0}^{2N}e(\pi_\ell)+p_\sigma'(j)\right),
+\]
+using $-\infty$ for the maximum of an empty set.
+\end{definition}
+
+The list of admissible routes is finite and fixed by the type data. Every admitted route uses actual costs, and each hidden sum is paid with a nonnegative integer multiplicity. Every actual bridge optimizer with the prescribed tubes and side, split at the cuts, obeys these restrictions by its visit spans and local optimality.
+
+On the connector tests, if all $f_{j,\sigma}$ are finite, we have
+\begin{equation}\label{eq:15.5}
+\left|V_\sigma-\sum_{j=0}^Nf_{j,\sigma}\right|\le2B+2.
+\end{equation}
+Indeed trimming a reward piece leaves a simple open crossing with the span and traversal rules, since its two trimmed endpoints are on cuts and hence are not retained centers. Trimmed connector endpoints lie in the radius-$a$ windows, since the untrimmed ones are in radius $a/2$ and the moves are $O(r/W)$. Hence the trimmed connectors add at most one and the upper loss from all trims is $o(1)$. For the reverse bound we join the crossings attaining the exact open reward maxima by the corresponding open connector optima. The connectors use no retained reward center, so all rules hold. The price loss is at most $2B$ and the total connector loss at most one. If a reward list is empty, trimming shows that no route on that side exists. In that case $V_\sigma=-\infty$ by definition.
+
+\subsubsection*{A density lower bound for the difference of the prices}
+Let $S_0$ denote the event given by all the preliminary requirements except the lower bound on $f_{k,-}$. In particular we retain its upper bound and \eqref{eq:15.4} in both exteriors. For any Borel $U\subset[-4B,4B]$, writing $|U|$ for Lebesgue measure,
+\begin{equation}\label{eq:15.6}
+\Pb\{S_0,\ V_--V_+\in U\mid\text{exterior}\}\ge c_B|U|
+\end{equation}
+with $c_B>0$ uniform for the prescribed bounds and fixed parameters. The two sides may use output prices for different terminals.
+
+We now expose everything except the enlarged left tube of reward $k$ and its auxiliary randomization. Within this tube we expose the types and the data prescribed by Section~\ref{sec:13.1}. No right route, including its padding and its tests at retained centers, can use this tube, by the separation and the small displacement in one connector. The right price is fixed. On the exposed requirements the right route exists by open concatenation. On data failing those requirements we set $S_0=\varnothing$ and define the difference to be $-\infty$. On the remaining data $V_--V_+$ is convex nonincreasing in the unexposed sums. Indeed the full left list is fixed and its scores are affine with nonpositive coefficients, even if a center is visited several times. The varying constraints of $S_0$ are upper bounds on the left maximum of reward $k$ and the exceptional-piece inequalities. They give an increasing convex event.
+
+On the preliminary event the difference is at least $20B-1-4B-4>4B+1$ by \eqref{eq:15.5}. On $S_0$ it is at most $20B+1+4B+4<30B$. The conditional probability estimate of Section~\ref{sec:15.2} for $f_{k,-}$ gives a positive lower bound for $f_{k,-}\le1$ up to an arbitrarily small fixed exceptional probability. This inequality implies, without first conditioning on $S_0$,
+\[
+V_--V_+\le1-H+Nw+4B+4<-4B-1
+\]
+by the exposed bounds and \eqref{eq:15.5}. If there is no left route the same upper bound holds with value $-\infty$. Let $u_0>0$ be the uniform probability bound for the preliminary event and choose the exceptional probability in the conditional estimate to be at most $u_0/4$. We apply \eqref{eq:13.3} with
+\[
+(X,\mathcal{C},s,r_1,D_0,u,D)=(V_--V_+,S_0,-4B-1,4B+1,31B,u_0,U).
+\]
+This proves \eqref{eq:15.6}. When the difference is finite, both route lists are nonempty, independently of which of the bounded output lists is used.
+
+\subsubsection*{The maximizing path in the original problem}
+We now allow a separate output list $p_{\sigma,Y}'$ for each of two terminals $Y=F,G$. For the rest of this subsection we reserve $F$ for a terminal. Let $V_{\sigma,Y}$ denote the resulting values, and write $Q_0\coloneqq(N+1)H$. We apply \eqref{eq:15.6} to $V_{-,F}-V_{+,G}$ and work on $S_0$ with this difference of modulus at most $4B$. Let $P$ be a common offset and $m_-,m_+$ two further offsets for the two sides. We assume the following conditions on the optimization problem to each terminal.
+\begin{enumerate}[label=(\alph*)]
+\item Each complete route to $Y$ is a trial after adding $P+m_\sigma$ to its value, with $|m_\sigma|\le B$. For a winning route the prices at its first visit to the initial cut and last departure from the final cut are exact.
+\item The score of an optimizer is bounded above by $P+3B$ plus the score of a full or partial crossing of the interval, with zero for an omitted crossing. At least one endpoint of a nonempty portion has $|X|\le D+1$. Each reward truncated in its time interior has a lateral endpoint at distance at least $a$ from the lines. The winner obeys the bridge condition.
+\end{enumerate}
+The right trial has value at least $P+Q_0-3B-2$. If the optimizer misses a reward by omitting it or by crossing outside its tube, we use \eqref{eq:15.4} for every unused portion of a reward and \eqref{eq:15.2} on connectors. A cut separating the time ranges may be crossed repeatedly, but the trimming rule treats any additional traversal near the cut with total upper error $o(1)$. Let $D_\Sigma$ denote the sum of diameters of the retained pieces. Every start in the position terms has modulus at most $D+1+D_\Sigma+o(1)$. Hence the total position charge is bounded by
+\[
+(2N+1)N^{-4}(D+1+D_\Sigma)+o(1).
+\]
+The penalties on the connectors and unused rewards absorb the diameter charge on them, and the used rewards have diameter at most $a$ each, so their additional charge is at most one. Including the possible extra $20B$ once, we obtain the upper bound
+\[
+P+3B+Q_0+20B+4(N+1)+D+2-H+o(1),
+\]
+less than the right trial by the choice of $H$. Thus every reward is used. A switch or connector excursion would then cost $200B$, whereas the remaining connectors together contribute at most $1+o(1)$ and the total reward excess is at most $20B+1+o(1)$. This again contradicts the right trial. With all rewards used, the true pieces including their short end portions lie in the required tubes. For an excursion near a connector cut, we use that its station there is near a reward line, so $O(r)$ steps cannot take it outside the connector margin. As soon as the outer visits can be taken to be the global first lower and last upper visits, the actual optimizer is therefore admitted. Comparing in both directions yields the exact price
+\[
+P+\max_{\sigma=\pm}\{m_\sigma+V_{\sigma,Y}\}.
+\]
+This last comparison uses no estimates on the size of the terminal gap.
+
+\subsection{A common vertex and the location of the last common vertex}\label{sec:15.4}
+
+\begin{definition}
+Fix a bounded open rectangle and two windows of stations, one at its lower cut and one at its upper cut. We call a vertex a \emph{gate} for these windows if every open minimizing path in the rectangle between the two windows visits the vertex. When there are several such vertices we use the first in lexicographic order on the lattice.
+\end{definition}
+
+We return to the notation $u=w_s$ and $F=A_s$ at a record height $s$. We claim that for every fixed $\epsilon_0>0$ the probability that there exists a gate is at least $1-\epsilon_0$ for the following choice of windows and rectangle. We choose two central stations whose displacement is $vs$ rounded to an integer. For $0<a_0\le1$ let $m_0\coloneqq\lfloor a_0u\rfloor$ and take the two windows of radius $m_0$ about these centers. In the moving coordinates we take the open rectangle with lateral margin $D_0u$ in lattice units on either side of the characteristic through the lower central station. We fix $D_0$ sufficiently large and then $a_0$ sufficiently small.
+
+Let $L,R$ denote the two minimizing paths in this rectangle joining the two stations at offsets $-2m_0$ and the two at offsets $2m_0$, respectively. Here the path $R$ is distinguished by its argument from the score $R(\pi)$. By Section~\ref{sec:15.1}(ii) the unrestricted open values in units of $F$ are at least $-M_0$ with arbitrarily high probability, uniformly for $a_0\le1$, on choosing $M_0$ large. We take $D_0$ large enough that \eqref{eq:15.2} in these units confines both paths inside the rectangle, with room for a core and the fixed lattice margin of Section~\ref{sec:13}. Thus on this event $L,R$ are also the full open optima. By Section~\ref{sec:15.1}(iv) we may require the end spans at negligible cost.
+
+For a fixed $\delta_0>0$, on decreasing $a_0$ the absolute difference of the two scores is at most $\delta_0F$ with arbitrarily high probability by Section~\ref{sec:15.1}(ii). The probability that the paths are disjoint and all these tests hold is at most $2C\delta_0+o(1)$ by the bounded-graph version of \eqref{eq:13.5}. Indeed, we take the endpoints of $L$ as the two singleton station lists, the two endpoints of $R$ for the second optimization, and the scale $F$ and threshold $M_0$ in place of $A$ and $M$. The target for the difference of the unscaled scores is $[-\delta_0F,\delta_0F]$. The probability in \eqref{eq:13.4} has a positive lower bound independent of $a_0$ by Section~\ref{sec:15.1}(ii) with an enlarged starting window. The constant $C$ can thus be fixed before $\delta_0$ and $a_0$. Choosing the parameters in the order $M_0,D_0,\delta_0,a_0$ proves intersection with the claimed probability.
+
+Let $\Gamma$ denote any minimizing crossing in the rectangle between stations in the two windows. It separates the strip in the plane into a left and a right side. Indeed, a simple open crossing meets each boundary row only at its endpoint. We close it along the left part of the boundary of a large rectangle enclosing all paths in question and apply the Jordan curve theorem \cite[Theorem~63.4]{Mun00}. In particular contact with a lateral wall of the moving graph has no effect. The intersection of any two such optimal paths in the same graph is connected or empty, by uniqueness of all fixed-pair minimizing subpaths. As both endpoints of $L$ lie to the left of $\Gamma$, an excursion to the right would give two contacts of $L$ with $\Gamma$ separated by a subpath off $\Gamma$. It follows that $L$ is in the closed left side. The same argument places $R$ on the closed right side. The intersection of these two closed sides is $\Gamma$. In particular, every common vertex of $L$ and $R$ belongs to every such $\Gamma$. This proves the claim. See Figure~\ref{fig:7}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.0508mm,y=-0.0508mm,font=\small]
+\draw[black!50,thin] (167,110) rectangle (1683,857);
+\draw[black!45,line width=2pt] (659,110)--(1190,110);
+\draw[black!45,line width=2pt] (659,857)--(1190,857);
+\draw[color={rgb,255:red,22;green,59;blue,89},thick] (393,857)--(491,749)--(449,677)--(609,602)--(806,577)--(888,505);
+\draw[color={rgb,255:red,22;green,59;blue,89},thick] (393,110)--(552,238)--(511,321)--(663,364)--(952,425);
+\draw[color={rgb,255:red,152;green,63;blue,37},thick,dashed] (1456,857)--(1384,780)--(1240,731)--(1296,643)--(1050,518)--(888,505);
+\draw[color={rgb,255:red,152;green,63;blue,37},thick,dashed] (952,425)--(1217,376)--(1330,232)--(1456,110);
+\draw[line width=1.4pt] (838,857)--(796,749)--(943,632)--(888,505)--(952,425)--(881,366)--(1117,242)--(1064,110);
+\foreach \p in {(393,110),(1456,110),(393,857),(1456,857)} \fill \p circle[radius=1.3pt];
+\fill (952,425) circle[radius=2.2pt];
+\fill (888,505) circle[radius=2.2pt];
+\node at (1132,180) {$\Gamma$};
+\node[anchor=east] at (662,440) {gate};
+\draw[->,thin] (678,445)--(874,502);
+\node[color={rgb,255:red,22;green,59;blue,89}] at (410,692) {$L$};
+\node[color={rgb,255:red,152;green,63;blue,37}] at (1350,645) {$R$};
+\node at (393,910) {$-2m_0$};
+\node at (924,912) {$[-m_0,m_0]$};
+\node at (1456,910) {$2m_0$};
+\end{tikzpicture}
+\caption{Offsets in the moving coordinates at the lower and upper cuts. The gray intervals on the two cuts indicate the allowed endpoints of $\Gamma$. The two outer paths meet along the segment between the two dots. Each of its vertices belongs to every minimizing path $\Gamma$ between these windows.}\label{fig:7}
+\end{figure}
+
+For a connector in a longer path, we move the two cuts inwards by $3r$ levels each, rounding their centers along the same characteristic. We call the gate for the resulting rectangle the \emph{inward gate}. We use narrower windows at the original cuts, for example with half the allowed radius. A path satisfying the bridge condition and joining these windows has stations within $O(r)$ in lattice units of the moving coordinates of its endpoints on the corresponding inward rows. This follows by the length bound on the subpaths spanning $3r$ levels. Since $r=o(u)$, these stations belong to the gate windows for all sufficiently large $T$. An optimal portion is bounded below by an open trial between its original stations. Trimming it and using \eqref{eq:15.2} therefore confines it to a fixed margin enlarged if necessary, whenever the trial and upper tests hold. From its last lower inward visit to the first upper inward visit the path is an exact open optimizer by replacement. The gate on the inward graph lies on it. This vertex has distance at least $3r$ in time from both outer cuts. These tests require only data on the open connector.
+
+\subsubsection*{Location of the last common vertex}
+Fix $0<\varepsilon_x\le1/64$. We write $h\coloneqq T/8$ and $I\coloneqq[-h,h]$. To verify the lower bound in \eqref{eq:14.4}, we have to ensure that the meeting lies in a prescribed cell. For this purpose we prove the following assertion about the ordinary environment.
+
+There exist $z\in(0,1/4)$, $0<\sigma<z/8$, $D_*<\infty$ and $p_*>0$ such that an event on the open edges of $I$ of probability at least $p_*$ has the following property. Here $\sigma$ denotes a window radius. Consider any two paths with the bridge condition and unique minimizing prefixes from the same launch problem. For each path we take its portion between the last visit to $-h$ before the first hit of $h$ and that hit. We assume that the two portions start at $|X|\le\sigma$ and end within $\sigma$ of $-z,+z$, respectively. Fix $D_{\mathrm{com}}\ge D_*$ and suppose that these portions are contained in the common rectangle $|X|\le D_{\mathrm{com}}$ and are optimal against all replacements there. Then their last common vertex satisfies
+\begin{equation}\label{eq:15.7}
+|t|<h/3\quad\text{and}\quad|X|<\varepsilon_x/8.
+\end{equation}
+The event may be taken measurable with respect to the costs in the common rectangle, with the same lower bound for every $D_{\mathrm{com}}\ge D_*$.
+
+\begin{proof}
+We force the two paths through a gate shortly before time zero, and into disjoint tubes shortly after time zero. The gap between these times must be small enough that both paths remain near $X=0$ there. We choose $s$ as in \eqref{eq:15.1} with $2s<h/4$. In what follows we call a reward on one line a \emph{single reward}. We call a pair of rewards on the two lines at the same time a \emph{paired reward}. Two single rewards centered at zero occupy $[-2s-\tau,-2s]$ and $[-s,-s+\tau]$, with $\tau<s/10$ chosen last. Between them we take a connector of duration $s$ on which we require an inward gate. The interval $[-s+\tau,s]$ is a second ordinary connector. On both connectors we use the open lower bound for all pairs within $u$ of the central line and \eqref{eq:15.2} in the respective units. With suitably small fixed failure, all the trials can be taken of score $R\ge-CF$, and both the optimizing trials and any actual optimal bridge pieces between these windows stay within $C'u$ of the line. Indeed, after trimming, the lower bound from the trial still holds up to $o(1)$ and we can apply the diameter bound. Constants $C,C'$ can be chosen uniformly for the two comparable durations, before taking $s/T$ small. We allow room in $C'$ for the first connector's inward gate and the margin for its tests. We now make $s/T$ so small that $C'u/W<\varepsilon_x/32$, and choose $z$ with $0<z<u/(4W)$ uniformly using the lower bound in \eqref{eq:15.1}.
+
+On the first long interval from $-h$ to $-2s-\tau$ we impose the open lower test between stations with $|X|\le1$ in parent units. On this interval and both connectors we require upper estimates of the form
+\[
+C-\beta\operatorname{diam}\pi+\gamma|X_{\mathrm{start}}|\quad\text{with}\quad0<\beta\le1\quad\text{and}\quad0<\gamma<\beta/100.
+\]
+We increase $C$ if necessary to include the previous lower and upper bounds in parent units. By Section~\ref{sec:15.1}(ii)--(iii) and the gate construction, the combined failure of these ordinary tests can be made less than $1/2$.
+
+We use the alternating construction on $[s,h]$ with $N+1$ pairs of rewards, centers $\pm z$ fixed, but reserve a short final ordinary connector to the row $h$. We require every reward, including each of the single rewards, to lie in $[H,H+w]$. We fix $B>100(C+1)$ and $g<z/8$ and use \eqref{eq:15.1} for the final connector, taking the comparison margins in its own units first. By shortening it and then decreasing the endpoint windows we may require with arbitrarily high fixed probability same-side trials of score at least $-1$, an upper bound of the form \eqref{eq:15.2} with constant at most one and position coefficient below $\beta/100$, and a penalty of $200B$ for switches or excursions outside radius $g$. Indeed if $F_{\mathrm{short}}$ denotes the score scale at the shortened duration, the loss in units of $A$ is $O(F_{\mathrm{short}}/A)$ for fixed windows in the short connector's units, while the diameter coefficient in \eqref{eq:15.2} tends to infinity. We take $N$ large enough that $(2N+1)N^{-4}<\beta/10$, then $a$ and $\sigma$ small enough for all the prescribed windows and gate clearances, including $\sigma<z/8$. Having fixed $H>1000(N+1)(B+C+1)$, we choose the common $\tau$ sufficiently small by the reward estimate, using position coefficients below $\beta/100$ for the single rewards. All duration comparisons above are uniform in this last choice. The tests use distinct open intervals, and here a whole open interval is fresh in each case. The product probability is bounded below by a positive constant.
+
+We now show that both paths use all rewards and that their last common vertex satisfies \eqref{eq:15.7}. Each pair of prescribed endpoints now has a trial of score at least $(N+3)H-3C-4$. An upper bound on a competing path is $H$ per reward used plus $3C+10(N+5)$ in total. Indeed the sum of position coefficients can be kept below $\beta/2$, each position is bounded by one plus the sum of the successive diameters, and each piece other than a used reward has diameter penalty at least $\beta$. Each used reward has diameter less than one. The comparison forces all rewards. Now a switch or an excursion on the two-sided portion loses $200B$, whereas the other connectors add at most $3C+6+o(1)$ by the window estimates. Thus from $s$ the two paths use opposite sides. Both pass through the first inward gate, but their stations at $s$ are separated. The first visits at $s$ on the segments in question are also first visits there on the full paths, since an earlier visit followed by a return to $-h$ would violate the bridge condition. A common vertex after both these visits would force the same first station at $s$ by prefix uniqueness. Their last common vertex is consequently between the gate and those visits. During that part the two short connectors and the intervening reward give $|X|<\varepsilon_x/8$ and $|t|<h/3$, allowing the $O(r)$ end steps. This proves \eqref{eq:15.7}.
+
+It remains to make the event measurable with respect to the costs in the common rectangle. All lower trials may be taken within a fixed radius $D_*$ by the confinement estimates and the reward restrictions. We enlarge this radius to contain the gate graph and all neighborhoods for the traversal tests. For any common radius at least $D_*$, we take the event that the data there admit positive conditional probability of the preceding tests on completion. Its probability is at least that of the original event, by integration. For a successful completion the comparisons use only the given path edges and the trials and neighborhoods within the common radius. The conclusion thus holds on this projected event. The same projection eliminates the auxiliary observation variables if desired.
+\end{proof}
+
+\subsection{Comparisons that do not require the costs near the meeting}\label{sec:15.5}
+We now allow any of the graphs of Section~\ref{sec:9} in $I=[-h,h]$. In a modified graph the links at a row $|t|\le h/2$ can be displaced by one station. We require all changes of cost and deletions of links to lie at bounded lattice distance from a center with $|t|\le h/2$ and $|X|\le\varepsilon_x$. We call the row at which we displace the links the \emph{seam}, as in Section~\ref{sec:11.1}. We continue to index the displaced links by their upper endpoints. Their lower endpoints are weakly increasing in the upper endpoints. In particular straight segments for the changed links give a planar embedding.
+
+We work with two systems translated so that the region where $|t|\le2T$ and $|X|\le D$ has the same freshly sampled addresses in both systems. We allow a fixed margin in lattice units for the change in the endpoints of moved links. We take $D$ sufficiently large below.
+
+\begin{definition}
+We call the subgraph using only the shared addresses with both endpoints in $|X|\le D-1$ the \emph{common graph}. We use the time and boundary restrictions of the interval in question. For a fixed $R_0>1$ define
+\[
+H^-\coloneqq\{|t|\le3h/4,\ |X|\le1\}\qquad\text{and}\qquad H^+\coloneqq\{|t|\le7h/8,\ |X|\le R_0\}.
+\]
+We call the set of addresses hidden at a cell its \emph{mask}. We require every mask at the refinement under consideration to lie in $H^-$, allowing fixed margins in lattice units. We call a test \emph{visible} if it is measurable with respect to the data outside $H^-$.
+\end{definition}
+
+The costs in $H^-$ could make a path through $H^+$ much more favorable than a path avoiding $H^+$. We obtain upper and lower bounds that contain the \emph{same} term depending on the hidden costs. We first give the visible test under which the comparison holds.
+
+\subsubsection*{The visible test}
+We first require the open upper bounds $e\le C-\beta\operatorname{diam}\pi+\gamma|X_{\mathrm{start}}|$ on $I$ with $\beta\le1$ and $\gamma<\beta/100$, and open lower trials of score at least $-C$ at durations at least $h/32$ for all pairs within a window of radius four about any one of $\pm R_0,\pm2R_0$. We require the same upper bounds with origins translated to those lines. These estimates have arbitrarily small fixed failure with constants independent of $R_0$. In the corresponding translated coordinates the maximizing trials have bounded diameter by comparing the two tests. We choose $R_0$ much larger than these bounds and then impose lower trials on the whole window $|X|\le3R_0+5$ with a new constant. Our requirements also include the bridge condition and the edge bounds for the ordinary trials on the necessary polynomial list. All these events can be tested on the open interval.
+
+We define the visible event to be the event that the conditional probability of these requirements in an ordinary completion of $H^-$ is positive. If $\mathcal{V}$ denotes the visible data and $\mathcal{E}$ the original event, then
+\[
+\Pb\bigl(\mathcal{E}\cap\{\Pb(\mathcal{E}\mid\mathcal{V})=0\}\bigr)=0
+\]
+by the definition of conditional expectation. This also holds under the product law with the prescribed exterior fixed. The failure probability of the visible test is bounded by the original failure probability. For two exteriors we require both visible tests and use a union bound. The two successful completions can differ.
+
+\subsubsection*{Trials around the hidden rectangle}
+The ordinary trials used below stay a distance from $H^-$ tending to infinity in lattice units. Traversing the corresponding shifted link and adding a horizontal step at its lower end makes such a trial available in the actual system. The bridge condition bounds the number of visits to the two seam levels by $O(r)$. The extra cost is $o(A)$ and the coordinate change at intermediate points is $O(1/W)$. Conversely a true winning portion outside $H^+$ can be related to an ordinary completed walk with the same errors, including along the seam outside the common radius. In this direction we use the bridge and localization estimates for the actual winner. Their exceptions are charged under the full fresh law as specified below. The lattice corrections cannot reach $H^-$ from outside $H^+$.
+
+For each station with $|X|\le2$ at $-h$ and each boundary site of $H^+$ we have a trial to that site of score at least a fixed negative constant, avoiding $H^-$. Boundary sites include a fixed number of layers containing the ends of every boundary-crossing edge. A site on the lower face is reached directly. For a point on a side, we first reach the corresponding line at $-15h/16$ and then follow the trial along that line, confined to a narrow width relative to $R_0$. For the upper face we continue along the side to $13h/16$ and then connect to the specified site. The short connections across the width occur below or above $H^-$, and every duration is greater than $h/32$ with room for rounding. The reflected sequence of cuts gives trials from each boundary site to each station with $|X|\le2$ at $h$. These trials stay inside a fixed radius by the central upper tests and their lower score bounds.
+
+\subsubsection*{Confinement between successive visits to the rectangle}
+We take the two translated trials at $\pm2R_0$ from $-h$ to $h$, correct the links at the seam, and erase loops. We use these two simple paths as separating arcs. They stay on their respective sides with $3R_0/2<|X|<5R_0/2$. Each has a lower score bound and so does each subarc in the forward path order. In fact the two complementary subarcs have upper bounds from the visible tests, since correcting back to the ordinary graph uses at most $O(r)$ steps even after loop erasure. A subarc of nonpositive net time in the forward path order has only $O(r)$ steps. Its endpoints correspond to visits of the same times in the original trial in the same order, allowing a repetition of time for the horizontal correction. The claim follows from the bridge condition on that original segment.
+
+An optimal segment between contacts with $H^+$ stays strictly within $I$ by the bridge condition and the time margin $h/8$. If it reaches a sufficiently large fixed radius $D_1$, then by the same planar separation it crosses the corresponding arc on departure and return. We consider successive contacts bracketing the excursion that reaches $D_1$. The intervening path lies outside $H^+$ and has length at least $cW$, so its time increment is positive and much greater than $r$. The contacts occur in forward order on the arc, since in the other order the subarc would have nonpositive net time and $O(r)$ steps. This is impossible since the difference of the two contact times is much greater than $r$. The excursion has score at most
+\[
+C+3\gamma R_0-\beta(D_1-3R_0)+o(1).
+\]
+For $D_1$ sufficiently large the arc between the contacts improves this score, contrary to optimality. The identical argument applies to an entire crossing between central outer stations after trimming the two short ends. We choose $D$ sufficiently large to contain all these margins inside $D-1$.
+
+\subsubsection*{The common term in the two bounds}
+For each option $\star$, including the ordinary graph, let $\mathcal{P}_\star$ be the family of walks between any ordered pair of boundary sites of $H^+$ in the corresponding common graph of $I$, with the open boundary condition at $\pm h$. We define
+\[
+b_\star\coloneqq\max\Bigl\{0,\ \max_{\pi\in\mathcal{P}_\star}e(\pi)\Bigr\}.
+\]
+The maximizing value is finite and attained since loops can be erased. It may depend on the entire hidden filling. By adjoining the two boundary trials just constructed we have a trial between any two central outer stations of score at least $b_\star-C'$. This holds even if the maximizing pair has reversed time order. When the maximum is zero we may use the trivial walk at a boundary site. For an actual optimal portion $\pi$ in $I$ with both endpoints outside $H^+$ we have
+\begin{equation}\label{eq:15.8}
+e(\pi)\le b_\star+C'-\beta|X_{\mathrm{end}}-X_{\mathrm{start}}|+\gamma|X_{\mathrm{start}}|.
+\end{equation}
+Indeed, we split at its first and last contacts with $H^+$. The inner segment is confined by the separating arcs and contributes at most $b_\star$. The other two portions have visible upper bounds. Their diameters sum to at least the endpoint displacement minus $2R_0+o(1)$, and the extra starting position term on the last portion is bounded by $\gamma R_0+o(1)$. If there is no contact, the visible bound suffices. In these comparisons we trim any end visits outside the open graph as in Section~\ref{sec:15.1} and absorb the errors by increasing $C'$. The same $b_\star$ appears in both directions.
+
+\subsection{The comparison for two prescribed histories}\label{sec:15.6}
+In this subsection $F,G$ denote the left and right terminals, respectively. We first make the centering of the prices explicit. All the conventions also apply in the displaced graph, using the endpoints of the edges in that graph.
+
+\begin{definition}
+We call an additive constant used to center scores on entering the box a \emph{pin}. We denote it by $p_*$. For $Y=F,G$, let $Z_Y$ be a constant used to center scores at $Y$. Let $Z_{\mathrm{in}}$ be the negative arrival price along a path to a contact point $(i,t)$ minus $di+bt$, where we use the original absolute time for this linear term and one fixed choice of origin. We use the same choice in the constants $Z_Y$. For a continuation $\pi_{\mathrm{out}}$ from a contact point to $Y$, we define the incoming and outgoing prices, respectively, by
+\[
+\frac{Z_{\mathrm{in}}-p_*}{A}\qquad\text{and}\qquad\frac{R(\pi_{\mathrm{out}})+p_*-Z_Y}{A}.
+\]
+When optimizing over initial or final path segments, we use the same names for the respective maxima. We call the latter maximum the \emph{departure price} when the continuation is required to have no further contact with the box. At a station on the upper face we use the \emph{last-departure price}. In this maximum we require every subsequent vertex to lie strictly above the upper face.
+\end{definition}
+
+Adding these prices to $e(\pi)$ for an intervening path $\pi$ cancels $p_*$. The resulting value is the total centered score at $Y$ in units of $A$. We fix the exterior, the original configurations used to certify the report, and all the centering constants before drawing any new costs. The notation $p_*$ here for the pin is unrelated to the probability bound in \eqref{eq:15.7}. In the remainder of this section we use $p_{\mathrm{loc}}$ for that probability bound.
+
+\begin{proposition}\label{st:15.1}
+Suppose that the scales in Section~\ref{sec:15.1} are given. Fix two histories as in Section~\ref{sec:14} with the same parent cell and mask after integer translation. Suppose that their partitions into children coincide and that the child masks agree and lie in $H^-$. Assume the price and exterior hypotheses below, with constants chosen as specified there. Then \eqref{eq:14.4} and \eqref{eq:14.5} hold with fixed positive constants and error smaller than any prescribed inverse power of the outer size parameter, provided that the failure probabilities under the unrestricted filling are sufficiently small inverse powers for the polynomial lists in use. For a single history the ordinary density lower bound from \eqref{eq:14.5} holds without requiring alignment with a second history.
+\end{proposition}
+
+\subsubsection*{Price and exterior hypotheses}
+By the \emph{parent box} we mean the time interval $[-2T,2T]$ with $|X|\le D$. We use a fixed lateral enlargement in lattice units to detect contacts. Then both endpoints of each resampled edge are in the enlargement in every graph. We take first and last contacts in the order along each path. A first or last contact in the time interior must occur on a lateral boundary. We assume that the meeting cell contains all sites in \eqref{eq:15.7}, lies in the region where $|t|\le h/2$ and $|X|\le\varepsilon_x$, and is partitioned by the children. Here $h=T/8$. We assume that the parent radius exceeds the common margins above, all old arm positions to be used at the faces, and the final windows by at least four units. Here we fix $L_0>1$ as a bound on the transverse positions of the two original arms at the relevant faces. We take the final windows to have radius $a$ at $X=\pm(L_0+2)$ on the top face, with $a$ to be chosen sufficiently small below.
+
+By the \emph{terminal bin} we mean the prescribed interval for the difference of the centered scores at $F$ and $G$ in that order. We write it as $(z',z'+\delta]$, where $-\delta\le z'\le0$ and $0<\delta\le1$. Here $\delta$ denotes the normalized bin length, independently of the exponent in Section~\ref{sec:13}. For a fixed $B_0>0$ we require the following bounds in every graph under consideration.
+\begin{enumerate}[label=(\alph*)]
+\item All exterior incoming prices at first contacts are at most $B_0$. At each bottom station with $|X|\le2$ there exists an entrance trial of price at least $-B_0$ using no refilled cost before its arrival.
+\item All exterior prices after last contact are at most $B_0$. The true last-departure prices to each terminal from the two final windows have modulus at most $B_0$ and oscillation $o(1)$ at distances $2r$. On the left window the output difference for $F$ minus $G$ lies strictly above the whole centered score bin, and on the right it lies strictly below.
+\item Every path avoiding the parent box has centered score at most $B_0$ at its terminal.
+\end{enumerate}
+Entrance and departure comparisons use the prescribed exterior and the endpoints of its edges in the given graph. We further assume that under unrestricted fresh filling the conditional probability of any of the needed actual bridge, cost or localization failures is at most $n^{-M_1}$, with $M_1$ chosen as in Section~\ref{sec:14}. Here $n$ is the outer parameter and the selected heights lie between fixed positive powers of $n$. This requirement includes the capped problems specified below and the trial paths used to correct the seam. All conditional tests on particular open intervals are specified in the construction.
+
+\begin{proof}
+We first give the geometry of the construction. We then verify the conditions for the comparison in Section~\ref{sec:14.3}.
+
+\subsubsection*{The arrangement of intervals}
+We first fix the ordinary event giving \eqref{eq:15.7} on $I$. We denote the radius of the small windows in that assertion by $\sigma_{\mathrm{loc}}$. We reserve $\sigma$ for the sides $-,+$. Let $\tau$ denote the common reward duration and $s_f$ the duration of a short connector. We define $s_0\coloneqq-h-\tau$ and $s_1\coloneqq h+\tau+s_f$. We call the portion through the first hit of $s_1$ the \emph{prefix}. Its successive time intervals are as follows.
+\begin{enumerate}
+\item An ordinary connection from $-2T$ to $s_0-T/4-\tau$, a single reward centered at zero, an ordinary connector with an inward gate of duration $T/4$ ending at $s_0$, and a second single reward centered at zero ending at $-h$.
+\item The interval $I$, a paired reward with centers $\pm z$ from $h$ to $h+\tau$, and a short connector of duration $s_f$ with separate inward gates at the two lines, ending at $s_1$.
+\end{enumerate}
+On the interval $[s_1,2T]$, which we call the \emph{suffix interval}, we use the alternating construction of Section~\ref{sec:15.3}. We interpolate the positive centers linearly in the reward index from $z$ to $L_0+2$ and reflect on the negative side. The final windows have radius $a$ as in that construction. We denote the lower gate by $z_0$ and the two gates in the short connector by $z_-$ and $z_+$. Here these symbols denote vertices rather than transverse coordinates. See Figure~\ref{fig:8}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.0635mm,y=-0.0635mm,font=\small]
+\fill[black!4] (396,750) rectangle (1561,1186);
+\draw[black!55,thin] (396,135) rectangle (1561,1641);
+\foreach \y in {135,692,750,1186,1244,1449,1641} \draw[black!40,dashed] (380,\y)--(1561,\y);
+\draw[black!40] (380,512)--(396,512);
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.1pt] (396,512)--(1561,512);
+\foreach \a/\b in {494/135,1338/135,1224/296,720/454,1111/454,720/692,1111/692}
+  \draw[color={rgb,255:red,0;green,100;blue,91},fill={rgb,255:red,207;green,226;blue,224},line width=0.7pt] (\a,\b) rectangle ++(126,57);
+\foreach \b in {1186,1449}
+  \draw[color={rgb,255:red,0;green,100;blue,91},fill={rgb,255:red,207;green,226;blue,224},line width=0.7pt] (911,\b) rectangle ++(135,58);
+\draw[color={rgb,255:red,152;green,63;blue,37},fill={rgb,255:red,234;green,217;blue,211},line width=0.7pt] (607,296) rectangle ++(126,57);
+\draw[color={rgb,255:red,152;green,63;blue,37},thin] (367,324)--(607,324);
+\draw[black!55,thick,dashed] (865,860) rectangle (1091,1077);
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.1pt,line join=round]
+  (571,135)--(556,193)--(672,295)--(668,352)--(773,454)--(783,512)--(764,604)--(791,692)--(782,750)--(848,843)--(892,929)--(978,983);
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.1pt,line join=round]
+  (1410,135)--(1389,193)--(1288,295)--(1281,352)--(1172,454)--(1182,512)--(1156,604)--(1181,692)--(1171,750)--(1060,866)--(1050,943)--(978,983);
+\draw[color={rgb,255:red,22;green,59;blue,89},line width=1.1pt,line join=round]
+  (978,983)--(998,1053)--(954,1094)--(992,1186)--(966,1234)--(999,1294)--(951,1365)--(988,1449)--(972,1484)--(990,1533)--(878,1641);
+\foreach \p in {(764,604),(1156,604),(951,1365)}
+  \draw[color={rgb,255:red,22;green,59;blue,89},fill=white,line width=0.9pt] \p circle[radius=2.3pt];
+\fill[color={rgb,255:red,22;green,59;blue,89}] (978,983) circle[radius=2.4pt];
+\draw[thin] (990,983)--(1185,983);
+\draw[black!50,thin] (1091,1055)--(1185,1095);
+\node[anchor=west] at (1195,983) {meeting};
+\node[anchor=west] at (1195,1095) {meeting cell};
+\node[anchor=east] at (738,602) {$z_-$};
+\node[anchor=west] at (1178,602) {$z_+$};
+\node[anchor=west] at (972,1365) {$z_0$};
+\node[anchor=east] at (360,135) {$2T$};
+\node[anchor=east,color={rgb,255:red,152;green,63;blue,37}] at (348,324) {$f_{k,-}$};
+\node[anchor=east] at (360,512) {$s_1$};
+\node[anchor=east] at (360,692) {$h+\tau$};
+\node[anchor=east] at (360,750) {$h$};
+\node[anchor=east] at (360,1186) {$-h$};
+\node[anchor=east] at (360,1244) {$s_0$};
+\node[anchor=east] at (360,1449) {$s_0-T/4$};
+\node[anchor=east] at (360,1641) {$-2T$};
+\foreach \a/\b/\c/\t in {148/498/325/suffix,525/737/628/two upper gates,764/1172/970/middle interval $I$,1199/1628/1410/two single rewards}{
+  \draw[black!65,thin] (1579,\a)--(1602,\a)--(1602,\b)--(1579,\b);
+  \node[anchor=west] at (1622,\c) {\t};}
+\end{tikzpicture}
+\caption{The arrangement of the intervals in Proposition~\ref{st:15.1}. Time increases upwards. The short shaded rectangles indicate the tubes in the reward intervals. The circles indicate gates. Above $s_1$ only three pairs of rewards are drawn. We vary the costs in the left tube of interval $k$ to change the difference of the two prices. The conclusion about the location of the meeting uses the ordinary graph. The drawing is schematic.}\label{fig:8}
+\end{figure}
+
+\subsubsection*{Choices and local tests}
+For each exterior separately we assume failure probability at most $p_{\mathrm{loc}}/8$ in the visible tests on $I$ and at most $1/40$ for each of the first two ordinary intervals and for the lower inward gate. The ordinary intervals have lower trials for $|X|\le2$ and upper bounds of the form \eqref{eq:15.2} with a common diameter coefficient $\beta\le1$ and $\gamma<\beta/100$. We choose fixed margins containing the trials and gates, then the common radius and $D$, then $B_0$. For $C'$ large enough to cover all the fixed costs and constants so far, we take
+\[
+B\ge1000(1+B_0+D+C').
+\]
+We select $s_f$ sufficiently small by \eqref{eq:15.1} that the last connector has upper constant at most one, position coefficient below $\beta/100$, same-side trials of score at least $-1$, and opposite-side penalty $200B$. We require the upper diameter bound and these tests together with the two final inward gates with combined failure at most $1/10$ per exterior. This is possible with disjoint final gate rectangles. We fix their comparison widths in the short connector's units first, then shorten the connector so the margins fit in the two separate neighborhoods of $\pm z$. By \eqref{eq:15.1} the lower cost in parent units tends to zero and the diameter penalty grows arbitrarily large as this ratio decreases. We narrow the gate windows after this choice.
+
+After fixing $g<z/8$, we choose the selection parameter in Section~\ref{sec:15.3} large enough for the requirements on $N$ there. We then choose $a$ sufficiently small for all the windows and gates, with $a<\sigma_{\mathrm{loc}}/4$, and let $w\coloneqq(N+1)^{-1}$. We choose $H>1000(N+1)(B+D+C'+1)$ and take the common reward selection parameter last. For each prefix reward we prescribe the interval $[H,H+w]$ and require \eqref{eq:15.4} with $R'=2$ and $\gamma<\beta/100$. For the suffix we make the preliminary choices of Section~\ref{sec:15.3}, including the choice of $k$ and the larger target interval on the left in reward interval $k$. We require the exterior to satisfy the conditional error bounds of Sections~\ref{sec:15.2} and~\ref{sec:15.3} before imposing any of the path or score constraints on the resampled costs. The probability cost of these exterior requirements for the short intervals can be made arbitrarily small by increasing first the connector selection parameter, which gives a total $O(N^{-35})$ failure there, and then the reward selection parameter at the fixed range of $N$. The ordinary estimates are uniform over the small changes of comparable durations needed to fit all intervals.
+
+\subsubsection*{Common sampling}
+A type observation on an enlarged tube, including its auxiliary rectangle completion, can be sampled conditional on the actual costs there by extra independent uniforms. Here this can be seen directly. We complete the rectangle independently off the enlarged tube. We distinguish the finitely many choices of active sets and pairs. In each pattern the base costs that were retained in Section~\ref{sec:3} are the corresponding actual entries. The remaining base costs, proposal and decision uniforms, and the actual entries have a joint density on these free coordinates, obtained by multiplying the original densities by the decision indicators and the redraw densities. Integrating the unobserved coordinates gives a density of the actual entries for each pattern. We normalize these finitely many densities by their sum, which is the ordinary product density almost everywhere. After drawing the pattern, we sample the remaining coordinates by successive conditional distribution functions, with arbitrary definitions on zero denominators. These kernels are measurable by integration, and generalized inverses may be taken using rational thresholds. This realizes the joint law used in Sections~\ref{sec:13} and~\ref{sec:15.2}.
+
+We attach independent uniform sequences to ordinary addresses, hiding each sequence with its address. We use disjoint sequences for different tubes and identical sequences at matching fresh addresses of translated systems. The same parity convention applies in the translated coordinates. These extra variables have no role in the old reports or weights. Equivalently we multiply each refinement measure in Section~\ref{sec:14} by this independent probability and pull back both densities. This leaves the conditional second-moment integrals unchanged. Every randomization for a visible prefix condition occurs outside $H^-$. The middle ordinary event \eqref{eq:15.7} can be projected to the costs and is used only after recombination.
+
+We call the freshly sampled data strictly below $s_1$, together with the vertical links arriving there, the \emph{prefix data}. We sample the horizontal edges on $s_1$ in the subsequent draw. On the visible prefix we impose the two sets of projected tests on $I$, the common gate tests, and the ordinary and reward tests on the other prefix intervals. On the full ordinary prefix we also require \eqref{eq:15.7}. In $I$ this joint requirement has probability at least $p_{\mathrm{loc}}-2p_{\mathrm{loc}}/8$. On the other intervals the ordinary tests have positive joint probability by their failure bounds, and the reward tests have a uniform positive probability on the two exteriors together. Multiplying over the disjoint open intervals gives a lower bound $p_4>0$. The pieces of the ambient array on cut rows are unrestricted in this calculation.
+
+\subsubsection*{Capped prices}
+We delete the horizontal edges on $s_1$ and all data above that row. For a station $i$ in either window of radius $a$ on $s_1$, we call the best incoming price among paths first hitting $s_1$ at station $i$ the \emph{capped price at $i$}. This price includes subtraction of the pin. We assume that the visible conditions on the prefix hold, as well as the bridge, cost and localization bounds for the optimizers in the full sample. For every option $\star$ we define $P_\star\coloneqq3H+b_\star$. We claim that all these prices are in $[P_\star-B/4,P_\star+B/4]$, and that their optimal paths pass through the same lower gate $z_0$ and the corresponding last gate $z_\sigma$ on side $\sigma=-,+$.
+
+For the upper bound we start at the first contact with the enlarged parent and split at first visits to intervening cuts. A piece of nonpositive duration has $O(r)$ steps and hence score at most $o(1)$. A return to an omitted interval through a neighboring cut has $O(r)$ steps by the bridge condition. A reward truncated in its time interior has a lateral endpoint and satisfies the exceptional upper bound. The middle comparison \eqref{eq:15.8} also applies to a truncated portion since its ends are then on outer cuts or lateral, outside $H^+$. If the portion in $I$ is absent, its contribution is zero and hence at most $b_\star$. The position terms are bounded in total by $\beta/2$ times $D+2$ plus $\beta/2$ times the sum of absolute transverse endpoint displacements. Indeed each position is bounded by the initial modulus and the sum of these displacements. All charges on displacements are absorbed by the negative terms except at used rewards, where the displacements are less than one. For this argument only an endpoint displacement penalty is needed in \eqref{eq:15.8}. Writing $m$ for the number of missed prefix rewards, we have the upper bound
+\[
+\text{incoming price plus prefix contribution}\ \le\ P_\star+B/4-mH.
+\]
+The two initial ordinary intervals, the middle constant and the final connector constant cost at most $4(C'+1)$, the reward excesses at most three, and the entrance and position terms at most $B_0+D+5$ after absorption, all within the stated slack. For a switch in the last connector the upper bound decreases by $200B$. The two endpoint positions are then bounded, so we may use this penalty directly.
+
+For the lower bound we take a bottom entrance trial and connect it to the paths attaining the two single rewards by the ordinary trials. We use the trial of value at least $b_\star-C'$ in $I$, then a path attaining the paired reward on the desired side, and finally the connector on that side. The concatenation first hits $s_1$ at the desired station and has price at least $P_\star-B/4$. Therefore no reward can be missed and no switch can occur. Each of the ordinary optimal connector pieces stays in the chosen margins by the open lower trial and the diameter test after trimming. Thus the inward gates apply. Between the two gates the entire path stays in the common radius by these margins, the used reward tubes and the separating-arc argument in $I$. After its last gate it cannot return to the beginning of the last connector by the $3r$ inward clearance.
+
+We next decompose the capped prices at the gates. We fix one reference station $i_\sigma$ in each window. Let $L_\sigma(i)$ be the optimum from $z_\sigma$ to its first hit of $s_1$ at $i$ in the common final rectangle. Let $K_\sigma^\star$ denote the optimum from $z_0$ to $z_\sigma$ in the common prefix graph strictly below $s_1$, allowing the whole prefix time range there. Both quantities use $e$ without prices. Each actual segment realizes its corresponding optimum, since any better replacement would be a superior trial even after removing loops. All the prefixes to $z_0$ in a fixed option and history agree by uniqueness in the graph below the cap. We denote by $m_\sigma^\star$ the capped price at $i_\sigma$ less $P_\star$. We define
+\[
+r_\sigma(i)\coloneqq L_\sigma(i)-L_\sigma(i_\sigma)\qquad\text{and}\qquad m^\star\coloneqq m_-^\star-m_+^\star.
+\]
+Let $P_{\mathrm{in}}^\star$ denote the optimal price to $z_0$ with the pin subtracted and with the restriction to the graph below the cap. By splitting the path at the two gates we find that
+\[
+P_\star+m_\sigma^\star=P_{\mathrm{in}}^\star+K_\sigma^\star+L_\sigma(i_\sigma).
+\]
+Taking differences within one window and between the two reference stations, respectively, we obtain
+\begin{align*}
+\text{capped price at }i&=P_\star+m_\sigma^\star+r_\sigma(i)\quad\text{and}\\
+m^\star&=K_-^\star+L_-(i_-)-K_+^\star-L_+(i_+).
+\end{align*}
+Here $|m_\sigma^\star|\le B/4$ and $|r_\sigma(i)|\le B/2$. The individual $m_\sigma^\star$ can depend on the history. The last line is common to the two histories, and $r_\sigma$ is also independent of the hidden filling and of the option. On the visible prefix we explicitly require the existence and displayed bounds for both lists of $r_\sigma(i)$. They have oscillation $O(r\log^2T/A)$ on distances $2r$ by joining the predecessor stations on the row below the cap and replacing the final vertical step. This correction fits inside the comparison margin. The probability lost by imposing the list requirements is $o(1)$ under the full prefix law. Indeed, on the visible prefix conditions the requirements follow from the preceding comparison whenever the prescribed bounds hold for the capped optimizers. We use arbitrary measurable default values where these optimizations fail.
+
+\subsubsection*{Terminal prices}
+For an optimizing path to $Y$, the last contact comparison and the prefix upper estimate give $P_\star+3B$ plus the score of its suffix portion, with zero for an absent suffix. If there is no prefix, we use the incoming upper bound and $P_\star\ge0$. A complete bypass scores at most $B_0$. More explicitly, we take the first and last parent contacts in path order. A nonpositive increment between them gives only the upper bound for a piece of $O(r)$ steps. For a positive increment we split its time range at each intervening row of the construction, using first hits. The end portions of incomplete rewards have lateral endpoints, and brief returns across a cut either occur within $O(r)$ steps of a contact or are removed on trimming. In particular an arrival just above a reward cannot use that reward by a short backward visit. The last contact has $|X|\le D+1$. These are precisely the partial-piece conditions used after \eqref{eq:15.6}.
+
+We now apply Section~\ref{sec:15.3} with
+\[
+p_\sigma(i)=r_\sigma(i),\quad p_{\sigma,Y}'(j)=\text{last-departure price to }Y\text{ from }j,\quad P=P_\star\quad\text{and}\quad m_\sigma=m_\sigma^\star.
+\]
+Each resulting walk is an admissible trial after adding $P_\star+m_\sigma^\star$ to its score, even if its padding overlaps the prefix or a continuation. We work on the event $S_0\cap\{|V_{-,F}-V_{+,G}|\le4B\}$. By comparison with the trial on the right, which does not use the costs we vary, the optimizer uses each suffix reward interval and remains on one side. All visits of the entire winner to $s_1$ and $2T$ are within $O(r)$ steps of the respective central window visits, by applying the bridge condition on each of these levels. In particular none of these visits can have occurred outside the parent. We may split at the global first hit of $s_1$ and the global last visit to $2T$. The extra $O(r)$ end steps still lie within the radius-$a/2$ tubes because of the stronger radius-$a/3$ confinement of the used rewards. The prefix and final departure at the two cuts are exact optimizers by replacement. Thus the terminal prices in their respective centerings are exactly
+\[
+P_\star+\max_{\sigma=\pm}\bigl(m_\sigma^\star+V_{\sigma,Y}\bigr).
+\]
+
+For an optimizing left route to $G$, let $i$ denote the station at its last departure. Replacing the continuation after $i$ by the optimal continuation to $F$ gives
+\[
+V_{-,F}-V_{-,G}\ge p_{-,F}'(i)-p_{-,G}'(i)>z'+\delta.
+\]
+For an optimizing right route to $F$ we replace the continuation by the one to $G$. By the two strict inequalities in the hypotheses we obtain
+\[
+V_{+,F}-V_{+,G}<z'<z'+\delta<V_{-,F}-V_{-,G}.
+\]
+We define $q\coloneqq z'-V_{-,F}+V_{+,G}$. By \eqref{eq:15.6} conditionally on each visible prefix the image under $q$ of the later draw restricted to $S_0$ dominates $c_B\,dq$ on $[-B,B]$. The requirement $|V_{-,F}-V_{+,G}|\le4B$ is automatic on this interval. To see explicitly how the bin is obtained, let $D_\sigma\coloneqq V_{\sigma,F}-V_{\sigma,G}$. We apply the calculation of Section~\ref{sec:14.3} with $(m_-,m_+,z)=(m_-^\star,m_+^\star,z')$. The difference of the two centered terminal scores equals
+\[
+\max\{D_+,\min\{D_-,m^\star+z'-q\}\}.
+\]
+Since $D_+<z'<z'+\delta<D_-$, this belongs to the bin if and only if $q<m^\star\le q+\delta$. On the bin, the maximizing side for $F$ is $-$ and that for $G$ is $+$. No error from the trimming estimates enters either endpoint of this interval.
+
+We finally show that the tests at the meeting are computed from the common paths between the gates. Before reaching their upper gates the two winners have distinct first visits to the row $h+\tau$, by the paired reward and the bridge condition. If they met after those visits, uniqueness would force them to have the same prefix and thus the same first visit. No center or incident edge can be visited before the lower gate or after the upper gates by the bridge condition and the time margins. Thus the ordinary meeting test and each marked option's usage tests, signs and local weights are computed from the common paths between gates and the common local data. On the full ordinary prefix event of probability $p_4-o(1)$, the two reference capped paths satisfy the hypotheses of \eqref{eq:15.7} between their last lower visits and first upper hits in $I$, by the adjacent reward windows, $a<\sigma_{\mathrm{loc}}/4$ and the common confinement. Their meeting belongs to exactly one child. We have $|m^{\mathrm{ord}}|\le B/2$, so the entire interval $[m^{\mathrm{ord}}-\delta,m^{\mathrm{ord}})$ lies in $[-B,B]$.
+
+These are the three sufficient conditions following \eqref{eq:14.5}. On the visible restriction we use the common prefix optimizations to define the tests, with measurable defaults elsewhere. Agreement with the true tests is needed only off the full-filling errors, each of which is estimated before imposing restrictions, by the stated exterior hypotheses. The polynomial summation and clipping in Section~\ref{sec:14} give the asserted accuracy. For a single history we use that history twice, subdividing the parent meeting cell into singleton sites with a fixed neighborhood of each site for its mask. These neighborhoods fit in $H^-$ and include the incident and auxiliary data. The one-history bound then follows from \eqref{eq:14.4} and \eqref{eq:14.5}.
+\end{proof}

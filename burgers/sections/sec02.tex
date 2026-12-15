@@ -1,0 +1,570 @@
+\section{Overview of the proof}\label{sec:2}
+
+In this section we explain the proofs of Theorems~\ref{st:1.5} and~\ref{st:1.6} and Corollary~\ref{st:1.7}. Theorem~\ref{st:1.5} states that, when time is scaled by $N$, space by $N^{2/3}$ and the deviations from the first order by $N^{1/3}$, the point-to-point values of the variational problem converge in law to a rescaled directed landscape, jointly with the rescaled global solution of the Burgers equation. Theorem~\ref{st:1.6} identifies the joint limit law of the rescaled position and value of the backward semi-infinite geodesic ending at the origin. Corollary~\ref{st:1.7} states that the exponents of the model are $1/3$ for the fluctuations and $2/3$ for the transversal fluctuations, both for the point-to-point problem and for the semi-infinite geodesic, and that the variance of the increment of the stationary profile over a distance $|x|$ is asymptotic to $\sigma^2|x|$.
+
+The scaling is the KPZ $1:2:3$ scaling. On large scales the global solution evolves by the directed landscape, and its profile at every time is a two-sided Brownian motion with variance $\sigma^2$ per unit length, independent of the landscape at later times. The constant $\sigma$ is not known explicitly. We identify it as $\sigma^2 = 2c_*$, where $c_*$ is the limiting mean of a random variable attached to the last common point of two geodesics.
+
+We prove these results without exact formulas. We measure heights and lengths in units of a scale function and of the corresponding transversal scale, whose exponents are not known in advance, and we prove a priori bounds at these scales. An exact identity expresses the rate at which the second moment of the increment of the point-to-point profile over a distance $d$ grows in $d$ through the mean of a random variable attached to the last common point of two geodesics. Localizing this point gives the exponents $1/3$ and $2/3$, and an asymptotic independence at this point shows that the stationary profile has asymptotically Brownian increments with variance $2c_*$ per unit length. Brownian invariance then determines the transition probabilities of every subsequential limit, and the characterization theorem of Dauvergne and Zhang \cite{DZ24} identifies the limit as the directed landscape.
+
+The section can be read independently of the technical sections that follow it: it uses only the objects of Section~\ref{sec:1}, each of which we recall before its first use, and it defines every other object it needs. The statements below are informal versions of precise results, and we give a reference to the precise result each time. In Section~\ref{sec:2.1}, we recall the model and collect the standard tools. In Section~\ref{sec:2.2}, we explain the strategy and list the eight steps of the proof; Figure~\ref{fig:1} shows how they depend on each other. The steps are explained in Sections~\ref{sec:2.3} to~\ref{sec:2.10}, and in Section~\ref{sec:2.11} we relate the method to previous approaches.
+
+\subsection{Notation and tools}\label{sec:2.1}
+Recall from Section~\ref{sec:1} that $\Pi$ is a Poisson process on $\R^2$ with intensity Lebesgue measure. We call the first coordinate of a point of $\R^2$ time and the second space, and we write $p = (t_p, z_p)$ for a point $p\in\R^2$. We call a locally finite subset of $\R^2$ a configuration; almost surely, $\Pi$ is a configuration. Recall that a path is an absolutely continuous function $\pi\colon[s,t]\to\R$ with finite kinetic energy
+\[
+\mathcal{E}(\pi) = \frac12\int_s^t |\dot\pi(r)|^2\,\dd r,
+\]
+that $\pi$ visits a point $p\in\Pi$ if $s\le t_p<t$ and $\pi(t_p) = z_p$, that the score of $\pi$ is
+\[
+\mathcal{S}(\pi) = \#\{p\in\Pi : \pi \text{ visits } p\} - \mathcal{E}(\pi),
+\]
+and that $F_{s,t}(x,y)$ is the supremum of $\mathcal{S}(\pi)$ over all paths $\pi$ from $(s,x)$ to $(t,y)$, that is, with $\pi(s) = x$ and $\pi(t) = y$.
+
+\begin{definition}\label{st:2.1}
+Let $s<t$ and $x,y\in\R$.
+\begin{enumerate}[label=(\alph*)]
+\item We call a path $\pi$ from $(s,x)$ to $(t,y)$ with $\mathcal{S}(\pi) = F_{s,t}(x,y)$ a \emph{geodesic} from $(s,x)$ to $(t,y)$.
+\item We define the \emph{loss} of a path $\pi$ from $(s,x)$ to $(t,y)$ to be $F_{s,t}(x,y) - \mathcal{S}(\pi)$.
+\item For an interval $I\subset\R$ of times, we call $I\times\R$ the \emph{strip} over $I$, we call the length of $I$ the \emph{duration} of the strip, and we write $\Pi_I \coloneqq \Pi\cap(I\times\R)$. We use the same notation for unions of intervals. For a set $A\subset\R^2$ we write $\Pi_A \coloneqq \Pi\cap A$, and we call $\Pi_{\R^2\setminus A}$ the configuration outside $A$.
+\item For a path $\pi$ and an interval $[\alpha,\beta]$ contained in its interval of definition, we define the \emph{chord} of $\pi$ on $[\alpha,\beta]$ to be the affine function on $[\alpha,\beta]$ with the values $\pi(\alpha)$ and $\pi(\beta)$ at the two ends.
+\end{enumerate}
+\end{definition}
+
+For deterministic endpoints, almost surely there is exactly one geodesic; it visits finitely many points of $\Pi$, and it is affine between consecutive visited points and between each end and the adjacent visited point (Lemma~\ref{st:4.5}). Since the visiting convention is half-open, $F_{s,t}(x,y)$ depends only on $\Pi_{[s,t)}$; in particular, the values of $F$ on strips over disjoint time intervals are independent. By concatenation of paths, we have
+\begin{equation}\label{eq:2.1}
+F_{r,t}(x,z) \ge F_{r,s}(x,y) + F_{s,t}(y,z) \quad\text{for } r<s<t \text{ and } x,y,z\in\R.
+\end{equation}
+
+\begin{definition}\label{st:2.2}
+For $t>0$ we write $P_t \coloneqq F_{0,t}(0,0)$ and $h_t \coloneqq \sd(P_t)$, and we define
+\[
+K_t(x,y) \coloneqq F_{0,t}(x,y) - gt + \frac{(y-x)^2}{2t} \quad\text{for } x,y\in\R.
+\]
+We use the same notation $K_t$ for the analogous field on any strip of duration $t$. For $j\in\{1,2\}$ and a random variable $X$, we define the Orlicz norm $\|X\|_{\psi_j} \coloneqq \inf\{d>0 : \E\exp((|X|/d)^j)\le 2\}$.
+\end{definition}
+
+Throughout this section, $c$ and $C$ denote positive constants whose values may change from line to line. For positive functions $f_1$ and $f_2$ of a parameter such as $t$, we write $f_1\asymp f_2$ if $cf_1\le f_2\le Cf_1$.
+
+Recall that $g = \lim_{t\to\infty}\E P_t/t$. By \eqref{eq:2.1}, the function $t\mapsto\E P_t$ is superadditive, and Fekete's lemma implies that $g = \sup_{t>0}\E P_t/t\in(0,\infty)$ (Lemma~\ref{st:4.5}). In particular, we have
+\begin{equation}\label{eq:2.2}
+\E P_t \le gt \quad\text{for all } t>0.
+\end{equation}
+In the definition of $K_t$, the term $gt$ is the first order of $F_{0,t}$, and $(y-x)^2/(2t)$ is the kinetic energy of the chord from $(0,x)$ to $(t,y)$.
+
+Recall from Section~\ref{sec:1} the global solution $H(t,x) = -U(x,t)$ constructed in \cite{BCK14}. It satisfies the variational formula
+\begin{equation}\label{eq:2.3}
+H(t,y) = \max_{x\in\R}\{H(s,x) + F_{s,t}(x,y)\} \quad\text{for } s<t \text{ and } y\in\R,
+\end{equation}
+and we recall that $W(x) = H(0,x) - H(0,0)$; the process $W$ has stationary increments and is independent of $\Pi_{[0,\infty)}$. Recall also the backward semi-infinite geodesic $\gamma$ ending at $(0,0)$, along which $H(0,0) = H(-t,\gamma(-t)) + F_{-t,0}(\gamma(-t),0)$ for all $t>0$, and the random variables $Y_t = \gamma(-t)$ and $A_t = F_{-t,0}(Y_t,0)$. Finally, recall the rescaled fields, defined for $N>0$ and for $s<t$ and $x,y\in\R$ by
+\begin{align*}
+M_N(s,x;t,y) &= \frac{F_{Ns,Nt}(N^{2/3}x,N^{2/3}y) - gN(t-s)}{N^{1/3}} \quad\text{and}\\
+H_N(t,y) &= \frac{H(Nt,N^{2/3}y) - H(0,0) - gNt}{N^{1/3}}.
+\end{align*}
+
+We use four structural properties of the model and three standard tools.
+
+\emph{Shear invariance.} For $u_1, v\in\R$, the map $(r,z)\mapsto(r,z+u_1+vr)$ preserves Lebesgue measure, hence the law of $\Pi$. It maps a path $\pi$ from $(0,x)$ to $(t,y)$ to the path $r\mapsto\pi(r)+u_1+vr$, whose kinetic energy is $\mathcal{E}(\pi) + v(y-x) + v^2t/2$. Taking $v = (u_2-u_1)/t$ for a given $u_2\in\R$, we find that
+\begin{equation}\label{eq:2.4}
+\bigl(K_t(x+u_1,y+u_2)\bigr)_{x,y\in\R} \overset{d}{=} \bigl(K_t(x,y)\bigr)_{x,y\in\R} \quad\text{for all } u_1,u_2\in\R.
+\end{equation}
+This exact invariance replaces the Galilean invariance of the KPZ equation in the physics literature \cite{KPZ86}. It is the reason for the parabolic correction in $K_t$, and the reason why the curvature of the parabola in the limit of Theorem~\ref{st:1.5} is not a free parameter (Remark~\ref{st:1.8}).
+
+\emph{Supermodularity.} Let $s<t$. If $x_1\le x_2$ and $y_1\le y_2$, then
+\begin{equation}\label{eq:2.5}
+F_{s,t}(x_1,y_1) + F_{s,t}(x_2,y_2) \ge F_{s,t}(x_1,y_2) + F_{s,t}(x_2,y_1)
+\end{equation}
+(Lemma~\ref{st:4.5}). Indeed, a geodesic from $(s,x_1)$ to $(t,y_2)$ and a geodesic from $(s,x_2)$ to $(t,y_1)$ cross, and exchanging their parts after a crossing time yields two paths with the endpoints of the left side of \eqref{eq:2.5} and the same total score. Two consequences are used throughout. First, geodesics with ordered endpoints are ordered. Second, for $x_1\le x_2$ the function $y\mapsto F_{s,t}(x_2,y) - F_{s,t}(x_1,y)$ is nondecreasing; this lets us bracket an increment $F_{s,t}(x,y') - F_{s,t}(x,y)$ with a random starting point $x$ between the increments for two deterministic starting points.
+
+\emph{Time reversal and reflection.} The maps $(r,z)\mapsto(-r,z)$ and $(r,z)\mapsto(r,-z)$ preserve the law of $\Pi$; up to the visiting convention at the two ends, they map geodesics to geodesics.
+
+\emph{Independence.} The restrictions of $\Pi$ to disjoint sets are independent.
+
+The first tool is the Mecke formula \cite{Mec67} (see \cite[Theorem 4.1]{LP18}): for every measurable function $f$ of a point of $\R^2$ and a configuration, with $f\ge0$,
+\begin{equation}\label{eq:2.6}
+\E\sum_{p\in\Pi} f(p,\Pi) = \int_{\R^2}\E f\bigl(x,\Pi\cup\{x\}\bigr)\,\dd x.
+\end{equation}
+In words, a sum over the points of $\Pi$ of a functional of the whole configuration can be computed by inserting a point at a deterministic location $x$ and integrating over $x$. We also use the version for sums over $k$-tuples of distinct points \cite[Theorem 4.4]{LP18} and a version conditional on the configuration outside a set (Lemma~\ref{st:A.2}).
+
+The second tool is the Harris--FKG inequality \cite{Har60,FKG71}, in the form for Poisson processes of \cite[Theorem 20.4]{LP18}. We call a function $f$ of configurations increasing if $f(\omega\cup\{x\})\ge f(\omega)$ for every configuration $\omega$ and every $x\in\R^2$. If $f_1$ and $f_2$ are increasing and $f_1(\Pi)$ and $f_2(\Pi)$ are square integrable, then
+\begin{equation}\label{eq:2.7}
+\E[f_1(\Pi)f_2(\Pi)] \ge \E f_1(\Pi)\,\E f_2(\Pi).
+\end{equation}
+The same holds conditionally on the configuration outside a set $A$, for functions that are increasing in the points of $\Pi_A$ (Lemma~\ref{st:A.3}).
+
+The third tool is the Efron--Stein inequality \cite{ES81}. Let $X$ be a square-integrable function of the configurations $\Pi_{I_1},\dots,\Pi_{I_n}$ in strips over disjoint intervals $I_1,\dots,I_n$, and let $X^{(i)}$ be the same function evaluated after $\Pi_{I_i}$ is replaced by an independent copy. Then
+\begin{equation}\label{eq:2.8}
+\Var X \le \sum_{i=1}^n \E\bigl[(X-X^{(i)})_+^2\bigr]
+\end{equation}
+(Lemma~\ref{st:A.4}).
+
+\subsection{The strategy}\label{sec:2.2}
+The model has no known exact formulas. The points are Poisson points in continuous space, the cost is the kinetic energy, and although the global solution $H$ was constructed in \cite{BCK14}, the law of the stationary profile $W$ is not known explicitly. Methods based on exact formulas, such as determinantal formulas for last passage percolation \cite{BDJ99,Joh00a}, or on an explicit stationary measure of product form \cite{CG06,BCS06,BS10,Sep12,BKS12}, are therefore not available. Our proof uses only the existence of $H$ \cite{BCK14}, the structural properties of Section~\ref{sec:2.1}, the Mecke formula, the Harris--FKG and Efron--Stein inequalities, and, in the last two steps, known properties of the directed landscape \cite{DOV22,BSS24}, the KPZ fixed point \cite{MQR21,NQR20} and the characterization theorem of Dauvergne and Zhang \cite{DZ24}.
+
+\emph{The heuristic.} Suppose that $P_t - gt$ fluctuates on the scale $t^\chi$ and that geodesics of duration $t$ deviate from their chords on the scale $t^\xi$. A transversal displacement $t^\xi$ over time $t$ costs kinetic energy of order $t^{2\xi}/t$; balancing this cost against the fluctuations $t^\chi$, we obtain $\chi = 2\xi-1$. In the physics literature this relation follows from Galilean invariance \cite{KPZ86,HHF85}, and here it follows from shear invariance \eqref{eq:2.4}. If, in addition, the stationary profile $W$ has increments of variance of order $|x|$, then the increments of $W$ over the transversal scale are of order $t^{\xi/2}$; matching these with the fluctuations of the height, we find $\chi = \xi/2$. The two relations imply that $\chi = 1/3$ and $\xi = 2/3$, the values predicted in \cite{FNS77,HHF85,vBKS85,KPZ86}; see \cite{KMHH92,Spo14} for the scaling theory that also predicts the constants. For the present model, this heuristic is explained in \cite[Section 4]{BK18}, where the Brownian behavior of the stationary profile is formulated as a conjecture \cite[Conjecture 3]{BK18}.
+
+The proof makes both relations rigorous, but neither exponent and no property of the law of $W$ is known in advance. We call the values of $F$ and $H$ heights. We measure heights in units of a scale function $q_t$, comparable to $h_t$, and lengths in units of $B_t = \sqrt{tq_t}$, defined in Definition~\ref{st:2.3} below. Then the kinetic energy $B_t^2/(2t)$ of a displacement $B_t$ over time $t$ equals $q_t/2$, half the height scale. This builds the first relation into the units, and Step~1 below proves that $q_t$ and $B_t$ are the height and transversal scales. The second relation comes from an exact identity, Step~2. For $T>0$ and $d>0$, let
+\[
+w_T(d) \coloneqq \E\Bigl[\Bigl(F_{0,T}(0,d) + \frac{d^2}{2T} - F_{0,T}(0,0)\Bigr)^2\Bigr].
+\]
+Then
+\begin{equation}\label{eq:2.9}
+w_T'(d) = 2\,\E\mathcal{B}_{12},
+\end{equation}
+where $\mathcal{B}_{12}\ge0$ is a random variable attached to the last point of $\Pi$ visited by both geodesics from $(0,0)$ to $(T,0)$ and to $(T,d)$, defined in Definition~\ref{st:2.4}. By Step~1, $w_T(d)$ is of order $q_T^2$ for $d$ of order $B_T$, and for suitable constants $0<d_0<d_1$ the average of the left side of \eqref{eq:2.9} over $d\in[d_0B_T,d_1B_T]$ is of order $q_T^2/B_T$. If $\E\mathcal{B}_{12}$ is of order one for such $d$, then $q_T^2\asymp B_T = \sqrt{Tq_T}$, that is, $q_T\asymp T^{1/3}$ and $B_T\asymp T^{2/3}$. Equation \eqref{eq:2.9} can be read as an exact form of Brownian behavior at every finite $T$: the second moment of the increments grows in $d$ at a rate that depends on $d$ only through the mean of a quantity attached to a single point. Steps~3 to~6 show that this rate is asymptotically constant, and Step~7 shows that Brownian invariance determines the whole limit.
+
+The proof has eight steps.
+\begin{enumerate}[label=Step \arabic*.,leftmargin=*,widest=8]
+\item The scale function $q_t$ and a priori bounds at the scales $q_t$ and $B_t$, including bounds on the stationary profile $W$ (Sections~\ref{sec:4} to~\ref{sec:7}).
+\item An exact identity for derivatives of the joint law of the values $F_{0,T}(0,y_k) + y_k^2/(2T)$ at several sites $y_k$; its right side is concentrated at the last common point of two geodesics (Section~\ref{sec:9}).
+\item Localization of the last common point at the unknown scales, which gives $\E\mathcal{B}_{12}\asymp1$ and the exponents $1/3$ and $2/3$ (Sections~\ref{sec:8} and~\ref{sec:10} to~\ref{sec:12}).
+\item Tightness of $(M_N,H_N)$ and structural properties of all subsequential limits (Section~\ref{sec:13}).
+\item The variable $\mathcal{B}_{12}$, divided by the relative time of the last common point, is asymptotically independent of $\tau/T$ and of the values $T^{-1/3}(F_{0,T}(0,y_k) - gT + y_k^2/(2T))$, and has a deterministic limiting mean $c_*$ (Sections~\ref{sec:14} to~\ref{sec:16}).
+\item The increments of the stationary profile are asymptotically Brownian, with $\sigma^2 = 2c_*$ (Section~\ref{sec:17}).
+\item Brownian invariance identifies the transition probabilities over every fixed time of every limit with those of the directed landscape (Sections~\ref{sec:18} to~\ref{sec:20}).
+\item The characterization theorem of \cite{DZ24} identifies the joint limit (Section~\ref{sec:21}).
+\end{enumerate}
+Steps~1 and~4 adapt to the unknown scales the standard methods of first and last passage percolation: superadditivity, chaining, the Efron--Stein and Harris--FKG inequalities and compactness. Step~8 is an application of \cite[Theorem 1.3]{DZ24}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.01693cm,y=-0.01693cm,font=\fontsize{9.5}{11.5}\selectfont,
+  stepbox/.style={draw,rounded corners=3pt,align=center,inner sep=2pt},
+  lit/.style={draw,dashed,align=center,inner sep=2pt},
+  arr/.style={-{Stealth[length=5pt]},semithick}]
+\node[lit,minimum width=3.52cm,minimum height=0.81cm] (bck) at (181,45) {\cite{BCK14}: global\\ solution $H$};
+\node[stepbox,minimum width=5.87cm,minimum height=0.88cm] (s1) at (251,124) {Step 1: the scales $q_t$ and $B_t$\\ Sections~\ref{sec:4} to~\ref{sec:7}};
+\node[stepbox,minimum width=5.87cm,minimum height=1.25cm] (s2) at (664,124) {Step 2: identity at the\\ last common point\\ Section~\ref{sec:9}};
+\node[stepbox,minimum width=5.87cm,minimum height=1.27cm] (s3) at (458,225) {Step 3: localization,\\ exponents $1/3$ and $2/3$\\ Sections~\ref{sec:8} and~\ref{sec:10} to~\ref{sec:12}};
+\node[stepbox,minimum width=5.87cm,minimum height=0.88cm] (s4) at (251,325) {Step 4: tightness, subsequential limits\\ Section~\ref{sec:13}};
+\node[stepbox,minimum width=5.87cm,minimum height=0.88cm] (s5) at (664,325) {Step 5: the constant $c_*$\\ Sections~\ref{sec:14} to~\ref{sec:16}};
+\node[stepbox,minimum width=5.87cm,minimum height=0.93cm] (s6) at (458,425) {Step 6: Brownian increments\\ with $\sigma^2 = 2c_*$; Section~\ref{sec:17}};
+\node[stepbox,minimum width=5.87cm,minimum height=0.88cm] (s7) at (458,525) {Step 7: transition probabilities\\ Sections~\ref{sec:18} to~\ref{sec:20}};
+\node[lit,minimum width=3.5cm,minimum height=0.88cm,text width=3.2cm] (l7) at (795,526) {\cite{DOV22,BSS24,MQR21,NQR20}};
+\node[stepbox,minimum width=5.87cm,minimum height=0.88cm] (s8) at (458,626) {Step 8: identification of the limit\\ Section~\ref{sec:21}};
+\node[lit,minimum width=3.5cm,minimum height=0.51cm] (l8) at (759,626) {\cite{DZ24}};
+\draw[arr] (203,69) to (230,98);
+\draw[arr] (305,150) to (378,187);
+\draw[arr] (587,161) to (537,187);
+\draw[arr] (251,150) to (251,299);
+\draw[arr] (380,262) to (305,299);
+\draw[arr] (537,262) to (610,299);
+\draw[arr] (425,325) to (491,325);
+\draw[arr] (305,351) to (400,398);
+\draw[arr] (610,351) to (516,398);
+\draw[arr] (838,124) to (865,124) to (865,425) to (631,425);
+\draw[arr] (157,351) to (157,525) to (285,525);
+\draw[arr] (458,453) to (458,500);
+\draw[arr] (691,526) to (631,526);
+\draw[arr] (458,551) to (458,600);
+\draw[arr] (656,626) to (631,626);
+\end{tikzpicture}
+\caption{The steps of the proof and the sections where they are carried out. An arrow from one rectangle to another means that the second step uses the results of the first. Dashed rectangles show results from the literature.}
+\label{fig:1}
+\end{figure}
+
+\subsection{Step 1: the scale function and a priori bounds}\label{sec:2.3}
+Since no exponent is known in advance, we work with a function $q_t$ that dominates the standard deviation $h_t$ and whose growth is controlled between two fixed powers.
+
+\begin{definition}\label{st:2.3}
+Let $\phi(z) \coloneqq \min(z^{1/10},z^{11/20})$ for $z>0$. We define the \emph{scale function}
+\[
+q_t \coloneqq \sup_{u\ge1}(1+h_u)\,\phi(t/u) \quad\text{for } t>0,
+\]
+and we write $B_t \coloneqq \sqrt{tq_t}$. For $B_t>0$ we call the intervals $[kB_t,(k+1)B_t)$ with $k\in\Z$ the spatial cells of width $B_t$.
+\end{definition}
+
+By the Efron--Stein inequality, we have $h_u\le C\sqrt u$ for $u\ge1$ (Lemma~\ref{st:4.5}); this is the analogue of Kesten's bound for first passage percolation \cite{Kes93}. Since $11/20>1/2$, the supremum defining $q_t$ is finite. Taking $u = t$, we have $q_t\ge 1+h_t$ for $t\ge1$. The function $\phi$ satisfies $\lambda^{1/10}\phi(z)\le\phi(\lambda z)\le\lambda^{11/20}\phi(z)$ for $\lambda\ge1$, and this property passes to the supremum: $q$ is the smallest function that is at least $1+h_u$ at every $u\ge1$ and whose growth ratios $q_t/q_s$ for $t\ge s$ lie between $(t/s)^{1/10}$ and $(t/s)^{11/20}$. We use these two exponents because the argument below needs a lower exponent smaller than $1/5$ and an upper exponent larger than $1/2$.
+
+The main result of this step is Proposition~\ref{st:5.2}. Informally, it states the following, with constants that do not depend on $t$ or $s$.
+\begin{enumerate}[label=(\alph*)]
+\item There exist $c>0$ and $t_0$ such that $cq_t\le h_t\le q_t$ for $t\ge t_0$.
+\item For $t\ge s\ge1$, we have $(t/s)^{1/10}\le q_t/q_s\le(t/s)^{11/20}$. There exists $s_0$ such that for $t\ge s\ge s_0$, we have $c(t/s)^{1/5}\le q_t/q_s\le C(t/s)^{1/2}$.
+\item The random fields $(x,y)\mapsto K_t(B_tx,B_ty)/q_t$ with $t\ge1$ are tight in the space of continuous functions on $\R^2$, and the supremum of $|K_t(B_tx,B_ty)|/q_t$ over any unit square has $\psi_1$-norm bounded uniformly in $t\ge1$.
+\item The geodesic between deterministic endpoints at time distance $t\ge1$ deviates from its chord by at most $CB_t$ in $\psi_2$-norm. The backward semi-infinite geodesic ending at a deterministic point $(s,y)$ deviates from $y$ by at most $CB_t$ in $\psi_2$-norm on the time interval $[s-t,s]$.
+\item For all $A,\mathfrak{H}>0$ there exist $C_{A,\mathfrak{H}}$ and $p_{A,\mathfrak{H}}>0$ such that for all large $t$ the following \emph{crossing event} has probability at least $p_{A,\mathfrak{H}}$: for all $x,y\in[-AB_t,AB_t]$ there exists a path from $(0,x)$ to $(t,y)$ with values in $[-C_{A,\mathfrak{H}}B_t,C_{A,\mathfrak{H}}B_t]$ and score at least $gt+\mathfrak{H}q_t$. This event is increasing and depends only on $\Pi_{[0,t)\times[-C_{A,\mathfrak{H}}B_t,C_{A,\mathfrak{H}}B_t]}$.
+\end{enumerate}
+Statement (c) says that $q_t$ is the scale of the fluctuations of $F_{0,t}$ over pairs of endpoints at distance of order $B_t$, and (d) says that $B_t$ is the transversal scale. Statement (e) is a lower bound: on a rectangle of the natural size, the configuration supports, with probability bounded below, paths of score above $gt$ by an arbitrary multiple of $q_t$ between all pairs of endpoints at once.
+
+\emph{The translation estimate.} Let $\pi_0$ be the geodesic between deterministic endpoints $(s,x)$ and $(s+T,y)$. Fix times $\alpha<r_1<\beta$ in $[s,s+T]$, let $t_1\coloneqq r_1-\alpha$ and $t_2\coloneqq\beta-r_1$ and $\zeta\coloneqq 1/t_1+1/t_2$, and let
+\[
+D_\pi \coloneqq \pi(r_1) - \frac{t_2\pi(\alpha)+t_1\pi(\beta)}{t_1+t_2}
+\]
+be the displacement at time $r_1$ of a path $\pi$ from its chord on $[\alpha,\beta]$. For $d>0$, let $\psi$ be the tent function of height $d$ at $r_1$, that is, the continuous function that vanishes outside $(\alpha,\beta)$, is affine on $[\alpha,r_1]$ and on $[r_1,\beta]$, and satisfies $\psi(r_1) = d$. A direct computation gives
+\begin{equation}\label{eq:2.10}
+\mathcal{E}(\pi\pm\psi) = \mathcal{E}(\pi) \pm \zeta dD_\pi + \frac{\zeta d^2}{2}.
+\end{equation}
+The maps $(r,z)\mapsto(r,z\pm\psi(r))$ preserve the law of $\Pi$ and do not move the endpoints. Let $F_0\coloneqq F_{s,s+T}(x,y)$. If $|D_{\pi_0}|\ge d$, then by \eqref{eq:2.10} one of the two paths $\pi_0\pm\psi$, in the correspondingly translated configuration, visits the same points as $\pi_0$ and has score at least $F_0+\zeta d^2/2$. Thus one of three random variables with the law of $F_0$ exceeds another by $\zeta d^2/2$. By shear invariance, $F_0$ has the law of $P_T$ shifted by a deterministic constant, and this gives
+\begin{equation}\label{eq:2.11}
+\P(|D_{\pi_0}|\ge d) \le 3\,\P\bigl(|P_T-\mu|\ge\zeta d^2/4\bigr) \quad\text{for all } \mu\in\R
+\end{equation}
+(Lemma~\ref{st:5.5}). If $\|P_T-gT\|_{\psi_1}\le Cq_T$, then \eqref{eq:2.11} with $\alpha = s$ and $\beta = s+T$ and with $r_1 = s+T/2$, for which $\zeta = 4/T$, shows that $D_{\pi_0}$ is of order $\sqrt{Tq_T} = B_T$, and a chaining argument over dyadic times yields (d). This is the origin of the definition of $B_t$.
+
+\emph{The point bound.} The main part of the proof of (c) is the bound $\|P_t-gt\|_{\psi_1}\le L_*q_t$ for an absolute constant $L_*$, together with $0\le gt-\E P_t\le L_*q_t$ (Lemma~\ref{st:5.19}). It is proved by induction over durations. Let $L\ge1$, assume that $\|P_v-gv\|_{\psi_1}\le Lq_v$ for all $v\in[1,T/2]$, and write $E_v\coloneqq Lq_v$. Split $[0,T]$ into $m$ strips of duration $t = T/m$, where $m$ is a large absolute constant. In each strip, the translation estimate and supermodularity bracket the increments of $F$ between nearby endpoints by increments along two geodesics, and a chaining argument over dyadic scales bounds the supremum of $|K_t|$ over pairs of spatial cells of width $\sqrt L B_t$, in units of $E_t$. A path of duration $T$ passes through one such cell at each of the times $jt$ with $0<j<m$. A union bound over the sequences of cells, with the quadratic costs of the jumps between cells, gives $\P(P_T-gT>zE_t)\le e^{Cm-cz}$ for $z\ge0$, and the lower tail follows by concatenating the $m$ independent geodesics from $(jt,0)$ to $((j+1)t,0)$ for $0\le j<m$. Since $E_T/E_t = q_T/q_t\ge m^{1/10}$, the exponential moments of $|P_T-gT|/E_T$ are then bounded by a constant $C_m$ that does not depend on $L$. This is not yet the inductive bound, and the induction closes by a second argument. In units of $E_T$, the variance of $P_T$ is $h_T^2/E_T^2\le L^{-2}$, since $h_T\le q_T$, and the mean deficit $(gT-\E P_T)/E_T$ tends to $0$ as $L\to\infty$, uniformly in $T$. The latter follows from \eqref{eq:2.1} with many independent strips of duration $T$, a counting bound for chains of spatial cells (Lemma~\ref{st:5.14}) and the modulus of continuity of the rescaled fields $K_T(\sqrt LB_Tx,\sqrt LB_Ty)/E_T$. Bounded exponential moments and a small second moment give $\|P_T-gT\|_{\psi_1}\le E_T = Lq_T$ once $L$ is large.
+
+\emph{The upper variance bound.} Let $T = ns$ and split $[0,T]$ into $n$ strips of duration $s$. Replacing the configuration in one strip by an independent copy lowers $P_T$ by at most $q_s$ times the sum of the two corresponding cell suprema, since the parabolic terms cancel at the original cut positions. The geodesic jumps over $O(1)$ spatial cells per strip on average (Lemma~\ref{st:5.20}), and by the Efron--Stein inequality \eqref{eq:2.8} with $X = P_{ns}$ and the $n$ strips, we have
+\begin{equation}\label{eq:2.12}
+h_{ns}^2 \le \sum_{i=1}^n\E\bigl[(P_{ns}-P_{ns}^{(i)})_+^2\bigr] \le Cnq_s^2
+\end{equation}
+(Lemma~\ref{st:5.21}).
+
+\emph{Positive fluctuations and crossing events.} Let $\rho_0\in(0,1]$. If $u$ is large and $1+h_u\ge\rho_0q_u$, then $\P(P_u-gu\ge c_{\rho_0}q_u)\ge p_{\rho_0}$ (Lemma~\ref{st:6.1}). The proof is by contradiction and compactness: otherwise the fields $K_u(B_ux,B_uy)/q_u$ converge along a sequence to a field that is nonpositive by shear invariance and not identically zero, since its variance at the origin is at least $\rho_0^2$. Then, in each of $n$ independent strips of duration $u$, this field is below a negative multiple of $q_u$ on a square of positive size around any given point with probability bounded below, and a counting argument over the positions of a path at the $n-1$ cut times shows that every path of duration $nu$ loses order $nq_u$ with high probability. This contradicts the point bound at duration $nu$, since $q_{nu}\le n^{11/20}q_u$. Concatenating several independent strips with large values of $P_u$ and using the Harris--FKG inequality gives the crossing events (e) (Lemma~\ref{st:6.4}).
+
+\emph{The lower variance bound.} Let $T = ns$, where crossing events of duration $s$ have probability at least $\eta_0>0$. Consider rectangles of duration $s$ and width of order $B_s$ along the strips, centered on a lattice of spacing $B_s$. Fix a level $\mathfrak{H}>0$, chosen below. For such a rectangle, let $E$ be the crossing event in it at level $\mathfrak{H}+1$, and let $R$ be the value of the best path of duration $T$ that crosses the rectangle, computed with the value $gs+(\mathfrak{H}+1)q_s$ for the part inside the rectangle. The variable $R$ depends only on the configuration outside the rectangle, and $P_T\ge R$ on $E$. Conditionally on the configuration outside the rectangle, $(P_T-R)_+$ is increasing in the points inside and $(R-P_T)_+$ vanishes on $E$, so the conditional Harris--FKG inequality implies that
+\begin{equation}\label{eq:2.13}
+\Cov(P_T,\1_E) \ge \P(E)\,\E(R-P_T)_+
+\end{equation}
+(Lemma~\ref{st:A.3}). For a suitable $\mathfrak{H}$, in a positive fraction of the strips the geodesic has value at most $gs+\mathfrak{H}q_s$ in the strip and passes through a rectangle, so that $R-P_T\ge q_s$ for that rectangle. Let $S$ be the sum of the indicators of the crossing events of all rectangles. Summing \eqref{eq:2.13} over the rectangles, we find $\Cov(P_T,S)\ge cnq_s$. By \eqref{eq:2.11}, the geodesic deviates from the origin by at most order $\sqrt{Th_T}$, and it suffices to consider of order $\sqrt{Th_T}/B_s$ rectangles per strip. Crossing events of disjoint rectangles are independent, so $\Var S\le Cn(1+\sqrt{Th_T}/B_s)$. With $\varrho\coloneqq h_T/q_s$, we have $\sqrt{Th_T}/B_s = \sqrt{n\varrho}$, and by the Cauchy--Schwarz inequality $\Cov(P_T,S)\le h_T\sd(S)$ we obtain
+\begin{equation}\label{eq:2.14}
+\varrho^2\bigl(1+C\sqrt{n\varrho}\bigr)\ge cn, \qquad\text{hence}\qquad h_{ns}\ge c\,n^{1/5}q_s
+\end{equation}
+(Lemma~\ref{st:6.5}).
+
+There is an apparent circularity here, since crossing events at duration $s$ are obtained from positive fluctuations at a duration $u$ comparable to $s$, and these are known only when $1+h_u\ge\rho_0q_u$, which is part of what we want to prove. The way out is the definition of $q_t$ as a supremum. For every large $t$, there exists $u\ge1$ with $q_t\le2(1+h_u)\phi(t/u)$. The ratio bounds of (b) give $q_t\ge\phi(t/u)q_u$, hence $1+h_u\ge q_u/2$, and crossing events exist at durations $s\in[ku,2ku]$ for a constant $k$, provided $u$ is large. The number $u$ is large when $t$ is large: crossing events of duration in $[1,2]$ have positive probability, so \eqref{eq:2.14} implies that $q_t\ge h_t\ge ct^{1/5}$. On the other hand, $q_t\le2(1+h_u)\phi(t/u)\le Ct^{1/10}$ for bounded $u$. If $t\ge2ku$, then by \eqref{eq:2.14} we have $h_t\ge c(t/u)^{1/5}q_u$, while $h_t\le q_t\le2q_u(t/u)^{1/10}$; since $1/10<1/5$, this forces $t/u\le C$. If $u\ge2t$, then \eqref{eq:2.12} implies that $h_u\le C\sqrt{u/t}\,q_t$, and $q_t\le2(1+h_u)(t/u)^{11/20}$ forces $u/t\le C$, since $11/20>1/2$. Hence $u\asymp t$. Applying this selection at a small constant multiple of $t$ and then \eqref{eq:2.14}, we conclude that $h_t\ge cq_t$ (Lemma~\ref{st:6.6}). The second pair of ratio bounds in (b) then follows from \eqref{eq:2.12} and \eqref{eq:2.14}.
+
+\emph{The stationary solution at the scales $q_t$ and $B_t$.} Recall the variational formula \eqref{eq:2.3} and the stationary profile $W(x) = H(0,x)-H(0,0)$. For $t>0$ we write
+\[
+C_t(x) \coloneqq \max_y\{W(y)+F_{0,t}(y,x)\} = H(t,x)-H(0,0) \quad\text{and}\quad V_t(x)\coloneqq\sup_yF_{0,t}(y,x).
+\]
+By stationarity, $C_t(\cdot)-C_t(0)$ has the law of $W$, and $\E C_t(0) = gt$ (Lemma~\ref{st:7.3}). In Section~\ref{sec:7} we prove three bounds. For every $p\in[1,\infty)$ there exists $C_p$ such that
+\begin{equation}\label{eq:2.15}
+\Bigl\|\sup_{|x|\le zB_t}|W(x)|\Bigr\|_p \le C_pz^{22/31}q_t \quad\text{for } t\ge1 \text{ and } z\ge1
+\end{equation}
+(Lemma~\ref{st:7.2}). For every $\mathfrak{H}>0$ there exist $p_{\mathfrak{H}}>0$ and $s_{\mathfrak{H}}$ such that
+\begin{equation}\label{eq:2.16}
+\P\bigl(W(B_s)\ge\mathfrak{H}q_s\bigr)\ge p_{\mathfrak{H}} \quad\text{for } s\ge s_{\mathfrak{H}}
+\end{equation}
+(Lemma~\ref{st:7.6}). There exist $c>0$ and $t_0$ such that
+\begin{equation}\label{eq:2.17}
+gt-\E P_t\ge gt-\E V_t(0)\ge cq_t \quad\text{for } t\ge t_0
+\end{equation}
+(Lemma~\ref{st:7.7}). The bound \eqref{eq:2.15} says that $W$ varies by at most order $q_t$ over distances of order $B_t$, and \eqref{eq:2.16} says that it varies by at least order $q_t$, with probability bounded below. The bound \eqref{eq:2.17} says that a path forced to start at a deterministic point, or optimized over its starting point without the term $W(y)$ in the definition of $C_t(x)$, loses order $q_t$ in the mean relative to the stationary solution. It is the source of the separation estimates of Step~3. The proofs use the cell bounds of (c) at the time $s$ with $B_s = zB_t$, the ratio bounds of (b), and an event on which several independent strips concatenated at the origin all have large values.
+
+\subsection{Step 2: an identity at the last common point}\label{sec:2.4}
+In this step we fix $T>0$ and work in the time interval $[0,T]$. We write
+\[
+P_T(y) \coloneqq F_{0,T}(0,y)+\frac{y^2}{2T} \quad\text{for } y\in\R,
+\]
+so that $P_T(0) = P_T$. Fix deterministic sites $y_1<\dots<y_m$, and write $P_k\coloneqq P_T(y_k)$ and $P\coloneqq(P_1,\dots,P_m)$. In this step and in Steps~3, 5 and~6, the index of $P_k$ refers to the site $y_k$, not to a duration. Let $\pi_k$ be the geodesic from $(0,0)$ to $(T,y_k)$, which is almost surely unique. Each $\pi_k$ is a polygonal path: if it visits the points $p_1,\dots,p_n$ of $\Pi$, in the order of their times, it is affine between consecutive elements of the sequence $(0,0),p_1,\dots,p_n,(T,y_k)$.
+
+\begin{definition}\label{st:2.4}
+Let $1\le i,j,k\le m$ and let $p\in\Pi$ with $0<t_p<T$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\pi_k$ visits $p$, we define the \emph{outgoing velocity} $v_k^+(p)$ of $\pi_k$ at $p$ to be the right derivative of $\pi_k$ at $t_p$, that is, the slope of the segment of $\pi_k$ that starts at $p$. We define the incoming velocity $v_k^-(p)$ to be the left derivative of $\pi_k$ at $t_p$. We define the final velocity $v_k^{\mathrm{fin}}$ to be the slope of the last segment of $\pi_k$.
+\item We define the \emph{deletion loss} $\Delta^k_p\coloneqq P_k(\Pi)-P_k(\Pi\setminus\{p\})$, where $P_k(\omega)$ denotes $P_k$ computed in a configuration $\omega$. Deleting a point lowers the score of every path by at most one, so $\Delta^k_p\in[0,1]$.
+\item For $i\ne j$, we call the point of $\Pi$ with the largest time among the points visited by both $\pi_i$ and $\pi_j$, if such a point exists, the \emph{last common point} of $\pi_i$ and $\pi_j$. We denote it by $p_*$ and its time by $\tau$.
+\item For $i\ne j$, if the last common point $p_*$ exists, we define
+\[
+b_{ij}\coloneqq\min(\Delta^i_{p_*},\Delta^j_{p_*}) \quad\text{and}\quad \mathcal{B}_{ij}\coloneqq\frac{\tau}{T}\bigl(v^+_{i\vee j}(p_*)-v^+_{i\wedge j}(p_*)\bigr)\,b_{ij},
+\]
+and $P^{ij}_k(u)\coloneqq P_k-\min(\Delta^k_{p_*},u\,b_{ij})$ for $0\le u\le1$, and we write $P^{ij}(u)\coloneqq(P^{ij}_1(u),\dots,P^{ij}_m(u))$. If there is no common point, we set $\tau = 0$ and $b_{ij} = \mathcal{B}_{ij} = 0$ and $P^{ij}(u) = P$.
+\end{enumerate}
+\end{definition}
+
+The geodesics $\pi_i$ and $\pi_j$ coincide up to their last common point. Indeed, their parts before $p_*$ are geodesics from $(0,0)$ to $p_*$, and these are almost surely unique. After $p_*$ they visit no common point. By supermodularity, geodesics to ordered sites are ordered, so $v^+_{i\vee j}(p_*)\ge v^+_{i\wedge j}(p_*)$ and $\mathcal{B}_{ij}\ge0$. The definitions are symmetric in $i$ and $j$; in particular $\mathcal{B}_{ji} = \mathcal{B}_{ij}$. The vector $P^{ij}(u)$ is the vector of values obtained when the contribution of the point $p_*$ to the score of every path that visits it is lowered from $1$ to $1-ub_{ij}$. Figure~\ref{fig:2} shows the objects of Definition~\ref{st:2.4}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+\foreach \p in {(223,78),(322,121),(476,71),(186,319),(359,291),(467,340),(630,304),(775,170),(920,206),(984,141),(957,354)}
+  \fill[black!35] \p circle (1.4pt);
+\draw[dashed,black!60] (539,130) to (539,383);
+\draw[semithick] (123,234) to (259,198) to (403,220) to (539,178);
+\draw[semithick] (539,178) to (720,99) to (903,78) to (1028,43);
+\draw[semithick] (539,178) to (685,234) to (838,276) to (1028,319);
+\foreach \p in {(259,198),(403,220),(539,178),(720,99),(903,78),(685,234),(838,276)}
+  \fill \p circle (1.6pt);
+\draw[-{Stealth[length=5pt]},black!55] (558,152) to (630,121);
+\draw[-{Stealth[length=5pt]},black!55] (553,195) to (625,221);
+\draw[-{Stealth[length=6pt]}] (95,383) to (1080,383);
+\foreach \x in {123,539,1028} \draw (\x,375) to (\x,391);
+\node[left] at (123,234) {$(0,0)$};
+\node[right] at (1028,43) {$(T,y_2)$};
+\node[right] at (1028,319) {$(T,y_1)$};
+\node at (330,180) {$\pi_1 = \pi_2$};
+\node at (510,150) {$p_*$};
+\node at (630,97) {$v_2^+(p_*)$};
+\node at (625,250) {$v_1^+(p_*)$};
+\node at (810,58) {$\pi_2$};
+\node at (930,286) {$\pi_1$};
+\node[below] at (123,391) {$0$};
+\node[below] at (539,391) {$\tau$};
+\node[below] at (1028,391) {$T$};
+\node[right] at (1080,383) {time};
+\end{tikzpicture}
+\caption{The geodesics $\pi_1$ from $(0,0)$ to $(T,y_1)$ and $\pi_2$ from $(0,0)$ to $(T,y_2)$ for $y_1<y_2$. Time runs horizontally and space vertically. Points of $\Pi$ visited by $\pi_1$ or $\pi_2$ are black, and other points of $\Pi$ are gray. The two geodesics coincide up to their last common point $p_*$, whose time is $\tau$, and visit no common point afterwards. The arrows indicate the directions of the segments leaving $p_*$, whose slopes are the outgoing velocities $v_1^+(p_*)<v_2^+(p_*)$.}
+\label{fig:2}
+\end{figure}
+
+The following is Theorem~\ref{st:9.3}, stated in the time interval $[0,T]$. By time translation, this is equivalent to its statement in $[-T,0]$. The function $P_T$ is almost surely differentiable at every deterministic $y$, with $P_T'(y) = y/T-v^{\mathrm{fin}}(y)$, where $v^{\mathrm{fin}}(y)$ is the final velocity of the geodesic to $(T,y)$. For every $C^1$ function $G\colon\R^m\to\mathbb{C}$ such that $G$ and its gradient grow at most polynomially, and every $i\le m$,
+\begin{equation}\label{eq:2.18}
+\E\bigl[P_T'(y_i)\,G(P)\bigr] = \sum_{j\ne i}\operatorname{sgn}(j-i)\,\E\Bigl[\mathcal{B}_{ij}\int_0^1\partial_jG\bigl(P^{ij}(u)\bigr)\,\dd u\Bigr].
+\end{equation}
+
+Let $d>0$, let $D\coloneqq P_T(d)-P_T(0)$ and $w_T(d)\coloneqq\E D^2$, and let $\mathcal{B}_{12}$ be defined for the sites $y_1 = 0$ and $y_2 = d$. We apply \eqref{eq:2.18} with $m = 2$ and $(y_1,y_2) = (0,d)$, with $i = 2$, and with $G(P) = f'(P_2-P_1)$, where $f$ is a $C^2$ function such that $f,f',f''$ grow at most polynomially. Since $u\,b_{12}\le\min(\Delta^1_{p_*},\Delta^2_{p_*})$, both coordinates of $P^{21}(u)$ are lowered by $ub_{12}$, so $P^{21}_2(u)-P^{21}_1(u) = D$, and $\partial_1G = -f''(P_2-P_1)$. Since the derivative of $\E f(D)$ with respect to $d$ is $\E[f'(D)P_T'(d)]$ and $\mathcal{B}_{21} = \mathcal{B}_{12}$, we obtain
+\begin{equation}\label{eq:2.19}
+\frac{\dd}{\dd d}\E f(D) = \E\bigl[\mathcal{B}_{12}f''(D)\bigr] \quad\text{and}\quad w_T'(d) = 2\,\E\mathcal{B}_{12},
+\end{equation}
+where the second identity is the case $f(x) = x^2$. The function $w_T$ is the second moment of the increment over distance $d$ of the profile $P_T$, and \eqref{eq:2.19} says that it grows at the rate $2\E\mathcal{B}_{12}$, a quantity attached to a single point of $\Pi$.
+
+We now explain the proof of \eqref{eq:2.18}. Write $\partial_{z_p}$ for the derivative with respect to the spatial coordinate of a point $p\in\Pi$, all other points being fixed. If $\pi_i$ visits $p$, moving $p$ changes the kinetic energy of the two segments of $\pi_i$ adjacent to $p$, and the geodesic stays optimal to first order; if $\pi_i$ does not visit $p$, a small move does not change $P_i$. We obtain $\partial_{z_p}P_i = v_i^+(p)-v_i^-(p)$ if $\pi_i$ visits $p$ and $\partial_{z_p}P_i = 0$ otherwise. Further, the derivative of $F_{0,T}(0,y)$ with respect to the terminal position is $-v^{\mathrm{fin}}(y)$. Summing by parts over the segments of $\pi_i$, whose displacements add up to $y_i$, we find
+\begin{equation}\label{eq:2.20}
+P_T'(y_i) = \frac{y_i}{T}-v_i^{\mathrm{fin}} = -\sum_{p\in\Pi}\frac{t_p}{T}\,\partial_{z_p}P_i.
+\end{equation}
+We insert \eqref{eq:2.20} into the left side of \eqref{eq:2.18} and apply the Mecke formula \eqref{eq:2.6} to the function $(p,\Pi)\mapsto(t_p/T)\,\partial_{z_p}P_i\,G(P)$. The integrability that justifies its use for this signed function is proved in Section~\ref{sec:9}. For $t\in(0,T)$ and a point $x = (t,z)$ inserted at time $t$, we write
+\[
+a_k(z)\coloneqq1+F_{0,t}(0,z)+F_{t,T}(z,y_k)-F_{0,T}(0,y_k) \quad\text{and}\quad A_k(z)\coloneqq a_k(z)_+,
+\]
+so that $P_k(\Pi\cup\{x\}) = P_k+A_k(z)$: the inserted point raises the $k$-th value by the gain $A_k(z)$ of the best path through it. The functions $a_k$ and $A_k$ also depend on $t$; we suppress this dependence from the notation. Since $\partial_zP_i(\Pi\cup\{(t,z)\}) = \partial_zA_i(z)$, we obtain
+\begin{equation}\label{eq:2.21}
+\E\bigl[P_T'(y_i)G(P)\bigr] = -\int_0^T\frac{t}{T}\int_\R\E\Bigl[\partial_zA_i(z)\,G\bigl(P+A(z)\bigr)\Bigr]\,\dd z\,\dd t,
+\end{equation}
+where $A(z)\coloneqq(A_1(z),\dots,A_m(z))$. The inner integral is an integral over the position of a single point, and we integrate by parts in $z$. Let $\delta_k(z)\coloneqq a_k(z)-a_i(z)$. On the set where $A_i(z)>0$, we have $A_k = (A_i+\delta_k)_+$ for every $k$. The function
+\[
+\Gamma(z)\coloneqq\int_0^{A_i(z)}G\Bigl(P+\bigl((v+\delta_k(z))_+\bigr)_{k=1}^m\Bigr)\,\dd v
+\]
+is locally Lipschitz with compact support. In particular, $\int_\R\Gamma'(z)\,\dd z = 0$. Computing $\Gamma'$ and substituting $r = A_i-v$, we find
+\begin{equation}\label{eq:2.22}
+\begin{split}
+&-\int_\R\partial_zA_i(z)\,G\bigl(P+A(z)\bigr)\,\dd z\\
+&\qquad= \sum_{j\ne i}\int_\R\partial_z\delta_j(z)\int_0^{\min(A_i(z),A_j(z))}\partial_jG\Bigl(P+\bigl((A_k(z)-r)_+\bigr)_{k=1}^m\Bigr)\,\dd r\,\dd z.
+\end{split}
+\end{equation}
+No differentiability of the geodesics with respect to $z$ is needed: switches between maximizing paths are contained in the continuous gains $A_k$. On the set where $A_i(z)>0$ and $A_j(z)>0$, the inserted point is visited by the geodesics to $(T,y_i)$ and to $(T,y_j)$ in $\Pi\cup\{x\}$; their incoming velocities at $x$ coincide, and $\partial_z\delta_j(z)$ is the difference of their outgoing velocities at $x$, which has the sign of $j-i$ by supermodularity. We now apply the Mecke formula in the reverse direction. For the inserted point, $\min(A_i,A_j)$ is the quantity $\min(\Delta^i_x,\Delta^j_x)$ computed in $\Pi\cup\{x\}$, and $P+((A_k-r)_+)_k$ is the vector $(P_k-\min(\Delta^k_x,r))_k$ computed in $\Pi\cup\{x\}$. Combining \eqref{eq:2.21} and \eqref{eq:2.22}, we obtain
+\begin{equation}\label{eq:2.23}
+\E\bigl[P_T'(y_i)G(P)\bigr] = \sum_{j\ne i}\E\sum_p\frac{t_p}{T}\bigl(v_j^+(p)-v_i^+(p)\bigr)\int_0^{\min(\Delta^i_p,\Delta^j_p)}\partial_jG\Bigl(\bigl(P_k-\min(\Delta^k_p,r)\bigr)_{k=1}^m\Bigr)\,\dd r,
+\end{equation}
+where the inner sum is over the points $p\in\Pi$ visited by both $\pi_i$ and $\pi_j$. Since $\pi_i$ and $\pi_j$ coincide up to their last common point, we have $v_j^+(p) = v_i^+(p)$ at every common point $p\ne p_*$, and only $p_*$ contributes. The substitution $r = ub_{ij}$ in the remaining term gives \eqref{eq:2.18}.
+
+The identity has three features that the rest of the proof uses. First, it is exact at every $T$ and requires no information on the scales. Second, its right side is concentrated at a single random point, and its size can be estimated by local arguments near that point; this is the content of Step~3. Third, with $G = \exp(\mathrm{i}\lambda\cdot P)$ it gives a first order equation for the characteristic functions of the increments of $P_T$, whose coefficients would be constant if $\mathcal{B}_{ij}$ could be replaced by a constant. Steps~5 and~6 show that this is asymptotically the case for sites at distance much smaller than $T^{2/3}$, where $\tau/T$ is close to $1$. The identity is reminiscent of the variance identities for stationary models in \cite{CG06,BCS06}, which relate the variance of the stationary height to the location of a second class particle. Those identities rely on the explicit product form of the stationary measure. The identity \eqref{eq:2.18} concerns the point-to-point problem, and it holds without any knowledge of the stationary measure.
+
+\subsection{Step 3: localization of the last common point and the exponents}\label{sec:2.5}
+In this step and in Step~5 we consider, for $T>0$ and deterministic sites $y_1<y_2$, the geodesics $\pi_1$ and $\pi_2$ from $(0,0)$ to $(T,y_1)$ and to $(T,y_2)$, their last common point $p_*$ with time $\tau$, and the objects of Definition~\ref{st:2.4}. We write
+\[
+J\coloneqq v_2^+(p_*)-v_1^+(p_*)\ge0 \quad\text{and}\quad \mathcal{C}_\kappa\coloneqq\{\kappa T\le\tau\le(1-\kappa)T\} \quad\text{for } 0<\kappa<1/2,
+\]
+with $J = 0$ if there is no common point. Since $\tau/T\le1$ and $b_{12}\le1$, we have $0\le\mathcal{B}_{12}\le J$.
+
+By \eqref{eq:2.19}, the exponents are determined once we know that $\E\mathcal{B}_{12}$ is of order one when $y_2-y_1$ is of order $B_T$. The main result of this step in that direction is Lemma~\ref{st:12.2}: fix $C_*\ge1$ and $\kappa\in(0,1/2)$, and assume $|y_1|,|y_2|\le C_*B_T$. Then, for $T$ large and $R\ge1$,
+\begin{equation}\label{eq:2.24}
+\P\bigl(\{J>R\}\cap\mathcal{C}_\kappa\bigr)\le CR^{-13/8} \quad\text{and}\quad \E\bigl[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}\bigr]\ge c \ \text{ if } y_2-y_1\ge d_0B_T \text{ and } \kappa\le\kappa_0(d_0),
+\end{equation}
+where $d_0>0$ is arbitrary, $\kappa_0(d_0)>0$ depends on $d_0$ and $C_*$, the constant $C$ depends on $C_*$ and $\kappa$, and $c$ depends on $C_*$, on $\kappa$ and on $d_0$. In particular, $\E[J^{3/2}\1_{\mathcal{C}_\kappa}]$ is bounded uniformly in $T$.
+
+Both bounds in \eqref{eq:2.24} concern the configuration near the last common point. However, this point is selected by the two geodesics, which depend on the whole configuration, and conditioning on its position destroys the independence properties of the Poisson process. Moreover, the scales $q_t$ and $B_t$ are known at this stage only up to the power bounds of Step~1. To overcome these obstacles we localize the last common point by a multiscale argument whose error terms are polynomial in logarithms of the scale, so that the power bounds of Step~1 suffice. There are three main ingredients: estimates for common points of nearby paths, a conditional volume bound, and a counting argument over dyadic time intervals.
+
+\emph{Common points of nearby paths} (Section~\ref{sec:8}). Let $I$ be a deterministic time interval of length $w$, divided into $n$ parts of length $r = w/n\ge r_0$, where $r_0$ is a fixed constant, and let $\delta>0$ be a fixed small constant. A path that is forced to pass within distance $\delta B_r$ of $n+1$ prescribed positions at the division times loses order $nq_r$ relative to $gw$, after the kinetic energy of its chord on $I$ is added back, except with probability $e^{-cn}$ (Lemma~\ref{st:8.6}). This follows from \eqref{eq:2.17} and independence of the $n$ parts. Using this bound, the Mecke formula applied to the finite set of points visited by a geodesic in the strip over $I$, and the Harris--FKG inequality, we show that two geodesics, or a geodesic and a path of small loss, that stay within distance $\delta B_r$ of each other at all division times visit a common point in the strip over $I$, except with probability $Ce^{-c\sqrt n}$, conditionally on the configuration outside the strip (Proposition~\ref{st:8.8}). By shear invariance and reflection, $\E[\pi_2(s)-\pi_1(s)] = s(y_2-y_1)/T$, and supermodularity implies that $\pi_1\le\pi_2$. If $I = [s_-,s_+)$, then by Markov's inequality at the division times we obtain
+\begin{equation}\label{eq:2.25}
+\P\bigl(\text{no point of } \Pi_I \text{ is visited by both } \pi_1 \text{ and } \pi_2\bigr)\le Ce^{-c\sqrt n}+\frac{(n+1)(y_2-y_1)s_+}{\delta TB_r}
+\end{equation}
+(Proposition~\ref{st:8.9}). Together with the deviation bounds of Step~1 near the endpoints (Lemma~\ref{st:8.4}), this shows that for all $0<d_0<\bar d$ and $d_0B_T\le y_2-y_1\le\bar dB_T$ the probability of $\mathcal{C}_\kappa$ tends to one as $\kappa\downarrow0$, uniformly in large $T$ (Corollary~\ref{st:8.11}).
+
+\emph{A conditional volume bound} (Section~\ref{sec:10}). Fix two pairs of deterministic endpoints, which may be equal, and condition on the configuration outside the strip over a deterministic interval $I = [\alpha,\beta]$ contained in both time intervals. Let $\psi_1,\dots,\psi_k$ be continuous piecewise linear functions that vanish outside $(\alpha,\beta)$. For a path $\pi$ we write
+\[
+\Psi_j(\pi)\coloneqq\int_\alpha^\beta\dot\psi_j(r)\dot\pi(r)\,\dd r \quad\text{and}\quad \Psi\coloneqq(\Psi_1,\dots,\Psi_k), \quad\text{and we let}\quad G_{jl}\coloneqq\int_\alpha^\beta\dot\psi_j(r)\dot\psi_l(r)\,\dd r.
+\]
+Let $m,V>0$, and let $E_{m,V}$ be the event that there exist paths $\pi_0',\dots,\pi_k'$ with the first pair of endpoints and $\pi_0'',\dots,\pi_k''$ with the second pair, all with loss at most $m$, such that, with $g_j\coloneqq\pi_j'-\pi_j''$ on $I$, the $k\times k$ matrix with columns $\Psi(g_j)-\Psi(g_0)$ for $1\le j\le k$ has determinant of absolute value at least $V$. Then
+\begin{equation}\label{eq:2.26}
+\P\bigl(E_{m,V}\bigm|\Pi_{\R\setminus I}\bigr)\le C_k\,\frac{m^k\det G}{V^2}
+\end{equation}
+(Proposition~\ref{st:10.4}). The proof is by convex duality. For $\lambda\in\R^k$, let $\psi_\lambda\coloneqq\sum_j\lambda_j\psi_j$ and $T_\lambda(r,z)\coloneqq(r,z-\psi_\lambda(r))$. This map preserves Lebesgue measure and is the identity outside the strip over $I$, so the conditional law of $\Pi$ given $\Pi_{\R\setminus I}$ is invariant under $T_\lambda$. A computation as in \eqref{eq:2.10} gives, for every path $\pi$,
+\begin{equation}\label{eq:2.27}
+\mathcal{S}_{T_\lambda\Pi}(\pi-\psi_\lambda) = \mathcal{S}_\Pi(\pi)+\lambda\cdot\Psi(\pi)-\tfrac12\lambda^\top G\lambda \quad\text{and}\quad \Psi(\pi-\psi_\lambda) = \Psi(\pi)-G\lambda,
+\end{equation}
+where $\mathcal{S}_\omega$ is the score computed in the configuration $\omega$. For $l\in\{1,2\}$, let $\Phi_l(\lambda)$ be the supremum of $\mathcal{S}_\Pi(\pi)+\lambda\cdot\Psi(\pi)$ over the paths $\pi$ with the $l$-th pair of endpoints, and let $\Phi\coloneqq\Phi_1+\Phi_2$. We define the tilted loss at $\lambda$ of a path $\pi$ with the $l$-th pair of endpoints to be $\Phi_l(\lambda)-\mathcal{S}_\Pi(\pi)-\lambda\cdot\Psi(\pi)$. For $\lambda\in\R^k$, let $E_{m,V}(\lambda)$ be the event defined as $E_{m,V}$, with the loss of each path replaced by its tilted loss at $\lambda$. By \eqref{eq:2.27}, the event $E_{m,V}(\lambda)$ is the event $E_{m,V}$ evaluated in the configuration $T_\lambda\Pi$, so the invariance of the conditional law implies that $\P(E_{m,V}(\lambda)\mid\Pi_{\R\setminus I}) = \P(E_{m,V}\mid\Pi_{\R\setminus I})$ for every $\lambda$.
+
+The function $\Phi$ is convex. Recall that, for $\epsilon\ge0$, a vector $z\in\R^k$ is called an $\epsilon$-subgradient of $\Phi$ at $\lambda$ if $\Phi(\lambda+h)\ge\Phi(\lambda)+z\cdot h-\epsilon$ for all $h\in\R^k$. If $\pi'$ and $\pi''$ have the first and the second pair of endpoints and tilted losses at most $m$ at $\lambda$, then $\Psi(\pi')+\Psi(\pi'')$ is a $2m$-subgradient of $\Phi$ at $\lambda$. Since a path of the first pair may be combined with any path of the second pair, on $E_{m,V}(\lambda)$ we obtain $k+1$ such $2m$-subgradients that are the vertices of a simplex of volume at least $c_kV$. A convex function cannot have such large families of $2m$-subgradients at many points. To see this, fix $z\in\R^k$, and let $D_z$ be the set of $\lambda'$ at which $z$ is a $2m$-subgradient of $\Phi$. Equivalently, $D_z$ is the set where the convex function $\lambda'\mapsto\Phi(\lambda')-z\cdot\lambda'$ is within $2m$ of its infimum, so $D_z$ is convex. Suppose that $\lambda\in D_z$ and that $z$ lies in the image of a simplex as above at $\lambda$ under the homothety with center its barycenter and ratio $1/2$. Then every vertex $z'$ of the simplex satisfies $(z'-z)\cdot(\lambda'-\lambda)\le4m$ for all $\lambda'\in D_z$, and since $z$ is far from the faces of the simplex, these inequalities confine $D_z$ to a set of volume at most $C_km^k/V$. The $2m$-subgradients at $\lambda$ lie near $2G\lambda$. Fix $\Lambda>0$. Integrating $\P(E_{m,V}(\lambda)\mid\Pi_{\R\setminus I})$ over $\lambda\in[-\Lambda,\Lambda]^k$, setting the volume covered by the simplices, which lie near $2G[-\Lambda,\Lambda]^k$, against the volume bound for each $z$, and letting $\Lambda\to\infty$, we obtain \eqref{eq:2.26}. With $k = 1$ and a tent function $\psi$ at a time $t\in(\alpha,\beta)$, the bound \eqref{eq:2.26} implies the following near-uniqueness bound (Corollary~\ref{st:10.5}): the conditional probability that there exist two paths with the same endpoints, both with loss at most $m$, whose displacements at time $t$ from their chords on $I$ differ by at least $R$ is at most
+\begin{equation}\label{eq:2.28}
+\frac{C_1m}{\zeta R^2}\le\frac{C_1m(\beta-\alpha)}{4R^2}, \quad\text{where}\quad \zeta\coloneqq\frac{1}{t-\alpha}+\frac{1}{\beta-t}.
+\end{equation}
+For $m = q_h$ with $h = \beta-\alpha$, the threshold at which the right side is small is $R\asymp\sqrt{hq_h} = B_h$: paths of loss $O(q_h)$ agree up to distance $O(B_h)$ at every fixed time, at all scales at once.
+
+\emph{Dyadic time intervals} (Sections~\ref{sec:10} and~\ref{sec:11}). We call integer powers of $2$ dyadic numbers. Fix $A$ large, a dyadic $v\ge A^{10}$ that is large but independent of $T$, and a grid origin $o\in\R$, and let $U_0$ be the largest dyadic number with $U_0\le\kappa T/256$. For a dyadic $s\in[v,U_0]$, we call the intervals $Q = [t_Q,t_Q+s)$ with $t_Q\in o+s\Z$ that meet $[\kappa T,(1-\kappa)T]$ the dyadic intervals of size $s$, and we write $K_Q\coloneqq[t_Q-4s,t_Q+5s]$. On $\mathcal{C}_\kappa$ we write $\mathsf{B}_s$ for the dyadic interval of size $s$ that contains $\tau$. Let $L_s\coloneqq A+\log_2(s/v)$ and $m_s\coloneqq L_s^4q_s$. For a dyadic interval $Q = [t_Q,t_Q+s)$, let $\operatorname{Sep}(Q)$ be the event that there exist a path from $(0,0)$ to $(T,y_1)$ and a path from $(0,0)$ to $(T,y_2)$, both with loss at most $m_s$, that coincide up to time $t_Q-4s$ and, for every dyadic $u\in[64s,U_0]$, are at distance at least $R_u\coloneqq(\delta/2)B_{\rho_u}$, with $\rho_u\coloneqq u/(16\lceil L_u^6\rceil)$, at one of $\lceil L_u^6\rceil+1$ prescribed equally spaced times in a prescribed interval of length $u/16$ contained in $[t_Q+7u/16,t_Q+9u/16]$. Let $E(Q)$ be the event that the conditional probability of $\operatorname{Sep}(Q)$ given $\Pi_{\R\setminus K_Q}$ is at least $1/2$ for $Q$ and for every dyadic interval of larger size that contains $Q$. Definition~\ref{st:10.9} gives the precise definitions. The event $E(Q)$ depends only on $\Pi_{\R\setminus K_Q}$. The geodesics $\pi_1$ and $\pi_2$ coincide up to $\tau$ and visit no common point afterwards, so by Proposition~\ref{st:8.8} they are separated at the prescribed times after $\tau$; thus $\operatorname{Sep}(\mathsf{B}_s)$ holds with high probability at every size.
+
+The first estimate is a counting bound (Proposition~\ref{st:10.12}):
+\begin{equation}\label{eq:2.29}
+\sum_{Q:\,|Q| = s}\P\bigl(E(Q)\bigr)\le CL_s^{250}
+\end{equation}
+for every dyadic $s\in[v,U_0]$, where the sum is over the dyadic intervals $Q$ of size $s$, that is, of length $|Q| = s$. In words, only polylogarithmically many dyadic intervals of each size are candidates for $\mathsf{B}_s$. Since the conditional probability of $\operatorname{Sep}(Q)$ is at least $1/2$ on $E(Q)$, it suffices to bound the expected number of intervals $Q$ of size $s$ for which both $\operatorname{Sep}(Q)$ and $E(Q)$ hold. If $\operatorname{Sep}(Q)$ holds for many intervals of size $s$, then we can select $k+1$ of them at decreasing positions with well separated gaps $u_1,\dots,u_k$. For the $j$-th gap we use the functional $\Psi_j(\pi) = \pi(t)-\pi(r)-((t-r)/(r-l))(\pi(r)-\pi(l))$ with suitable times $l<r<t$ in that gap, which vanishes on affine functions. We apply \eqref{eq:2.26} with these $k$ functionals, with $m = m_s$, and with the pairs of paths given by the definition of $\operatorname{Sep}(Q)$ for the $k+1$ selected intervals. Since the paths of each pair coincide before the left end of their interval minus $4s$, the matrix in \eqref{eq:2.26} is triangular, with diagonal entries at least $R_{u_j}$. The bound \eqref{eq:2.26} and $\det G\le\prod_jG_{jj}\le\prod_jCu_j$ give a probability of at most $\prod_jCL_{u_j}^{19}(s/u_j)^{1/5}$, where we used $R_u^2\ge cuq_uL_u^{-9}$, the ratio bounds of Step~1(b), and a union bound over the $\lceil L_{u_j}^6\rceil+1$ prescribed times. By a downward induction over the sizes, starting from $U_0$, we obtain \eqref{eq:2.29}.
+
+The counting bound lets us treat the random interval $\mathsf{B}_s$ as if it were deterministic, at a polylogarithmic cost. Indeed, if for every dyadic interval $Q$ of size $s$ an event $\mathcal{T}_Q$ satisfies $\P(\mathcal{T}_Q\mid\Pi_{\R\setminus K_Q})\le\eta$ almost surely, then, since $E(Q)$ depends only on $\Pi_{\R\setminus K_Q}$,
+\begin{equation}\label{eq:2.30}
+\P\bigl(\mathcal{C}_\kappa\cap E(\mathsf{B}_s)\cap\mathcal{T}_{\mathsf{B}_s}\bigr)\le\sum_{Q:\,|Q| = s}\E\Bigl[\1_{E(Q)}\,\P\bigl(\mathcal{T}_Q\bigm|\Pi_{\R\setminus K_Q}\bigr)\Bigr]\le CL_s^{250}\eta.
+\end{equation}
+The second estimate is the localization (Proposition~\ref{st:11.4}). Outside an event of probability at most $CA^{-10000}$, on $\mathcal{C}_\kappa$ the following hold simultaneously for all dyadic $s\in[v,U_0]$: the event $E(\mathsf{B}_s)$ holds; on the time interval $K_{\mathsf{B}_s}$, both geodesics stay within distance $CL_s^{C_0}B_s$, for a constant $C_0$, of a center $x_{\mathsf{B}_s}$ that depends only on the configuration outside $K_{Q'}$, where $Q'$ is the dyadic interval of size $2s$ containing $\mathsf{B}_s$, and on an auxiliary Poisson process independent of $\Pi$; and the displacements of both geodesics over the intervals $[o+js,o+(j+1)s)$ with $j\in\Z$ contained in $K_{\mathsf{B}_s}$ are at most $CL_sB_s$. A similar statement holds for all paths of loss at most $L_s^{-20000}q_s$ at the two ends of $\mathsf{B}_v$. The proof is a downward induction over the sizes. At each size, we relate the actual geodesics to the geodesics in the configuration obtained by an independent resampling of $\Pi$ on the strip over $K_Q$; on both sides of $K_Q$ the two pairs of geodesics have common points, and outside these points they coincide. Each estimate at the random interval $\mathsf{B}_s$ is obtained from a conditional estimate at a deterministic interval by \eqref{eq:2.30}. The near-uniqueness bound \eqref{eq:2.28} shows that the actual and the resampled geodesics stay close to each other on both sides of $K_{\mathsf{B}_s}$, and Proposition~\ref{st:8.8} then provides the common points. The large numerical exponents 250, 10000 and 20000 separate the two inductions of \eqref{eq:2.29} and of the localization and have no other meaning.
+
+\emph{The two bounds in \eqref{eq:2.24}} (Section~\ref{sec:12}). We work at the interval $\mathsf{B}_v$, whose size $v$ is fixed. Outside the exceptional event of Proposition~\ref{st:11.4}, both geodesics stay within distance $CA^{C_0}B_v$ of the center on $K_{\mathsf{B}_v}$, and a counting bound for paths with many visited points (Lemma~\ref{st:4.4}) shows that each geodesic visits at most $Cv$ points of $\Pi$ in $K_{\mathsf{B}_v}$ and has kinetic energy at most $Cv$ there. For the upper bound, suppose that $J>R$. Then one of the two outgoing velocities at $p_* = (\tau,z_*)$ exceeds $R/2$ in absolute value, and since the kinetic energy near $p_*$ is at most $Cv$, the next point $\hat p = (\hat\tau,\hat z)$ visited by that geodesic satisfies
+\begin{equation}\label{eq:2.31}
+0<\hat\tau-\tau\le Cv/R^2 \quad\text{and}\quad |\hat z-z_*|\le Cv/R.
+\end{equation}
+The point $\hat p$ is not visited by the other geodesic, because $p_*$ is the last common point. Removing $\hat p$ therefore does not change the other geodesic, which still visits $p_*$. By the Mecke formula applied to $\hat p$, the probability is at most the number $Cv$ of candidates for $p_*$ on the other geodesic times the area $Cv^2/R^3$ of the region \eqref{eq:2.31}, multiplied by the factor $CL_v^{250} = CA^{250}$ of \eqref{eq:2.30} with $s = v$. Choosing $v$ and $A$ as small powers of $R$ yields the bound $CR^{-13/8}$.
+
+For the lower bound, fix $\kappa$ small, so that $\mathcal{C}_\kappa$ has probability at least $7/8$ by \eqref{eq:2.25}, then $A$ large, then $v$ large and fixed, then $T$ large. Except on an event of small probability, there are, within time $v$ of $p_*$, a point visited before $p_*$ on the common part and the next visited points on both geodesics after $p_*$; otherwise a geodesic segment of duration of order $v$ would avoid all points in a region of area of order $v^{3/2}$. We apply the Mecke formula to these four points, conditionally on the configuration outside $K_{\mathsf{B}_v}$. If all other data are fixed, the score of a path through $p_*$ and its two neighbors is a concave quadratic function of the spatial coordinate of $p_*$, with second derivative at most $-2/v$, while the value with $p_*$ deleted does not depend on this coordinate. The deletion loss is the difference of the two, and a deletion loss in $(0,\rho]$ confines the spatial coordinate of $p_*$ to an interval of length $C\sqrt{v\rho}$. Similarly, $J\le\rho$ confines the position of one of the next points to an interval of length $2v\rho$. For $\rho$ small, these events have small probability, and on the remaining event $\mathcal{B}_{12}\ge\kappa\rho^2$.
+
+\emph{The exponents} (Theorem~\ref{st:12.3}). Let $w_T$ be as in \eqref{eq:2.19}. For $y>0$, we write $\E_y$ for the expectation of quantities defined with the sites $y_1 = 0$ and $y_2 = y$, such as $\mathcal{B}_{12}$ and $\mathcal{C}_\kappa$. We choose constants $0<d_0<d_1$ as follows. We first show $w_T(d_1B_T)\ge cq_T^2$ for a small fixed $d_1$. Let $K$ be large. With high probability, the positions at time $0$ of the backward semi-infinite geodesics ending at $(T,0)$ and at $(T,d_1B_T)$ lie in $[-KB_T,KB_T]$, by Step~1(d). By the variational formula and supermodularity, the increment $H(T,d_1B_T)-H(T,0)$ then lies between the increments of $y\mapsto F_{0,T}(\mp KB_T,y)$ between the same two sites, and so does the increment of $F_{0,T}(0,\cdot)$. By shear invariance, the two bracketing increments have the law of increments of $F_{0,T}(0,\cdot)$ up to deterministic parabolic terms, and their expected difference is $2Kd_1q_T$. The increment $H(T,d_1B_T)-H(T,0)$ has the law of $W(d_1B_T)$. Let $s$ be such that $B_s = d_1B_T$. By \eqref{eq:2.16}, the variable $W(B_s)$ is at least $q_s$ with probability bounded below, and by the ratio bounds of Step~1(b), we have $q_s\ge d_1^{22/31}q_T$. Choosing $d_1$ small, so that $Kd_1q_T$ is small relative to $q_s$, we obtain the claim. By the tightness in Step~1(c), there exists $d_0<d_1$ with $w_T(d_0B_T)\le cq_T^2/2$, and we have $w_T(d_1B_T)\le Cq_T^2$. Integrating \eqref{eq:2.19}, we obtain
+\begin{equation}\label{eq:2.32}
+\frac{c\,q_T^2}{2}\le w_T(d_1B_T)-w_T(d_0B_T) = 2\int_{d_0B_T}^{d_1B_T}\E_y\mathcal{B}_{12}\,\dd y\le Cq_T^2.
+\end{equation}
+The contributions of $\{\tau<\kappa T\}$ and $\{\tau>(1-\kappa)T\}$ to the integral are at most a small multiple of $q_T^2$ when $\kappa$ is small (Proposition~\ref{st:9.5}); this uses a weighted version of the identity (Lemma~\ref{st:9.6}), in which the weight $t_p/T$ of \eqref{eq:2.20} is replaced by a function that vanishes away from the ends, and the bounds of Step~1 near the endpoints. By \eqref{eq:2.24}, $\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]$ is bounded above and below by positive constants for $y\in[d_0B_T,d_1B_T]$. Inserting this into \eqref{eq:2.32}, we find $q_T^2\asymp B_T = \sqrt{Tq_T}$, that is,
+\begin{equation}\label{eq:2.33}
+q_T^{3/2}\asymp T^{1/2}, \quad\text{so}\quad q_T\asymp T^{1/3} \quad\text{and}\quad B_T\asymp T^{2/3}.
+\end{equation}
+Combining this with Step~1 and with the lower bounds of Section~\ref{sec:7} for the fluctuations of the stationary solution (Lemmas~\ref{st:7.5} and~\ref{st:7.8}), we obtain the bounds of Corollary~\ref{st:1.7} for $F_{0,t}(0,0)$ and $A_t$, for $H(t,0)-H(0,0)$ and for $Y_t$, and $\sd W(x)\asymp\sqrt{|x|}$ for large $|x|$ (Theorem~\ref{st:12.3}). The limit of $\Var W(x)/|x|$ is identified in Step~6.
+
+There is an apparent circularity in this argument, since \eqref{eq:2.24} is a statement at the scales $q_T$ and $B_T$, whose sizes are what we want to determine. The way out is that the proof of \eqref{eq:2.24} uses only the power bounds of Step~1: the localization works at all dyadic sizes between a fixed $v$ and $\kappa T$, its errors are powers of $L_s = A+\log_2(s/v)$, and these are absorbed by the polynomial gains in \eqref{eq:2.26}, which come from the ratio bounds of Step~1(b). The probability bounds are uniform in $T$, even though the ratio $T/v$ tends to infinity.
+
+\subsection{Step 4: tightness and properties of subsequential limits}\label{sec:2.6}
+Recall the rescaled fields $M_N$ and $H_N$ of Theorem~\ref{st:1.5}. Since $q_t\asymp t^{1/3}$, the bounds of Step~1 hold with $t^{1/3}$ and $t^{2/3}$ in place of $q_t$ and $B_t$. Using a union bound over dyadic time intervals and spatial cells, together with a bound on the number of points of $\Pi$ in unit squares for short durations, we obtain the following uniform estimate (Lemma~\ref{st:13.4}). For every $A\ge1$ there exists $C_A$ such that, for $N\ge2$ and $u\ge1$, outside an event of probability at most $C_Ae^{-u}$, simultaneously for all $-A\le s<t\le A$ with $t-s\ge1/N$ and all $x,y\in\R$,
+\begin{equation}\label{eq:2.34}
+\Bigl|M_N(s,x;t,y)+\frac{(y-x)^2}{2(t-s)}\Bigr|\le C_A(t-s)^{1/3}\bigl[1+u+\log(1+|x|+|y|)+\log_+(1/(t-s))\bigr]^2.
+\end{equation}
+A weaker bound holds for $t-s<1/N$ (Lemma~\ref{st:13.4}). This estimate controls all geodesics at once, including those between random endpoints, and it gives a modulus of continuity for $M_N$ and for the rescaled geodesics.
+
+Let $(M,\mathcal{H})$ denote any limit in law of $(M_N,H_N)$ along a subsequence; to have continuous random fields, we use continuous interpolations of $M_N$ and $H_N$, which differ from them by a locally uniformly small amount (Definition~\ref{st:13.2}). The main result of this step is Theorem~\ref{st:13.5}: the sequence $(M_N,H_N)$ is tight, and every limit $(M,\mathcal{H})$ has the following properties, almost surely and simultaneously for all arguments where applicable.
+\begin{enumerate}[label=(\alph*)]
+\item Metric composition: $M(s,x;t,y) = \max_z\{M(s,x;u,z)+M(u,z;t,y)\}$ for $s<u<t$.
+\item Variational formula: $\mathcal{H}(t,y) = \max_x\{\mathcal{H}(s,x)+M(s,x;t,y)\}$ for $s<t$.
+\item $M$ is continuous and supermodular in the spatial endpoints. Its law is invariant under translations in space and time, under $(s,x;t,y)\mapsto(s,-x;t,-y)$, and under time reversal with exchange of the endpoints. The field $M(s,x;t,y)+(y-x)^2/(2(t-s))$ is invariant in law under the addition of the same affine function of time to all spatial coordinates. The restrictions of $M$ to disjoint time intervals are independent.
+\item For $h>0$ and intervals $I,I'$ of length $h^{2/3}$, the supremum of $|M(s,x;s+h,y)+(y-x)^2/(2h)|$ over $x\in I$ and $y\in I'$ has $\psi_1$-norm at most $Ch^{1/3}$.
+\item For each $s$, the profile $\mathcal{H}(s,\cdot)-\mathcal{H}(s,0)$ has the law of $X\coloneqq\mathcal{H}(0,\cdot)$ and is independent of $M$ on times after $s$; $X$ has stationary increments, $\|X(x)\|_{\psi_1}\le C\sqrt{|x|}$ and $\Var X(x)\ge c|x|$; and $\E\mathcal{H}(t,y) = 0$.
+\item We call a continuous function $\pi\colon[s,t]\to\R$ a geodesic of $M$ from $(s,x)$ to $(t,y)$ if $\pi(s) = x$ and $\pi(t) = y$ and $M(s,x;t,y) = M(s,x;r,\pi(r))+M(r,\pi(r);t,y)$ for all $r\in(s,t)$. Between deterministic points there is almost surely a unique geodesic of $M$, and the rescaled geodesics $r\mapsto N^{-2/3}\pi(Nr)$ of the Poisson model converge to it; the rescaled backward semi-infinite geodesics converge as well.
+\end{enumerate}
+Properties (a) to (e) pass to the limit from the corresponding properties of the Poisson model and the bounds of Step~1. For (f), the law of the limit is not known at this stage, and uniqueness of its geodesics cannot be deduced from properties of that law. Instead, we use the near-uniqueness bound \eqref{eq:2.28} in rescaled units: for fixed endpoints at time distance $h$, the probability that two paths of loss at most $\eta$ have positions at a fixed intermediate time that differ by at least $\delta_0>0$ is at most $C\eta h/\delta_0^2$, uniformly in $N$, and this bound passes to the limit. Letting $\eta\downarrow0$, we conclude that the geodesics of the limit are unique.
+
+\subsection{Step 5: asymptotic independence at the last common point}\label{sec:2.7}
+In Step~6 we apply \eqref{eq:2.18} with $G = \exp(\mathrm{i}\lambda\cdot P)$, and we need to replace $\mathcal{B}_{ij}$ by a constant multiple of $\tau/T$ inside expectations of functions of $P$. In this step we show that this is possible. Fix $m\ge2$ and $D_0\ge1$, let $y_1<\dots<y_m$ be sites with $|y_k|\le D_0T^{2/3}$, and let $\pi_k$ be the geodesic from $(0,0)$ to $(T,y_k)$. For a pair $i<j$, let $p_*$ be the last common point of $\pi_i$ and $\pi_j$ and $\tau$ its time, and let
+\[
+C\coloneqq\bigl(v_j^+(p_*)-v_i^+(p_*)\bigr)\min\bigl(\Delta^i_{p_*},\Delta^j_{p_*}\bigr) \quad\text{and}\quad S_T\coloneqq\Bigl(T^{-1/3}\bigl(F_{0,T}(0,y_k)-gT+\tfrac{y_k^2}{2T}\bigr)\Bigr)_{k=1}^m,
+\]
+with $C = 0$ if there is no common point. Then $\mathcal{B}_{ij} = (\tau/T)C$. The main result of the step is Theorem~\ref{st:16.1}: there exists a constant $c_*\in[0,\infty)$ such that for every Lipschitz function $\chi$ with compact support in $(0,1)$ and every bounded Lipschitz function $G\colon\R^m\to\mathbb{C}$,
+\begin{equation}\label{eq:2.35}
+\lim_{T\to\infty}\E\bigl[(C-c_*)\,\chi(\tau/T)\,G(S_T)\bigr] = 0,
+\end{equation}
+uniformly over the sites, over the pairs $i<j$, and over $G$ with given bounds on $\sup|G|$ and on its Lipschitz constant. In words, the variable $C$ is asymptotically independent of the macroscopic quantities $\tau/T$ and $S_T$, and its mean converges to a constant that does not depend on the sites.
+
+Heuristically, $C$ depends only on the configuration within a bounded distance of $p_*$, while $S_T$ and $\tau/T$ depend on the configuration at distances of order $T$ and $T^{2/3}$. The difficulty is again that $p_*$ is selected by the geodesics. There is no exact independence, and the law of the configuration near the random point $p_*$ is not the Poisson law. To overcome this obstacle, we condition on the configuration outside a dyadic time interval containing $\tau$ and show that the conditional mean of $C$ does not depend on this configuration, by forcing the last common point into a smaller interval. There are three ingredients.
+
+\emph{Conditions on the configuration outside $\mathsf{B}_v$} (Theorem~\ref{st:14.3}). Let $v$ be a large dyadic number and $\mathsf{B}_v = [t_v,t_v+v)$ the dyadic interval of size $v$ containing $\tau$. The configuration outside the strip over $\mathsf{B}_v$ determines the functions
+\[
+\mathfrak{L}(z)\coloneqq F_{0,t_v}(0,z) \quad\text{and}\quad \mathfrak{R}_k(z)\coloneqq F_{t_v+v,T}(z,y_k),
+\]
+and $F_{0,T}(0,y_k)$ is the maximum over $x,y$ of $\mathfrak{L}(x)+F_{t_v,t_v+v}(x,y)+\mathfrak{R}_k(y)$. Let $x_{\mathsf{B}_v}$ be the center of Step~3. For points $x_*,z_i,z_j\in\R$ we define the rescaled functions
+\begin{align*}
+\hat{\mathfrak{L}}(x)&\coloneqq v^{-1/3}\bigl(\mathfrak{L}(x_{\mathsf{B}_v}+v^{2/3}x)-\mathfrak{L}(x_{\mathsf{B}_v}+v^{2/3}x_*)\bigr) \quad\text{and}\\
+\hat{\mathfrak{R}}_k(y)&\coloneqq v^{-1/3}\bigl(\mathfrak{R}_k(x_{\mathsf{B}_v}+v^{2/3}y)-\mathfrak{R}_k(x_{\mathsf{B}_v}+v^{2/3}z_k)\bigr) \quad\text{for } k\in\{i,j\}.
+\end{align*}
+On $\mathcal{C}_\kappa$, if $\tau$ is not too close to the ends of $\mathsf{B}_v$, then outside an event of small probability the following hold, with constants $K,\delta,p>0$ that do not depend on $T$ or $v$: for every deterministic dyadic interval $Q$ of size $v$, let $\vartheta_Q$ denote the conditional probability that $\tau\in Q$, given the configuration outside the strip over $Q$; then $\vartheta_Q\ge p$ at $Q = \mathsf{B}_v$; and there exist $x_*,z_i,z_j,w_i,w_j\in[-K,K]$ with $z_j-z_i\ge\delta$ such that, for $k,l\in\{i,j\}$ with $l\ne k$,
+\begin{equation}\label{eq:2.36}
+\hat{\mathfrak{L}}(x)+\hat{\mathfrak{R}}_k(y)-\tfrac12(y-x)^2\le K-\delta(|x|+|y|)^{1/8} \ \text{ for } x,y\in\R \quad\text{and}\quad \hat{\mathfrak{R}}_k(z)+w_l\le w_k-\delta \ \text{ for } |z-z_l|\le\delta.
+\end{equation}
+The first condition forces the positions at times $t_v$ and $t_v+v$ of all paths of small loss from $(0,0)$ to $(T,y_i)$ or to $(T,y_j)$, in the units $v^{2/3}$, into a compact set. In the second condition, the numbers $w_i$ and $w_j$ play the role of the rescaled scores within the strip over $\mathsf{B}_v$ of paths from $x_*$ to $z_i$ and to $z_j$, in the rescaled coordinates. The condition says that a path from $(0,0)$ to $(T,y_k)$ loses at least $\delta v^{1/3}$ if it leaves the strip at a rescaled position $z$ with $|z-z_l|\le\delta$ instead of at $z_k$. The proof uses the localization of Step~3 and the bound \eqref{eq:2.30}.
+
+\emph{Forcing the last common point} (Lemma~\ref{st:15.2}). Let $\epsilon>0$. Given functions $\hat{\mathfrak{L}}$ and $\hat{\mathfrak{R}}_k$ and numbers $x_*,z_k,w_k$ satisfying \eqref{eq:2.36}, there exist a dyadic $\ell = 2^{-k_0}$, with an integer $k_0\ge1$, and an interval $I = [t_v+v/2,t_v+v/2+\ell v]$, and an event of probability at least $p'>0$ for the configuration in the strip over $\mathsf{B}_v\setminus I$, uniformly in the data, with the following property. On this event, if the configuration in the strip over $I$ is an independent Poisson process, then with probability at least $1-\epsilon$ the last common point lies in the strip over $I$, and $C$ is exactly equal to the value of the variable $C$ for the two geodesics in the strip over $I$ from $(t_v+v/2,x_{\mathsf{B}_v})$ to $(t_v+v/2+\ell v,x_{\mathsf{B}_v}\mp(\ell v)^{2/3})$, computed from the configuration in that strip. For $w>0$, we write $C_w$ for the variable $C$ of the two geodesics from $(0,0)$ to $(w,-w^{2/3})$ and to $(w,w^{2/3})$; by translation invariance, the value just described has the law of $C_{\ell v}$. The event on the configuration outside $I$ requires that, near prescribed sites at four prescribed times, short strips contain paths with unusually large scores. Then the geodesics $\pi_i$ and $\pi_j$ pass through prescribed short spatial intervals at the two ends of $I$. A stability property of the last common point under small changes of all four endpoints of the two geodesics (Lemma~\ref{st:14.5}) then identifies the last common point and $C$. The construction uses the uniform estimate \eqref{eq:2.34}.
+
+\emph{Orthogonality across scales} (Section~\ref{sec:16}). Fix a truncation level $Q>0$, and let $m_Q(w)\coloneqq\E\min(C_w,Q)$ for $w>0$. For dyadic $v$, let $\mathcal{D}_v$ be the $\sigma$-field generated by a grid origin that is uniformly distributed on $[0,U_0]$ and independent of $\Pi$, the dyadic interval $\mathsf{B}_v$ containing $\tau$, and the configuration outside the strip over $\mathsf{B}_v$. These $\sigma$-fields increase as $v$ decreases. Conditionally on $\mathcal{D}_v$, the configuration in the strip over $\mathsf{B}_v$ is a Poisson process conditioned on the event that $\tau$ lies in $\mathsf{B}_v$, and this event has conditional probability at least $p$ by the conditions above. Let $Z_v\coloneqq\E[\min(C,Q)\mid\mathcal{D}_v]$. Forcing shows that, with conditional probability at least $p'(1-\epsilon)$, the conditional mean of $\min(C,Q)$ given $\mathcal{D}_{\ell v}$ is within $3Q\epsilon$ of $m_Q(\ell v)$. Hence, on the event where \eqref{eq:2.36} holds,
+\[
+\E\bigl[(Z_{\ell v}-Z_v)^2\bigm|\mathcal{D}_v\bigr]\ge p'(1-\epsilon)\bigl(|Z_v-m_Q(\ell v)|-3Q\epsilon\bigr)_+^2,
+\]
+and taking expectations gives
+\begin{equation}\label{eq:2.37}
+\E\bigl[\1_{\mathcal{C}_\kappa}|Z_v-m_Q(\ell v)|\bigr]\le6Q\epsilon+\frac{\|Z_{\ell v}-Z_v\|_2}{\sqrt{p'(1-\epsilon)}}
+\end{equation}
+(Lemma~\ref{st:16.13}). The increments $Z_{\ell v}-Z_v$ along a chain $v,\ell v,\ell^2v,\dots$ are orthogonal martingale increments, and $0\le\min(C,Q)\le Q$, so $\sum_v\|Z_{\ell v}-Z_v\|_2^2\le k_0Q^2$, where the sum is over all dyadic $v$. In particular, $\|Z_{\ell v}-Z_v\|_2$ is small for all but a bounded number of dyadic $v$. Given two durations $T$ and $T'$, both large, the number of dyadic $v$ between $\min(T,T')^{1/4}$ and $\min(T,T')^{1/2}$ tends to infinity, so there exists a common $v$ at which both differences are small. Using \eqref{eq:2.37} for both durations at this $v$, and replacing $\chi(\tau/T)G(S_T)$ by a $\mathcal{D}_v$-measurable variable at a small cost, we find that the means of $\min(C,Q)\chi(\tau/T)G(S_T)$ for the two durations are both close to $m_Q(\ell v)$ times the corresponding means of $\chi(\tau/T)G(S_T)$. Applied with $G = 1$ to a fixed reference pair of sites, this shows that the normalized means $\E[\min(C,Q)\chi_0(\tau/T)]/\E\chi_0(\tau/T)$, for a fixed nonnegative Lipschitz function $\chi_0$ with compact support in $(0,1)$, converge to a limit $c_Q$ as $T\to\infty$. Applied to the reference pair and to an arbitrary choice of $m$, the sites, the pair $i<j$ and $G$, it gives \eqref{eq:2.35} with $\min(C,Q)$ and $c_Q$ in place of $C$ and $c_*$. The numbers $c_Q$ increase with $Q$, and we let $c_*\coloneqq\lim_{Q\to\infty}c_Q$; the upper bound in \eqref{eq:2.24} gives the uniform integrability needed to remove the truncation. The Poisson processes used for the durations $T$ and $T'$ are never coupled: they are related only through the common number $m_Q(\ell v)$, which does not depend on the duration.
+
+\subsection{Step 6: Brownian increments of the stationary profile}\label{sec:2.8}
+Recall that $W(x) = H(0,x)-H(0,0)$. In this step we prove Theorem~\ref{st:17.1}: with $\sigma^2 = 2c_*$, we have $c_*>0$ and $R^{-1/2}W(R\,\cdot)\Rightarrow\sigma\mathbb{B}$ as $R\to\infty$, in the topology of locally uniform convergence, where $\mathbb{B}$ is a standard two-sided Brownian motion; further, $\Var W(R)/R\to\sigma^2$.
+
+Fix a subsequential limit $(M,\mathcal{H})$ of Step~4 and let $X\coloneqq\mathcal{H}(0,\cdot)$; along the subsequence, $X$ is the limit in law of $R^{-1/2}W(R\,\cdot)$ with $R = N^{2/3}$. Fix $m\ge2$ and $\lambda\in\R^m$ with $\lambda_1+\dots+\lambda_m = 0$, and let $\Omega_m\coloneqq\{x\in\R^m : x_1<\dots<x_m\}$. For $L\ge1$ and $R>0$, let $T\coloneqq LR^{3/2}$, so that $R^{-1/2} = L^{1/3}T^{-1/3}$. We define, for $x\in\Omega_m$,
+\[
+\mathsf{H}_{R,L}(x)\coloneqq\E\exp\Bigl(\mathrm{i}R^{-1/2}\sum_{k=1}^m\lambda_kP_T(Rx_k)\Bigr) \quad\text{and}\quad \mathsf{H}(x)\coloneqq\E\exp\Bigl(\mathrm{i}\sum_{k=1}^m\lambda_kX(x_k)\Bigr).
+\]
+Since $\sum_k\lambda_k = 0$, the function $\mathsf{H}_{R,L}$ is the characteristic function of increments of the profile $P_T$, and $\mathsf{H}$ that of increments of $X$. We apply \eqref{eq:2.18} with the sites $y_k = Rx_k$ and the function $G(p) = \mathrm{i}R^{-1/2}\lambda_i\exp(\mathrm{i}R^{-1/2}\lambda\cdot p)$ for $p\in\R^m$. Then
+\[
+\partial_{x_i}\mathsf{H}_{R,L}(x) = R\,\E\bigl[P_T'(Rx_i)G(P)\bigr] \quad\text{and}\quad \partial_jG(p) = -R^{-1}\lambda_i\lambda_j\exp(\mathrm{i}R^{-1/2}\lambda\cdot p),
+\]
+and we obtain
+\begin{equation}\label{eq:2.38}
+\partial_{x_i}\mathsf{H}_{R,L}(x) = -\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\,\lambda_j\,\E\Bigl[\mathcal{B}_{ij}\int_0^1\exp\bigl(\mathrm{i}R^{-1/2}\lambda\cdot P^{ij}(u)\bigr)\,\dd u\Bigr]
+\end{equation}
+(Lemma~\ref{st:17.2}). We pass to the limit in this identity, first as $R\to\infty$ along the subsequence and then as $L\to\infty$, using three facts. First, $\mathsf{H}_{R,L}\to\mathsf{H}$ uniformly on compact subsets of $\Omega_m$ (Lemma~\ref{st:17.3}). Over distances of order $R = L^{-2/3}T^{2/3}$, much smaller than $T^{2/3}$, the increments of the profile $P_T$ are close to those of the stationary solution: for a large constant $K$, by supermodularity, both lie between the increments of the point-to-point profiles $F_{0,T}(\pm KT^{2/3},\cdot)$, whose difference is of order $KL^{-1/3}$ in units of $R^{1/2}$. Second, since $|P^{ij}_k(u)-P_k|\le1$, replacing $P^{ij}(u)$ by $P$ costs $O(R^{-1/2})$. Third, in the time interval $[0,T]$ the variable $\exp(\mathrm{i}R^{-1/2}\lambda\cdot P)$ is $\exp(\mathrm{i}L^{1/3}\lambda\cdot S_T)$, a bounded Lipschitz function of $S_T$ for fixed $L$. Hence, by \eqref{eq:2.35}, together with the bound of Proposition~\ref{st:9.5} for $\tau/T$ near $0$ and a bound showing that $\tau/T$ is close to $1$ when the sites are at distance of order $L^{-2/3}T^{2/3}$, we have
+\[
+\lim_{L\to\infty}\limsup_{R\to\infty}\Bigl|\int\psi(x)\,\E\bigl[(\mathcal{B}_{ij}-c_*)\exp(\mathrm{i}R^{-1/2}\lambda\cdot P)\bigr]\,\dd x\Bigr| = 0
+\]
+for every smooth function $\psi$ with compact support in $\Omega_m$ (Lemma~\ref{st:17.4}). Multiplying \eqref{eq:2.38} by such a $\psi$, integrating by parts and passing to the limit, we conclude that
+\begin{equation}\label{eq:2.39}
+\partial_{x_i}\mathsf{H} = -c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\,\lambda_j\,\mathsf{H} \quad\text{for } 1\le i\le m,
+\end{equation}
+in the sense of distributions on $\Omega_m$ (Lemma~\ref{st:17.5}). The coefficients are constant, and $\Phi(x)\coloneqq c_*\sum_{k<l}\lambda_k\lambda_l(x_l-x_k)$ satisfies $\partial_{x_i}\Phi = -c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\lambda_j$. Hence $e^{-\Phi}\mathsf{H}$ is constant on the connected set $\Omega_m$, and letting all coordinates tend to a common point shows that the constant is $1$. Writing $\bar\lambda_l\coloneqq\lambda_1+\dots+\lambda_l$ and summing by parts, we obtain
+\begin{equation}\label{eq:2.40}
+\mathsf{H}(x) = \exp\Bigl(-c_*\sum_{l=1}^{m-1}(x_{l+1}-x_l)\,\bar\lambda_l^2\Bigr) \quad\text{for } x\in\Omega_m
+\end{equation}
+(Lemma~\ref{st:17.6}). Since $\sum_k\lambda_kX(x_k) = -\sum_{l=1}^{m-1}\bar\lambda_l(X(x_{l+1})-X(x_l))$, this is the characteristic function of a process with independent centered Gaussian increments, with $\Var(X(x_{l+1})-X(x_l)) = 2c_*(x_{l+1}-x_l)$. The lower bound $\Var X(x)\ge c|x|$ of Step~4 implies that $c_*>0$. The constant $c_*$ of Step~5 does not depend on the subsequence, so every subsequential limit of $R^{-1/2}W(R\,\cdot)$ is $\sigma\mathbb{B}$ with $\sigma^2 = 2c_*$, which proves the convergence. The convergence of $\Var W(R)/R$ follows from the moment bound \eqref{eq:2.15} and \eqref{eq:2.33}.
+
+Equation \eqref{eq:2.39} is the limit of \eqref{eq:2.18} in which $\mathcal{B}_{ij}$ has become the constant $c_*$. This is the precise sense in which the asymptotic independence of Step~5 turns the exact identity of Step~2 into Brownian increments, and it identifies the diffusion coefficient of the stationary profile as twice the limiting mean of the variable $C$ at the last common point.
+
+\subsection{Step 7: from Brownian invariance to the transition probabilities}\label{sec:2.9}
+Recall the directed landscape $\mathcal{L}(x,s;y,t)$ of \cite{DOV22}, the constants $b = (2\sigma^2)^{1/3}$ and $a = b^2/2$, and the rescaled landscape $\mathcal{L}_\sigma(s,x;t,y) = a\mathcal{L}(x/b,s;y/b,t)$ of Theorem~\ref{st:1.5}. Fix a limit $(M,\mathcal{H})$ of Step~4. Since $a/b^2 = 1/2$, the field $\mathcal{L}_\sigma(s,x;t,y)+(y-x)^2/(2(t-s))$ is invariant in law under $(x,y)\mapsto(x+u_1,y+u_2)$, as is the corresponding field for $M$ by Step~4(c), and since $2a^2/b = \sigma^2$, the evolution driven by $\mathcal{L}_\sigma$ preserves Brownian motion with variance $\sigma^2$ per unit length (Remark~\ref{st:1.8}). For a function $f\colon\R\to[-\infty,\infty)$ and $t>0$ we define the random functions
+\[
+\mathcal{P}_tf(y)\coloneqq\sup_{x\in\R}\{f(x)+M(0,x;t,y)\} \quad\text{and}\quad \mathcal{Q}_tf(y)\coloneqq\sup_{x\in\R}\{f(x)+\mathcal{L}_\sigma(0,x;t,y)\},
+\]
+and the Markov operators $\mathsf{P}_tF(f)\coloneqq\E F(\mathcal{P}_tf)$ and $\mathsf{Q}_tF(f)\coloneqq\E F(\mathcal{Q}_tf)$, for nonnegative measurable functions $F$ of continuous functions. By metric composition, independence of increments and time stationarity, both families are semigroups. Let $B$ be a two-sided Brownian motion with $\Var B(x) = \sigma^2|x|$ and $B(0) = 0$, independent of $M$ and of $\mathcal{L}$. The landscape preserves Brownian motion: $\mathcal{Q}_tB-\mathcal{Q}_tB(0)$ has the law of $B$. This is the case of a single drift in the invariance of the stationary horizon \cite[Theorem 2.1]{BSS24} (see also \cite[Theorem 4.5]{MQR21}). By Step~6, the variational formula and the independence in Step~4(e), the same holds for $M$:
+\begin{equation}\label{eq:2.41}
+\mathcal{P}_tB-\mathcal{P}_tB(0)\overset{d}{=}B \quad\text{for every } t>0.
+\end{equation}
+The main result of this step is Theorem~\ref{st:20.24}: if \eqref{eq:2.41} holds, then $\mathcal{P}_tf$ and $\mathcal{Q}_tf$ have the same law for every $t>0$, for every continuous function $f$ with $f(x)/|x|\to0$ as $|x|\to\infty$, and for every narrow wedge combination $f$, that is, every function with $f(x_l) = \nu_l\in\R$ at finitely many points $x_1,\dots,x_k$ and $f = -\infty$ elsewhere.
+
+The difficulty is that \eqref{eq:2.41} says only that the two Markov semigroups have a common invariant measure, which in general says little about the transition probabilities. The two evolutions have, however, much more structure in common: both are suprema over starting points of an independent kernel, both are local, and both satisfy the shear invariance of Step~4(c). We use this structure in three stages: Brownian invariance at all slopes determines exponential moments of the height change; this determines, up to small errors, the law of the output of one short time step observed at finitely many sites; and a telescoping argument with random lower and upper bounds for the profiles and an adjoint identity for the landscape passes from one short time step to all times.
+
+\emph{One short time step.} We call a random continuous function on $\R^2$ a unit kernel. For $h>0$, we define the unit kernel
+\[
+K^{(h)}(x,y)\coloneqq h^{-1/3}M(0,h^{2/3}x;h,h^{2/3}y) \quad\text{for } x,y\in\R,
+\]
+and we call the unit kernel $(x,y)\mapsto\mathcal{L}_\sigma(0,x;1,y)$ the reference kernel. By the scale invariance of the landscape, the function $(x,y)\mapsto h^{-1/3}\mathcal{L}_\sigma(0,h^{2/3}x;h,h^{2/3}y)$ has the law of the reference kernel for every $h>0$. No such invariance is known for $M$, and the bounds below for $K^{(h)}$ are uniform in $h$. Since $K^{(h)}$ describes $M$ over the time interval $[0,h]$ in rescaled units, a statement about $K^{(h)}$ that is uniform in $h$ is a statement about short time steps of the evolution driven by $M$. Let $K$ be a unit kernel. For a random function $f$ independent of $K$, called the input, we define the output $A(y)\coloneqq\sup_x\{f(x)+K(x,y)\}$ and the height change $D(y)\coloneqq A(y)-f(y)$. For the kernels $K^{(h)}$ and for the reference kernel, \eqref{eq:2.41} and shear invariance give the following: for every slope $m\in\R$ and the input $f(x) = B(x)+mx$, the increments of $A$ have the law of those of $f$, and $\E D(y) = m^2/2$. Further, the height change is local (Lemma~\ref{st:18.6} and Proposition~\ref{st:18.7}): for $r\ge1$ the variable $D(x)$ can be coupled with a variable $D_r(x)$ that depends only on the increments of the input on $[x-r,x+r]$ and on auxiliary randomness, such that $\P(D_r(x)\ne D(x))\le Ce^{-cr}$, and such that the variables $D_r$ at sites at distance more than $2r$ are independent. For the reference kernel the coupling comes from Brownian last passage percolation \cite{DOV22}, and for $K^{(h)}$ from the Poisson model by resampling $\Pi$ outside a spatial interval around each site; the constants do not depend on $h$. We call a unit kernel with these properties admissible (Definition~\ref{st:19.1}).
+
+The first consequence is the following identity (Lemma~\ref{st:19.6}). Let the input be a two-sided Brownian motion with variance $\sigma^2$ per unit length, drift $p$ on $(-\infty,0]$ and drift $q$ on $[0,\infty)$, and write $\E_{p,q}$ for the corresponding expectation. Then, for small real $p$ and $q$,
+\begin{equation}\label{eq:2.42}
+\mathcal{J}(p,q)\coloneqq\E_{p,q}\exp\Bigl(\frac{p-q}{\sigma^2}D(0)\Bigr) = \exp\Bigl(\frac{p^3-q^3}{6\sigma^2}\Bigr).
+\end{equation}
+To prove it, take slopes $p_0,p_1,\dots,p_k = p_0$, sites $x_1<\dots<x_k$ with large gaps, and $\lambda_l\coloneqq(p_{l-1}-p_l)/\sigma^2$. For the input $f(x) = B(x)+p_0x$ of constant slope $p_0$, Brownian invariance gives $\E\exp(\sum_l\lambda_lA(x_l)) = \E\exp(\sum_l\lambda_lf(x_l))$, since $\sum_l\lambda_l = 0$. By the Cameron--Martin formula, under the probability measure with density
+\[
+\exp\Bigl(\sum_l\lambda_lf(x_l)\Bigr)\Big/\E\exp\Bigl(\sum_l\lambda_lf(x_l)\Bigr)
+\]
+with respect to the law of the input, the input has slope $p_l$ on $(x_l,x_{l+1})$ for $1\le l<k$ and slope $p_0$ outside $[x_1,x_k]$. Since $A = f+D$, under this tilted input we have $\E\exp(\sum_l\lambda_lD(x_l)) = 1$. By locality the expectation factorizes, which implies that $\prod_l\mathcal{J}(p_{l-1},p_l) = 1$ for cycles of length two and three. Hence $\log\mathcal{J}(p,q) = j(p)-j(q)$ for a function $j$, and differentiating at $p = q = m$, we find $j'(m) = \E_{m,m}D(0)/\sigma^2 = m^2/(2\sigma^2)$. The identity extends to small complex $p$ and $q$ by analyticity of the corresponding expectations with $D$ replaced by the local variables $D_r$.
+
+The second consequence (Lemma~\ref{st:19.7}) relates two admissible unit kernels with the same $\sigma$. Fix $k_1\ge1$. Let $\Theta$ be large, let $r\coloneqq(\log\Theta)^4$, and let $O\subset[x_-,x_+]$ be a set of at most $\Theta^{k_1}$ observation sites, with $x_-,x_+\in O$. Let the input be $B$. Then the laws of the vectors
+\[
+\Bigl(A(x_-)-B(x_{-}-2r),\ \bigl(A(x)-A(x_-)\bigr)_{x\in O},\ B(x_++2r)-A(x_+)\Bigr)
+\]
+for the two kernels differ in total variation by at most $C_N\Theta^{-N}$, for every $N$. The middle increments have Brownian law by invariance, and the joint Fourier transform of the two outer variables, tested against a function of the middle ones, factorizes by locality; the factors are of the form \eqref{eq:2.42} at imaginary slopes, hence explicit and the same for both kernels. Fourier inversion is possible because the independent input increments on $[x_{-}-2r,x_{-}-r/2]$ and $[x_++r/2,x_++2r]$ smooth both outer variables.
+
+The third consequence (Lemma~\ref{st:19.8}) relates the probabilities of events in which the output stays below one deterministic function and the input stays above another. Let $\mathfrak{l}\le\mathfrak{u}$ be deterministic functions on an interval of length at most $\Theta^{k_1}$ with $\mathfrak{u}-\mathfrak{l}\ge10(\log\Theta)^4$ and with oscillation at most $(\log\Theta)^4$ on intervals of length $4r$. Then the probabilities of the event $\{A\le\mathfrak{u}\text{ on }O_A,\ B\ge\mathfrak{l}\text{ on }O_B\}$, for finite sets $O_A,O_B$ of at most $\Theta^{k_1}$ sites, differ by at most $C_N\Theta^{-N}$ for the two kernels. The proof reads the line from left to right and observes, at each place, only one of the two profiles. Where the output is far above $\mathfrak{l}$, it observes the output and checks $A\le\mathfrak{u}$; the condition $B\ge\mathfrak{l}$ then holds automatically there, since $A-B$ is small. Where the output comes close to $\mathfrak{l}$, it switches to the input and checks $B\ge\mathfrak{l}$, until the input comes close to $\mathfrak{u}$. Each maximal stretch of observations of the output is a block as in the previous paragraph, and the stretches of observations of the input involve only Brownian increments, whose law is the same for both kernels.
+
+\emph{The adjoint identity for the landscape} (Proposition~\ref{st:20.12}). Let $\mu\coloneqq\int_\R\Law(B+c)\,\dd c$, the $\sigma$-finite measure of a Brownian motion with an independent vertical offset distributed as Lebesgue measure, and for a function $F$ of continuous functions let $RF(f)\coloneqq F(-f)$. Both evolutions preserve $\mu$, by Brownian invariance and since they commute with the addition of constants. For all measurable $F,G\ge0$,
+\begin{equation}\label{eq:2.43}
+\int G\,(\mathsf{Q}_tF)\,\dd\mu = \int(\mathsf{Q}_t^*G)\,F\,\dd\mu, \quad\text{where}\quad \mathsf{Q}_t^*\coloneqq R\,\mathsf{Q}_t\,R.
+\end{equation}
+We obtain \eqref{eq:2.43} from TASEP, the totally asymmetric simple exclusion process. On the ring $\Z/n\Z$, the time reversal of TASEP with respect to its invariant measure is TASEP conjugated by the exchange of particles and holes, which is the negation of the height function. This identity persists on $\Z$ in an integrated form, and it passes to the limit by the convergence of TASEP to the KPZ fixed point \cite[Theorems 3.8 and 3.9]{MQR21} and the identification of the KPZ fixed point with the landscape evolution \cite[Corollary 4.2]{NQR20}. We know no analogue of \eqref{eq:2.43} for $\mathsf{P}_t$, and we do not need one.
+
+\emph{Telescoping.} Let $L_0$ and $V_0$ be independent random functions of the form $B'(x)-|x|+c'+\varphi(x)$, where $B'$ is a two-sided Brownian motion with variance $\sigma^2$, the number $c'$ is real, and $\varphi$ is Lipschitz with compact support and $\varphi(0) = 0$. We call such functions barriers. Let $F(f)\coloneqq\P(f\ge L_0)$ and $G(f)\coloneqq\P(f\le-V_0)$, with inequalities on all of $\R$. Let $\delta\coloneqq t/n$. By the semigroup property and \eqref{eq:2.43},
+\begin{equation}\label{eq:2.44}
+\int F\,(\mathsf{P}_t-\mathsf{Q}_t)G\,\dd\mu = \sum_{l=0}^{n-1}\int\bigl(\mathsf{Q}_{l\delta}^*F\bigr)\bigl(\mathsf{P}_\delta-\mathsf{Q}_\delta\bigr)\mathsf{P}_{(n-1-l)\delta}G\,\dd\mu.
+\end{equation}
+Here $\mathsf{Q}_u^*F(f) = \P(f\ge L)$, where $L$ is the evolution of $L_0$ over time $u$ by the landscape with the roles of the two endpoints exchanged, and $\mathsf{P}_vG(f) = \P(f\le-V)$, where $V$ is the analogous evolution of $V_0$ by $M$. Each summand is the difference of the $\mu$-integrated probabilities of the events $\{f\ge L,\ \mathcal{P}_\delta f\le-V\}$ and $\{f\ge L,\ \mathcal{Q}_\delta f\le-V\}$, events defined by the two random functions $L$ and $V$ around a single short time step. We use the reference evolution on the left of the short step precisely so that both $L$ and $V$ are present in each summand. The main estimate of the step is that each summand is $o(\delta)$ as $\delta\to0$, uniformly in $l$ (Lemma~\ref{st:20.23}). In the units of the short step, with $\Theta = \delta^{-1}$, the comparison of Lemma~\ref{st:19.8} applies wherever $L$ and $-V$ are separated by at least $10\delta^{1/3}(\log\Theta)^4$, with an error $O(\Theta^{-N})$. The integrated probability that the event occurs while $L$ and $-V$ come closer than this is $o(\delta)$: near such a place, the input and the two random functions $L$ and $-V$ must stay ordered for a unit of time on both sides. After the increments of the three functions are replaced by those of three independent Brownian motions, at a controlled cost, the Karlin--McGregor formula \cite{KM59} bounds the probability of this event by a constant times the sixth power of the distance between $L$ and $-V$ at that place. Summing over $l$, we find that the left side of \eqref{eq:2.44} is at most $n\cdot o(t/n)$, which tends to zero as $n\to\infty$. Since the left side does not depend on $n$, it vanishes, which implies that
+\begin{equation}\label{eq:2.45}
+\int F\,\mathsf{P}_tG\,\dd\mu = \int F\,\mathsf{Q}_tG\,\dd\mu
+\end{equation}
+for all barriers $L_0$ and $V_0$ (Theorem~\ref{st:20.24}). Finally, \eqref{eq:2.45} for all barrier data determines the transition probabilities. The Cameron--Martin formula removes the randomness of the barriers, which gives the analogue of \eqref{eq:2.45} for deterministic functions in place of $L_0$ and $V_0$; approximation of narrow wedges by steep cones then identifies the joint laws of input and output under $\mu$ on cylinder events, and continuity of both evolutions and the full support of $\mu$ give the statement for every input.
+
+\subsection{Step 8: identification of the limit}\label{sec:2.10}
+For a narrow wedge combination $f$ with rational sites and values, and rational times $s<t$, let $\mathfrak{h}_{t-s}f(y)\coloneqq\sup_x\{f(x)+\mathcal{L}(x,0;y,t-s)\}$; by \cite[Corollary 4.2]{NQR20} this is the KPZ fixed point of \cite{MQR21} started from $f$. The characterization theorem \cite[Theorem 1.3]{DZ24} states the following. Let $K_{s,t}$, for rational $s\le t$, be random operators on narrow wedge combinations with rational sites and values such that: $K_{s,t}f$ has the law of $\mathfrak{h}_{t-s}f$ for each $f$; the families $(K_{s_l,t_l}f)_f$ are independent for disjoint intervals $[s_l,t_l]$; if $g\le K_{s,r}f$, then $K_{r,t}g\le K_{s,t}f$; and $K_{s,t}(f+c) = K_{s,t}f+c$ for rational $c$. Then there exists a directed landscape $\mathcal{L}'$ with $K_{s,t}f(y) = \sup_x\{f(x)+\mathcal{L}'(x,s;y,t)\}$ for all rational $s<t$ and all such $f$.
+
+We apply this theorem to $K_{s,t}f(y)\coloneqq a^{-1}\max_x\{af(x)+M(s,bx;t,by)\}$. The first hypothesis is Theorem~\ref{st:20.24} of Step~7, after the change of variables $x\mapsto bx$ and division by $a$. The second is the independence of $M$ on disjoint time intervals, the third follows from metric composition, and the fourth is immediate. Hence $M(s,x;t,y) = a\mathcal{L}'(x/b,s;y/b,t)$ at rational times, and at all times by continuity. Since the law of every subsequential limit of $M_N$ is that of $a\mathcal{L}(x/b,s;y/b,t)$, the whole sequence converges. The law of $\mathcal{H}$ is then determined by the variational formula, the law of $\sigma\mathbb{B}$ of $\mathcal{H}(s,\cdot)-\mathcal{H}(s,0)$, and its independence of $M$ on later times. This proves Theorem~\ref{st:1.5} (Section~\ref{sec:21}).
+
+For Theorem~\ref{st:1.6}, recall that $Y_t = \gamma(-t)$ and $A_t = F_{-t,0}(Y_t,0)$, where $\gamma$ is the backward semi-infinite geodesic ending at $(0,0)$, and recall the Airy$_2$ process $\mathcal{A}_2$ from Section~\ref{sec:1}. By the variational formula, $Y_N$ is the maximizer of $x\mapsto H(-N,x)+F_{-N,0}(x,0)$, and $A_N$ is the value of the second term at the maximizer. In the limit, after the change of variables $x = bN^{2/3}z$, subtraction of $H(-N,0)+gN$ and division by $aN^{1/3}$, the first term becomes $\sigma\mathbb{B}(bz)/a$, which has the law of $\sqrt2\,\mathbb{B}(z)$ since $\sigma^2b/a^2 = 2$, and the second term becomes $z\mapsto\mathcal{L}(z,-1;0,0)$, which has the law of $\mathcal{A}_2(z)-z^2$ by time reversal \cite{BSS24} and the law of the landscape with one endpoint fixed \cite{DOV22}. The two terms are independent. Hence $Y_N/(bN^{2/3})$ converges in law to the maximizer $Z$ of $\sqrt2\,\mathbb{B}(z)+\mathcal{A}_2(z)-z^2$, and $(A_N-gN)/(aN^{1/3})$ converges jointly to $\mathcal{A}_2(Z)-Z^2$. Convergence of moments follows from the tail bounds of Steps~1 and~3.
+
+\subsection{Comparison with previous approaches}\label{sec:2.11}
+The exponent $1/3$ and Tracy--Widom fluctuations were first proved for exactly solvable models. For the longest increasing subsequence of a random permutation, equivalently Poissonian last passage percolation, this was done in \cite{BDJ99}, and for last passage percolation with geometric and exponential weights in \cite{Joh00a}. The transversal exponent $2/3$ was proved in \cite{Joh00b}. The directed landscape was constructed in \cite{DOV22} as the limit of Brownian last passage percolation, and convergence to it has been proved for other exactly solvable models, for example in \cite{DV21,Wu26,ACH26,Zha25}; see also \cite{Vir20} for convergence to the KPZ fixed point. These results use exact formulas at some step. Without exact formulas for the model itself, the known convergence results concern sequences of models that approach an exactly solvable model along a parameter. Examples are exclusion processes whose jump laws are close to that of TASEP \cite[Section 7]{DZ24} and directed polymers in the intermediate disorder regime \cite{Ran23}. In \cite{DZ24}, the analysis of truly non-integrable models, such as first and last passage percolation with general weights, is described as far out of reach. These two models are treated in the companion papers \cite{BYZ26a,BYZ26b}. For the model of this paper, the scales $t^{2/3}$ and $t^{1/3}$ of $Y_t$ and $A_t$ were predicted in \cite{BCK14}, and the Brownian behavior of the stationary profile was conjectured in \cite[Conjecture 3]{BK18}.
+
+A second approach uses a stationary version of the model with an explicit stationary measure of product form. In \cite{CG06}, Cator and Groeneboom proved the exponent $1/3$ for Hammersley's process. Their proof uses an identity that relates the variance of the stationary height to the location of a second class particle. The method was applied to the corner growth model in \cite{BCS06}, to the asymmetric simple exclusion process in \cite{BS10}, to the stationary KPZ equation in \cite{BQS11} and to the log-gamma polymer in \cite{Sep12}. In \cite{BKS12} it was carried out for a class of deposition processes that includes totally asymmetric zero range processes with concave jump rates, which have no known exact formulas. In all these works the stationary measure is explicit and of product form, it is an input, and the variance identity is proved by a computation that uses it. In our setting the stationary profile $W$ exists by \cite{BCK14}, but its law is not known, and its Brownian increments are an output of the proof (Step~6). The identity \eqref{eq:2.18} plays the role of the variance identity. However, it concerns the point-to-point problem and holds without any information on the stationary measure. It is proved by the Mecke formula and an integration by parts in the position of a single Poisson point.
+
+A third line of work bounds or relates the exponents without determining them. Kesten proved the bound $\chi\le1/2$ for first passage percolation \cite{Kes93}, and Newman and Piza proved that the variance of passage times diverges in two dimensions \cite{NP95}. Chatterjee proved the relation $\chi = 2\xi-1$ for first passage percolation under assumptions on the existence of the exponents \cite{Cha13}, and Auffinger and Damron simplified the proof \cite{AD14}; W\"uthrich proved a scaling identity of this type for Brownian motion in a Poissonian potential \cite{Wut98a}. For rotationally invariant first passage percolation, which includes the Poisson model of Howard and Newman \cite{HN97}, Basu, Sidoravicius and Sly proved concentration on the scale of the standard deviation and a version of the relation $\chi = 2\xi-1$ \cite{BSS23}. Step~1 proves results of this kind for our model, at the scales $q_t$ and $B_t$: the relation $\chi = 2\xi-1$ is built into the definition $B_t = \sqrt{tq_t}$, and Step~1 proves that $q_t$ and $B_t$ are the height and transversal scales. The second relation, $\chi = \xi/2$, which corresponds to the Brownian stationary measure, comes from the identity \eqref{eq:2.19} together with the bound $\E\mathcal{B}_{12}\asymp1$ of Step~3. This second relation is what determines the exponents.
+
+A fourth line of work identifies a limit by comparison with a reference model. Quastel and Sarkar \cite{QS23} related the transition probabilities of finite-range exclusion processes to those of TASEP, and Dauvergne and Zhang \cite[Section 7]{DZ24} proved convergence to the directed landscape when the jump law is close to that of TASEP. In these works the two models are related before the limit, and the errors are small because the models are close. In Step~7 the comparison takes place in the limit, between two evolutions that are not known to be close. They share the Brownian invariant measure, the variational structure, locality and shear invariance, and the slope identity \eqref{eq:2.42} turns these common properties into a comparison of single short time steps. The asymptotic independence of Step~5 shows that a variable attached to a point selected by the geodesics is asymptotically independent of $\tau/T$ and of the rescaled values of $P_T$, and has a deterministic limiting mean, without any description of the configuration seen from that point.

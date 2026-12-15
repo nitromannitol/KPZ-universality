@@ -1,0 +1,422 @@
+\section{The cost scale and the width}\label{sec:4}
+
+The cost scale $A_m$ and the width $w_m$ of Section~\ref{sec:2.5} are defined in terms of open crossings. We show that $w_m$ also measures the transverse displacements allowed by the norm at deficit $A_m$. In particular this comparison applies at every $m$, before taking any limit of the rescaled passage times. To prove it we need estimates for paths that start and end inside a slab and may cross a row many times.
+
+\begin{proposition}\label{st:4.1}
+Suppose the law of $W$ is absolutely continuous and $\E W^p<\infty$ for some $p>1$. Fix $\rho_*>0$. Uniformly over indices $M\in[M_0,\infty]$ and labels $|d|\le A_*-\rho_*$ in the corresponding law, the deterministic estimates \eqref{eq:4.1}, \eqref{eq:4.14}, \eqref{eq:4.17} and \eqref{eq:4.18} hold. For caps admissible at height $m$ the probability bounds \eqref{eq:4.12} and \eqref{eq:4.13} also hold uniformly.
+\end{proposition}
+
+We use the same law for all centering constants in each argument. When passing to a different law in \eqref{eq:2.10} we allow the margin to decrease to $\rho_*/2$, by \eqref{eq:2.4}. All bounds hold for any choice of the contact $v(d)$.
+
+\subsection{Stopped traversals}\label{sec:4.1}
+Recall from Section~\ref{sec:2.5} that $a_m(y)\ge m\psi_d(y/m)$, with a uniform lower bound $c|y|$ for $|y|\ge Cm$. We refer to this growth at infinity as \emph{coercivity}. In that region $\Pb(R_0^m(y)>-c'|y|)\le Ce^{-c''|y|}$. The free score is integrable and the absolute first moment of its maximizing displacement is $O(m)$.
+
+For $m\ge2$ the function $a_m$ has nondecreasing first differences. To see this, we take expectations in the ordered crossing inequality of Section~\ref{sec:2.4} with $(i,i',j,j')=(0,1,y,y+1)$ and use translation invariance to get $2a_m(y)\le a_m(y-1)+a_m(y+1)$. These differences are bounded in absolute value. To move the endpoint one step in either direction we replace the last vertical step by a horizontal and a vertical step, erasing loops. The two added edges have deterministic locations, hence their expected costs are bounded.
+
+We consider a sequence of independent open strips of prescribed positive heights and a bounded positive stopping time for the filtration obtained by revealing whole strips in order. Starting at a fixed station, we allow a rule to use all the revealed data to choose a crossing of the union up to the stopping time. We claim that if the score and displacement are integrable, the expected score is nonpositive. This holds for any $d,b$ satisfying $\mu(x,t)+dx+bt\ge0$ for all $(x,t)$, using score $-\cost(\pi)-dx-bt$ at displacement $(x,t)$.
+
+We now prove the claim. We repeat the rule above the last revealed row, translating the starting point to the station reached. Each repetition starts its own sequence of prescribed heights. Conditioning on each possible last index and terminal station leaves the edges used in future strips independent with their original law. The successive scores and displacements are therefore i.i.d.\ and satisfy the strong law \cite[Theorem~2.4.1]{Dur19}. In particular after $k$ repetitions the endpoint lies eventually in a deterministic box of radius $Ck$ almost surely. For every rational $\epsilon>0$, by \eqref{eq:2.5} and a summable union bound, eventually almost surely all passages between points in the box with separation at least $\epsilon k$ cost at least the norm of their displacement minus $C\epsilon k$. At shorter distances this follows from nonnegativity. Applying the supporting inequality to the entire displacement shows that the limsup of the cumulative score divided by $k$ is at most zero. The strong law proves our claim.
+
+In particular $\E U_0^m\le0$ and $d_m\le2\E(U_0^m)^-$. We have subadditivity in $m\ge2$ both for $e_m$ and for $\E(U_0^m)^-$. For the first we concatenate the fixed displacements minimizing the two mean deficits. For the second we start a free optimizer at the endpoint of the first one in the independent strip above and use $(x+y)^-\le x^-+y^-$. Since $m^\xi$ is subadditive as well, we obtain $A_{km}\le2kA_m$. By boundedness of the first differences, coercivity and Lemma~\ref{st:2.5},
+\begin{equation}\label{eq:4.1}
+cA_m\le w_m,\qquad|j_m|+w_m+A_m\le Cm\qquad\text{and}\qquad A_m\le C\sqrt m\log^4(2+m).
+\end{equation}
+Note that $a_m(j_m)\le A_m$. By boundedness of the first differences, at least $\lfloor cA_m\rfloor$ consecutive stations on either side of $j_m$ have mean deficit at most $2A_m$ for some $c>0$. The same argument, together with coercivity, gives $c_{H_0}V\le w_m[V]\le C_{H_0}m$ for $A_m\le V\le H_0m$ at each fixed $H_0<\infty$.
+
+\begin{definition}
+For $V\ge A_m$ we call $V$ a \emph{budget} at height $m$ and $\{y:a_m(y)\le2V\}$ the \emph{affordable interval} for $V$. We refer to its elements as \emph{affordable displacements}. When no budget is specified we take $V=A_m$.
+\end{definition}
+
+Until Section~\ref{sec:4.7} we work with caps admissible at size $m$. We can use the same cap at heights between $m^\delta$ and $m^D$ for any fixed $0<\delta<D<\infty$, by increasing $C_*$. For brevity we use $W$ for the width $w_m[V]$ whenever we work with a specified budget. We write $W^{[\infty]}$ when we need to refer to the original edge cost.
+
+\subsection{Endpoint changes}\label{sec:4.2}
+Fix $0<\delta<\xi/4$ and let $a_0\coloneqq m^\delta$. In a prescribed translated box of radius at most a fixed power of $m$ the following estimates hold simultaneously for all endpoints, with overwhelming probability. If a path $\pi$ of displacement $(x,t)$ has $t\le0$ or $|x|>C_0t$, then
+\[
+R(\pi)\le-\kappa(|x|+|t|)+Ca_0.
+\]
+This follows from the cone bound of Section~\ref{sec:2.1} by summing \eqref{eq:2.5} at distances above $a_0$ and using nonnegativity at shorter distances. The path may leave the box.
+
+For a path from $(i,s)$ to $(j,t)$ with $s<t$, we take the first hit of row $t$ and the last hit of row $s$ before this. Let $i',j'$ denote the stations of these hits in travel order and $\pi^\circ$ the intervening open crossing. We define $B_\pi\coloneqq|i-i'|+|j-j'|$. When both hits are in the box, applying the preceding bound to the two portions with zero vertical displacement gives
+\begin{equation}\label{eq:4.2}
+R(\pi)\le R(\pi^\circ)-\kappa B_\pi+Ca_0.
+\end{equation}
+If $t-s\ge2$, an open crossing of the \emph{original} endpoints is available with score at least
+\begin{equation}\label{eq:4.3}
+R(\pi^\circ)-C(B_\pi+a_0).
+\end{equation}
+We use the vertical steps at $i,j$ and join horizontally on the first and last interior rows, then erase loops. For every specified horizontal join of length $r$ the probability that its cost exceeds $C(r+a_0)$ is at most $Ce^{-c(r+a_0)/(M+1)}$ by the exponential bound in the proof of Lemma~\ref{st:2.1}. There are polynomially many choices, and the two new vertical steps cost at most $2(M+1)$. The change in the linear centering is $O(B_\pi)$.
+
+\subsection{One-point probabilities}\label{sec:4.3}
+We now use both inequalities for power means from Section~\ref{sec:3}. The first allows us to improve the exponent in a tail estimate for a score. We use the second to bound a mean deficit given a lower bound on the probability of a good crossing. In this subsection let $X$ denote either $U_0^m$ or $R_0^m(y)$ at height $m\ge2$, and let $M_X\coloneqq\E|X|$.
+
+\begin{lemma}\label{st:4.2}
+There exists a constant $\chi>1$ such that for all $t\ge1$,
+\[
+\Pb\{X\le-t(M_X+m^\xi)\}\le Ct^{-\chi}.
+\]
+If $M_X\ge m^\xi$ then $\Pb(X\le-M_X/4)\ge c_*>0$. At each fixed $\eta>0$ and for all $H\ge0$,
+\begin{equation}\label{eq:4.4}
+\Pb\{R_0^m(y)\ge-H\}\ge\eta\quad\Longrightarrow\quad a_m(y)\le C_\eta(H+d_m+m^\xi).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first take $m$ large. Let $N\coloneqq m+|y|$ in the fixed case and $N\coloneqq m$ in the free case. We restrict the paths to the rectangle with horizontal range $[-C_1N,C_1N]$ between rows $0$ and $m$, with $C_1$ large and fixed. In the notation of Section~\ref{sec:3} we take initial station $0$ and offsets $b_{0j}=-dj-mb(d)$, with $j=y$ or $j$ ranging over all terminal stations, respectively. We write $\widehat X$ for the resulting maximum with the proxy costs of Lemma~\ref{st:3.6}. We have
+\[
+\widehat X\le X+C_0\quad\text{and}\quad\Pb(|\widehat X-X|>C_0)\le Ce^{-cN/(M+1)}.
+\]
+The first inequality follows from Corollary~\ref{st:3.7}. For the second inequality, it suffices by the same corollary to confine an original optimizer to this rectangle. A prescribed trial costs $O(N)$ outside an event of probability $Ce^{-cN/(M+1)}$, by the exponential bound in the proof of Lemma~\ref{st:2.1}. In the free case we sum the far displacement deviations of Section~\ref{sec:4.1} beyond $C_2N$, choosing $C_2$ large enough that the score there would be below the vertical trial. The cost of the optimum is then $O(N)$, and \eqref{eq:2.2} bounds its length. The $L^2$ norms of both scores are $O((M+1)N)$ by the deterministic trial and the far deviation bound on the free positive part. We define $\widehat B\coloneqq\E|\widehat X|+m^\xi$. By Cauchy--Schwarz we have
+\[
+\widehat B=M_X+m^\xi+O(1).
+\]
+
+\subsubsection*{Conditional log concavity}
+Let $I$ denote the observation in Lemma~\ref{st:3.6} and let $F_I(t)\coloneqq\Pb_I(\widehat X\le t)$. By the lemma the event defining $F_I$ is given by affine inequalities jointly in the hidden sums and $t$. Its indicator times the product uniform density is log concave. The marginal $F_I$ is therefore log concave by Pr\'ekopa's theorem \cite{Pre73}.
+
+We give the short integration argument needed here. To eliminate one scalar variable, let $f_1,f_2$ be the sections at two choices of the remaining parameters, with positive integrals $a,b$, respectively. If either integral vanishes, the desired inequality is immediate. Let $u,v$ denote the respective quantile functions on $(0,1)$ after normalization. The densities are positive and continuous in the interiors of their intervals of positivity by concavity of their logarithms. We have $u'=a/f_1(u)$ and $v'=b/f_2(v)$. At a convex combination of the two parameter vectors with weights $1-\theta$ and $\theta$ in $(0,1)$ we integrate just over the image of $(1-\theta)u+\theta v$. The section there dominates $f_1(u)^{1-\theta}f_2(v)^\theta$ and the derivative of this change of variables dominates $(u')^{1-\theta}(v')^\theta$. Their product integrates to at least $a^{1-\theta}b^\theta$. Iteration proves the claim, including when the conditional score distribution has atoms.
+
+\subsubsection*{The two conditional estimates}
+We keep the same observation $I$ at all thresholds. Let $s\ge\widehat B/32$ and take either $E\coloneqq\{\widehat X\le-s\}$ or $E\coloneqq\{\widehat X>s\}$. We write $E'$ for the event with $s$ replaced by $s/2$. We apply Lemma~\ref{st:3.6} with $n=N$, $B=4$ and $c=1/2$. Note that the rectangle has $O(N^2)$ edges, and all the crossings in the test have at least $N$ steps. By coercivity $N\le C(m+M_X)$. This implies that $s\ge c'N^\xi$ and $U=\sqrt s$ bounds the costs for large $m$. For the function $f$ in that lemma we take $(\sigma,t)=(1,-3s/4)$ in the first case and $(-1,-3s/4)$ in the second. Let $g\coloneqq\mathcal{T}f$. In both cases
+\[
+\Pb_I(E)-Ce^{-c\sqrt s}\le g\le\Pb_I(E')+Ce^{-c\sqrt s}.
+\]
+Let $\chi\coloneqq2/q>1$ for the exponent $q$ in \eqref{eq:3.6}. Since $0<f\le1$, we have $\E f^q\le\E f\le\E f^\alpha$. From \eqref{eq:3.6} we obtain $\E g^2\le C(\E f)^\chi$ and $\E g^{-\alpha}\le C/\E f$. In particular
+\begin{equation}\label{eq:4.5}
+\E\Pb_I(E)^2\le C\Pb(E')^\chi+Ce^{-c\sqrt s}.
+\end{equation}
+For fixed $p_*,\tau_0>0$, some $b=b(p_*,\tau_0)>0$ satisfies, for all sufficiently large $s$,
+\begin{equation}\label{eq:4.6}
+\Pb(E)\ge p_*\quad\Longrightarrow\quad\Pb\{\Pb_I(E')<b\}\le\tau_0.
+\end{equation}
+To see this, note that $\E f\ge p_*/2$ under the hypothesis. We take $b$ small enough that $2C(2b)^\alpha/p_*\le\tau_0$. For large $s$, the event on the right implies $g\le2b$, which has probability at most $\tau_0$ by the negative moment bound.
+
+\subsubsection*{From conditional estimates to the lower tail}
+On $F_I(s)\ge1/2$, we obtain by log concavity at the midpoint $-s$ that $F_I(-3s)\le2F_I(-s)^2$. The probability of the complementary observation set is at most $4\E\Pb_I(\widehat X>s)^2$. It follows from \eqref{eq:4.5} that
+\begin{equation}\label{eq:4.7}
+\Pb(\widehat X\le-3s)\le C\Bigl(\Pb(\widehat X\le-s/2)^\chi+\Pb(\widehat X>s/2)^\chi+e^{-c\sqrt s}\Bigr).
+\end{equation}
+Taking $s=t\widehat B/3$ and using Markov's inequality bounds the right hand side by $Ct^{-\chi}$. For large $t$, the event $X\le-t(M_X+m^\xi)$ implies $\widehat X\le-t\widehat B/2$ by $\widehat X\le X+C_0$ and the comparison of scales. We obtain the first conclusion by enlarging $C$ for bounded $t$. Integration yields $\|X^-\|_r\le C_r(M_X+m^\xi)$ for $1<r<\chi$. Since both scores have nonpositive mean, we have $\E X^-\ge M_X/2$. When $M_X\ge m^\xi$, the contribution to this expectation from $X^-\ge M_X/4$ is at least $M_X/4$, proving the probability lower bound by H\"older's inequality.
+
+\subsubsection*{Recovering the mean deficit}
+To prove \eqref{eq:4.4} we take $X=R_0^m(y)$ and assume its hypothesis. It suffices to treat $M_X\ge m^\xi$. Let $K\coloneqq2d_m/\eta$. Since $\E X^+\le d_m$, Markov's inequality, the preceding lower tail bound and the comparison to $\widehat X$ give for large $m$
+\[
+\Pb\{-H-C_0\le\widehat X\le K+C_0\}\ge\eta/3\quad\text{and}\quad\Pb\{\widehat X\le-M_X/5\}\ge c_*/2.
+\]
+The first event has conditional probability at least $\eta/6$ on a set of observations of probability at least $\eta/6$. In \eqref{eq:4.6} we take $E=\{\widehat X\le-s\}$ with $s=M_X/5$, $p_*=c_*/2$ and $\tau_0=\eta/12$. We can thus find such observations with $F_I(-M_X/10)\ge b$. Let $H'\coloneqq H+C_0+m^\xi$. If $M_X/10>H'$, the secant of $\log F_I$ from $-H'$ to $K+C_0$ has slope at least $\eta/(6(H'+K+C_0))$. Here we use that the interval carrying the conditional mass is strictly to the right of $-H'$ and $\log$ has derivative at least one on $(0,1]$. Concavity gives
+\[
+b\le F_I(-M_X/10)\le\exp\left(-\frac{\eta(M_X/10-H')}{6(H'+K+C_0)}\right).
+\]
+This bounds $M_X$, hence $a_m(y)$, as claimed. If $M_X/10\le H'$ the bound holds directly.
+
+At bounded heights the cap is bounded. For fixed scores we have $|X|\le C(m+|y|)\le C'(m+M_X)$ by the trial and coercivity. For the free negative part we have $X^-\le Cm$ by the vertical trial. These deterministic bounds give the moment and probability assertions as above. For \eqref{eq:4.4}, the linear lower deviation bounds $|y|$ by $C_\eta(m+H)$ under the stated hypothesis, which suffices by the trial.
+\end{proof}
+
+\subsubsection*{Location of an endpoint}
+For $V\ge A_m$, $W=w_m[V]$ and $L,z\ge1$ we have the uniform location bound
+\begin{equation}\label{eq:4.8}
+\Pb\{\exists y:\ |y-j_m|\ge LW,\ R_0^m(y)\ge-zV\}\longrightarrow0\qquad\bigl((1+z)/L\to0\bigr).
+\end{equation}
+Let $\eta$ denote the probability of the event on the right side of $j_m$, and let $y_*\coloneqq j_m+\lceil LW\rceil$. The first station to the right of $j_m$ with deficit above $2V$ is within $W$ steps. Since $a_m(j_m)\le V$, discrete convexity gives $a_m(y_*)\ge LV$. The crossing of displacement $j_m$ ending at $y_*$ scores at least $-4V$ with probability at least $1/2$, since its expected negative part is at most $e_m+d_m$.
+
+Both events are decreasing in the costs. The probability of their intersection is at least the product of their probabilities by Harris's inequality \cite{Har60}. For completeness, in one coordinate the covariance equals half the expected product of the two differences on independent copies, which is nonnegative. Induction follows by conditioning on the last coordinate, since both conditional means retain their monotonicity. For the countable path events we pass to increasing finite lists of trials or their complements, using attainment for weak threshold tests. The same inequality holds for events increasing in the costs.
+
+On this joint event we exchange the two crossings at a common vertex as in Section~\ref{sec:2.4}. Their starting stations are $0$ and $y_*-j_m$ and their terminal stations are some $y\ge y_*$ and $y_*$, respectively. For $\eta>0$ we exclude $U^m_{y_*-j_m}>4d_m/\eta$, of probability at most $\eta/4$. With probability at least $\eta/4$ we therefore have $R_0^m(y_*)\ge-zV-4V-4d_m/\eta\ge-(z+4+4/\eta)V$. For $\eta\ge\eta_0>0$, the bound \eqref{eq:4.4} implies $L\le C_{\eta_0}(1+z)$. We reverse the station order for the other tail to complete the proof of \eqref{eq:4.8}.
+
+\subsection{Comparison between heights}\label{sec:4.4}
+We fix $H_0<\infty$. For $A_m\le V\le H_0m$ and $A_{2m}\le V'\le H_0V$ we claim that
+\begin{equation}\label{eq:4.9}
+w_{2m}[V']\le C_{H_0}w_m[V]\qquad\text{and}\qquad\max_{1\le r\le4m}d_r\le CA_m.
+\end{equation}
+The second inequality requires no hypothesis on the budgets. For the first inequality we fix $y$ with $a_{2m}(y)\le2V'$. By coercivity $|y|\le C_{H_0}m$. The expected negative part of $R_0^{2m}(y)$ is at most $2V'+d_{2m}\le3V'$. By Markov's inequality the optimum scores at least $-16V'$ with probability at least $3/4$. We split the optimizer at the first and last hits of row $m$, with stations denoted by $x_1,x_2$. Both end pieces are open, by simplicity and the degree-one boundary vertices. With overwhelming probability the middle piece scores at most $-\kappa|x_2-x_1|+Ca_0$ by Section~\ref{sec:4.2}. Here a coordinate trial and \eqref{eq:2.2} confine the entire path to a polynomial box.
+
+Each end score is bounded above by a free score from its fixed exterior endpoint, using path reversal and a half turn to view the top piece from that endpoint. These upper bounds have law $U_0^m$. Each is at most $16V$ with probability at least $15/16$. For large $m$, the intersection of these two events with the lower bound on $R_0^{2m}(y)$ and the bound for the middle piece has probability at least $1/2$. On this intersection both end scores are at least $-C_{H_0}V$ and $|x_2-x_1|\le C_{H_0}V$. By \eqref{eq:4.8} we can then arrange, with positive probability, that $x_1$ and $y-x_2$ both differ from $j_m$ by at most $C'_{H_0}w_m[V]$. Since
+\[
+y-2j_m=(x_1-j_m)+(x_2-x_1)+(y-x_2-j_m)
+\]
+and $w_m[V]\ge c_{H_0}V$, this implies the deterministic bound $|y-2j_m|\le C''_{H_0}w_m[V]$. Counting such $y$ proves the width bound.
+
+For the second inequality in \eqref{eq:4.9}, let $2(8m)^{\xi/2}\le r\le4m$. We split the optimizer to $j_{8m}$ at the first and last hits of row $r$. We may assume $d_r\ge r^\xi$, since otherwise $d_r\le Cm^\xi\le CA_m$. The two free upper bounds are independent since they use disjoint open strips. With probability bounded below the first is at most $-d_r/4$ and the second at most $2(8m-r)^\xi$. For this we apply Lemma~\ref{st:4.2} to the two free scores of heights $r$ and $8m-r$ when $d_{8m-r}\ge(8m-r)^\xi$, and Markov's inequality at the latter height otherwise. The middle piece scores at most $Ca_0$ with overwhelming probability, so
+\[
+\Pb\{R_0^{8m}(j_{8m})\le-d_r/4+Cm^\xi\}\ge c.
+\]
+Its negative part has mean at most $e_{8m}+d_{8m}\le A_{8m}\le16A_m$, which implies that $d_r\le C'A_m$. For smaller $r$ the bound follows from $d_r\le Cr$ by Section~\ref{sec:4.1}. An increase of constants handles bounded $m$ in both assertions of \eqref{eq:4.9}.
+
+\subsubsection*{Joining to a prescribed row}
+We need a deterministic choice of displacement for each intermediate height, with a mean cost bound in units of $A_m$. Let $\nu_0\coloneqq j_m/m$. For $0\le r\le2m$ there exist integers $k_r$ with $k_0=0$ and $k_m=j_m$ satisfying
+\begin{equation}\label{eq:4.10}
+|k_r-\nu_0r|\le Cw_m\qquad\text{and}\qquad\E|R_0^r(k_r)|\le CA_m.
+\end{equation}
+For $r=m$ we have $\E|R_0^m(j_m)|\le e_m+2d_m$. For $0<r<m$ let $k_r$ be an integer median of the displacement of the free optimizer at height $r$. For $0<r\le m$ let $c_r\coloneqq j_m-k_{m-r}$. We first claim that for fixed $H>0$,
+\[
+\sup_{1\le r\le m}\Pb\{\exists y:\ |y-c_r|>Lw_m,\ R_0^r(y)\ge-HA_m\}\longrightarrow0\qquad(L\to\infty)
+\]
+uniformly in $m$. At $r=m$ this follows from \eqref{eq:4.8}. Otherwise we work on one side of $c_r$ and select the first qualifying path in a fixed enumeration. In the independent strip above, the free optimizer from that endpoint has displacement on the same side of its median, inclusive, and score at least $-CA_m$ with probability at least $1/4$, by \eqref{eq:4.9} and Markov's inequality. The concatenation ends more than $Lw_m$ from $j_m$ and scores at least $-(H+C)A_m$. Applying \eqref{eq:4.8} at height $m$ with $V=A_m$ and $z=\max(1,H+C)$ proves the claim on either side.
+
+For $0<r<m$ we choose $H,L$ so that with probability at least $7/8$ the free optimizer has both the score and location bounds, using \eqref{eq:4.9} once more. Then $|k_r-c_r|\le Lw_m$, since every median lies in an interval of mass greater than $1/2$. With probability at least $1/4$ each, a crossing meeting both bounds ends on the left or on the right of $k_r$, including $k_r$. Applying a half turn about the midpoint between $(0,0)$ and $(k_r,r)$ and reversing the path in the left event gives a crossing starting between $0$ and $2Lw_m$ and ending at $k_r$. The score is unchanged by these operations. The transformed event and the right event are decreasing in the costs. Positive association and the ordered crossing inequality therefore give
+\[
+\Pb\Bigl\{R_0^r(k_r)+\max_{0\le i\le2Lw_m}U_i^r\ge-2HA_m\Bigr\}\ge1/16.
+\]
+To remove the maximum, let $J$ be any interval of $w_m$ consecutive starts. We choose the unique station on row $-m$ from which the affordable interval for $A_m$ translates to $J$ on row zero. Let $i$ be the first station maximizing $U_i^r$ over $J$. Conditional on the upper strip, the expected negative part of the optimum score from the chosen station to $i$ is at most $2A_m+d_m\le3A_m$. With conditional probability at least $1/2$ this score is at least $-6A_m$. For $z>0$ we obtain
+\[
+\Pb\Bigl\{\max_{i\in J}U_i^r>(6+z)A_m\Bigr\}\le2\Pb\{U_0^{m+r}>zA_m\}\le\frac{2d_{m+r}}{zA_m}.
+\]
+A bounded number of these intervals covers the starts in the previous display with threshold $-2HA_m$. By \eqref{eq:4.9} we may choose $z$ large enough to exclude all such exceedances at probability cost at most $1/32$. This yields
+\[
+\Pb\{R_0^r(k_r)\ge-(2H+6+z)A_m\}\ge1/32.
+\]
+If $r\ge m^{\xi/2}$ and $m$ is large, we apply \eqref{eq:4.4} at height $r$ to this last estimate and use $\E(R_0^r(k_r))^+\le d_r$ to get the moment bound in \eqref{eq:4.10}. At smaller heights $|k_r|\le Cr$ by the free displacement first moment. A trial through an interior row bounds the negative part in mean by $Cr$, and $d_r$ bounds the positive part. We use the vertical convention at $r=1$, for which $k_1=0$.
+
+We next prove the first bound in \eqref{eq:4.10}. By concatenating the choices at $r,s$ with $r+s\le m$ we obtain a crossing scoring at least $-CA_m$ with probability at least $1/2$ for some fixed $C$. The location estimate at $r+s$ with this $C$ and sufficiently large $L$, together with $|k_{r+s}-c_{r+s}|\le Lw_m$, yields $|k_r+k_s-k_{r+s}|\le C'w_m$. Let $b_r\coloneqq k_r-r\nu_0$. Since $b_m=b_0=0$, we have
+\[
+|b_r+b_s-b_{(r+s)\bmod m}|\le C''w_m\qquad(0\le r,s<m).
+\]
+For $r+s>m$ this follows by applying the previous estimate to $(r+s-m,m-s)$ and $(m-s,s)$. We average the signed expression over $s$ modulo $m$. The last two terms cancel, and we obtain $|b_r|\le C''w_m$. For $m<r\le2m$ we let $k_r\coloneqq j_m+k_{r-m}$. Concatenation bounds the negative part in mean, and \eqref{eq:4.9} bounds the positive part. This proves \eqref{eq:4.10}.
+
+\subsection{Search over starts and transverse excursions}\label{sec:4.5}
+In \eqref{eq:4.11} and its proof we use $M$ for a height. We take the cap admissible at this height. For $V\ge A_M$, $W=w_M[V]$, a finite integer interval $J$ and $z\ge1$ we claim that
+\begin{equation}\label{eq:4.11}
+\Pb\{\max_{i\in J}U_i^M>zV\}\le C\left(\frac1z+\frac{\#J}{Wz^2}\right).
+\end{equation}
+Let $l$ be the least displacement with $a_M(l)\le2V$. On $[l,l+W]$ the expected negative parts of the fixed scores are at most $C_1V$, including the last point by the bounded first differences. For large $z$ let $K\coloneqq\lfloor c_0z\rfloor$ with $c_0>0$ small. We number successive independent strips of height $M$ from zero. In strip $j$ with $K\le j\le2K$ we test for a free score exceeding $zV$ from some station in $[jl,jl+KW]$. Let $p$ denote the common success probability of these independent tests.
+
+First we use only strip $K$ for the test. We connect from station zero to the maximizing station by $K$ displacements in $[l,l+W]$ chosen deterministically given that station. This is possible by distributing the integer excess over $Kl$ among $K$ slots of capacity $W$. We take the optimum from the selected station even on failure, in which case its value is bounded below by the score from $Kl$. The rule is integrable since only finitely many stations are involved. Its mean score is at most zero by Section~\ref{sec:4.1}. Its last strip contributes at least $zVp-d_M$ in expectation, while the preceding strips together contribute at least $-C_1KV$. We conclude that $zp\le C_1K+1$. For small enough $c_0$ and large $z$, this implies that $p\le1/2$.
+
+Next we stop at the first success, connecting as above by $j$ displacements. On total failure we use displacement $l$ in every strip through strip $2K$. Given the first successful index and its data, earlier tested strips have each been conditioned only on their individual failure by independence. The chosen displacements and starting sites are already determined. The expected negative part for each strip is at most $2C_1V$ since $1-p\ge1/2$. The same bound holds under total failure. The stopped rule of Section~\ref{sec:4.1} gives
+\[
+z\bigl(1-(1-p)^{K+1}\bigr)\le2C_1(2K+1).
+\]
+We decrease $c_0$ to make the right hand side at most $z/2$ for large $z$. Then $(K+1)p\le\log2$, so $p\le C/z$. We cover $J$ by at most $1+\#J/(KW)$ translates of the test interval and increase $C$ for bounded $z$. This proves \eqref{eq:4.11}.
+
+\subsubsection*{Disjoint occurrences}
+We record the van den Berg--Kesten inequality \cite{vdBK85} in the form used here. On finitely many independent bits we call a set of positions a \emph{certificate} for an increasing event if ones at all these positions guarantee the event. We say that the event occurs with this certificate in a word if all these positions contain ones. For two increasing events the probability of occurrence with disjoint certificates is at most the product of their probabilities.
+
+To see this, we take two independent copies of the word and condition on the unordered pair of bits at every position. On positions of disagreement the first word is uniform and the second complementary. For each pair of disjoint certificates compatible with the common bits, we require the first certificate in the first word and the second in the second word. On the coordinates of disagreement each condition prescribes some of the bits of the first word. We call the set of words satisfying such a prescription a \emph{subcube}. In the union over compatible pairs of certificates we replace specifications of zero in one coordinate of these subcubes by specifications of one. This cannot increase the cardinality of the union. To see this, let the two slices of a union denote the sections at zero and one in that coordinate. The new slice at one equals the union of the two old slices. The new slice at zero, from subcubes without a constraint on the coordinate, is contained in their intersection. We repeat this operation for every coordinate. The resulting union consists exactly of the first words in which the two events occur with disjoint certificates. The initial event implied occurrence of the two events in independent copies. Integrating proves the inequality. Disjoint occurrence is itself increasing and the union of the corresponding certificates certifies this event. Induction therefore proves the product bound for any finite number of events.
+
+We next transfer this inequality to the costs. We represent each cost by the generalized inverse distribution function at $1-U$, with independent uniforms $U$. We approximate $U$ from below by retaining finitely many binary digits. The event that a given score exceeds a fixed threshold is increasing in these independent bits. We allow the limiting upper endpoint cost when $U$ rounds to zero. A prescribed witnessing path has a certificate using only its own edges, by retaining all their one-bits. We take finite lists of paths, let the precision grow and then exhaust the lists. Monotonicity and almost sure continuity of the quantile at the sampled arguments give convergence of the strict tests from below.
+
+Let $\mathcal{P}_i$ for $1\le i\le k$ be countable collections of deterministic paths and let $G_i(\pi)\coloneqq c_i(\pi)\exp(\lambda_iR(\pi))$ for deterministic $c_i(\pi)\ge0$ and $\lambda_i>0$. We take an empty supremum of nonnegative quantities to be zero. We have
+\[
+\E\sup_{\substack{\pi_i\in\mathcal{P}_i\\\text{pairwise edge-disjoint}}}\prod_{i=1}^kG_i(\pi_i)\;\le\;\prod_{i=1}^k\E\sup_{\pi\in\mathcal{P}_i}G_i(\pi).
+\]
+To see this, we integrate the probability of disjoint strict exceedances over separate positive thresholds. For each realization the volume of those thresholds dominates the product for every allowed tuple, hence also the supremum.
+
+\subsubsection*{Control of transverse diameter}
+We return to the convention that $M$ denotes the cap.
+
+\begin{definition}
+We define the transverse coordinate $u(i,t)\coloneqq i-\nu_0t$ at height parameter $m$, recalling $\nu_0=j_m/m$. For a path $\pi$ let $\operatorname{diam}_u\pi$ denote the maximum of $u$ along $\pi$ minus its minimum.
+\end{definition}
+
+Let $A_m\le V\le H_0m$, $W=w_m[V]$ and $\gamma\in\R$. We consider all simple paths $\pi$ within $0\le t\le2m$ starting with $|u-\gamma|\le W$. For all sufficiently large $m$, uniformly in these parameters and $z\ge0$,
+\begin{equation}\label{eq:4.12}
+\Pb\left\{\sup_\pi\left(\frac{R(\pi)}{V}+c\,\frac{\operatorname{diam}_u\pi}{W}\right)>z\right\}\le Ce^{-cz}.
+\end{equation}
+The same estimate holds with the starting condition replaced by the terminal condition, by reversal and a half turn.
+
+Fix a sufficiently large constant $D$. Let $Z$ be the maximum score of any simple path in the same slab confined to $|u-\gamma|\le3DW$, with no constraint on the start. We include zero length paths. We first show that $\Pb(Z>B\sqrt DV)\le1/4$ for a large absolute $B$ and $m$ sufficiently large depending on $D$. The paths lie in a translated polynomial box. Every path exceeding this threshold has displacement of magnitude at least $cB\sqrt DV$ by nonnegativity and boundedness of the linear functional. With overwhelming probability it therefore has displacement in the forward cone, with vertical component at least $c'B\sqrt DV$. By \eqref{eq:4.2} there exists an open crossing with both endpoints in the band, scoring above $B\sqrt DV-Ca_0$. We now drop the confinement condition between these endpoints.
+
+\subsubsection*{Extending both ends}
+We make two comparisons of unconditional probabilities. We consider first the event that such an open crossing exists. We choose the latest possible starting level $s$ and, in a fixed deterministic order, a witnessing station there. For each deterministic $s$, this selection event, including the selected station, uses only edges at or above that cut, excluding horizontals on the cut itself. We prepend a crossing of displacement $k_s$ from level zero, using \eqref{eq:4.10} and the identity crossing at $s=0$. Its score is at least $-CV$ with conditional probability at least $3/4$ by Markov's inequality. Its starting station differs from $\gamma$ by at most $(3D+C)W$ since $|k_s-\nu_0s|\le Cw_m$. The concatenation is open, after erasing any loops.
+
+Let $E_1$ denote the event of existence of an open crossing from this enlarged interval at level zero to any terminal in the original band, with threshold $B\sqrt DV-Ca_0-CV$. Summing over cuts and selected stations, the original open event has probability at most $(4/3)\Pb(E_1)$.
+
+On $E_1$ we make a new selection. We take the earliest possible terminal row $t$ and a witnessing station there. This selection uses only data up to $t$ and allows a crossing of displacement $k_{2m-t}$ to be appended independently with the same conditional score bound. In particular the choice on $E_1$ does not use any information from the selection of $s$. Figure~\ref{fig:2} illustrates the two selections. The two comparisons cost a factor at most $(4/3)^2$ in probability. At height $2m$ we take budget $4V\ge A_{2m}$. Its width is at least $W$ by concatenating each affordable displacement at height $m$ with $j_m$. We apply \eqref{eq:4.11} at height $2m$ with this budget, $J$ the enlarged interval and $z=B\sqrt D/8$, which gives a threshold below the extended score for large $B,m$. Since $\#J\le CDW$, we obtain
+\[
+\Pb\{Z>B\sqrt DV\}\le\frac{C}{B\sqrt D}+\frac{C}{B^2}+o_m(1).
+\]
+This proves the asserted bound for large $B$, with $D$ fixed and $m$ sufficiently large.
+
+Let $C_0$ bound the score of a single step. A witness for $Z>2a+C_0$ splits at its first score above $a\ge0$ into two edge-disjoint pieces each scoring above $a$. The product inequality gives $\Pb(Z>2a+C_0)\le\Pb(Z>a)^2$. Starting at $a=B\sqrt DV$ and iterating at $a_j\coloneqq2^j(a+C_0)-C_0$ gives
+\[
+\Pb(Z>z\sqrt DV)\le Ce^{-cz}\qquad(z\ge0),
+\]
+with constants independent of fixed large $D$ once $m$ is sufficiently large depending on $D$.
+
+\subsubsection*{A crossing with a large transverse displacement}
+Let $J_\pm$ denote the maximum over paths as in $Z$ starting within $2W$ of $\gamma$ in transverse coordinate and ending within $2W$ of $\gamma\pm DW$. We use $-\infty$ for an empty class. We claim that
+\[
+\lim_{D\to\infty}\limsup_{m\to\infty}\sup\Pb\{J_\pm>-D^{3/4}V\}=0,
+\]
+where the supremum is over the parameters of \eqref{eq:4.12}, including admissible caps. A witness has displacement of magnitude at least $cDW\ge c'DV$. By the cone bound at large $D$ its displacement points forward and has vertical component at least two with overwhelming probability. We impose $Z\le D^{3/4}V$ at probability cost $Ce^{-cD^{1/4}}$. Since $R(\pi^\circ)\le Z$, we obtain from \eqref{eq:4.2} that $B_\pi\le CD^{3/4}V$. Estimate \eqref{eq:4.3} now supplies an open crossing of the original endpoints at score at least $-CD^{3/4}V$ with no confinement required.
+
+We repeat the two probability comparisons with fixed external endpoints. Let $l\coloneqq\min\{y:a_m(y)\le2V\}$. We add $K$ independent strips of height $m$ on either end, with $K$ a sufficiently large fixed integer such that $2K+2$ is a power of two. We choose stations at heights $-Km$ and $(2+K)m$ nearest the respective numbers
+\[
+\gamma-K(l+W/2)\qquad\text{and}\qquad\gamma\pm DW+2j_m+K(l+W/2).
+\]
+For the selected starting level $s$ and station $i$, let $i_-$ denote the prescribed lower station. The remaining displacement after accounting for $k_s$ satisfies
+\[
+i-i_--k_s=K(l+W/2)+(u(i,s)-\gamma)+(\nu_0s-k_s)+O(1)=K(l+W/2)+O(W).
+\]
+Here we use \eqref{eq:4.10}. The same estimate holds at the top after subtracting $k_{2m-t}$. The constants in these errors are independent of $K,D$. It follows that both integer remainders lie in $[Kl,K(l+W)]$ for large $K$. We can achieve each by $K$ displacements in $[l,l+W]$, with the sum of expected negative parts bounded by $C_KV$. We choose the latest start for the lower extension and in a new unconditional event the earliest terminal for the upper extension, with loss at most $C'_KV$ and probability factor $4/3$ at each end.
+
+Let $M'\coloneqq(2K+2)m$ and $V'\coloneqq(2K+2)^2V$. We have $A_{M'}\le V'$ and $(2K+2)j_m$ is affordable at that budget by concatenation. The width is at most $C_KW$ by iterating \eqref{eq:4.9}, using budget $4^iV$ at height $2^im$. Then $j_{M'}$ differs from $(2K+2)j_m$ by $O_K(W)$. The required external displacement differs from $(2K+2)j_m$ by $\pm DW+O_K(W)$ since $|l-j_m|<W$. It is therefore at least $DW/2$ from $j_{M'}$ for large $D$. We apply \eqref{eq:4.8} at height $M'$ with budget $V'$, $L=D/(2C_K)$ and $z=C'_K(1+D^{3/4})$ for large enough $C'_K$. Since $(1+z)/L\to0$, this proves the claim.
+
+\subsubsection*{Summation over excursions}
+We choose $\theta>0$ small enough for $\exp(\theta Z/(\sqrt DV))$ to have bounded second moment uniformly. By the claim and Cauchy--Schwarz, for fixed $D$ large enough and then all sufficiently large $m$,
+\[
+\E\exp(\theta J_\pm/(\sqrt DV))\le e^{-\theta D^{1/4}}+C\Pb(J_\pm>-D^{3/4}V)^{1/2}\le1/4.
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  shaded/.style={fill={rgb,255:red,234;green,237;blue,240}},
+  frame/.style={draw={rgb,255:red,146;green,146;blue,146},line width=0.4pt},
+  cut/.style={draw={rgb,255:red,104;green,128;blue,147},line width=0.4pt},
+  solidpath/.style={draw={rgb,255:red,22;green,59;blue,89},line width=1.3pt},
+  dashedpath/.style={draw={rgb,255:red,152;green,63;blue,37},line width=1.2pt,dash pattern=on 2.99pt off 1.99pt},
+  title/.style={text={rgb,255:red,21;green,58;blue,89}}]
+  \fill[shaded] (0,1.25) rectangle (5,3.5);
+  \draw[frame] (0,0) rectangle (5,3.5);
+  \draw[cut] (0,1.25) -- (5,1.25);
+  \draw[solidpath] (2.15,1.25) -- (2.15,1.55) -- (1.65,1.55) -- (1.65,2.1) -- (2.5,2.1) -- (2.5,1.95) -- (2.95,1.95) -- (2.95,2.85) -- (3.35,2.85) -- (3.35,3.1);
+  \draw[dashedpath] (1,0) -- (1,0.35) -- (1.8,0.35) -- (1.8,0.6) -- (1.6,0.6) -- (1.6,0.95) -- (2.15,0.95) -- (2.15,1.25);
+  \fill (1,0) circle (1.7pt);
+  \fill (2.15,1.25) circle (1.7pt);
+  \fill (3.35,3.1) circle (1.7pt);
+  \node[left] at (0,3.5) {$2m$};
+  \node[left] at (0,1.25) {$s$};
+  \node[left] at (0,0) {$0$};
+  \node[above,title] at (2.5,3.5) {Latest start};
+  \node[below] at (2.5,0) {Extension below row $s$};
+  \begin{scope}[xshift=6.8cm]
+    \fill[shaded] (0,0) rectangle (5,2.1);
+    \draw[frame] (0,0) rectangle (5,3.5);
+    \draw[cut] (0,2.1) -- (5,2.1);
+    \draw[solidpath] (1.35,0) -- (1.35,0.55) -- (2.2,0.55) -- (2.2,0.95) -- (1.8,0.95) -- (1.8,1.4) -- (2.8,1.4) -- (2.8,1.75) -- (2.5,1.75) -- (2.5,2.1);
+    \draw[dashedpath] (2.5,2.1) -- (2.5,2.55) -- (3.25,2.55) -- (3.25,3.1) -- (3.6,3.1) -- (3.6,3.5);
+    \fill (1.35,0) circle (1.7pt);
+    \fill (2.5,2.1) circle (1.7pt);
+    \fill (3.6,3.5) circle (1.7pt);
+    \node[left] at (0,3.5) {$2m$};
+    \node[left] at (0,2.1) {$t$};
+    \node[left] at (0,0) {$0$};
+    \node[above,title] at (2.5,3.5) {Earliest end on $E_1$};
+    \node[below] at (2.5,0) {Extension above row $t$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The shaded rows suffice for the selection in each panel. The dashed crossing uses independent costs. On the right we search over all crossings in $E_1$. The two solid paths may be unrelated.}\label{fig:2}
+\end{figure}%
+Starting with center $\gamma$, we break a path each time its transverse distance from the current center first reaches or exceeds $DW$, and shift the center by exactly $\pm DW$ in the exit direction. The one-step overshoot is at most $1+|\nu_0|<W$. At each fixed list of $k$ signs the centers are deterministic. The completed pieces qualify for their translated $J_\pm$ and the final piece qualifies for the translated $Z$. Their edge sets are disjoint. Applying the product inequality to the $k+1$ families of such pieces shows that the expected supremum of $\exp(\theta R(\pi)/(\sqrt DV))$ on this list is at most $C4^{-k}$. The transverse diameter on the list is at most $(k+6)DW$. For $0<\alpha D<\log2$ we thus obtain
+\[
+\E\sup_\pi\exp\left(\frac{\theta R(\pi)}{\sqrt DV}+\frac{\alpha\operatorname{diam}_u\pi}{W}\right)\le C\sum_{k\ge0}2^k4^{-k}e^{\alpha(k+6)D}<\infty.
+\]
+Markov's inequality proves \eqref{eq:4.12}.
+
+\begin{lemma}\label{st:4.3}
+For the scores $X$ of Lemma~\ref{st:4.2} there exists a constant $\omega_0>0$ such that for all $t\ge1$,
+\begin{equation}\label{eq:4.13}
+\Pb\{X\le-t(A_m+\E|X|)\}\le C\exp(-ct^{\omega_0}).
+\end{equation}
+For free scores and fixed scores at $a_m(y)\le C_0A_m$ one can use $A_m$ alone in this bound with changed constants.
+\end{lemma}
+
+\begin{proof}
+Let $B\coloneqq A_m+\E|X|$ and $P(t)\coloneqq\Pb(\widehat X\le-tB)$ on the same rectangle as in Lemma~\ref{st:4.2}. By \eqref{eq:4.12} with $V=A_m$ and $\widehat X\le X+C_0\le U_0^m+C_0$, the upper tail at $tB$ is at most $Ce^{-ct}$ for $t\ge1$ at large $m$. Applying \eqref{eq:4.7} with $s=2tB$ we obtain
+\[
+P(6t)\le CP(t)^\chi+Ce^{-c\sqrt t}.
+\]
+We take $0<\omega_0<1/2$ with $6^{\omega_0}<\chi$ and choose $b_0$ so that $Ce^{-(\chi-6^{\omega_0})b_0}\le1/2$. For large enough fixed $t_0$, Markov's inequality gives $P(t_0)\le e^{-b_0}$ and $c\sqrt{t_0}\ge b_06^{\omega_0}+\log(2+2C)$. By induction we obtain $P(6^jt_0)\le\exp(-b_06^{j\omega_0})$. Monotonicity and the one-sided comparison with $X$ prove \eqref{eq:4.13}. Bounded heights use the deterministic trial as in Lemma~\ref{st:4.2}. The last assertion follows from $d_m\le A_m$ and $\E|R_0^m(y)|\le a_m(y)+2d_m$.
+\end{proof}
+
+\subsection{Lower bounds and repeated exits}\label{sec:4.6}
+We obtain a lower bound on $A_m$ by changing the law only in a deterministic band containing a free optimizer with high probability. This use of a local change of measure is related to \cite[Part~I]{Ope26b}. Here, to treat an arbitrary density, we lower a small random proportion of the costs by taking minima with independent copies. We prove
+\begin{equation}\label{eq:4.14}
+A_m^2w_m\ge cm\qquad\text{and}\qquad w_m\ge cm^{1/3}.
+\end{equation}
+In this argument we write $A\coloneqq A_m$ and $w\coloneqq w_m$. With probability at least $0.95$ the free optimizer from zero scores at least $-CA$ and remains in the deterministic band $|i-\nu_0t|\le Cw$. For this estimate we first impose the score lower bound by Markov's inequality using $d_m\le A$, and then apply \eqref{eq:4.12} with $V=A$ and $\gamma=0$ to obtain the diameter bound. By continuity at the lower endpoint $a$, there exist $a<b_0<b_1<M_0$ such that $\Pb(W^{[\infty]}\le b_0)>0$ and $\Pb(W^{[\infty]}<b_1)<1/256$. Let $p_0\coloneqq\Pb(W^{[\infty]}\le b_0)$. With failure probability $Ce^{-cm}$ every simple path from zero of length $j\ge m$ has at least $j/2$ costs at least $b_1$. By a union bound over paths and subsets of steps, the probability of failure is at most $\sum_{j\ge m}8^j\Pb(W^{[\infty]}<b_1)^{j/2}$.
+
+Let $\delta\coloneqq(mw)^{-1/2}$. On each of the $O(mw)$ edges of the band between rows $0$ and $m$, independently with probability $\delta$ we replace the cost by its minimum with an independent cost of law $\nu_M$. All choices and new draws are independent of the original costs. The law of the minimum has a density $r$ relative to $\nu_M$ with $0\le r\le2$, since membership of the minimum in any measurable set implies membership of at least one input. Using $\int r\,d\nu_M=1$, we see that the second moment of the likelihood ratio of the modified product law is at most
+\[
+\left(\int(1+\delta(r-1))^2\,d\nu_M\right)^{O(mw)}\le(1+\delta^2)^{O(mw)}\le C.
+\]
+We condition on the original costs when both the confinement and the path estimate hold. At least $m/2$ steps of the original optimizer each independently gain at least $b_1-b_0$ with probability at least $p_0\delta$, with no loss elsewhere. For $m\delta$ above a sufficiently large fixed constant, the total gain is at least $cm\delta$ with conditional probability at least $1/2$ by the binomial variance bound. It follows that under the modified law the probability of a free score at least $-CA+c\sqrt{m/w}$ is bounded below by a positive constant. For any event $E$ of the costs, Cauchy--Schwarz gives $\Pb_{\mathrm{modified}}(E)\le C^{1/2}\Pb(E)^{1/2}$. The same score bound then holds with probability bounded below in the original law. Its absolute first moment is at most $A$, forcing $A\ge c'\sqrt{m/w}$. If $m\delta$ is bounded this follows from $A\ge1$. Since $w\ge cA$, we also have $w^3\ge c'A^2w\ge c''m$.
+
+\subsubsection*{A sequence of exits}
+We next record successive exits of a path from slabs, allowing it to return to a slab it has visited before. Counting the successive regions visited by a path goes back to Kesten \cite[Section~3]{Kes86}. The use of disjoint occurrence to control scores when those regions overlap follows \cite[Part~I]{Ope26b}. We need an upper bound summable over the possible displacements at the exits, together with a lower bound from the supporting line at a contact.
+
+\begin{definition}
+Fix $V,W$ as in \eqref{eq:4.12} and an integer $j'$ with $|j'-j_m|\le C_1W$. For integers $s,l$ we call the stations in $sj'+[lW,(l+1)W)$ on row $sm$ \emph{bin $l$} on that row. We consider a simple path starting in bin zero on row zero. We mark its initial vertex and then the first vertex at vertical distance $m$ from the currently marked row, repeating from the new mark. We call the marks after the initial vertex \emph{exits}. For $q\ge1$ we define $Y^{[q]}_{s,l}$ to be the supremum of $R(\pi)/V$ over such paths ending exactly at their $q$th exit, on row $sm$ in bin $l$. We use $-\infty$ for an empty class.
+
+For each path we record the list of its $q$ exit directions $\pm1$ and the corresponding changes $l_i\in\Z$ of bin index. We say the path is \emph{on the list} if it has the prescribed data.
+\end{definition}
+
+The list determines the bins and levels at all the marks, with $l=\sum_il_i$. There exist $\theta,\delta_1>0$ such that for all $q\ge1$ and sufficiently large $m$,
+\begin{equation}\label{eq:4.15}
+\begin{aligned}
+1&\le\sum_{s,l}\E\exp(\theta Y^{[q]}_{s,l}),\\
+\sum_{\text{lists}}\E\sup_{\pi\text{ on list}}\exp\Biggl(2\theta R(\pi)/V+\delta_1\sum_{i=1}^q|l_i|\Biggr)&\le C^q.
+\end{aligned}
+\end{equation}
+We recall that the supremum of exponentials over an empty class is zero.
+
+We first prove the second inequality. For a prescribed list each piece between marks stays in a slab of height $2m$ centered on its starting level. The change in its transverse coordinate equals $l_iW$ up to a bin error of at most $W$ and a drift error of at most $|j'-j_m|$, hence its diameter is at least $(|l_i|-C)W$. We translate \eqref{eq:4.12} to this slab and take $\gamma$ to be the transverse coordinate of the center of its prescribed starting bin. Integrating the tail bound gives, for sufficiently small fixed $\theta>0$,
+\[
+\E\sup_{\pi_i}\exp(2\theta R(\pi_i)/V)\le C\exp(-2\theta c|l_i|),
+\]
+where $\pi_i$ ranges over all choices of this single piece. We apply the product bound of Section~\ref{sec:4.5} to the pieces, since the original path has no repeated edge and the exit restrictions on paths are deterministic. Summing over the directions and bin changes with $\delta_1<2\theta c$ proves the second inequality, even for visits to the same slab.
+
+For the first inequality let $a$ denote its sum and suppose $a<1$. For paths with $kq$ exits we group the exits into $k$ blocks of $q$. Specifying the relative terminal level and bin change of each block fixes all starting levels and bins. By translation, disjoint occurrence and summation over block data, the expected supremum of $\exp(\theta R/V)$ for $kq$ exits is at most $a^k$.
+
+We keep $m,q$, the label and the law fixed and take a geodesic from zero to $(\lfloor v(d)kqm\rfloor,kqm)$. It makes at least $kq$ exits. By \eqref{eq:2.8} and $\psi_d(v(d))=0$, its score is $o_{\Pb}(k)$, and its length is at most $C_{m,q}k$ with probability tending to one. Uniformly in that box, \eqref{eq:2.8} and the supporting inequality bound the score of the remainder after the first $kq$ exits above by $o_{\Pb}(k)$, including when the remaining displacement is small. It follows that the prefix has score at least $-o_{\Pb}(k)$. For $\epsilon>0$ with $ae^\epsilon<1$, the probability that some such prefix has $\exp(\theta R/V)\ge e^{-\epsilon k}$ is at most $(ae^\epsilon)^k$ by Markov's inequality. This contradiction proves \eqref{eq:4.15}.
+
+\subsubsection*{Confinement for finitely many exits}
+Fix $q,H$ and retain lists with $\sum|l_i|\le H$. For fixed $F>0$ consider paths of score at least $-FV$. We may require every piece to stay within transverse distance $CW$ of its starting bin with arbitrarily small error in probability by choosing $C$ large. Note that the number of possible starting bins and levels is bounded. We use \eqref{eq:4.12} in their translated slabs to bound every piece above in score by $C'V$ with the required probability. Each piece in a qualifying path then scores at least $-(F+(q-1)C')V$. The same estimate applied to the diameter gives confinement. At every fixed enlargement the pieces lie in polynomial boxes. If $V\asymp A_m$, a downward exit scores at most $-\kappa m+Ca_0$ with overwhelming probability by Section~\ref{sec:4.2}, which excludes it for large $m$ by \eqref{eq:4.1}. For upward exits we use \eqref{eq:4.2} to obtain open crossings starting in the fixed enlarged intervals, with scores at least the respective piece scores minus $Ca_0$.
+
+In particular there cannot exist a sequence of admissible caps and labels as $m\to\infty$ and a constant $b_0>0$ for which
+\begin{equation}\label{eq:4.16}
+\max_{|i|\le Rw_m}U_i^m/A_m\le-b_0+o_{\Pb}(1)\qquad\text{for every fixed }R.
+\end{equation}
+Suppose otherwise. We take $V=A_m$ and $j'=j_m$. On the retained lists each upward piece contributes at most $-b_0+o_{\Pb}(1)$ in normalized units after confinement, by translation of \eqref{eq:4.16} and $a_0=o(A_m)$. We use $F>qb_0+1$ and then let the allowed confinement error decrease to zero. At fixed $q,H$ this bounds the normalized supremum on retained lists above by $-qb_0+o_{\Pb}(1)$. By the second inequality of \eqref{eq:4.15} the exponential with parameter $\theta$ is uniformly integrable, and the squared maximal exponential over discarded lists has mean at most $C^qe^{-\delta_1H}$. Sending $H\to\infty$, we obtain for each $s,l$
+\[
+\limsup_m\E e^{\theta Y^{[q]}_{s,l}}\le e^{-\theta qb_0}.
+\]
+In addition $\sum_{s,l}e^{\delta_1|l|}\E e^{2\theta Y^{[q]}_{s,l}}\le C^q$ by \eqref{eq:4.15}. By Cauchy--Schwarz the sum of the first moments for $|l|>Dq$ is at most $C'\sqrt{2q+1}\,C^{q/2}e^{-\delta_1Dq/2}$. For large fixed $D$ this tends to zero as $q\to\infty$, and so does the limiting upper bound on the remaining $O_D(q^2)$ terms. This contradicts \eqref{eq:4.15}.
+
+\subsection{Width of a deterministic sublevel}\label{sec:4.7}
+
+\begin{definition}
+For $s\ge0$ we denote by $\ell_d(s)$ the length of the interval $\{x\in\R:\psi_d(x)\le s\}$.
+\end{definition}
+
+We first work at an admissible cap. For $A_m\le V\le H_0m$ and $W=w_m[V]$ we claim
+\begin{equation}\label{eq:4.17}
+W\asymp m\ell_d(V/m)\qquad\text{and}\qquad|mx-j_m|\le CW\left(1+\frac{m\psi_d(x)}{V}\right)\qquad(x\in\R).
+\end{equation}
+Since $a_m(y)\ge m\psi_d(y/m)$ we have $W\le m\ell_d(2V/m)+1$. By contracting about a contact we find that $\ell_d(\lambda s)\le\lambda\ell_d(s)$ for all $\lambda\ge1$. By the Lipschitz bound for $\psi_d$ we also have $\ell_d(s)\ge cs$. It follows that $W\le Cm\ell_d(V/m)$.
+
+For the displacement bound let $x$ lie in a fixed bounded interval. We fix $m$ sufficiently large and its law, and take a plane geodesic from zero to $(\lfloor nmx\rfloor,nm)$. We stop at the first visit to row $nm$ and denote its station by $z_n$. This visit is an exit, since the exit levels are consecutive nearest-neighbor steps on $m\Z$. With probability tending to one the number $k$ of exits of this prefix lies in $[n,Cn]$ by the length estimate. Since the remainder has horizontal displacement, we obtain from \eqref{eq:2.8} in a box of radius $Cnm$ that
+\[
+R(\text{prefix})\ge-nm\psi_d(x)+\kappa|z_n-\lfloor nmx\rfloor|-o_{\Pb}(n).
+\]
+Here $n\to\infty$ at fixed $m$ and \eqref{eq:2.8} bounds both the error in the total score and that in the upper bound for the horizontal remainder. We take $j'=j_m$ in \eqref{eq:4.15}. With probability tending to one,
+\[
+2\theta R(\text{prefix})/V+\delta_1\sum_{i=1}^k|l_i|\le C'k,
+\]
+since the failure probability is at most $\sum_{k\ge n}C^ke^{-C'k}$ for $C'$ sufficiently large. The sum of the absolute bin changes is at least $|z_n-nj_m|/W-1$. Since $W\ge cV$, combining the last two displays gives
+\[
+c'\,\frac{|nmx-nj_m|}{W}\le C'k+\frac{2\theta nm\psi_d(x)}{V}+O(1)+o_{\Pb}(n).
+\]
+Dividing by $n$ and letting $n\to\infty$, we obtain the claimed deterministic bound with constants uniform on the bounded range of speeds. For $|x|$ large, $\psi_d(x)\ge c|x|$, so $W\ge cV$ suffices. Bounded $m$ are covered by increasing constants using \eqref{eq:4.1} and the same coercivity. By applying the displacement bound to the sublevel at $V/m$ we obtain $m\ell_d(V/m)\le CW$.
+
+\subsubsection*{Transfer to all indices}
+
+\begin{definition}
+For $h\ge2$ we let
+\[
+B_h\coloneqq h^\xi+e_h+\E(U_0^h)^-.
+\]
+\end{definition}
+
+By Section~\ref{sec:4.1} we have $B_h\le A_h\le2B_h$ and $B_h$ is subadditive. Fix $0<\delta<D$ and $m^\delta\le h\le m^D$. For arbitrary index $M$ let $L\coloneqq\min(M,\log^2(2+m))$. Lemma~\ref{st:2.5} implies that the two values of $A_h$, and also those of $B_h$, have ratios tending uniformly to one. For $A_h^{[M]}\le V\le H_0h$ let $V'\coloneqq\max(V,A_h^{[L]})$. Then
+\[
+w_h^{[M]}[V]\asymp w_h^{[L]}[V'].
+\]
+All displacements counted, even at twice these budgets, are $O(h)$ by coercivity. By \eqref{eq:2.10} the respective mean deficits differ there by $O(\log(2+m))=o(V)$. Each set lies within the other law's set at twice its budget. In either law doubling a budget $u\ge A_h$ increases the count by at most a fixed factor. To see this, we contract the sublevel at $4u$ by $1/3$ about $j_h$, rounding toward $j_h$. Convexity of the linear interpolation and $a_h(j_h)\le u$ put the image in the sublevel at $2u$ with bounded multiplicity.
+
+The same comparison holds for $\ell_d^{[M]}(V/h)$ and $\ell_d^{[L]}(V'/h)$. For $M>L$, by \eqref{eq:2.4} the errors are smaller than every negative power of $m$ both for the norms on this bounded range and for the intercept, a supremum over bounded speeds. We obtain the comparison by contracting about a contact in each law. This transfers the first bound of \eqref{eq:4.17}. For the second, the sublevel at $\max(\psi_d(x),V/h)$ contains both $x$ and $j_h/h$. Its length is at most $\max(1,h\psi_d(x)/V)$ times that at $V/h$. In particular at $h=m$ we obtain \eqref{eq:4.17} for all indices. The estimates for the cost scales and the widths at $V=A_m^{[M]}$ transfer \eqref{eq:4.14} as well.
+
+For $m\le N\le m^{32}$ we first use the common admissible cap $L$. By \eqref{eq:4.10} at height $N$ with $r=m$ we have $e_m\le CA_N$, and by \eqref{eq:4.9} we have $d_m\le CA_N$. We transfer $A_m\le CA_N$ back by Lemma~\ref{st:2.5}. At $N>m^{32}$ this follows from $A_N\ge N^\xi$ and \eqref{eq:4.1}. For any $N\ge m$ we relate $A_N$ to the scale at the next multiple of $m$, using $A_{km}\le2kA_m$ in the given law. We conclude that $A_m\le CA_N$ and $A_N\le C(N/m)A_m$. We define $Q^*_m\coloneqq w_m/A_m$. We obtain
+\begin{equation}\label{eq:4.18}
+Q^*_N\ge cQ^*_m\qquad\text{and}\qquad cw_m\le w_N\le C(N/m)w_m\qquad(N\ge m\ge2).
+\end{equation}
+To see this, note that $A_N/N\le CA_m/m$. The function $\ell_d(s)$ is nondecreasing and $\ell_d(s)/s$ is nonincreasing. By \eqref{eq:4.17}, the first property and contraction give the width upper bound, while the second property and monotonicity give the ratio lower bound. Multiplying that bound by $A_N\ge cA_m$ completes the width comparison and the proof of Proposition~\ref{st:4.1}.

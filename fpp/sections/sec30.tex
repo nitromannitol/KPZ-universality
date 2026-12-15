@@ -1,0 +1,168 @@
+\section{Finite geodesics and rays from the past}\label{sec:30}
+
+In \cite[Section~8]{DV26}, Dauvergne and Vir\'ag studied the convergence of geodesics under convergence of directed metrics. We also identify subsequential path limits using the variational identity for the limiting field. Here an undirected minimizing path can visit a row several times, and can even leave the slab between its endpoints. In particular we need to relate a path parametrized by its first visits to the rows with the entire path, including all its later visits. For the restricted passage rules the estimates for unrestricted geodesics do not apply directly to these later visits.
+
+\subsection{Parametrizations and convergence}\label{sec:30.1}
+Let $K$ denote the limiting field of a given frame, in the time-first notation of Section~\ref{sec:29}.
+
+\begin{definition}
+Let $I$ be a real interval and $X:I\to\R$ a continuous function. We call $X$ a \emph{directed geodesic} if for each $s<t$ in $I$ and every partition $s=s_0<\cdots<s_m=t$ we have
+\begin{equation}\label{eq:30.1}
+K(s,X(s);t,X(t))=\sum_{j=1}^mK(s_{j-1},X(s_{j-1});s_j,X(s_j)).
+\end{equation}
+We call a directed geodesic on $(-\infty,t]$ a geodesic from the past. For a local slope $b\in\R$, we say that such a geodesic is \emph{calibrated by $Z^b$} if
+\[
+Z^b(t_2,X(t_2))-Z^b(t_1,X(t_1))=K(t_1,X(t_1);t_2,X(t_2))\qquad(t_1<t_2\le t).
+\]
+\end{definition}
+
+The partition criterion \eqref{eq:30.1} agrees with the definition in \cite[Section~12, (12.1)]{DOV22}. Indeed the length is the infimum of the partition sums, all of which are bounded above by the direct value by composition. For each deterministic pair of endpoints of positive duration, existence and almost sure uniqueness hold by \cite[Theorem~12.1]{DOV22}. For the analogous questions for geodesics from the past, see \cite{RV25,BSS24b}. We also verify uniqueness in our coupling by maximizing a Brownian row plus an independent section of the landscape.
+
+\begin{definition}
+Let $v_N$ denote the slope of the frame. We embed each lattice path in scaled space-time by joining consecutive sites by straight segments in the coordinates of Theorem~\ref{st:1.1}. We call this the polygonal path. Let the deterministic lattice endpoints have scaled coordinates $(s_N,x_N)\to(s,x)$ and $(t_N,y_N)\to(t,y)$, where $s<t$. Starting at the earlier endpoint of a minimizing path, we record its first visit to each strictly intermediate level. At the two endpoint levels we record the prescribed endpoints. We define the \emph{first-hit interpolation} by joining the recorded transverse positions linearly in scaled time. We identify the interval $[s_N,t_N]$ with $[0,1]$ by the increasing affine map.
+
+For a deterministic sequence $b_N\to b$ let $w_N\coloneqq v_N+\beta(v_N)b_NN^{-1/3}$. We take the backward lattice ray from $(t_N,y_N)$ along which $H^{f'(w_N)}$ increases by the cost at each step, as in Proposition~\ref{st:6.2}. We use the central frame $v_N$ for the spatial coordinates of this ray. We record the starting site and the first visit to each lower level. We define its first-hit interpolation by joining the transverse positions linearly in elapsed backward time $r$, with mesh $1/N$.
+\end{definition}
+
+Figure~\ref{fig:13} shows the distinction between the recorded positions and all the sites of a path on a row.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.82cm,
+  navy/.style={color={rgb,255:red,22;green,59;blue,89}},
+  rust/.style={color={rgb,255:red,152;green,63;blue,37}},
+  site/.style={fill={rgb,255:red,152;green,63;blue,37},draw=white,line width=0.6pt}]
+
+  \foreach \c in {0,...,5} \draw[black!15,line width=0.4pt] (\c,-0.25) -- (\c,5.25);
+  \foreach \r in {0,...,5} \draw[black!15,line width=0.4pt] (-0.5,\r) -- (5.5,\r);
+
+  \draw[navy,line width=1.4pt,line join=miter] (1,0) -- (0,0) -- (0,2) -- (2,2) -- (2,1) -- (4,1) -- (4,3) -- (5,3) -- (5,4) -- (3,4) -- (3,5) -- (5,5);
+  \draw[navy,line width=1.4pt,-{Stealth[length=3mm,width=2.6mm]}] (2,2) -- (2,1.33);
+  \draw[navy,line width=1.4pt,-{Stealth[length=3mm,width=2.6mm]}] (5,4) -- (4.23,4);
+  \draw[navy,line width=1.4pt,-{Stealth[length=3mm,width=2.6mm]}] (3,5) -- (4.27,5);
+
+  \draw[rust,line width=0.8pt,dash pattern=on 3pt off 2pt] (1,0) -- (0,1) -- (0,2) -- (4,3) -- (5,4) -- (5,5);
+
+  \foreach \p in {(1,0),(0,1),(0,2),(4,3),(5,4),(5,5)} \filldraw[site] \p circle (2.7pt);
+  \node[above] at (5,5.08) {end};
+  \node[below] at (1,-0.08) {start};
+
+  \draw[navy,line width=1.4pt] (6.4,3.09) -- (7.39,3.09);
+  \node[right] at (7.45,3.09) {lattice path};
+  \draw[rust,line width=0.8pt,dash pattern=on 3pt off 2pt] (6.4,2.39) -- (7.39,2.39);
+  \node[right] at (7.45,2.39) {interpolation};
+  \fill[rust] (6.9,1.68) circle (2.7pt);
+  \node[right] at (7.45,1.68) {recorded site};
+\end{tikzpicture}
+\caption{First hits on a lattice path, with height increasing upward. On the final row we record the endpoint, even if the first visit to that row occurs at a different site.}\label{fig:13}
+\end{figure}
+
+\begin{theorem}\label{st:30.1}
+In the joint convergence in Theorem~\ref{st:29.2} and Corollary~\ref{st:29.3} we may include any deterministic countable list of the following paths, with the product topology.
+\begin{enumerate}[label=(\arabic*)]
+\item The finite first-hit interpolations converge in law in $C([0,1])$ to the corresponding directed geodesics between the limiting endpoints, with the same parametrization. This holds jointly for all the passage rules under their respective tail conditions. Coincident limiting endpoint pairs in one frame give identical limiting paths.
+\item The first-hit interpolation of each backward ray converges in law in $C_{\mathrm{loc}}([0,\infty))$ to $r\mapsto X(t-r)$. Almost surely there exists a unique directed geodesic $X$ from the past satisfying
+\[
+X(t)=y\qquad\text{and}\qquad\lim_{r\to\infty}X(t-r)/r=-b.
+\]
+This geodesic is calibrated by $Z^b$ in the corresponding frame.
+\end{enumerate}
+In scaled space-time, the Hausdorff distance between the entire finite polygonal path and the graph of its first-hit interpolation on $[s_N,t_N]$ is $o_{\Pb}(1)$. For rays the analogous assertion holds on every bounded closed interval of elapsed backward times, including all visits to the levels in that interval, however late along the ray.
+\end{theorem}
+
+\subsection{Control of all visits and tightness}\label{sec:30.2}
+
+\begin{proof}[Proof of Theorem~\ref{st:30.1}, first part]
+We fix one frame. Until we identify the subsequential limits, the estimates for finite paths hold simultaneously for all lattice endpoint pairs in a fixed compact subset of $s<t$. For rays we allow starting points in a fixed compact set and consider a bounded interval of elapsed times. We enlarge it to begin at zero and end one time unit later, to include the last mesh cell. It suffices to consider finitely many deterministic ray slopes at a time.
+
+\emph{Localization in a box of radius $CN$.} We first show that with probability tending to one, all the finite optimizers lie in such a box about the frame origin for a fixed $C$. By convergence in law on compact sets the normalized scores have a tight common lower bound. The absolute values of the linear centerings are bounded by a fixed multiple of $N$, and the score scale is $O(N^{1/3})$. For sufficiently large fixed $C_1$, all costs are therefore at most $C_1N$ with probability tending to one. Every optimizer is simple almost surely by positivity of the costs. For $C_2$ large enough, \eqref{eq:2.2} bounds the probability of a simple path from a given site of length $m\ge C_2N$ and cost at most $C_1N$ by an exponentially decreasing function of $m$. Summing over $m$ and the polynomially many starting sites proves the claim for all three passage rules.
+
+We next show that the same box contains all the relevant visits of the rays. The backward unit directions have downward components bounded away from zero. Applying Proposition~\ref{st:6.1} at the starting sites with radius $C_3\log(2+N)$ and a fixed small tolerance, we see that, with probability tending to one, each longer chord from the start of a ray has a downward component at least a fixed positive fraction of its length. Here we use the angular separation argument of Section~\ref{sec:28} and take $C_3$ sufficiently large to sum over the starting sites. It follows that the box of radius $CN$ contains all visits to the enlarged interval of levels, irrespective of their order along the ray. There are finitely many visits to each of these levels since the ray has its prescribed asymptotic direction.
+
+\emph{Repeated visits in the unrestricted model.} The unit directions of the endpoint chords of the finite paths, oriented in increasing time order, have upward components bounded away from zero. We apply Proposition~\ref{st:6.1} at every vertex of the enlarged box, with radius $C_4\log(2+N)$ and a fixed tolerance small enough for both the finite paths and the rays. For $C_4$ sufficiently large a union bound gives an event of probability tending to one on which the following estimates hold.
+
+For an unrestricted finite optimizer, each subpath with nonpositive level difference in path order has displacement less than this radius. For a backward ray the same conclusion holds for nonnegative level difference when the initial vertex of the subpath lies in the box. Indeed, we relate the subpath to the full geodesic through this initial vertex, taking arbitrarily long truncations in the case of a ray. In particular any two visits to the same relevant level have horizontal coordinates differing by $O(\log N)$. Applying the estimate to a prefix or suffix, we find that a visit beyond the endpoint levels lies within this distance of the corresponding endpoint. The same argument puts every visit of the ray above its starting level within this distance of the start.
+
+We now prove the Hausdorff bounds for the unrestricted paths and rays. Between every pair of successive recorded levels the path has a vertical step. Each such step joins sites within $O(\log N)$ horizontally of the corresponding records. Successive recorded transverse positions differ by $O(N^{-2/3}\log N)$, and the same bound holds between the scaled step and the interpolation at every time in the cell by linearity. This applies to every crossing of the cell, including cells cut by the boundary of the time interval for a ray. Horizontal edges lie at the mesh times. Outside the finite endpoint range the extra distances are at most $O(N^{-1}\log N)$ in time and $O(N^{-2/3}\log N)$ in space. Since each cell has at least one crossing, we obtain the Hausdorff bounds in both directions for the unrestricted paths and rays.
+
+\emph{Transverse displacements.} Let $n$ be a sufficiently large fixed integer multiple of $N$. We translate a range of levels of length $n$ covering the required levels to $[0,n]$, with the origin at the site on the first row nearest the central line. In the remainder of this part $A$ denotes a scale for the score. We retain $b(\cdot)$ for the intercept function and reserve $b$ without an argument for the limiting local slope. In the translated coordinates we define
+\[
+A\coloneqq n^{1/3},\qquad u(i,\ell)\coloneqq(i-v_N\ell)/n^{2/3}\qquad\text{and}\qquad d\coloneqq f'(v_N).
+\]
+Rounding the origin changes the transverse coordinates by $O(n^{-2/3})$. The new units and the original scaled units have ratios bounded above and away from zero.
+
+For lattice points $p_j=(i_j,\ell_j)$ with $j=1,2$ and $\ell_1\le\ell_2$, define the unrestricted centered score by
+\[
+K^d(p_1,p_2)\coloneqq-T(p_1,p_2)-d(i_2-i_1)-b(d)(\ell_2-\ell_1)
+\]
+in the original cost law. Let $w\coloneqq u(p_2)-u(p_1)$, and for a deterministic $z\in\R$ let $e\coloneqq d+z/A$ be in a fixed compact subinterval of the admissible labels. In the next estimate $Z^e$ denotes the centered lattice potential of Theorem~\ref{st:1.1}(i). Subtracting the centerings as in \eqref{eq:24.3}, and using domination at $e$, we have
+\begin{equation}\label{eq:30.2}
+A^{-1}K^d(p_1,p_2)\le A^{-1}\{Z^e(p_2)-Z^e(p_1)\}+zw+Cz^2(\ell_2-\ell_1)/n.
+\end{equation}
+Indeed the correction in addition to $zw$, before bounding it from above, equals
+\[
+\frac{\ell_2-\ell_1}{A}\{b(e)-b(d)+v_Nz/A\}.
+\]
+Since $b'(d)=-v_N$ and $b''$ is positive and bounded on the interval, the correction lies between zero and the last term in \eqref{eq:30.2}. This also holds when $\ell_1=\ell_2$.
+
+Fix any positive integer $k$ and $\eta>0$. For any deterministic list of $k$ values of $z$ as above, with probability at least $1-\eta$ for all sufficiently large $N$, the absolute value of the first term on the right side of \eqref{eq:30.2} is at most
+\[
+C_*\{\sqrt{1+|z|}+(1+|u(p_1)|+|u(p_2)|)^{3/4}\}
+\]
+throughout the box and the indicated range of levels. To see this we apply \eqref{eq:24.2} to the modified potentials with original centering and radius $1+|u(p_1)|+|u(p_2)|$. That estimate holds simultaneously for all radii up to $n^2$, which suffices to cover the box. The cutoff $M=\log^2(2+N)$ satisfies \eqref{eq:23.1} at size $n$. We next use \eqref{eq:28.5} for each label with the translated origin, retaining $N$ in that comparison. Since $n/N$ is bounded above and below, the additional error is $o_{\Pb}(1)(1+|u(p_1)|+|u(p_2)|)^{3/4}$ uniformly over the box. A union bound proves the assertion with $C_*$ depending on $k$, $\eta$ and the compact intervals, uniformly in the $k$ deterministic values of $z$.
+
+For a path segment let its score be the negative of its actual cost minus the linear centering at $d$. These scores are additive, and the score of any segment is bounded above by the unrestricted centered score between its endpoints, including for a restricted optimizer. By tightness of the fields the total finite score divided by $A$ is bounded below uniformly over the given endpoints with arbitrarily high probability. We divide the path at any vertex $p$ between the endpoint levels, including the two boundary levels. For the first piece we use \eqref{eq:30.2} at $z=1$ and $z=-1$, taking the sign with $zw=-|w|$. For the second piece we use $z=0$. The endpoint transverse coordinates and the quadratic correction are bounded. Combining the lower and upper bounds, we obtain
+\[
+|u(p)|\le C_1+C_2|u(p)|^{3/4}.
+\]
+The exponent $3/4<1$ implies a fixed bound on $|u(p)|$ on the chosen event.
+
+For a backward ray we consider the segment from $p$ to the terminal point in increasing endpoint level order. Let $e_0\coloneqq f'(w_N)$ and $z_0\coloneqq A(e_0-d)$. Local boundedness of $f''$ and boundedness of $b_N$ imply that $z_0$ stays bounded. By calibration at $e_0$ and nonnegativity of the exact correction in \eqref{eq:30.2}, the $d$-score divided by $A$ is bounded below by $z_0w-C_3(1+|u(p)|^{3/4})$. For the upper bound we apply \eqref{eq:30.2} at $z_0+1$ and $z_0-1$ and use the sign for which $(z-z_0)w=-|w|$. Subtracting $z_0w$ gives the preceding transverse bound for every visit of a ray under consideration.
+
+\emph{Modulus of continuity and repeated visits for the two restrictions.} On the resulting bounded window we claim that every segment between two recorded vertices, taken in increasing level order, has score at least $-C_4A$ with arbitrarily high probability, simultaneously over the records. For a finite path the records occur in this path order. Both complementary pieces have nonnegative level differences. We bound their scores from above by \eqref{eq:30.2} with $z=0$ and subtract from the total lower bound. For a ray we traverse the segment in reverse path order and use calibration at $e_0$ as above.
+
+Let $J\ge1$ be fixed. For level differences at most $\xi n$, where $\xi\ge0$, we use the two choices $z=J$ and $z=-J$ in \eqref{eq:30.2}. Combining with the lower bound proves that for all large $N$,
+\[
+J|w|\le C_5\sqrt{1+J}+CJ^2\xi
+\]
+on an event of the prescribed high probability. The constant $C_5$ does not depend on $J$, since the number of deterministic choices of $z$ is fixed. After division by $J$, we first take $J$ large and then $\xi>0$ small to obtain any desired bound on $|w|$. For two interpolated points within $\xi n/2$ in lattice time, all neighboring records are within $\xi n$ for large $N$. The affine rescalings of the time intervals have uniformly bounded factors on the compact set of endpoints.
+
+For each target oscillation $2^{-j}$ with $j\ge1$, we choose the length of the time interval so that the exceptional probability is at most $\eta2^{-j}$. This first holds for all sufficiently large $N$. We can decrease the length to include the remaining finitely many indices by continuity of their paths. Intersecting these events and imposing a bound at the initial point proves tightness by Ascoli's theorem \cite[Theorem~45.4]{Mun00}. For rays we exhaust the time axis by bounded intervals with summable errors. For finite paths these tightness estimates allow the endpoints in the compact window to be selected after sampling the environment.
+
+For a restricted finite path we also apply the subtraction argument to two visits to the same level in their path order. Again the two complementary pieces have nonnegative level differences. The last display at $\xi=0$ implies that the maximum scaled horizontal difference over all such visits tends to zero in probability. Since the path stays between its endpoint levels, the ends of each vertical step across a cell are within $o_{\Pb}(1)$ of the corresponding records uniformly over all steps. Linear interpolation gives the same bound throughout the cell. Every cell has a crossing and all horizontal edges lie on mesh levels. This proves the remaining Hausdorff assertion.
+\end{proof}
+
+\subsection{Identification of the path limits}\label{sec:30.3}
+
+\begin{proof}[Proof of Theorem~\ref{st:30.1}, conclusion]
+Fix any joint subsequential limit of the fields, surfaces and paths. Here $Z^b$ again denotes the limiting surface of \eqref{eq:28.2}.
+
+\emph{Finite paths.} We partition the time interval of a finite optimizer at rational fractions of its duration, rounding to lattice levels and keeping the prescribed endpoints. For all large $N$ the levels are strictly ordered. The recorded sites occur in this order along the path, so the total score is bounded above by the sum of the unrestricted scores between successive sites. Each limiting duration is positive. By the continuous mapping theorem, the evaluations converge jointly in law along the subsequence, since the fields converge locally uniformly and the path coordinates converge uniformly in the corresponding function spaces. The inequality passes to the limit by closedness, and every included boundary score has the same limit as the unrestricted one. This proves the inequality $\le$ in \eqref{eq:30.1} on the whole interval. The reverse inequality follows by composition. Intersecting over rational partitions and using continuity proves equality for all partitions. To pass to any subinterval, we take two partitions, one leaving that subinterval uncut and one adding the desired interior cuts. Subtraction proves \eqref{eq:30.1} on the subinterval. Uniqueness at deterministic endpoints by \cite[Theorem~12.1]{DOV22} identifies the path and implies agreement of all copies with the same limiting endpoints and field.
+
+\emph{Calibration from the past.} We round two distinct nonnegative rational elapsed times to the lattice mesh. In increasing endpoint level order the normalized unrestricted score between their records equals the difference of \eqref{eq:28.1} at these sites with $a=b_N$. Here the label of the potential is $f'(w_N)$, but we use the centering at $v_N$ in both the score and the surface. Taking the joint limit at the countably many such pairs and then using continuity proves calibration on every subinterval. Telescoping gives \eqref{eq:30.1}. By calibration, $X(t-r)$ is a maximizing start in \eqref{eq:28.3} at $(t,y)$ from time $t-r$. Applying the estimate for distant starting positions in Section~\ref{sec:28} with $T=r-t$, we obtain $X(t-r)/r\to-b$.
+
+Conversely, let $X$ be any directed geodesic arriving at $(t,y)$ with this asymptotic direction. For $s<t$, splitting \eqref{eq:30.1} from $-T$ to $t$ at $s$, for $T>-s$, gives
+\begin{align*}
+K(s,X(s);t,y)&=K(-T,X(-T);t,y)-K(-T,X(-T);s,X(s))\\
+&\longrightarrow Z^b(t,y)-Z^b(s,X(s)).
+\end{align*}
+Here we use \eqref{eq:28.2} for the random starting positions $z_T=X(-T)$. Its almost sure convergence holds for all choices of starts simultaneously, locally uniformly in the endpoints. This proves calibration up to $t$, and subtraction proves calibration between any two intermediate points.
+
+\emph{Uniqueness.} Fix $s<t$ deterministic and define $B(x)\coloneqq Z^b(s,x)-Z^b(s,0)+2bx$. By Theorem~\ref{st:28.1}, $B$ is a two-sided Brownian motion of variance rate two. We claim it is independent of $x\mapsto K(s,x;t,y)$. In \eqref{eq:28.2} we may use the deterministic starts $(-T,-bT)$ in time-first order at integer depths. Subtracting the value at $(s,0)$ leaves only the section from $-T$ to $s$. By \cite[Definition~10.1]{DOV22} this section is independent of the one from $s$ to $t$, since their time intervals have disjoint interiors. Independence passes to the almost sure locally uniform limit by bounded continuous product tests.
+
+We use a linear perturbation of the objective as in the uniqueness argument of Pimentel \cite{Pim14}. For a positive integer $m$ let $G\coloneqq(B(m)-B(-m))/(2m)$. For $-m\le x\le m$ we have
+\[
+\Var G=1/m\qquad\text{and}\qquad\Cov(B(x),G)=x/m.
+\]
+Indeed the Brownian motions on the two half-lines are independent and on each half-line the covariance with its endpoint equals $2|x|$. The Gaussian process $B(x)-xG$ is independent of $G$, first at finitely many arguments and then as a continuous function. Both are jointly independent of the future section. Define
+\[
+F(x)\coloneqq B(x)-xG-2bx+K(s,x;t,y).
+\]
+Conditional on the Gaussian remainder and the future section, the objective in \eqref{eq:28.3}, up to a constant independent of $x$, equals $F(x)+Gx$ with $F$ fixed and continuous. The function
+\[
+g\longmapsto\max_{|x|\le m}\{F(x)+gx\}
+\]
+is convex and $m$-Lipschitz. Since its one-sided derivatives are monotone, the open gaps between them at points of nondifferentiability are disjoint. There are at most countably many such points. At a differentiability point every maximizer equals the derivative, as is seen by using the same maximizer as a trial for perturbations on either side. Since $G$ has a density independent of $F$, the maximizer is almost surely unique. Intersecting over $m$ and recalling attainment in \eqref{eq:28.3}, we obtain uniqueness of the global maximizer at these fixed $s,t,y,b$. Every calibrated path must pass through that maximizer at time $s$. Taking rational $s<t$ and using continuity proves uniqueness of the path.
+
+Existence in this marginal landscape follows from the subsequential path limit. To see how all path coordinates are determined, we disintegrate the joint limiting law given the fields and surfaces on the separable complete function spaces \cite[Theorem~8.5]{Kal21}. The endpoint conditions and the countably many partition and calibration tests are measurable and hold with conditional probability one almost surely. By the two uniqueness arguments the conditional law is a point mass. Each coordinate at rational times is measurable, for instance by integrating its arctangent and then applying the tangent. These coordinates determine the continuous paths. This proves uniqueness of the joint law on finite lists, and product tightness extends the conclusion to the stated countable lists.
+\end{proof}

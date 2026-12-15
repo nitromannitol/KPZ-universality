@@ -1,0 +1,361 @@
+\section{Spatial localization of the two evolutions}\label{sec:18}
+
+In this section we prove Proposition~\ref{st:18.7} and Lemma~\ref{st:18.6}. They state that the kernel of a subsequential limit $M$ from Theorem~\ref{st:13.5} over one unit of rescaled time, and the corresponding kernel of the rescaled directed landscape, can be coupled with families of local versions: for a radius $r\ge1$, the local version at a site $x$ depends only on randomness within distance $r$ of $x$, it agrees with the kernel near $x$ outside an event of probability at most $Ce^{-cr^2}$, and local versions at sites at distance more than $2r$ are independent. Along the way we prove tail bounds for the height change of a Brownian input (Lemma~\ref{st:18.2}), collect facts about the rescaled directed landscape (Lemma~\ref{st:18.4}), and show that Brownian inputs with constant slope are stationary for both kernels (Lemma~\ref{st:18.8}). The proofs use Theorems~\ref{st:13.5} and~\ref{st:17.1}, the bounds on geodesics of Proposition~\ref{st:5.2} and Theorem~\ref{st:12.3}, and properties of the directed landscape from~\cite{DOV22,BSS24,MQR21}. The results of this section are used in Section~\ref{sec:19} to show that both kernels satisfy the hypotheses of the comparison lemmas there (Lemma~\ref{st:19.2}), and in Section~\ref{sec:20}.
+
+In Section~\ref{sec:18.1}, we prove the tail bounds. Section~\ref{sec:18.2} collects facts about the rescaled directed landscape, Section~\ref{sec:18.3} constructs the local coupling for it, and Section~\ref{sec:18.4} constructs the local coupling for the subsequential limit.
+
+Throughout this section, $\sigma^2>0$ denotes the constant of Theorem~\ref{st:17.1}. We equip $C(\R^2), C(\R)$ and $C([-r/2,r/2])$ with the topology of locally uniform convergence. With these topologies, all three spaces are Polish. For $m_0\ge0$ we let $\operatorname{Lip}(m_0)$ denote the set of functions $\varphi:\R\to\R$ such that $|\varphi(x)-\varphi(x')|\le m_0|x-x'|$ for all $x,x'\in\R$. For a function $B$ on $\R$ and $m\in\R$ we write $B+m\,\cdot$ for the function $x\mapsto B(x)+mx$.
+
+\begin{definition}\label{st:18.1}
+\begin{enumerate}[label=(\alph*)]
+\item We call a random element $K$ of $C(\R^2)$ a \emph{unit kernel}. We call the first argument of $K$ the starting site and the second argument the terminal site. We define the function $\bar K$ by
+\[
+\bar K(x',x)\coloneqq K(x',x)+\frac12(x-x')^2\qquad\text{for } x',x\in\R.
+\]
+\item Let $K$ be a unit kernel and $m_0\ge0$. We call a random function $f=B+\varphi$ an \emph{input} for $K$ if $B$ is a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $K$, and $\varphi\in\operatorname{Lip}(m_0)$ is deterministic.
+\item For an input $f$ we define the \emph{output} $A^f$ and the \emph{height change} $D^f$ by
+\begin{equation}\label{eq:18.1}
+A^f(x)\coloneqq\sup_{x'\in\R}\{f(x')+K(x',x)\}\quad\text{and}\quad D^f(x)\coloneqq A^f(x)-f(x)=\sup_{z\in\R}\{f(x+z)-f(x)+K(x+z,x)\}
+\end{equation}
+for $x\in\R$, with values in $(-\infty,\infty]$.
+\end{enumerate}
+\end{definition}
+
+If $K$ satisfies the bound~\eqref{eq:18.2} below, then by Lemma~\ref{st:18.2}(b) the suprema in~\eqref{eq:18.1} are almost surely finite and attained. When the input $f$ is fixed, we drop the superscript and write $A$ and $D$ for $A^f$ and $D^f$. We call a closed interval of length one a \emph{unit interval}. For $G\subset\R$ and $r>0$ we write $G+[-r,r]\coloneqq\bigcup_{x\in G}[x-r,x+r]$.
+
+\subsection{An estimate on the sets \texorpdfstring{$\{j\le|z|<j+1\}$}{j <= |z| < j+1}}\label{sec:18.1}
+
+\begin{lemma}\label{st:18.2}
+Let $K$ be a unit kernel, and let $C_1\ge1$ be a constant such that for all unit intervals $I,J$ and all $u\ge0$,
+\begin{equation}\label{eq:18.2}
+\P\Bigl(\sup_{x'\in I,\,x\in J}|\bar K(x',x)|>u\Bigr)\le C_1e^{-u/C_1}.
+\end{equation}
+Let $m_0\ge0$, and let $f=B+\varphi$ be an input with $\varphi\in\operatorname{Lip}(m_0)$. Then there exist constants $C,c>0$ depending only on $C_1,\sigma$ and $m_0$ such that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For $x_0\in\R$ and integers $j\ge0$, let $E_{x_0,j}$ be the event that there exist $x\in[x_0,x_0+1]$ and $x'\in\R$ with $j\le|x'-x_0|<j+1$ such that
+\[
+f(x')+K(x',x)\ge f(x)+K(x,x)-\frac{j^2}{16}.
+\]
+Let $j_0\coloneqq13m_0+4$. Then $\P(E_{x_0,j})\le Ce^{-cj^2}$ for every $x_0\in\R$ and every integer $j\ge j_0$.
+\item Almost surely, for every $x\in\R$ the supremum in~\eqref{eq:18.1} is finite and attained, and $A^f$ is continuous. For every $x\in\R$ and $\rho\ge1$,
+\[
+\P\Bigl(\sup_{|z|>\rho}\{f(x+z)+K(x+z,x)\}\ge f(x)+K(x,x)\Bigr)\le Ce^{-c\rho^2}.
+\]
+\item For every $x\in\R$ and $u\ge1$, we have $\P(|D^f(x)|>u)\le Ce^{-cu}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use two elementary bounds. The first is the consequence of the reflection principle that for all $\ell>0$, all $v\ge0$ and all $y\in\R$,
+\begin{equation}\label{eq:18.3}
+\P\Bigl(\sup_{|z|\le\ell}|B(y+z)-B(y)|\ge v\Bigr)\le8e^{-v^2/(2\sigma^2\ell)}.
+\end{equation}
+The second is~\eqref{eq:18.2}. Letting $u'\uparrow u$ in~\eqref{eq:18.2}, we see that~\eqref{eq:18.2} also holds with $\ge u$ in place of $>u$.
+
+We begin with (a). Let $x\in[x_0,x_0+1]$ and $j\le|x'-x_0|<j+1$. Then $j-1\le|x-x'|<j+2$, and $(x-x')^2\ge(j-1)^2$ if $j\ge1$. Since $\varphi\in\operatorname{Lip}(m_0)$, we also have
+\[
+|f(x')-f(x)|\le|B(x')-B(x_0)|+|B(x)-B(x_0)|+m_0(j+2).
+\]
+Let $I_\pm\coloneqq x_0\pm[j,j+1]$, and define
+\begin{align*}
+Y^B&\coloneqq\sup_{|z|\le j+1}|B(x_0+z)-B(x_0)|\quad\text{and}\\
+Y^K&\coloneqq\sup\bigl\{|\bar K(x',x)|:\ x'\in I_-\cup I_+\cup[x_0,x_0+1]\text{ and }x\in[x_0,x_0+1]\bigr\}.
+\end{align*}
+By the definition of $\bar K$, we have $K(x',x)\le Y^K-(j-1)^2/2$ and $K(x,x)=\bar K(x,x)\ge-Y^K$. Inserting these bounds and the bound on $|f(x')-f(x)|$ into the inequality that defines $E_{x_0,j}$, we find that on $E_{x_0,j}$ we have
+\[
+2Y^B+m_0(j+2)+2Y^K\ge\frac12(j-1)^2-\frac1{16}j^2.
+\]
+For $j\ge j_0$ we have $j\ge4$, hence $(j-1)^2\ge9j^2/16$. We also have $j\ge2$ and $j\ge64m_0/5$, hence $m_0(j+2)\le2m_0j\le5j^2/32$. Therefore $(j-1)^2/2-m_0(j+2)\ge j^2/8$. Inserting this into the last display, we find that $2Y^B+2Y^K\ge j^2/16$ on $E_{x_0,j}$, and in particular $Y^B\ge j^2/64$ or $Y^K\ge j^2/64$. Using~\eqref{eq:18.3} with $\ell=j+1$, and~\eqref{eq:18.2} for the pair of unit intervals $I_-$ and $[x_0,x_0+1]$, the pair $I_+$ and $[x_0,x_0+1]$ and the pair $[x_0,x_0+1]$ and $[x_0,x_0+1]$, we conclude that
+\[
+\P(E_{x_0,j})\le\P(Y^B\ge j^2/64)+\P(Y^K\ge j^2/64)\le8\exp\Bigl(-\frac{j^4}{8192\sigma^2(j+1)}\Bigr)+3C_1e^{-j^2/(64C_1)}\le Ce^{-cj^2}.
+\]
+In the last inequality, we use that $j^4/(j+1)\ge j^3/2\ge j^2/2$ for $j\ge1$. This proves (a).
+
+Next, we prove (b). Fix $x_0\in\R$. By (a), we have $\sum_{j\ge j_0}\P(E_{x_0,j})<\infty$. The Borel--Cantelli lemma implies that almost surely only finitely many of the events $E_{x_0,j}$ with $j\ge j_0$ occur. On this event, let $\rho_{x_0}$ be the smallest integer $\rho\ge j_0$ such that $E_{x_0,j}$ fails for all integers $j\ge\rho$. Let $x\in[x_0,x_0+1]$, let $x'\in\R$ with $|x'-x_0|\ge\rho_{x_0}$, and let $j$ be the integer with $j\le|x'-x_0|<j+1$. Since $j\ge\rho_{x_0}$, the event $E_{x_0,j}$ fails, and since $j\ge j_0\ge4$, we have $j^2/16\ge1$. This gives
+\[
+f(x')+K(x',x)<f(x)+K(x,x)-1.
+\]
+Let $I_{x_0}\coloneqq[x_0-\rho_{x_0},x_0+\rho_{x_0}]$. Since every $x\in[x_0,x_0+1]$ lies in the compact interval $I_{x_0}$, the last display implies that for every such $x$ the supremum of the continuous function $x'\mapsto f(x')+K(x',x)$ over $\R$ equals its supremum over $I_{x_0}$, where it is attained. Since the function $(x',x)\mapsto f(x')+K(x',x)$ is uniformly continuous on $I_{x_0}\times[x_0,x_0+1]$, its maximum over $x'\in I_{x_0}$ is a continuous function of $x\in[x_0,x_0+1]$. Intersecting these almost sure events over $x_0\in\Z$, we obtain the first claim of (b).
+
+For the second claim, fix $x\in\R$ and $\rho\ge1$, and work on the almost sure event on which only finitely many of the events $E_{x,j}$ with $j\ge j_0$ occur. Suppose that $\sup_{|z|>\rho}\{f(x+z)+K(x+z,x)\}\ge f(x)+K(x,x)$. By the previous paragraph with $x_0=x$, we have $f(x+z)+K(x+z,x)<f(x)+K(x,x)-1$ for $|z|\ge\rho_x$. This implies that $\rho<\rho_x$ and that the supremum is approached on the bounded set $\{z:\rho<|z|<\rho_x\}$. By continuity, it is attained at some $z^*$ with $\rho\le|z^*|\le\rho_x$. Taking $x_0=x$, the point $x$ itself and $x'=x+z^*$ in the definition of $E_{x,j}$, we see that $E_{x,j}$ occurs for $j=\lfloor|z^*|\rfloor\ge\lfloor\rho\rfloor$. We conclude that the event in (b) is contained, up to a null set, in $\bigcup_{j\ge\lfloor\rho\rfloor}E_{x,j}$. For $\rho\ge j_0+1$ we have $\lfloor\rho\rfloor\ge j_0$ and $\lfloor\rho\rfloor\ge\rho/2$, and summing the bound of (a) over $j\ge\lfloor\rho\rfloor$ gives the claim. For $1\le\rho<j_0+1$ the claim holds after enlarging $C$.
+
+Finally, we prove (c). Taking $z=0$ in~\eqref{eq:18.1}, we have $D(x)\ge K(x,x)=\bar K(x,x)$, so~\eqref{eq:18.2} gives $\P(D(x)<-u)\le C_1e^{-u/C_1}$. For the upper tail, let $\Lambda_j\coloneqq\{z\in\R:j\le|z|<j+1\}$ for integers $j\ge0$, and define
+\[
+Y^B_j\coloneqq\sup_{|z|\le j+1}|B(x+z)-B(x)|\quad\text{and}\quad Y^K_j\coloneqq\sup_{z\in\Lambda_j}|\bar K(x+z,x)|.
+\]
+For $z\in\Lambda_j$ we have $|\varphi(x+z)-\varphi(x)|\le m_0(j+1)$ and $(x+z-x)^2=z^2\ge j^2$, so
+\[
+f(x+z)-f(x)+K(x+z,x)\le Y^B_j+m_0(j+1)+Y^K_j-\frac12j^2.
+\]
+Since $m_0j\le j^2/4+m_0^2$, we have $j^2/2-m_0(j+1)\ge j^2/4-m_0^2-m_0$. Let $u_0\coloneqq2(m_0+1)^2$. For $u\ge u_0$ we have $3u/4\ge m_0^2+m_0$, which gives $u+j^2/2-m_0(j+1)\ge(u+j^2)/4$. If $D(x)>u$, then there exist $j\ge0$ and $z\in\Lambda_j$ with $f(x+z)-f(x)+K(x+z,x)>u$, and then $Y^B_j+Y^K_j\ge(u+j^2)/4$. Using~\eqref{eq:18.3} with $\ell=j+1$, and~\eqref{eq:18.2} for the two unit intervals $x+[-j-1,-j]$ and $x+[j,j+1]$ that cover $x+\Lambda_j$, each paired with a unit interval that contains $x$, we obtain for $u\ge u_0$
+\begin{align*}
+\P(D(x)>u)&\le\sum_{j\ge0}\Bigl[\P\Bigl(Y^B_j\ge\frac{u+j^2}{8}\Bigr)+\P\Bigl(Y^K_j\ge\frac{u+j^2}{8}\Bigr)\Bigr]\\
+&\le\sum_{j\ge0}\Bigl[8\exp\Bigl(-\frac{(u+j^2)^2}{128\sigma^2(j+1)}\Bigr)+2C_1\exp\Bigl(-\frac{u+j^2}{8C_1}\Bigr)\Bigr].
+\end{align*}
+For $u\ge1$ we have $u+j^2\ge(j+1)/2$, which implies that $(u+j^2)^2/(j+1)\ge(u+j^2)/2$. Then every term of the last sum is at most $Ce^{-c(u+j^2)}$, and the sum is at most $Ce^{-cu}$. For $1\le u<u_0$ the bound holds after enlarging $C$. Together with the lower tail, this proves (c).
+\end{proof}
+
+\begin{lemma}\label{st:18.3}
+Let $K$ be a unit kernel that satisfies~\eqref{eq:18.2}, and suppose that for every $v\in\R$ the field $(\bar K(x',x+v))_{x',x\in\R}$ has the law of $(\bar K(x',x))_{x',x\in\R}$. Let $B$ be a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $K$, and let $m\in\R$. Then, jointly as random elements of $C(\R)^2$,
+\[
+\bigl(B,\ A^{B+m\cdot}\bigr)\overset{d}{=}\Bigl(B,\ A^B(\cdot+m)+m\,\cdot+\frac{m^2}{2}\Bigr).
+\]
+If moreover $A^B-A^B(0)\overset{d}{=}B$ and $\E D^B(x)=0$ for all $x\in\R$, then $A^{B+m\cdot}-A^{B+m\cdot}(0)\overset{d}{=}B+m\,\cdot$ and $\E D^{B+m\cdot}(x)=m^2/2$ for all $x\in\R$.
+\end{lemma}
+
+\begin{proof}
+Since $(x+m-x')^2/2-(x-x')^2/2=m(x-x')+m^2/2$, the hypothesis with $v=m$ gives
+\[
+(K(x',x))_{x',x\in\R}\overset{d}{=}\Bigl(K(x',x+m)+m(x-x')+\frac{m^2}{2}\Bigr)_{x',x\in\R}.
+\]
+Let $\tilde K(x',x)\coloneqq K(x',x+m)+m(x-x')+m^2/2$. Since $B$ is independent of $K$, the pair $(B,K)$ has the same law as $(B,\tilde K)$. The map $(g,k)\mapsto(g,\sup_{x'}\{g(x')+mx'+k(x',\cdot)\})$ is measurable on the set where the suprema are finite and continuous in the terminal site, since by continuity $x'$ may be restricted to the rationals. This set has full measure for both pairs: for $(B,K)$ by Lemma~\ref{st:18.2}(b) applied with $\varphi=m\,\cdot$, and for $(B,\tilde K)$ by the identity
+\[
+\sup_{x'}\Bigl\{B(x')+mx'+K(x',x+m)+mx-mx'+\frac{m^2}{2}\Bigr\}=A^B(x+m)+mx+\frac{m^2}{2}
+\]
+and Lemma~\ref{st:18.2}(b) applied with $\varphi=0$. Then $(B,A^{B+m\cdot})$ has the law of the image of $(B,\tilde K)$ under this map, which is the right side of the claim by the last display.
+
+For the second claim, the first claim implies that $A^{B+m\cdot}(x)-A^{B+m\cdot}(0)\overset{d}{=}A^B(x+m)-A^B(m)+mx$ as processes in $x$. By the assumption and the stationarity of Brownian increments, $A^B(\cdot+m)-A^B(m)\overset{d}{=}B(\cdot+m)-B(m)\overset{d}{=}B$. Further, using the first claim, we have
+\[
+\E D^{B+m\cdot}(x)=\E\Bigl[A^B(x+m)-B(x)\Bigr]+\frac{m^2}{2}=\E\bigl[D^B(x+m)\bigr]+\E\bigl[B(x+m)-B(x)\bigr]+\frac{m^2}{2}=\frac{m^2}{2},
+\]
+where the expectations are finite by Lemma~\ref{st:18.2}(c).
+\end{proof}
+
+\subsection{The rescaled directed landscape}\label{sec:18.2}
+Let $\mathcal{L}$ be the directed landscape, with the conventions of~\cite{DOV22}: $\mathcal{L}(x,s;y,t)$ is defined for $s<t$, and the spatial coordinate comes first. As in Section~\ref{sec:1}, let
+\begin{equation}\label{eq:18.4}
+b\coloneqq(2\sigma^2)^{1/3}\quad\text{and}\quad a\coloneqq\frac{b^2}{2}\quad\text{and}\quad\mathcal{L}_\sigma(s,x;t,y)\coloneqq a\,\mathcal{L}(x/b,s;y/b,t).
+\end{equation}
+We call $\mathcal{L}_\sigma$ the \emph{rescaled directed landscape}. Note that $a/b^2=1/2$ and $2a^2/b=b^3/2=\sigma^2$. In $\mathcal{L}_\sigma$ the time coordinate comes first, as for $M$. For $t>0$ and a random function $f=B+\varphi$ as in Definition~\ref{st:18.1}, with $B$ independent of $\mathcal{L}$, we define
+\[
+\mathcal{Q}_tf(y)\coloneqq\sup_{x\in\R}\{f(x)+\mathcal{L}_\sigma(0,x;t,y)\}\qquad\text{for } y\in\R.
+\]
+From now on, every such $f$ is independent of $\mathcal{L}$. We call the unit kernel $K(x',x)\coloneqq\mathcal{L}_\sigma(0,x';1,x)$ the \emph{reference kernel}. For the reference kernel we have $A^f=\mathcal{Q}_1f$.
+
+We use the following properties of $\mathcal{L}$, all from~\cite{DOV22}.
+\begin{itemize}
+\item The metric composition law: $\mathcal{L}(x,r;y,t)=\max_z\{\mathcal{L}(x,r;z,s)+\mathcal{L}(z,s;y,t)\}$ for $r<s<t$ and $x,y\in\R$.
+\item Independent increments: for pairwise disjoint time intervals $[t_1,s_1],\dots,[t_k,s_k]$, the random functions $\mathcal{L}(\cdot,t_i;\cdot,s_i)$ for $i\le k$ are independent.
+\item The symmetries of~\cite[Lemma 10.2]{DOV22}, which hold in law, jointly in all arguments:
+\begin{itemize}
+\item time stationarity, item 1 there: invariance under $(x,s;y,t)\mapsto(x,s+c;y,t+c)$;
+\item spatial stationarity, item 2: invariance under $(x,s;y,t)\mapsto(x+c,s;y+c,t)$;
+\item skew stationarity, item 4, which we use in the form of~\cite[Lemma B.1(ii)]{BSS24}: for $c\in\R$, jointly in all arguments,
+\[
+\mathcal{L}(x,s;y,t)\overset{d}{=}\mathcal{L}(x+cs,s;y+ct,t)-2c(x-y)+(t-s)c^2;
+\]
+equivalently, the field $\mathcal{L}(x,s;y,t)+(x-y)^2/(t-s)$ is invariant in law under $(x,y)\mapsto(x+cs,y+ct)$;
+\item the 1:2:3 rescaling, item 5: $\mathcal{L}(q^2x,q^3s;q^2y,q^3t)\overset{d}{=}q\,\mathcal{L}(x,s;y,t)$ for $q>0$.
+\end{itemize}
+\item The global bound~\cite[Corollary 10.7]{DOV22}: there exists a random variable $C_{\mathcal{L}}$ with $\P(C_{\mathcal{L}}>m)\le c_1e^{-c_2m^{3/2}}$ for $m>0$ such that for all $u=(x,t;y,t+s)$ with $s>0$,
+\[
+\Bigl|\mathcal{L}(x,t;y,t+s)+\frac{(x-y)^2}{s}\Bigr|\le C_{\mathcal{L}}\,s^{1/3}\log^{4/3}\Bigl(\frac{2(\|u\|+2)}{s}\Bigr)\log^{2/3}(\|u\|+2).
+\]
+\end{itemize}
+The metric composition law and the independence of increments are part of the definition of the directed landscape in~\cite{DOV22}.
+
+We also use the independence of $\mathcal{L}(\cdot,r;\cdot,s)$ and $\mathcal{L}(\cdot,s;\cdot,t)$ for $r<s<t$. Since the intervals $[r,s]$ and $[s,t]$ are not disjoint, this does not follow directly from the definition, and we now prove it. Let $\Phi,\Psi$ be bounded continuous functions on $C(\R^2)$, and let $\epsilon\in(0,s-r)$. By the independence of increments, we have
+\[
+\E\bigl[\Phi(\mathcal{L}(\cdot,r;\cdot,s-\epsilon))\Psi(\mathcal{L}(\cdot,s;\cdot,t))\bigr]=\E\bigl[\Phi(\mathcal{L}(\cdot,r;\cdot,s-\epsilon))\bigr]\,\E\bigl[\Psi(\mathcal{L}(\cdot,s;\cdot,t))\bigr].
+\]
+As $\epsilon\downarrow0$, we have $\mathcal{L}(\cdot,r;\cdot,s-\epsilon)\to\mathcal{L}(\cdot,r;\cdot,s)$ locally uniformly, by the continuity of $\mathcal{L}$. By dominated convergence, the factorization holds with $\mathcal{L}(\cdot,r;\cdot,s)$ in place of $\mathcal{L}(\cdot,r;\cdot,s-\epsilon)$. Since such products determine the joint law, $\mathcal{L}(\cdot,r;\cdot,s)$ and $\mathcal{L}(\cdot,s;\cdot,t)$ are independent.
+
+\begin{lemma}\label{st:18.4}
+There exist constants $C,c>0$ depending only on $\sigma$ such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For all unit intervals $I,J$ and all $u\ge1$,
+\begin{equation}\label{eq:18.5}
+\P\Bigl(\sup_{x\in I,\,y\in J}\Bigl|\mathcal{L}_\sigma(0,x;1,y)+\frac12(y-x)^2\Bigr|>u\Bigr)\le Ce^{-cu^{3/2}}.
+\end{equation}
+Moreover, for every $t>0$, the field $(\mathcal{L}_\sigma(0,x;t,y)+(y-x)^2/(2t))_{x,y\in\R}$ is invariant in law under $(x,y)\mapsto(x+\alpha,y+\alpha+v)$ for all $\alpha,v\in\R$.
+\item Let $B$ be a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $\mathcal{L}$. For every $t>0$, almost surely $\mathcal{Q}_tB(y)$ is finite and attained for every $y\in\R$, the function $\mathcal{Q}_tB$ is continuous, and
+\begin{equation}\label{eq:18.6}
+\mathcal{Q}_tB(\cdot)-\mathcal{Q}_tB(0)\overset{d}{=}B(\cdot)\quad\text{and}\quad\E\,\mathcal{Q}_tB(0)=0.
+\end{equation}
+\item For $m\in\R$ and $t>0$, we have $(B,\mathcal{Q}_t(B+m\,\cdot))\overset{d}{=}(B,\mathcal{Q}_tB(\cdot+mt)+m\,\cdot+tm^2/2)$. In particular, the increments of $\mathcal{Q}_t(B+m\,\cdot)$ have the law of the increments of $B+m\,\cdot$, and $\E[\mathcal{Q}_t(B+m\,\cdot)(y)-B(y)-my]=tm^2/2$ for all $y\in\R$.
+\item The reference kernel satisfies~\eqref{eq:18.2} with a constant $C_1$ depending only on $\sigma$. For every $m_0\ge0$, the conclusions of Lemma~\ref{st:18.2} hold for the reference kernel with constants depending only on $\sigma$ and $m_0$. In particular, $\P(|\mathcal{Q}_1B(0)|>u)\le Ce^{-cu}$ for $u\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove the four parts in the order (i), (iv), (ii), (iii), since the proof of (ii) uses (iv).
+
+We begin with (i). For $t>0$ let $\bar{\mathcal{L}}_t(x,y)\coloneqq\mathcal{L}(x,0;y,t)+(x-y)^2/t$. Skew stationarity with start time $0$ gives $\bar{\mathcal{L}}_t(x,y)\overset{d}{=}\bar{\mathcal{L}}_t(x,y+tc)$ jointly in $(x,y)$ for every $c\in\R$. Combining this with spatial stationarity, under which $(x-y)^2/t$ is invariant, we find that $\bar{\mathcal{L}}_t(x+\alpha,y+\alpha+v)\overset{d}{=}\bar{\mathcal{L}}_t(x,y)$ jointly in $(x,y)$, for all $\alpha,v\in\R$. Since $a/b^2=1/2$, we have
+\[
+\mathcal{L}_\sigma(0,x;t,y)+\frac{(y-x)^2}{2t}=a\,\bar{\mathcal{L}}_t(x/b,y/b),
+\]
+which proves the invariance claim. Let $G(x,y)\coloneqq\mathcal{L}_\sigma(0,x;1,y)+(y-x)^2/2$, and let $I=[x_0,x_0+1]$ and $J=[y_0,y_0+1]$ be unit intervals. Applying the invariance with $t=1$, with $\alpha=x_0$ and with $v=y_0-x_0$, we see that $\sup_{x\in I,y\in J}|G(x,y)|$ has the law of $\sup_{x,y\in[0,1]}|G(x,y)|$. Since the point $u=(x/b,0;y/b,1)$ ranges over a compact set when $x,y\in[0,1]$, the logarithmic factors in the global bound~\cite[Corollary 10.7]{DOV22} are bounded by a constant $\kappa_0$ depending only on $\sigma$. Since $G(x,y)=a(\mathcal{L}(x/b,0;y/b,1)+(x/b-y/b)^2)$, we obtain $\sup_{x,y\in[0,1]}|G(x,y)|\le a\kappa_0C_{\mathcal{L}}$. By the tail bound for $C_{\mathcal{L}}$, the probability in~\eqref{eq:18.5} is at most $c_1\exp(-c_2(u/(a\kappa_0))^{3/2})$, which proves (i).
+
+Next, we prove (iv). By (i), the reference kernel satisfies~\eqref{eq:18.2} with a constant $C_1=C_1(\sigma)$: for $u\ge1$ we use $e^{-cu^{3/2}}\le e^{-cu}$, and for $u<1$ the bound holds after enlarging $C_1$. The remaining claims follow from Lemma~\ref{st:18.2}, where for the last one we take $\varphi=0$ and note that $\mathcal{Q}_1B(0)=D^B(0)$, since $B(0)=0$.
+
+We now prove (ii). For $t>0$ let $q\coloneqq t^{1/3}$, and define $B'(x)\coloneqq q^{-1}B(q^2x)$ and $K'(x',x)\coloneqq q^{-1}\mathcal{L}_\sigma(0,q^2x';t,q^2x)$. By the 1:2:3 rescaling, $K'$ has the law of the reference kernel $\mathcal{L}_\sigma(0,\cdot;1,\cdot)$. By Brownian scaling, $B'\overset{d}{=}B$. Since $B'$ is independent of $K'$, the pair $(B',K')$ has the law of $(B,K)$, where $K$ is the reference kernel. Further, we have pathwise
+\[
+\mathcal{Q}_tB(q^2y)=\sup_{x\in\R}\{B(q^2x)+\mathcal{L}_\sigma(0,q^2x;t,q^2y)\}=q\sup_{x\in\R}\{B'(x)+K'(x,y)\}.
+\]
+By (iv), Lemma~\ref{st:18.2}(b) applies to the input $B'$ for the unit kernel $K'$. Together with the last display, this implies that, almost surely, $\mathcal{Q}_tB(y)$ is finite and attained for every $y$, and $\mathcal{Q}_tB$ is continuous. Further, we have $(\mathcal{Q}_tB(q^2y))_y\overset{d}{=}(q\,\mathcal{Q}_1B(y))_y$, which gives $\E\mathcal{Q}_tB(0)=t^{1/3}\E\mathcal{Q}_1B(0)$; the latter is finite by (iv).
+
+For the first identity in~\eqref{eq:18.6}, let $\hat B(x)\coloneqq B(bx)/a$. Then $\hat B$ is a two-sided Brownian motion with variance $\sigma^2b/a^2=2$ per unit length, independent of $\mathcal{L}$, and $\mathcal{Q}_tB(by)=a\sup_x\{\hat B(x)+\mathcal{L}(x,0;y,t)\}$. By the invariance statement of~\cite[Theorem 2.1]{BSS24}, projected to the zero-drift coordinate $\xi=0$, whose law is a two-sided Brownian motion with diffusivity $\sqrt2$ and drift $0$ by~\cite[Section 2.4]{BSS24}, the process
+\[
+y\mapsto\sup_x\{\hat B(x)+\mathcal{L}(x,0;y,t)\}-\sup_x\{\hat B(x)+\mathcal{L}(x,0;0,t)\}
+\]
+has the law of $\hat B$. The same statement for the KPZ fixed point is~\cite[Theorem 4.5(ii)]{MQR21}. Multiplying by $a$ and substituting $y\mapsto y/b$, we obtain $\mathcal{Q}_tB-\mathcal{Q}_tB(0)\overset{d}{=}a\hat B(\cdot/b)=B$.
+
+It remains to prove that the mean vanishes. Let $\eta(t)\coloneqq\E\mathcal{Q}_tB(0)$. By the scaling relation just proved, we have $\eta(t)=t^{1/3}\eta(1)$, and in particular $\eta(2)=2^{1/3}\eta(1)$. On the other hand, by the metric composition law and an interchange of suprema, we have $\mathcal{Q}_2B(0)=\sup_z\{g(z)+\mathcal{L}_\sigma(1,z;2,0)\}$ with $g=\mathcal{Q}_1B$. Here $g$ is a measurable function of $B$ and $\mathcal{L}(\cdot,0;\cdot,1)$. By the independence of $B$ and $\mathcal{L}$ and the independence for adjacent time intervals proved before this lemma, $g$ is independent of $\mathcal{L}(\cdot,1;\cdot,2)$. By the case $t=1$ of the first identity in~\eqref{eq:18.6}, $g-g(0)\overset{d}{=}B$. By time stationarity, $(\mathcal{L}_\sigma(1,x;2,y))_{x,y}\overset{d}{=}(\mathcal{L}_\sigma(0,x;1,y))_{x,y}$. We write
+\[
+\mathcal{Q}_2B(0)=g(0)+\sup_z\{(g(z)-g(0))+\mathcal{L}_\sigma(1,z;2,0)\}.
+\]
+By the last three facts, the second term on the right side has the law of $\mathcal{Q}_1B(0)$. Taking expectations, we find $\eta(2)=2\eta(1)$. We conclude that $2\eta(1)=2^{1/3}\eta(1)$, which implies that $\eta(1)=0$ and $\eta(t)=0$ for all $t>0$. This proves (ii).
+
+Finally, we prove (iii). By (i) with $\alpha=0$ and $v=mt$, the field $(\mathcal{L}_\sigma(0,x;t,y))_{x,y}$ has the law of $(\mathcal{L}_\sigma(0,x;t,y+mt)+m(y-x)+tm^2/2)_{x,y}$. The argument of the proof of Lemma~\ref{st:18.3}, with this identity in place of the one used there, gives the first claim; the finiteness and continuity of the suprema needed there follow from Lemma~\ref{st:18.2}(b) after the scaling used in the proof of (ii). The remaining claims follow from the first one and (ii), as in the proof of Lemma~\ref{st:18.3}.
+\end{proof}
+
+\subsection{Local coupling for the directed landscape}\label{sec:18.3}
+The following lemma is used in both models. It replaces the uniqueness of all intermediate maximizers by an argument with pointwise minima and maxima of maximizers. For functions $\pi,\pi'$ on a set $\mathcal{T}$, we write $\pi\wedge\pi'$ and $\pi\vee\pi'$ for their pointwise minimum and maximum.
+
+\begin{lemma}\label{st:18.5}
+Let $\mathcal{T}$ be a set with a distinguished element $0$, let $\mathcal{X}$ be a set of functions $\mathcal{T}\to\R$ such that $\pi\wedge\pi'\in\mathcal{X}$ and $\pi\vee\pi'\in\mathcal{X}$ for all $\pi,\pi'\in\mathcal{X}$, and let $w:\mathcal{X}\to[-\infty,\infty)$ satisfy $w(\pi\wedge\pi')+w(\pi\vee\pi')=w(\pi)+w(\pi')$ whenever $w(\pi),w(\pi')>-\infty$. For $x'\in\R$ let $V(x')\coloneqq\sup\{w(\pi):\pi\in\mathcal{X}\text{ and }\pi(0)=x'\}$, and call $\pi\in\mathcal{X}$ a maximizer for $V(x')$ if $\pi(0)=x'$ and $w(\pi)=V(x')$. Let $x_-\le x'\le x_+$, let $\gamma_\pm$ be maximizers for $V(x_\pm)$, and let $\gamma$ be a maximizer for $V(x')$, all with finite weight. Then $\gamma^*\coloneqq(\gamma\vee\gamma_-)\wedge\gamma_+$ is a maximizer for $V(x')$, and $\gamma_-\wedge\gamma_+\le\gamma^*\le\gamma_+\vee\gamma_-$ pointwise.
+\end{lemma}
+
+\begin{proof}
+The function $\gamma\vee\gamma_-$ takes the value $x'$ at $0$, and $\gamma\wedge\gamma_-$ takes the value $x_-$. We have $w(\gamma\wedge\gamma_-)\le V(x_-)=w(\gamma_-)$, and the sum of the weights is preserved, so
+\[
+w(\gamma\vee\gamma_-)=w(\gamma)+w(\gamma_-)-w(\gamma\wedge\gamma_-)\ge w(\gamma)=V(x').
+\]
+Since $(\gamma\vee\gamma_-)(0)=x'$, this means that $\gamma\vee\gamma_-$ is a maximizer for $V(x')$. We apply the same argument to $\gamma\vee\gamma_-$ and $\gamma_+$, where now $(\gamma\vee\gamma_-)\vee\gamma_+$ takes the value $x_+$ at $0$ and $w((\gamma\vee\gamma_-)\vee\gamma_+)\le V(x_+)=w(\gamma_+)$. We find that $\gamma^*$ is a maximizer for $V(x')$. The pointwise bounds follow from $\gamma\vee\gamma_-\ge\gamma_-$ and $\gamma^*\le\gamma_+$.
+\end{proof}
+
+We use Lemma~\ref{st:18.5} in two settings: in the Poisson model and, in the proof of Lemma~\ref{st:18.6}, in Brownian last passage percolation. In the Poisson model, let $T>0$, let $\mathcal{T}=[0,T]$, let $\mathcal{X}$ be the set of absolutely continuous paths on $[0,T]$ with finite kinetic energy and a fixed value at time $T$, and let $w=\mathcal{S}$. Then $w$ is finite on $\mathcal{X}$, since a bounded set contains finitely many points of $\Pi$ almost surely. For absolutely continuous $\pi,\pi'$, the functions $\pi\wedge\pi'$ and $\pi\vee\pi'$ are absolutely continuous, and at almost every time their derivatives are those of $\pi$ and $\pi'$ in some order. On a set where $\pi=\pi'$, the derivatives agree almost everywhere. Then the kinetic energies add. Since at each time $r$ the multiset $\{(\pi\wedge\pi')(r),(\pi\vee\pi')(r)\}$ equals $\{\pi(r),\pi'(r)\}$, the numbers of visited points add.
+
+\begin{lemma}\label{st:18.6}
+There exist constants $C,c>0$ depending only on $\sigma$ with the following property. Let $K$ be the reference kernel. For every $r\ge1$ and every finite set $S\subset\R$, there exists a probability space carrying a unit kernel with the law of $K$, which we still denote by $K$, and random functions $K^r_x\in C([-r/2,r/2])$ for $x\in S$, such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For each $x\in S$, we have $K^r_x\overset{d}{=}K(x+\cdot,x)|_{[-r/2,r/2]}$.
+\item For pairwise disjoint sets $G_1,\dots,G_m\subset S$ such that the sets $G_i+[-r,r]$ for $i\le m$ are pairwise disjoint, the families $(K^r_x)_{x\in G_i}$ for $i\le m$ are mutually independent.
+\item For each $x\in S$, we have $\P(K^r_x\ne K(x+\cdot,x)\text{ on }[-r/2,r/2])\le Ce^{-cr^3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Brownian last passage percolation.} We use Brownian last passage percolation and its embedding into the directed landscape from~\cite{DOV22}. We call a family $\mathbb{B}=(\mathbb{B}_k)_{k\in\Z}$ of independent two-sided standard Brownian motions an environment; we call $k$ the line and the argument of $\mathbb{B}_k$ the coordinate. For $p_0\le p_1$ and integers $m\ge m'$, we call the pair of points $(p_0,m)$ and $(p_1,m')$ an ordered pair of endpoints, and we define a path from $(p_0,m)$ to $(p_1,m')$ to be a nonincreasing function from $[p_0,p_1]$ to the lines, with the value $m$ at $p_0$ and $m'$ at $p_1$. We define its weight to be the sum over the lines $k$ of the increment of $\mathbb{B}_k$ over the coordinate interval spent on line $k$. Equivalently, a path is encoded by its list $p_0=u_0\le u_1\le\dots\le u_{m-m'+1}=p_1$, where $[u_i,u_{i+1}]$ is the coordinate interval, possibly degenerate, spent on line $m-i$; we call $[u_i,u_{i+1}]$ the segment of the path on line $m-i$. We write $\mathbb{B}[(p_0,m)\to(p_1,m')]$ for the maximal weight of a path between an ordered pair of endpoints. Every ordered pair of endpoints has a maximizing path, since a continuous function is maximized over a compact set of lists.
+
+We also use Lemma~\ref{st:18.5} in this setting. A path between two fixed lines with a fixed terminal coordinate is encoded by its list, including both ends, and its weight is the sum over the lines of the increment of that line's Brownian motion between the entry and the exit coordinate of its segment. The coordinatewise minimum and maximum of two nondecreasing lists are nondecreasing. Since on each line they only permute the two entry coordinates and the two exit coordinates, the weights add.
+
+As in~\cite{DOV22}, we represent a point $(x,s)$ of the landscape by $(x,s)_n\coloneqq(s+2xn^{-1/3},-\lfloor sn\rfloor)$, whose first entry is the coordinate and whose second entry is the line. By~\cite[Theorem 1.5]{DOV22}, there exists a coupling of environments $\mathbb{B}^n$ for $n\ge1$ and of $\mathcal{L}$ such that
+\[
+\mathbb{B}^n[(x,s)_n\to(y,t)_n]=2(t-s)\sqrt n+2(y-x)n^{1/6}+n^{-1/6}(\mathcal{L}+o_n)(x,s;y,t),
+\]
+where for every compact $\mathcal{K}\subset\{s<t\}$ there exists $\theta>1$ with $\E\theta^{\sup_{\mathcal{K}}|o_n|^{3/4}}\to1$; in particular, $\sup_{\mathcal{K}}|o_n|\to0$ in probability.
+
+\emph{The construction at level $n$.} Fix $r\ge1$ and $S$. Let
+\[
+\tilde K_n(x',x)\coloneqq a\,n^{1/6}\Bigl(\mathbb{B}^n\bigl[(x'/b,0)_n\to(x/b,1)_n\bigr]-2\sqrt n-\frac{2(x-x')n^{1/6}}{b}\Bigr).
+\]
+There exist $R_n\to\infty$ such that the endpoints in this definition form an ordered pair for $(x',x)\in[-R_n,R_n]^2$. On this square $\tilde K_n$ is continuous, since a last passage value is the maximum of a continuous function over a compact set of lists that varies continuously with the endpoints. Let $K_n(x',x)\coloneqq\tilde K_n(\operatorname{pr}_n(x',x))$, where $\operatorname{pr}_n$ denotes the nearest-point projection onto $[-R_n,R_n]^2$. Then $K_n\in C(\R^2)$, the functions $K_n$ and $\tilde K_n$ agree on any fixed compact set for $n$ large, and $K_n\to K$ uniformly on compact sets in probability, where $K=\mathcal{L}_\sigma(0,\cdot;1,\cdot)$ is built from the coupled $\mathcal{L}$.
+
+For the point with coordinate $p$ on line $k$, we define its spatial coordinate in the units of $\mathcal{L}_\sigma$ to be $\phi_n(k,p)\coloneqq b(k+np)/(2n^{2/3})$. For $x\in S$, let $\Sigma_x$ be the set of pairs $(k,p)$ with $|\phi_n(k,p)-x|<r$, and for each line $k$ let $J_{x,k}\coloneqq\{p:(k,p)\in\Sigma_x\}$. Each set $J_{x,k}$ is an open interval. For $x\in S$ and $k\in\Z$, let $\mathbb{B}'_{x,k}$ be two-sided standard Brownian motions, independent across $x$ and $k$ and independent of $(\mathbb{B}^n,\mathcal{L})$, and define the environment $\mathbb{B}^{n,(x)}$ by
+\[
+\mathbb{B}^{n,(x)}_k(p)\coloneqq\int_0^p\1_{J_{x,k}}(q)\,\dd\mathbb{B}^n_k(q)+\int_0^p\1_{\R\setminus J_{x,k}}(q)\,\dd\mathbb{B}'_{x,k}(q),
+\]
+using Wiener integrals of deterministic integrands, with the usual orientation for $p<0$. The processes $\mathbb{B}^{n,(x)}_k$ for $k\in\Z$ are independent, and each of them is a centred Gaussian process with continuous paths and independent increments, whose increment over an interval has variance equal to its length. We conclude that $\mathbb{B}^{n,(x)}\overset{d}{=}\mathbb{B}^n$. The increments of $\mathbb{B}^{n,(x)}_k$ over subintervals of $J_{x,k}$ are those of $\mathbb{B}^n_k$. For $|z|\le r/2$, let $K^r_{x,n}(z)$ be defined as $K_n(x+z,x)$, but computed in the environment $\mathbb{B}^{n,(x)}$. Since $K_n$ is defined through the projection $\operatorname{pr}_n$, this is defined for every $n$.
+
+Since $\mathbb{B}^{n,(x)}\overset{d}{=}\mathbb{B}^n$, property (i) holds at level $n$, that is, $K^r_{x,n}\overset{d}{=}K_n(x+\cdot,x)|_{[-r/2,r/2]}$. Property (ii) also holds at level $n$. Indeed, the line sections of $\Sigma_x$ are the sets of coordinates whose spatial coordinate lies in $(x-r,x+r)$. It follows that for groups $G_i$ such that the sets $G_i+[-r,r]$ are pairwise disjoint, the unions $\bigcup_{x\in G_i}\Sigma_x$ are pairwise disjoint in every line. The family of the group $G_i$ is a function of the Wiener integrals of $\mathbb{B}^n_k$ over the line sections of $\bigcup_{x\in G_i}\Sigma_x$ and of $(\mathbb{B}'_{x,k})_{x\in G_i,k\in\Z}$. Since Wiener integrals of one Brownian motion over disjoint sets are independent, these families are mutually independent.
+
+\emph{Agreement at level $n$.} We say that a path lies inside $\Sigma_x$ if for every line $k$ that it uses, its segment on line $k$ is contained in $J_{x,k}$. Consider the two extreme pairs of endpoints, with spatial starts $x\pm r/2$ and terminal $x$. Suppose that in both environments, some maximizing path for each extreme pair lies inside $\Sigma_x$. Then, by Lemma~\ref{st:18.5} in the setting described above, every start $x+z$ with $|z|\le r/2$ has a maximizing path inside $\Sigma_x$ in both environments. Indeed, the segment on each line of the path $\gamma^*$ of Lemma~\ref{st:18.5} lies in the convex hull of the segments of the two extreme paths on that line, and this convex hull is contained in the interval $J_{x,k}$. The weight of a path inside $\Sigma_x$ is the same in both environments. In each environment, the maximum over all paths equals the maximum over paths inside $\Sigma_x$, since a maximizing path lies inside. We conclude that $K^r_{x,n}=K_n(x+\cdot,x)$ on $[-r/2,r/2]$.
+
+We now bound the probability that this fails. Fix one extreme pair, say $u=((x-r/2)/b,0;x/b,1)$ in landscape coordinates. By~\cite[Theorem 1.7]{DOV22}, the landscape geodesic $\Gamma_u$ is almost surely unique, its law depends on $u$ only through scaling and affine shifts, and the geodesic $\Gamma$ from $(0,0)$ to $(0,1)$ satisfies $|\Gamma(t+s)-\Gamma(t)|\le C's^{2/3}\log^{1/3}(2/s)$, where $\E\theta'^{C'^3}<\infty$ for some $\theta'>1$; see also~\cite[Proposition 12.3]{DOV22}. As the duration is one, $\Gamma_u$ has the law of $\Gamma$ plus an affine function, which maps chords to chords. Let $\kappa_1\coloneqq\sup_{0<s\le1}s^{2/3}\log^{1/3}(2/s)$. The deviation of $\Gamma_u$ from its chord, that is, the supremum over $t$ of the distance between $\Gamma_u(t)$ and the chord at $t$, has the law of $\sup_{t\le1}|\Gamma(t)-\Gamma(0)|\le\kappa_1C'$, and by Markov's inequality it exceeds $v$ with probability at most $\E[\theta'^{C'^3}]\,\theta'^{-(v/\kappa_1)^3}$. By~\cite[Theorem 1.8]{DOV22}, in the coupling of~\cite[Theorem 1.5]{DOV22} and on an almost sure event, the maximizing paths $\pi_n$ for the endpoints corresponding to $u$ satisfy $(\pi_n\circ h_n+nh_n)/(2n^{2/3})\to\Gamma_u$ uniformly on $[0,1]$, where $h_n$ is the affine bijection of $[0,1]$ onto the coordinate interval of the endpoints, as specified there. Since $\phi_n$ is affine, the supremum of $|\phi_n(k,p)-x|$ over the points $(k,p)$ of the segments of $\pi_n$ equals its supremum over the graph of $\pi_n$. We see that $\pi_n$ lies inside $\Sigma_x$ if
+\[
+\sup_{\tau\in[0,1]}\Bigl|\frac{b\bigl(\pi_n(h_n(\tau))+nh_n(\tau)\bigr)}{2n^{2/3}}-x\Bigr|<r.
+\]
+The chord of $\Gamma_u$ stays within distance $r/(2b)$ of $x/b$. On the almost sure event of~\cite[Theorem 1.8]{DOV22}, if $\pi_n$ fails to lie inside $\Sigma_x$ for infinitely many $n$, then by the uniform convergence we have $\sup_t|\Gamma_u(t)-x/b|\ge r/b$, and the deviation of $\Gamma_u$ from its chord is at least $r/(2b)$. By Fatou's lemma, $\limsup_n\P(\pi_n\text{ does not lie inside }\Sigma_x)\le Ce^{-cr^3}$ in the original environment. Since $\mathbb{B}^{n,(x)}\overset{d}{=}\mathbb{B}^n$ and the event is a measurable function of the environment, the same bound holds for $\mathbb{B}^{n,(x)}$. Applying this to both extreme pairs and both environments, we obtain
+\[
+\limsup_{n\to\infty}\P\bigl(K^r_{x,n}\ne K_n(x+\cdot,x)\text{ on }[-r/2,r/2]\bigr)\le Ce^{-cr^3}.
+\]
+
+\emph{The limit.} Let $\mu_n$ be the law of $(K_n,(K^r_{x,n})_{x\in S})$ on the Polish space $C(\R^2)\times C([-r/2,r/2])^S$. The first marginals converge to the law of $K$, and the other marginals are images of the first ones under continuous maps. Since $S$ is finite, Lemma~\ref{st:A.6}(ix) implies that the family $(\mu_n)_n$ is tight. Let $\mu$ be its limit along a subsequence. Under $\mu$, property (i) holds since the marginals converge. Property (ii) holds since for each $n$ the law of the families of $G_1\cup\dots\cup G_m$ is the product of the laws of the families of $G_i$, and both sides of this identity are continuous functions of $\mu_n$. Property (iii) holds since the event $\{K^r_x=K(x+\cdot,x)\text{ on }[-r/2,r/2]\}$ is closed, and by the portmanteau theorem (Lemma~\ref{st:A.6}(i)) its $\mu$-probability is at least the $\limsup$ of its $\mu_n$-probabilities. The required probability space is $(C(\R^2)\times C([-r/2,r/2])^S,\mu)$ with the coordinate variables.
+\end{proof}
+
+\subsection{Spatial localization for the subsequential limit}\label{sec:18.4}
+Fix a limit $(M,\mathcal{H})$ in law of the continuous interpolants $(\tilde M_N,\tilde H_N)$ of Definition~\ref{st:13.2} along a sequence $N_k\to\infty$, as in Theorem~\ref{st:13.5}, and let $X\coloneqq\mathcal{H}(0,\cdot)$. For $h>0$ we define the unit kernel
+\[
+K^{(h)}(x',x)\coloneqq h^{-1/3}M(0,h^{2/3}x';h,h^{2/3}x)\qquad\text{for } x',x\in\R.
+\]
+We use the following consequences of Theorems~\ref{st:13.5} and~\ref{st:17.1}, stated in these units.
+\begin{enumerate}[label=(M\arabic*)]
+\item Fix $h>0$. For $N>0$ let $T\coloneqq Nh$ and $K^{(h)}_N(x',x)\coloneqq T^{-1/3}(F_{0,T}(T^{2/3}x',T^{2/3}x)-gT)$. Then $K^{(h)}_{N_k}\Rightarrow K^{(h)}$ in $C(\R^2)$. Indeed, $K^{(h)}_N(x',x)=h^{-1/3}M_N(0,h^{2/3}x';h,h^{2/3}x)$. Since the times $0$ and $T$ are deterministic, almost surely no point of $\Pi$ has time $0$ or $T$, and $K^{(h)}_N$ is almost surely continuous by Lemma~\ref{st:4.5}(vi). By Theorem~\ref{st:13.5}, the continuous interpolants $\tilde M_{N_k}$ converge in law to $M$ in the space of continuous functions on $\{s<t\}$ with the topology of locally uniform convergence, and by Lemma~\ref{st:13.3} their difference from $M_{N_k}$ vanishes locally uniformly in probability. We conclude with Lemma~\ref{st:A.6}(iv) and~(v).
+\item There exists a constant $C_M$, independent of $h$, such that $\|\sup_{x'\in I,x\in J}|\bar K^{(h)}(x',x)|\|_{\psi_1}\le C_M$ for all unit intervals $I,J$. This is the bound of Theorem~\ref{st:13.5}(d) for time intervals of length $h$ and spatial intervals of length $h^{2/3}$. By Lemma~\ref{st:A.1}(ii), it follows that $K^{(h)}$ satisfies~\eqref{eq:18.2} with $C_1=\max(2,C_M)$.
+\item The field $\bar K^{(h)}$ is invariant in law under $(x',x)\mapsto(x'+\alpha,x+\alpha+v)$ for all $\alpha,v\in\R$. This is the invariance of the law of $M(s,x;t,y)+(y-x)^2/(2(t-s))$ under spatial translations and under the addition of a common affine function of time to the spatial coordinates (Theorem~\ref{st:13.5}(c)).
+\item Almost surely, $\mathcal{H}(h,y)=\max_x\{\mathcal{H}(0,x)+M(0,x;h,y)\}$ for all $y\in\R$ (Theorem~\ref{st:13.5}(b)). The profile $\mathcal{H}(0,\cdot)-\mathcal{H}(0,0)$ is independent of the restriction of $M$ to times in $[0,\infty)$; for every fixed $t$, we have $\mathcal{H}(t,\cdot)-\mathcal{H}(t,0)\overset{d}{=}X-X(0)$; and $\E\mathcal{H}(t,y)=0$ for all $(t,y)$ (Theorem~\ref{st:13.5}(e)).
+\item The process $X-X(0)$ is a two-sided Brownian motion with variance $\sigma^2$ per unit length (Theorem~\ref{st:17.1}(a)).
+\end{enumerate}
+
+\begin{proposition}\label{st:18.7}
+There exist constants $C_0,c_0>0$ such that for every $h>0$, every $r\ge1$ and every finite set $S\subset\R$, there exists a probability space carrying a unit kernel $K$ with the law of $K^{(h)}$ and random functions $K^r_x\in C([-r/2,r/2])$ for $x\in S$, such that the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item For each $x\in S$, we have $K^r_x\overset{d}{=}K(x+\cdot,x)|_{[-r/2,r/2]}$.
+\item For pairwise disjoint sets $G_1,\dots,G_m\subset S$ such that the sets $G_i+[-r,r]$ for $i\le m$ are pairwise disjoint, the families $(K^r_x)_{x\in G_i}$ for $i\le m$ are mutually independent.
+\item For each $x\in S$, we have $\P(K^r_x\ne K(x+\cdot,x)\text{ on }[-r/2,r/2])\le C_0e^{-c_0r^2}$.
+\end{enumerate}
+Moreover, for every $m_0\ge0$ there exist $C,c>0$ depending only on $m_0,\sigma,C_M,C_0$ and $c_0$, and in particular not on $h,r$ and $S$, such that the following holds. Let $B$ be a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $(K,(K^r_x)_{x\in S})$. Let $\varphi\in\operatorname{Lip}(m_0)$, let $f=B+\varphi$, let $D=D^f$ be as in~\eqref{eq:18.1}, and let
+\begin{equation}\label{eq:18.7}
+D_r(x)\coloneqq\max_{|z|\le r/2}\{f(x+z)-f(x)+K^r_x(z)\}\qquad\text{for } x\in S.
+\end{equation}
+Then, for all $x\in S$ and $u\ge1$,
+\begin{equation}\label{eq:18.8}
+\P(D_r(x)\ne D(x))\le Ce^{-cr^2}\quad\text{and}\quad\P(|D(x)|>u)\le Ce^{-cu}.
+\end{equation}
+The same statements hold for the reference kernel $K(x',x)=\mathcal{L}_\sigma(0,x';1,x)$ with the coupling of Lemma~\ref{st:18.6}, with constants depending only on $\sigma$ and $m_0$.
+\end{proposition}
+
+\begin{proof}
+Fix $h,r$ and $S$. Recall the scale $B_T=\sqrt{Tq_T}$ from Section~\ref{sec:5}. By Theorem~\ref{st:12.3}, there exist constants $T_0\ge1$ and $C_B$ such that $B_T\le C_BT^{2/3}$ for $T\ge T_0$. Below, we only use values of $N$ with $T=Nh\ge T_0$. This holds for all large $N$, whatever $h$ is.
+
+\emph{The construction for the Poisson model.} Since $F_{0,T}$ depends only on the points of $\Pi$ with times in $[0,T)$, we regard $\Pi$ as a Poisson process on $[0,T)\times\R$ with intensity Lebesgue measure. Let $(\Pi'_x)_{x\in S}$ be independent copies of it, independent of $\Pi$. For $x\in S$ let
+\[
+\Sigma_x\coloneqq\{(t,w)\in\R^2:|w-T^{2/3}x|<rT^{2/3}\}\quad\text{and}\quad\Pi^{(x)}\coloneqq(\Pi\cap\Sigma_x)\cup(\Pi'_x\setminus\Sigma_x).
+\]
+For measurable $\psi\ge0$ on $[0,T)\times\R$, by the independence of $\Pi$ and $\Pi'_x$, the Laplace functional of $\Pi^{(x)}$ is
+\[
+\E\exp\Bigl(-\sum_{p\in\Pi^{(x)}}\psi(p)\Bigr)=\exp\Bigl(-\int_{\Sigma_x}(1-e^{-\psi})\Bigr)\exp\Bigl(-\int_{\Sigma_x^c}(1-e^{-\psi})\Bigr),
+\]
+which is the Laplace functional of a Poisson process with intensity Lebesgue measure. Since the Laplace functional determines the law of a point process, we have $\Pi^{(x)}\overset{d}{=}\Pi$. Let $K^{(h)}_N$ be as in (M1), computed from $\Pi$. We write $F^{\Pi^{(x)}}_{0,T}$ for $F_{0,T}$ computed with $\Pi^{(x)}$ in place of $\Pi$, and we define
+\[
+K^r_{x,N}(z)\coloneqq T^{-1/3}\bigl(F^{\Pi^{(x)}}_{0,T}(T^{2/3}(x+z),T^{2/3}x)-gT\bigr)\qquad\text{for } |z|\le r/2.
+\]
+By Lemma~\ref{st:4.5}(vi), these functions are almost surely continuous; we set them to $0$ on the exceptional null set. Property (i) holds for $(K^{(h)}_N,(K^r_{x,N})_{x\in S})$ because $\Pi^{(x)}\overset{d}{=}\Pi$. For (ii), let $\Sigma(G)\coloneqq\bigcup_{x\in G}\Sigma_x$ for $G\subset S$, and suppose that the sets $G_i+[-r,r]$ are pairwise disjoint. Then so are the sets $\Sigma(G_i)$, and $(K^r_{x,N})_{x\in G_i}$ is a function of $(\Pi\cap\Sigma(G_i),(\Pi'_x)_{x\in G_i})$. These pairs are mutually independent, because the restrictions of a Poisson process to disjoint sets are independent.
+
+\emph{Agreement for the Poisson model.} Fix $x\in S$. Let $\gamma_\pm$ be the geodesics for $\Pi$ from $(0,T^{2/3}(x\pm r/2))$ to $(T,T^{2/3}x)$, and let $\gamma^{(x)}_\pm$ be the corresponding geodesics for $\Pi^{(x)}$. By Lemma~\ref{st:4.5}(vii), applied to $\Pi$ and to $\Pi^{(x)}$, which is a Poisson process with intensity Lebesgue measure, all four are almost surely unique. We say that a path $\pi$ on $[0,T]$ stays in $\Sigma_x$ if $(t,\pi(t))\in\Sigma_x$ for all $t\in[0,T]$. Let $E_x$ be the event that all four geodesics stay in $\Sigma_x$. On $E_x$, by the existence of geodesics in Lemma~\ref{st:4.5}(i) and by Lemma~\ref{st:18.5} in the Poisson setting described before Lemma~\ref{st:18.6}, every start $T^{2/3}(x+z)$ with $|z|\le r/2$ has, for each of the two configurations, a geodesic to $(T,T^{2/3}x)$ that lies between the two extreme geodesics. Since each time section of $\Sigma_x$ is an interval, this geodesic stays in $\Sigma_x$. The score of a path that stays in $\Sigma_x$ depends only on the points of the configuration in $\Sigma_x$, where $\Pi$ and $\Pi^{(x)}$ coincide. For each configuration, the maximal score over all paths is attained by a path that stays in $\Sigma_x$; it equals the supremum over paths that stay in $\Sigma_x$, which is the same for both configurations. We conclude that $K^r_{x,N}=K^{(h)}_N(x+\cdot,x)$ on $[-r/2,r/2]$ on $E_x$.
+
+To bound $\P(E_x^c)$, consider one geodesic, say $\gamma_-$, from $(0,y_0)$ to $(T,y_1)$ with $y_0=T^{2/3}(x-r/2)$ and $y_1=T^{2/3}x$. Let $v\coloneqq(y_1-y_0)/T$. The map $(t,w)\mapsto(t,w-vt)$ preserves Lebesgue measure and the law of $\Pi$. It maps a path $\pi$ from $(0,y_0)$ to $(T,y_1)$ to the path $t\mapsto\pi(t)-vt$ from $(0,y_0)$ to $(T,y_0)$, with the same visited points of the transformed configuration, and it changes the kinetic energy by $-v(y_1-y_0)+v^2T/2$, which is the same for all such paths. It follows that the map takes $\gamma_-$ to the geodesic of the transformed configuration between vertically aligned endpoints, and it preserves the deviation from the chord. By Proposition~\ref{st:5.2}(d) and the translation invariance of Lemma~\ref{st:4.5}(xi), this deviation $\Delta$ satisfies $\|\Delta\|_{\psi_2}\le C_2B_T$ for $T\ge1$, where we write $C_2$ for the constant $C$ of Proposition~\ref{st:5.2}(d). Since the chord of $\gamma_-$ stays within distance $rT^{2/3}/2$ of the centre $T^{2/3}x$ of $\Sigma_x$, leaving $\Sigma_x$ requires $\Delta\ge rT^{2/3}/2$. By Lemma~\ref{st:A.1}(ii), this has probability at most
+\[
+2\exp\Bigl(-\Bigl(\frac{rT^{2/3}}{2C_2B_T}\Bigr)^2\Bigr)\le2\exp\Bigl(-\frac{r^2}{4C_2^2C_B^2}\Bigr)\qquad\text{for } T\ge T_0.
+\]
+The same bound holds for each of the four geodesics; for those of $\Pi^{(x)}$ because $\Pi^{(x)}\overset{d}{=}\Pi$. Let $c_0\coloneqq1/(4C_2^2C_B^2)$. Then $\P(E_x^c)\le8e^{-c_0r^2}$, and (iii) holds for $(K^{(h)}_N,(K^r_{x,N})_{x\in S})$ with $C_0=8$, for all $N$ with $Nh\ge T_0$.
+
+\emph{Passage to the limit.} Let $\mu_N$ be the law of $(K^{(h)}_N,(K^r_{x,N})_{x\in S})$ on the Polish space $E\coloneqq C(\R^2)\times C([-r/2,r/2])^S$. Along $N_k$, the first marginal converges to the law of $K^{(h)}$ by (M1). The law of $K^r_{x,N}$ equals that of $K^{(h)}_N(x+\cdot,x)|_{[-r/2,r/2]}$, a continuous image of $K^{(h)}_N$. Since all marginals are tight and $S$ is finite, Lemma~\ref{st:A.6}(ix) implies that $(\mu_{N_k})_k$ is tight. Let $\mu$ be a limit along a further subsequence. The first marginal of $\mu$ is the law of $K^{(h)}$, and (i) holds under $\mu$, since the marginals converge to the corresponding images of the law of $K^{(h)}$. For $G\subset S$, let $\pi_G\mu$ denote the law of the family $(K^r_x)_{x\in G}$ under $\mu$, and define $\pi_G\mu_N$ in the same way. Property (ii) for given groups is the identity $\pi_{G_1\cup\dots\cup G_m}\mu=\bigotimes_i\pi_{G_i}\mu$. It holds for each $\mu_{N_k}$ with $N_kh\ge T_0$, and it passes to the limit, because projections and finite products of measures are weakly continuous. For (iii), the set
+\[
+F_x\coloneqq\{(k,(k_y)_{y\in S})\in E:\ k_x(z)=k(x+z,x)\text{ for }|z|\le r/2\}
+\]
+is closed in $E$, and the portmanteau theorem gives $\mu(F_x)\ge\limsup_k\mu_{N_k}(F_x)\ge1-C_0e^{-c_0r^2}$. The constants $C_0$ and $c_0$ depend only on $C_2$ and $C_B$, not on $h,r$ and $S$. The required probability space is $(E,\mu)$ with the coordinate variables. It is not related to the probability space that carries $(M,\mathcal{H})$; only the law of $K^{(h)}$ enters. The subsequence may depend on $h,r$ and $S$, and so may the coupling.
+
+\emph{The bounds~\eqref{eq:18.8}.} Let $B$ be as in the statement. By (M2), $K$ satisfies~\eqref{eq:18.2} with a constant $C_1$ independent of $h$. Let $x\in S$ and $\varphi\in\operatorname{Lip}(m_0)$. Suppose that $K^r_x=K(x+\cdot,x)$ on $[-r/2,r/2]$ and that $\sup_{|z|>r/2}\{f(x+z)+K(x+z,x)\}<f(x)+K(x,x)$. Then the supremum in~\eqref{eq:18.1} is attained in $\{|z|\le r/2\}$, and it equals $D_r(x)$. For $r\ge2$, using (iii) and Lemma~\ref{st:18.2}(b) with $\rho=r/2$, we obtain
+\[
+\P(D_r(x)\ne D(x))\le C_0e^{-c_0r^2}+Ce^{-cr^2/4}.
+\]
+For $1\le r<2$ we enlarge $C$. The tail bound in~\eqref{eq:18.8} is Lemma~\ref{st:18.2}(c). For the reference kernel, the same argument applies with Lemma~\ref{st:18.6} in place of (i) to (iii), using $e^{-cr^3}\le e^{-cr^2}$ for $r\ge1$, and with Lemma~\ref{st:18.4}(iv) in place of (M2).
+\end{proof}
+
+\begin{lemma}\label{st:18.8}
+Let $K$ be either $K^{(h)}$ for some $h>0$ or the reference kernel, and let $B$ be a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $K$. Let $m\in\R$, and let $B^{(m)}\coloneqq B+m\,\cdot$. Then the output $A^{B^{(m)}}$ is almost surely continuous, $A^{B^{(m)}}-A^{B^{(m)}}(0)\overset{d}{=}B^{(m)}$, and $\E D^{B^{(m)}}(x)=m^2/2$ for all $x\in\R$.
+\end{lemma}
+
+\begin{proof}
+For the reference kernel, this is Lemma~\ref{st:18.4}(ii) and~(iii) with $t=1$. Let $K=K^{(h)}$. By (M2), $K$ satisfies~\eqref{eq:18.2}, and continuity follows from Lemma~\ref{st:18.2}(b). By (M3) with $\alpha=0$, the kernel $K$ satisfies the hypothesis of Lemma~\ref{st:18.3}. By that lemma, it suffices to treat $m=0$. Let
+\[
+\hat B(x)\coloneqq h^{-1/3}\bigl(\mathcal{H}(0,h^{2/3}x)-\mathcal{H}(0,0)\bigr)\quad\text{and}\quad\hat A(y)\coloneqq h^{-1/3}\bigl(\mathcal{H}(h,h^{2/3}y)-\mathcal{H}(0,0)\bigr).
+\]
+By (M5) and Brownian scaling, $\hat B$ is a two-sided Brownian motion with variance $h^{-2/3}\sigma^2h^{2/3}=\sigma^2$ per unit length. By (M4), $\hat B$ is independent of $K^{(h)}$, which gives $(\hat B,K^{(h)})\overset{d}{=}(B,K)$. By the variational formula in (M4), $\hat A(y)=\sup_x\{\hat B(x)+K^{(h)}(x,y)\}$ for all $y$. Since the map $(f,k)\mapsto(f,\sup_x\{f(x)+k(x,\cdot)\})$ is measurable, because the suprema may be taken over rational $x$, we obtain $(B,A^B)\overset{d}{=}(\hat B,\hat A)$. Further, $\hat A-\hat A(0)=h^{-1/3}(\mathcal{H}(h,h^{2/3}\cdot)-\mathcal{H}(h,0))$, which by (M4), (M5) and Brownian scaling has the law of $B$. Finally, by (M4), we have
+\[
+\E D^B(y)=\E\bigl[\hat A(y)-\hat B(y)\bigr]=h^{-1/3}\,\E\bigl[\mathcal{H}(h,h^{2/3}y)-\mathcal{H}(0,h^{2/3}y)\bigr]=0,
+\]
+where the expectations are finite by Lemma~\ref{st:18.2}(c) and (M4).
+\end{proof}

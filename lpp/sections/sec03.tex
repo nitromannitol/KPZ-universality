@@ -1,0 +1,650 @@
+\section{Stationary increments and passage across rows}\label{sec:3}
+
+The goal of this section is to prove Lemma~\ref{thm:3.1} and Proposition~\ref{thm:3.5}. In the first result we construct a stationary field of increments and prove a moment bound on its horizontal increments. In the second result we estimate the passage values of paths crossing an arbitrary number of rows in a prescribed interval. We use both estimates in Section~\ref{sec:4} to prove differentiability of the shape.
+
+\emph{Conventions.} We write $\mathbb{Q}$ for the rational numbers, $\mathbf{1}_E$ for the indicator of $E$ and $\operatorname{Law}(X)$ for the distribution of $X$. We use $\#$ for cardinality. We write $a\wedge b\coloneqq\min(a,b)$ and $a\vee b\coloneqq\max(a,b)$. By dyadic scales we mean powers of two. We write $O(v)$ for a quantity of absolute value at most $Cv$ and $o(v)$ for one whose ratio to $v$ tends to zero in the limit in question.
+
+Throughout this section we use the original lattice coordinates and departure weights. We write $m_0\coloneqq\mathbb{E}\omega_0$. We use $c,C$ for positive constants which may change from line to line. For nonnegative quantities $u,v$ we write $u\asymp v$ if $cv\le u\le Cv$. For a random variable $X$ and $r\ge1$, we denote its $L^r$ norm by $\|X\|_r$. We say that $X$ satisfies a stretched exponential bound if, for some $\beta>0$, it satisfies either of the equivalent estimates
+\begin{equation}\label{eq:3.1}
+\mathbb{P}(|X|>z)\le Ce^{-cz^{\beta}}\quad(z\ge1)\qquad\text{and}\qquad\|X\|_r\le Cr^C\quad(r\ge1).
+\end{equation}
+For a family of random variables we require that the constants, including $\beta$, be uniform in the parameters under consideration. To see the equivalence, we note that the first bound implies that $\mathbb{E}\exp(c'|X|^{\beta})\le C'$ for any $0<c'<c$. Since $\sup_{t\ge0}t^re^{-c't^{\beta}}=(r/(ec'\beta))^{r/\beta}$, we obtain the second bound. Conversely, for all sufficiently large $z$ we can take $r=(z/(2C))^{1/C}$ in the second bound. By Markov's inequality, we have $\mathbb{P}(|X|>z)\le2^{-r}$.
+
+\subsection{The shape and the supporting planes}\label{sec:3.1}
+
+\emph{Existence of the shape.} For a nonnegative integer vector $u$, we first show that $n^{-1}\mathbb{E}L(0,nu)$ converges. Concatenating optimal paths from $0$ to $nu$ and from $nu$ to $(n+k)u$ and using translation invariance, we have
+\[
+\mathbb{E}L(0,(n+k)u)\ge\mathbb{E}L(0,nu)+\mathbb{E}L(0,ku).
+\]
+For fixed $k$, writing $n$ as a multiple of $k$ plus a remainder and using nonnegativity, we find that the lower limit of the ratios is at least $k^{-1}\mathbb{E}L(0,ku)$. It follows that the limit exists and equals the supremum. We denote this limit by $g(u)$. Taking subsequences shows that $g(ku)=kg(u)$ for every positive integer $k$. By concatenation with displacements $nu$ and $nu'$ we have $g(u+u')\ge g(u)+g(u')$.
+
+We extend $g$ to nonnegative rational vectors $u$ by defining $g(u)\coloneqq g(ku)/k$ for any positive integer $k$ such that $ku$ has integer entries. Integer homogeneity implies that this definition is independent of $k$. We denote the restriction of $g$ to the unit simplex by $f(v)\coloneqq g(v,1-v)$. The preceding inequalities imply that $f$ is concave on the rational points of $[0,1]$ and that $m_0\le f\le1$. Here we used a single deterministic path for the lower bound. The slopes of the secants of $f$ in any compact subinterval of $(0,1)$ are bounded by comparison with secants to the endpoints. It follows that $f$ has a unique continuous extension to $(0,1)$.
+
+\emph{Concentration and continuity at the boundary.} We show that $f$ extends continuously to $[0,1]$ and that the shape limit holds almost surely, uniformly over directions. Let $X$ take values in an interval of length at most one. We have
+\[
+\log\mathbb{E}e^{t(X-\mathbb{E}X)}\le t^2/8\qquad\text{for } t\in\mathbb{R}.
+\]
+Indeed, the second derivative of the left side is the variance of $X$ under the exponential tilt. This variance is at most $1/4$, as we see by subtracting the midpoint of the interval. At $t=0$, both the function and its derivative vanish.
+
+Let $n$ be a positive integer and let $v\in[0,1]$ be such that $nv$ is an integer. We define $\mathcal{H}(v)\coloneqq-v\log v-(1-v)\log(1-v)$, with the convention $0\log0=0$. The number of paths from $0$ to $(nv,n(1-v))$ is at most $\exp(n\mathcal{H}(v))$, since $\binom{n}{nv}v^{nv}(1-v)^{n(1-v)}\le1$ in the interior and there is only one path at either endpoint. Each path uses $n$ independent weights. By Jensen's inequality and the estimate on the exponential moment above, we have
+\[
+\mathbb{E}L(0,(nv,n(1-v)))\le nm_0+n\inf_{t>0}\bigl\{\mathcal{H}(v)/t+t/8\bigr\}=n\bigl(m_0+\sqrt{\mathcal{H}(v)/2}\bigr).
+\]
+Here we bounded the exponential of the maximum by the sum of the exponentials of all the path sums. Since the mean per step on each axis equals $m_0$ and $\mathcal{H}(v)$ tends to zero at either endpoint, we conclude that $f$ extends continuously to $[0,1]$. We use homogeneity to extend $g$ to the closed nonnegative quadrant, with $g(0)=0$.
+
+We next apply the bounded differences argument in \cite{McD89}. We denote by $L$ the passage value for the fixed endpoints above. Every path uses one vertex on each of $n$ antidiagonals. Replacing all weights on one antidiagonal changes $L$ by at most one. As we reveal the antidiagonals in succession, each difference of the conditional expectations of $L$ has conditional mean zero and conditional range of length at most one. Iterating the bound on the exponential moment, we find that $\mathbb{E}e^{t(L-\mathbb{E}L)}\le e^{nt^2/8}$ for all $t\in\mathbb{R}$. Using $t=4z/n$ and $t=-4z/n$ for the two tails, we obtain
+\[
+\mathbb{P}\bigl(|L-\mathbb{E}L|>z\bigr)\le2\exp(-2z^2/n)\qquad\text{for } z\ge0.
+\]
+The same estimates hold for every fixed starting vertex. For each nonzero integer direction $u$ in the quadrant and each $\varepsilon>0$, the probabilities of deviations larger than $k\varepsilon$ at displacement $ku$ are summable in $k$. Taking the intersection over the countably many starting vertices, directions and positive rational $\varepsilon$, we conclude that the shape limit holds almost surely on all these rays.
+
+On the same event we have, for every lattice vertex $x$,
+\[
+\lim_{n\to\infty}\frac{1}{n}\max_{\substack{u\in\mathbb{Z}^2_{\ge0}\\|u|_1=n}}|L(x,x+u)-g(u)|=0.
+\]
+To prove this, we fix an integer $K\ge2$ and round the two coordinates of $u$ both up and down to multiples of $\lfloor n/K\rfloor$. For $n\ge2K$, each of the two resulting vectors is a multiple of one of the finitely many vectors in $\{0,\dots,2K+1\}^2$. Since the weights are nonnegative, the passage values to the two rounded displacements bound the original passage value from above and below. After division by $n$, the shape values at either rounded displacement and at the original displacement differ by at most the modulus of continuity of $g$ on $[0,2]^2$ at distance $2/K$. Letting $n$ tend to infinity and then $K$ tend to infinity, we obtain the claim. Since the normalized maximum is bounded by one, we have convergence in mean as well.
+
+\emph{The slopes of the supporting planes.} We show that both coefficients of a plane that majorizes $g$ exceed $m_0$. We consider the two paths to $(n,1)$ that take the vertical step first and last, respectively. After removing the common initial weight, the scores of these paths are independent sums of $n$ copies of $\omega_0$. Since $\Var\omega_0>0$, the central limit theorem in \cite[Theorem 6.10]{Kal21} implies that the absolute difference of these sums exceeds $c\sqrt{n}$ with probability at least $c$ for $n$ sufficiently large. The maximum equals the average of the two scores plus half their absolute difference. Using the supremum formula for $g$, we find that
+\[
+g(n,1)\ge(n+1)m_0+c\sqrt{n}.
+\]
+By symmetry, the same estimate holds at $(1,n)$. Suppose that $px+qy$ majorizes $g(x,y)$ throughout the quadrant, with both coefficients finite. We claim that $p,q>m_0$. Indeed, $p\le m_0$ would contradict the bound at $(n,1)$ for all sufficiently large $n$, and similarly for $q$. Such a plane cannot touch the shape on a nonzero point of either axis.
+
+\begin{definition}
+We call the horizontal coefficient $p$ of a supporting plane its \emph{label}. For $p>m_0$, $x\ge0$ and $s\ge0$, we define
+\begin{alignat*}{3}
+G(x)&\coloneqq g(x,1)&&\qquad\text{and}\qquad&q(p)&\coloneqq\max_{x\ge0}\{G(x)-px\},\\
+\psi_p(x)&\coloneqq px+q(p)-G(x)&&\qquad\text{and}\qquad&\ell_p(s)&\coloneqq\bigl|\{x\ge0:\psi_p(x)\le s\}\bigr|.
+\end{alignat*}
+We use $|\cdot|$ in the last definition for Lebesgue measure. We call any zero $\rho$ of $\psi_p$ a \emph{contact} of $p$.
+\end{definition}
+
+Let $I$ be a compact interval in $(m_0,\infty)$. Since $G(x)/x\to m_0$ as $x\to\infty$, the maximum defining $q$ is attained in a bounded interval uniformly in $p\in I$. At $x=1/n$ we have
+\[
+G(1/n)-p/n\ge m_0+(m_0-p)/n+c/\sqrt{n}.
+\]
+For one sufficiently large $n$ the right side exceeds $G(0)=m_0$ uniformly in $p\in I$. By continuity, all contacts for $p\in I$ lie in a common compact subinterval of $(0,\infty)$. Concavity of $G$ implies that for each $p$ the set of contacts is a nonempty compact interval, possibly a singleton.
+
+It follows from the maximum formula and the bound on the contacts that $q$ is nonincreasing and locally Lipschitz. By homogeneity, $px+q(p)y$ majorizes $g(x,y)$ and touches it at $(\rho,1)$. Exchanging the axes gives a majorant with equality at $(1,\rho)$, which implies that $q(q(p))=p$. Restricting the plane to $(v,1-v)$ we have $pv+q(p)(1-v)=(p-q(p))v+q(p)$. Recalling the definition of $b$ in Section~\ref{sec:1}, we obtain
+\[
+d=p-q(p),\qquad b(d)=q(p)\qquad\text{and}\qquad p=d+b(d).
+\]
+Conversely, for any $d\in\mathbb{R}$ the coefficients $d+b(d)$ and $b(d)$ give a supporting plane and both are greater than $m_0$ by the preceding argument. This proves that the two parametrizations are in bijection. Both maps are continuous, since $b$ is the maximum of affine functions with slopes in $[-1,0]$. Then compact slope intervals correspond to compact label intervals. In the rest of this section we take all constants uniformly in $p\in I$, allowing dependence on $I$ and the weight law.
+
+\subsection{Construction of the stationary increments}\label{sec:3.2}
+
+\begin{definition}
+For a fixed label $p$, we write $\mu\coloneqq(p,q(p))$. We call a field $C(x,y)$ on lattice pairs \emph{additive} if $C(x,y)+C(y,z)=C(x,z)$ for all $x,y,z$. We say that this field \emph{recovers the weights} if $\min_{i=1,2}C(x,x+e_i)=\omega_x$ for every $x$. For such a field, we call an infinite directed path \emph{recovering} if each of its edges realizes this minimum at its starting vertex. We write $S(x,y)\coloneqq C(x,y)-\mu\cdot(y-x)$.
+\end{definition}
+
+\begin{lemma}\label{thm:3.1}
+For every $p>m_0$ there exists a joint realization of the weights and a field $C$ on lattice pairs, stationary in law under joint translations, such that almost surely
+\[
+C(x,y)+C(y,z)=C(x,z)\qquad\text{and}\qquad\min_{i=1,2}C(x,x+e_i)=\omega_x.
+\]
+We have $\mathbb{E}C(x,y)=\mu\cdot(y-x)$ and
+\begin{equation}\label{eq:3.2}
+\|S(0,ke_1)\|_r\le Cr\sqrt{k}\qquad(k\in\mathbb{N}\text{ and }r\ge1).
+\end{equation}
+Almost surely every accumulation direction of every recovering path is proportional to $(\rho,1)$ for a contact $\rho$ of $p$.
+\end{lemma}
+
+\begin{proof}
+We first construct a height function by adding independent rows to a deterministic initial profile. The main point of the proof is to establish a bound of the form \eqref{eq:3.2} uniformly in the number of rows. We then take a stationary limit of the differences of this height function and reverse both axes.
+
+\emph{The row update.} We define the height function by successive row updates and show that the maxima in the updates are attained. For the moment, we add one to the weights. We define $P\coloneqq p+1$ and let $W=(W_i)_{i\in\mathbb{Z}}$ be a row of independent copies of $1+\omega_0$. We denote the update of a profile $h=(h_i)_{i\in\mathbb{Z}}$ by $\Psi_Wh$. More precisely, we start with $h^{(0)}_i\coloneqq Pi$ and define, using independent rows $W^{(1)},W^{(2)},\dots$,
+\[
+y_i=(\Psi_Wh)_i\coloneqq\max_{l\le i}\biggl(h_l+\sum_{a=l}^{i}W_a\biggr)=W_i+\max(h_i,y_{i-1})\qquad\text{and}\qquad h^{(t+1)}\coloneqq\Psi_{W^{(t+1)}}h^{(t)}.
+\]
+We justify the maximum and the recursion. For each fixed $t\ge1$ and displacement $L\ge0$, there are at most $\binom{L+t}{t}$ paths across the $t$ rows starting in column $i-L$ and ending in column $i$. Each score is the sum of $P(i-L)$ and $L+t$ independent weights. The difference $P-\mathbb{E}W_i=p-m_0$ is bounded below by a positive constant. Applying the estimate for bounded sums proved above to each path, we obtain, for $z\ge0$,
+\[
+\mathbb{P}\{\text{some such path has score above }Pi+z\}\le C_te^{-c_t(L+z)}.
+\]
+Indeed the excess over the mean required of the sum is $(p-m_0)L+z-t\mathbb{E}W_i$, which is at least $c(L+z)$ for $L+z$ large depending on $t$. In this range we can absorb the polynomial in $L$ into the exponential. We increase $C_t$ to cover bounded $L+z$.
+
+The path of displacement zero has score at least $Pi$. Summing the last estimate over $L$ shows that $h^{(t)}_i-Pi$ has an exponential tail, and summing it over displacements greater than a given value gives an exponential bound on the displacements of all maximizers. Here and below, we call the column where a path starts its origin. This proves that the maxima exist and that we can use the recursion simultaneously at all sites. The process $(h^{(t)}_i-Pi)_{i\in\mathbb{Z}}$ is stationary by spatial translation of the rows. All the profiles are increasing with increments at least one, by the recursion and $W_i\ge1$.
+
+\emph{Translation of a profile.} We define a functional $M_s$ of increasing profiles and check that it is defined at the profiles $h^{(t)}$. For an increasing profile $h$, we denote by $m(h)$ the following ordered family of line segments. On the segment indexed by $l$ we vary the entry at $l$ linearly from $h_l$ to $h_{l+1}$. The entry at $a<l$ has value $h_{a+1}$ and the entry at $a>l$ has value $h_a$. We order these segments by increasing $l$.
+
+Fix $i<j$ and a bounded nondecreasing $C^1$ function $\phi$ with bounded derivative. We define $T(h)\coloneqq\phi(h_j-h_i)$. Let $Q$ denote the map given by $s$ further independent row updates, with $Q$ the identity if $s=0$. We write $Q_a$ for the output coordinate at $a$ and define
+\[
+M_s(h)\coloneqq\mathbb{E}\int_{m(h)}T(Q)\,dQ_j.
+\]
+In this notation we evaluate $Q$ at the varying input, sum the integrals over the segments, and take expectation over both the input $h$ and the further rows.
+
+We first check that this definition applies to $h=h^{(t)}$ for every fixed $t$. Each input on $m(h)$ has its $l$th coordinate between $h_l$ and $h_{l+1}$. We can even allow the upper bound $h_{l+1}+2$ in the following argument. Its excess over $Pl$ has an exponential tail at fixed $t$. A path starting at $l$ and contributing to the maximum at $j$ must compete with the lower bound $Pj$. For $l$ far to the left of $j$, either the excess of the input at $l$ over $Pl$ is greater than $(P-\mathbb{E}W_i)(j-l)/2$, or we need a deviation in the $s$ new rows of at least $(P-\mathbb{E}W_i)(j-l)/2-s\mathbb{E}W_i$. Using the preceding path count and bounded sum estimate for this second event, we obtain a bound of $C_{s,t}e^{-c_{s,t}L}$ for the probability that any such origin lies at distance at least $L$ from $j$. The same argument applies to $i$. For $s=0$, each output uses just its own input. We conclude that almost surely only finitely many segments contribute at any fixed finite set of outputs. On these segments each output is piecewise linear. Further, $Q_j$ is nondecreasing throughout the translation. Its total variation is bounded in mean by the moment bounds for the two endpoint profiles, since the translated profile has the law of the original profile plus $P$.
+
+We claim that if $y=\Psi_Wh$ for a fresh row $W$, then
+\[
+M_s(y)\le M_{s+1}(h).
+\]
+We relate the contributions of a single segment by a coupling and then sum the resulting estimates. It suffices to consider the segments $r\le j$, since sites to the right of $j$ do not influence $Q_j$.
+
+\emph{The two curves for segment $r$.} We represent the contributions of segment $r$ to $M_s(y)$ and to $M_{s+1}(h)$ as expected line integrals along two curves in the plane, extended so that the added integrals cancel after summation over $r$. We use the same last $s$ rows on the two sides. We define
+\[
+a\coloneqq y_r,\qquad H\coloneqq h_{r+1},\qquad b_*\coloneqq\max(a,H)\qquad\text{and}\qquad w\coloneqq W_{r+1},
+\]
+and we let $U$ be an independent copy of $w$. Conditional on all the data other than $w,U$, we consider an input of $Q$ depending on two real variables $(x,z)$. Its entries at sites $l<r$ are $y_{l+1}$, and the entries at $r,r+1$ are $x,z$, respectively. For $l>r+1$ we use the recursion with $W_l$, $h_l$ and the preceding entry. This input, as a function of $(x,z)$, is independent of $w,U$.
+
+First, we note that $y_{r+1}=b_*+w$, so that for segment $r$ of $m(y)$ we have the horizontal motion
+\[
+a\le x\le b_*+w\qquad\text{and}\qquad z=b_*+w.
+\]
+For the first update of segment $r$ of $m(h)$, we use the row whose entries at $l<r$, $l=r$ and $l>r$ are $W_{l+1},U,W_l$, respectively. This row has the required product law. The updated entries at $l<r$ are $y_{l+1}$, so that the entry at $r-1$ is $a$. As $h_r$ changes to $H$, the new entry at $r$ varies from $\max(a,h_r)+U=a+U$ to $b_*+U$. The two entries follow the graph
+\[
+a+U\le x\le b_*+U\qquad\text{and}\qquad z=\max(H,x)+w.
+\]
+Any initial interval on which $x$ is constant makes zero contribution to the line integral.
+
+We extend the graph to begin at $x=a$ and append to the horizontal segment a vertical segment of length $U$ at $x=b_*+w$, oriented upwards. The two added integrals cancel in expectation after summation over $r$. Indeed, the vertical segment appended at $r$ coincides with the graph prepended at $r+1$ in the full space of profiles. In both cases the height at $r$ is $y_{r+1}$, the height at $r+1$ varies from $y_{r+1}$ to $y_{r+1}+U$, and the entries farther to the right are determined by the same recursion. The appended segment at $r=j$ has no effect on $Q_j$.
+
+To justify the cancellation at the left endpoint, we first restrict the sum to a finite interval ending at $j$. The graph prepended at its left endpoint $r$ increases $y_r$ by at most two. For $n=\lfloor(j-r)/2\rfloor\ge1$, any change at $r+n$ caused by this increase requires
+\[
+y_{r+n}\le y_r+2+\sum_{l=r+1}^{r+n}W_l.
+\]
+In fact an increase must propagate through every intermediate index by the horizontal branch of the recursion. Since $y_{r+n}\ge P(r+n)$ and $P>\mathbb{E}W_l$, we can bound the probability of the displayed inequality by $C_te^{-c_tn}$ using the exponential tail of $y_r-Pr$ and the bound for the sum of weights. If the increase has no effect at $r+n$, a change at $Q_j$ requires a maximizing origin to the left of $r+n$. To apply the preceding bound on the origins, we use the fact that the profile on the added graph lies between $y_l$ and $y_{l+1}+2$ for all $l$. Finally, the total change at $Q_j$ is at most two, since changing all inputs by at most two changes a maximum by at most two. As $\phi$ is bounded, this proves that the left endpoint contribution tends to zero in expectation.
+
+\emph{Sign of the difference of the integrals.} We show that the expected integral around the closed curve formed by the two extended curves is nonpositive, which proves $M_s(y)\le M_{s+1}(h)$. By exchangeability, we may interchange $w$ and $U$ on the extended graph in the calculation of its expected integral. Its right endpoint is now $(b_*+w,b_*+w+U)$, the right endpoint of the extended horizontal segment. The two left endpoints are $(a,b_*+U)$ and $(a,b_*+w)$. We close the curve by a vertical segment from the first of these points to the second. Its conditional expected integral vanishes, since interchanging $w$ and $U$ reverses the segment and does not change the integrand as a function of $(x,z)$.
+
+We integrate first along the extended horizontal segment, then in reverse along the extended graph, and finally along the closing segment. The curl of the form $T(Q)\,dQ_j$ in the coordinates $(x,z)$ is
+\[
+-\phi'(Q_j-Q_i)\det\frac{\partial(Q_i,Q_j)}{\partial(x,z)}.
+\]
+We claim that this expression is nonpositive almost everywhere. On each region of affinity the gradient of an output is $(0,0)$, $(1,0)$ or $(0,1)$. An output depending on $x$ uses the input at $r$, and one depending on $z$ uses an input at $r+1$ or farther to the right. If $Q_i$ depended on $z$ and $Q_j$ on $x$, the maximizing paths in the last $s$ rows would have their origins in the opposite order to their endpoints. The two paths must intersect. By exchanging their final portions, we obtain paths to the two outputs with the same total score. Since neither score can increase, both paths are still maximizing. At each output we would then have two maximizing paths with different gradients, which is impossible at any point where the output is differentiable. For $s=0$ the order follows directly from the definition of the input. This proves that the determinant is nonnegative, and we have $\phi'\ge0$.
+
+The graph and the horizontal segment may cross. The signed multiplicity at $(x,z)$ in Green's formula, for $x\ge a$, has conditional mean
+\[
+\mathbb{E}\bigl[\mathbf{1}_{\{x\le b_*+w\}}\bigl(\mathbf{1}_{\{z\le\max(H,x)+U\}}-\mathbf{1}_{\{z\le b_*+w\}}\bigr)\bigr].
+\]
+Indeed, for each $x$ in the interval of integration, we integrate vertically from the height of the horizontal segment to the height of the graph, with sign. For $a\le x\le b_*$, we have $\max(H,x)=b_*$ and $x\le b_*+w$. The expectation vanishes by the fact that $w$ and $U$ have the same law. For $x>b_*$ and $z<x$ both indicators in parentheses equal one whenever $x\le b_*+w$. For $x=b_*+u$ and $z=x+v$ with $u,v\ge0$, the expectation equals
+\[
+\mathbb{P}(w\ge u)\mathbb{P}(w\ge v)-\mathbb{P}(w\ge u+v)\ge0.
+\]
+In the inequality, we used that $1\le w\le2$. If either threshold is at most one, its probability is one, and if both exceed one, the last probability is zero.
+
+We give the justification for Green's formula in this calculation. On the bounded region swept out by the curves for $1\le w,U\le2$, the inputs sufficiently far to the left are fixed. Each output has a competitor starting at its own site with a finite uniform lower bound on this region. We note that the scores of paths starting at $l$ tend to $-\infty$ almost surely as $l\to-\infty$. Indeed, the summable estimate on the origins above still holds if we replace $Pj$ by any fixed integer lower bound, after increasing the constant. We can intersect the resulting events over all integers. Only finitely many origins need be considered, and the outputs are maxima of finitely many affine functions on each of finitely many polygons. On any polygon where the outputs are affine, we integrate each partial derivative of a coefficient of the form in the corresponding coordinate direction. This gives the boundary integral on that polygon. On the common edges, we use that the traces and tangential derivatives of the outputs agree, which implies that all internal integrals cancel. The area counted with absolute multiplicity is at most $C(1+b_*-a)$, since the vertical distance between the two curves is bounded and their horizontal length is at most $b_*-a+2$. Also $b_*-a$ has finite expectation and the partial derivatives of each output are bounded by one. We may therefore take conditional expectations inside the area integral. Since the curl is independent of $w,U$ and nonpositive, the mean multiplicity calculation implies that the expected integral of the closed curve is nonpositive. Summing over $r$ and using the cancellations above proves $M_s(y)\le M_{s+1}(h)$.
+
+\emph{Comparison with a sum of independent exponentials.} We prove that $\|h^{(t)}_k-h^{(t)}_0-Pk\|_r\le Cr\sqrt{k}$ for all $k\in\mathbb{N}$ and $r\ge1$, uniformly in $t$. Suppose that $h,h'$ are two input profiles such that $h'_l-h_l$ is nonincreasing in $l$. We claim that the same holds for the difference of the outputs after any common sequence $Q$ of row updates, whenever the maxima are attained. Fix $i<j$. Let $l_i$ be a maximizing origin for $Q_i(h)$ and $l_j$ a maximizing origin for $Q_j(h')$. If $l_i\le l_j$, we have
+\[
+Q_i(h')-Q_i(h)\ge h'_{l_i}-h_{l_i}\ge h'_{l_j}-h_{l_j}\ge Q_j(h')-Q_j(h).
+\]
+In the first and last inequalities, we tested the two paths with the opposite input profiles. If $l_i>l_j$, the paths meet. By exchanging their final portions, we obtain candidates for $Q_i(h')$ and $Q_j(h)$ with total score $Q_i(h)+Q_j(h')$. This proves the claim in both cases.
+
+Along $m(h^{(0)})$ the difference from the initial affine profile is nonincreasing in the site, from $P$ on the translated part to zero on the remaining part. Applying the claim with $h=h^{(0)}$ and $h'$ any profile on $m(h^{(0)})$, we find that $Q_j(h')-Q_i(h')\le Q_j(h)-Q_i(h)$. The total increase of output $j$ equals $P$ since the two endpoint profiles differ by the constant $P$. Iterating the comparison of integrals and using monotonicity of $\phi$, we find that
+\[
+M_0(h^{(t)})\le M_t(h^{(0)})\le P\,\mathbb{E}T(h^{(t)}).
+\]
+The inequality extends to bounded continuous nondecreasing $\phi$ by smooth convolution and dominated convergence.
+
+Let $a_0$ be convex and Lipschitz. For an independent exponential random variable $E$ of mean $P$, we define $a_1(x)\coloneqq\mathbb{E}a_0(x+E)$. Writing
+\[
+a_1(x)=P^{-1}e^{x/P}\int_x^{\infty}a_0(z)e^{-z/P}\,dz
+\]
+and differentiating, we obtain $a_1-Pa_1'=a_0$. Further, $a_1$ is convex and Lipschitz, and $a_1'$ is continuous, bounded and nondecreasing. We apply the preceding inequality with $\phi=a_1'$, $i=-1$ and $j\ge0$. At fixed depth $t$ we write $h\coloneqq h^{(t)}$ and $X_j\coloneqq h_j-h_0$. We note that in $M_0(h)$ only segment $j$ contributes. Throughout this segment the value at site $-1$ equals $h_0$. Since $\phi=a_1'$, the integral on the left equals $a_1(X_{j+1})-a_1(X_j)$ before taking expectation. On the right, we use that $h_j-h_{-1}$ has the law of $X_{j+1}$ by stationarity of the spatial differences. Inserting the identity for $a_1-Pa_1'$, we have
+\[
+\mathbb{E}\bigl[a_1(X_{j+1})-a_1(X_j)\bigr]\le P\,\mathbb{E}a_1'(X_{j+1})\qquad\text{and}\qquad\mathbb{E}a_0(X_{j+1})\le\mathbb{E}a_1(X_j).
+\]
+We can successively use this inequality with $a_1$ and its further exponential convolutions in place of $a_0$. Since $X_0=0$, we obtain an upper bound for $\mathbb{E}a_0(X_k)$ by the expectation of $a_0$ evaluated at a sum of $k$ independent exponentials of mean $P$.
+
+For any $\theta\in[-1/2,1/2]$, we approximate the function $x\mapsto\exp(\theta(x-Pk)/P)$ from below by increasing maxima of zero and finitely many supporting lines, with points of tangency in a countable dense set. Since these maxima are convex and Lipschitz, we can apply the preceding inequality to each of them. By monotone convergence and the moment generating function of an exponential variable, we have
+\[
+\mathbb{E}\exp\{\theta(X_k-Pk)/P\}\le\biggl(\frac{e^{-\theta}}{1-\theta}\biggr)^{k}\le e^{2k\theta^2}\qquad(|\theta|\le1/2).
+\]
+The last inequality follows by expanding $-\log(1-\theta)-\theta$ in powers of $\theta$. Taking $\theta=\pm1/(2\sqrt{k})$, we find that $\mathbb{E}\exp(|X_k-Pk|/(2P\sqrt{k}))\le2e^{1/2}$. We conclude that $\|X_k-Pk\|_r\le Cr\sqrt{k}$ for all $r\ge1$, uniformly in $t$.
+
+\emph{A stationary limit.} We take a stationary limit of the height differences and define $C$ from it, proving additivity, the recovery identity and \eqref{eq:3.2}. We subtract $i+t$ from $h^{(t)}_i$. The adjusted heights satisfy the same local recursion with the original weights and initial profile $pi$. Their horizontal and vertical increments are nonnegative, and the centered horizontal increments satisfy the moment bound just proved.
+
+We claim that the vertical increments have exponential tails uniformly in $t$. Let $p'\coloneqq(p+m_0)/2$. For a path of displacement $L\ge1$ in the new row to give a vertical increment greater than $z\ge0$ at $i$, at least one of the following must hold. The horizontal input difference from $i-L$ to $i$ is less than $p'L-z/2$, or the sum of the $L+1$ new weights is greater than $p'L+z/2$. For the first event, we apply the preceding estimate on the moment generating function with $-1/2\le\theta<0$. We obtain the upper bound
+\[
+\exp\biggl(2L\theta^2-\frac{|\theta|}{P}\bigl((p-p')L+z/2\bigr)\biggr).
+\]
+Here the centered horizontal input difference is distributed as $X_L-PL$. For the second event, using the bound for a sum of independent weights with parameter $\lambda>0$, we obtain the upper bound
+\[
+\exp\bigl((L+1)\lambda^2/8-\lambda\bigl((p'-m_0)L+z/2-m_0\bigr)\bigr).
+\]
+Since $p-p'=p'-m_0$ is uniformly positive, we can take $|\theta|$ and $\lambda$ sufficiently small that both probabilities are at most $Ce^{-c(L+z)}$. Summing in $L$ and using boundedness of the score for $L=0$ proves the claim.
+
+We extend the adjusted heights to negative times by the same initial profile and complete the weights to an independent array. We translate the time origin to an independent uniform element of $\{1,\dots,N\}$ and subtract the height at the new origin. The resulting heights and weights are tight in the countable product topology. Indeed, each fixed height is a sum of a fixed number of signed increments whose first moments are bounded uniformly in $N$. For any $\varepsilon>0$ we can restrict the individual coordinates to compact intervals with probabilities of failure summing to at most $\varepsilon$. The product of the intervals is compact. By weak compactness \cite[Theorem 23.2]{Kal21}, there exists a subsequence along which the joint law converges. We denote the limiting heights by $H$.
+
+The weights have their original product law in the limit. The differences of the heights are jointly stationary with the weights. For spatial translations this follows from invariance at each finite $N$, and for a fixed time translation it follows by telescoping the averages over $\{1,\dots,N\}$. Each fixed row has been updated with probability tending to one. Since the local recursion is a closed condition in the product topology, it holds almost surely everywhere in the limit. By truncation, the bounds on the moments of horizontal increments and the first moments of vertical increments pass to the limit. In particular, the horizontal mean is $p$, either by uniform integrability or by applying the horizontal bound to an interval of length $k$ and letting $k$ tend to infinity.
+
+We reverse both axes, relabel the weights accordingly and define $C(x,y)\coloneqq H(-x)-H(-y)$. Additivity holds by definition. The local recursion at $-x$ gives
+\[
+H(-x)-\max(H(-x-e_1),H(-x-e_2))=\omega_x,
+\]
+which is the recovery identity. We have also proved \eqref{eq:3.2}.
+
+\emph{Identification of the vertical mean.} We show that the vertical increments have conditional mean $q(p)$ given the invariant $\sigma$-field, and we prove the assertions on $\mathbb{E}C(x,y)$ and on recovering paths. We have not assumed that the joint law of the limiting increments and the weights is ergodic. We let $\mathcal{I}$ denote its invariant $\sigma$-field for all translations and define $\nu_i\coloneqq\mathbb{E}[C(0,e_i)\mid\mathcal{I}]$ for $i=1,2$. For each $u\in\mathbb{Z}^2_{\ge0}$, additivity and Birkhoff's theorem \cite[Theorem 25.6]{Kal21} imply that $C(0,nu)/n$ has a limit almost surely and in $L^1$. To identify it, we subtract this average from its translate by any fixed $z\in\mathbb{Z}^2$. By additivity the difference equals
+\[
+\frac{C(nu,nu+z)-C(0,z)}{n}.
+\]
+By stationarity, its $L^1$ norm is at most $2\mathbb{E}|C(0,z)|/n$. The limit is invariant under every translation and hence measurable with respect to $\mathcal{I}$. Conditioning the averages on $\mathcal{I}$, we find that the limit equals $\nu\cdot u$, since each horizontal and vertical increment has conditional expectation $\nu_1$ and $\nu_2$, respectively. By \eqref{eq:3.2}, $\nu_1=p$ almost surely.
+
+All increments in the positive coordinate directions are nonnegative. The rounding argument for the shape limit applies to $C$ with the continuous function $u\mapsto\nu\cdot u$. We obtain an error $o(n)$ uniformly over all nonnegative displacements of length $n$, almost surely at every fixed lattice start simultaneously. Along any path from $x$ to $y$ the sum of the field increments dominates the departure sum, by recovery. This implies that $C(x,y)\ge L(x,y)$ for all ordered pairs and that $\nu\cdot u\ge g(u)$ in the entire nonnegative quadrant.
+
+From any vertex we can construct an infinite recovering path by taking a minimizing edge at every step. Along each such path we have equality $C=L$ from the initial vertex to every later vertex. The two uniform limits imply that the supporting plane with coefficients $\nu$ touches the shape at every accumulation direction of this path. Since $p>m_0$ the horizontal direction is impossible. At any other direction we can divide by the vertical coordinate and write $G(\rho)=p\rho+\nu_2$ for the ratio $\rho$ of the coordinates. By the maximum formula for $q$ and domination of the shape by the plane, this forces $\nu_2=q(p)$ and $\psi_p(\rho)=0$. Taking expectations of the conditional means now proves the assertion about $\mathbb{E}C(x,y)$ and completes the proof.
+\end{proof}
+
+\subsection{Endpoint costs and free maxima}\label{sec:3.3}
+We define the quantities that we use to estimate the passage values on different scales. For integers $r<s$ we call the set of vertices with second coordinate in $[r,s)$ a slab of height $s-r$. We use the convention that the top row $s$ is excluded.
+
+\begin{definition}
+A \emph{piece} in rows $[r,s)$ is a directed path $\pi$ from some $(x,r)$ to some $(y,s-1)$. We call $y-x$ its displacement and $s-r$ its height or duration. We define its score by
+\begin{equation}\label{eq:3.3}
+R(\pi)\coloneqq\sum_{z\in\pi}\omega_z-p(y-x)-q(p)(s-r).
+\end{equation}
+The sum includes both endpoints of $\pi$. We allow an empty piece of height zero as a connection, with zero displacement and score.
+\end{definition}
+
+The score \eqref{eq:3.3} is the centered departure score of the path extended by a last upward step to $(y,s)$. When we split a path at first entrances into successive rows, the scores of the corresponding pieces add exactly.
+
+\begin{definition}
+For $m\ge1$ and $i,y\in\mathbb{Z}$, we denote by $R^m_i(y)$ the optimal score with endpoints $(i,0)$ and $(y,m-1)$, and by $U^m_i$ the optimal score when the terminal column is free. For $y\ge0$ we define the cost $a_m(y)$ as the negative of the mean of $R^m_0(y)$. We denote its minimum by $e_m$ and its first minimizer by $j_m$. Let $d_m$ denote the first absolute moment of $U^m_0$. We use $A_m$ for the cost scale and $w_m$ for the width. More precisely, we define
+\begin{alignat*}{3}
+R^m_i(y)&\coloneqq\max_{\pi:(i,0)\to(y,m-1)}R(\pi)&&\quad\text{and}\quad&U^m_i&\coloneqq\max_{y\ge i}R^m_i(y),\\
+a_m(y)&\coloneqq-\mathbb{E}R^m_0(y)\quad(y\in\mathbb{Z}_{\ge0})&&\quad\text{and}\quad&e_m&\coloneqq\min_{y\ge0}a_m(y),\\
+j_m&\coloneqq\min\{y\ge0:a_m(y)=e_m\},&&&d_m&\coloneqq\mathbb{E}|U^m_0|\quad\text{and}\quad A_m\coloneqq e_m+d_m,\\
+w_m[V]&\coloneqq\#\{y\ge0:a_m(y)\le2V\}\quad(V\ge A_m)&&\quad\text{and}\quad&w_m&\coloneqq w_m[A_m].
+\end{alignat*}
+We take the maximum over the empty set to equal $-\infty$. We specify the initial row when it differs from zero and indicate dependence on $p$ in the notation when needed.
+\end{definition}
+
+\emph{Existence and integrability of the maxima.} We show that these maxima are attained and that $d_m$, $j_m$, $w_m$ and $A_m$ are at most $Cm$. For $y\ge Cm$ we have, uniformly in $p\in I$,
+\[
+\mathbb{P}\{R^m_0(y)\ge-c(y+m)+z\}\le Ce^{-c'(y+m+z)}\qquad(z\ge0).
+\]
+In fact each piece uses $y+m$ independent weights. Appending the upward step bounds the logarithm of the number of paths by $(y+m)\mathcal{H}(m/(y+m))$. We have
+\[
+(p-m_0)y+(q(p)-m_0)m\ge c_1(y+m)
+\]
+for some $c_1>0$ even if we replace $p$ and $q(p)$ by their respective minima over $I$. For a single path the required upward deviation from the mean is at least $c_1(y+m)/2+z$ if $c\le c_1/2$. By the bounded sum estimate its probability is at most $e^{-c_2(y+m+z)}$ for some $c_2>0$. Taking $C$ large enough that $\mathcal{H}(m/(y+m))\le c_2/2$ for $y\ge Cm$ proves the estimate, also with the supremum over $p\in I$ inside the event.
+
+The vertical path has score at least $-Cm$. Increasing $C$ if necessary and summing the estimate over $y$ shows that the free maximum is attained and that the maximizing displacements have exponentially decreasing tails beyond $Cm$. At a fixed label, two distinct paths in the maximum have different vertex sets. Conditional on all weights except one in their symmetric difference, equality of the two scores has probability zero. Since there are only countably many paths, the optimal paths are almost surely unique, also for free terminals. Integrating the estimate shows that $a_m(y)\ge cy$ for $y\ge Cm$ with $C$ sufficiently large. Using the vertical path and the deterministic upper bound at $y\le Cm$, we obtain $d_m\le Cm$. Since $e_m\le a_m(0)\le Cm$, we have $j_m,w_m,A_m\le Cm$ as well. The functions $a_m(y),e_m,d_m,A_m$ are continuous in $p$. For the minimum this follows by restriction to a fixed finite interval, and for the free maximum we use finite truncation and the integrable uniform tail bound.
+
+\emph{The mean score of a stopped path.} We claim that
+\begin{equation}\label{eq:3.4}
+a_m(y)\ge m\psi_p(y/m)\ge0\qquad\text{and}\qquad\mathbb{E}U^m_0\le0.
+\end{equation}
+To prove the first inequality we append a final upward step. Then
+\[
+\mathbb{E}R^m_0(y)\le\mathbb{E}L(0,(y,m))-py-mq(p)\le mG(y/m)-py-mq(p)=-m\psi_p(y/m).
+\]
+The second assertion follows from a more general observation about the choice of the path, which we also use when the duration can vary.
+
+Suppose that we partition the rows into successive slabs of a fixed height and that a rule stops after a bounded positive number of slabs at a stopping time for the weights revealed slab by slab. The rule can also use independent auxiliary randomness. At the stop it produces, using only the data revealed by then, a path from a prescribed vertex on the bottom row of the first slab to first entrance into the row just beyond the last slab. We assume that the displacement and the score are integrable. We claim that the expected score of this path is nonpositive.
+
+We repeat the rule from the new entrance in coordinates relative to it, with fresh auxiliary randomness. Conditional on the stopping index and the data up to the stop, the unused rows are independent with their original product law. To see this it suffices to condition on each possible stopping index separately. Further, translating the unused rows by the displacement determined at the stop leaves their joint law unchanged. It follows that the successive triples of displacement, duration and score are independent and identically distributed. By the strong law in \cite[Theorem 5.23]{Kal21}, the score per repetition tends to its expectation, and the accumulated displacement and duration grow at most linearly in the number of repetitions almost surely. On the other hand the total score is bounded by the passage value to the final entrance less the supporting plane. By the uniform shape limit and domination of the shape by the plane, the upper limit of the score per repetition is nonpositive. This proves the claim. Applying the claim to the rule that stops after one slab of height $m$ and selects the free optimum, we obtain \eqref{eq:3.4}.
+
+\emph{Convexity in the displacement.} We show that $a_m$ is convex and that $w_m\ge cA_m$. For $y\ge1$, optimal pieces from column $0$ to $y+1$ and from $1$ to $y$ meet since the orders at the two ends are reversed. We exchange the portions after a meeting. The total score is unchanged, and the new displacements are both $y$. Taking expectations and translating one starting point, we obtain
+\[
+2a_m(y)\le a_m(y-1)+a_m(y+1).
+\]
+Then the set defining $w_m[V]$ is an interval of integers for every $V\ge A_m$. Since appending a horizontal step increases the cost by at most $p$, the interval defining $w_m$ contains the integers from $j_m$ to $j_m+\lfloor A_m/p\rfloor$. This implies that $w_m\ge1+\lfloor A_m/p\rfloor\ge cA_m$.
+
+\subsection{Lower tails and comparisons between heights}\label{sec:3.4}
+The assumption on the distribution function of a weight lets us estimate the cost of a displacement from a lower bound on the probability that a path with this displacement has a sufficiently large score.
+
+\begin{lemma}\label{thm:3.2}
+Let $X$ be a finite maximum of affine functions of finitely many independent weights, with all linear coefficients nonnegative. Then the distribution function of $X$ is log-concave. The same assertion holds for independent exponential weights.
+
+In the bounded model, for $X=R_0^m(y)$ with $y\ge 0$ or $X=U_0^m$, we have
+\begin{equation}\label{eq:3.5}
+\mathbb{E}|X|\ge c \quad\text{and}\quad \mathbb{P}(X<-z\mathbb{E}|X|)\le Ce^{-cz}\ \text{for } z\ge 0, \quad\text{and}\quad \mathbb{P}(U_0^m\le -cd_m)\ge c.
+\end{equation}
+For $h\ge 0$ and $\eta>0$ we have
+\begin{equation}\label{eq:3.6}
+\mathbb{P}\{R_0^m(y)\ge -h\}\ge\eta \quad\Longrightarrow\quad a_m(y)\le C\left(\frac{h}{\eta}+\frac{d_m}{\eta^2}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $Y$ have density $e^u\mathbf{1}_{\{u<0\}}$. Then $e^Y$ is uniform on $(0,1)$, and $F^{-1}(e^Y)$ has the law of a weight. The map $u\mapsto F^{-1}(e^u)$ is convex and increasing on $(-\infty,0)$ since it is the inverse of the concave increasing function $\log F$ on the interior of the support. For the exponential law of rate $\lambda$ the corresponding map is $-\lambda^{-1}\log(1-e^u)$, which is also convex and increasing. We use independent copies of $Y$ for the different coordinates. The nonnegativity of the linear coefficients implies that the maximum is a convex function of these new variables. Its epigraph, intersected with the domain of the variables, is convex. Since the product density is log-concave, multiplying it by the indicator of this set, we obtain a jointly log-concave function of the variables and the threshold.
+
+We use the marginalization theorem of Pr\'ekopa \cite{Pre73}. We include the one-dimensional integration argument. Let $f_1,f_2$ be the sections in the coordinate to be integrated at two fixed values of the other coordinates, and let $b_1,b_2$ be their integrals. We may assume $b_1,b_2>0$, since otherwise the desired inequality at an interior convex combination is immediate. Each function is positive and continuous on the interior of its interval of positivity. We define an increasing map $T$ between these interiors by matching the distribution functions of $f_1/b_1$ and $f_2/b_2$. Differentiation gives $T'=b_2f_1/(b_1f_2(T))$. For $t\in(0,1)$ we bound the integral of the section at the convex combination of the fixed values from below by integrating over the image of $x\mapsto(1-t)x+tT(x)$. Using joint log-concavity and $1-t+tT'\ge(T')^t$, we find that this integral is at least
+\[
+\int f_1(x)^{1-t}f_2(T(x))^tT'(x)^t\,dx=b_1^{1-t}b_2^t.
+\]
+In the equality we substituted the expression for $T'$. The section integrals are finite at each step by the product density bound. Iterating proves the claim about the distribution function. For the free maximum $U_0^m$, the maxima over increasing finite sets of terminals increase to $U_0^m$. The distribution functions decrease pointwise to its distribution function, which is then log-concave as well.
+
+For either variable in \eqref{eq:3.5}, the initial weight is a common summand independent of the remaining maximum. This implies that the law is atomless and that $\mathbb{E}|X|\ge\inf_{a\in\mathbb{R}}\mathbb{E}|\omega_0-a|>0$. We write $M\coloneqq\mathbb{E}|X|$ and denote the distribution function of $X$ by $F_X$. By Markov's inequality, $F_X(-4M)\le 1/4$ and $F_X(4M)\ge 3/4$. If the first value is positive, the secant of $\log F_X$ between these points has slope at least $(\log 3)/(8M)$. Concavity bounds $\log F_X$ to the left of $-4M$ by the continuation of this secant, which gives the second bound of \eqref{eq:3.5}. If $F_X(-4M)=0$, the bound is immediate.
+
+We use the notation $u^+\coloneqq\max(u,0)$ and $u^-\coloneqq\max(-u,0)$. By \eqref{eq:3.4} we have $\mathbb{E}(U_0^m)^-\ge d_m/2$, and the preceding tail estimate gives $\|(U_0^m)^-\|_2\le Cd_m$. Splitting the expectation at $d_m/4$ and using Cauchy--Schwarz, we have
+\[
+d_m/2\le d_m/4+Cd_m\mathbb{P}((U_0^m)^-\ge d_m/4)^{1/2}.
+\]
+This proves the last bound in \eqref{eq:3.5}.
+
+To prove \eqref{eq:3.6} we use $X=R_0^m(y)$. The hypothesis and absence of atoms imply $F_X(-h)\le 1-\eta$. Since $X\le U_0^m$, Markov's inequality implies $F_X(2d_m/\eta)\ge 1-\eta/2$. If $F_X(-h)>0$, the slope of the secant of $\log F_X$ between these points is at least
+\[
+\frac{\log(1-\eta/2)-\log(1-\eta)}{h+2d_m/\eta}\ge\frac{\eta}{2h+4d_m/\eta}.
+\]
+Using this slope to bound $F_X$ to the left of $-h$ and integrating, we obtain
+\[
+a_m(y)\le\mathbb{E}X^-\le h+\frac{2h+4d_m/\eta}{\eta}.
+\]
+If $F_X(-h)=0$ we have $X\ge -h$ almost surely. This proves \eqref{eq:3.6} in both cases.
+\end{proof}
+
+We next relate the scales at different heights. The first bound in \eqref{eq:3.7} lets us use the same estimate on the cost for all shorter connections.
+
+\begin{proposition}\label{thm:3.3}
+Uniformly for integers $1\le r\le m$ and $V\ge A_m$,
+\begin{equation}\label{eq:3.7}
+c\le A_r\le CA_m \quad\text{and}\quad cA_m\le w_m\le Cm \quad\text{and}\quad d_m^2w_m\ge cm.
+\end{equation}
+For $L,z\ge 1$,
+\begin{equation}\label{eq:3.8}
+\mathbb{P}\{\exists y\ge 0:\ |y-j_m|\ge Lw_m[V] \text{ and } R_0^m(y)\ge -zV\}\le C(z/L+L^{-1/2}).
+\end{equation}
+For $0\le k<w_m$, positive integers $h,l$, and $A_{2m}\le V'\le HV$ with $H\ge 1$,
+\begin{gather}
+\mathbb{E}|S(0,ke_1)|\le 12A_m\label{eq:3.9}\\
+\shortintertext{and}
+e_{h+l}\le e_h+e_l \quad\text{and}\quad d_{h+l}\le 2(d_h+d_l) \quad\text{and}\quad A_{hm}\le 2hA_m\label{eq:3.10}\\
+\shortintertext{and}
+w_{2m}[V']\le CHw_m[V].\label{eq:3.11}
+\end{gather}
+\end{proposition}
+
+\begin{proof}
+We first record two inequalities that follow by bounding the positive part of $R_0^m(y)$ by that of $U_0^m$:
+\[
+\mathbb{E}(R_0^m(y))^-\le a_m(y)+d_m \quad\text{and}\quad \mathbb{E}|R_0^m(y)|\le a_m(y)+2d_m.
+\]
+We also use the positive association inequality of Harris \cite{Har60} for increasing events in the weights, meaning that the probability of the intersection is at least the product of the probabilities. For bounded increasing functions $f_1,f_2$ of one variable $X$ and an independent copy $X'$, we have
+\[
+2\Cov(f_1(X),f_2(X))=\mathbb{E}[(f_1(X)-f_1(X'))(f_2(X)-f_2(X'))]\ge 0.
+\]
+Conditioning on one coordinate at a time proves the assertion for finite products, since averaging in one coordinate leaves both functions increasing in the others. Increasing unions of events involving finitely many paths follow by taking limits. More generally, conditional expectations given increasing finite sets of coordinates are increasing functions of the revealed coordinates by product integration. Bounded martingale convergence \cite[Theorem 9.24]{Kal21} implies the assertion for a countable product. Replacing each function by its negative proves the same inequality for decreasing functions.
+
+\emph{Displacements far from $j_m$.} We prove \eqref{eq:3.8} on each side of $j_m$ separately. For the chosen side let $y\coloneqq j_m\pm\lceil Lw_m[V]\rceil$. If $y<0$ there is nothing to prove on this side. The first displacement on this side of cost greater than $2V$ is within distance $w_m[V]$ of $j_m$. By convexity and $e_m\le V$, the increase in cost out to $y$ is at least $LV$. In particular $a_m(y)\ge LV$.
+
+Let $\eta$ denote the probability that some path reaches at least as far as $y$ on this side with score at least $-zV$, and assume $\eta>0$. The optimal piece from column $y-j_m$ to column $y$ has displacement $j_m$ and expected negative part at most $A_m$. By Markov's inequality it has score at least $-4V$ with probability at least $3/4$. The two events are increasing. By association they hold together with probability at least $\eta/2$. On this intersection, the two paths meet since their starting and ending orders are reversed or they have a common endpoint. Exchanging their final portions and bounding the unused score by $U_{y-j_m}^m$, we find that
+\[
+R_0^m(y)\ge -(z+4)V-U_{y-j_m}^m.
+\]
+Except on an event of probability at most $\eta/4$, the last free maximum is at most $4d_m/\eta$. Inserting $h=(z+4)V+4d_m/\eta$ and probability $\eta/4$ into \eqref{eq:3.6}, we obtain
+\[
+LV\le a_m(y)\le C\left(\frac{zV}{\eta}+\frac{d_m}{\eta^2}\right).
+\]
+As $d_m\le V$, one of $z/\eta$ and $1/\eta^2$ is at least $cL$. This implies $\eta\le C(z/L+L^{-1/2})$, which proves \eqref{eq:3.8} after summation over the two sides.
+
+\emph{Comparison with the stationary increments.} We prove \eqref{eq:3.9}. For $0\le k<w_m$ there exist $\ell$ and $\ell+k$ in the interval defining $w_m$. By additivity and the bound $C(x,y)\ge L(x,y)$, the centered variable $S(0,(\ell,m))$ dominates both $R_0^m(\ell)$ and
+\[
+R_0^m(\ell+k)+S((\ell+k,m),(\ell,m)).
+\]
+Here we appended the last upward step to each of the two pieces. The maximum of these lower bounds is at least the positive part of the last field increment less the sum of the two negative parts of the scores. Each of these negative parts has mean at most $2A_m+d_m\le 3A_m$. Taking expectations and using $\mathbb{E}S(0,(\ell,m))=0$, we obtain $\mathbb{E}S((\ell+k,m),(\ell,m))^+\le 6A_m$. Since the increment is centered, its first absolute moment equals twice the expectation of its positive part. By stationarity and antisymmetry this proves \eqref{eq:3.9}.
+
+\emph{Concatenation and doubling the height.} We prove \eqref{eq:3.10} and \eqref{eq:3.11}. Concatenating optimal pieces of displacements $j_h$ and $j_l$ gives $e_{h+l}\le a_{h+l}(j_h+j_l)\le e_h+e_l$. For free endpoints we can concatenate the free optimal pieces, using the independence of the rows in the second slab from the terminal in the first slab. The expected negative part of the resulting score is at most $d_h+d_l$. Equation \eqref{eq:3.4} implies that $d_{h+l}\le 2\mathbb{E}(U_0^{h+l})^-$, which gives the second inequality of \eqref{eq:3.10}. Applying this argument to $h$ successive slabs of height $m$ at once gives $d_{hm}\le 2hd_m$ and $e_{hm}\le he_m$. This proves the last inequality.
+
+Suppose that $a_{2m}(y)\le 2V'$. Since the expected negative part of the score is at most $2V'+d_{2m}\le 3V'$, we have $\mathbb{P}(R_0^{2m}(y)\ge -16V')\ge 3/4$. We split the optimal piece at first entrance into row $m$. We bound the first score by the free maximum starting at the initial vertex. For the second score, we rotate the slab by a half turn and reverse the order of the vertices. We then use the free maximum from the image of the final vertex. Explicitly, we apply $(x,t)\mapsto(y-x,2m-1-t)$ and read the path backwards. This preserves the displacement, the number of rows and the score in the rotated weights. Both free maxima have the law of $U_0^m$, and each exceeds $8V$ with probability at most $1/8$. With probability at least $1/2$ both piece scores are then at least $-16V'-8V\ge -24HV$.
+
+We use \eqref{eq:3.8} for each piece with $z=24H$ and $L=C'H$. For $C'$ sufficiently large the sum of the two error probabilities is less than $1/2$. With positive probability both displacements are within $C'Hw_m[V]$ of $j_m$. Since their sum is $y$, this implies the deterministic inequality $|y-2j_m|\le 2C'Hw_m[V]$. Counting the integers in this interval proves \eqref{eq:3.11}.
+
+\emph{Marking a vertex according to its terminal.} We now prove the lower bound $d_m^2w_m\ge cm$ in \eqref{eq:3.7}. We denote by $J$ the terminal column of the optimal path for $U_0^m$. For a vertex $z$ in rows $[0,m)$, let $\kappa_z$ be the terminal column of the optimal free path starting at $z$ and ending on row $m-1$. The variable $\kappa_z$ is measurable with respect to the weights on antidiagonals strictly after the one containing $z$, since the weight at $z$ is common to all the competing paths. For a finite set of columns $E\subset\mathbb{Z}$ we mark $z$ if $\kappa_z\in E$, and define
+\[
+Z\coloneqq\sum_{\substack{0\le z_2<m\\ 0\le z_1+z_2<m}}\mathbf{1}_{\{\kappa_z\in E\}}\bigl(2F(\omega_z)-1\bigr).
+\]
+We sum over the first $m$ antidiagonals visited by any piece from zero. The summands are centered and orthogonal. Indeed, for any fixed antidiagonal, conditional on the weights on all later antidiagonals the marks are known and the variables $F(\omega_z)$ on the fixed antidiagonal are independent and uniform. For two summands on different antidiagonals we condition on all antidiagonals strictly after the earlier one.
+
+For fixed row $r$, the law of $\kappa_{(i,r)}-i$ does not depend on $i$. Writing $Y$ for a variable of this law, we have
+\[
+\sum_{i\in\mathbb{Z}}\mathbb{P}(\kappa_{(i,r)}\in E)=\mathbb{E}\sum_{i\in\mathbb{Z}}\mathbf{1}_{\{i+Y\in E\}}=\#E.
+\]
+Using orthogonality, restricting the sum to the indicated antidiagonals and summing over the $m$ rows, we obtain $\mathbb{E}Z^2\le m\#E$.
+
+On $(0,1)$ we take the version $f_0(t)=F(t)(\log F)'_+(t)$ of the density. Concavity and strict increase of $\log F$ imply that this version is positive and finite throughout the open interval. We define $\tau\coloneqq F(1-F)/f_0$ there. For a bounded interval $I_0$ we define $\phi(t)\coloneqq\int_{-\infty}^t\mathbf{1}_{I_0}(u)\,du$. Let $\pi$ denote the optimal path for $U_0^m$. We claim that
+\[
+\mathbb{E}[\phi(U_0^m)Z]=\mathbb{E}\Biggl[\mathbf{1}_{\{U_0^m\in I_0\text{ and }J\in E\}}\sum_{\substack{z\in\pi\\ z_1+z_2<m}}\tau(\omega_z)\Biggr].
+\]
+To verify the identity, we condition on all the weights other than $\omega_z$ in the summand corresponding to $z$. The mark does not depend on $\omega_z$. The maximum as a function of this weight is the larger of a constant and a line of slope one, by considering paths avoiding and visiting $z$, respectively. We allow either class to be empty. The derivative of the maximum almost everywhere is the indicator that the optimal path visits $z$. The derivative of the composition with $\phi$ is the same indicator multiplied by $\mathbf{1}_{\{U_0^m\in I_0\}}$ almost everywhere, including on intervals where the maximum is constant and the derivative is zero. We integrate by parts using
+\[
+(2F-1)f_0=-(F(1-F))' \quad\text{and}\quad F(1-F)=\tau f_0
+\]
+almost everywhere. There are no boundary terms since $F(1-F)$ vanishes at both endpoints. On a visit to $z$ the remaining path is optimal from $z$, which implies that $\kappa_z=J$. Summing the resulting identities proves the claim.
+
+Since $\tau(\omega_0)>0$ almost surely, there exists $\lambda>0$ such that $\mathbb{E}e^{-\lambda\tau(\omega_0)}<1/4$. Every piece from zero has at least $m$ vertices. Each fixed initial segment of $m$ vertices uses $m$ independent copies of $\tau(\omega_0)$. By the exponential Markov inequality and a union bound, we find that the probability that some such segment has sum less than $c_0m$ is at most $2^{m-1}e^{\lambda c_0m}4^{-m}$. This is exponentially small for $c_0$ sufficiently small. Using this lower bound on the sum in the identity, and Cauchy--Schwarz with $0\le\phi\le|I_0|$ on its left side, we find that
+\[
+\mathbb{P}(U_0^m\in I_0\text{ and }J\in E)\le C|I_0|\sqrt{\#E/m}+Ce^{-cm}.
+\]
+We take $I_0=[-4d_m,4d_m]$ and let $E$ consist of the integers within $C_1w_m$ of $j_m$. By Markov's inequality, we have $\mathbb{P}(U_0^m\notin I_0)\le 1/4$. On $U_0^m\in I_0$ the free score is at least $-4A_m$. Applying \eqref{eq:3.8} with $V=A_m$ and $z=4$, and with $L=C_1$ sufficiently large, shows that the probability on the left is at least $1/2$. Since $\#E\le Cw_m$, this proves $d_m^2w_m\ge cm$ for large $m$. For bounded $m$ we use \eqref{eq:3.5} and $w_m\ge 1$.
+
+\emph{Connections of shorter duration.} For the rest of the proof we write $A\coloneqq A_m$ and $w\coloneqq w_m$, and we let $\nu\coloneqq j_m/m$. We first show that $d_r\le CA$ for $1\le r<m$. We split an optimal piece to column $j_m$ at first entrance into row $r$ and bound its two scores by free maxima from their fixed outer endpoints, using a half turn for the second piece as above. These maxima are independent because they use disjoint rows. By \eqref{eq:3.5}, with probability at least $c$ the first is at most $-cd_r$ and the second is nonpositive. This implies that $\mathbb{E}(R_0^m(j_m))^-\ge c'd_r$. The left side is at most $A$, which proves the bound. Applying it with $4m$ in place of $m$ and using $A_{4m}\le 8A_m$ from \eqref{eq:3.10}, we find that $d_r\le CA$ for all $1\le r\le 4m$.
+
+We now prove the existence of deterministic integer displacements $k_r$ satisfying
+\begin{equation}\label{eq:3.12}
+|k_r-\nu r|\le Cw \quad\text{and}\quad \mathbb{E}|R_0^r(k_r)|\le CA \quad\text{for } 1\le r\le 2m.
+\end{equation}
+We let $k_0\coloneqq 0$ and $k_m\coloneqq j_m$, and for $0<r<m$ we let $k_r$ be an integer median of the free optimal terminal at height $r$. We use a median for which each closed side has probability at least $1/2$. For $1\le r\le m$ we define $c_r\coloneqq j_m-k_{m-r}$. We first show that for every fixed $B,\eta>0$ there exists $C(B,\eta)$ such that
+\begin{equation*}\tag{a}\label{eq:3.3-a}
+\mathbb{P}\{\exists y\ge 0:\ R_0^r(y)\ge -BA \text{ and } |y-c_r|>C(B,\eta)w\}\le\eta.
+\end{equation*}
+For $r=m$ this follows from \eqref{eq:3.8} since $c_m=j_m$, increasing $B$ to at least one if necessary. For $r<m$, suppose that a piece with score at least $-BA$ reaches a terminal $y>c_r+C(B,\eta)w$. We select one such piece by a fixed enumeration using only the first $r$ rows. In the next $m-r$ rows we append the free optimal piece from the chosen terminal. Conditional on the first $r$ rows, its displacement is at least $k_{m-r}$ with probability at least $1/2$, and its score is below $-C'A$ with probability at most $1/4$ for $C'$ large by $d_{m-r}\le CA$. With conditional probability at least $1/4$ the concatenation then has displacement greater than $j_m+C(B,\eta)w$ and score at least $-(B+C')A$. By \eqref{eq:3.8} we can make the probability of this last event at most $\eta/8$ by taking $C(B,\eta)$ sufficiently large. This gives an upper bound of $\eta/2$ on the probability for the right side at height $r$. On the left side we use that the appended displacement is at most $k_{m-r}$ with probability at least $1/2$, which proves the assertion.
+
+\emph{A connection to a median.} We prove the upper bound on $A_r$ in \eqref{eq:3.7} and the bound on $\mathbb{E}|R_0^r(k_r)|$ in \eqref{eq:3.12} for $r\le m$. We take $B$ large enough that the free score at height $r$ is below $-BA$ with probability at most $1/8$, and take $\eta=1/8$ in \eqref{eq:3.3-a}. The free optimal terminal is within $Cw$ of $c_r$ and its score is at least $-BA$ with probability at least $3/4$. For $r<m$ the median property implies $|k_r-c_r|\le Cw$. For each closed side of $k_r$, with probability at least $1/4$ there exists a piece of score at least $-BA$ ending on that side and within $C'w$ of $k_r$. These two existence events are increasing in the weights.
+
+We use the event for the right side and the image of the event for the left side under the half turn $(x,t)\mapsto(k_r-x,r-1-t)$, reading the paths backwards after the turn. On the latter event we have a path from a column $i\in[0,C'w]$ to $k_r$, while on the former we have a path from zero to a column at least $k_r$. By association, the intersection of the two events has probability at least $1/16$. The paths then meet, and exchanging their final portions, we obtain
+\begin{equation*}\tag{b}\label{eq:3.3-b}
+\mathbb{P}\Bigl\{R_0^r(k_r)+\max_{0\le i\le C'w}U_i^r\ge -2BA\Bigr\}\ge 1/16.
+\end{equation*}
+We also need this argument at $r=m$ with a median $y$ of $J$ in place of $j_m$. In this case we can use the threshold $-8d_m$ since $\mathbb{P}(U_0^m<-8d_m)\le 1/8$ and \eqref{eq:3.8} with $V=A_m$ and $z=8$ gives the required displacement bound. We obtain
+\begin{equation}\label{eq:3.13}
+\mathbb{P}\Bigl\{R_0^m(y)+\max_{0\le i\le Cw}U_i^m\ge -16d_m\Bigr\}\ge 1/16.
+\end{equation}
+In \eqref{eq:3.12} we have $k_m=j_m$, and $j_m$ need not be a median.
+
+For $r<m$ we cover $[0,C'w]\cap\mathbb{Z}$ by a bounded number of intervals of at most $w$ sites each. For each interval $I_0$ there exists a fixed starting column on row $-m$ such that all displacements to $I_0$ have cost at most $2A$. Indeed we translate $I_0$ into the interval defining $w_m$. We select the maximizing start in $I_0$ for $U_i^r$ using only the rows in $[0,r)$. Conditional on these rows the optimal connection from the fixed starting column to this start has expected negative part at most $2A+d_m\le 3A$. Its score is at least $-6A$ with conditional probability at least $1/2$. By concatenation and translation, for $T>0$ we have
+\[
+\mathbb{P}\Bigl\{\max_{i\in I_0}U_i^r>(6+T)A\Bigr\}\le 2\mathbb{P}(U_0^{m+r}>TA)\le\frac{2d_{m+r}}{TA}.
+\]
+Since $d_{m+r}\le CA$, we can take $T$ sufficiently large that the sum of these probabilities over the intervals is at most $1/32$. The estimate \eqref{eq:3.3-b} now implies that
+\[
+\mathbb{P}\{R_0^r(k_r)\ge -(2B+6+T)A\}\ge 1/32.
+\]
+By \eqref{eq:3.6} and $d_r\le CA$, we have $a_r(k_r)\le CA$. Then $e_r\le CA$ and $\mathbb{E}|R_0^r(k_r)|\le a_r(k_r)+2d_r\le CA$. At $r=m$ the latter estimate holds by the definition of $j_m$. This proves the upper bound on $A_r$ in \eqref{eq:3.7} and the estimate on the score in \eqref{eq:3.12} for $r\le m$.
+
+\emph{Approximate additivity of the displacements.} We prove the remaining assertions of \eqref{eq:3.12}. For $r+s\le m$ we concatenate optimal pieces of displacements $k_r$ and $k_s$. Their combined score has expected negative part at most $CA$, so it is at least $-B'A$ with probability at least $1/2$ for a sufficiently large constant $B'$. The estimate \eqref{eq:3.3-a} at height $r+s$ with $B=B'$ and $\eta=1/4$ implies $|k_r+k_s-c_{r+s}|\le Cw$. Since $|k_{r+s}-c_{r+s}|\le Cw$, we obtain $|k_r+k_s-k_{r+s}|\le Cw$. This also holds if $r$ or $s$ is zero, directly from $k_0=0$.
+
+We define $b_r\coloneqq k_r-\nu r$. Then $b_0=b_m=0$. The last estimate holds with $b$ in place of $k$. For $r,s<m$ with $r+s>m$ we decompose $r=(r+s-m)+(m-s)$ and use the two relations
+\[
+b_r=b_{r+s-m}+b_{m-s}+O(w) \quad\text{and}\quad b_{m-s}+b_s=b_m+O(w).
+\]
+It follows that
+\[
+b_r+b_s=b_{(r+s)\bmod m}+O(w)
+\]
+for every $r,s\in\{0,\dots,m-1\}$. Averaging in $s$ cancels the averages of the two terms depending on $s$ and gives $|b_r|\le Cw$. For $m<r\le 2m$ we define $k_r\coloneqq j_m+k_{r-m}$. Since $j_m=m\nu$, we have $|k_r-\nu r|\le Cw$. Concatenation bounds the expected negative part of the score by $CA$, and the expected positive part is at most $d_r\le CA$. This proves \eqref{eq:3.12}. The remaining bounds in \eqref{eq:3.7} follow from the bounds on $w_m$ proved before the proposition and $A_r\ge d_r\ge c$ in \eqref{eq:3.5}.
+\end{proof}
+
+\subsection{Uniform bounds for pieces of arbitrary duration}\label{sec:3.5}
+In this subsection we bound the supremum of the scores over paths whose two endpoints can vary. We first prove the version of the van den Berg--Kesten inequality \cite{vdBK85} for disjoint occurrence that we need. We include the argument for a union over a list of pairs of events.
+
+\begin{definition}
+Let $E$ be an event depending on a word of bits. We call a set of coordinates a \emph{witness} for $E$ at a word if every word with the same entries on this set belongs to $E$. We write $E\mathbin{\square}F$ for the event that $E$ and $F$ have disjoint witnesses. For a list of events we use disjoint occurrence to mean that there exist pairwise disjoint witnesses for all the events.
+\end{definition}
+
+\begin{lemma}\label{thm:3.4}
+Let $X,Y$ be independent copies of a finite word of independent bits. For any finite list of pairs of increasing events $(E_i,F_i)$,
+\begin{equation}\label{eq:3.14}
+\mathbb{P}\{\exists i:\ X\in E_i\mathbin{\square}F_i\}\le\mathbb{P}\{\exists i:\ X\in E_i \text{ and } Y\in F_i\}.
+\end{equation}
+For a finite list of increasing events the probability of disjoint occurrence is at most the product of the individual probabilities. These bounds also hold for increasing tests given by strict inequalities on path scores with disjoint vertex sets as witnesses.
+\end{lemma}
+
+\begin{proof}
+We condition on the unordered pair of values at each coordinate of $X$ and $Y$. Where the values differ, the corresponding coordinates of $X$ are conditionally independent fair bits and those of $Y$ are their complements. We may restrict to witnesses prescribing only ones. Indeed, if a witness for an increasing event prescribes some zeros, every word satisfying its prescriptions of ones can first be decreased to have the prescribed zeros as well. It belongs to the event by monotonicity.
+
+For each $i$ we list the disjoint pairs of such witnesses and omit those incompatible with the fixed common coordinates. On the free coordinates a pair requires ones on two disjoint subsets $S,T$. Conditional on the unordered pairs, the event on the left of \eqref{eq:3.14} is the union of the subcubes prescribing ones on $S\cup T$. The event on the right contains the union of the subcubes prescribing ones on $S$ and zeros on $T$.
+
+In the latter union we change all prescriptions at a single coordinate to ones, leaving unchanged the subcubes with no prescription there. We view the two slices at this coordinate as subsets of the remaining cube. The new slice at one is the union of the old slices, while the new slice at zero is contained in their intersection. Since the sum of the cardinalities of the union and intersection is the sum of the two original cardinalities, this change cannot increase the size of the set. After performing it at every coordinate we have the union for the left event. The free bits of $X$ are fair, which proves the conditional inequality and hence \eqref{eq:3.14}.
+
+The disjoint occurrence of a list of increasing events is increasing, and the union of their disjoint witnesses certifies that occurrence. Using \eqref{eq:3.14} for one pair consisting of the disjoint occurrence of the first events and the last event, we obtain the product bound by induction on the length of the list.
+
+For path scores we first restrict to finite path families. We represent each weight by its increasing quantile applied to a uniform variable generated by independent binary digits. Truncating each binary expansion from below gives increasing approximations by functions of finitely many bits. The approximations converge to the weights almost surely by continuity of the quantile at almost every argument. For any finite list of successful strict inequalities the same inequalities hold for all sufficiently long truncations, and disjoint vertex sets give disjoint bit witnesses. Passing to the limit proves the inequalities for finite path families. Exhausting countable path families and pair lists by finite ones proves the corresponding assertions for such families. For a fixed countable family of nonempty path sums, equality to any of the prescribed deterministic thresholds has probability zero under the atomless weight law.
+\end{proof}
+
+We now relate the width defined using the costs at height $m$ to the size of a sublevel set of the shape. We also bound the score of every piece starting in a prescribed range, with a penalty for its largest deviation from the direction of a contact.
+
+\begin{proposition}\label{thm:3.5}
+Let $A\ge A_m$, let $w\coloneqq w_m[A]$ and let $\rho$ be any contact of $p$. Then
+\begin{gather}
+w\asymp m\ell_p(A/m) \quad\text{and}\quad |j_m-m\rho|\le Cw\label{eq:3.15}\\
+\shortintertext{and}
+|mx-j_m|\le Cw\bigl(1+m\psi_p(x)/A\bigr) \quad\text{for } x\ge 0.\label{eq:3.16}
+\end{gather}
+For $b_0\in\mathbb{R}$ let the supremum below be over all nonempty pieces contained in rows $[0,2m)$ whose starting vertex $(x_0,r_0)$ satisfies $|x_0-\rho r_0-b_0|\le w$. Then
+\begin{equation}\label{eq:3.17}
+\mathbb{P}\left\{\sup_\pi\left(\frac{R(\pi)}{A}+c\max_{(x,r)\in\pi}\frac{|x-\rho r-b_0|}{w}\right)>z\right\}\le Ce^{-cz} \quad\text{for } z\ge 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first prove \eqref{eq:3.17} with $j_m/m$ in place of $\rho$. To handle pieces with both starting and ending rows free, we extend the pieces below and above to paths between two fixed rows. We begin with an estimate for such paths in which we can vary the starting column.
+
+\emph{A maximum over starting columns.} Let $I_0$ be a finite deterministic interval of integers, $M$ a positive integer and $V\ge A_M$. We write $W\coloneqq w_M[V]$. We claim that
+\begin{equation}\label{eq:3.18}
+\mathbb{P}\Bigl\{\max_{i\in I_0}U_i^M>zV\Bigr\}\le C\left(\frac{1}{z}+\frac{\#I_0}{z^2W}\right) \quad\text{for } z\ge 1.
+\end{equation}
+Let $l$ denote the smallest displacement of cost at most $2V$. For every integer displacement in $[l,l+W]$ an optimal piece has expected negative part of its score at most $C_1V$. In fact, for indices through $l+W-1$ this follows from the interval defining $W$ and $d_M\le V$. We can include $l+W$ since an extra horizontal step increases the cost by at most $p$ and $V\ge c$.
+
+Let $c_0>0$ be a small constant to be fixed below and write $K\coloneqq\lfloor c_0z\rfloor$. We first consider $z$ sufficiently large that $K\ge 1$. We index consecutive slabs of height $M$ by $j=0,1,\dots$ and in each slab $K\le j\le 2K$ test whether a free score above $zV$ can be attained from some column in $[jl,jl+KW]$ on its bottom row. The tests have a common success probability and are independent. We retain each success with an independent coin, with parameter chosen so that the probability $u$ of a retained success is the minimum of the original probability and $1/2$.
+
+We stop just after the first slab with a retained success. In that slab, with index $j$, we select a successful starting column by a fixed rule depending only on the slab. Each such column is a sum of $j$ integers in $[l,l+W]$, since it is in $[jl,jl+KW]$ and $j\ge K$. We select these integers as deterministic functions of $j$ and the chosen column. In the preceding $j$ slabs we use the optimal pieces for these successive displacements, starting at zero, and in slab $j$ we use the successful free optimum. If there is no retained success, we use displacement $l$ throughout the $2K+1$ slabs.
+
+Conditional on the stopping index and the successful slab, each preceding slab has its original law or that law conditioned on failure of the test with its coin, independently of the other preceding slabs. Each conditioning event has probability at least $1/2$. The displacements and the starting columns in these slabs are fixed by the conditioning. In particular, the conditional expectation of the negative part of each score is at most $2C_1V$. The same argument applies in case of total failure. The displacement and score of the entire path are integrable by the estimates for fixed heights and the finite number of tests and starting columns. This construction is measurable at the stop even though we select the preceding displacements using the successful slab. We can apply the assertion on stopped paths proved with \eqref{eq:3.4}. The expected total score is at most zero and the probability of some retained success is $1-(1-u)^{K+1}$. Dividing the resulting inequality by $V$, we obtain
+\[
+z\bigl(1-(1-u)^{K+1}\bigr)\le 2C_1(2K+1).
+\]
+Taking $c_0$ small and then $z$ sufficiently large, we find that $1-(1-u)^{K+1}\le 1/2$. As $(1-u)^{K+1}\le e^{-(K+1)u}$, we have $u\le(\log 2)/(K+1)\le C/z<1/2$ for large $z$. This implies that the original success probability was $u$. An interval of $\#I_0$ columns can be covered by at most $1+\#I_0/(KW)$ translates of a test interval. Using the union bound and $K\ge cz$ proves \eqref{eq:3.18} for large $z$. We increase $C$ for the remaining bounded values of $z$.
+
+\emph{Connections to the outer rows.} We connect vertices of the original rows to fixed columns on rows below and above them by pieces whose scores have expected negative part at most $CA$. We define $\nu\coloneqq j_m/m$ and $u(x,r)\coloneqq x-\nu r$. We refer to $u(x,r)$ as the transverse coordinate of $(x,r)$. We have $\sup\nu<\infty$ by $j_m\le Cm$. We fix $C_0>10(1+\sup\nu)$, and now let $l$ be the smallest displacement counted in $w=w_m[A]$. We define $a\coloneqq l+w/2$. We use a sufficiently large fixed integer $K$ such that $2K+2$ is a power of two. We add $Km$ rows below and $Km$ rows above $[0,2m)$ and write $M\coloneqq(2K+2)m$ for the resulting height.
+
+Suppose first that $(x,r)$ is a fixed vertex in the original rows with $|u(x,r)-\gamma|\le C_0w$ for a real number $\gamma$. We claim that the optimal score from column $\lfloor\gamma-Ka\rfloor$ on row $-Km$ to first entrance at $(x,r)$ has expected negative part at most $CA$. We use $K$ full slabs of height $m$, followed by the displacement $k_r$ in $r$ rows from \eqref{eq:3.12}. For $r=0$ this last piece is empty. The required displacement in the $K$ full slabs satisfies
+\[
+x-\lfloor\gamma-Ka\rfloor-k_r=Ka+(u(x,r)-\gamma)+(\nu r-k_r)+O(1).
+\]
+Its distance from $Ka$ is at most $(C+C_0)w+1$, since $w_m\le w$. For $K$ sufficiently large this integer is in $[Kl,K(l+w)]$ and can be written as a sum of $K$ integers in $[l,l+w]$. By the estimate at the beginning of the proof of \eqref{eq:3.18} with $M=m$ and $V=A$, each such displacement has expected negative part of the optimal score at most $CA$. Concatenating the pieces and using \eqref{eq:3.12} proves the claim.
+
+For a fixed last vertex $(y,s-1)$ with $|u(y,s-1)-\gamma'|\le C_0w$, we begin the upper connection at $(y,s)$. We use displacement $k_{2m-s}$ and then $K$ full slabs to reach column $\lfloor\gamma'+2m\nu+Ka\rfloor$ at first entrance to row $(2+K)m$. Now
+\[
+\lfloor\gamma'+2m\nu+Ka\rfloor-y-k_{2m-s}=Ka+(\gamma'-u(y,s-1))+\nu+\bigl(\nu(2m-s)-k_{2m-s}\bigr)+O(1).
+\]
+Relative to the first connection, the error bound increases by at most $\nu$, which is uniformly bounded. Taking $K$ sufficiently large at the outset gives the same bound on the expected negative part. We have proved both bounds for deterministic vertices and parameters.
+
+For a sufficiently large fixed $C_2$ we define $V\coloneqq C_2A$. We claim that
+\[
+V\ge A_M \quad\text{and}\quad w\le w_M[V]\le Cw \quad\text{and}\quad |j_M-M\nu|\le Cw.
+\]
+The first bound follows from \eqref{eq:3.10} with $h=2K+2$. Repeating any displacement counted in $w$ a total of $2K+2$ times and concatenating shows that the new displacement has cost at most $2(2K+2)A\le 2V$. This proves the lower bound for $w_M[V]$ and shows that $M\nu=(2K+2)j_m$ belongs to its defining interval. For the upper bound we use \eqref{eq:3.11} successively at the doubled heights from $m$ to $M$. We take the tolerance $A$ at height $m$, the tolerance $2^{i+1}A$ at the intermediate heights $2^im$ and the tolerance $V$ at height $M$. These dominate the respective cost scales by \eqref{eq:3.10} and the ratios of successive tolerances are bounded. There are only a fixed number of doublings, which proves $w_M[V]\le Cw$. Since $j_M$ lies in the same interval as $M\nu$, this also proves the last bound.
+
+\emph{Selection of the starting and ending rows.} We show that, outside an event of small probability, a piece of large score in the original rows yields a path of large score between the two outer rows. For $D\ge 1$ and $\gamma\in\mathbb{R}$ we call the set of vertices in the original rows with $|u-\gamma|\le Dw$ a tube. We denote by $Z$ the maximum score over all nonempty pieces contained in this tube. The family of pieces is finite. We first consider a deterministic subfamily and let $\eta>0$ denote the probability that some member of this subfamily has score above $h$. We call such a piece successful. Among successful pieces, we select one with latest starting row and one with earliest ending row, breaking ties by a fixed enumeration.
+
+For a given piece with starting row $r$, the event that it is selected by the first rule depends only on the weights on and above row $r$. Indeed the rule only tests this piece against pieces starting on or above that row. We can use the lower connection to its starting vertex, choosing the parameter in the connection as a deterministic function of that vertex subject to the bound on transverse distance. The connection uses only rows strictly below $r$. By Markov's inequality the probability of selection and a lower connection score below $-HA$ is at most $C/H$ times the probability of selection, for any $H>0$. Summing over the possible pieces gives an error bounded by $C\eta/H$. For the upper connection we use the second selection rule. In this case the selection is independent of the rows strictly above the ending row, and we obtain the same error bound. We do not require that the two selected connections be independent.
+
+If the two selected pieces are disjoint, we have disjoint witnesses to two successes in the same subfamily. Lemma~\ref{thm:3.4} bounds the probability of this event by $\eta^2$. If the pieces intersect, we exchange their portions after a common vertex. The piece from the selected start to the selected end has score at least $2h-Z$, since the other piece is still in the tube and the total score has been preserved. We can concatenate the two outer connections with this piece by the convention of adding a final upward step. We conclude that on the success event, except on a set of probability at most $\eta^2+2C\eta/H$, there exists a path between the two outer rows with score at least $2h-Z-2HA$, using the selected outer columns.
+
+\emph{The maximum in a tube.} We define $B\coloneqq 1+\sup_{p\in I}|p-q(p)|$. For $z\ge 0$ we first show that
+\[
+\mathbb{P}(Z>2z+B)\le\mathbb{P}(Z>z)^2.
+\]
+Given a piece of score above $2z+B$, we stop at the end of the first prefix whose score exceeds $z$. The first vertex alone has score at most one, and appending a step increases the score by at most one. The score of the prefix is at most $z+1$, which implies that a nonempty remainder starts at the next vertex. We denote the prefix and remainder by $\pi_1$ and $\pi_2$. Directly from \eqref{eq:3.3} we have
+\begin{equation*}\tag{a}\label{eq:3.5-a}
+R(\pi)-R(\pi_1)-R(\pi_2)=
+\begin{cases}
+0, & \text{if the separating step is vertical,}\\
+q(p)-p, & \text{if the separating step is horizontal.}
+\end{cases}
+\end{equation*}
+In the horizontal case the common row is counted twice in the two durations, while the horizontal separating step is omitted from their displacements. It follows that the remainder has score above $z$. The prefix and remainder have disjoint vertex sets, which proves the inequality by Lemma~\ref{thm:3.4}.
+
+We use this inequality to prove
+\begin{equation}\label{eq:3.19}
+\mathbb{P}(Z>z\sqrt{D}\,A)\le Ce^{-cz} \quad\text{for } z\ge 0.
+\end{equation}
+Let $p_*\coloneqq 1/100$. Suppose first that $\mathbb{P}(Z>4B)>p_*$. Since the maximum is over finitely many nonempty paths, its law is atomless. There exists $z_0\ge 4B$ with $\mathbb{P}(Z>z_0)=p_*$. We have $(3/2)^2z_0\ge 2z_0+B$, and the preceding inequality implies that the probability of exceeding $(3/2)^2z_0$ is at most $p_*^2$. It follows that for one of the values $h=z_0$ and $h=3z_0/2$ the tail probability $\eta\coloneqq\mathbb{P}(Z>h)$ is at least $p_*/2$ and $\mathbb{P}(Z>3h/2)\le\eta/2$. Indeed if the latter bound fails at $h=z_0$, we can use $h=3z_0/2$ and $p_*^2\le p_*/4$.
+
+We apply the selection of the starting and ending rows to all pieces in the tube with threshold $h$. We take the two parameters of the outer connections equal to the transverse coordinates of the selected start and end, respectively. We fix $H$ so large that $2C/H\le 1/8$. Excluding also the event $Z>3h/2$, the probability of obtaining a path of score at least $h/2-2HA$ between the outer rows is at least
+\[
+\eta-\eta^2-2C\eta/H-\eta/2\ge\eta/4.
+\]
+Here we used $\eta\le p_*$. The starting column is in a deterministic interval $I_0$ of at most $CDw$ sites. If $h$ exceeds a large constant times $\sqrt{D}A$, then $h/2-2HA>h/8$. We can apply \eqref{eq:3.18} at height $M$ with $z=h/(8V)$, since $V=C_2A$ and $w_M[V]\ge w$. Its upper bound is at most
+\[
+C\left(\frac{A}{h}+\frac{DA^2}{h^2}\right).
+\]
+For a sufficiently large constant in the assumed lower bound on $h$, this is less than $p_*/8$, contradicting $\eta/4\ge p_*/8$. We have proved $z_0\le h\le C\sqrt{D}A$. If instead $\mathbb{P}(Z>4B)\le p_*$, we can take the threshold $4B\le C\sqrt{D}A$ since $A\ge c$.
+
+In either case we have a threshold $z_0=C\sqrt{D}A$ with tail probability at most $p_*$. Defining $z_{j+1}\coloneqq 2z_j+B$ for $j\ge 0$, we have $\mathbb{P}(Z>z_j)\le p_*^{2^j}$ and $z_j\le C'2^j\sqrt{D}A$. Using monotonicity between successive thresholds proves \eqref{eq:3.19}.
+
+\emph{Crossing a wide tube.} For a sign $\sigma\in\{-1,1\}$ we denote by $J$ the maximum score among pieces contained in $|u-\gamma|\le 3Dw$ whose starting and ending transverse coordinates are within $C_0w$ of $\gamma$ and $\gamma+\sigma Dw$, respectively. As before we use $J=-\infty$ for the empty family. We claim that uniformly in the parameters,
+\[
+\mathbb{P}\{J>-D^{3/4}A\}\longrightarrow 0 \quad\text{as } D\to\infty.
+\]
+Otherwise along a sequence with $D\to\infty$ this probability would be bounded below by a positive constant. Since a nonempty family has an atomless maximum, we could increase the threshold to some $h\ge -D^{3/4}A$ so that $\mathbb{P}(J>h)$ equaled a fixed $\eta\in(0,1/4)$ along the sequence.
+
+We apply the selection of the starting and ending rows in the enlarged tube, now using the fixed parameters $\gamma$ and $\gamma+\sigma Dw$ for the two outer connections and taking $H=D^{3/4}$. By \eqref{eq:3.19} with $3D$ in place of $D$, the probability that the unrestricted maximum $Z$ in the enlarged tube exceeds $D^{3/4}A$ tends to zero, since $D^{3/4}/\sqrt{3D}\to\infty$. It follows that with probability at least $\eta/2$ we can connect the two deterministic outer columns with score at least $2h-D^{3/4}A-2D^{3/4}A\ge -5D^{3/4}A$ for all large $D$. The displacement of these columns equals
+\[
+\sigma Dw+2m\nu+2Ka+O(1)=M\nu+\sigma Dw+O(w).
+\]
+In the equality we used $|a-j_m|\le w$, since $j_m$ belongs to the interval defining $w$, and that $K$ is fixed. By $|j_M-M\nu|\le Cw$ the displacement differs from $j_M$ by at least $Dw/2$ for large $D$. A negative displacement already contradicts the existence of the path. Otherwise, since $w_M[V]\le Cw$ and $V=C_2A$, we can apply \eqref{eq:3.8} at height $M$ with $L=cD$ and $z=5D^{3/4}$ for a sufficiently small fixed $c>0$. The resulting upper bound is $C(D^{-1/4}+D^{-1/2})$, which contradicts the lower bound $\eta/2$.
+
+By \eqref{eq:3.19} for the enlarged tube, there exists a fixed $\theta>0$ such that the exponential moment of $(J+B)/(\sqrt{D}A)$ at $2\theta$ is uniformly bounded. On $J\le -D^{3/4}A$ the exponential at parameter $\theta$ tends to zero uniformly, since $B/A$ is bounded. On the complement, the probability tends to zero by the claim, and we can use Cauchy--Schwarz with the moment at $2\theta$. We may now fix $D>2C_0$ sufficiently large that
+\[
+\mathbb{E}\exp\left\{\theta\frac{J+B}{\sqrt{D}A}\right\}<\frac14
+\]
+for both signs and all centers. We interpret the exponential as zero when $J=-\infty$.
+
+\emph{Successive crossings.} We prove \eqref{eq:3.17} with $\nu$ in place of $\rho$. We consider a piece whose initial transverse coordinate is within $w$ of $b_0$. Starting with center $b_0$, we stop at the first vertex of the piece at transverse distance at least $Dw$ from the current center, if one exists. We change the center by $\sigma Dw$ in the direction of this exit and begin a new piece at the following vertex if one remains. We repeat this procedure until we reach the end of the path or there is no further exit.
+
+A step changes the transverse coordinate by at most $1+\nu$. Each completed piece is a crossing of the type considered in the preceding paragraphs. Indeed its endpoint is at distance at most $1+\nu$ from the new center, and the next starting point is within $2(1+\nu)\le C_0w$ of that center. All its vertices are in the enlarged tube about the center used for this crossing. The final remainder may be empty. For a path with $k$ completed crossings we have
+\[
+\max_{(x,r)\in\pi}|u(x,r)-b_0|\le(k+3)Dw.
+\]
+
+For a fixed list of $k$ signs, all the centers are deterministic. Let $\pi_1,\dots,\pi_k$ denote the completed crossings and let $\pi_*$ be the remainder. We write $\xi\coloneqq\theta/(\sqrt{D}A)$. By \eqref{eq:3.5-a}, we have
+\[
+e^{\xi R(\pi)}\le e^{\xi R(\pi_*)}\prod_{i=1}^ke^{\xi(R(\pi_i)+B)}.
+\]
+In this inequality we used that there are at most $k$ separating steps, each contributing at most $B$. The factors have disjoint vertex sets as witnesses.
+
+We explain how to apply Lemma~\ref{thm:3.4} to the supremum of these products. For a product of nonnegative factors the product equals the volume of the rectangle of positive thresholds below the respective factors. The supremum of the products over admissible paths is bounded by the volume of the union of the corresponding rectangles. At each point of the union, the events of exceeding the thresholds for the individual crossings and the remainder have disjoint witnesses. We can enlarge the events by allowing every piece of the corresponding crossing type and every remainder in the final tube. By Lemma~\ref{thm:3.4}, the probability of this disjoint occurrence is at most the product of the probabilities of the individual events. Integrating over the thresholds gives an upper bound by the product of the expectations of the individual suprema. For the remainder we allow an empty witness with value one and otherwise use \eqref{eq:3.19}. By decreasing $\theta$ before fixing $D$ if necessary, its expected supremum is bounded by $C$. The bound for the whole product is then $C4^{-k}$.
+
+Summing over the $2^k$ possible lists of signs, we find that for $c'>0$ sufficiently small,
+\[
+\mathbb{E}\sup_\pi\exp\left\{\frac{\theta R(\pi)}{\sqrt{D}A}+c'\max_{(x,r)\in\pi}\frac{|u(x,r)-b_0|}{w}\right\}\le C\sum_{k\ge 0}2^k4^{-k}e^{c'(k+3)D}<\infty.
+\]
+Since $D$ is fixed, applying Markov's inequality, we obtain \eqref{eq:3.17} with $\nu$ in place of $\rho$.
+
+\emph{Comparison with the shape.} We prove \eqref{eq:3.16} and \eqref{eq:3.15}, and then \eqref{eq:3.17} for $\rho$. For $l\ge 0$ we partition the integer columns on row $lm$ into the intervals $lj_m+[iw,(i+1)w)$ indexed by $i\in\mathbb{Z}$. We denote by $Y_{ij}^l$ the maximum score divided by $A$ from interval $i$ on this row to first entrance in interval $j$ on row $(l+1)m$. Only weights in the $l$th slab enter this maximum. For starts in interval $i$ we apply the bound just proved with initial transverse coordinate measured from $iw$. If the entrance is in interval $j$, the preceding vertex on row $(l+1)m-1$ has transverse distance from the initial line at least $(|i-j|-1)w-\nu$. It follows that there exist $\theta',\delta>0$ such that
+\[
+\mathbb{E}e^{\theta'Y_{ij}^l}\le Ce^{-2\delta|i-j|}.
+\]
+Indeed, since $\nu/w$ is bounded, the preceding estimate for pieces bounds the positive tail of $Y_{ij}^l+c|i-j|$ by $Ce^{-cz}$ at $z\ge 0$ after adjusting the constants. Integrating this tail for $\theta'$ sufficiently small gives the claimed inequality with $2\delta=c\theta'$.
+
+Let $i_0\coloneqq 0$. By independence between slabs we have
+\[
+\mathbb{E}\sum_{i_1,\dots,i_k\in\mathbb{Z}}\exp\left\{\sum_{l=0}^{k-1}\bigl(\theta'Y_{i_li_{l+1}}^l+\delta|i_{l+1}-i_l|\bigr)\right\}\le C_3^k.
+\]
+Here the expectation for a fixed list is at most $C^k\exp(-\delta\sum_l|i_{l+1}-i_l|)$, and summing successively over the index differences costs the factor $\sum_{a\in\mathbb{Z}}e^{-\delta|a|}$ at each step.
+
+Fix $x\ge 0$ and let $y\coloneqq\lfloor kmx\rfloor$. We denote by $i_k$ the deterministic index of the interval containing $y$ on row $km$. The optimal piece of score $R_0^{km}(y)$ determines a list of intervals by its first entrances, including the additional last upward step. The term in the sum for this list is at least $\exp(\theta'R_0^{km}(y)/A+\delta|i_k|)$, by additivity of the scores and the triangle inequality for the index differences. Taking expectations and applying Jensen's inequality, we find that
+\[
+\theta'\mathbb{E}R_0^{km}(y)/A+\delta|i_k|\le k\log C_3.
+\]
+By the definition of the intervals $|i_k|/k\to|mx-j_m|/w$. Also, by the departure convention,
+\[
+R_0^{km}(y)=L(0,(y,km-1))+\omega_{(y,km-1)}-py-q(p)km.
+\]
+Using the shape limit in mean and continuity of $g$, we obtain $\mathbb{E}R_0^{km}(y)/k\to mG(x)-mpx-mq(p)=-m\psi_p(x)$. Dividing the previous inequality by $k$ and letting $k$ tend to infinity now gives
+\[
+\delta\frac{|mx-j_m|}{w}\le\log C_3+\theta'\frac{m\psi_p(x)}{A}.
+\]
+This proves \eqref{eq:3.16}. At a contact, $\psi_p(\rho)=0$, and we have $|j_m-m\rho|\le Cw$. Applying \eqref{eq:3.16} throughout the set $\{\psi_p\le A/m\}$, we have $m\ell_p(A/m)\le Cw$.
+
+For the other inequality of \eqref{eq:3.15}, every integer counted in $w$ belongs after division by $m$ to $\{\psi_p\le 2A/m\}$ by \eqref{eq:3.4}. Since $\psi_p$ is convex and vanishes at $\rho$, the map $x\mapsto(x+\rho)/2$ sends this sublevel set into $\{\psi_p\le A/m\}$. Counting integers in the first interval and using the change of length under this map, we find that
+\[
+w\le 1+m\ell_p(2A/m)\le 1+2m\ell_p(A/m).
+\]
+The function $G$ is nondecreasing by nonnegativity of the weights. For $x\ge\rho$ this gives $\psi_p(x)\le p(x-\rho)$. The entire interval from $\rho$ to $\rho+A/(mp)$ lies in the smaller sublevel set, which implies that $m\ell_p(A/m)\ge A/p\ge c$. We can absorb the additive constant above, proving \eqref{eq:3.15}.
+
+Finally $|j_m-m\rho|\le Cw$ implies that the lines of slopes $\nu$ and $\rho$ with the same intercept are within distance $C'w$ in the horizontal coordinate throughout the original $2m$ rows. We cover the possible initial values of $x_0-\nu r_0$ by a bounded number of intervals of radius $w$ whose centers are within $C''w$ of $b_0$. For each interval, the largest distance from the original line is at most the largest transverse distance from the corresponding line of slope $\nu$ plus a constant times $w$. Applying the estimate at slope $\nu$ to these intervals and summing the probabilities gives \eqref{eq:3.17} and completes the proof.
+\end{proof}

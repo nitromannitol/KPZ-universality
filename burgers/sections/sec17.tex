@@ -1,0 +1,340 @@
+\section{Brownian increments of the stationary solution}\label{sec:17}
+
+In this section we prove Theorem~\ref{st:17.1}: as $R\to\infty$, the rescaled profile $x\mapsto R^{-1/2}W(Rx)$ of the stationary solution converges in law to $\sigma\mathbb{B}$, where $\mathbb{B}$ is a standard two-sided Brownian motion and $\sigma^2=2c_*>0$, with the constant $c_*$ of Theorem~\ref{st:16.1}. The proof combines the identity of Theorem~\ref{st:9.3}, which expresses the derivatives of the characteristic functions of the vector $(P_T(y_k))_{k\le m}$ in terms of the random variables $\mathcal{B}_{ij}$, with Theorem~\ref{st:16.1}, which allows us to replace $\mathcal{B}_{ij}$ by the constant $c_*$ in the limit. We obtain a first-order linear system of partial differential equations for the characteristic function of the increments of the limiting profile, whose unique solution is the characteristic function of the increments of $\sigma\mathbb{B}$. We also use the tightness results of Section~\ref{sec:13}. Theorem~\ref{st:17.1} is used in Sections~\ref{sec:18}, \ref{sec:20} and~\ref{sec:21}.
+
+In Section~\ref{sec:17.1}, we define the characteristic functions $\mathsf{H}_{R,L}$ and $\mathsf{H}$ on the chamber $\Omega_m$ and relate them to the notation of Sections~\ref{sec:9} and~\ref{sec:16}. In Section~\ref{sec:17.2}, we compute the derivatives of $\mathsf{H}_{R,L}$ using Theorem~\ref{st:9.3}. In Section~\ref{sec:17.3}, we show that $\mathsf{H}_{R,L}$ approximates $\mathsf{H}$, and in Section~\ref{sec:17.4}, we use Theorem~\ref{st:16.1} to replace $\mathcal{B}_{ij}$ by $c_*$. In Section~\ref{sec:17.5}, we derive and solve the system of equations satisfied by $\mathsf{H}$, and in Section~\ref{sec:17.6} we prove Theorem~\ref{st:17.1}.
+
+Recall from Definition~\ref{st:3.7} that $X_N=H_N(0,\cdot)$ and $W(x)=H(0,x)-H(0,0)$. Let $R\coloneqq N^{2/3}$. From now on, we regard $X_N$ as indexed by $R$. Then
+\begin{equation}\label{eq:17.1}
+X_N(x)=R^{-1/2}\,W(Rx)\qquad\text{for } x\in\R.
+\end{equation}
+By Proposition~\ref{st:3.4}(c), $X_N$ is almost surely a continuous function with $X_N(0)=0$. Let $c_*\in[0,\infty)$ be the constant of Theorem~\ref{st:16.1}, defined in Definition~\ref{st:16.17}, and let $\mathbb{B}$ denote a standard two-sided Brownian motion, as defined in Section~\ref{sec:1.2}. In particular, $\mathbb{B}(0)=0$. We equip $C(\R)$ with the topology of locally uniform convergence.
+
+\begin{theorem}\label{st:17.1}
+Let $\sigma\ge0$ be defined by $\sigma^2=2c_*$. Then $c_*>0$, and the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Let $(M,\mathcal{H})$ be a limit in law of $(\tilde M_N,\tilde H_N)$ along a sequence $N_k\to\infty$, as in Theorem~\ref{st:13.5}. Then the process $X=\mathcal{H}(0,\cdot)$ has the law of $\sigma\mathbb{B}$ in $C(\R)$.
+\item As $R\to\infty$ through the real numbers, $R^{-1/2}W(R\,\cdot)$ converges in law to $\sigma\mathbb{B}$ in $C(\R)$.
+\item As $R\to\infty$, we have $\Var W(R)/R\to\sigma^2$.
+\end{enumerate}
+\end{theorem}
+
+The proof occupies the rest of this section. From the beginning of Section~\ref{sec:17.1} until the end of Section~\ref{sec:17.5}, we fix a sequence $N_k\to\infty$ along which $(\tilde M_N,\tilde H_N)$ converges in law to some $(M,\mathcal{H})$, as in Theorem~\ref{st:13.5}, and we let $X\coloneqq\mathcal{H}(0,\cdot)$ and $\mathcal{R}\coloneqq\{N_k^{2/3}:k\ge1\}$. Then $X_N$ converges in law to $X$ in $C(\R)$ as $R\to\infty$ with $R\in\mathcal{R}$. Indeed, the restriction to the time $0$ is continuous for locally uniform convergence, and by Theorem~\ref{st:13.5}(a) and Lemma~\ref{st:13.3}, the difference between the interpolant $\tilde H_N(0,\cdot)$ and $X_N$ tends to zero locally uniformly in probability; we then apply Lemma~\ref{st:A.6}(iv) and~(v). By Theorem~\ref{st:13.5}(e), $X$ is almost surely continuous with $X(0)=0$, and $\Var X(x)\ge c|x|$ for all $x\in\R$, where $c>0$ is a constant.
+
+\subsection{Characteristic functions}\label{sec:17.1}
+Fix $m\ge2$. We define the chamber
+\[
+\Omega_m\coloneqq\{x\in\R^m:x_1<x_2<\dots<x_m\}.
+\]
+It is an open convex subset of $\R^m$. We write $C_c^\infty(\Omega_m)$ for the set of smooth functions on $\R^m$ with compact support contained in $\Omega_m$, and $\partial_i=\partial_{x_i}$ for the partial derivative with respect to the $i$th coordinate. For $r\in\R\setminus\{0\}$, we write $\operatorname{sgn}(r)\in\{-1,1\}$ for the sign of $r$. Fix a vector $\lambda=(\lambda_1,\dots,\lambda_m)\in\R^m$ with $\sum_{k=1}^m\lambda_k=0$. We define the partial sums of $\lambda$ by
+\[
+\bar\lambda_\ell\coloneqq\sum_{k\le\ell}\lambda_k\qquad\text{for } 0\le\ell\le m.
+\]
+Since $\sum_k\lambda_k=0$, we have $\bar\lambda_0=\bar\lambda_m=0$. We write $|\lambda|$ for the Euclidean norm of $\lambda$ and $|\lambda|_1\coloneqq\sum_k|\lambda_k|$. From now until the end of Section~\ref{sec:17.5}, $m$ and $\lambda$ are fixed, and we do not indicate the dependence on them in the notation.
+
+For $L\ge1$ and $R>0$, we define $T\coloneqq LR^{3/2}$. Then
+\begin{equation}\label{eq:17.2}
+T^{1/3}=L^{1/3}R^{1/2},\quad\text{so}\quad R=L^{-2/3}T^{2/3}\quad\text{and}\quad R^{-1/2}=L^{1/3}T^{-1/3}.
+\end{equation}
+We use the notation of Section~\ref{sec:9}. Recall that $P_T(y)=F_{-T,0}(0,y)+y^2/(2T)$. For $x\in\R^m$, we define $P(x)\coloneqq(P_T(Rx_k))_{k=1}^m$, the random variable
+\[
+U_{R,L}(x)\coloneqq\exp\bigl(\mathrm{i}R^{-1/2}\lambda\cdot P(x)\bigr)
+\]
+and the characteristic functions
+\[
+\mathsf{H}_{R,L}(x)\coloneqq\E\,U_{R,L}(x)\quad\text{and}\quad\mathsf{H}(x)\coloneqq\E\exp\Bigl(\mathrm{i}\sum_{k=1}^m\lambda_kX(x_k)\Bigr),
+\]
+where $\mathrm{i}$ denotes the imaginary unit. For $x\in\Omega_m$, the sites $Rx_1<\dots<Rx_m$ are ordered. For $x\in\Omega_m$ and $u\in[0,1]$, and for indices $i\ne j$, we let $\mathcal{B}_{ij}(x)$ and $P^{ij}(x,u)=(P^{ij}_k(x,u))_{k=1}^m$ denote the quantities $\mathcal{B}_{ij}$ and $P^{ij}(u)$ of Definition~\ref{st:9.2} for these sites. We recall from that definition that, if the geodesics from $(-T,0)$ to $(0,Rx_i)$ and to $(0,Rx_j)$ visit a common point of $\Pi$, then $\bar p_{ij}$ denotes their last common point, $b_{ij}=\min(\Delta^i_{\bar p_{ij}},\Delta^j_{\bar p_{ij}})$ and $P^{ij}_k(x,u)=P_T(Rx_k)-\min(\Delta^k_{\bar p_{ij}},u\,b_{ij})$, and $\mathcal{B}_{ij}(x)$ is the product of $\rho_{\bar p_{ij}}$, of the difference $v^+_{i\vee j}-v^+_{i\wedge j}$ of the outgoing velocities at $\bar p_{ij}$ and of $b_{ij}$. Otherwise, $\mathcal{B}_{ij}(x)=0$ and $P^{ij}(x,u)=P(x)$. Both quantities are symmetric in $i$ and $j$, and $0\le P_T(Rx_k)-P^{ij}_k(x,u)\le1$ for all $k$, since deletion losses lie in $[0,1]$. We define
+\[
+U^{ij}_{R,L}(x,u)\coloneqq\exp\bigl(\mathrm{i}R^{-1/2}\lambda\cdot P^{ij}(x,u)\bigr).
+\]
+
+We now relate these quantities to the notation of Section~\ref{sec:16}. Under the time translation by $T$, which preserves the law of $\Pi$, the geodesics of Section~\ref{sec:9} become the geodesics $A_k$ of Section~\ref{sec:16.1} from $(0,0)$ to $(T,y_k)$, where $y_k=Rx_k$. Further, $\rho_{\bar p_{ij}}$ becomes $\tau/T$, outgoing velocities and deletion losses are unchanged, and $P_T(y_k)-gT$ becomes $T^{1/3}S_{T,k}$. Since $\sum_k\lambda_k=0$, we have $R^{-1/2}\lambda\cdot P(x)=R^{-1/2}\sum_k\lambda_k(P_T(Rx_k)-gT)$, and $R^{-1/2}T^{1/3}=L^{1/3}$ by~\eqref{eq:17.2}. We conclude that, for every $x\in\Omega_m$ and $i<j$,
+\begin{equation}\label{eq:17.3}
+\bigl(\mathcal{B}_{ij}(x),U_{R,L}(x)\bigr)\overset{d}{=}\bigl((\tau/T)\,C,\ \exp(\mathrm{i}L^{1/3}\lambda\cdot S_T)\bigr),
+\end{equation}
+where $\tau, C$ and $S_T$ are the quantities of Section~\ref{sec:16.1} for the terminals $y_k=Rx_k$ and the pair $(i,j)$.
+
+For each $x$, the random variables $\mathcal{B}_{ij}(x), P(x)$ and $P^{ij}(x,u)$ coincide almost surely with the jointly measurable functions of $(x,u,\Pi)$ given by the formulas in the proof of Lemma~\ref{st:16.3}, where $\Pi$ is restricted to $[-T,0)\times\R$. By the Fubini--Tonelli theorem, all expectations of bounded or nonnegative combinations of these random variables used below are therefore Borel functions of $x$.
+
+For $a\in\R$, the shear $(t,z)\mapsto(t,z-ta/T)$ of $[0,T]\times\R$ preserves the law of $\Pi$ and maps paths to paths. By Lemma~\ref{st:4.5}(xi), it changes the score of every path from $(0,0)$ to $(T,y)$ by the same amount $ay/T-a^2/(2T)$. It therefore maps the geodesics to the terminals $y_k$ onto the geodesics to the terminals $y_k-a$, and it preserves $\tau$, the difference of the outgoing velocities and the deletion losses. Taking $a=y_i$, we find that the law of $(\tau,C)$ for the pair $(i,j)$ equals the law of the corresponding pair for the geodesics from $(0,0)$ to $(T,0)$ and to $(T,y_j-y_i)$. As in Definition~\ref{st:9.4}, for $y>0$ we write $\E_y$ for expectations of quantities defined for the geodesics from $(0,0)$ to $(T,0)$ and to $(T,y)$.
+
+\subsection{The derivative identity}\label{sec:17.2}
+
+\begin{lemma}\label{st:17.2}
+Fix $R>0$ and $L\ge1$. Then the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item The function $\mathsf{H}_{R,L}$ is locally Lipschitz on $\R^m$.
+\item For $x\in\Omega_m$ and $i\le m$, the partial derivative $\partial_{x_i}\mathsf{H}_{R,L}(x)$ exists, and
+\begin{equation}\label{eq:17.4}
+\partial_{x_i}\mathsf{H}_{R,L}(x)=-\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\,\lambda_j\,\E\Bigl[\mathcal{B}_{ij}(x)\int_0^1U^{ij}_{R,L}(x,u)\,\dd u\Bigr].
+\end{equation}
+\item For $\psi\in C_c^\infty(\Omega_m)$ and $i\le m$, we have $\int\partial_i\psi\,\mathsf{H}_{R,L}\,\dd x=-\int\psi\,\partial_{x_i}\mathsf{H}_{R,L}\,\dd x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We begin with (a). By Theorem~\ref{st:9.3}(i), for every compact interval $Q\subset\R$, almost surely $P_T$ is Lipschitz on $Q$ with a random constant $\operatorname{Lip}_Q$ satisfying $\E\operatorname{Lip}_Q<\infty$. Let $r>0$ and $x,x'\in[-r,r]^m$. Using $|e^{\mathrm{i}a}-e^{\mathrm{i}b}|\le|a-b|$ for $a,b\in\R$, we find
+\begin{align*}
+|\mathsf{H}_{R,L}(x)-\mathsf{H}_{R,L}(x')|&\le R^{-1/2}\,\E\sum_k|\lambda_k||P_T(Rx_k)-P_T(Rx'_k)|\\
+&\le R^{1/2}\max_k|\lambda_k|\,\E\operatorname{Lip}_{[-Rr,Rr]}\,\sum_k|x_k-x'_k|,
+\end{align*}
+which proves (a).
+
+Next, we prove (b). Fix $x\in\Omega_m$ and $i\le m$, and let $e_i$ denote the $i$th unit vector. There exists a compact interval $Q$ such that, for all $h\ne0$ with $|h|\le1$, the difference quotient $h^{-1}(U_{R,L}(x+he_i)-U_{R,L}(x))$ is bounded in absolute value by $R^{1/2}|\lambda_i|\operatorname{Lip}_Q$. By Theorem~\ref{st:9.3}(i), $P_T$ is almost surely differentiable at the deterministic point $Rx_i$, and the difference quotient converges almost surely to $\mathrm{i}R^{1/2}\lambda_iP_T'(Rx_i)U_{R,L}(x)$ as $h\to0$. By dominated convergence, we obtain
+\[
+\partial_{x_i}\mathsf{H}_{R,L}(x)=R\,\E\bigl[P_T'(Rx_i)\,G_0(P(x))\bigr],\qquad\text{where}\quad G_0(p)\coloneqq\mathrm{i}R^{-1/2}\lambda_i\exp\bigl(\mathrm{i}R^{-1/2}\lambda\cdot p\bigr)\quad\text{for } p\in\R^m.
+\]
+The real and imaginary parts of $G_0$ are $C^1$ functions with bounded values and bounded first derivatives, and
+\[
+\partial_jG_0(p)=\mathrm{i}R^{-1/2}\lambda_j\,G_0(p)=-R^{-1}\lambda_i\lambda_j\exp\bigl(\mathrm{i}R^{-1/2}\lambda\cdot p\bigr).
+\]
+We apply~\eqref{eq:9.1} of Theorem~\ref{st:9.3}, at the ordered sites $Rx_1<\dots<Rx_m$, to the real and imaginary parts of $G_0$. Multiplying by $R$ and inserting the formula for $\partial_jG_0$, we obtain~\eqref{eq:17.4}.
+
+Finally, we prove (c). Fix the coordinates of $x$ other than $x_i$. By (a), the function $s\mapsto\mathsf{H}_{R,L}(x+se_i)$ is Lipschitz on compact sets, hence absolutely continuous. By (b), its derivative equals $\partial_{x_i}\mathsf{H}_{R,L}(x+se_i)$ at every $s$ with $x+se_i\in\Omega_m$; the set of such $s$ is an open interval, which contains the compact support of $s\mapsto\psi(x+se_i)$. One-dimensional integration by parts and Fubini's theorem give (c); here we use that all functions involved are bounded and measurable on the support of $\psi$.
+\end{proof}
+
+\subsection{Comparison with the stationary profile}\label{sec:17.3}
+
+\begin{lemma}\label{st:17.3}
+For every compact set $Q\subset\Omega_m$,
+\begin{equation}\label{eq:17.5}
+\lim_{L\to\infty}\ \limsup_{R\to\infty,\,R\in\mathcal{R}}\ \sup_{x\in Q}|\mathsf{H}_{R,L}(x)-\mathsf{H}(x)|=0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $D\ge1$ be such that $Q\subset[-D,D]^m$, and let $K\ge2D$. Let $F\coloneqq F_{-T,0}$ and $K'\coloneqq KT^{2/3}$, and we assume that $T\ge T_*$, where $T_*, b_-$ and $b_+$ are the constants of Section~\ref{sec:16.1}.
+
+We first locate the positions at time $-T$ of the semi-infinite geodesics ending at time $0$. For $y\in\R$, we define $\psi_y(z)\coloneqq H(-T,z)+F(z,y)$. By Proposition~\ref{st:3.4}(a), we have $H(0,y)=\max_z\psi_y(z)$. For deterministic $y$, the maximizer is almost surely unique. Indeed, suppose that $z\ne z'$ are two maximizers. By Proposition~\ref{st:3.4}(b), the concatenations of semi-infinite geodesics ending at $(-T,z)$ and at $(-T,z')$ with geodesics from these points to $(0,y)$ are two semi-infinite geodesics ending at $(0,y)$, which differ at time $-T$. This contradicts the almost sure uniqueness of the semi-infinite geodesic ending at the deterministic point $(0,y)$ (Proposition~\ref{st:3.4}(b)). We let $\zeta_y$ denote the maximizer. By Proposition~\ref{st:3.4}(b), $\zeta_y$ is the position at time $-T$ of the semi-infinite geodesic ending at $(0,y)$. Let $|y|\le DT^{2/3}$. Then $|y|\le K'/2$, and by Proposition~\ref{st:5.2}(d) and Lemma~\ref{st:A.1}, we have
+\[
+\P(|\zeta_y|>K')\le\P(|\zeta_y-y|>K'/2)\le2\exp(-c_5K^2),
+\]
+where $c_5>0$ depends only on the constant of Proposition~\ref{st:5.2}(d) and on $b_+$; here we use that $B_T\le b_+T^{2/3}$. We define the event $\mathcal{V}_K\coloneqq\{|\zeta_{-DR}|\le K'\text{ and }|\zeta_{DR}|\le K'\}$. Since $DR=DL^{-2/3}T^{2/3}\le DT^{2/3}$, we have $\P(\mathcal{V}_K^c)\le4e^{-c_5K^2}$.
+
+Next, we bound the increments of $W$ by increments of $F$. By Lemma~\ref{st:4.5}(viii), we have $F(z,y)+F(\tilde z,y')\ge F(z,y')+F(\tilde z,y)$ for $z<\tilde z$ and $y<y'$. Equivalently, for $y<y'$, the function $z\mapsto F(z,y')-F(z,y)$ is nondecreasing, and for $z<\tilde z$, the function $y\mapsto F(\tilde z,y)-F(z,y)$ is nondecreasing. Let $y\in(-DR,DR]$, and let $z$ be a maximizer of $\psi_y$ with $z<\zeta_{-DR}$. Applying the first inequality with $(z,\zeta_{-DR})$ and $(-DR,y)$, and adding $H(-T,z)+H(-T,\zeta_{-DR})$, we find
+\[
+\psi_{-DR}(z)+\psi_y(\zeta_{-DR})\ge\psi_y(z)+\psi_{-DR}(\zeta_{-DR})=\max\psi_y+\max\psi_{-DR}.
+\]
+Since $\psi_y(\zeta_{-DR})\le\max\psi_y$, this implies that $z$ is a maximizer of $\psi_{-DR}$, which contradicts the uniqueness of this maximizer. Similarly, for $y\in[-DR,DR)$, no maximizer of $\psi_y$ exceeds $\zeta_{DR}$. We conclude that on the intersection of $\mathcal{V}_K$ with the almost sure event on which $\zeta_{-DR}$ and $\zeta_{DR}$ are unique, every maximizer $z_y$ of $\psi_y$ with $|y|\le DR$ lies in $[-K',K']$. For $-DR\le y<y'\le DR$, we have $W(y')-W(y)=\max\psi_{y'}-\max\psi_y$ and
+\begin{align*}
+\max\psi_{y'}-\max\psi_y&\ge\psi_{y'}(z_y)-\psi_y(z_y)=F(z_y,y')-F(z_y,y)\ge F(-K',y')-F(-K',y)\quad\text{and}\\
+\max\psi_{y'}-\max\psi_y&\le\psi_{y'}(z_{y'})-\psi_y(z_{y'})=F(z_{y'},y')-F(z_{y'},y)\le F(K',y')-F(K',y),
+\end{align*}
+and, by the same monotonicity, $F(0,y')-F(0,y)$ lies in the same interval. We define
+\[
+\Gamma\coloneqq[F(K',DR)-F(-K',DR)]-[F(K',-DR)-F(-K',-DR)].
+\]
+Since $y\mapsto F(K',y)-F(-K',y)$ is nondecreasing, we have $\Gamma\ge0$, and we conclude that on $\mathcal{V}_K$ we have, for all $-DR\le y<y'\le DR$,
+\begin{equation}\label{eq:17.6}
+\bigl|(W(y')-W(y))-(F(0,y')-F(0,y))\bigr|\le\Gamma.
+\end{equation}
+
+We now compute the expectation of $\Gamma$. By Lemma~\ref{st:4.5}(xi), the quantity $\E[F(z,y)]+(y-z)^2/(2T)$ does not depend on $(z,y)$, and by Lemma~\ref{st:4.5}(v) it is finite. This gives
+\[
+\E\Gamma=\frac{-(DR-K')^2+(DR+K')^2+(DR+K')^2-(DR-K')^2}{2T}=\frac{4DRK'}{T}=4DK\,L^{-1/3}R^{1/2},
+\]
+where in the last equality we use~\eqref{eq:17.2}.
+
+We now bound the difference between $\mathsf{H}_{R,L}$ and the characteristic function of $X_N$. Let $x\in Q$. Since $\sum_k\lambda_k=0$, we have
+\begin{align*}
+\sum_k\lambda_kW(Rx_k)&=\sum_k\lambda_k\bigl(W(Rx_k)-W(Rx_1)\bigr)\quad\text{and}\\
+\sum_k\lambda_kP_T(Rx_k)&=\sum_k\lambda_k\bigl(F(0,Rx_k)-F(0,Rx_1)\bigr)+\sum_k\lambda_k\frac{(Rx_k)^2}{2T},
+\end{align*}
+where $(Rx_k)^2/(2T)\le D^2R^2/(2T)=D^2R^{1/2}/(2L)$. By~\eqref{eq:17.6}, on $\mathcal{V}_K$ we have
+\[
+\Bigl|R^{-1/2}\sum_k\lambda_kW(Rx_k)-R^{-1/2}\lambda\cdot P(x)\Bigr|\le|\lambda|_1\Bigl(R^{-1/2}\Gamma+\frac{D^2}{2L}\Bigr).
+\]
+Using the inequality $|e^{\mathrm{i}a}-e^{\mathrm{i}b}|\le\min(2,|a-b|)$, the identity~\eqref{eq:17.1}, the bound $\P(\mathcal{V}_K^c)\le4e^{-c_5K^2}$ and the formula for $\E\Gamma$, we obtain
+\begin{equation}\label{eq:17.7}
+\sup_{x\in Q}\Bigl|\E e^{\mathrm{i}\sum_k\lambda_kX_N(x_k)}-\mathsf{H}_{R,L}(x)\Bigr|\le8e^{-c_5K^2}+|\lambda|_1\Bigl(4DKL^{-1/3}+\frac{D^2}{2L}\Bigr).
+\end{equation}
+
+Finally, we show that the characteristic functions of $X_N$ converge. By the Skorokhod representation theorem (Lemma~\ref{st:A.6}(iii)), we may assume that $X_N\to X$ almost surely in $C(\R)$, as $R\to\infty$ with $R\in\mathcal{R}$. Then, by bounded convergence,
+\[
+\sup_{x\in Q}\Bigl|\E e^{\mathrm{i}\sum_k\lambda_kX_N(x_k)}-\mathsf{H}(x)\Bigr|\le\E\min\Bigl(2,|\lambda|_1\sup_{|z|\le D}|X_N(z)-X(z)|\Bigr)\longrightarrow0.
+\]
+Combining this with~\eqref{eq:17.7}, we find
+\[
+\limsup_{R\to\infty,\,R\in\mathcal{R}}\ \sup_{x\in Q}|\mathsf{H}_{R,L}(x)-\mathsf{H}(x)|\le8e^{-c_5K^2}+|\lambda|_1\bigl(4DKL^{-1/3}+D^2/(2L)\bigr).
+\]
+Letting first $L\to\infty$ and then $K\to\infty$, we obtain~\eqref{eq:17.5}.
+\end{proof}
+
+\subsection{Asymptotic independence in the identity}\label{sec:17.4}
+
+\begin{lemma}\label{st:17.4}
+Let $i<j$ and $\psi\in C_c^\infty(\Omega_m)$. Then
+\begin{equation}\label{eq:17.8}
+\lim_{L\to\infty}\ \limsup_{R\to\infty}\ \Bigl|\int\psi(x)\,\E\bigl[(\mathcal{B}_{ij}(x)-c_*)\,U_{R,L}(x)\bigr]\,\dd x\Bigr|=0,
+\end{equation}
+where $R\to\infty$ through the real numbers. Further, for every compact set $Q\subset\Omega_m$ and every $L\ge1$, we have $\limsup_{R\to\infty}\int_Q\E\mathcal{B}_{ij}(x)\,\dd x<\infty$.
+\end{lemma}
+
+\begin{proof}
+Fix $L\ge1$. Let $Q\subset\Omega_m$ be a compact set containing the support of $\psi$, and choose $D\ge1$ and $d'\in(0,1)$ such that $Q\subset\{x:|x_k|\le D\text{ and }x_{k+1}-x_k\ge d'\text{ for all }k\}$. For $x\in Q$, the terminals $y_k=Rx_k$ satisfy $|y_k|\le DR\le DT^{2/3}$ and $y_j-y_i\in[d'R,2DR]$. We define
+\[
+d_0\coloneqq d'L^{-2/3}/b_+\quad\text{and}\quad d_1\coloneqq2DL^{-2/3}/b_-,
+\]
+and the interval $I_T\coloneqq[d_0B_T,d_1B_T]$. By~\eqref{eq:17.2} and the bounds on $B_T$ of Section~\ref{sec:16.1}, for $T\ge T_*$ we have
+\begin{equation}\label{eq:17.9}
+[d'R,2DR]\subset I_T.
+\end{equation}
+By~\eqref{eq:17.3}, it suffices to consider, for $x\in Q$, the geodesics $A_i$ and $A_j$ of Section~\ref{sec:16.1} with the terminals $y_k=Rx_k$, together with $\mathcal{B}_{ij}=(\tau/T)C$ and $U\coloneqq\exp(\mathrm{i}L^{1/3}\lambda\cdot S_T)$; we use the notation $\tau, J, C$ and $\mathcal{C}_\kappa$ of Section~\ref{sec:16.1} for these geodesics.
+
+We first decompose $(\mathcal{B}_{ij}-c_*)U$. For $\kappa\in(0,1/8)$, let $\varphi_\kappa$ be the piecewise linear function that equals $1$ on $[2\kappa,1-2\kappa]$, vanishes outside $(\kappa,1-\kappa)$, and is linear on $[\kappa,2\kappa]$ and on $[1-2\kappa,1-\kappa]$, and let $\chi_\kappa(r)\coloneqq r\varphi_\kappa(r)$. The function $\chi_\kappa$ is Lipschitz with support in $[\kappa,1-\kappa]$, and $0\le r-\chi_\kappa(r)\le r\1\{r\notin[2\kappa,1-2\kappa]\}$ for $r\in[0,1]$. A direct computation gives the identity
+\begin{equation}\label{eq:17.10}
+(\mathcal{B}_{ij}-c_*)U=(C-c_*)\,\chi_\kappa(\tau/T)\,U+\bigl(\tau/T-\chi_\kappa(\tau/T)\bigr)CU-c_*\bigl(\tau/T-\chi_\kappa(\tau/T)\bigr)U-c_*\bigl(1-\tau/T\bigr)U.
+\end{equation}
+We bound the four terms in turn.
+
+For the first term, the function $G(s)=\exp(\mathrm{i}L^{1/3}\lambda\cdot s)$ satisfies $|G|\le1$ and is Lipschitz with constant $L^{1/3}|\lambda|$. By Theorem~\ref{st:16.1}, applied with $m$ and $D$, with $\chi=\chi_\kappa$ and with $\Lambda=\max(1,L^{1/3}|\lambda|)$, we have $\sup_{x\in Q}|\E[(C-c_*)\chi_\kappa(\tau/T)U]|\to0$ as $R\to\infty$. Since $\psi$ is integrable, the integral of this expectation against $\psi$ also tends to zero.
+
+For the second term, we define $e_\kappa(y)\coloneqq\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_{2\kappa}^c}]$ for $y>0$, where $\mathcal{B}_{12}$ and $\mathcal{C}_{2\kappa}$ refer to the geodesics from $(0,0)$ to $(T,0)$ and to $(T,y)$. Then $e_\kappa\ge0$. Since $C\ge0$, the properties of $\chi_\kappa$ give
+\[
+\bigl|\E[(\tau/T-\chi_\kappa(\tau/T))CU]\bigr|\le\E\bigl[\mathcal{B}_{ij}\1_{\mathcal{C}_{2\kappa}^c}\bigr]=e_\kappa(y_j-y_i),
+\]
+where in the equality we use the shear of Section~\ref{sec:17.1}. Integrating first over $x_j$ with the other coordinates fixed, with the substitution $y=R(x_j-x_i)$, and then over the other coordinates, and using~\eqref{eq:17.9}, we find
+\begin{align*}
+\int|\psi(x)|\,e_\kappa(R(x_j-x_i))\,\dd x&\le\|\psi\|_\infty(2D)^{m-1}\,\frac1R\int_{d'R}^{2DR}e_\kappa(y)\,\dd y\\
+&\le\|\psi\|_\infty(2D)^{m-1}\,\frac{B_T\mathcal{V}_T}{R}\cdot\frac{1}{B_T\mathcal{V}_T}\int_{I_T}e_\kappa(y)\,\dd y,
+\end{align*}
+where we recall from Definition~\ref{st:9.4} that $\mathcal{V}_T=q_T^2/B_T$. By the bounds of Section~\ref{sec:16.1} and~\eqref{eq:17.2}, we have $B_T\mathcal{V}_T/R=q_T^2/R\le b_+^2L^{2/3}$. By Proposition~\ref{st:9.5}, applied with $d_0$ and $d_1$ defined before~\eqref{eq:17.9} and with $2\kappa$ in place of $\kappa$, we obtain
+\begin{equation}\label{eq:17.11}
+\lim_{\kappa\downarrow0}\ \limsup_{R\to\infty}\int|\psi(x)|\,e_\kappa(R(x_j-x_i))\,\dd x=0.
+\end{equation}
+
+For the third term, the properties of $\chi_\kappa$ give
+\[
+\bigl|\E[(\tau/T-\chi_\kappa(\tau/T))U]\bigr|\le\E\bigl[(\tau/T)\1\{\tau<2\kappa T\}\bigr]+\P(\tau>(1-2\kappa)T)\le2\kappa+\P(\tau>(1-2\kappa)T).
+\]
+If $\tau>(1-2\kappa)T$, then the geodesics $A_i$ and $A_j$ meet at the time $\tau\in[(1-2\kappa)T,T]$. The distance $y_j-y_i$ between their terminals lies in $I_T$, and Corollary~\ref{st:8.11}(b), applied with $d_0$ defined before~\eqref{eq:17.9}, implies that
+\[
+\lim_{\kappa\downarrow0}\ \limsup_{R\to\infty}\ \sup_{x\in Q}\P(\tau>(1-2\kappa)T)=0.
+\]
+
+For the fourth term, let $\beta\in(0,1/2)$ and $n\ge1$, and let $J_\beta\coloneqq[(1-\beta)T,(1-\beta/2)T)$, an interval of length $w\coloneqq\beta T/2$. If $\tau<(1-\beta)T$, then no point of $\Pi$ with time in $J_\beta$ is visited by both $A_i$ and $A_j$. This includes the case $\tau=0$, in which there is no common point. We apply Proposition~\ref{st:8.9} to $A_i$ and $A_j$, with the distance $d=y_j-y_i\le2DR$ between the terminals and with $J_\beta$ divided into $n$ intervals of length $w/n$. Let $C',c',\delta'$ and $r_0$ denote the constants $C,c,\delta$ and $r_0$ of Proposition~\ref{st:8.9}, and define $C_{D,\beta,n}\coloneqq2(n+1)D(2n/\beta)^{2/3}/(\delta'b_-)$. For $T\ge T_3(\beta,n)$, chosen so that $w/n\ge r_0$ and $w/n\ge T_*$, we obtain
+\begin{align*}
+\P(\tau<(1-\beta)T)&\le C'e^{-c'\sqrt n}+\frac{(n+1)\,d\,(1-\beta/2)T}{\delta'\,T\,B_{w/n}}\\
+&\le C'e^{-c'\sqrt n}+\frac{2(n+1)DR}{\delta'\,b_-(\beta T/(2n))^{2/3}}=C'e^{-c'\sqrt n}+C_{D,\beta,n}L^{-2/3},
+\end{align*}
+where in the last step we use~\eqref{eq:17.2}. Since $1-\tau/T\le1$, and $1-\tau/T\le\beta$ when $\tau\ge(1-\beta)T$, we obtain $\sup_{x\in Q}\E[1-\tau/T]\le\beta+C'e^{-c'\sqrt n}+C_{D,\beta,n}L^{-2/3}$ for all large $R$.
+
+We now combine the four bounds. By~\eqref{eq:17.10}, and since the contribution of the first term tends to zero, for every $\kappa\in(0,1/8)$, every $\beta\in(0,1/2)$ and every $n\ge1$ we have
+\begin{align*}
+\limsup_{R\to\infty}\Bigl|\int\psi\,\E[(\mathcal{B}_{ij}-c_*)U]\,\dd x\Bigr|&\le\limsup_{R\to\infty}\int|\psi(x)|\,e_\kappa(R(x_j-x_i))\,\dd x\\
+&\quad+c_*\|\psi\|_1\Bigl(2\kappa+\limsup_{R\to\infty}\ \sup_{x\in Q}\P(\tau>(1-2\kappa)T)\Bigr)\\
+&\quad+c_*\|\psi\|_1\bigl(\beta+C'e^{-c'\sqrt n}+C_{D,\beta,n}L^{-2/3}\bigr).
+\end{align*}
+The left side does not depend on $\kappa$. Letting $\kappa\downarrow0$ removes the first two terms on the right, by~\eqref{eq:17.11} and the bound for the third term. Then we let $L\to\infty$, then $n\to\infty$ and then $\beta\downarrow0$. This proves~\eqref{eq:17.8}.
+
+It remains to prove the integrability statement. Fix $\kappa_1\in(0,1/8)$ such that the $\limsup_{T\to\infty}$ in Proposition~\ref{st:9.5}, for $d_0$ and $d_1$ defined before~\eqref{eq:17.9} and for $\kappa_1$, is at most $1$. Since $\mathcal{B}_{ij}\le C\le J$, the shear gives
+\[
+\E\mathcal{B}_{ij}\le\E[J\1_{\mathcal{C}_{\kappa_1}}]+\E_{y_j-y_i}\bigl[\mathcal{B}_{12}\1_{\mathcal{C}_{\kappa_1}^c}\bigr].
+\]
+By H\"older's inequality and Lemma~\ref{st:12.2}(a), applied with $C_*=\max(1,D/b_-)$, we have $\E[J\1_{\mathcal{C}_{\kappa_1}}]\le\E[J^{3/2}\1_{\mathcal{C}_{\kappa_1}}]^{2/3}\le C_6$ for all large $T$, where $C_6$ depends only on $\kappa_1$ and $D$. Integrating the second part as in the bound for the second term, we find
+\[
+\limsup_{R\to\infty}\int_Q\E\mathcal{B}_{ij}(x)\,\dd x\le C_6|Q|+(2D)^{m-1}b_+^2L^{2/3}<\infty,
+\]
+where $|Q|$ denotes the Lebesgue measure of $Q$. This completes the proof.
+\end{proof}
+
+\subsection{The distributional equation and its solution}\label{sec:17.5}
+We now show that the characteristic function $\mathsf{H}$ of Section~\ref{sec:17.1} satisfies, in the sense of distributions on $\Omega_m$, the first-order linear system
+\begin{equation}\label{eq:17.12}
+\partial_{x_i}\mathsf{H}=-c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\,\lambda_j\,\mathsf{H}\qquad\text{for } i=1,\dots,m,
+\end{equation}
+and we solve this system explicitly.
+
+\begin{lemma}\label{st:17.5}
+For every $\psi\in C_c^\infty(\Omega_m)$ and $i\le m$, we have
+\begin{equation}\label{eq:17.13}
+\int\partial_i\psi\;\mathsf{H}\,\dd x=c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\lambda_j\int\psi\,\mathsf{H}\,\dd x.
+\end{equation}
+\end{lemma}
+
+Equivalently, $\mathsf{H}$ satisfies~\eqref{eq:17.12} in the sense of distributions on $\Omega_m$.
+
+\begin{proof}
+Let $Q$ denote the support of $\psi$. Let $R>0$ and $L\ge1$. By Lemma~\ref{st:17.2}(b) and~(c), we have
+\begin{equation}\label{eq:17.14}
+\int\partial_i\psi\,\mathsf{H}_{R,L}\,\dd x=\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\lambda_j\int\psi(x)\,\E\Bigl[\mathcal{B}_{ij}(x)\int_0^1U^{ij}_{R,L}(x,u)\,\dd u\Bigr]\,\dd x.
+\end{equation}
+We first replace $U^{ij}_{R,L}$ by $U_{R,L}$. As recalled in Section~\ref{sec:17.1}, we have $|P^{ij}_k(x,u)-P_T(Rx_k)|\le1$ for all $k$. Since $|e^{\mathrm{i}a}-e^{\mathrm{i}b}|\le|a-b|$, this implies that $|U^{ij}_{R,L}(x,u)-U_{R,L}(x)|\le R^{-1/2}|\lambda|_1$, and
+\[
+\Bigl|\E\Bigl[\mathcal{B}_{ij}\int_0^1U^{ij}_{R,L}\,\dd u\Bigr]-\E[\mathcal{B}_{ij}U_{R,L}]\Bigr|\le R^{-1/2}|\lambda|_1\,\E\mathcal{B}_{ij}.
+\]
+Writing $\E[\mathcal{B}_{ij}U_{R,L}]=c_*\mathsf{H}_{R,L}+\E[(\mathcal{B}_{ij}-c_*)U_{R,L}]$ and inserting these bounds into~\eqref{eq:17.14}, we obtain
+\begin{align*}
+&\Bigl|\int\partial_i\psi\,\mathsf{H}\,\dd x-c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\lambda_j\int\psi\,\mathsf{H}\,\dd x\Bigr|\le\|\partial_i\psi\|_1\sup_{x\in Q}|\mathsf{H}(x)-\mathsf{H}_{R,L}(x)|\\
+&\qquad+|\lambda_i|\sum_{j\ne i}|\lambda_j|\Bigl(c_*\|\psi\|_1\sup_{x\in Q}|\mathsf{H}_{R,L}(x)-\mathsf{H}(x)|+\Bigl|\int\psi\,\E[(\mathcal{B}_{ij}-c_*)U_{R,L}]\,\dd x\Bigr|\\
+&\qquad\qquad+\|\psi\|_\infty R^{-1/2}|\lambda|_1\int_Q\E\mathcal{B}_{ij}\,\dd x\Bigr).
+\end{align*}
+The left side does not depend on $R$ and $L$. We take the $\limsup$ as $R\to\infty$ with $R\in\mathcal{R}$, and then let $L\to\infty$. The right side tends to zero by Lemma~\ref{st:17.3}, by Lemma~\ref{st:17.4} applied to the pair $\{i,j\}$ in increasing order, which is possible since $\mathcal{B}_{ij}$ is symmetric in $i$ and $j$, and by the integrability statement of Lemma~\ref{st:17.4}. This proves~\eqref{eq:17.13}.
+\end{proof}
+
+\begin{lemma}\label{st:17.6}
+For every $x\in\Omega_m$,
+\begin{equation}\label{eq:17.15}
+\mathsf{H}(x)=\exp\Bigl(-c_*\sum_{\ell=1}^{m-1}(x_{\ell+1}-x_\ell)\,\bar\lambda_\ell^2\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $X$ is continuous, bounded convergence shows that $\mathsf{H}$ is continuous on $\R^m$. We define
+\[
+\Phi(x)\coloneqq c_*\sum_{1\le a<b\le m}\lambda_a\lambda_b(x_b-x_a)\qquad\text{for } x\in\R^m.
+\]
+Then
+\[
+\partial_i\Phi=c_*\Bigl(\sum_{a<i}\lambda_a\lambda_i-\sum_{b>i}\lambda_i\lambda_b\Bigr)=-c_*\lambda_i\sum_{j\ne i}\operatorname{sgn}(j-i)\lambda_j,
+\]
+so~\eqref{eq:17.13} states that $\int\partial_i\varphi\,\mathsf{H}\,\dd x=-\int\varphi\,\partial_i\Phi\,\mathsf{H}\,\dd x$ for all $\varphi\in C_c^\infty(\Omega_m)$ and $i\le m$. We define $h\coloneqq e^{-\Phi}\mathsf{H}$. Then $h$ is continuous on $\R^m$. For $\psi\in C_c^\infty(\Omega_m)$, applying the last identity to $\varphi=\psi e^{-\Phi}$, we find
+\[
+\int\partial_i\psi\,h\,\dd x=\int\bigl(\partial_i(\psi e^{-\Phi})+\psi\,\partial_i\Phi\,e^{-\Phi}\bigr)\mathsf{H}\,\dd x=-\int\psi e^{-\Phi}\partial_i\Phi\,\mathsf{H}\,\dd x+\int\psi\,\partial_i\Phi\,e^{-\Phi}\mathsf{H}\,\dd x=0.
+\]
+
+We now show that $h$ is constant on $\Omega_m$. For $\epsilon>0$, let $\rho_\epsilon\ge0$ be a smooth function supported in the closed ball $\bar B(0,\epsilon)$ with integral one, and let
+\[
+\Omega^\epsilon\coloneqq\{x\in\R^m:\operatorname{dist}(x,\R^m\setminus\Omega_m)>\epsilon\}.
+\]
+The set $\Omega^\epsilon$ is open, since the distance function is continuous. It is convex: if $\bar B(x,\epsilon)\subset\Omega_m$ and $\bar B(x',\epsilon)\subset\Omega_m$, then $\bar B(sx+(1-s)x',\epsilon)\subset\Omega_m$ for $s\in[0,1]$, by the convexity of $\Omega_m$. Every convex set is connected, so $\Omega^\epsilon$ is connected. For $x\in\Omega^\epsilon$, we define $h_\epsilon(x)\coloneqq\int h(z)\rho_\epsilon(x-z)\,\dd z$. Then $h_\epsilon$ is smooth on $\Omega^\epsilon$, and
+\[
+\partial_ih_\epsilon(x)=-\int h(z)\,\partial_{z_i}[\rho_\epsilon(x-z)]\,\dd z=0,
+\]
+since $z\mapsto\rho_\epsilon(x-z)$ is supported in $\bar B(x,\epsilon)$, a compact subset of $\Omega_m$, and hence belongs to $C_c^\infty(\Omega_m)$. Since $\Omega^\epsilon$ is connected, $h_\epsilon$ is constant on $\Omega^\epsilon$. Since $h$ is continuous, $h_\epsilon\to h$ pointwise on $\Omega_m$ as $\epsilon\to0$. Any two points of $\Omega_m$ lie in $\Omega^\epsilon$ for all small $\epsilon$, so $h$ is constant on $\Omega_m$; we denote its value by $K_\lambda$.
+
+To determine $K_\lambda$, we use the normalization at the origin. For $x^{(\epsilon)}\coloneqq(\epsilon,2\epsilon,\dots,m\epsilon)\in\Omega_m$, we have $\Phi(x^{(\epsilon)})\to0$ as $\epsilon\to0$, and, by the continuity of $\mathsf{H}$,
+\[
+\mathsf{H}(x^{(\epsilon)})\to\mathsf{H}(0)=\E\exp\Bigl(\mathrm{i}X(0)\sum_k\lambda_k\Bigr)=1.
+\]
+This gives $K_\lambda=1$, that is, $\mathsf{H}=e^\Phi$ on $\Omega_m$. Finally, writing $x_b-x_a=\sum_{a\le\ell<b}(x_{\ell+1}-x_\ell)$ and using $\sum_{b>\ell}\lambda_b=-\bar\lambda_\ell$, we have
+\[
+\sum_{a<b}\lambda_a\lambda_b(x_b-x_a)=\sum_{\ell=1}^{m-1}(x_{\ell+1}-x_\ell)\Bigl(\sum_{a\le\ell}\lambda_a\Bigr)\Bigl(\sum_{b>\ell}\lambda_b\Bigr)=-\sum_{\ell=1}^{m-1}(x_{\ell+1}-x_\ell)\,\bar\lambda_\ell^2.
+\]
+Inserting this into $\mathsf{H}=e^\Phi$ gives~\eqref{eq:17.15}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{st:17.1}}\label{sec:17.6}
+
+\begin{proof}[Proof of Theorem~\ref{st:17.1}]
+We begin with (a). Let $X$ be as in Section~\ref{sec:17.1}, let $m\ge2$ and $x\in\Omega_m$, and let $\lambda\in\R^m$ with $\sum_k\lambda_k=0$. By summation by parts and $\bar\lambda_0=\bar\lambda_m=0$, we have
+\[
+\sum_{k=1}^m\lambda_kX(x_k)=-\sum_{\ell=1}^{m-1}\bar\lambda_\ell\,\bigl(X(x_{\ell+1})-X(x_\ell)\bigr).
+\]
+The map $\lambda\mapsto(\bar\lambda_1,\dots,\bar\lambda_{m-1})$ is a bijection from $\{\lambda\in\R^m:\sum_k\lambda_k=0\}$ onto $\R^{m-1}$. Then Lemma~\ref{st:17.6} implies that for all $u\in\R^{m-1}$,
+\[
+\E\exp\Bigl(\mathrm{i}\sum_{\ell=1}^{m-1}u_\ell\bigl(X(x_{\ell+1})-X(x_\ell)\bigr)\Bigr)=\prod_{\ell=1}^{m-1}\exp\Bigl(-\frac12\,2c_*(x_{\ell+1}-x_\ell)\,u_\ell^2\Bigr).
+\]
+That is, the increments $X(x_{\ell+1})-X(x_\ell)$ for $1\le\ell\le m-1$ are independent centered Gaussian random variables with variances $\sigma^2(x_{\ell+1}-x_\ell)$, where $\sigma^2=2c_*$. Taking one of the sites equal to $0$, where $X(0)=0$, we conclude that the finite-dimensional distributions of $X$ coincide with those of $\sigma\mathbb{B}$, on both half-lines jointly. Both processes have continuous paths, and the Borel $\sigma$-field of $C(\R)$ is generated by the evaluation maps. Therefore, $X$ has the law of $\sigma\mathbb{B}$ in $C(\R)$. Since the constant $c_*$ is defined in~\eqref{eq:16.22} through limits over all real $T\to\infty$, the constant $\sigma$ does not depend on the chosen sequence $N_k$. This proves (a).
+
+We now show that $c_*>0$. By Theorem~\ref{st:13.5}(a), there exists a sequence $N_k\to\infty$ along which $(\tilde M_N,\tilde H_N)$ converges in law. If $c_*=0$, then (a) implies that $X(1)=0$ almost surely for the corresponding process $X$, which contradicts $\Var X(1)\ge c>0$ (Theorem~\ref{st:13.5}(e)). Hence $c_*>0$.
+
+We now prove (b). By Theorem~\ref{st:13.5}(a), every sequence $N_k\to\infty$ has a subsequence along which $(\tilde M_N,\tilde H_N)$ converges in law. Suppose that $X_N$ does not converge in law to $\sigma\mathbb{B}$ as $N\to\infty$. Then there exist a bounded continuous function $f$ on $C(\R)$, a number $\epsilon>0$ and a sequence $N_k\to\infty$ with $|\E f(X_{N_k})-\E f(\sigma\mathbb{B})|\ge\epsilon$ for all $k$. By Theorem~\ref{st:13.5}(a), a further subsequence of $(\tilde M_{N_k},\tilde H_{N_k})$ converges in law to some $(M,\mathcal{H})$. As explained after the statement of Theorem~\ref{st:17.1}, $X_{N_k}$ then converges in law to $\mathcal{H}(0,\cdot)$ along this subsequence, and $\mathcal{H}(0,\cdot)$ has the law of $\sigma\mathbb{B}$ by (a). This is a contradiction. By~\eqref{eq:17.1} and $R=N^{2/3}$, this proves (b).
+
+Finally, we prove (c). By Lemma~\ref{st:7.2}, we have $\E W(x)=0$ for every $x$, and, with $z=1$ and $p=4$, we have $\|W(B_t)\|_4\le\|\sup_{|x|\le B_t}|W(x)|\|_4\le C_8q_t$ for $t\ge1$, where $C_8$ denotes the constant $C_p$ of Lemma~\ref{st:7.2} for $p=4$. By Proposition~\ref{st:5.2}(a), the function $t\mapsto B_t=\sqrt{tq_t}$ is continuous, increasing and unbounded. Hence every large $R$ equals $B_t$ for some large $t$. Then Theorem~\ref{st:12.3} gives $q_t\le b_+t^{1/3}\le b_+b_-^{-1/2}B_t^{1/2}$, with the constants $b_\pm$ of Section~\ref{sec:16.1}. For such $R=B_t$, we obtain $\E[W(R)^4]\le C_8^4q_t^4\le C_8^4b_+^4b_-^{-2}R^2$. We conclude that $\sup_{R\ge R_0}\E[(R^{-1/2}W(R))^4]<\infty$ for some $R_0$. By (b) and the continuous mapping $f\mapsto f(1)$ (Lemma~\ref{st:A.6}(iv)), $X_N(1)$ converges in law to $\sigma\mathbb{B}(1)$. Then Lemma~\ref{st:A.6}(vi), applied with $q=4>p=2$ and $\varphi(x)=x^2$, gives
+\[
+\frac{\Var W(R)}{R}=\E\bigl[X_N(1)^2\bigr]\longrightarrow\E\bigl[\sigma^2\mathbb{B}(1)^2\bigr]=\sigma^2,
+\]
+where in the first equality we use $\E W(R)=0$ and~\eqref{eq:17.1}. This completes the proof.
+\end{proof}

@@ -1,0 +1,76 @@
+\section{Spatial moments for strip and plane arrivals}\label{sec:21}
+
+\begin{theorem}\label{st:21.1}
+In the law of Section~\ref{sec:9} for every $q\ge1$, $\varepsilon>0$, $k\ge1$ and every polynomial height $T$,
+\begin{align}
+\Bigl\|\max_{|j|\le k}|H_j-H_0-ej|\Bigr\|_q&\le C_{q,\varepsilon}\sqrt{k}\,(T+1)^\varepsilon,\label{eq:21.1}\\
+\|H_j-\widehat{H}_j\|_q&\le C_{q,\varepsilon}(T+1)^\varepsilon.\label{eq:21.2}
+\end{align}
+The first bound holds also for $\widehat{H}$. The signed identity \eqref{eq:9.4} holds with the absolute estimate \eqref{eq:9.7}.
+\end{theorem}
+
+\begin{proof}
+\emph{One increment.} We first take $q\ge2$. Let $i<j$ and $k\coloneqq j-i$. We define
+\[
+m_q(k)\coloneqq\E|X_k|^q,\qquad m_q(0)\coloneqq0\qquad\text{and}\qquad\psi_q(y)\coloneqq\operatorname{sgn}(y)|y|^{q-1}\quad(y\in\R).
+\]
+We apply \eqref{eq:9.4} with $\phi(Q)\coloneqq\psi_q(Q_j-Q_i-ek)$, in the order corresponding to the motion of $j$. The only nonzero summand can occur at $l=i$. Since $\operatorname{sgn}(i-j)=-1$, the two minus signs cancel and we obtain
+\[
+M_j(\phi)-I_j(\phi)=(q-1)A_{ij}\bigl(|Q_j-Q_i-ek|^{q-2}\bigr).
+\]
+For $q=2$ we use the constant function one on the right. To justify the substitution, let $\chi_l$ be continuous functions of compact support with $0\le\chi_l\uparrow1$. The primitive of $\chi_l\psi_q'$ vanishing at zero defines an admissible test of the centered gap. For the two terms on the left, domination follows from the horizontal trials and the bounded movements of the coordinates. On the right we use \eqref{eq:9.7} from Theorem~\ref{st:20.1}.
+
+In the top motion at $j$, station $i$ has moved already. The centered gap varies from $H_j-H_{i+1}-ek$ to $H_{j+1}-H_{i+1}-ek$. By horizontal stationarity the first has law $X_{k-1}-e$ and the second has law $X_k$. Integrating the derivative of the $q$th absolute power, we have
+\[
+qM_j(\phi)=m_q(k)-\E|X_{k-1}-e|^q.
+\]
+In the bottom motion, coordinate $j$ moves monotonically with signed displacement $e$, and the gap differs from the original by at most $2|e|$. By integrating $\psi_q'$ between any two arguments $x,y$ we have
+\[
+|\psi_q(x)-\psi_q(y)|\le C_q|x-y|(|x|+|y|)^{q-2}.
+\]
+By the bound on the displacement, we have
+\[
+I_j(\phi)=e\E\psi_q(X_k)+O_q\bigl((1+\|X_k\|_q)^{q-2}\bigr).
+\]
+We couple $X_{k-1}$ to $X_k$ with the same left endpoint by translation. Their difference is bounded in magnitude by $U_*+|e|$. We integrate $q\psi_q$ along the displacement $-e$ from $X_{k-1}$, using the same derivative bound to replace $\psi_q$ throughout this integral by $\psi_q(X_k)$. This yields
+\[
+\E|X_{k-1}-e|^q=m_q(k-1)-qe\E\psi_q(X_k)+O_q\bigl((1+U_*)^{q-1}(1+\|X_k\|_q)^{q-2}\bigr).
+\]
+The linear terms in $e$ cancel on subtraction. By \eqref{eq:9.4}, \eqref{eq:9.7} and absorption of logarithms,
+\[
+|m_q(k)-m_q(k-1)|\le C_{q,\varepsilon}(T+1)^\varepsilon(1+\|X_k\|_q)^{q-2}.
+\]
+Let $D_k\coloneqq\max_{0\le l\le k}\|X_l\|_q$. Summing up to a maximizing index, we obtain
+\[
+D_k^q\le C_{q,\varepsilon}k(T+1)^\varepsilon(1+D_k)^{q-2}.
+\]
+If $D_k>1$, we divide by $D_k^{q-2}$. In either case we get $\|X_k\|_q\le C\sqrt{k}(T+1)^{\varepsilon/2}$.
+
+\emph{The maximal estimate.} We take $q>2$ for the moment. Let $K=2^r$ be the least power of two at least $k$. For $0\le a\le r$ let $b_a\coloneqq K2^{-a}$ and define
+\[
+D'_a\coloneqq\max_{-2^a\le l<2^a}|H_{(l+1)b_a}-H_{lb_a}-eb_a|.
+\]
+By stationarity we can sum the $q$th moments of these increments to obtain
+\[
+\|D'_a\|_q\le2^{(a+1)/q}\|X_{b_a}\|_q\le C\sqrt{k}(T+1)^{\varepsilon/2}2^{-a(1/2-1/q)}.
+\]
+The binary expansion of $|j|$ gives a path from $0$ to each $j\in[-K,K]$ using at most one of these adjacent intervals at each scale. The maximum in \eqref{eq:21.1} is therefore at most $\sum_{a=0}^rD'_a$. Taking norms and summing the geometric series proves \eqref{eq:21.1}. For $1\le q\le2$ we first increase $q$ to any fixed exponent greater than two.
+
+\emph{Removing the strip restriction.} For each vertex $v$ in the plane, let $L_v$ be the least positive integer such that the lower bound on the cost in \eqref{eq:9.1} holds for every simple path of length at least $L_v$ ending at $v$. By \eqref{eq:9.1} the variable $L_v$ has a uniform exponential tail. We take $R_v\coloneqq(|e|+c)L_v$, with $c$ as in that bound. Since costs are nonnegative, for all $w$ in the plane we have
+\[
+T(w,v)\ge e(v_1-w_1)+c|v-w|_\infty-R_v.
+\]
+Indeed the allowance $R_v$ suffices for paths shorter than $L_v$, and for the others we use the tilted bound directly. On the unrestricted minimizer to $(j,T)$, let $(l,T)$ be its first visit to the top and $(r,0)$ its last visit to the launch row before this hit. The middle portion from $(r,0)$ to $(l,T)$ is admissible in the strip. For a launch at $a$, the initial price and cost through $(r,0)$ total at least $er-R_{(r,0)}$. The middle portion costs at least $H_l-er$, and the final portion costs at least $e(j-l)+c|j-l|-R_{(j,T)}$. Adding these three bounds and using the strip as a restriction, we obtain
+\[
+0\le H_j-\widehat{H}_j\le R_{(r,0)}+R_{(j,T)}+\sup_{l\in\Z}\bigl(|H_l-H_j-e(l-j)|-c|l-j|\bigr)_+.
+\]
+For the random launch-row contact, \eqref{eq:9.2} and a union over $|r-j|\le C(T+z)$ give
+\[
+\Pb(R_{(r,0)}>z)\le C(T+z+1)e^{-cz}+Ce^{-c(T+z)/U_*}\qquad(z\ge1).
+\]
+We integrate the first term capped at one and use $U_*^qe^{-cT/U_*}=O_q(1)$ for the other. We get $\|R_{(r,0)}\|_q=O_q(\log(2+T))$. On each dyadic shell $m\le|l-j|<2m$ let $U_m$ be the maximum of the absolute centered increment there. For $a>2q$, by \eqref{eq:21.1} at radius $2m$ we have
+\[
+\E(U_m-cm)_+^q\le(cm)^{q-a}\E U_m^a\le Cm^{q-a/2}(T+1)^{a\varepsilon'}.
+\]
+The $q$th power of the supremum is bounded by the sum of these positive parts to the power $q$. We sum over $m=1,2,4,\dots$ with $a\varepsilon'=q\varepsilon$ to prove \eqref{eq:21.2}. By this estimate at both endpoints and \eqref{eq:21.1}, we have the same two-point bound for $\widehat{H}$. Applying the dyadic maximal argument again, we conclude the proof of the claimed version of \eqref{eq:21.1}.
+\end{proof}

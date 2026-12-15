@@ -1,0 +1,213 @@
+\section{Introduction}\label{sec:1}
+
+In this paper we prove convergence to the directed landscape for planar last-passage percolation with independent, identically distributed vertex weights. We assume that the weights have bounded interval support, that their distribution function is log-concave, and that their density belongs to $L^{1+\eta}$ for some $\eta>0$. In particular, our results apply to uniform weights. We also prove that the shape function, restricted to the unit simplex, has a locally H\"older continuous, strictly negative second derivative in the interior.
+
+There are two quantities depending on the weight distribution in the scaling limit. One measures the cost of changing the direction of a path, and the other measures the spatial fluctuations in equilibrium. In the exponential model one can compute both quantities explicitly. For uniform weights we have no such formulas, even on the diagonal. We determine the scaling in terms of these two quantities by proving estimates for the paths and the equilibrium increments simultaneously.
+
+\subsection{The model}\label{sec:1.1}
+Let $\mathbb{Z}$ denote the integers, $\mathbb{N}=\{1,2,\dots\}$ the positive integers and $\mathbb{R}$ the real numbers. We write $\mathbb{R}_+\coloneqq[0,\infty)$. Let $\mathbb{P}$ and $\mathbb{E}$ denote probability and expectation, and let $\Var$ and $\Cov$ denote variance and covariance. We use $|x|_1\coloneqq|x_1|+|x_2|$ for $x=(x_1,x_2)\in\mathbb{R}^2$. Let $(\omega_x)_{x\in\mathbb{Z}^2}$ be independent random variables with common distribution function $F$. We denote the associated probability measure by $dF$.
+
+\begin{definition}
+We say that $F$ is log-concave if for every $a,b\in\mathbb{R}$ and $0<t<1$ we have $F((1-t)a+tb)\ge F(a)^{1-t}F(b)^t$.
+\end{definition}
+
+We denote closed support by $\supp$ and Lebesgue measure by $dx$. We write $f_0$ for a density of the weight law when one exists.
+
+After a positive affine change of the weights, we make the following assumption throughout the paper.
+\begin{equation}\tag{B}\label{eq:B}
+\supp(dF)=[0,1] \quad\text{and}\quad F \text{ is log-concave} \quad\text{and}\quad dF=f_0\,dx \ \text{with}\ f_0\in L^{1+\eta}(\mathbb{R}) \text{ for some } \eta>0.
+\end{equation}
+In particular, $F$ is continuous and strictly increasing on $[0,1]$. We impose log-concavity on the distribution function itself. For example, for $0<a<1$ we can take $F(x)=x^a$ on $[0,1]$ and $0<\eta<a/(1-a)$. We can also take $f_0$ equal to $3/2$ on the left half of $[0,1]$ and $1/2$ on the right half, with value zero off this interval. In both examples $F$ is concave on $[0,\infty)$. Log-concavity follows from the arithmetic-geometric mean inequality on this half-line and the extension by zero to the left.
+
+\begin{definition}
+For $x,y\in\mathbb{Z}^2$, we write $x\le y$ for coordinatewise order. We let $e_1\coloneqq(1,0)$ and $e_2\coloneqq(0,1)$. By a directed path from $x$ to $y$ we mean a sequence $\pi=(x_0,\dots,x_m)$ with $x_0=x$ and $x_m=y$, and with $x_{r+1}-x_r\in\{e_1,e_2\}$ for $0\le r<m$. For $x\le y$ we define the last-passage value with departure weights by
+\[
+L(x,y)\coloneqq\max_{\pi:x\to y}\sum_{r=0}^{m-1}\omega_{x_r}.
+\]
+We call a maximizing path a geodesic. We call the line $\{x\in\mathbb{Z}^2: x_1+x_2=\ell\}$ layer $\ell$, and call $i$ the station of the point $\mathbf{x}(i,\ell)\coloneqq(i,\ell-i)$ on this layer. For integers $\ell,k,i,j$ with $0\le j-i\le k-\ell$, we define the last-passage value with arrival weights by
+\[
+L_{\ell,k}(i,j)\coloneqq\max_{\pi:\mathbf{x}(i,\ell)\to\mathbf{x}(j,k)}\sum_{r=1}^{k-\ell}\omega_{x_r}.
+\]
+We take the empty sum to be zero.
+\end{definition}
+
+The two conventions allow us to concatenate paths without counting a weight twice. For the same endpoints they give the same geodesics, since
+\[
+L_{\ell,k}(i,j)=L(\mathbf{x}(i,\ell),\mathbf{x}(j,k))+\omega_{\mathbf{x}(j,k)}-\omega_{\mathbf{x}(i,\ell)}.
+\]
+
+\begin{definition}
+For $z\in\mathbb{Z}^2\cap\mathbb{R}^2_+$ we define $g(z)\coloneqq\lim_{n\to\infty}n^{-1}\mathbb{E}L(0,nz)$. We use the same notation for the continuous, positively homogeneous extension to $\mathbb{R}^2_+$. We call $g$ the shape function. We further define
+\[
+f(v)\coloneqq g(v,1-v) \ \text{ for } 0\le v\le1 \quad\text{and}\quad b(d)\coloneqq\max_{0\le u\le1}\{f(u)-du\} \ \text{ for } d\in\mathbb{R}.
+\]
+\end{definition}
+
+We verify the existence of $g$ and its extension in Section~\ref{sec:3}. We also show there that the limit defining $g(z)$ holds almost surely with $L$ in place of $\mathbb{E}L$. In these coordinates $v$ gives the horizontal displacement per step. If a line of slope $d$ supports $f$ at $v$ from above, then $b(d)=f(v)-dv$.
+
+\subsection{Normalization of the limit}\label{sec:1.2}
+We recall the construction of Dauvergne, Ortmann and Vir\'ag \cite{DOV22} to specify completely the law and the constants in our statement. We use standard two-sided Brownian motions starting at zero, with variance one per unit length and independent halves.
+
+\begin{definition}
+Let $(W_i)_{i\ge1}$ be independent standard two-sided Brownian motions. For $a\le b$ and $n\in\mathbb{N}$, we define
+\[
+\mathcal{B}_n(a,b)\coloneqq\max_{a=t_0\le t_1\le\dots\le t_n=b}\sum_{i=1}^n\bigl(W_i(t_i)-W_i(t_{i-1})\bigr).
+\]
+We denote by $\mathcal{S}$ a random continuous function on $\mathbb{R}^2$ having the limiting law, for uniform convergence on compact sets, of the functions
+\[
+(x,y)\longmapsto n^{1/6}\Bigl[\mathcal{B}_n(2xn^{-1/3},1+2yn^{-1/3})-2\sqrt{n}-2(y-x)n^{1/6}\Bigr].
+\]
+We call $\mathcal{S}$ the Airy sheet. We only use the expression on each compact set for $n$ sufficiently large that both arguments are in the indicated order.
+\end{definition}
+
+The limit exists by \cite[Theorem 1.3]{DOV22}. Reversing the enumeration of the Brownian motions for each $n$ preserves their joint law.
+
+\begin{definition}
+We denote by $\mathcal{L}$ the directed landscape of \cite[Definition 10.1]{DOV22}. More precisely, we use the law of the continuous random function $\mathcal{L}(x,s;y,t)$ of real $x,s,y,t$ with $s<t$ specified by the following three conditions.
+\begin{enumerate}[label=(\roman*)]
+\item For every $s\in\mathbb{R}$ and $h>0$,
+\[
+\mathcal{L}(\cdot,s;\cdot,s+h)\overset{\mathrm{law}}{=}\bigl((x,y)\mapsto h^{1/3}\mathcal{S}(h^{-2/3}x,h^{-2/3}y)\bigr).
+\]
+\item The functions $\mathcal{L}(\cdot,s;\cdot,t)$ associated to any finite collection of disjoint open intervals $(s,t)$ are independent.
+\item Almost surely, for all $s<u<t$ and $x,y\in\mathbb{R}$,
+\[
+\mathcal{L}(x,s;y,t)=\max_{z\in\mathbb{R}}\{\mathcal{L}(x,s;z,u)+\mathcal{L}(z,u;y,t)\}.
+\]
+\end{enumerate}
+\end{definition}
+
+The existence and uniqueness in law follow from \cite[Theorem 10.9]{DOV22}. We use time before space for our rescaled lattice field and space before time for $\mathcal{L}$.
+
+\subsection{Main result}\label{sec:1.3}
+We let $\mathcal{T}\coloneqq\{(s,x;t,y)\in\mathbb{R}^4: s<t\}$ and equip $C(\mathcal{T})$ with the topology of uniform convergence on compact subsets. We write $\Longrightarrow$ for convergence in distribution.
+
+\begin{definition}
+Let $H_n$ denote an $n$ by $n$ random Hermitian matrix with density proportional to $\exp(-n\operatorname{Tr}(H_n^2)/2)$ on the real vector space of Hermitian matrices. We call this distribution the Gaussian unitary ensemble, or GUE. We denote the largest eigenvalue by $\lambda_{\max}(H_n)$. By the GUE Tracy--Widom law we mean the limiting law of $n^{2/3}(\lambda_{\max}(H_n)-2)$.
+\end{definition}
+
+We refer to \cite{TW94} for this normalization of the limiting law, with the corresponding change of scale for the matrix entries.
+
+\begin{theorem}\label{thm:1.1}
+Suppose that \eqref{eq:B} holds. Then $f$ is twice continuously differentiable on $(0,1)$. The second derivative $f''$ is H\"older continuous with some positive exponent on each compact subinterval of $(0,1)$, and $-f''$ is bounded away from zero there.
+
+Fix $v\in(0,1)$ and define $d=f'(v)$ and $\lambda=-f''(v)$. For $x,y\in\mathbb{Z}^2$ and a sequence $(z_n)_{n\ge1}$ in $\mathbb{Z}^2$ with $|z_n|_1\to\infty$ and $z_n/|z_n|_1\to(v,1-v)$, we define the Busemann function in direction $(v,1-v)$ by
+\begin{equation}\label{eq:1.1}
+B(x,y)\coloneqq\lim_{n\to\infty}\{L(x,z_n)-L(y,z_n)\}
+\end{equation}
+whenever the limit exists and is independent of the sequence. Almost surely the limits exist simultaneously for all such $x,y$ and sequences, and are independent of the sequence.
+
+We define $D(d)$ by the following limit.
+\[
+D(d)\coloneqq\lim_{m\to\infty}\frac{\Var B(0,(m,-m))}{m}.
+\]
+This limit exists and $d^2<D(d)<\infty$. We now write $D=D(d)$. We define
+\[
+\beta\coloneqq(2D/\lambda^2)^{1/3}\quad\text{and}\quad\alpha\coloneqq(D^2/(2\lambda))^{1/3}.
+\]
+For $N\in\mathbb{N}$ and $\ell,i,k,j\in\mathbb{Z}$, we use the coordinates
+\[
+(s,x;t,y)\coloneqq\Bigl(\frac{\ell}{N},\frac{i-v\ell}{\beta N^{2/3}};\frac{k}{N},\frac{j-vk}{\beta N^{2/3}}\Bigr).
+\]
+At these grid points for $k>\ell$ and $0\le j-i\le k-\ell$, we define
+\begin{equation}\label{eq:1.2}
+M_N(s,x;t,y)\coloneqq\frac{L_{\ell,k}(i,j)-d(j-i)-b(d)(k-\ell)}{\alpha N^{1/3}}.
+\end{equation}
+We set all remaining grid values to zero and interpolate multilinearly in the four original indices. Then
+\[
+M_N\Longrightarrow\bigl((s,x;t,y)\mapsto\mathcal{L}(x,s;y,t)\bigr)\qquad\text{in } C(\mathcal{T}).
+\]
+In particular, for $v=1/2$ the random variable
+\[
+\frac{L_{0,2n}(0,n)-2nf(1/2)}{\alpha(2n)^{1/3}}
+\]
+converges in distribution to the GUE Tracy--Widom law.
+\end{theorem}
+
+The event of probability one in \eqref{eq:1.1} may depend on $v$. For each fixed compact subset of $\mathcal{T}$, all the vertices needed for interpolation have ordered endpoints for sufficiently large $N$. This follows from $0<v<1$ and the positive lower bound on $t-s$ on the compact set.
+
+To check the effect of normalization in \eqref{eq:B}, let the new weights be $a+c\omega_x$ with $a\in\mathbb{R}$ and $c>0$. For paths of length $m$ we multiply the old score by $c$ and add $am$. The new section of the shape function is $a+cf$. At $v$ the new slope and intercept are $cd$ and $a+cb(d)$, respectively. In \eqref{eq:1.1} we obtain $cB(x,y)+a(y_1+y_2-x_1-x_2)$. In particular the added terms cancel for points in the same layer, and the new variance rate is $c^2D$. The new spatial and height constants are $\beta$ and $c\alpha$, respectively.
+
+\subsection{Growth models and the scaling constants}\label{sec:1.4}
+We first discuss the predictions for the scales in \eqref{eq:1.2}. Given an initial height function $h_0$ on $\mathbb{Z}$, we define the height at station $j$ after $n$ steps by
+\[
+h_n(j)\coloneqq\max_{j-n\le i\le j}\{h_0(i)+L_{0,n}(i,j)\}.
+\]
+For example, taking $h_0(i)=di$ and writing $u=(j-i)/n$, we find that replacing the passage value by its shape gives the maximum of $di+nf(u)$. After subtraction of $dj$ and division by $n$, this maximum converges to $b(d)$. This explains why the function dual to the shape enters the prediction for interface growth. The same optimization describes a directed polymer at zero temperature if we assign energy $-\omega_x$ to a visit to $x$.
+
+Family and Vicsek \cite{FV85} studied the scaling of the width of a growing interface. Huse and Henley \cite{HH85} and Huse, Henley and Fisher \cite{HHF85} studied the fluctuations of domain walls in a disordered medium. Kardar, Parisi and Zhang \cite{KPZ86} proposed a stochastic evolution for the height of a growing interface, now called the KPZ equation. For the relation with directed polymers we refer to Kardar and Zhang \cite{KZ87}. In one space dimension the KPZ prediction gives fluctuations of order $n^{1/3}$ on a spatial scale of order $n^{2/3}$ at time $n$. More generally, if $\chi$ denotes the exponent for the passage value and $\xi$ the exponent for transverse displacement, a quadratic cost for changing the direction gives the balance $n^\chi=n^{2\xi}/n$. For first-passage percolation with nearly gamma edge weights having a finite exponential moment, Chatterjee \cite{Cha13} proved $\chi=2\xi-1$ under the assumption that the upper and lower exponents in his definitions agree. The nearly gamma condition in that theorem bounds the derivative of the increasing map from a standard normal random variable to the edge weight by a constant times the square root of the image.
+
+The scaling theory also predicts the constants. In the notation of this paper the scaling theory of Krug, Meakin and Halpin-Healy \cite{KMHH92}, Pr\"ahofer and Spohn \cite{PS00} and Spohn \cite{Spo14} uses the spatial variance per unit length $D(d)$ of the stationary heights and the second derivative $b''(d)$ of the growth speed. With the Tracy--Widom normalization above, the predicted cube of the height coefficient is
+\[
+\Gamma(d)\coloneqq\tfrac12|b''(d)|D(d)^2.
+\]
+For the direction in Theorem~\ref{thm:1.1}, strict curvature and duality give $b'(d)=-v$ and $b''(d)=1/\lambda$. In particular $\Gamma(d)=\alpha^3$. We obtain the spatial coefficient by requiring that the limiting variance per unit length be two. Indeed, $\beta D(d)/\alpha^2=2$. These identities determine the normalization without an explicit expression for the shape or for the stationary law.
+
+The law of the fluctuations also depends on the initial data. Pr\"ahofer and Spohn \cite{PS00,PS02} distinguished the laws for different initial geometries in polynuclear growth and obtained the spatial process for the droplet. Takeuchi and Sano \cite{TS10} observed the curved-interface fluctuation law in experiments with turbulent liquid crystals. In \eqref{eq:1.2} we prescribe the starting point, which corresponds to the droplet geometry. Taking the maximum over the starting point, as in the formula for $h_n$, is a separate operation. For a survey of the KPZ universality class, we refer to \cite{Cor12}.
+
+\subsection{Shape and equilibrium increments}\label{sec:1.5}
+For exponential weights of mean one the shape is $g(x,y)=(\sqrt{x}+\sqrt{y})^2$, by the correspondence with the totally asymmetric simple exclusion process and the hydrodynamic limit of Rost \cite{Ros81}. For the relation between shape, growth speed and convex duality, see Sepp\"al\"ainen \cite{Sep98}. Martin \cite{Mar04} proved shape theorems for general directed percolation models and obtained asymptotics near the boundary in two dimensions. Janjigian, Rassoul-Agha and Sepp\"al\"ainen \cite{JRAS26a} proved differentiability throughout the open quadrant for general independent, identically distributed weights under moment assumptions. In particular, they allow all nonconstant bounded weights. Their argument adapts the proof of differentiability for undirected planar first-passage percolation in \cite{Ope26}. In this paper we make the additional distributional assumptions in \eqref{eq:B} and prove strict curvature and local H\"older continuity of the second derivative.
+
+We recall the distinction between the existence of equilibrium increments and estimates for their fluctuations. By a stationary cocycle we mean a random function $C(x,y)$ of pairs of lattice points, jointly stationary with the weights under lattice translations, such that almost surely
+\[
+C(x,y)+C(y,z)=C(x,z)\qquad\text{for } x,y,z\in\mathbb{Z}^2.
+\]
+We say that it recovers the weights if $\min\{C(x,x+e_1),C(x,x+e_2)\}=\omega_x$ for every $x$ almost surely. The theory of these cocycles is closely related to stationary queues. Burke's output theorem \cite{Bur56} provides the basic example of preservation of an explicit distribution. Mairesse and Prabhakar \cite{MP03} studied the fixed point problem for the queueing map for general service laws. Georgiou, Rassoul-Agha and Sepp\"al\"ainen \cite{GRAS17b,GRAS17a} constructed stationary cocycles for the corner growth model and used them to study Busemann limits and infinite geodesics. Janjigian, Rassoul-Agha and Sepp\"al\"ainen \cite{JRAS23,JRAS26b} developed the theory of the joint process of Busemann functions, including strong existence and uniqueness when the process is indexed by supporting planes.
+
+In particular, the existence assertion in \eqref{eq:1.1} also follows by combining \cite{JRAS26a} and \cite{GRAS17b}. We call $v$ exposed if some supporting line meets the graph of $f$ only at $(v,f(v))$. In the notation of \cite[Theorem 3.1]{GRAS17b} we take $\zeta=\eta=(v,1-v)$ if $v$ is exposed. Otherwise let $[u_1,u_2]$ be the maximal interval containing $v$ on which $f$ is affine. We take $\zeta=(u_1,1-u_1)$ and $\eta=(u_2,1-u_2)$. The supporting line has no contact with the boundary of the simplex, as we verify in Section~\ref{sec:3}. Differentiability holds at each of the directions required in either case. The convention of including the terminal weight has no effect on the difference in \eqref{eq:1.1}.
+
+We give a construction that yields a bound on the moments of the increments at the same time. For example, for an integer $k\ge1$ and a real $r\ge1$ we obtain
+\[
+\bigl(\mathbb{E}|B(0,ke_1)-k(d+b(d))|^r\bigr)^{1/r}\le Cr\sqrt{k},
+\]
+where $C$ depends only on the law and on a fixed compact subinterval of $(0,1)$ containing $v$. For the construction we translate a profile one coordinate at a time and relate the resulting integrals before and after a row of weights has been added. A second use of ordered translation, now on antidiagonals, gives an identity for integrals of functions of the entire profile. This gives a comparison of expectations of maxima against arbitrary deterministic functions with the corresponding Brownian expectations. We need the error in this comparison to be smaller than the typical fluctuation by a power of the length of the interval.
+
+\subsection{Passage values and the geometry of paths}\label{sec:1.6}
+Baik, Deift and Johansson \cite{BDJ99} obtained the GUE Tracy--Widom law for the length of the longest increasing subsequence of a uniform permutation. Johansson \cite{Joh00} proved the corresponding result for geometric and exponential last-passage percolation. Baryshnikov \cite{Bar01} and, independently, Gravner, Tracy and Widom \cite{GTW01} identified the law of $\mathcal{B}_n(0,1)$ with that of $\sqrt{n}\,\lambda_{\max}(H_n)$. For general weights, Baik and Suidan \cite{BS05} and Bodineau and Martin \cite{BM05} used approximation by Brownian motions to obtain Tracy--Widom fluctuations in sufficiently thin rectangles. In Theorem~\ref{thm:1.1} the aspect ratio stays bounded away from zero and infinity. Our Brownian comparison concerns a single stationary profile. Applying a Brownian approximation separately in each row of such a rectangle would require controlling the accumulated error over a number of rows of order $n$.
+
+One can obtain the fluctuation exponents in several models by studying paths with stationary boundary conditions. Cator and Groeneboom \cite{CG06} related the variance of the current in Hammersley's process to the location of a second class particle. Bal\'azs, Cator and Sepp\"al\"ainen \cite{BCS06} obtained cube root fluctuation bounds in exponential corner growth by coupling stationary systems of different densities. The starting point of an optimal path with stationary data is also related to the coalescence of geodesics, as made precise by Pimentel \cite{Pim16} in the exponential model. We similarly use comparison of maximizers at nearby slopes. Here we must estimate even the order of the change in the direction when we vary the slope.
+
+The geometric arguments in this paper are related to the use of local modifications at several scales by Basu, Sidoravicius and Sly \cite{BSS14}, the estimates for coalescence of Basu, Sarkar and Sly \cite{BSS19}, and the estimates for disjoint paths of Hammond \cite{Ham20}. Ganguly and Hegde \cite{GH23} showed how to derive sharp tail exponents from assumptions on the shape and on fluctuations at the cube root scale. A related difficulty in first-passage percolation is to work with a fluctuation scale whose growth is unknown. We refer to Basu, Sidoravicius and Sly \cite{BSS23,BSS26} and Armstrong and Bou-Rabee \cite{ABR26} for concentration and variance bounds in rotationally invariant models.
+
+In our setting we define a scale for the passage value and a scale for the displacement by using only finite heights. We first prove estimates at selected heights where we can control both scales at smaller heights. Even at these selected heights we require more than a lower bound on the probability that two paths meet. In the translation identity the two paths are given a different weight at the point where they separate. We need a comparison of the laws of the environment under the two weightings. We do this by conditioning on the weights outside successively smaller rectangles and prescribing a difference of two passage values inside a rectangle. This gives an estimate for the ratio of the densities of these observations wherever the ordinary density is positive. This estimate permits the replacement of the stationary profile by Brownian motion with a quantitative error, and subsequently the proof of curvature.
+
+\subsection{The law of the limiting field}\label{sec:1.7}
+Corwin, Quastel and Remenik \cite{CQR15} proposed a variational description of the limiting growth process. Matetski, Quastel and Remenik \cite{MQR21} constructed the KPZ fixed point as a scaling limit of the totally asymmetric simple exclusion process. By the variational formula of Nica, Quastel and Remenik \cite{NQR20}, the transition of the KPZ fixed point over time $h>0$ takes an initial function $a$ to the random function
+\[
+y\longmapsto\sup_{x\in\mathbb{R}}\{a(x)+\mathcal{L}(x,0;y,h)\}.
+\]
+It suffices here to consider continuous $a$ of at most linear growth. Dauvergne, Ortmann and Vir\'ag \cite{DOV22} constructed the directed landscape from Brownian last-passage percolation. Dauvergne and Vir\'ag \cite{DV26} proved convergence of several other last-passage models, including exponential and geometric weights and Poisson points in the plane. For convergence to the directed landscape of narrow wedge solutions of the KPZ equation, of the four-parameter height functions of the asymmetric simple exclusion and stochastic six-vertex models under the basic coupling, and of the log-gamma polymer free energy, we refer respectively to Wu \cite{Wu26}, Aggarwal, Corwin and Hegde \cite{ACH24}, and Zhang \cite{Zha25}. We prove convergence to the directed landscape for planar first-passage percolation in \cite{BYZ26b} and for the Burgers equation in \cite{BYZ26c}.
+
+Convergence of the stationary increments alone does not identify the limit. Knowing that Brownian motion is preserved up to an additive constant does not specify the joint law of the input and output. Quastel and Sarkar \cite{QS23,QS26} obtained comparisons of transition probabilities of exclusion processes by estimating differences of generators in equilibrium. As explained in the corrigendum \cite{QS26}, for non-nearest-neighbor exclusion their method gives tightness in general and convergence for perturbations of the totally asymmetric process that vanish in the limit. We use the idea of comparing transition probabilities in equilibrium. We work directly with a subsequential limit, for which we have no formula for a generator.
+
+We show that the equilibrium identities for varying Brownian drifts determine a transform involving the change of height near a single point. We then obtain a comparison of the probabilities that the input is above one function and the output below another by changing which of the two inequalities we test on successive spatial intervals. The transform controls each change. This determines the transition law for one initial function at a time. To recover the joint law for all endpoints we apply the characterization of Dauvergne and Zhang \cite{DZ25}. The distinction matters here since the limiting field in Theorem~\ref{thm:1.1} describes all starting points in the same environment.
+
+\subsection{Organization of the proof}\label{sec:1.8}
+We give a self-contained overview in Section~\ref{sec:2}. The identification of the limiting field in Section~\ref{sec:14} can be read independently, starting with the four properties in Theorem~\ref{thm:13.1}. For the proof of curvature one can start with the comparison of expected maxima in Proposition~\ref{thm:11.2} and the localization estimates at the end of Section~\ref{sec:11}. The following table lists the main estimates leading to these results.
+
+\medskip
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Estimate or construction & Location\\
+\hline
+Stationary increments with a moment bound & Lemma~\ref{thm:3.1}\\
+Control of paths with both endpoints free & Proposition~\ref{thm:3.5}\\
+Differentiability and directional limits & Proposition~\ref{thm:4.1}\\
+Translation of the stationary profile & Proposition~\ref{thm:4.2}\\
+Variance and growth of the scales & \eqref{eq:5.1}, \eqref{eq:5.2}, \eqref{eq:5.4}\\
+Selection of heights for the path estimates & Lemma~\ref{thm:6.11}\\
+Spatial regularity and densities of passage values & Proposition~\ref{thm:7.1}, Lemma~\ref{thm:7.2}\\
+Separation of disjoint geodesics & Corollary~\ref{thm:7.9}\\
+Two paths with a prescribed difference in score & Proposition~\ref{thm:8.2}\\
+Control of paths near the point of separation & Lemma~\ref{thm:9.1}\\
+A common lower bound for two conditional laws & Lemma~\ref{thm:10.1}\\
+Convergence of the variance per unit length & Proposition~\ref{thm:11.1}\\
+Comparison with Brownian motion & Proposition~\ref{thm:11.2}\\
+Strict curvature of the shape & Proposition~\ref{thm:12.1}\\
+Tightness and properties of the limits & Theorem~\ref{thm:13.1}\\
+Identification of the law of the limit & Theorem~\ref{thm:14.1}\\
+\hline
+\end{tabular}
+\end{center}
+\medskip

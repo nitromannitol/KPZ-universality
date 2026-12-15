@@ -1,0 +1,78 @@
+\section{A replacement near the launch row}\label{sec:19}
+
+The comparison by reports requires room on both sides of the center. We now treat the centers too close to the launch row for this argument. We replace the beginning of a marked path by an ordinary crossing with strictly larger score. This forces the new ordinary optimizer to visit the region of replacement, which in turn bounds the number of possible centers.
+
+We use the strip, auxiliary variables and absolute weights of Section~\ref{sec:9} at a polynomial height $T$. We use the same cost law at all auxiliary heights. We let $m$ denote height from the launches and $s\coloneqq T-m$ depth from the observations. We retain the convention $e=-d$ and write $X_k\coloneqq H_j-H_i-ek$ when $k=j-i$.
+
+\begin{proposition}\label{st:19.1}
+Let $0<u<1/4$ and $0<\delta<u/4000$, and let $E$ be any event in the ordinary edge coordinates with both endpoints above height $T/2$. For $q\ge2$, $k=j-i>0$ and any $J$,
+\begin{equation}\label{eq:19.1}
+\begin{aligned}[b]
+&\smashoperator[l]{\sum_{p=(x,m),\ \mathrm{type}\colon\ m\le T^\delta}}\E\bigl[|W_p^T|\1_E(1+|Q_j^{p,T}-Q_i^{p,T}-ek|)^{q-2}\bigr]\\
+&\le C_{q,J,u,\delta}T^{4u}\E\bigl[\1_E(1+|X_k|+T^{3u})^{q-2}\bigr]+O(T^{-J}).
+\end{aligned}
+\end{equation}
+For each fixed $0<\theta<1$ we may use the exceptional event $\mathcal{D}$ from the end of Section~\ref{sec:11} at $R=\lfloor T^\theta/8\rfloor$ on the right and omit the event indicator on the left when $k\le R^{v_*}$.
+\end{proposition}
+
+\begin{proof}
+By horizontal translation we can take $i=0$, translating $E$ as well. By the summation following \eqref{eq:9.7}, which uses only \eqref{eq:9.2} and \eqref{eq:9.6}, we can restrict to $|x-i|,|x-j|\le C(T+1)$ with an error $O(T^{-J})$. Both paths visit $p$ on a nonzero term. The remaining list has polynomial size. We can discard events of arbitrarily small inverse polynomial probability under the product law, by the same local moment bounds. We apply Proposition~\ref{st:11.1} with an exponent $0<\nu<\delta$, using $T$ as the outer scale. We write $v\coloneqq v(d)$ and recall the additive score
+\[
+R(\pi)=-\cost(\pi)-d\Delta x(\pi)-b(d)\Delta t(\pi).
+\]
+For a full path to $i$ the price plus cost equals $ei-b(d)T-R(\pi)$.
+
+\emph{Choosing the height of replacement.} By Theorem~\ref{st:8.3}, with $n=T$ there exist at least $c_u\log T$ distinct dyadic records $H\in[T^{u/100},T^u]$ with fixed exponent and constant. For each such $H$, let $(z,H)$ denote the last visit to row $H$ of the marked optimizer to $i$. We call the segment from its launch through this visit its \emph{prefix} at $H$. We claim that for each retained center visited by the optimizer, there exists such a record $H$ with
+\begin{equation}\label{eq:19.2}
+R(\mathrm{prefix})\le C_0A_H\quad\text{and}\quad|z-x|\le CH.
+\end{equation}
+The constants may depend on the error power. This holds simultaneously to any prescribed polynomial accuracy.
+
+Let $h_0$ be the first dyadic integer at least $T^{2\delta}$. For $h\ge h_0$, let $A_h$ and $w_h$ denote the score and width scales in Section~\ref{sec:4}, and write $\Delta_h\coloneqq A_h/w_h$. We define
+\[
+Y_h(y,t)\coloneqq\frac{y-x-vt}{w_h}.
+\]
+We write $\operatorname{diam}_{Y_h}\pi$ for the range of $Y_h$ along $\pi$. At each dyadic $h_0\le h<T^u$ we take the ordinary open slab between heights $h$ and $2h$. For each fixed $x$ there exists a variable $Z_h\ge1$ on the slab with $\Pb(Z_h>z)\le Ce^{-cz}$ for $z\ge1$, such that every simple open crossing $\pi$ starting from $y$ satisfies
+\[
+R(\pi)/A_h\le Z_h\log(2+|Y_h(y,h)|)-c\operatorname{diam}_{Y_h}\pi.
+\]
+Indeed, we apply \eqref{eq:4.12} with $(m,V,W)=(h,A_h,w_h)$, absorbing a bounded change of scaled coordinates between the velocities $j_h/h$ and $v$ by \eqref{eq:4.17} at the contact velocity. For each $r\in\Z$ we use this bound on the unit interval $r\le Y_h(y,h)<r+1$ at threshold $Cz\log(2+|r|)$. Summing over $r$, we have the required tail for sufficiently large $C$. We take $Z_h$ to be the least coefficient at least one making the displayed bound true. For fixed $x$ these variables are independent because open slabs at successive dyadic heights use disjoint edges.
+
+For a candidate $H$, we take the first hits at dyadic levels from $h_0$ through $H$. The first hit of $h_0$ must follow the visit to $p$, since otherwise a return would have length at least $h_0-m>T^\nu$. Between consecutive hits we retain the open crossing starting at the last return to the earlier row. All discarded portions after the first hit of $h_0$, including the one from first to last hit of $H$, have zero net time and length at most $T^\nu$ each. The portion to the first hit of $h_0$ has length at most $Ch_0+T^\nu$. By nonnegativity of costs the upper contribution of all omissions to the score is at most $C(h_0+T^\nu\log T)=o(A_H)$. Their total absolute transverse displacement is $o(w_H)$. Indeed $A_H\ge H^{1/16}\ge T^{u/1600}$ for large $T$ by \eqref{eq:8.4}, $2\delta<u/1600$, and $w_H\ge cA_H$. The retained crossings are above all displaced addresses.
+
+Let $D'$ denote the sum of the diameters $\operatorname{diam}_{Y_H}\pi$ of the retained crossings. At the visit to $(x,m)$ we have $|Y_H(x,m)|=O(T^\delta/w_H)$. By the bound on omitted displacements, $|Y_H|$ at every retained start is therefore at most $D'+C$. By \eqref{eq:4.18} the logarithm in the slab estimate at $h$ is therefore at most $C(1+\log(H/h)+\log(2+D'))$. For $H=2^r$, let $\kappa$ be as in \eqref{eq:8.16}. The full prefix score divided by $A_H$ is bounded above by
+\[
+o(1)+C(1+\log(2+D'))\sum_{h_0\le2^l<H}(1+r-l)\,2^{-\kappa(r-l)}Z_{2^l}-c'D'.
+\]
+Indeed, $A_h/A_H\le C(h/H)^\kappa$ controls the positive terms. For each crossing the diameter term satisfies
+\[
+\frac{A_h}{A_H}\operatorname{diam}_{Y_h}\pi=\frac{\Delta_h}{\Delta_H}\operatorname{diam}_{Y_H}\pi\ge c\operatorname{diam}_{Y_H}\pi
+\]
+by \eqref{eq:8.16}. Let $B_r$ denote the weighted sum of $Z_{2^l}$ in the preceding upper bound. By geometric summation,
+\[
+\sum_{r:\,2^r\text{ retained}}B_r\le C_\kappa\sum_{h_0\le2^l<T^u}Z_{2^l}.
+\]
+Independence and the exponential Markov inequality at a fixed small parameter bound this last quantity by $C'\log T$ except with arbitrarily small inverse power probability on increasing $C'$. We sum that error over the retained stations $x$. For each such $x$ there exists a retained record with $B_r\le C'/c_u$. Maximizing the resulting upper bound over $D'\ge0$, we obtain the first assertion of \eqref{eq:19.2}. The second follows by the length estimate from $p$ to the specified last visit.
+
+\emph{A new trial at a fixed location.} For every retained term we now sum over all deterministic choices $p,H,z$ satisfying the location restriction in \eqref{eq:19.2}. In each summand we keep the indicators of nonzero weight, the specified last visit and the prefix score bound. The sum dominates the original contribution, up to the estimated error.
+
+For a given choice, let $\mathcal{P}$ denote the set of ordinary strip edges with both heights between $0$ and $H$ and both stations within $C_1H+2$ of $x$. We include the launch edges. Let $y$ be an integer nearest to $z-vH$. By Lipschitz continuity and $\psi_d(v)=0$, we have $H\psi_d((z-y)/H)=O(1)$. We apply Lemma~\ref{st:8.2} with its reference station $y$, starting station $y$, displacement $z-y$, $D=1$ and $F=C_0+3$. This is possible since $A_H\to\infty$. The tube in that lemma has width $O(w_H)=O(H)$, and the first step of the trial crossing is an ordinary launch. We take $C_1$ large enough to contain the entire tube and the local addresses used for the weight and its detours. Let $\mathcal{E}$ denote the event that there exists an ordinary open crossing from $(y,0)$ to $(z,H)$ in $\mathcal{P}$ with score at least $(C_0+3)A_H$. We have $\Pb(\mathcal{E})\ge p_0>0$ and $\mathcal{E}$ depends only on $\mathcal{P}$.
+
+We replace the costs in $\mathcal{P}$ by an independent draw of the ordinary costs there conditioned on $\mathcal{E}$. We keep the ordinary exterior and use the ordinary graph everywhere. For each fixed choice the marginal law of this new array has density $\1_{\mathcal{E}}/\Pb(\mathcal{E})$ relative to the ordinary law. Let $H_l^{\mathrm{new}}$ denote its arrival prices and let $X_k^{\mathrm{new}}\coloneqq H_j^{\mathrm{new}}-H_i^{\mathrm{new}}-ek$. The old winning suffix after the last visit $(z,H)$ stays strictly above $H$ and uses ordinary incidences. Its initial edge from $H$ to $H+1$ is unchanged. We append that suffix to the new trial. By \eqref{eq:19.2}, we have $H_i^{\mathrm{new}}\le Q_i^{p,T}-3A_H$. By \eqref{eq:11.1} this is below the old ordinary minimum by at least $A_H$. The new ordinary optimizer to $i$ must therefore use an edge in $\mathcal{P}$, as any path avoiding all changes still has its old ordinary price.
+
+There are $O(H^2)$ edges in $\mathcal{P}$ and all costs in either ordinary array are $O(\log^2T)$. We test the two ordinary winners in each other's arrays. By simplicity the cost change on each is at most $CH^2\log^2T$. Using also \eqref{eq:11.1} at $i,j$, we have
+\[
+|Q_j^{p,T}-Q_i^{p,T}-ek-X_k^{\mathrm{new}}|\le C(H^2\log^2T+T^\nu)\le T^{3u}.
+\]
+For each fixed choice the density bound allows us to impose the conclusions of Proposition~\ref{st:11.1} on the new ordinary array with any prescribed inverse power accuracy. For this error the multiplier and centered moments still involve the old array. We use H\"older's inequality under the joint sampling, with the old marginal moment bound and the new marginal failure bound, before imposing any of the selection indicators.
+
+\emph{Counting the old centers.} We bound $|W_p^T|$ by $CU_*^2$. The event $E$ remains unchanged since $H\le T^u<T/2$. We retain the visit of the new winner to $\mathcal{P}$, the event $E$, the new path bounds and the test $(1+|X_k^{\mathrm{new}}|+T^{3u})^{q-2}$. We drop the remaining old indicators. Since this leaves a test of the new array alone, we may integrate against the ordinary law with an extra factor $CU_*^2/p_0$. This is why we summed over deterministic choices before resampling.
+
+For a given ordinary output, each visit of its optimizer to $i$ at height at most $H$ lies within $CH+T^\nu$ of the launch station by Proposition~\ref{st:11.1}. A visit to $\mathcal{P}$ allows $O(H)$ choices of $x$, then $O(H)$ choices of $z$. The number of types is bounded. We have at most $T^\delta$ choices of $m$ and $O(\log T)$ records. Including the density and weight factors, the resulting bound on the multiplicity is
+\[
+CU_*^2T^{2u+\delta}\log T\le CT^{4u}.
+\]
+This proves \eqref{eq:19.1}.
+
+For the last assertion, the upper region of depth $R=\lfloor T^\theta/8\rfloor$ lies above height $T/2$ for large $T$. A nonzero determinant means the two paths are disjoint between the observations and the fork. In particular they are disjoint through their first hits of $R$ since the fork lies deeper. The implication at the end of Section~\ref{sec:11} therefore forces $\mathcal{D}$ apart from overwhelming errors. We insert its indicator in the old expectation and apply \eqref{eq:19.1}. At $q=2$ the main bound is $CT^{4u}\Pb(\mathcal{D})$.
+\end{proof}

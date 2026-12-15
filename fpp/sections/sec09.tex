@@ -1,0 +1,241 @@
+\section{Translating a strip one station at a time}\label{sec:9}
+
+We relate two ways of translating the passage times in a strip by one lattice unit. We can move the endpoints of the paths one at a time, or we can change the prices at their starting points one at a time. The two procedures give the same law for the final collection of passage times. In Proposition~\ref{st:9.1}, we compute the difference of two integrals along the respective collections of intermediate passage times. We use the strip calculation in \cite{BYZ26a} and the construction of the cut between two rows in \cite[Appendix~A]{Fro26}. We include the contribution from the row containing the endpoints. We show that this contribution can be strictly negative even when the costs are uniform.
+
+Throughout Sections~\ref{sec:9}--\ref{sec:22}, we use the minimum-cost convention for the arrival prices. We write $e\coloneqq-d$, where $d$ ranges over a fixed compact subinterval of $(-\mu(1,0),\mu(1,0))$ for the original law. We assume the original cost $\tau$ is nonnegative, has an absolutely continuous distribution and satisfies $\E\tau^{p_0}<\infty$ for some $p_0>1$. For a scale parameter $n\ge1$, we use \eqref{eq:2.1} with
+\[
+M=\log^2(2+n)\quad\text{and}\quad U_*\coloneqq M+1.
+\]
+We write $\tau^{[M]}$ for a cost with this law. We let $F_M,S_M,\rho_M$ denote its distribution function, survival function and a Borel density, respectively. We call an array of independent costs of this law an \emph{ordinary array}. We keep the same law in all auxiliary strips in a given comparison. In the application with observation radius $N$ and minimum separation $n=\lceil\sqrt{2N}\rceil$, we take $M=\log^2(2+N)$. Then $M=O(\log^2(2+n))$. The arguments of this section apply to all admissible caps after increasing $M_0$. By a \emph{polynomial range} of strip heights we mean $n^c\le T\le n^B$ for fixed $0<c<B$.
+
+\subsection{The graphs and the finite reduction}\label{sec:9.1}
+
+\begin{definition}
+We call the first coordinate of a lattice site its \emph{station}. Let $T\ge1$ be an integer. We call rows $1,\dots,T$ the \emph{physical rows} of the strip. We include all undirected lattice edges between their sites, with the costs of the ordinary array. A path starting at $(r,0)$ pays the initial price $er$ and the cost of the vertical edge to $(r,1)$, and then stays in the physical rows. We call this first step a \emph{launch}. We call the strip with these edges and launches the \emph{ordinary graph}. We call the sum of the initial price and the costs of all steps the \emph{arrival price} of the path.
+
+Let $H_i$ denote the minimum arrival price at $(i,T)$, where we minimize also over $r\in\Z$. Let $\widehat{H}_i$ denote the analogous minimum with the same initial prices and unrestricted paths from $(r,0)$ in the plane. We use the same costs on common edges. For $i\le j$, let $k\coloneqq j-i$ and define
+\[
+X_k\coloneqq H_j-H_i-ek.
+\]
+
+We suppress the left endpoint $i$ in this notation. Translating the environment horizontally adds the same deterministic constant to both arrival prices in law. In particular, the law of $X_k$ depends only on $k$. We write $T(w,v)$ for the full-plane passage cost when $T$ has two vertex arguments.
+\end{definition}
+
+\begin{definition}
+Fix a vertex $p=(x,m)$ with $1\le m\le T$. We refer to $p$ as the \emph{center} of the following modification. We call the edges connecting rows $m$ and $m-1$ the \emph{links} of this cut. At station $r<x$ of row $m$ we move the lower endpoint of the link to station $r+1$. For $r>x$ we leave the link unchanged. At $p$ we allow three choices. We use graph $0$ if there is no lower link, graph $c$ if we include a link $c$ to station $x$, and graph $d$ if we include a link $d$ to station $x+1$. Each link at $m=1$ represents a launch with the initial price of its lower station. We use independent costs even for two links with the same lower endpoint.
+
+We denote the left, right and upper edges at $p$ by $a,b,u$, respectively. When $m=T$ we add a leaf representing the observation at station $x$, attached to $p$ by the edge $u$ of initial cost zero. We use the same letters for the five edges and their costs. Only in the description of the local graph and its edge variables do we use $d$ for an edge. We let $Q$ denote the vector of minimum arrival prices on the observation row, using the added leaf when present.
+\end{definition}
+
+Figure~\ref{fig:5} shows why we can move the cut horizontally by deleting a single link and inserting a single link.
+
+The straight-line drawings are planar. At each cut the lower endpoints are nondecreasing in the upper endpoints, with equalities allowed only for links meeting at the same lower vertex. We use the polygonal separation argument of Section~\ref{sec:2} also for such graphs. For disjoint paths with alternating ends on a rectangle one may extend the ends a short distance normally to the boundary of a larger rectangle, keeping every other contact strictly inside. By the Jordan curve theorem \cite[Theorem~63.4]{Mun00}, closing one arc along the new boundary gives opposite crossing parities near the ends of the other arc, which forces an intersection. A crossing on this embedded lattice is a common vertex, including in the case of overlapping edges.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.84cm,
+  grayline/.style={gray!70,line width=0.4pt},
+  blackline/.style={black,line width=0.9pt},
+  newlink/.style={teal!60!black,line width=1.4pt},
+  vertex/.style={circle,fill=black,inner sep=0pt,minimum size=2.7pt},
+  centervertex/.style={circle,fill=teal!60!black,inner sep=0pt,minimum size=5pt},
+  linkspanel/.pic={
+    \foreach \y in {0,1,2} \draw[grayline] (-1.5,\y) -- (1.5,\y);
+    \draw[grayline] (-1,1) -- (-1,2);
+    \draw[grayline] (1,1) -- (1,2);
+    \draw[blackline] (0,1) -- (0,2);
+    \draw[blackline] (-1,1) -- (1,1);
+    \draw[blackline] (-1,1) -- (0,0);
+    \draw[blackline] (-1.5,0.5) -- (-1,0);
+    \draw[blackline] (1,1) -- (1,0);
+    \foreach \p in {(-1,2),(0,2),(1,2),(-1,1),(1,1),(-1,0),(0,0),(1,0)} \node[vertex] at \p {};
+    \node[anchor=base] at (0,-0.36) {$x$};
+    \node[anchor=base] at (1,-0.4) {$x+1$};
+  }]
+  % Graph c
+  \pic at (0,0) {linkspanel};
+  \draw[newlink] (0,1) -- (0,0);
+  \node[vertex] at (0,0) {};
+  \node[centervertex] at (0,1) {};
+  \node[text=teal!60!black] at (0.27,0.5) {$c$};
+  \node at (0,2.5) {Graph $c$};
+  \node[anchor=east] at (-1.65,1) {$m$};
+  \node[anchor=east] at (-1.65,0) {$m-1$};
+  % Graph 0
+  \pic at (5,0) {linkspanel};
+  \node[centervertex] at (5,1) {};
+  \node at (5.27,1.6) {$u$};
+  \node at (4.55,1.25) {$a$};
+  \node at (5.55,1.25) {$b$};
+  \node at (5,0.72) {$p$};
+  \node at (5,2.5) {Graph $0$};
+  % Graph d
+  \pic at (10,0) {linkspanel};
+  \draw[newlink] (10,1) -- (11,0);
+  \node[vertex] at (11,0) {};
+  \node[centervertex] at (10,1) {};
+  \node[text=teal!60!black] at (10.3,0.27) {$d$};
+  \node at (10,2.5) {Graph $d$};
+\end{tikzpicture}
+\caption{The links at rows $m-1$ and $m$ for $1<m<T$. The labels below the bottom row give the stations. Reading from left to right, we delete $c$ and then insert $d$. The other links are the same in each graph.}\label{fig:5}
+\end{figure}
+
+\emph{Localization of the minimizing paths.} We begin with an estimate uniform over the modified graphs, the ordinary strip and the plane. For a fixed terminal $v$, an integer $l_0\ge1$ and a path starting at a vertex $w$, we write $v_1,w_1$ for the two horizontal coordinates. We have
+\begin{equation}\label{eq:9.1}
+\Pb\bigl\{\exists\text{ simple path }w\to v\text{ of length }l\ge l_0\text{ with }\cost-e(v_1-w_1)<cl\bigr\}\le C\exp(-cl_0).
+\end{equation}
+In \eqref{eq:9.1} we omit the initial price from the cost. Only the first edge may be a launch. A bounded number of prescribed costs may be set to zero.
+
+Indeed, for a fixed $c'>0$ since $d$ belongs to a fixed compact interval in the interior of the label range, we have $\mu^{[M]}(z)-ez_1\ge c'|z|_\infty$ by the horizontal bound and norm equivalence. Fix a large integer $R$. We omit a possible launch and read the path backwards from $v$. We cut off a piece at the first displacement $R$ in maximum norm and repeat the procedure until no further cut is possible. We partition the plane into half-open mesh boxes of side $R$. Each complete piece lies in the enlargement by $2R$ of the mesh box of side $R$ containing its start. We call a box exceptional if its distance to the center or to a prescribed exceptional edge is at most $10R$. In any other box, the enlarged graph can be regarded as a subgraph of the ordinary lattice, possibly after shifting the lower rows one station. We complete this graph to a plane by adding independent edges. This can only decrease the minimum cost. By \eqref{eq:2.5}, summing over pairs of vertices of the enlarged box, the chance of a path there of displacement $z$ with $|z|_\infty=R$ costing less than $\mu^{[M]}(z)-c'R/2$ is at most $p_R\to0$. The change of coordinates affects both the norm and the tilt by $O(1)$. Decreasing $c'$ first if necessary, we can absorb this error for large $R$. We call a complete piece in a nonexceptional box \emph{deficient} if its cost after subtracting the tilt, in the direction towards $v$, is less than $c'R/2$.
+
+We now bound the probability of finding several such pieces. Even if a path returns to a box, the different pieces use disjoint sets of edges. We recall the disjoint occurrence inequality of van den Berg and Kesten \cite{vdBK85} in the form needed here.
+
+For increasing events $A,B$ on a finite set of independent fair bits, we write $A\circ B$ for the event that there exist disjoint sets of coordinates equal to one which force $A$ and $B$, respectively. Let $A_i,B_i$ be the sections obtained by fixing the last bit to $i$, and let $a_i,b_i$ denote their probabilities. The zero section of $A\circ B$ equals $A_0\circ B_0$. Its one section is contained in $(A_1\circ B_0)\cup(A_0\circ B_1)$, since at most one of the two sets uses the last bit. The intersection of the two events in the union contains $A_0\circ B_0$. By induction on the number of bits,
+\[
+\Pb(A\circ B)\le\frac{a_1b_0+a_0b_1}{2}\le\frac{(a_1+a_0)(b_1+b_0)}{4}=\Pb(A)\Pb(B).
+\]
+We use $(a_1-a_0)(b_1-b_0)\ge0$ in the second inequality. The union of the two disjoint sets of coordinates forces the disjoint occurrence. This proves the product bound for any finite list, including repetitions. To apply this bound, we realize costs as decreasing quantiles of independent uniform random variables, rounding the uniforms down to finite binary precision. The rounded costs decrease to the true costs almost surely. Every strict cost inequality witnessed by a finite path persists at sufficiently high precision. The product bound follows by passing to the limit.
+
+If the path has $s$ complete pieces, there are at most $C^s$ lists of successive boxes since neighboring choices are bounded in number. By simplicity, at most $CR^2$ starts are in exceptional boxes. For a small fixed $\theta>0$, when $s>2CR^2/\theta$ a fraction $\theta$ of deficient or exceptional pieces implies the disjoint occurrence of at least $\theta s/2$ events of deficient crossings. Choosing $R$ large, the sum over lists and subsets is at most $(2C)^sp_R^{\theta s/2}\le e^{-c_Rs}$. In the orientation towards $v$, a piece that is neither exceptional nor deficient costs at least $c'R/2$ after tilt and every other piece loses at most $|e|R$. A launch can lose another $|e|$. When $sR\ge c_1l$ for fixed $c_1>0$, we obtain \eqref{eq:9.1} by choosing $\theta$ small and summing over $s$, adjusting the prefactor at bounded lengths. For $sR<c_1l$ the horizontal tilt is at most $|e|((s+1)R+1)$. The number of simple length-$l$ paths ending at $v$ is at most a fixed degree bound to the power $l$. At large fixed $\lambda$ the ordinary cost has Laplace transform at $-\lambda$ smaller than half the reciprocal of that degree bound, uniformly in the caps. Dropping the prescribed exceptional entries changes the resulting exponential estimate only by a constant. This excludes a cost below a small constant times $l$. Taking $c_1$ sufficiently small proves \eqref{eq:9.1}.
+
+Let $V_l$ denote the total cost of a prescribed trial of $l$ distinct ordinary edges. Then
+\[
+\E\exp(\tau^{[M]}/U_*)\le1+(\exp(1)-1)\E(\tau+1)/U_*\quad\text{and}\quad\Pb\{V_l>C(l+z)\}\le Ce^{-c(l+z)/U_*}\quad\text{for}\quad z\ge1.
+\]
+The first bound is the chord estimate for the exponential on $[0,1]$. A fixed number of extra entries bounded by $5U_*$ changes only the prefactor in the second bound. For each fixed $\eta>0$ and each list of polynomial length, the probability that some trial costs more than $C(l+n^\eta)$ decays faster than every inverse power of $n$.
+
+At an observation $(j,t)$ we use a vertical trial from a station within bounded distance of $j$. We allow two costs at the center to vary, one of the horizontal costs $a,b$ and a second cost among $c,d,u$. At a missing or variable edge we use a neighboring column. The other horizontal edge is available to reach the center. At a leaf we use this construction up to its base. We call a path minimizing the arrival price a \emph{winner}, and use its number of steps for the winning length. Comparison with \eqref{eq:9.1} shows that the minimum is attained and, for $z,q\ge1$,
+\begin{equation}\label{eq:9.2}
+\Pb\{\text{winning length}>C(t+z)\}\le Ce^{-c(t+z)/U_*}\quad\text{and}\quad\|Q_j-ej\|_q\le C_q(t+U_*).
+\end{equation}
+For the lower tail of $Q_j-ej$, a value below $-z$ requires a path of length at least $cz$ violating \eqref{eq:9.1}, up to bounded errors from price perturbations. For the positive tail we use the trial. The localization is simultaneous under any bounded perturbations of the launch prices and nonnegative variations of the indicated two costs. Indeed, we set the varied costs to zero for the lower bound and avoid both in the upper trial. If a leaf cost varies to infinity, the price estimate applies only to its base. These arguments cover deletions, insertions and zero-edge contractions. At fixed ordinary or independently sampled continuous auxiliary costs, distinct simple candidates tie with probability zero by conditioning on an edge of their symmetric difference and taking a countable union. The zero-cost observation leaf adds no choice of path.
+
+\subsection{The ordered identity}\label{sec:9.2}
+We regard a profile as a vector indexed by $\Z$. We call a function of a profile \emph{invariant} if it is unchanged by adding a common constant to every coordinate. Let $\phi$ be a real function of finitely many coordinates, of class $C^1$ with bounded first partial derivatives in those coordinates. We require that $\phi$ be invariant. We write $\partial_l\phi$ for differentiation in coordinate $l$ before any centering.
+
+\begin{definition}
+In defining the following two expected integrals we allow any invariant Lipschitz test of finitely many coordinates. For each $j\in\Z$, let $M_j(\phi)$ be the expectation of $\int\phi(Q)\,dQ_j$ while $Q_j$ moves from $H_j$ to $H_{j+1}$, with $Q_l=H_{l+1}$ for $l<j$ and $Q_l=H_l$ for $l>j$. Let $I_j(\phi)$ denote the expected integral of the same one-form $\phi(Q)\,dQ_j$ on output profiles when the starting prices $er$ are changed, one by one in increasing order of $r$, to $e(r+1)$ by linear motions.
+\end{definition}
+
+By \eqref{eq:9.2} only finitely many of these motions affect the tested coordinates almost surely. Each output moves monotonically with total signed displacement $e$.
+
+For any two stations $i,j$ and any ordered pair of varied edge costs $(y,z)$ at $p$, we define the minor of the derivative of the arrival prices by
+\[
+D^{ij}_{yz}\coloneqq\partial_yQ_i\,\partial_zQ_j-\partial_zQ_i\,\partial_yQ_j.
+\]
+We use derivatives at differentiability points. These suffice for the area integrals below.
+
+\begin{definition}
+Fix $i<j$. For a bounded Borel function $g$ of finitely many output coordinates, we define $A_{ij}(g)$ by the following sum. At each center we include one contribution per pair in the table below. We call the choice of the graph and pair an \emph{option}. We also refer to these graphs as the \emph{displaced graphs} and their profiles as \emph{displaced profiles}. For each option we integrate $g(Q)$ times the specified multiplier against $S_M(y)F_M(z)\,dy\,dz$ on $[0,\infty)^2$ and the ordinary product law on the remaining random costs.
+\begin{center}
+\begin{tabular}{c|c|c}
+graph & $(y,z)$ & multiplier\\ \hline
+$0$ for $m<T$ & $(a,u),(b,u)$ & $D^{ij}_{au},-D^{ij}_{bu}$\\
+$c$ & $(a,c)$ & $D^{ij}_{ac}$\\
+$d$ & $(b,d)$ & $-D^{ij}_{bd}$
+\end{tabular}
+\end{center}
+For the last two options at $m=T$ the leaf cost is zero. At $m=T$ we include an additional contribution in graph $0$ at each of $x=i,j$. We delete the leaf and let $h_p,h_p'$ be the base prices with the two horizontal costs in the orders $(a,b)$ and $(b,a)$. Let $J$ denote the indicator that the path to the other tested terminal passes through $p$. Exchanging $a,b$ leaves this indicator and the other outputs unchanged, since any such path using $p$ uses both horizontal edges. We define $\sigma\coloneqq-1$ for $x=i$ and $\sigma\coloneqq1$ for $x=j$. We let $Q_{\ne x}$ denote the vector excluding coordinate $x$ and $\E_{\mathrm{rest}}$ expectation over the entries other than $a,b$. We use $g(Q_{\ne x},t)$ for evaluation with $t$ inserted in position $x$. We define the additional contribution by
+\begin{equation}\label{eq:9.3}
+\frac{\sigma}{2}\E_{\mathrm{rest}}\int_{[0,\infty)^2}J\bigl[S_M(a)\rho_M(b)-\rho_M(a)S_M(b)\bigr]\int_{h_p}^{h_p'}g(Q_{\ne x},t)\,dt\,da\,db.
+\end{equation}
+We call this extra contribution the \emph{leaf term}, or \emph{paired leaf term} to emphasize that it includes both orders of $a,b$. We refer to the four entries of the table as the \emph{non-leaf options}, including the last two when $m=T$. Throughout this definition we use the displayed Lebesgue densities even where the ordinary density of one of the varied coordinates vanishes.
+
+We define $A_{ij}^+$ by using the absolute values of the four multipliers and, for \eqref{eq:9.3}, the absolute value of the density and the unoriented interval with endpoints $h_p,h_p'$.
+\end{definition}
+
+In particular, $A_{ij}^+$ denotes the sum of the absolute contributions before cancellation. The superscript does not denote the positive part of $A_{ij}$. We extend these functionals to integrable cylinder functions whenever the corresponding absolute integral is finite.
+
+\begin{proposition}\label{st:9.1}
+At fixed $n$ and $T$, both $A_{ij}$ and $A_{ij}^+$ have finite total variation. For every $\phi$ as above we have
+\begin{equation}\label{eq:9.4}
+M_j(\phi)-I_j(\phi)=\sum_{l\ne j}\operatorname{sgn}(l-j)A_{\min(j,l),\max(j,l)}(\partial_l\phi).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The two boundary contributions.} Fix $K>0$. We first clip every observed price to $[-K,K]$, setting a disconnected observation at $K$. At a cut we start with the upper stations $r<x$ linked to station $r+1$ below and all others to station $r$. To advance the dividing position from $x$ to $x+1$, we raise the link cost at $x$ to infinity and then lower the shifted link cost from infinity to an independent sampled value. We integrate $\phi(Q)\,dQ_j$ along the output motion and sum its expectation over $x$. For the cut above the top row we use zero-cost observation links. Only the moving observation can change, and its two opposite motions through $K$ give the clipped integral defining $M_j$. For the bottom cut we regard the remaining vertical edges as launches indexed by their upper endpoints. The initial and final sampled costs in a single motion can be coupled identically because the two expected integrals are added separately. Deletion and insertion then retrace the common part of the motion of one effective launch price, leaving exactly the motion from $ex$ to $e(x+1)$ plus that same edge cost. We obtain the clipped version of $I_j$.
+
+\emph{Moving the cut through a row.} We subtract the sum below row $m$ from the sum above it. At the center we take $u$ initially at its sampled value $u_*$, or zero for a leaf. With both lower links absent, we denote by $A,B,E$ the states with horizontal costs $(0,b_*)$, $(a_*,0)$ and $(a_*,b_*)$, where stars denote ordinary independent draws. We denote by $C,D$ the two states obtained from $E$ by adding the sampled lower edge $c,d$, respectively. Contracting the left zero edge at $A$ identifies $x-1,x$ with $x$, adding one to the labels on its left in this row. The links below become ordinary and the upper cut is at $x$. Contracting the right zero edge at $B$ identifies $x,x+1$ with $x+1$ and gives the upper cut at $x+1$. We can realize the upper motion by removing $u$ at $A$, raising $a$, lowering $b$, and reinserting $u$ at $B$. During the two intermediate motions the center is a degree-two transit vertex, so the profile depends on $a,b$ only through $a+b$. Interchanging $a_*,b_*$ reverses the motion of that sum. Their two integrals have sum zero in expectation.
+
+The lower motion goes from $C$ through $E$ to $D$. We add a correction $B\to D$ by inserting $d$ and then raising $b$, and subtract the correction $A\to C$ obtained by inserting $c$ and raising $a$. The first correction at $x$ has the same expectation as the second at $x+1$. When the horizontal cost is zero, the two lower links become parallel edges with a common lower station, so only their minimum matters. This remains valid for two launches. During the subsequent horizontal motion the two costs are independent ordinary copies in both descriptions. It follows that the corrections cancel after summing over centers.
+
+\emph{The signed areas.} We are left with the loop $A\to B\to D\to E\to C\to A$. We insert opposite traversals through $E$. In the $(a,u)$ rectangle we start at $(0,u_*)$, increase $u$, then increase $a$, then lower $u$ and finally lower $a$. The orientation is clockwise. The $(b,u)$ rectangle has the reverse orientation. In $(a,c)$ we start at $(a_*,\infty)$, decrease $c$ and then $a$ before returning by the two other sides. The orientation is again clockwise. The $(b,d)$ rectangle has the reverse orientation. Thus the signs relative to counterclockwise, in this order, are $-,+,-,+$. For each ordered pair $(y,z)$ we use the rectangle $[0,y_*]\times[z_*,\infty)$, where $y_*,z_*$ denote the values sampled above. We first work with a finite upper endpoint for the second interval and justify the removal of this restriction below. On each affine piece of the clipped profile, we integrate the one-form around the boundary and obtain the area integral of
+\[
+\partial_y(\phi(Q)\partial_zQ_j)-\partial_z(\phi(Q)\partial_yQ_j)=\sum_l\partial_l\phi(Q)D^{lj}_{yz}.
+\]
+Indeed, we integrate the first derivative along horizontal slices and the second along vertical slices using the fundamental theorem of calculus. Interior sides cancel because the tangential derivatives of the two traces coincide. Averaging over the ranges of the rectangles, we obtain the density $S_M(y)F_M(z)\,dy\,dz$ except at a leaf, where the second factor is one. For $l<j$ the orientations are the negatives of the four prescribed signs, and for $l>j$ interchanging the terminal order negates the determinant. This proves the asserted sign in \eqref{eq:9.4}.
+
+\emph{Removal of the truncations.} At each fixed clipping level, by \eqref{eq:9.2} we have a finite list of relevant paths almost surely, uniformly in the two costs at each cut. The minimum of the resulting affine costs, followed by clipping, gives a finite polygonal subdivision of each finite rectangle. With the varied values sampled from Lebesgue densities, all distinct simple candidates are untied almost surely by the same symmetric-difference argument as in \eqref{eq:9.2}. Fubini therefore permits reading each unclipped derivative in the area formula as a path usage indicator. A large enough finite value realizes deletion on that list, using the upper clip at a leaf. Each individual monotone portion has variation at most $2K$ per coordinate. A remote center can change a tested coordinate only by a visit at a distance proportional to its remoteness, which has exponentially small probability at fixed $n,T$. The sums of the integrals of the corrections and of the motions at each cut converge absolutely in expectation.
+
+We next construct a summable majorant for the non-leaf area integrals. A nonzero determinant requires both paths to visit $p$. Their optimal prefixes there agree, and a shared outgoing edge would make both usage rows identical. We conclude that $p$ is the last common vertex. We allow one of the paths to end at $p$. Both varying edges must be used. For $z=c,d$ we can bypass $z$ by using the other link from its lower station and the adjacent horizontal edge, even at a launch. For $z=u$ we use the three other sides of an upper square. We denote the cost of the edges in the detour other than $y$ by $R_0$. At most three ordinary costs enter $R_0$. In each case
+\[
+z\le y+R_0.
+\]
+Otherwise, inserting the detour and erasing loops would decrease a minimum. Since $S_M$ vanishes above $U_*$, we need only $y\le U_*$ and $z\le4U_*$. Together with the estimate for visits to distant centers, we have a summable majorant independent of $K$.
+
+We now identify the contribution of the leaf with \eqref{eq:9.3}. At the leaf the two minors involving $u$ in increasing terminal order equal $\sigma J$ before clipping, and vanish unless $x=i$ or $j$. For the rectangle in $(a,u)$ we have horizontal measure $S_M(a)\rho_M(b)\,da\,db$, and for the rectangle in $(b,u)$ we have $\rho_M(a)S_M(b)\,da\,db$. We change variables from $u$ to $t\coloneqq h_p+u$ and average with the exchanged orders. Antisymmetry cancels the integral above both lower limits, leaving precisely \eqref{eq:9.3} with interval clipped to $[-K,K]$, other observations clipped, and the indicator that the other terminal is unclipped. Since $|h_p-h_p'|\le|a-b|$ and the density is supported in $[0,U_*]^2$, we can remove the clips by dominated convergence. The top and bottom integrals converge by \eqref{eq:9.2}, the horizontal cost bound, monotonicity at the bottom and the bounded first derivatives of $\phi$. Summing over $m$ proves the identity and finiteness.
+\end{proof}
+
+\emph{The sign of the leaf term.} For this paragraph, let $r\coloneqq\rho_M/S_M$ on the set of positive survival. We call $r$ the hazard rate. Suppose that it has a nondecreasing version. Then \eqref{eq:9.3} is nonpositive on nonnegative functions. For $x=i$ a transit to $j$ uses first $a$, then $b$. In the opposite order, $j=i+1$ forces a repeat, and for $j>i+1$ the prefix to $i+1$ and suffix from $i-1$ to $j$ have alternating boundary ends. We draw the shifted links as straight segments in a rectangle containing the path. We extend the launch down and the top endpoints up by short disjoint segments to put other contacts in the interior. The two arcs would have to intersect. For $x=j$ the order is reversed by the same argument. A winning transit still wins after the exchange because its total is unchanged and the same holds for every competitor to the other terminal. By comparing its prefix before and after the exchange, we have $\sigma(h_p'-h_p)=-(b-a)$. Now the density difference equals $S_M(a)S_M(b)(r(b)-r(a))$. In particular the contribution vanishes if the hazard is constant. We make no monotonicity assumption on the hazard of a modified law.
+
+\emph{A check at height one.} We verify the sign directly at $T=1$, $e=0$ and $j=i+1$. By \eqref{eq:9.4} with the linear test $Q_j-Q_i$ at $j$, we have $A_{ij}(1)=\E(H_j-H_i)^2/2$, since $Q_i=H_j$ during the motion. We can also carry out the following calculation for bounded atomless singular laws by using the corresponding product measures. In this calculation alone we write $\nu,S,F$ for the law, survival function and distribution function. Let $A,B$ denote independent copies of the minimum at the end of a half-line with launches everywhere. Let $W$ be an independent cost. We write $C$ for the distribution function of $A$, $s\coloneqq1-C$ and $G(t)\coloneqq\Pb(A+W>t)$ for $t\ge0$. With functions extended by zero on the left when convolving on the half-line, the first launch and the remaining half-line give
+\[
+s=SG,\qquad G=1-\nu*C\qquad\text{and}\qquad FG=C-\nu*C.
+\]
+The function $C$ is continuous by atomlessness and the minimum recursion. By removing the horizontal edge between $i,j$ we obtain $|H_i-H_j|\overset{\mathrm{law}}{=}\min(|A-B|,W)$. We write $P(dt)\coloneqq S(t)\,dt$. For a measure $\eta$ we let $t\eta$ denote its product with the identity function. Then
+\[
+\tfrac12\E(H_j-H_i)^2=2\int s(t)\,[(tP)*dC](dt).
+\]
+Indeed the contribution from $A<B$ is $\E\int_0^{(B-A)_+}yS(y)\,dy$.
+
+In a non-leaf rectangle at height one the launch at the center must win both prices, one path using the varying horizontal and one avoiding it. This requires graph $d$ at $i$ or graph $c$ at $j$, both with multiplier one. A launch of cost $z$ must beat the opposite half-line with its incident cost, and its price after the step of cost $y$ must beat the reached half-line. This has probability $G(z)s(z+y)$. The two rectangles give $2\int s(t)(P*(FG))(t)\,dt$. In the missing-launch graph at $i$, transit requires $A+a+b<B$ and $h_p'-h_p=b-a$. By reflection the contribution at $j$ is the same. Let $K\coloneqq P*(t\nu)-(tP)*\nu$. The sum of the two paired terms is
+\[
+-2\E\iint_{a+b<B-A}(b-a)P(da)\nu(db)=-2\int s(t)(K*dC)(dt).
+\]
+We write $\partial$ for the distributional derivative on the line. Then $\partial P=\delta_0-\nu$, $\partial(tP)=P-t\nu$, and $\partial K=t\nu-P*\nu$. Thus, identifying functions with densities,
+\[
+P*(FG)-K*dC=(P-t\nu)*C=(tP)*dC.
+\]
+This proves the equality directly. For uniform costs on $[0,1]$ the antisymmetric density is $b-a$ on the square. Since $\int_{a,b\ge0,\,a+b<w}(b-a)^2\,da\,db=w^4/12$ for $0\le w\le1$, each leaf contributes $-\E[(B-A)_+^4]/24$. The sum is $-\E|A-B|^4/24<0$, since $A$ is nonconstant. Indeed $A$ is small if the first launch has small cost, and large if both that cost and the incident horizontal cost are large.
+
+\subsection{Realization on a single product space}\label{sec:9.3}
+For the conditional arguments below, we need to use the same coordinates in all the graphs, including the ones with a missing link.
+
+\begin{definition}
+We index each cut link by its upper endpoint. We call the index of an edge its \emph{address}. At each address we keep the ordinary cost and an independent supply of auxiliary variables for each center and option using this address. If a link is missing, we leave the data at that address unused. The ordinary graph uses no auxiliary variables. We define two densities by
+\[
+f_M(t)\coloneqq\frac{\1_{\{0\le t\le5U_*\}}}{5U_*}\quad\text{and}\quad m_M(t)\coloneqq\tfrac12(\rho_M(t)+f_M(t)).
+\]
+For each non-leaf rectangle we draw $y,z$ independently with density $f_M$ in place of the two indicated costs, and multiply the signed minor by
+\begin{equation}\label{eq:9.5}
+K_0\coloneqq\frac{S_M(y)F_M(z)}{f_M(y)f_M(z)}.
+\end{equation}
+For \eqref{eq:9.3} we use independent draws $a,b$ from $m_M$, both orders of these costs, and an independent $V$ uniform on $[0,1]$. We evaluate the profile at $x$ by $h_p+V(h_p'-h_p)$ and use multiplier
+\[
+\frac{\sigma J}{2}\,\frac{S_M(a)\rho_M(b)-\rho_M(a)S_M(b)}{m_M(a)m_M(b)}(h_p'-h_p).
+\]
+We set ratios with zero denominator to zero. We include the choice of option in $p$ from now on. We denote this profile, its signed multiplier and the center depth by $Q^{p,T},W_p^T,s_p$, respectively. Here we define $s_p\coloneqq T-m$ for $p$ at height $m$. We call a sample together with its selected center and option a \emph{marked sample}.
+\end{definition}
+
+By construction,
+\[
+A_{ij}(g)=\E\sum_pW_p^Tg(Q^{p,T})\quad\text{and}\quad A_{ij}^+(g)=\E\sum_p|W_p^T|g(Q^{p,T}).
+\]
+Since $\rho_M/m_M\le2$, $S_M/m_M\le10U_*$ and $|h_p'-h_p|\le a+b$ on the product support,
+\begin{equation}\label{eq:9.6}
+|K_0|\le25U_*^2\quad\text{and}\quad|W_p^T|\le CU_*^2.
+\end{equation}
+By a \emph{fresh filling} of a set of coordinates we mean an independent sample of these coordinates from their original product law, keeping the exterior fixed. We call the set of coordinates to be filled the \emph{mask}. We include in it all the ordinary, auxiliary and detour coordinates needed for the specified local integration. By \eqref{eq:9.6} any event of probability $b$ under a fresh filling contributes at most $CU_*^2b$ per option for either sign.
+
+\emph{An interval estimate uniform in the cap.} We call a varied coordinate \emph{exclusive} if exactly one of the two winning paths uses it. In one non-leaf option the absolute weighted probability of a terminal gap in an exterior-specified interval of length $\ell$ is at most $C\ell$. We first fix all entries except $y,z$. In each of the sixteen usage patterns for the two paths their costs are affine in $y,z$ on that pattern, since the minimum among candidates of given usage has a common slope. A nonzero determinant requires an exclusive coordinate. If $z$ is exclusive, its section has length at most $\ell$ and the integral is bounded by $\ell\int S_M\le\ell\E(\tau+1)$. Otherwise $z$ is shared and $y$ is exclusive. The gap interval for $y$ then does not depend on $z$. Integrating $z$ up to $y+R_0$ and averaging the fresh bypass entries costs at most
+\[
+\ell\,\E\sup_{y\ge0}S_M(y)(y+R_0)\le4\ell\E(\tau+1)
+\]
+per pattern, since $yS_M(y)\le\E\tau^{[M]}$. For later use, we also fix a Borel set $D_{\mathrm{reg}}\subset[t_0,t_1]$ of original probability greater than $1-1/64$ on which the density is bounded, with $\Pb(\tau<t_0)>0$ and $t_1<\infty$. This is possible by absolute continuity, first truncating the two tails and then discarding a sufficiently small region of high density. Its law is unchanged for sufficiently large caps.
+
+For polynomial heights Section~\ref{sec:20} shows, for each $q\ge2$ and $\varepsilon>0$,
+\begin{equation}\label{eq:9.7}
+A_{ij}^+\bigl((1+|Q_j-Q_i-ek|)^{q-2}\bigr)\le C_{q,\varepsilon}(T+1)^\varepsilon(1+\|X_k\|_q)^{q-2}.
+\end{equation}
+Until we prove \eqref{eq:9.7}, we need the following consequences only of \eqref{eq:9.2} and \eqref{eq:9.6}. Every fixed norm of the centered gap in a single option is at most $C_q(T+1)$, also on the leaf interval. Cauchy--Schwarz bounds the cost of discarding probability $b$ with this test by $C_qU_*^2(T+1)^{q-2}\sqrt b$ per option. When $D'\coloneqq\max(|x-i|,|x-j|)>C(T+1)$ a nonzero term needs a winning path of length at least $D'/2$, including a transit for a leaf. There are $O(T)$ options at each integral distance, so \eqref{eq:9.2} and this discard estimate sum to $O_{q,J}(T^{-J})$ for arbitrary $J$, uniformly in $k$. Here $U_*$ grows slower than every positive power of $T$. Either this covers every option, or at most $O(T^2)$ options remain.

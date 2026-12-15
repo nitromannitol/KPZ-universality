@@ -1,0 +1,237 @@
+\section{Prescribing the difference of two passage times}\label{sec:8}
+
+In this section we prove a lower bound on the probability that the difference of two passage times lies in a prescribed set when part of the array is fixed. To do this, we require two paths to stay in specified tubes and obtain high scores on several short intervals. We first show how to impose the high scores. We then use the connections between the short intervals to vary the difference of the passage times.
+
+\subsection{Resampling a region of the array}\label{sec:8.1}
+We continue to use the conventions of Section~\ref{sec:7}. Recall that $T$ is a record, $W=w_T$ and $A=A_T$, and we measure scores and distances in units of $A$ and $W$, respectively. We use $e$ and $a$ for the normalized score and diameter of a path segment, and $x_0$ for its initial moving coordinate.
+
+\begin{definition}
+We call a deterministic set of counted sites on which we resample the weights the fresh region. We call the configuration of weights outside this region the exterior. By a test of the exterior we mean a measurable condition on these weights.
+\end{definition}
+
+We estimate the probability that an exterior fails a test under the product law. Given the exterior we sample independent weights of the original law in the fresh region. Our tests for any one interval depend only on the counted layers of that interval. When the exterior passes the tests for several successive intervals, we can still sample the fresh weights independently on those intervals.
+
+\emph{Adding bounds for successive segments.} For segments of a path in chronological order we use a subscript $i$ for the quantities pertaining to segment $i$. Suppose that for constants $C_i,b_i$ and $\gamma_i\ge0$ we have $e_i\le C_i-b_ia_i+\gamma_i|x_{0,i}|$. If the concatenated path has a vertex in $|x|\le D$, then
+\begin{equation}\label{eq:8.1}
+e\le\sum_iC_i+D\Gamma-\sum_i(b_i-\Gamma)a_i \quad\text{where}\quad \Gamma\coloneqq\sum_i\gamma_i.
+\end{equation}
+Indeed, measuring from this vertex we have $|x_{0,i}|\le D+\sum_ja_j$ for every $i$. Inserting this in the bounds on $e_i$ and adding proves \eqref{eq:8.1}. When the vertex lies at a cut between segments, the same argument applies to estimates with the absolute displacement between the endpoints of each segment in place of its diameter.
+
+\emph{Changing the height in the path estimate.} Let $s\le T$ be a shorter record with fixed parameters. We write $F\coloneqq A_s$ and $u\coloneqq w_s$, and we let $N\coloneqq T/s$. In scale comparisons in this section, $F$ denotes the unit of score at the shorter height. There exists $\eta>0$ such that
+\begin{equation}\label{eq:8.2}
+cN^{-1+\eta}\le\min\{F/A,u/W\}\le\max\{F/A,u/W\}\le CN^{-\eta} \quad\text{and}\quad \frac{F}{A}\frac{W}{u}\ge cN^{\eta}.
+\end{equation}
+The two-sided estimates follow from \eqref{eq:6.20}. For the last inequality, \eqref{eq:5.4} implies that $F/A\ge c(u/W)^\beta$ with $\beta<1$. Multiplying by $W/u$ and using the power upper bound on $u/W$ gives the desired estimate after decreasing $\eta$.
+
+For $0<\gamma\le1$, simultaneously for all segments in the shorter interval we have
+\begin{equation}\label{eq:8.3}
+e\le C\frac{F}{A}\bigl(X+1+\log N+|\log\gamma|\bigr)^P-c\frac{F}{A}\frac{W}{u}a+\gamma|x_0|.
+\end{equation}
+To see this, we apply \eqref{eq:7.1} with reference height $s$ and the same moving origin. At this height the normalized score is $eA/F$, the diameter is $aW/u$ and the initial coordinate is $x_0W/u$. Bounding the ratio of the duration to $s$ by one gives
+\[
+e\le X(F/A)\log(2+(W/u)|x_0|)-c(F/A)(W/u)a.
+\]
+Since $W/u\le CN$ by \eqref{eq:5.4}, we have
+\[
+\log(2+(W/u)|x_0|)\le C\bigl(1+\log N+|\log\gamma|+\sqrt{\gamma|x_0|}\bigr).
+\]
+Inserting this bound in the preceding estimate, we bound the contribution of the square root by $\gamma|x_0|+CX^2(F/A)^2$. Using $F/A\le C$ from \eqref{eq:5.4} proves \eqref{eq:8.3}.
+
+\subsection{High scores in one or two prescribed tubes}\label{sec:8.2}
+We construct a short interval on which a path can attain a large score in a prescribed tube. For two tubes we also need the two largest scores to be close. We specify our convention for rounding centers to ensure that the two maxima have the same distribution.
+
+\begin{definition}
+For a given center and initial cut we round the station coordinate of the center to the nearest integer, resolving ties downwards. We call the resulting moving coordinate the rounded center and use it throughout the interval. We call a concentric tube of smaller radius the core of a tube. For a tube of rounded center $z$, we define the free maximum $f_z$ to be the maximum of $e$ over all paths across the interval that stay in the tube, with both endpoints free in that tube.
+\end{definition}
+
+The lines of two centers rounded at the same initial cut differ by an integer translation in stations at every subsequent cut. We refer to the interval in Lemma~\ref{thm:8.1} as a reward interval.
+
+\begin{lemma}\label{thm:8.1}
+Fix one or two centers in a bounded window and a radius $0<\alpha<1/8$. In the case of two centers, suppose their distance is greater than $4\alpha$. Fix $F_0,R\ge2$ and $0<\kappa,\gamma\le1$. For sufficiently large fixed $M$, let $s$ be a record as in \eqref{eq:6.24} with $L=M$ at height $T$. We recall the bounds on $s$ and define $F,J,\tau$ by
+\begin{equation}\label{eq:8.4}
+cTM^{-P_0}\le s\le T/M \quad\text{and}\quad F\coloneqq A_s \quad\text{and}\quad J\coloneqq\lceil F_0A/F\rceil \quad\text{and}\quad \tau\coloneqq Js.
+\end{equation}
+Then $\tau/T\le CF_0M^{-\eta}$ for some $\eta>0$.
+
+On an interval of length $\tau$, let the tubes have radius $\alpha$ about the centers rounded at the initial cut. There exists a common deterministic core radius at most $\alpha/4$ for which the following assertions hold. The requirements on the free maxima and the scores of all segments of paths in the interval are
+\begin{align}
+&F_0\le f_z\le C(2+\log M)^P \quad\text{and}\quad |f_z-f_{z'}|\le\kappa \quad\text{if paired},\label{eq:8.5}\\
+&e\le\gamma(1+|x_0|)-Ra \qquad\text{if the piece avoids all cores},\label{eq:8.6}\\
+&e\le-R(1+a) \qquad\text{if it visits a core and also goes outside its tube}.\label{eq:8.7}
+\end{align}
+The outside vertex in \eqref{eq:8.7} may precede the visit.
+
+For any fresh region containing the counted sites of the tubes there exists a test of the exterior whose failure probability can be made arbitrarily small by taking $M$ sufficiently large and then $T$ sufficiently large. For every exterior passing this test, the conditional probability that \eqref{eq:8.5}--\eqref{eq:8.7} hold is bounded below by a positive constant uniform at fixed $M$. For two such exteriors and one common sample of the fresh weights, the same assertion holds for simultaneous success, with a possibly smaller positive constant.
+\end{lemma}
+
+\begin{proof}
+Let $u\coloneqq w_s$. By the lower bound on $F/A$ in \eqref{eq:8.2} with $N=T/s$, we have
+\[
+\frac{\tau}{T}\le\Bigl(\frac{F_0A}{F}+1\Bigr)\frac{s}{T}\le CF_0(s/T)^\eta\le CF_0M^{-\eta}.
+\]
+We also have $J\le CF_0M^{P_0}$, and for sufficiently large $M$ the reward interval lies in an interval of length $T$. All the estimates below are uniform in the permitted choices of $s$.
+
+\emph{High scores in the cores.} We first find an event of conditional probability at least $c_0^{2J}$ on which $f_z\ge F_0$ for each tube. We divide the $\tau$ layers into $J$ successive intervals of $s$ layers, which we call slices. In each slice, for each tube, we require a path in the core between the stations nearest its center line on the initial and final cuts of the slice, with unscaled score at least $F$. To see that this has probability bounded below, we first consider the full kernel for the prescribed pair. The two stations have bounded moving coordinates in units of $u$ about this center line. Applying Lemma~\ref{thm:7.2} at height $s$ with singleton lists, zero prices, and normalized target $[1,2]$, we find that the probability of a score between $F$ and $2F$ is bounded below by a fixed positive constant. We take the core radius to be $C_0u/W$ in the moving coordinate $x$. By confinement in Proposition~\ref{thm:7.1} at height $s$, for sufficiently large fixed $C_0$ the probability of our requirement in the core is at least $c_0>0$. By \eqref{eq:8.2} we have $C_0u/W\le\alpha/4$ for large $M$.
+
+Each requirement concerns only the counted core sites in one slice. The tubes are disjoint for sufficiently large $T$, and successive slices have disjoint counted layers. These events are independent conditional on any exterior. Denoting their intersection by $\mathcal{C}$, we have
+\[
+\mathbb{P}(\mathcal{C}\mid\text{exterior})\ge c_0^{2J}.
+\]
+On $\mathcal{C}$ the paths concatenate at the specified stations, and $f_z\ge JF/A\ge F_0$ for each tube.
+
+\emph{Upper bounds under the conditioning.} The probability of $\mathcal{C}$ can be very small when $J$ is large. To estimate other events given $\mathcal{C}$, we use two different applications of the upper bound for the score of a path.
+
+First, on each slice we require \eqref{eq:8.3} with $\gamma$ there equal to $M^{-K}$, for a fixed $K>6+2P_0$. Second, we form another array by replacing the counted core weights on the whole reward interval by independent copies of the original law. We leave all other weights unchanged. In this array we require \eqref{eq:7.1} at reference height $T$, only on segments in the reward interval. For all $J+1$ requirements we use the deterministic multiplier $(2+\log M)^{K'}$ in place of $X$. By the stretched exponential tail bound we may fix $K'$ sufficiently large that the probability of each failure under the product law is at most $CM^{-6K}$. For the second array this probability includes the independent copies.
+
+We exclude the exteriors for which the conditional probability of at least one specified failure exceeds $M^{-2K}$, before conditioning on $\mathcal{C}$. By Markov's inequality and a union bound the probability of the excluded exteriors is at most $C(J+1)M^{-4K}$. On any remaining exterior we now condition on $\mathcal{C}$. For a requirement on one slice the failure probability increases by a factor of at most $c_0^{-2}$, since the core conditions on all the other slices are independent of the weights on this slice. The requirement in the second array is independent of $\mathcal{C}$ given the exterior. For two exteriors with the same fresh weights, $\mathcal{C}$ is the same event in both experiments. We may use independent replacement weights in the two experiments. In either case, given $\mathcal{C}$ and the exteriors, the probability that any upper bound fails in either experiment is at most
+\[
+\varepsilon_M\coloneqq C(J+1)M^{-2K}.
+\]
+
+\emph{The bounds for paths outside the cores.} We now prove \eqref{eq:8.6} and \eqref{eq:8.7} and the upper bound on $f_z$ in \eqref{eq:8.5}. For a segment avoiding every core, all its weights are unchanged in the second array. Since its length is at most $\tau$, the positive term in \eqref{eq:7.1} in that array is at most
+\[
+(2+\log M)^{K'}(\tau/T)^\theta\log(2+|x_0|),
+\]
+and the coefficient of the negative diameter term is at least $c(T/\tau)^\theta$. By the bound on $\tau/T$, for fixed $\gamma,R,F_0$ the first expression is at most $\gamma(1+|x_0|)$ and the last coefficient is at least $R$ for sufficiently large $M$. This proves \eqref{eq:8.6}.
+
+For a segment visiting a core we divide it at the slice boundaries and apply \eqref{eq:8.1}. We may take $D$ fixed, since the segment visits a core in a bounded window. The sum $\Gamma$ is at most $JM^{-K}$, and the coefficient of the diameter on each slice is at least $cM^\eta$ by \eqref{eq:8.2} with $N=T/s\ge M$. The constant terms in \eqref{eq:8.3} sum to at most $C(2+\log M)^P$, since $JF/A\le F_0+F/A$ and $T/s\le CM^{P_0}$. Using that the sum of the diameters dominates the diameter of the segment, we find
+\[
+e\le C(2+\log M)^P-cM^\eta a.
+\]
+If the segment leaves the tube of a core it visits, then $a\ge\alpha/2$, regardless of the order of the two visits. For large enough $M$, we have $C(2+\log M)^P+R\le(cM^\eta-R)\alpha/2$. This proves \eqref{eq:8.7}. For paths confined to one tube, the last score bound and \eqref{eq:8.6} prove the upper bound on $f_z$ in \eqref{eq:8.5}.
+
+\emph{Comparing the two free maxima.} We finally show that all the required conditions hold with probability bounded below given $\mathcal{C}$. Suppose there are two tubes. Conditional only on $\mathcal{C}$ and the exteriors, the free maxima $f_z$ and $f_{z'}$ are independent with the same distribution. Indeed, $\mathcal{C}$ is the intersection of separate conditions on the two tubes, which are translates by the rounding convention. The maxima only use the fresh weights in the respective tubes. They are also the same for both experiments if we have two exteriors.
+
+By the preceding upper bounds the common distribution assigns mass at least $1-\varepsilon_M$ to the range in \eqref{eq:8.5}. We partition the range into at most $C_\kappa(2+\log M)^P$ intervals of length at most $\kappa$. The probability that both maxima belong to the same one is the sum of the squares of the interval probabilities. By Cauchy--Schwarz this is at least
+\[
+\frac{(1-\varepsilon_M)^2}{C_\kappa(2+\log M)^P}>2\varepsilon_M
+\]
+for sufficiently large $M$. Subtracting the probability of failure of any upper bound leaves a positive lower bound for all the required conditions given $\mathcal{C}$. In the case of one tube only the upper bounds are needed given $\mathcal{C}$. We multiply by $c_0^{2J}$ and integrate out the replacement weights. Since $J$ is uniformly bounded at fixed $M$, this proves the lemma.
+\end{proof}
+
+\subsection{Two routes with a prescribed difference of scores}\label{sec:8.3}
+We now give the construction used to control the difference. We have two choices of tube on each reward interval. Between successive reward intervals we prescribe the kernels over short connections. Let $N$ denote the number of connections. On each connection the bounds in \eqref{eq:8.2} allow us to move the centers of the tubes by an amount comparable to $W/N$ in stations. At the same time we can ensure that every path crossing from one side to the other has a very low score.
+
+\emph{The geometry of the two routes.} Fix parameters
+\[
+0<z_{\min}\le z_1\le z_2\le L_0 \quad\text{and}\quad 0<g<\min\{z_{\min}/8,1/32\} \quad\text{and}\quad B,R\ge2.
+\]
+Let the total duration be an integer between fixed positive multiples of $T$. For a positive integer $N$, we place $N+1$ reward intervals of duration $\tau$ in chronological order, with $\tau$ as in \eqref{eq:8.4}. We start and end with a reward interval and divide all the remaining steps among the $N$ intervening intervals, which we call connections. We use integer lengths differing by at most one. The parameters below ensure that the total duration of the reward intervals is less than one quarter of the given duration.
+
+For reward interval $j$ we use two tubes of radius $\alpha$ as in Lemma~\ref{thm:8.1}. We define their centers before rounding to be
+\[
+\pm z(j) \quad\text{where}\quad z(j)\coloneqq(1-j/N)z_1+(j/N)z_2 \quad\text{for}\quad j=0,\dots,N.
+\]
+We round on the initial cut of each reward interval. On the connection from reward interval $j$ to reward interval $j+1$, we use the two tubes of radius $g$ centered at $\pm z(j)$ without rounding. We call the windows of radius $2\alpha$ about $\pm z(j)$ at the initial cut of the connection the input windows, and those of radius $2\alpha$ about $\pm z(j+1)$ at its final cut the output windows.
+
+\begin{definition}
+We say that a path follows the left route if it stays in the tube with negative center on every reward interval and every connection. We define the right route using the positive centers. At a common cut the path must satisfy both adjoining restrictions.
+\end{definition}
+
+On the first and last cuts we prescribe a real price at each station of the two tubes. Each price must have absolute value at most $B$ in units of $A$. For a path we add the two endpoint prices to $e$. We denote by $V_L$ and $V_R$ the respective maxima of this sum over paths following the left and right routes.
+
+\emph{The parameters and the event on the two routes.} Fix a desired positive bound on the failure probability of the exterior test. For a sufficiently large fixed $L_1$ we let $H$ be a smaller record given by \eqref{eq:6.24} with $L=L_1$ at height $T$, and let $N=\lfloor T/H\rfloor$. We take $0<\alpha\le1/(N+1)$ sufficiently small, then $F_0\ge2$ as large as desired, and finally $M$ in \eqref{eq:8.4} sufficiently large. Here $\alpha$ is a fixed positive number, which can be chosen uniformly over the finite range of $N$ at fixed $L_1$. All choices of heights and lengths may be made deterministically.
+
+\begin{definition}
+We denote by $\mathcal{S}$ the event that the following conditions hold.
+\begin{enumerate}[label=(\roman*)]
+\item On every reward interval, \eqref{eq:8.5}--\eqref{eq:8.7} hold with the given $R$ and with $\gamma=N^{-3}$ and $\kappa=1/(N+1)$.
+\item On each connection, denoting its length by $s$ and writing $F=A_s$ and $u=w_s$, for every path segment in the connection we have
+\begin{equation}\label{eq:8.8}
+\begin{split}
+e&\le C\frac{F}{A}(2+\log N)^P-c\frac{F}{A}\frac{W}{u}a+N^{-3}|x_0|\\
+&\le K_0-a+N^{-3}|x_0|.
+\end{split}
+\end{equation}
+Here $K_0$ is independent of $N,F_0,M,\alpha$. For each side, we consider all pairs of stations in its input and output windows. On these pairs the full kernel agrees with the kernel restricted to the tube on that side. Its absolute value is at most $20BA/N$ in unscaled units. Every path connecting opposite windows or leaving the tube between windows on the same side has $e<-200B$.
+\end{enumerate}
+\end{definition}
+
+In (i), the sum of any choice of one free maximum per reward interval differs from the sum of the left free maxima by at most $(N+1)\kappa=1$.
+
+\begin{proposition}\label{thm:8.2}
+For the preceding choices of parameters and all sufficiently large $T$, let the fresh region contain the counted sites of all the indicated tubes. There exists a test of the exterior, independent of the endpoint prices and the target set, whose failure probability is at most the prescribed error. For every exterior passing the test, all the prescribed prices, and each Borel set $U\subset[-4B,4B]$,
+\[
+\mathbb{P}\bigl\{\mathcal{S}\text{ and }V_L-V_R\in U\bigm|\text{exterior}\bigr\}\ge c|U|
+\]
+for a uniform $c>0$ after the parameter choices.
+\end{proposition}
+
+\begin{proof}
+The main difficulty is that the estimates on the path segments in $\mathcal{S}$ must hold even when $|U|$ is arbitrarily small. We use the estimate on a half interval in \eqref{eq:7.6} to impose these bounds after conditioning on a value in a small set.
+
+\emph{The connection lengths and window sizes.} We first show that each connection has length $s\asymp H$ and that both windows of a connection on a given side lie within half the radius of its tube. By \eqref{eq:6.24} we have $L_1-1\le N\le CL_1^{P_0}$. For fixed $L_1$, Lemma~\ref{thm:8.1} implies that $(N+1)\tau$ is less than one quarter of the total duration for sufficiently large $M$. Each connection then has length $s\asymp T/N\asymp H$, with constants independent of $N,F_0,M,\alpha$. Since $H$ is a record, $s$ and the lengths of its two integer halves are also records with uniform parameters, and all these lengths are bounded by $T$ for sufficiently large $L_1$. We use \eqref{eq:8.2} on each of these intervals with the ratio of $T$ to its length, which is comparable to $N$.
+
+Since $u/W\ge cN^{-1+\eta}$, for all sufficiently large $L_1$ we have
+\[
+|z(j+1)-z(j)|\le L_0/N\le u/W.
+\]
+By increasing $L_1$ and taking $\alpha$ small, we may assume $2\alpha+L_0/N<g/2$. Then both windows of a connection on a given side are within half the radius of its tube. We take $\alpha$ sufficiently small for Lemma~\ref{thm:8.1} and require that $2\alpha W/u$ be as small as needed below. This is possible uniformly for fixed $L_1$ by the lower bound on $u/W$. For large $T$ we have $1/W<\alpha$, and the stations at the ends of the rounded reward tubes lie in the corresponding windows.
+
+\emph{Prescribing the two kernels on one connection.} We show that the kernels on the two sides of one connection can be prescribed with conditional probability bounded below. Fix one connection. We use unscaled scores for this part of the proof, and denote its full kernel by $K(i,j)$. Let $\xi\coloneqq N^{-3}$. We first consider the condition on each side that all entries $K(i,j)$ between the two windows on that side differ from a prescribed $y\in[-F,F]$ by at most $\xi F$. The two prescribed values may be different.
+
+We also allow the following alternative for the second side, where either side may be designated first. We specify nonempty lists of stations in the two windows of the second side with arbitrary unscaled prices. Let $m$ denote the sum of the largest prices, one from each list, and let $V_{\mathrm{loc}}$ denote the maximum including the prices when the paths are restricted to the tube on this side. For a Borel set $E\subset[-2F,2F]$ we require
+\begin{equation}\label{eq:8.9}
+V_{\mathrm{loc}}-m\in E\subset[-2F,2F] \quad\text{and}\quad |K(i,j)-(V_{\mathrm{loc}}-m)|\le\xi F
+\end{equation}
+for every pair of window stations on that side. On the first side we call the condition that the entries of the \emph{restricted} kernel lie within $\xi F$ of the prescribed $y$ the restricted test. When this test holds, the data in \eqref{eq:8.9} may depend measurably on the first tube. We assume that $|E|\ge l$ for a deterministic $l>0$ and that membership in $E$ is jointly measurable in the data and the point tested.
+
+We claim that there exists a set of exceptional exteriors of probability at most $CN^{-10}$, independent of all target values, sets and prices, with the following property. For an exterior outside this set we require both prescriptions, \eqref{eq:8.8}, agreement of the full and restricted kernels on each side, and the bound on paths crossing or leaving the tube in (ii). The conditional probability of these events is at least $c_\xi>0$ in the first case and at least $c_\xi l/F$ in the alternative case. We verify the remaining absolute bound $20BA/N$ in (ii) when we specify the targets.
+
+\emph{Two independent arrays on the connection.} We now build the actual array from two independent arrays and show that bounds on the two halves of the connection imply \eqref{eq:8.8} and the bound on crossing paths in (ii). We sample two independent arrays on all the counted layers of this connection, one for each tube. We call these the reference arrays. For the actual array we use the weights from each reference array inside its own tube and independent weights on all other fresh sites, keeping the given exterior. Before any conditioning these weights in the fresh region have the required product law.
+
+For each reference array and the actual array, we impose \eqref{eq:8.3} on each half of the connection with reference height equal to that half's length, coefficient $\gamma=N^{-4}$ and multiplier $(2+\log N)^{P'}$ in place of $X$. Here the overall units are still $A$ and $W$. By the stretched exponential tail estimate we may take $P'$ large enough that under the product law the failure probability of each requirement is at most $CN^{-32}$. We exclude exteriors for which the conditional probability of failure on either specified half of the actual connection exceeds $N^{-12}$. By Markov's inequality the probability of this set is at most $CN^{-20}$.
+
+We check that for each array the two bounds on the halves imply \eqref{eq:8.8}. By \eqref{eq:5.4} the scales for either half are comparable to $F$ and $u$. For a segment spanning the middle cut we split it at that cut and apply \eqref{eq:8.1} with $D=|x_0|$, using its initial vertex. The sum $\Gamma$ is at most $2N^{-4}\le N^{-3}$. Before subtracting $\Gamma$ the diameter coefficient is at least $c(F/A)(W/u)\ge c'N^\eta$ by \eqref{eq:8.2}. The same bounds hold for a segment in one half. The constant term is at most $C(F/A)(2+\log N)^P$, bounded uniformly since $F/A\le CN^{-\eta}$. This proves both inequalities with $K_0$ as claimed. Further, a path between opposite windows or a path leaving its tube between windows on the same side has diameter at least $g/2$ and starts in a bounded window. Inserting $a\ge g/2$ in the first inequality of \eqref{eq:8.8}, we find that $e<-200B$ for sufficiently large $L_1$.
+
+\emph{Conditioning the reference arrays.} We now change the laws of the two reference arrays successively, so that on each side the prescription holds except with conditional probability at most $1/20$. On a side with a prescribed value $y$ we fix one pair of window stations and condition the corresponding full kernel entry to be within $\xi F/3$ of $y$. On the side with the alternative prescription we condition the full maximum with the indicated prices, minus $m$, to belong to $E$. To define the second sample when the first restricted test fails, we use arbitrary fixed singleton lists with zero prices and the interval $[-l/2,l/2]$. We may assume $l\le4F$ since $E$ is contained in $[-2F,2F]$. Given the first reference array all of the data for the second conditional law are fixed.
+
+In units of $u$, both windows on a side lie in a bounded region about the initial center of the connection, since the change of the center is at most $u/W$ in the original moving coordinate. We apply Lemma~\ref{thm:7.2} at height $s$ with a fixed radius covering this region and $D=2$. For a prescribed $y$ we use singleton lists with zero prices and the interval of radius $\xi/3$ about $y/F$. For the alternative we use the specified lists and the set $E/F$. The original probabilities of the conditioning events are at least $c\xi$ and $cl/F$, respectively, uniformly given the previous draw. We define each conditional law by multiplying the original law by the indicator of the condition and dividing by its probability. This also gives measurability in the data.
+
+With $2\alpha W/u$ sufficiently small, \eqref{eq:7.7} applies with tolerance $\xi/3$ and error probability $1/20$. For the singleton lists, each full reference kernel entry in the windows differs by at most $\xi F/3$ from the conditioned entry, and that entry differs from $y$ by at most $\xi F/3$. For the alternative lists every entry differs by at most $\xi F/3$ from the full maximum minus $m$. It follows that on each side the desired prescription with the full reference kernel and full reference maximum holds except with conditional probability at most $1/20$. At fixed $L_1$ there are only finitely many possible values of $\xi$, as required for our choice of $\alpha$.
+
+\emph{The bounds on path segments after conditioning.} We show that the bounds on the halves still hold with high probability under the changed laws, and we deduce the claim. If a failure event on one half of a single reference array has original probability $p$, then \eqref{eq:7.6} implies that its probability under the new law is at most $C\sqrt{p}$. This bound is uniform in the conditioning data, including the measure of $E$.
+
+We next consider a failure event $D$ on one half of the actual connection. Let $p$ denote its original conditional probability given the exterior. The event $D$ is a fixed function of the actual weights, independent of which targets we specify. We denote the original reference laws by $P_1$ and $P_2$, and the corresponding conditional laws by $\widehat{P}_1$ and $\widehat{P}_2(\omega_1)$, where $\omega_1$ denotes the first reference array. Let $P_3$ be the law of the other fresh weights. For fixed first reference array and other fresh weights, the event $D$ depends only on the designated half of the second reference array. By \eqref{eq:7.6} and Jensen's inequality, suppressing the exterior in the notation, we obtain
+\begin{align*}
+\int\mathbf{1}_D\,d\widehat{P}_2(\omega_1)\,d\widehat{P}_1\,dP_3&\le C\int\Bigl(\int\mathbf{1}_D\,dP_2\Bigr)^{1/2}d\widehat{P}_1\,dP_3\\
+&\le C\Bigl(\int\mathbf{1}_D\,d\widehat{P}_1\,dP_2\,dP_3\Bigr)^{1/2}\le C'p^{1/4}.
+\end{align*}
+For the last inequality we fixed the second reference array and the other fresh weights, applied \eqref{eq:7.6} to the first array and then used Jensen's inequality once more. We must remove the conditioning on the second array first, since the data specifying its law may depend on the entire first tube. By the exterior test we have $p\le N^{-12}$, and each actual failure probability is at most $C'N^{-3}$.
+
+Combining these estimates with the error probabilities $1/20$ above, we conclude that under the changed laws all the bounds on the halves and all full reference prescriptions hold with probability at least $1/2$ for sufficiently large $L_1$. Each prescribed full reference entry is then at least $-3F$, which exceeds $-200BA$ for large $N$. The bound on excursions in the reference array implies that its maximizers stay in the tube. The actual array has exactly the same weights there, and the bound on excursions in the actual array implies that the full actual kernel also agrees with this restricted kernel. This verifies the first restricted test, so we did not need the auxiliary singleton choice on its failure. In the alternative case the full maximum in the second reference array equals $V_{\mathrm{loc}}$.
+
+To return to the original product law we multiply the integrand of the success probability under the changed laws by the two original conditional probabilities of the events used to change the laws. This gives the original probability on the intersection with the conditioning events, which suffices for a lower bound. The resulting bounds are at least $c\xi^2$ and $c\xi l/F$ in the two cases. Integrating out the unused reference weights proves the claim with constants denoted by $c_\xi$.
+
+\emph{The target values on the first connections.} We now fix the exterior test and prescribe constant targets on the first $N-1$ connections. We exclude the union of the exceptional exteriors for the $N$ connections, of probability at most $CN^{-9}$. We take $L_1$ sufficiently large that this bound is at most half the prescribed error. Since the number of reward intervals is bounded at fixed $L_1$, taking $M$ sufficiently large in Lemma~\ref{thm:8.1} makes the probability that any exterior test on these intervals fails at most the remaining error. Fix an exterior passing all the tests. We first sample the weights on the reward intervals and require (i). By Lemma~\ref{thm:8.1} and independence of the counted layers this has uniformly positive probability.
+
+We view each connection on either route as a matrix of restricted kernel entries between the stations at the ends of the adjoining rewards. Let $V_L^0$ and $V_R^0$ denote the formal optimized values in units of $A$ obtained by replacing each such matrix by a matrix of zeros on all those pairs. In this calculation the rewards can be optimized separately. Each value differs from the sum of the free maxima on its side by at most $2B$, accounting for the two endpoint prices. We require all the station pairs of these matrices to communicate inside the corresponding tubes. If we change each entry of a single matrix by at most $a'$ in normalized units, the optimized value changes by at most $a'$, by testing the same station choices in the two optimizations. Adding a constant to all entries of a matrix adds this constant to the value in the same units.
+
+First suppose $|U|>0$ and $\operatorname{diam}U\le N^{-3}$. Fix $y_0\in U$ and define $b_*$ by
+\[
+b_*\coloneqq y_0-(V_L^0-V_R^0).
+\]
+By (i) we have $|V_L^0-V_R^0|\le4B+1$. Combining this with $|y_0|\le4B$ gives $|b_*|\le8B+1\le10B$. On each of the first $N-1$ connections we prescribe the target $Ab_*/N$ on the left and zero on the right. These choices belong to $[-F,F]$ for each connection since $NF/A\ge cN^\eta$ by \eqref{eq:8.2}. We apply the first case of our claim successively to the connections. The entries of each matrix differ from its constant target by at most $\xi F/A\le CN^{-3}$ in units of $A$. Their absolute values in unscaled units are at most $10BA/N+\xi F\le20BA/N$ for large $N$.
+
+\emph{The last connection.} On the last connection we use the alternative prescription to place $V_L-V_R$ in $U$. We first prescribe the target zero on the right. On success of the restricted test there we can compute $V_R$ from that tube, the preceding matrices and the rewards. On the left we prescribe as prices the best scores before and after the last connection, including the respective endpoint prices, all in unscaled units. We keep only the stations in the corresponding input and output windows and omit infeasible sites. Both lists are nonempty by the preceding successful connections and the free reward paths. With $m$ the sum of their two maximal prices, $m/A$ equals the left optimized value with only the last matrix set to zero.
+
+Each of the first $N-1$ left matrices contributes a change of $b_*/N$ in normalized units up to error $CN^{-3}$, and the $N$ right matrices contribute changes of at most $CN^{-3}$ each. Thus
+\[
+\bigl|m/A-V_L^0-(N-1)b_*/N\bigr|\le CN^{-2} \quad\text{and}\quad |V_R-V_R^0|\le CN^{-2}.
+\]
+We used only restricted success on the right for the second bound, which is available before sampling the final left reference array. Inserting $y_0=b_*+V_L^0-V_R^0$ and using $|y-y_0|\le N^{-3}$ for $y\in U$, we find
+\[
+|y+V_R-m/A-b_*/N|\le CN^{-2} \quad\text{for } y\in U.
+\]
+For the alternative prescription \eqref{eq:8.9} we take
+\[
+E=A(U+V_R)-m.
+\]
+This set depends measurably on the right tube and the earlier draws. By the last estimate, every element has absolute value at most $A(10B/N+CN^{-2})$. Since $NF/A\ge cN^\eta$, we have $E\subset[-2F,2F]$ for large $N$, and $|E|=A|U|$. In the notation of \eqref{eq:8.9} we have $V_{\mathrm{loc}}=AV_L$ by our choice of prices. In particular,
+\[
+V_{\mathrm{loc}}-m\in E \iff V_L-V_R\in U.
+\]
+Applying the alternative case of the claim to the last connection, with the right side first and $l=A|U|$, gives a conditional probability of at least $c_\xi A|U|/F$. All the left kernel entries on this connection have absolute value at most $A(10B/N+CN^{-2})+\xi F\le20BA/N$ by \eqref{eq:8.9}. The right entries satisfy the same bound by the target zero. This verifies all of (ii).
+
+The earlier events have uniformly positive joint probability since $N$ takes values in a fixed finite range and the lower bounds at each step are uniform in the preceding draws. Also $A/F$ is bounded below. This proves the required lower bound for $U$ of the indicated diameter. For a general $U$ we partition $[-4B,4B]$ into finitely many disjoint Borel intervals of diameter at most $N^{-3}$ and intersect them with $U$. We may ignore intersections of measure zero. The exterior test and $\mathcal{S}$ are independent of the target set. The events that the actual difference belongs to the distinct intersections are disjoint, and the lower bounds add.
+\end{proof}

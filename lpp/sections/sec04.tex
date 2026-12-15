@@ -1,0 +1,419 @@
+\section{Directional limits and translation of the stationary profile}\label{sec:4}
+
+In this section we identify the stationary field constructed in Lemma~\ref{thm:3.1} as a limit of passage differences. We then use the evolution of this field on successive antidiagonals to prove an identity for its spatial increments. Throughout the section the constants are uniform for $p$ in a compact interval in $(m_0,\infty)$, or equivalently for $d$ in a compact interval in $\mathbb{R}$.
+
+\subsection{The cost scale and differentiability of the shape}\label{sec:4.1}
+We recall that $C$ denotes the field of Lemma~\ref{thm:3.1} and $S(x,y)=C(x,y)-(p,q(p))\cdot(y-x)$. We call the directions $(\rho,1)$ with $\psi_p(\rho)=0$ the contact directions of $p$. We identify such a direction with the fraction $\rho/(1+\rho)$ when we work on the unit simplex.
+
+\begin{proposition}\label{thm:4.1}
+Uniformly on compact label intervals, we have
+\begin{equation}\label{eq:4.1}
+A_m\le C\sqrt{w_m}\quad\text{and}\quad w_m\ge c\sqrt{m}.
+\end{equation}
+For all sufficiently small $s>0$,
+\begin{equation}\label{eq:4.2}
+\ell_p(s)\ge cs^{2/3}.
+\end{equation}
+The functions $G$ and $f$ have locally $1/2$-H\"older continuous derivatives in their interiors. For each fixed $p$, almost surely the field of Lemma~\ref{thm:3.1} is given by \eqref{eq:1.1} simultaneously for all the contact directions of $p$. Further, for $e=e_1,e_2,e_1-e_2$,
+\begin{equation}\label{eq:4.3}
+\Bigl\|\max_{|i|\le k}|S(0,ie)|\Bigr\|_r\le Cr\sqrt{k}\qquad\text{for } k\in\mathbb{N}\text{ and } r\ge1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We begin by proving \eqref{eq:4.3} for $e=e_1$. Let $K$ be the smallest power of two at least $k$, so that $K<2k$. At depth $l=0,\dots,\log_2K$ in the dyadic subdivision of $[0,K]$ there are $2^l$ intervals of length $2^{-l}K$. The $r$th power of the maximum of the absolute centered increments on these intervals is at most the sum of their $r$th powers. By stationarity and \eqref{eq:3.2}, the $r$-norm of this maximum is at most
+\[
+(2^l)^{1/r}Cr\sqrt{2^{-l}K}=Cr\sqrt{K}\,2^{-l(1/2-1/r)}.
+\]
+Every interval $[0,i]$ with $0\le i\le K$ an integer is the union of at most one such interval at each depth. By additivity and the triangle inequality we can sum the displayed bounds over $l$. For $r\ge4$ the sum is at most $Cr\sqrt{K}$ and for $1\le r<4$ we use the estimate with $r=4$. The same argument on $[-K,0]$, using antisymmetry, gives \eqref{eq:4.3} for $e_1$.
+
+\emph{The recovering path and the free optimum.} We first write $S((i,0),(j_m,m))$ as a maximum over the terminal column in row $m$, and then begin the proof of the upper bound on $A_m$ in \eqref{eq:4.1}. Fix $m$ and write $w=w_m$ and $A=A_m$ and $j=j_m$. For this part of the proof we define $H(y)\coloneqq S((y,m),(j,m))$. Let $K_i$ be the column of first entrance into row $m$ of a recovering path from $(i,0)$, using a fixed rule to resolve any choice of minimizing edge. This entrance occurs in finite time by Lemma~\ref{thm:3.1}, since no horizontal direction is a contact direction. Let $J_i$ be the optimal free terminal column for $U^m_i$. We define $F_i\coloneqq S((i,0),(j,m))$. We have
+\begin{equation}\label{eq:4.4}
+F_i=S((i,0),(j,m))=\max_{y\ge i}\{R^m_i(y)+H(y)\}.
+\end{equation}
+Indeed, by additivity and domination of passage values, for every $y\ge i$ we have
+\[
+F_i=S((i,0),(y,m))+H(y)\ge R^m_i(y)+H(y).
+\]
+We have equality at $y=K_i$ by the fact that the path to this first entrance is recovering.
+
+Suppose for a contradiction that there exists a sequence of labels in the fixed compact interval and heights such that $\sqrt{w}/A\to0$. We may assume $\sqrt{w}\le A$ throughout the sequence. We show that $d_m=o(A)$ and $e_m=o(A)$. The first step is to control the distances from $K_0$ and $J_0$ to $j$ on the scale $w$.
+
+For fixed $\varepsilon>0$ we define
+\[
+Y_\varepsilon\coloneqq\sup_{y\in\mathbb{Z}}\Bigl(\frac{|H(y)|}{A}-\varepsilon\frac{|y-j|}{w}\Bigr).
+\]
+We claim that $Y_\varepsilon$ satisfies a uniform stretched exponential bound. On $|y-j|\le w$ this follows from the horizontal estimate \eqref{eq:4.3} just proved, since $A\ge\sqrt{w}$. For $D=2^l$ with $l\ge0$, if the expression in parentheses exceeds $z\ge1$ on $Dw<|y-j|\le2Dw$, then the maximum of $|H|$ in the interval of radius $2Dw$ exceeds $(z+\varepsilon D)A$. By \eqref{eq:4.3} its $r$-norm is at most $Cr\sqrt{Dw}$. For $(z+\varepsilon D)/\sqrt{D}$ large we can therefore take $r$ to be a small multiple of this ratio in Markov's inequality. We obtain the upper bound $C\exp(-c_\varepsilon(z+D)/\sqrt{D})$ on the probability, increasing $C$ if necessary to include bounded values of the ratio. We can sum this estimate over $l$ since $(z+D)/\sqrt{D}\ge c(\sqrt{z}+\sqrt{D})$.
+
+For the scores from zero, we apply \eqref{eq:3.17} with $b_0=0$ and any contact $\rho$. At the terminal vertex we have
+\[
+|y-\rho(m-1)|\ge|y-j|-|j-m\rho|-\rho\ge|y-j|-Cw
+\]
+by \eqref{eq:3.15}, the compact bound on $\rho$ and $w\ge1$. It follows that there exists a nonnegative random variable $X$ with a uniform exponential tail such that simultaneously
+\[
+R^m_0(y)/A\le X-c|y-j|/w\qquad\text{for } y\ge0.
+\]
+Further, $F_0\ge R^m_0(j)$ since $H(j)=0$, and $U^m_0\ge R^m_0(j)$. By \eqref{eq:3.5} and $\mathbb{E}|R^m_0(j)|\le e_m+2d_m$, the variable $Y\coloneqq(R^m_0(j))^-/A$ has an exponential tail uniformly. Evaluating \eqref{eq:4.4} at $K_0$ and using the two upper bounds above, we find that
+\[
+-Y\le F_0/A\le X+Y_\varepsilon-(c-\varepsilon)|K_0-j|/w.
+\]
+For $0<\varepsilon<c/2$ this proves a stretched exponential bound for $|K_0-j|/w$. The same comparison at $J_0$ without the term $H$ proves the analogous bound for $|J_0-j|/w$.
+
+These bounds imply that
+\[
+\|H(K_0)\|_2+\|H(J_0)\|_2\le C\sqrt{w}.
+\]
+To see that no independence of the location from the profile is needed, let $I$ denote either location. For $z\ge1$ we have
+\[
+\mathbb{P}(|H(I)|>z\sqrt{w})\le\mathbb{P}(|I-j|>zw)+\mathbb{P}\Bigl(\max_{|y-j|\le zw}|H(y)|>z\sqrt{w}\Bigr).
+\]
+The second term is at most $Ce^{-c\sqrt{z}}$ by \eqref{eq:4.3} with radius $\lceil zw\rceil$. Integrating the two tail bounds, we obtain the claim. By using $J_0$ as a candidate in \eqref{eq:4.4} and $K_0$ as a candidate in the free maximum, we obtain $H(J_0)\le F_0-U^m_0\le H(K_0)$. Since $\mathbb{E}F_0=0$, this proves
+\[
+\|U^m_0-F_0\|_2+|\mathbb{E}U^m_0|\le C\sqrt{w}.
+\]
+
+\emph{Free maxima from separated starts.} We show that $d_m/A\to0$. For fixed $L\ge1$ let $l\coloneqq\lceil Lw\rceil$. Translating the preceding comparison by $l$ columns bounds the $L^2$ norm of $U^m_l-S((l,0),(j+l,m))$ by $C\sqrt{w}$. By additivity,
+\[
+S((l,0),(j+l,m))-F_0=S((l,0),(0,0))+S((j,m),(j+l,m)).
+\]
+Using \eqref{eq:3.2} for the two increments on the right we find that
+\[
+\|U^m_l-U^m_0\|_2\le C\sqrt{Lw}.
+\]
+If the optimal paths for the two free maxima meet, their remaining paths coincide by uniqueness of the free optimum from the meeting vertex. This implies $J_0=J_l$, which requires $|J_0-j|\ge l/2$ or $|J_l-(j+l)|\ge l/2$. The displacement bounds just proved and translation invariance give a probability of at most $C/L$ for this union. Otherwise the two paths are disjoint. Applying Lemma~\ref{thm:3.4} to the two events of exceeding a fixed threshold $t$, and using equality in law of the two free maxima, we obtain
+\[
+\mathbb{P}(U^m_0>t,\ U^m_l>t)\le\mathbb{P}(U^m_0>t)^2+C/L.
+\]
+
+By \eqref{eq:3.5} for the negative part and \eqref{eq:3.17} for the positive part, the variables $U^m_0/A$ have uniformly bounded second moments. In particular their laws are tight. Along any subsequence converging in distribution to a variable $Y$, the pair $(U^m_0,U^m_l)/A$ converges in distribution to $(Y,Y)$ for each fixed $L$, since $\sqrt{w}/A\to0$. For a continuity point $u$ of the law of $Y$, we substitute $t=Au$ in the last inequality and take the subsequence limit. This gives
+\[
+\mathbb{P}(Y>u)\le\mathbb{P}(Y>u)^2+C/L.
+\]
+Letting $L\to\infty$ implies that $\mathbb{P}(Y>u)$ is zero or one at every continuity point. The law of $Y$ is then a point mass. By uniform integrability and $|\mathbb{E}U^m_0|/A\le C\sqrt{w}/A$, its mean equals zero. Since every subsequential limit is zero and the absolute values are uniformly integrable, we conclude that $d_m/A\to0$.
+
+\emph{The minimum expected cost.} We show that $e_m=o(A)$ and complete the proof of \eqref{eq:4.1}. To control $e_m$, we consider the free optima in the range $0\le i\le Cw$ of \eqref{eq:3.13}. The columns $J_i$ are nondecreasing in $i$, since reversed terminal order would force an intersection and a common remaining path. By the bounds for the free displacement and translation, the maximum of $|J_i-j|/w$ over the two extreme indices has a uniform stretched exponential bound. This also bounds the distances for every intervening $i$. Applying the preceding argument for a random location to the maximum over the whole interval, we have $\mathbb{E}\max_i|H(J_i)|\le C\sqrt{w}$. From \eqref{eq:4.4} we have $U^m_i\le F_i-H(J_i)$, and $F_i-F_0=S((i,0),(0,0))$ by additivity. Combining the horizontal maximal estimate with $\mathbb{E}|F_0|\le d_m+C\sqrt{w}$ proves
+\[
+\mathbb{E}\Bigl(\max_{0\le i\le Cw}U^m_i\Bigr)^+\le C(d_m+\sqrt{w}).
+\]
+
+In \eqref{eq:3.13} we take the deterministic median $y$ specified there. By Markov's inequality we can bound the maximum of the free scores by $C'(d_m+\sqrt{w})$ outside an event of probability at most $1/32$. Subtracting this error from $1/16$, we find that $\mathbb{P}\{R^m_0(y)\ge-C''(d_m+\sqrt{w})\}\ge1/32$. By \eqref{eq:3.6} with $\eta=1/32$ and $h=C''(d_m+\sqrt{w})$, we have
+\[
+e_m\le a_m(y)\le C(d_m+\sqrt{w})=o(A).
+\]
+This contradicts $A=e_m+d_m$ and proves the uniform upper bound on $A_m$ in \eqref{eq:4.1}. The lower bound on $w_m$ follows by inserting $d_m\le A_m\le C\sqrt{w_m}$ in $cm\le d_m^2w_m$ from \eqref{eq:3.7}.
+
+\emph{Sublevel sets and derivatives of the shape.} We prove \eqref{eq:4.2} and the H\"older continuity of the derivatives of $G$ and $f$. By \eqref{eq:4.1} we have $w_m^2\ge cm$ and $w_m\ge cA_m^2$. Multiplying these two bounds, we find that $w_m^3\ge cmA_m^2$. We define $s_m\coloneqq A_m/m$. Using \eqref{eq:3.15}, we have
+\[
+\ell_p(s_m)\ge cw_m/m\ge c(A_m/m)^{2/3}=cs_m^{2/3}.
+\]
+By \eqref{eq:4.1} and \eqref{eq:3.7}, we have $s_m\le Cm^{-1/2}$ and $s_{2m}\ge cs_m$. For $s>0$ sufficiently small, the first dyadic height $m$ with $s_m\le s$ exists and exceeds one, since $s_1\ge c$. Then $s_m\ge cs_{m/2}>cs$. Monotonicity of $\ell_p$ proves \eqref{eq:4.2}.
+
+Let $x\le y$ belong to a compact subinterval of $(0,\infty)$ and let $p_x\ge p_y$ be supporting slopes for $G$ at these points. We allow two different supporting slopes at the same point. All such slopes lie in a compact label interval. The upper bound follows from comparison with a secant to the left. For the lower bound, the supporting slopes at the right endpoint of the interval dominate the secant from that endpoint to a sufficiently large integer $n$. The secant exceeds $m_0$ by the bound $G(n)\ge(n+1)m_0+c\sqrt{n}$ in Section~\ref{sec:3}.
+
+Let $a\coloneqq p_x-p_y$, suppose that $a>0$, and define $p\coloneqq(p_x+p_y)/2$. For any $z\le x$, substituting $G(z)\le G(x)+p_x(z-x)$ into the definition of $\psi_p$, we have $\psi_p(z)\ge\psi_p(x)+(a/2)(x-z)$. Similarly, using the supporting line at $y$, we have $\psi_p(z)\ge\psi_p(y)+(a/2)(z-y)$ for all $z\ge y$. Since $\psi_p$ is nonnegative, its $s$ sublevel set can extend at most $2s/a$ beyond either endpoint of $[x,y]$. Combining this with \eqref{eq:4.2}, we obtain
+\[
+cs^{2/3}\le\ell_p(s)\le y-x+\frac{4s}{a}.
+\]
+If $y=x$, letting $s\downarrow0$ contradicts this inequality. The two one-sided derivatives of the concave function $G$ are supporting slopes, which proves differentiability. For distinct nearby points we take $s$ with $cs^{2/3}=2(y-x)$. Then $a\le4s/(y-x)\le C\sqrt{y-x}$. For points farther apart this follows by boundedness of the slopes on the compact interval.
+
+Finally $f(v)=(1-v)G(v/(1-v))$ by homogeneity. At $v=\rho/(1+\rho)$ we use $G(\rho)=\rho G'(\rho)+q(G'(\rho))$ to compute
+\[
+f'\bigl(\rho/(1+\rho)\bigr)=(1+\rho)G'(\rho)-G(\rho)=G'(\rho)-q(G'(\rho)).
+\]
+Since $q$ is locally Lipschitz and $v\mapsto v/(1-v)$ is locally Lipschitz in $(0,1)$, this proves the claimed estimate for $f'$.
+
+\emph{Bracketing passage differences.} We show that the field of Lemma~\ref{thm:3.1} is given by \eqref{eq:1.1} simultaneously for all the contact directions of $p$. Fix $p$ and let $p_l^-<p<p_l^+$ be two sequences of labels converging to $p$. We denote the field of Lemma~\ref{thm:3.1} at a label $p'$ by $C_{p'}$. We realize the fields at these countably many labels and at $p$ on the same weight array by taking their conditional laws given the weights. The regular conditional probabilities and the joint realization exist by the results for standard Borel spaces in \cite[Theorems 8.5 and 8.24]{Kal21}. All almost sure statements in Lemma~\ref{thm:3.1} then hold simultaneously for these fields.
+
+We first note that the compact contact intervals for distinct labels are strictly ordered in reverse order. Indeed, if $p'<p''$ and $\rho',\rho''$ are respective contacts, the two maximum formulas give
+\[
+p'(\rho'-\rho'')\le G(\rho')-G(\rho'')\le p''(\rho'-\rho'').
+\]
+It follows that $\rho'\ge\rho''$. We cannot have equality, since $G$ is differentiable at the common contact and would have two distinct supporting slopes there.
+
+Let $y=x+e_1$. For targets $z$ on a fixed antidiagonal accessible from both $x$ and $y$, the difference $L(x,z)-L(y,z)$ is nonincreasing in $z_1$. To see this, let $z^-,z^+$ be two such targets with $z^-_1<z^+_1$. An optimal path from $x$ to $z^+$ is weakly to the left of $y$ on the antidiagonal of $y$. It meets an optimal path from $y$ to $z^-$. By exchanging the final portions at a meeting, we have
+\[
+L(x,z^+)+L(y,z^-)\le L(x,z^-)+L(y,z^+),
+\]
+which gives the asserted monotonicity. For a label $p'$, at a target on a recovering path from $x$ we have
+\[
+L(x,z)-L(y,z)\ge C_{p'}(x,z)-C_{p'}(y,z)=C_{p'}(x,y)
+\]
+since $L(x,z)=C_{p'}(x,z)$ and $L(y,z)\le C_{p'}(y,z)$. At a target on a recovering path from $y$ we have the opposite inequality.
+
+For each $l$ we consider a recovering path from $x$ at $p_l^-$ and a recovering path from $y$ at $p_l^+$. By the strict order of the contact intervals and Lemma~\ref{thm:3.1}, all the accumulation directions of the first path lie strictly to the right of the entire middle contact interval in simplex coordinates, and those of the second lie strictly to its left. The three intervals are compact and separated. For all sufficiently late antidiagonals the two paths bracket a fixed open neighborhood of the middle contact interval, depending on $l$. We can take the closure of this neighborhood in $(0,1)$, so that all targets in it at sufficiently late layers are accessible from both starting sites. By the preceding monotonicity, for all such $z$ we have
+\[
+C_{p_l^-}(x,y)\le L(x,z)-L(y,z)\le C_{p_l^+}(x,y).
+\]
+The same bracket contains $C_p(x,y)$. Indeed the two recovering paths at $p$, one from each start, eventually lie in the neighborhood. Testing at targets on the path from $x$ bounds $C_p(x,y)$ from above and testing on the path from $y$ bounds it from below.
+
+For $y=x+e_2$, a path from $x$ is weakly to the right of $y$ on the antidiagonal of $y$. Exchanging paths with the opposite choice of targets shows that $L(x,z)-L(y,z)$ is now nondecreasing in $z_1$. We use a recovering path from $x$ at $p_l^+$ on the left and one from $y$ at $p_l^-$ on the right. By the same argument, we obtain the bracket with lower endpoint $C_{p_l^+}(x,y)$ and upper endpoint $C_{p_l^-}(x,y)$, both for the passage differences and for $C_p(x,y)$.
+
+The nonnegative lengths of the brackets have respective means $p_l^+-p_l^-$ and $q(p_l^-)-q(p_l^+)$. Both tend to zero. The infimum over $l$ of each bracket length has expectation zero and hence vanishes almost surely. Since there are countably many edges, we have this conclusion simultaneously for all edges with probability one. It follows that along every sequence of targets tending in direction to the contact interval the passage differences converge to the indicated field increments.
+
+We check that this conclusion about the limits holds on an event measurable in the weights alone. For a fixed edge we consider the oscillation of the passage differences over all feasible targets of norm at least $n$ with simplex fraction within $1/j$ of the contact interval. Taking first the limit as $n\to\infty$ and then as $j\to\infty$ gives a measurable quantity, since only countably many targets enter the oscillations. By the brackets this quantity vanishes almost surely. A single fixed sequence tending to a contact direction determines the common limit, which agrees almost surely with $C_p$ on the joint realization. Telescoping over a finite sequence of signed edges gives \eqref{eq:1.1} for every lattice pair. We use $B=C_p$ for this field from now on.
+
+\emph{The other two maximal estimates.} We prove \eqref{eq:4.3} for $e=e_2$ and for $e=e_1-e_2$. Exchanging the axes sends a contact ratio $\rho$ of $p$ to $1/\rho$ of $q(p)$. By the representation \eqref{eq:1.1}, the field at $q(p)$ in the reflected weights gives the original field at $p$ after reflection. The horizontal estimate \eqref{eq:3.2} at $q(p)$ then implies the same estimate in the vertical direction at $p$. We decompose $k(e_1-e_2)$ into $ke_1$ and $-ke_2$ and use additivity, stationarity and the triangle inequality to obtain the individual increment bound in direction $e_1-e_2$. The dyadic argument at the start of the proof now gives \eqref{eq:4.3} in all three directions.
+\end{proof}
+
+\subsection{A translation identity on antidiagonals}\label{sec:4.2}
+We return to the station and layer coordinates $\mathbf{x}(i,t)=(i,t-i)$. We reverse both axes to study the evolution of the stationary profile as we increase the layer index. In this coordinate system the update at one site involves only two heights in the preceding layer.
+
+\begin{definition}
+For $i,t\in\mathbb{Z}$ we define the heights and the weights in reversed coordinates by
+\[
+H_i(t)\coloneqq B(-\mathbf{x}(i,t),0)\quad\text{and}\quad W_i(t)\coloneqq\omega_{-\mathbf{x}(i,t)}.
+\]
+We denote the profiles on a fixed layer by $H(t)=(H_i(t))_{i\in\mathbb{Z}}$ and $W(t)=(W_i(t))_{i\in\mathbb{Z}}$. For a row of weights $W$ and an input profile $h$, we define $(\Phi_Wh)_i\coloneqq W_i+\max(h_{i-1},h_i)$. At layer zero we use the notation
+\[
+H\coloneqq H(0)\quad\text{and}\quad J_i\coloneqq H_{i+1}-H_i\quad\text{and}\quad Z_i\coloneqq H_i-H_0-di\quad\text{and}\quad V(k)\coloneqq\mathbb{E}Z_k^2.
+\]
+\end{definition}
+
+By recovery and additivity we have
+\[
+H(t)=\Phi_{W(t)}H(t-1)\quad\text{with}\quad(\Phi_Wh)_i=W_i+\max(h_{i-1},h_i).
+\]
+Indeed the two neighbors of $-\mathbf{x}(i,t)$ in the positive coordinate directions are $-\mathbf{x}(i-1,t-1)$ and $-\mathbf{x}(i,t-1)$. Taking the minimum of the differences from $H_i(t)$ gives $W_i(t)$. The array $W$ has product law, the height differences are stationary, and $\mathbb{E}J_i=p-q(p)=d$. By \eqref{eq:1.1}, the differences within layer $t$ depend only on the weights on layers with indices at most $t$. In fact both departure paths in each approximating passage difference use only these layers in the reversed coordinates. When conditioning on the profile before further updates, we subtract its value at station zero. We call this pinning the profile at zero. The pinned profile is independent of future weights. The original absolute height at station zero need not have this independence.
+
+\emph{A modification at two adjacent sites.} We define the measure that arises in a comparison of a translation before an update with a translation after it. We use $s$ for the number of layers between a modified update and the observation of its output.
+
+\begin{definition}
+Let $s\ge0$ and $x\in\mathbb{Z}$ be integers, let $h$ be $H(-s-1)$ pinned at zero, and define $A_l\coloneqq\max(h_{l-1},h_l)$. For $u,v\in(0,1)$ we replace the update at layer $-s$ by the profile $L=(L_l)_{l\in\mathbb{Z}}$ defined by
+\begin{equation}\label{eq:4.5}
+L_l\coloneqq\begin{cases}
+A_{l+1}+W_l(-s), & l<x,\\
+A_{x+1}+u, & l=x,\\
+A_{x+1}+v, & l=x+1,\\
+A_l+W_l(-s), & l>x+1.
+\end{cases}
+\end{equation}
+We denote by $Q$ the output after $s$ further ordinary updates and by $P(i)$ the station on layer $-s$ from which the maximizing path to output $i$ starts. We call $P(i)$ the maximizing ancestor of $i$. When $s=0$ we use $P(i)=i$. For $i<j$ and a nonnegative test $T$ invariant under addition of a common constant to the heights, we define the two-site measure $D_{ij}$ and the kernel $K_F$ by
+\begin{equation}\label{eq:4.6}
+\begin{aligned}
+D_{ij}(T)&\coloneqq\sum_{s\ge0}\sum_{x\in\mathbb{Z}}\int_{(0,1)^2}K_F(u,v)\,\mathbb{E}\bigl[T(Q)\mathbf{1}_{\{P(i)=x,\ P(j)=x+1\}}\bigr]\,du\,dv\quad\text{and}\\
+K_F(u,v)&\coloneqq F(u\wedge v)\bigl(1-F(u\vee v)\bigr).
+\end{aligned}
+\end{equation}
+We call $s$ the age of a term of this measure and use the same notation for the measure on all the data in the experiment by allowing $T$ to depend on these data.
+\end{definition}
+
+We show in the proof of Proposition~\ref{thm:4.2} that $D_{ij}$ is finite, and we use \eqref{eq:4.6} for integrable signed tests as well. We call the set of sites that can contribute to an output through a given number of updates its backward cone. At depth $s$ the possible starting sites for $i$ have indices $i-s,\dots,i$, so the cone is finite. If two paths have distinct origins in \eqref{eq:4.5}, the two input noises or the integration variables $u,v$ exclude a tie almost everywhere. For two distinct paths from the same origin, some later weight belongs to just one of the paths. Since this weight is independent of the input and the other later weights, ties again have probability zero. We may use any fixed measurable rule to break ties on the exceptional sets.
+
+\emph{Translation and increased weights.} For $0\le a\le1/8$ we denote by $m_a(h)$ the ordered family of segments that change $h_l$ to $h_{l+1}+a$ in increasing order of $l$. On the segment at $l$ the entries at earlier sites have their final values, while the later entries have their original values. We orient the segment from the old value to the new one, even when the change is negative. We denote by $Q_s$ the map given by $s$ successive ordinary updates from layer $-s$ to zero and define
+\[
+M^a_{j,s}(T)\coloneqq\mathbb{E}\int_{m_a(H(-s))}T(Q_s)\,d(Q_s)_j\quad\text{and}\quad M_j(T)\coloneqq M^0_{j,0}(T).
+\]
+Both the test and the differential in this formula are independent of a common choice of pin. For a test depending on finitely many output coordinates, only finitely many segments enter the integral.
+
+For $i=0$ and $j=k>0$, we define $P_{sx}(\alpha,\beta)$ as the probability of $\{P(0)=x,\ P(k)=x+1\}$ in the experiment \eqref{eq:4.5} in which $u,v$ are replaced by two independent weights of law $F$ increased by $\alpha$ and $\beta$, respectively. We use \eqref{eq:4.5} also when these increased weights exceed one. For a test on profiles we denote by $\partial_lT$ its derivative in entry $l$.
+
+\begin{proposition}\label{thm:4.2}
+For $i<j$ and $k=j-i$, we have
+\begin{equation}\label{eq:4.7}
+V(k)-V(k-1)=d^2+2D_{ij}(1).
+\end{equation}
+There exists $\gamma>0$ such that for every $n\ge8k$, the contribution to $D_{ij}(1)$ of $s\ge n$ is at most $Ckn^{-\gamma}$. For every $C^1$ test $T$ of finitely many coordinates with bounded derivatives, invariant under addition of constants, we have
+\begin{equation}\label{eq:4.8}
+M_j(T)-d\,\mathbb{E}T(H)=\sum_{l>j}D_{jl}(\partial_lT)-\sum_{l<j}D_{lj}(\partial_lT).
+\end{equation}
+For $0\le a\le1/8$ and $n\ge8k$ we also have
+\begin{equation}\label{eq:4.9}
+\frac{(d+a)^2-V(k)+V(k-1)}{2}\le Ckn^{-\gamma}+\sum_{s=0}^{n-1}\sum_{x=-s}^{0}\int_0^a\int_0^\alpha P_{sx}(\alpha,\beta)\,d\beta\,d\alpha.
+\end{equation}
+All bounds are uniform for $d$ in a compact interval.
+\end{proposition}
+
+\begin{proof}
+We first compute the difference between translations at layers $-s$ and $-s-1$. In this computation we keep a general $a\ge0$ in order to prove \eqref{eq:4.9}. When $a=0$ one term in the computation vanishes and we obtain an identity for general tests. After summing over $s$ it remains to control the contribution of a translation made far in the past.
+
+We first check integrability for fixed $s$. By \eqref{eq:4.3} the maximum absolute value of all the pinned input heights in any fixed finite cone has finite moments of all orders. For the translated inputs we can include one additional site on each side. Each ordinary update increases the maximum by at most one and preserves a lower bound for the heights in the cone. A varying input on one segment changes any output monotonically by at most the magnitude of the input change. Since $T$ depends on differences only and has bounded derivatives, its absolute value is bounded by a constant times one plus the maximum of the absolute differences on its support. These observations imply integrability of the line integrals defining $M^a_{j,s}(T)$ and of the intermediate integrals used below.
+
+\emph{Translating before the update.} We relate $M^a_{j,s+1}(T)$ to $M^a_{j,s}(T)$ using the same layers, and write $h$ for the input $H(-s-1)$ pinned at zero. In the former integral we first apply the update at layer $-s$ to the path of input profiles. On segment $x$ of $m_a(h)$ we denote the initial heights at $x$ and $x+1$ by $p'=h_x$ and $q'=h_{x+1}$. The entry at $x-1$ has already changed to $p'+a$. The only two entries of the updated profile that vary are those at $x$ and $x+1$. Before adding their weights, the two entries follow the curve
+\[
+\bigl(\max(p'+a,z),\max(z,q')\bigr)\qquad\text{for } z\text{ from } p'\text{ to } q'+a.
+\]
+
+We replace this curve by the path between the same endpoints that changes the first coordinate horizontally and then the second coordinate vertically. If $q'\le p'$, the first coordinate of the original curve is fixed at $p'+a$, and the two integrals agree. If $q'>p'$, the replacement followed by the reverse of the original curve encloses, with positive orientation, the region
+\[
+(q'+\alpha,q'+\beta)\qquad\text{with}\quad\max(0,p'+a-q')<\alpha<a\quad\text{and}\quad0<\beta<\alpha.
+\]
+Indeed the original second coordinate equals $q'$ up to $z=q'$. For $z=q'+\beta$ with $0<\beta<a$, the first coordinate on the original curve is $\max(p'+a,q'+\beta)$ and that on the vertical portion of the replacement is $q'+a$. The horizontal interval between them consists of the indicated values of $q'+\alpha$. Adding the two weights translates the region and preserves its orientation.
+
+Let $u,v$ denote the two varying coordinates up to fixed translations, and write $Q$ for the output after the remaining $s$ updates. By Green's formula the replacement integral minus the original integral equals the integral over the region of the curl
+\begin{equation}\label{eq:4.10}
+\sum_l\partial_lT(Q)\,\det\frac{\partial(Q_l,Q_j)}{\partial(u,v)}.
+\end{equation}
+To see this, each $Q_i$ is the maximum of finitely many affine functions with gradients in $\{(0,0),\allowbreak(1,0),\allowbreak(0,1)\}$. On a cell on which the outputs are affine the coefficients of the form $T(Q)\,dQ_j$ are $T(Q)\partial_uQ_j$ and $T(Q)\partial_vQ_j$. Differentiating the second coefficient in $u$ and subtracting the derivative of the first in $v$ gives \eqref{eq:4.10}. Integrating these partial derivatives over each cell gives its boundary integral, as in the proof of Lemma~\ref{thm:3.1}. On common edges the two traces of $T(Q)$ and the tangential derivatives of $Q_j$ agree. The internal boundary integrals cancel.
+
+The derivative in $u$ of an output is the indicator that its maximizing path uses the input at $x$, and the derivative in $v$ is the corresponding indicator for $x+1$, almost everywhere. For $l<j$ it follows that the determinant in \eqref{eq:4.10} is the indicator of the event that $l$ uses $x$ and $j$ uses $x+1$. In fact the only possible negative term would require paths from $x+1$ to $l$ and from $x$ to $j$. They would meet, and exchanging their final portions would give two maximizing ancestors of different derivative classes for each output. This is impossible at points of differentiability. For $l>j$ the determinant is the negative of the indicator with the roles of the two outputs interchanged.
+
+\emph{The error for $a>0$.} We bound from above the change of the integral caused by the replacement of the curves, for a linear test. For $k>0$ we define the linear test with a constant term
+\[
+T_k(h)\coloneqq h_0-h_k+dk.
+\]
+With $j=k$ we have $\partial_0T_k=1$ and $\partial_kT_k=-1$, and the determinant with $l=k$ vanishes. The curl in \eqref{eq:4.10} is then the indicator of the two required ancestors for $0$ and $k$. In the region of integration $q'>p'$, which implies $q'=A_{x+1}$. After adding the two weights, the entries at the marked sites have the form
+\[
+A_{x+1}+W_x(-s)+\alpha\quad\text{and}\quad A_{x+1}+W_{x+1}(-s)+\beta.
+\]
+The remaining entries agree with \eqref{eq:4.5} except that we have added $a$ to every entry strictly to the left of $x$. If the marked sites are the maximizing ancestors, decreasing the other entries to the left by $a$ preserves both maximizers, since only scores from competing origins can decrease. We may therefore bound the expected replacement error from above by dropping the additional constant and enlarging the region to the entire triangle $0<\beta<\alpha<a$. The resulting integrand has expectation $P_{sx}(\alpha,\beta)$ by independence of the two weights. Since the first output is at zero we must have $-s\le x\le0$.
+
+We denote the expected integral after the replacements on every segment by $\widetilde{M}^a_{j,s}(T)$. Summing the preceding bounds, we have
+\[
+\widetilde{M}^a_{k,s}(T_k)-M^a_{k,s+1}(T_k)\le\sum_{x=-s}^{0}\int_0^a\int_0^\alpha P_{sx}(\alpha,\beta)\,d\beta\,d\alpha.
+\]
+For $a=0$ the region has zero area, which implies $\widetilde{M}^0_{j,s}(T)=M^0_{j,s+1}(T)$ for every test in the proposition.
+
+\emph{Translating after the update.} We now relate $M^a_{j,s}(T)$ to $\widetilde{M}^a_{j,s}(T)$ and express their difference through the kernel $K_F$ and the curl \eqref{eq:4.10}. For this calculation we write $W_l=W_l(-s)$. On the replacement path, the vertical motion from input segment $r-1$ and the horizontal motion from input segment $r$ are consecutive motions of the entry at $r$, with all other entries fixed. By additivity of oriented one-dimensional integration we can cancel any part traversed twice in opposite directions. The resulting motion at $r$ is from $A_r+W_r$ to $A_{r+1}+a+W_r$, and the sites change in increasing order. For the direct translation in $M^a_{j,s}(T)$ the motion at $r$ is instead from $A_r+W_r$ to $A_{r+1}+a+W_{r+1}$.
+
+In both integrals we decompose the motion into the segment from the initial height to $A_r$, the segment from $A_r$ to $A_{r+1}+a$, and the segment from $A_{r+1}+a$ to the final height. The identity for the integral holds also when these segments overlap or have opposite orientations. Conditional on $h$ and the later layers, all other entries in the middle segment have the same joint law in both calculations. In fact the direct translation uses $W_{l+1}$ at $l<r$ and $W_l$ at $l>r$, which are independent. The replacement uses the independent weights $W_l$ at all $l\ne r$. The expected middle integrals cancel.
+
+The difference at the endpoints of the motion is that in the direct translation the initial noise at $r$ agrees with the noise at the already translated site $r-1$. Similarly the final noise at $r$ agrees with that at the untranslated site $r+1$. In the replacement the noise on the moving site is independent of all the other noises for each of the two endpoint segments. We group the final segment at $x$ with the initial segment at $x+1$. Relabeling the independent noises away from these two sites in the two expectations, we may use \eqref{eq:4.5} with $a$ added to all entries at or to the left of $x$. In particular the bases of the two varying entries are $A_{x+1}+a$ and $A_{x+1}$. We fix all the other data and write $P_1\,du+P_2\,dv$ for $T(Q)\,dQ_j$ in these two noise coordinates.
+
+For the final segment at $x$, the direct translation moves the first noise from zero to $v$ when the second noise equals $v$. For the replacement it moves from zero to an independent weight whose probability of exceeding $u$ equals $1-F(u)$. Integrating over the endpoint noises, we find that the coefficient of $P_1$ in the direct integral minus the replacement integral equals
+\[
+f_0(v)\bigl(\mathbf{1}_{\{u\le v\}}-1+F(u)\bigr)=-\partial_vK_F(u,v)\quad\text{a.e.}
+\]
+For the initial segment at $x+1$ we integrate in reverse from the second noise value to zero. The corresponding coefficient of $P_2$ equals
+\[
+-f_0(u)\bigl(\mathbf{1}_{\{v\le u\}}-1+F(v)\bigr)=\partial_uK_F(u,v)\quad\text{a.e.}
+\]
+The two derivative identities follow separately on $u<v$ and $u>v$ by differentiating the formula for $K_F$ in \eqref{eq:4.6}. For this pair of segments the difference of the expected integrals is then the expectation of
+\[
+\int_{(0,1)^2}\bigl(-\partial_vK_F\,P_1+\partial_uK_F\,P_2\bigr)\,du\,dv=-\int_{(0,1)^2}K_F\sum_l\partial_lT(Q)\,\det\frac{\partial(Q_l,Q_j)}{\partial(u,v)}\,du\,dv.
+\]
+For a smooth density we integrate by parts on the two triangles of the square, subdivided further into the cells where the outputs are affine. The kernel vanishes on the outer boundary and has equal traces on the diagonal. The tangential derivatives of $Q_j$ agree on all internal edges. After the boundary terms cancel we have the negative of the integral of $K_F$ times $\partial_uP_2-\partial_vP_1$, which gives the right side by \eqref{eq:4.10}. For a general density $f_0$ we approximate it in $L^1(0,1)$ by smooth probability densities, holding fixed the maps $Q$ and the other conditional data. The distribution functions and kernels converge uniformly. The explicit formulas above imply that the two coefficients on the left converge in $L^1$. The remaining factors are bounded for the fixed data. This proves the identity for $f_0$, and the moment bounds on finite cones justify averaging in the other data.
+
+\emph{Summing over finitely many layers.} We sum the preceding estimates over $s<n$ and compute $M^a_{k,0}(T_k)$. For $T_k$ and $j=k$, the preceding integral is nonpositive for every $a$, since the determinant for $l=0$ is nonnegative and the other term vanishes. For $a=0$ and general $T$, the profile in the integral is exactly \eqref{eq:4.5}. The determinant signs and the minus sign from integration by parts give the plus sign for $l>j$ and the minus sign for $l<j$ in \eqref{eq:4.8}. We denote by $D^{<n}_{il}$ the restriction of \eqref{eq:4.6} to $s<n$. Using $\widetilde{M}^0_{j,s}(T)=M^0_{j,s+1}(T)$ and summing the differences over $s=0,\dots,n-1$, we have
+\[
+M_j(T)-M^0_{j,n}(T)=\sum_{l>j}D^{<n}_{jl}(\partial_lT)-\sum_{l<j}D^{<n}_{lj}(\partial_lT).
+\]
+For $T_k$ and arbitrary $a$, combining the nonpositive contribution just computed with the upper bound on the replacement error yields
+\[
+M^a_{k,0}(T_k)-M^a_{k,n}(T_k)\le\sum_{s=0}^{n-1}\sum_{x=-s}^{0}\int_0^a\int_0^\alpha P_{sx}(\alpha,\beta)\,d\beta\,d\alpha.
+\]
+
+At layer zero only the segment at $k$ contributes to $M^a_{k,0}(T_k)$. Site zero has already changed to $H_1+a$ and the change at site $k$ is $J_k+a$. At the beginning of this segment the test has value $H_1+a-H_k+dk=d+a-\sum_{r=1}^{k-1}(J_r-d)$, and it decreases by the signed change of the coordinate at $k$. Integrating, we obtain
+\begin{align*}
+M^a_{k,0}(T_k)&=\mathbb{E}\biggl[\Bigl(d+a-\sum_{r=1}^{k-1}(J_r-d)\Bigr)(J_k+a)-\frac{(J_k+a)^2}{2}\biggr]\\
+&=\frac{(d+a)^2-V(k)+V(k-1)}{2}.
+\end{align*}
+For the last equality we used stationarity to write $V(k)$ as the variance of $\sum_{r=1}^kJ_r$. Subtracting the variance of the first $k-1$ terms gives $V(k)-V(k-1)=\Var J_k+2\sum_{r=1}^{k-1}\Cov(J_r,J_k)$, which accounts for the centered terms in the expectation.
+
+\emph{A translation at layer $-n$.} We show that $M^a_{j,n}(T)$ tends to $(d+a)\mathbb{E}T(H)$ for every fixed test in the proposition and every fixed $j$. For $T=T_k$ and $j=k$ we require an error of at most $Ckn^{-\gamma}$ uniformly for $k\le n/8$. We give the estimates for sufficiently large $n$, uniformly for $d$ in a compact interval and $0\le a\le1/8$. We can enlarge the constant for the finitely many remaining $n$ by the moment estimates for fixed cones.
+
+We first bound the variation of spatial differences of the output as the input is translated. For this purpose we make a comparison of the stationary profile with two stationary profiles with slightly different slopes. We do not need uniqueness of the contact at any slope in this argument. We use the regularity of $f'$ proved in Proposition~\ref{thm:4.1} to separate the possible origins for the different slopes.
+
+We consider the three slopes
+\[
+e=d,\quad d-n^{-1/12}\quad\text{and}\quad d+n^{-1/12}
+\]
+in the same weight array, pinning their stationary profiles at station zero on layer $-n$. This is possible by \eqref{eq:1.1}, since we need only countably many fixed slopes as $n$ varies. We denote the three inputs by $h^e$ and their outputs at layer zero by $Q_n(h^e)$. The mean of $h^e_l$ is $el$ and that of $Q_n(h^e)_i$ is $ei+nb(e)$. For the second formula, the displacement in the original coordinates for the field increment relative to the pin is $(i,n-i)$, and the mean equals $(e+b(e))i+b(e)(n-i)$.
+
+For all indices of absolute value at most $2n$ the inputs and outputs differ from these means by at most $n^{2/3}$ except on an event of probability $O_D(n^{-D})$ for every $D>0$. Indeed for an output we can split the displacement into coordinate displacements of absolute lengths at most $3n$. For an input the displacement is along $e_1-e_2$. In each case \eqref{eq:4.3} gives exponential tails on scale $\sqrt{n}$, and a union bound over all indices and the three slopes proves the assertion.
+
+For the middle slope $d$ we include every input along $m_a(h^d)$, both endpoints of this translation, and the deterministic affine input $(dl)_{l\in\mathbb{Z}}$. Throughout this proof we refer to these profiles as the middle inputs. At output sites $|i|\le n/2$ we need input sites $i-n\le l\le i$ and the corresponding sites $l+1$ for the translation. At each such $l$ a translated entry is between $h^d_l$ and $h^d_{l+1}+a$. On the preceding event of large probability, every middle input differs from $dl$ by at most $Cn^{2/3}$ on the required sites. The maximum over paths changes by at most the largest change of the input on the cone. By comparison with $Q_n(h^d)$ the output of each middle input then differs from $di+nb(d)$ by at most $Cn^{2/3}$.
+
+We also require an upper bound for arrival passage values from station $l$ on layer $-n$ to station $i$ on layer zero for $|i|\le n/2$ and $i-n\le l\le i$. Simultaneously for these pairs, the uncentered arrival sum maximized over paths is at most
+\[
+nf((i-l)/n)+n^{2/3}
+\]
+outside an event of probability $O_D(n^{-D})$ for every $D>0$. Indeed the displacement is $(i-l,n-i+l)$. The expected arrival passage value agrees with the expected departure passage value for fixed endpoints, since their difference is the final weight minus the initial weight. Its mean is at most the shape at this displacement, which equals $nf((i-l)/n)$. The bounded differences estimate of Section~\ref{sec:3} for arrival weights and a union bound over $O(n^2)$ pairs give the claim. We write $\mathcal{G}_n$ for the event on which all the input, output and passage estimates above hold.
+
+\emph{Separation of the maximizing origins.} We show that on $\mathcal{G}_n$ the maximizing origins for the upper slope lie to the right of all middle origins, and those for the lower slope lie to the left, by a distance at least of order $n^{5/6}$. On $\mathcal{G}_n$ let $l$ be any maximizing origin at output $i$ for a profile of slope $e$ among those just specified, assigning slope $d$ to every middle input. We define $v\coloneqq(i-l)/n$. Comparing the lower bound for the output with the upper bounds for the input and the arrival passage value, we have
+\[
+ei+nb(e)-Cn^{2/3}\le el+nf(v)+Cn^{2/3}.
+\]
+Subtracting $el$ and dividing by $n$ gives
+\[
+b(e)+ev-f(v)\le Cn^{-1/3}\qquad\text{where}\quad v=(i-l)/n.
+\]
+We note that the gap on the left is continuous and nonnegative. For all slopes in the enlarged interval, we know from Section~\ref{sec:3} that its zeros lie in a common compact subinterval of $(0,1)$. Compactness then implies that the fractions satisfying the inequality all lie in a fixed compact subinterval of $(0,1)$ for large $n$.
+
+We write $h\coloneqq|f'(v)-e|$. We claim that $h\le Cn^{-1/9}$. If $h>0$, we move from $v$ in the direction of the sign of $f'(v)-e$ by distance $ch^2$. We take $c>0$ small enough that this interval lies in a slightly larger compact subinterval of $(0,1)$, which is possible since $h$ is uniformly bounded. By the $1/2$-H\"older bound for $f'$ we can also require
+\[
+|f'(w)-f'(v)|\le C\sqrt{c}\,h\le h/2
+\]
+throughout the interval. The function $f(w)-ew$ then increases in the chosen direction by at least $ch^3/2$. Its maximum is $b(e)$, which implies $ch^3/2\le Cn^{-1/3}$ by the gap estimate. This proves the claim, including the case $h=0$.
+
+Since $n^{-1/9}=o(n^{-1/12})$, the value of $f'$ at a maximizing fraction for the upper slope exceeds that at any middle fraction by at least $n^{-1/12}/2$ for all large $n$. By concavity the upper fraction is smaller, and by the H\"older estimate the difference of the fractions is at least $cn^{-1/6}$. For the lower slope the inequalities are reversed. Using $l=i-nv$, we conclude that even at neighboring output sites the maximizing origins at the upper slope are to the right of all middle origins by at least $c'n^{5/6}$, and those at the lower slope are to the left by at least $c'n^{5/6}$. The estimate holds for every maximizing choice simultaneously on $\mathcal{G}_n$.
+
+\emph{Comparison of output increments.} We show that the increments of the outputs of all middle inputs are close in $L^2$ to those of the output of $h^d$. For a profile $Q$ we define $\Delta_iQ\coloneqq Q_{i+1}-Q_i$. We denote the stationary outputs at the lower and upper slopes by $Q^-$ and $Q^+$, respectively, and the output of $h^d$ by $Q^0$. Let $Q$ be the output of any middle input. On $\mathcal{G}_n$ an optimal middle path to $i+1$ and an optimal upper path to $i$ have their origins in the opposite order to their endpoints. They meet, so we can exchange their final portions while keeping their starting sites and input profiles. By optimality at the two exchanged endpoints, we have
+\[
+Q_{i+1}+Q^+_i\le Q_i+Q^+_{i+1}.
+\]
+Exchanging a path for the lower slope to $i+1$ with a middle path to $i$ gives $Q^-_{i+1}+Q_i\le Q^-_i+Q_{i+1}$. In particular,
+\[
+\Delta_iQ^-\le\Delta_iQ\le\Delta_iQ^+\qquad\text{for } |i|\le n/2-1
+\]
+simultaneously for all middle outputs on $\mathcal{G}_n$.
+
+For any $0<\varepsilon<1/36$ and the same $i$ we claim that
+\[
+\Bigl\|\sup_Q|\Delta_iQ-\Delta_iQ^0|\Bigr\|_2\le Cn^{-\varepsilon},
+\]
+where the supremum is over the middle outputs, including the one from the affine input. It is measurable because on the finite cone we take a supremum over finitely many continuous segments and one additional input. On $\mathcal{G}_n$ the supremum is bounded by $\Delta_iQ^+-\Delta_iQ^-$. The latter variable has unconditional mean $2n^{-1/12}$ and bounded fourth moment by stationarity and \eqref{eq:4.3}. Its expectation on the complement of $\mathcal{G}_n$ is negligible by Cauchy--Schwarz and the estimate on the exceptional probability. In particular, the nonnegative variable $X\coloneqq\mathbf{1}_{\mathcal{G}_n}(\Delta_iQ^+-\Delta_iQ^-)$ satisfies
+\[
+\|X\|_2\le\|X\|_1^{1/3}\|X\|_4^{2/3}\le Cn^{-1/36}.
+\]
+
+On the complement of $\mathcal{G}_n$ the outputs from the affine input have deterministic absolute bound $Cn$ in the indicated cones. The outputs along the translation differ from $Q^0$ by at most
+\[
+U\coloneqq1+\max_{|l|\le2n}|h^d_{l+1}-h^d_l|\qquad\text{with}\quad\|U\|_r\le C_r\log(2+n)
+\]
+for each fixed $r\ge1$. For the moment bound we used the exponential tails of the unit increments from \eqref{eq:4.3}, summing their tail probabilities over the $4n+1$ sites and integrating above a sufficiently large multiple of $\log(2+n)$. The supremum of the absolute differences of gradients is bounded by $Cn+|\Delta_iQ^0|+2U$. Since its $L^4$ norm is $O(n)$, we find that its $L^2$ norm after restriction to $\mathcal{G}_n^c$ is at most $Cn\mathbb{P}(\mathcal{G}_n^c)^{1/4}$. This proves the claim. We fix $0<\varepsilon<1/36$ for the rest of the argument.
+
+\emph{The signed integral at large depth.} We show that $M^a_{j,n}(T)$ is close to the expectation of $T(Q^0)$ times the change of the output at $j$ under the full translation. We denote by $Q^1$ the output of the fully translated middle input and define $D^*_j\coloneqq Q^1_j-Q^0_j$. We have
+\[
+\mathbb{E}D^*_j=d+a\quad\text{and}\quad\|D^*_{j+r}-D^*_j\|_2\le Crn^{-\varepsilon}
+\]
+for nonnegative integers $r$ whenever the indices from $j$ to $j+r$ lie in the window of the preceding estimates. The second bound follows by summing the estimates on the gradients from $j$ to $j+r-1$. For the first, the translated input pinned again at zero has the original law independently of the later weights. Restoring the value at zero adds $h^d_1+a$ to each output, and $\mathbb{E}h^d_1=d$. We also observe that adding a common constant to both inputs leaves the output difference unchanged. Translating all the data in space and pinning again at zero, we conclude that the variables $D^*_j$ are jointly stationary with the differences of $Q^0$.
+
+We need a bound on the total variation of $(Q_n)_j$ during the translation. Writing the output as a maximum over its possible origins, each candidate is the sum of the varying input at that origin and a fixed passage value. At the ends of the successive segments the set of translated candidates grows and the set of untranslated candidates shrinks. The maximum of the translated candidates is nondecreasing, while that of the untranslated candidates is nonincreasing. Their maximum first decreases and then increases, allowing one collection to be empty at either end. During any single segment the output varies monotonically, since only one candidate changes and it does so monotonically. Every value stays within $U$ of $Q^0_j$. The total variation is therefore at most $4U$.
+
+For a test invariant under addition of a constant, we can subtract the height at a fixed coordinate of its finite support before evaluation. Each other height relative to this coordinate is a sum of signed gradients between the two sites. By boundedness of the derivatives of $T$, the $L^2$ bound on the supremum of the gradient changes implies
+\[
+\Bigl\|\sup_Q|T(Q)-T(Q^0)|\Bigr\|_2\le C_Tn^{-\varepsilon}.
+\]
+Here and below $C_T$ may depend on the test, the finitely many distances in these sums and $\|T(H)\|_2$. For $T_k$ we can take $C_T=Ck$ by \eqref{eq:4.3}, since the difference of the test values uses only the $k$ intermediate gradients. For a fixed test and $j$ we take $n$ sufficiently large that all the indices under consideration lie in the window. For $T=T_k$ and $j=k$ this holds uniformly for $k\le n/8$.
+
+Replacing the test along the translation by $T(Q^0)$ in the integral leaves the constant $T(Q^0)$ times the signed displacement $D^*_j$. The absolute error before averaging is at most the supremum of the test difference times the total variation. By Cauchy--Schwarz and the bound on $\|U\|_2$ we have
+\[
+\bigl|M^a_{j,n}(T)-\mathbb{E}[T(Q^0)D^*_j]\bigr|\le C_Tn^{-\varepsilon}\log(2+n).
+\]
+
+\emph{Averaging the test over translates.} It remains to separate the test from $D^*_j$ in the expectation. Let $L\coloneqq\lfloor n^{\varepsilon/2}\rfloor$ and denote by $T^{[r]}(Q)\coloneqq T((Q_{i+r})_i)$ the spatial translate of $T$. By joint stationarity we have
+\[
+\mathbb{E}[T(Q^0)D^*_j]=\frac{1}{L}\sum_{r=0}^{L-1}\mathbb{E}[T^{[r]}(Q^0)D^*_{j+r}].
+\]
+The additional $L$ indices still lie in the indicated window for all sufficiently large $n$. Using the bound on $\|D^*_{j+r}-D^*_j\|_2$ and Cauchy--Schwarz, we can replace the second factor in every term by $D^*_j$ with total error at most $CC_TLn^{-\varepsilon}$ after averaging. We next estimate
+\[
+\Bigl\|L^{-1}\sum_{r=0}^{L-1}T^{[r]}(Q^0)-\mathbb{E}T(H)\Bigr\|_2.
+\]
+
+For a fixed test we take $m\coloneqq\lfloor\sqrt{L}\rfloor$. We relate each translate to the same test of the output from the affine input of slope $d$ at time $-m$, evolved through the last $m$ layers. The preceding comparison of gradients applies with $m$ in place of $n$, after translating the origin to the location of each test. Indeed the stationary differences at layer $-m$ are independent of the later weights, and translating the affine profile changes it only by a common constant. Also the stationary output in the test agrees with $Q^0$ up to a common constant, by the recursion. The $L^2$ error per test, including the change in its centering, is at most $C_Tm^{-\varepsilon}$. This also bounds the second moments of the tests of the affine output uniformly in $m$ by comparison with the stationary tests. If the distance between translates exceeds $m$ plus the diameter of the fixed test support, their cones for the affine evolution are disjoint and these tests are independent. There are at most $C_TLm$ remaining pairs of translates, and each covariance is bounded by $C_T$. Dividing the sum of covariances by $L^2$ and taking the square root, we obtain the additional error $C_T\sqrt{m/L}$ in the $L^2$ norm.
+
+Since the diameter of the support of $T_k$ grows with $k$, we use a different argument for this test. Expanding the differences of length $k$ as sums of unit increments and telescoping in $r$, we have the exact identity
+\[
+\frac{1}{L}\sum_{r=0}^{L-1}(Q^0_r-Q^0_{r+k}+dk)=-\frac{1}{L}\sum_{i=0}^{k-1}(Q^0_{i+L}-Q^0_i-dL).
+\]
+The expectation is zero. By \eqref{eq:4.3} each term in the sum on the right has $L^2$ norm at most $C\sqrt{L}$, giving the bound $Ck/\sqrt{L}$ after division by $L$.
+
+Combining the two estimates, we conclude that the centered average has $L^2$ norm at most $C_TL^{-\varepsilon'}$ for some $\varepsilon'>0$ independent of $k$, with $C_T=Ck$ for the varying linear test. Since $\|D^*_j\|_2\le\|U\|_2\le C\log(2+n)$ and $\mathbb{E}D^*_j=d+a$, the preceding comparisons imply
+\begin{align*}
+|M^a_{j,n}(T)-(d+a)\mathbb{E}T(H)|&\le C_T\bigl(n^{-\varepsilon}\log(2+n)+Ln^{-\varepsilon}+L^{-\varepsilon'}\log(2+n)\bigr)\\
+&\le C_Tn^{-\gamma}
+\end{align*}
+for some $\gamma>0$. In the last inequality we substituted $L=\lfloor n^{\varepsilon/2}\rfloor$. This proves the desired limit and the uniform error estimate for $T_k$.
+
+\emph{Passage to the limit in the identities.} We let $n\to\infty$ in the finite identities and in the finite inequality, which proves \eqref{eq:4.7}, \eqref{eq:4.8} and \eqref{eq:4.9}. For $T_k$ we have $\mathbb{E}T_k(H)=0$, and the finite identity for $a=0$ reads
+\[
+M^0_{k,0}(T_k)-M^0_{k,n}(T_k)=-D^{<n}_{0k}(1).
+\]
+By monotone convergence and the formula for $M^0_{k,0}(T_k)$, we obtain
+\[
+D_{0k}(1)=-M^0_{k,0}(T_k)=\frac{V(k)-V(k-1)-d^2}{2}.
+\]
+The difference $D_{0k}(1)-D^{<n}_{0k}(1)$ equals $-M^0_{k,n}(T_k)$ and is at most $Ckn^{-\gamma}$ for $n\ge8k$. By spatial translation, we have both statements for all $i,j$ such that $j-i=k$. This proves \eqref{eq:4.7} and the bound on the contribution of ages at least $n$.
+
+Each measure on the right side of \eqref{eq:4.8} is now finite, and the derivatives are bounded with only finitely many nonzero terms. Passing to the limit in the finite identity gives \eqref{eq:4.8}. Finally, in the finite inequality for $0\le a\le1/8$ we substitute $M^a_{k,0}(T_k)=((d+a)^2-V(k)+V(k-1))/2$ and use $|M^a_{k,n}(T_k)|\le Ckn^{-\gamma}$. This proves \eqref{eq:4.9}.
+\end{proof}

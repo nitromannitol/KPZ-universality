@@ -1,0 +1,675 @@
+\section{Localization of the last common point}\label{sec:11}
+
+In this section we prove Proposition~\ref{st:11.4}. It states that, outside an event of probability at most $CA^{-10000}$, the following holds on $\mathcal{C}_\kappa$ at every dyadic scale $s\in[v,U_0]$: the event $E(\mathsf{B}_s)$ holds for the dyadic interval $\mathsf{B}_s$ of length $s$ containing $\tau$; on the interval $K_{\mathsf{B}_s}$, both geodesics stay within distance $CL_s^{C_0}B_s$ of a reference center $x_{\mathsf{B}_s}$; and every path with loss at most $L_s^{-20000}q_s$ passes within distance $CL_s^{C_0}B_s$ of $x_{\mathsf{B}_v}$ at the endpoints of $\mathsf{B}_v$. The reference center is determined by the configuration outside an interval containing $K_{\mathsf{B}_s}$ and by an independent resampling of $\Pi$ on that interval. We work in the setting of Section~\ref{sec:10}, and we use Proposition~\ref{st:10.12} and Corollary~\ref{st:10.5}, the estimates on the scale function in Proposition~\ref{st:5.2} and Lemma~\ref{st:6.7}, and Lemma~\ref{st:8.6} and Proposition~\ref{st:8.8}. Proposition~\ref{st:11.4} is used in Sections~\ref{sec:12}, \ref{sec:14} and~\ref{sec:16}.
+
+Section~\ref{sec:11.1} recalls the setting, introduces the resampled configurations and the reference centers, states Proposition~\ref{st:11.4} and outlines its proof. Sections~\ref{sec:11.2} and~\ref{sec:11.3} contain elementary properties of geodesics in the resampled configurations and three auxiliary estimates. Section~\ref{sec:11.4} defines a family of events at every deterministic dyadic interval and the bad event $\mathfrak{B}$. The induction over scales is carried out in Section~\ref{sec:11.5}, and the proof is completed in Section~\ref{sec:11.6}.
+
+\subsection{Setting, resampled configurations and the statement}\label{sec:11.1}
+Throughout this section, we work in the setting of Definitions~\ref{st:10.9} and~\ref{st:10.11}. We recall the objects defined there.
+\begin{itemize}
+\item The constants $C_*\ge1$ and $\kappa\in(0,1/2)$; the parameters $A\ge A_0$ and $v$, a dyadic number with $v\ge A^{10}$; a duration $T>0$ and $y_1<y_2$ with $|y_i|\le C_*B_T$; the grid origin $o\in\R$.
+\item For $i\in\{1,2\}$, the geodesic $A_i$ from $(0,0)$ to $(T,y_i)$, which is almost surely unique; the time $\tau$ of the last common point of $A_1$ and $A_2$, with $\tau=0$ if there is none; the event $\mathcal{C}_\kappa=\{\kappa T\le\tau\le(1-\kappa)T\}$.
+\item The largest dyadic number $U_0$ with $U_0\le\kappa T/256$, where we assume $U_0\ge v$; and, for dyadic $s\ge v$, the numbers $L_s=A+\log_2(s/v)$ and $m_s=L_s^4q_s$.
+\item The dyadic intervals $B=[a,a+s)$ of length $|B|=s$, where $s\in[v,U_0]$ is dyadic, $a\in o+s\Z$ and $B\cap[\kappa T,(1-\kappa)T]\neq\emptyset$; the intervals $K_B=[a-4s,a+5s]$; the parent and the ancestors of a dyadic interval; on $\mathcal{C}_\kappa$, the dyadic interval $\mathsf{B}_s$ of length $s$ containing $\tau$, and its left endpoint $a_s$.
+\item For a dyadic interval $B=[a,a+s)$ and a dyadic $u\in[64s,U_0]$, the point $f_u(a)$, the interval $J_u(a)=[f_u(a)+u/2,f_u(a)+9u/16]$, the numbers $n_u=\lceil L_u^6\rceil$ and $\rho_u=u/(16n_u)$, the set $\mathcal{M}_u(a)$ of the $n_u+1$ points $f_u(a)+u/2+k\rho_u$ with $0\le k\le n_u$, and the radius $R_u=\delta B_{\rho_u}/2$, where $\delta$ is the constant of Lemma~\ref{st:8.6} and Proposition~\ref{st:8.8}.
+\item From Definition~\ref{st:10.11}: the set $\operatorname{Sep}(B)$ of configurations $\omega$ for which there exist paths from $(0,0)$ to $(T,y_1)$ and from $(0,0)$ to $(T,y_2)$ with losses at most $m_s$ in $\omega$ satisfying~\eqref{eq:10.11}, the function $h_B$, and the events $E_0(B)$ and $E(B)$.
+\end{itemize}
+
+For a configuration $\omega$ and a set $J\subset\R$, we write $\omega_J=\omega\cap(J\times\R)$, as for $\Pi$. For $i\in\{1,2\}$, we let $\mathfrak{P}_i$ denote the set of paths from $(0,0)$ to $(T,y_i)$. For a configuration $\omega$ and $P\in\mathfrak{P}_i$, we define the loss of $P$ in $\omega$ to be $\ell_\omega(P)=F^\omega_{0,T}(0,y_i)-\mathcal{S}_\omega(P)$, where $\mathcal{S}_\omega$ and $F^\omega$ denote the score and the maximal score computed with the points of $\omega$, and we write $\ell=\ell_\Pi$. For a dyadic interval $Q$, we write $a_Q$ for its left endpoint and $K_Q=[\alpha_Q,\beta_Q]$. We use the letters $B,Q,Q''$ for deterministic dyadic intervals. A subscript that is a dyadic interval refers to that interval, as in $K_Q$ or $a_Q$, and a subscript that is a number refers to a length, as in $\mathsf{B}_s, a_s, L_s$ or $B_s$. For a configuration $\omega$, an interval $I=[\alpha,\beta]$ with $\alpha<\beta$ and $y,z\in\R$, we define
+\[
+\mathcal{K}^\omega_I(y,z)\coloneqq F^\omega_{\alpha,\beta}(y,z)-g(\beta-\alpha)+\frac{(z-y)^2}{2(\beta-\alpha)},
+\]
+and we write $\mathcal{K}_I=\mathcal{K}_I^\Pi$. Note that $\mathcal{K}_I=K^{[\alpha,\beta)}$ in the notation of Section~\ref{sec:4}; in particular, $\mathcal{K}_{[0,t]}=K_t$.
+
+We record some elementary consequences of the definitions. Since the grids are nested, every dyadic interval of length $s<U_0$ has a parent, and every dyadic interval has ancestors of all lengths up to $U_0$. If $B\subset B^+$ are dyadic intervals, then $K_B\subset K_{B^+}$ by Lemma~\ref{st:10.10}(b). For every dyadic interval $B$ of length $s$, we have
+\begin{equation}\label{eq:11.1}
+K_B\subset[\kappa T-5s,(1-\kappa)T+5s]\subset\Big[\frac{\kappa T}{2},\Big(1-\frac{\kappa}{2}\Big)T\Big],
+\end{equation}
+because $B$ meets $[\kappa T,(1-\kappa)T]$ and $5U_0\le5\kappa T/256$. On $\mathcal{C}_\kappa$, since $a_s\le\tau<a_s+s$ and $a_{2s}\le\tau<a_{2s}+2s$, we have
+\begin{equation}\label{eq:11.2}
+K_{\mathsf{B}_s}\subset(\tau-5s,\tau+5s]\quad\text{and}\quad[\tau-8s,\tau+8s]\subset K_{\mathsf{B}_{2s}}=[a_{2s}-8s,a_{2s}+10s]\quad\text{if }2s\le U_0.
+\end{equation}
+
+The durations $\rho_u$ are large. Indeed, writing $u=2^jv$, we have $L_u=A+j$, and since $(1+j/A)^6\le e^{6j/A}\le2^j$ for $A\ge9$, we obtain
+\begin{equation}\label{eq:11.3}
+\rho_u=\frac{u}{16n_u}\ge\frac{2^jv}{32(A+j)^6}\ge\frac{A^4}{32}.
+\end{equation}
+We take $A_0\ge9$ so large that $A_0$ is at least the constant $A_0$ of Proposition~\ref{st:10.12} and $A_0^4/32$ exceeds $1$, the constant $s_0$ of Proposition~\ref{st:5.2}(b) and the constant $r_0$ of Lemma~\ref{st:8.6}. Then the first line of Proposition~\ref{st:5.2}(b), with the exponents $1/10$ and $11/20$, gives for $1\le s\le t$
+\begin{equation}\label{eq:11.4}
+\Big(\frac{t}{s}\Big)^{1/10}\le\frac{q_t}{q_s}\le\Big(\frac{t}{s}\Big)^{11/20}\quad\text{and}\quad\frac{B_t}{B_s}\le\Big(\frac{t}{s}\Big)^{31/40}.
+\end{equation}
+Further, the second line of Proposition~\ref{st:5.2}(b) gives $q_u/q_{\rho_u}\le C(u/\rho_u)^{1/2}$. Since also $n_u\le2L_u^6$, we have
+\begin{equation}\label{eq:11.5}
+R_u^2=\frac{\delta^2}{4}\,\rho_uq_{\rho_u}\ge c\,\rho_u^{3/2}u^{-1/2}q_u=c\,uq_u(16n_u)^{-3/2}\ge c_R\,uq_uL_u^{-9},
+\end{equation}
+where $c_R>0$ depends only on $\delta$ and the constants of Proposition~\ref{st:5.2}(b). The bounds~\eqref{eq:11.3} and~\eqref{eq:11.5} also appear in Lemma~\ref{st:10.10}(d).
+
+\subsubsection*{Resampled configurations.}
+
+\begin{definition}\label{st:11.1}
+Let $\mathfrak{D}$ denote the finite set of all dyadic intervals of all dyadic lengths $s\in[v,U_0]$. On a probability space $(\Omega,\mathcal{F},\P)$, let $\Pi$ be a Poisson process of unit intensity on $\R^2$, and, for $Q\in\mathfrak{D}$, let $\Phi_Q$ be a Poisson process of unit intensity on $K_Q\times\R$, such that $\Pi$ and the $\Phi_Q$ for $Q\in\mathfrak{D}$ are independent; the $\sigma$-field $\mathcal{F}$ is completed. For $Q\in\mathfrak{D}$, we define the \emph{resampled configuration} at $Q$ to be
+\[
+\Pi^Q\coloneqq\Pi_{\R\setminus K_Q}\cup\Phi_Q,
+\]
+and we let $\mathcal{G}_Q$ be the completed $\sigma$-field
+\[
+\mathcal{G}_Q\coloneqq\sigma\big(\Pi_{\R\setminus K_Q},\ \Phi_Q\big).
+\]
+We let $\mathbb{F}$ denote the set consisting of $\Pi$ and of the configurations $\Pi^Q$ for $Q\in\mathfrak{D}$, and for $Q\in\mathfrak{D}$ we let $\mathbb{F}_Q$ denote the set consisting of $\Pi$ and of the configurations $\Pi^{Q''}$ with $Q''\in\mathfrak{D}$ and $Q''\subsetneq Q$. For $\omega\in\mathbb{F}$ and $i\in\{1,2\}$, we write $A_i^\omega$ for the geodesic from $(0,0)$ to $(T,y_i)$ in $\omega$, and we write $A_i^Q=A_i^{\Pi^Q}$.
+\end{definition}
+
+Since $\Pi_{\R\setminus K_Q}$ and $\Phi_Q$ are independent Poisson processes of unit intensity on the disjoint sets $(\R\setminus K_Q)\times\R$ and $K_Q\times\R$, each $\Pi^Q$ is a Poisson process of unit intensity on $\R^2$. In particular, by Lemma~\ref{st:4.5}(vii), each $A_i^\omega$ with $\omega\in\mathbb{F}$ is almost surely unique, and $A_i^\Pi=A_i$.
+
+\begin{lemma}\label{st:11.2}
+Let $Q\in\mathfrak{D}$ and $\omega\in\mathbb{F}_Q$. Then $\omega_{K_Q}$ is independent of $\mathcal{G}_Q$ and is a Poisson process of unit intensity on $K_Q\times\R$. Further, let $Y$ be a $\mathcal{G}_Q$-measurable random element of a measurable space $(\mathsf{Y},\mathcal{Y})$, and let $f$ be a bounded measurable function of a configuration on $K_Q\times\R$ and of $y\in\mathsf{Y}$. Then, almost surely,
+\[
+\E\big[f(\omega_{K_Q},Y)\,\big|\,\mathcal{G}_Q\big]=\varphi(Y),\qquad\text{where}\quad\varphi(y)\coloneqq\E f(\Pi'_{K_Q},y)
+\]
+and $\Pi'$ is a Poisson process of unit intensity on $\R^2$. The same holds for $\omega=\Pi$ with $(\mathcal{G}_Q,K_Q)$ replaced by $(\sigma(\Pi_{\R\setminus J},(\Phi_{Q'})_{Q'\in\mathfrak{D}}),J)$, for every deterministic interval $J$.
+\end{lemma}
+
+\begin{proof}
+If $\omega=\Pi$, then $\omega_{K_Q}=\Pi_{K_Q}$ is independent of $(\Pi_{\R\setminus K_Q},\Phi_Q)$, since restrictions of a Poisson process to disjoint sets are independent and $\Phi_Q$ is independent of $\Pi$. If $\omega=\Pi^{Q''}$ with $Q''\subsetneq Q$, then $K_{Q''}\subset K_Q$, and $\omega_{K_Q}=\Pi_{K_Q\setminus K_{Q''}}\cup\Phi_{Q''}$ is the union of independent Poisson processes of unit intensity on the disjoint sets $(K_Q\setminus K_{Q''})\times\R$ and $K_{Q''}\times\R$. This union is a Poisson process of unit intensity on $K_Q\times\R$, and it is a function of $(\Pi_{K_Q},\Phi_{Q''})$, which is independent of $(\Pi_{\R\setminus K_Q},\Phi_Q)$ because $Q''\neq Q$.
+
+The formula for the conditional expectation is the standard identity for a random element $X$ independent of a $\sigma$-field $\mathcal{G}$ and a $\mathcal{G}$-measurable random element $Y$. For $f(x,y)=\1_{F_1}(x)\1_{F_2}(y)$, it reads $\E[\1_{F_1}(X)\1_{F_2}(Y)\1_G]=\P(X\in F_1)\E[\1_{F_2}(Y)\1_G]$ for $G\in\mathcal{G}$, which is the independence of $X$ and $\mathcal{G}$. Since the class of bounded measurable $f$ for which the identity holds is closed under linear combinations and bounded monotone limits, the monotone class theorem extends the identity to all $f$, and $\varphi$ is measurable by Fubini's theorem. The last assertion follows from the same argument with $J$ in place of $K_Q$, since $\Pi_J$ is independent of $(\Pi_{\R\setminus J},(\Phi_{Q'})_{Q'\in\mathfrak{D}})$.
+\end{proof}
+
+\subsubsection*{Reference centers.}
+For dyadic $u\ge v$, we let $\Lambda_u$ denote the least dyadic number with $\Lambda_u\ge uL_u^{10^6}$. We do not truncate at $U_0$. Then $uL_u^{10^6}\le\Lambda_u<2uL_u^{10^6}$.
+
+\begin{definition}\label{st:11.3}
+Let $Q\in\mathfrak{D}$ have length $2U\le U_0$, and let $\Lambda=\Lambda_{2U}$. If $\Lambda\le U_0$, we let $a_\Lambda(Q)$ denote the left endpoint of the ancestor of $Q$ of length $\Lambda$, and we define the \emph{reference point} of $Q$ to be
+\[
+\xi_Q\coloneqq A_1^Q\big(a_\Lambda(Q)-3\Lambda\big).
+\]
+On the null event that $A_1^Q$ is not unique, we let $\xi_Q=0$. If $\Lambda>U_0$, we let $\xi_Q=0$. We define the \emph{reference center} of a dyadic interval $B$ of length $U<U_0$ with parent $B'$ to be $x_B=\xi_{B'}$, and we let $x_B=0$ if $|B|=U_0$.
+\end{definition}
+
+The ancestor of $Q$ of length $\Lambda$ in this definition exists, since $\Lambda\ge2UL_{2U}^{10^6}>2U$. By Lemma~\ref{st:4.5}(vi), the value at a deterministic time of the almost surely unique geodesic with deterministic endpoints is a measurable function of the configuration. Since $\Pi^Q$ is a function of $(\Pi_{\R\setminus K_Q},\Phi_Q)$, the reference point $\xi_Q$ is $\mathcal{G}_Q$-measurable, and $x_B=\xi_{B'}$ is $\mathcal{G}_{B'}$-measurable. When $\Lambda\le U_0$, the time $a_\Lambda(Q)-3\Lambda$ lies in $(0,\alpha_Q)$. Indeed, the ancestor $[a_\Lambda(Q),a_\Lambda(Q)+\Lambda)$ of $Q$ meets $[\kappa T,(1-\kappa)T]$, which gives $a_\Lambda(Q)-3\Lambda>\kappa T-4\Lambda\ge\kappa T-4U_0>0$, and $a_\Lambda(Q)-3\Lambda\le a_Q-3\Lambda<a_Q-8U=\alpha_Q$ because $\Lambda\ge2UL_{2U}^{10^6}>8U/3$.
+
+On $\mathcal{C}_\kappa$, we write $x_{\mathsf{B}_s}$ for the random variable that equals $x_B$ on the event $\{\mathsf{B}_s=B\}$. More generally, for an object $Z_Q$ defined for every $Q\in\mathfrak{D}$, such as $\xi_Q, \Pi^Q, A_i^Q$ or $K_Q$, we write $Z_{\mathsf{B}_s}$ for the random object that equals $Z_Q$ on the event $\{\mathsf{B}_s=Q\}$. Similarly, for dyadic $s\in[v,U_0]$, we write $E(\mathsf{B}_s)$ for the event $\mathcal{C}_\kappa\cap\bigcup_B(\{\mathsf{B}_s=B\}\cap E(B))$, where the union runs over the dyadic intervals $B$ of length $s$; this is the event that $\mathcal{C}_\kappa$ holds and $E(B)$ holds for $B=\mathsf{B}_s$. On $\mathcal{C}_\kappa$, we have $x_{\mathsf{B}_U}=\xi_{\mathsf{B}_{2U}}$ for $U<U_0$, and the ancestor of $\mathsf{B}_{2U}$ of length $\Lambda_{2U}$ is $\mathsf{B}_{\Lambda_{2U}}$ when $\Lambda_{2U}\le U_0$.
+
+\subsubsection*{Statement.}
+
+\begin{proposition}\label{st:11.4}
+There exist constants $A_0,C\ge1$ and an exponent $C_0\ge1$, depending only on $C_*$ and $\kappa$, such that the following holds for every $A\ge A_0$, every dyadic $v\ge A^{10}$, every $T$ with $U_0\ge v$, every $y_1<y_2$ with $|y_i|\le C_*B_T$ and every grid origin $o$. Let $\Pi$ and the independent Poisson processes $(\Phi_Q)_{Q\in\mathfrak{D}}$ be as in Definition~\ref{st:11.1}, and let $x_B$ be the reference centers of Definition~\ref{st:11.3}.
+\begin{enumerate}[label=(\roman*)]
+\item For every dyadic interval $B$ of length $s<U_0$ with parent $B'$, the reference center $x_B$ is measurable with respect to the completion of $\sigma(\Pi_{\R\setminus K_{B'}},\Phi_{B'})$, where $\Phi_{B'}$ is independent of $\Pi$; if $|B|=U_0$, then $x_B=0$. For every dyadic interval $B$, the event $E(B)$ is measurable with respect to the completion of $\sigma(\Pi_{\R\setminus K_B})$.
+\item There exists an event $\mathfrak{E}$ in the completion of $\sigma(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$ with $\P(\mathcal{C}_\kappa\cap\mathfrak{E})\le CA^{-19734}\le CA^{-10000}$ such that on $\mathcal{C}_\kappa\setminus\mathfrak{E}$, simultaneously for all dyadic $s\in[v,U_0]$, the following hold:
+\begin{equation}\label{eq:11.6}
+E(\mathsf{B}_s)\text{ holds},\quad\sup_{t\in K_{\mathsf{B}_s},\,i=1,2}|A_i(t)-x_{\mathsf{B}_s}|\le CL_s^{C_0}B_s\quad\text{and}\quad|A_i(t+s)-A_i(t)|\le CL_sB_s
+\end{equation}
+for $i=1,2$ and every $t\in o+s\Z$ with $[t,t+s]\subset K_{\mathsf{B}_s}$; and, for $i\in\{1,2\}$ and every $P\in\mathfrak{P}_i$ with $\ell(P)\le L_s^{-20000}q_s$,
+\begin{equation}\label{eq:11.7}
+\max_{t\in\partial\mathsf{B}_v}|P(t)-x_{\mathsf{B}_v}|\le CL_s^{C_0}B_s,
+\end{equation}
+where $\partial\mathsf{B}_v=\{a_v,a_v+v\}$.
+\end{enumerate}
+Here $x_{\mathsf{B}_s}$ denotes $x_B$ on the event $\{\mathsf{B}_s=B\}$. In particular, the bound on the increments in~\eqref{eq:11.6} holds with $CL_s^2B_s$ in place of $CL_sB_s$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{st:11.4}(i)]
+The assertion on $x_B$ is shown after Definition~\ref{st:11.3}. By Definition~\ref{st:10.11}, $E(B)$ is the intersection of the events
+\[
+\big\{h_{B^+}(\Pi_{\R\setminus K_{B^+}})\ge1/2\big\},
+\]
+where $B^+$ ranges over $B$ and its strict ancestors. Each of these events is measurable with respect to $\sigma(\Pi_{\R\setminus K_B})$ because $K_B\subset K_{B^+}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.3cm,y=1cm]
+% gray bars: the intervals K_B
+\fill[gray!35] (-12,2.41) rectangle (24,2.55);
+\fill[gray!35] (-2,1.61) rectangle (16,1.75);
+\fill[gray!35] (2,0.80) rectangle (11,0.94);
+% vertical dashed line at tau
+\draw[dashed,gray!60!black] (6.6,0) -- (6.6,2.85);
+\node at (6.6,3.1) {$\vdots$};
+% thick segments: the dyadic intervals B
+\draw[line width=1.8pt] (4,2.48) -- (8,2.48);
+\draw[line width=1.8pt] (6,1.68) -- (8,1.68);
+\draw[line width=1.8pt] (6,0.87) -- (7,0.87);
+% the intervals of (11.2)
+\draw[|-|] (-1.4,1.37) -- (14.6,1.37);
+\node[anchor=east,font=\footnotesize] at (-1.9,1.37) {$[\tau-8v,\tau+8v]$};
+\draw[|-|] (1.6,0.55) -- (11.6,0.55);
+\node[anchor=east,font=\footnotesize] at (1.1,0.55) {$[\tau-5v,\tau+5v]$};
+% labels of the rows
+\node[anchor=east] at (-13.4,2.48) {$\mathsf{B}_{4v}$ and $K_{\mathsf{B}_{4v}}$};
+\node[anchor=east] at (-13.4,1.68) {$\mathsf{B}_{2v}$ and $K_{\mathsf{B}_{2v}}$};
+\node[anchor=east] at (-13.4,0.87) {$\mathsf{B}_{v}$ and $K_{\mathsf{B}_{v}}$};
+% time axis
+\draw[->] (-13,0) -- (25.4,0) node[right] {time};
+\node[below] at (6.6,0) {$\tau$};
+\end{tikzpicture}
+\caption{Thick segments: the first three of the nested dyadic intervals $\mathsf{B}_v\subset\mathsf{B}_{2v}\subset\dots\subset\mathsf{B}_{U_0}$ containing $\tau$. Gray bars: the intervals $K_{\mathsf{B}_v}\subset K_{\mathsf{B}_{2v}}\subset K_{\mathsf{B}_{4v}}$. Time runs horizontally; the vertical direction only separates the scales. In the picture $o=0$ and $\tau=6.6v$. Then $\mathsf{B}_v=[6v,7v)$ and $\mathsf{B}_{2v}=[6v,8v)$, and $\mathsf{B}_{4v}=[4v,8v)$. As stated in~\eqref{eq:11.2}, $K_{\mathsf{B}_v}$ lies in $(\tau-5v,\tau+5v]$, and $K_{\mathsf{B}_{2v}}$ contains $[\tau-8v,\tau+8v]$.}
+\label{fig:13}
+\end{figure}
+
+\subsubsection*{Outline of the proof of Proposition~\ref{st:11.4}(ii).}
+The dyadic intervals $\mathsf{B}_s$ are random and depend on the whole configuration, so we cannot condition on them. Instead, for every deterministic $Q\in\mathfrak{D}$ of length $2U$, we define in Definition~\ref{st:11.13} an event $\mathcal{T}(Q)$, which depends only on $\Pi$ and on the Poisson processes $\Phi_{Q''}$ with $Q''\subset Q$, such that the conditional probability of $\mathcal{T}(Q)^c$ given $\mathcal{G}_Q$ is at most $CL_U^{-19985}+Ce^{-cL_U^2}$. Since $E(Q)$ is $\mathcal{G}_Q$-measurable, the probability of $E(Q)\setminus\mathcal{T}(Q)$ is at most this bound times $\P(E(Q))$, and Proposition~\ref{st:10.12} bounds the sum of $\P(E(Q))$ over the dyadic intervals $Q$ of a given length $2U$ by $CL_{2U}^{250}$. Summing over all $Q$, we obtain $\P(\mathfrak{B})\le CA^{-19734}$ for the bad event $\mathfrak{B}$ of Definition~\ref{st:11.14}, which also contains a null event and the complement of an event $\mathcal{T}^0$ at the largest scale, see Definition~\ref{st:11.13} and Lemma~\ref{st:11.16}.
+
+Outside $\mathfrak{B}$, the event $\mathcal{T}(Q)$ holds for every $Q$ for which $E(Q)$ holds. For dyadic $U\in[v,U_0]$, we write $\mathcal{H}_U$ for the event, defined in Definition~\ref{st:11.18}, that $\mathcal{C}_\kappa$ holds and $E(\mathsf{B}_{s'})$ holds for every dyadic $s'\in(U,U_0]$. In Section~\ref{sec:11.5}, we prove by a descending induction over $U$ a list $\mathbf{I}(U)$ of properties of the geodesics which hold on $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_U$ (Definition~\ref{st:11.19}). First, the geodesics $A_i$ and the geodesics $A_i^{\mathsf{B}_u}$ in the resampled configurations agree outside the interval $(\tau-2U,\tau+2U)$ for every $u$ with $\Lambda_u\le U$. Second, if $U\ge64v$, every path with loss at most $L_U^{-20000}q_U$ visits, on each side of $K_{\mathsf{B}_v}$, a point of $\Pi$ visited by $A_i$ whose time is within distance $2U$ of $\tau$. Third, the geodesics stay within distance $O(L_U^{C_0}B_U)$ of $x_{\mathsf{B}_U}$ on $K_{\mathsf{B}_{2U}}$, and their increments over the intervals $[t,t+U]$ with $t\in o+U\Z$ are at most $C_SL_UB_U$, with a constant $C_S$ which does not depend on $U$. On $\mathcal{H}_U$, the event $E(\mathsf{B}_{2U})$ holds, and then $\mathcal{T}(\mathsf{B}_{2U})$ holds outside $\mathfrak{B}$. The induction step uses only this event and the properties $\mathbf{I}(U')$ for $U'>U$; in particular, no probability is computed in the induction.
+
+In Section~\ref{sec:11.6}, we deduce~\eqref{eq:11.6} and~\eqref{eq:11.7} on $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_v$. It then remains to bound the probability that $E(\mathsf{B}_s)$ fails for some $s$. If this happens and $s^*$ is the largest such $s$, then $\mathcal{H}_{s^*}$ holds, and outside $\mathfrak{B}$ the paths obtained from $A_1$ and $A_2$ by replacing their restrictions to $K_{\mathsf{B}_{s^*}}$ by geodesics in the resampled configuration $\Pi^{\mathsf{B}_{s^*}}$ show that $\Pi^{\mathsf{B}_{s^*}}\in\operatorname{Sep}(\mathsf{B}_{s^*})$. Since $E(\mathsf{B}_{s^*})$ fails while $E$ holds for all strict ancestors of $\mathsf{B}_{s^*}$, the definition of $E$ implies that, on the event $\{\mathsf{B}_{s^*}=Q\}$, the conditional probability of $\{\Pi^Q\in\operatorname{Sep}(Q)\}$ given $\Pi$ is less than $1/2$. We obtain that $E(\mathsf{B}_s)$ fails for some $s$ with probability at most $2\P(\mathfrak{B})$ (Lemma~\ref{st:11.25}). Figure~\ref{fig:13} shows the nested dyadic intervals $\mathsf{B}_s$ and the intervals $K_{\mathsf{B}_s}$.
+
+All constants $c,C$ in this section depend only on $C_*$ and $\kappa$, through the constants of Propositions~\ref{st:5.2}, \ref{st:8.8} and~\ref{st:10.12}, of Lemmas~\ref{st:8.6} and~\ref{st:6.7} and of Corollary~\ref{st:10.5}. They never depend on $A, v, T, y_1, y_2, o$ or the scale. The remaining constants are fixed in the following order; each of them depends only on $C_*$ and $\kappa$ and on the constants listed before it.
+\begin{enumerate}[label=(\arabic*)]
+\item The exponent $C_0$, which we define to be $3+31\cdot10^6/40=775003$.
+\item The constants $C_K$ and $c_K$ of Lemma~\ref{st:11.12}, and the constant $C$ of Proposition~\ref{st:10.12}, which we denote by $C_E$.
+\item The constants $C_M, C_{\mathrm{top}}, C_S$ and $C_R$, defined in~\eqref{eq:11.8}.
+\item The constant $C_P$, defined in~\eqref{eq:11.9}.
+\item The constant $A_0$, which is larger than finitely many thresholds, each of which depends only on the constants in the previous items, on $C_*$ and on $\kappa$.
+\end{enumerate}
+
+\subsection{Geodesics in the resampled configurations}\label{sec:11.2}
+For dyadic $w$, we call an interval $J=[t,t+w]$ with $t\in o+w\Z$ a \emph{grid interval of length $w$}. It is the closure of the grid interval $[t,t+w)$ of mesh $w$ in the sense of Definition~\ref{st:10.9}. For such an interval $J$, we let $\mathcal{M}(J)$ denote the set of the $n_{16w}+1$ points that divide $J$ into $n_{16w}$ intervals of length $\rho_{16w}$; these are the mesh times of $[t,t+w)$ with $n=n_{16w}$ in the sense of Definition~\ref{st:8.5}. For $u$ and $a$ as in Definition~\ref{st:10.9}, the interval $J_u(a)$ is a grid interval of length $u/16$, and $\mathcal{M}(J_u(a))=\mathcal{M}_u(a)$. For a path $P$ and an interval $K=[\alpha,\beta]$ contained in its domain, we write $\operatorname{ch}_KP$ for the chord of the restriction of $P$ to $K$, that is, the affine function on $K$ with the values of $P$ at $\alpha$ and $\beta$.
+
+\begin{lemma}\label{st:11.5}
+Let $\mathbb{T}$ denote the countable set consisting of the points of the grids $o+2^{-k}v\Z$ with $k\ge0$, and of the points of the sets $\mathcal{M}(J)$ for all grid intervals $J$ of length $w$ and all dyadic $w\ge v/16$. There exists a null event $\mathfrak{N}$ such that outside $\mathfrak{N}$, for every $\omega\in\mathbb{F}$, the following hold: $\omega$ has no point whose time lies in $\mathbb{T}$; for all $s<t$ in $\mathbb{T}\cup\{0,T\}$ and all $x,y\in\R$, there exists a geodesic from $(s,x)$ to $(t,y)$ in $\omega$ which is a polygon through finitely many points of $\omega$; $F^\omega_{0,T}(0,y_i)<\infty$ for $i=1,2$; and for all $p,p'$ with $t_p<t_{p'}$, each of which is a point of $\omega$ or one of the points $(0,0), (T,y_1), (T,y_2)$, the geodesic from $p$ to $p'$ in $\omega$ is unique. In particular, outside $\mathfrak{N}$, the geodesics $A_i$ and $A_i^Q$ are unique, $A_1=A_2$ on $[0,\tau]$, and every path in $\mathfrak{P}_i$ visits only finitely many points of each $\omega\in\mathbb{F}$.
+\end{lemma}
+
+\begin{proof}
+Each $\omega\in\mathbb{F}$ is a Poisson process of unit intensity, and $\mathbb{F}$ is finite, so it suffices to treat one configuration $\omega$. Points at the countably many deterministic times of $\mathbb{T}$ occur with probability zero. The existence of polygonal geodesics is Lemma~\ref{st:4.5}(i), applied with the countably many deterministic start times $s\in\mathbb{T}\cup\{0\}$ and with $t_1\in\N$, and $F^\omega_{0,T}(0,y_i)<\infty$ almost surely by Lemma~\ref{st:4.5}(v). Uniqueness between two deterministic points is Lemma~\ref{st:4.5}(vii). Uniqueness between two points of $\omega$, and between a point of $\omega$ and a point of the fixed countable set $\{(0,0),(T,y_1),(T,y_2)\}$, is the last assertion of Lemma~\ref{st:4.5}(vii); with the half-open convention, the initial point is counted, as there. Since every path in $\mathfrak{P}_i$ has finite kinetic energy, its loss in $\omega$ is finite when $F^\omega_{0,T}(0,y_i)<\infty$, and then it visits only finitely many points of $\omega$ by Lemma~\ref{st:10.3}(a). Finally, if $\tau>0$, then $A_1|_{[0,\tau]}$ and $A_2|_{[0,\tau]}$ are geodesics from $(0,0)$ to the common point at time $\tau$, and they are equal by uniqueness.
+\end{proof}
+
+\subsubsection*{Contact points.}
+
+\begin{definition}\label{st:11.6}
+We work on $\mathcal{C}_\kappa\setminus\mathfrak{N}$. For a dyadic $u\in[v,U_0]$ and $i\in\{1,2\}$, we write $K_{\mathsf{B}_u}=[\alpha_u,\beta_u]$. We define the \emph{left contact point} $c^-_{i,u}$ to be the last point of $\Pi$ with time in $[0,\alpha_u)$ visited by both $A_i$ and $A_i^{\mathsf{B}_u}$, or $(0,0)$ if there is no such point, and the \emph{right contact point} $c^+_{i,u}$ to be the first point of $\Pi$ with time in $(\beta_u,T)$ visited by both, or $(T,y_i)$ if there is no such point. We let $t^\pm_{i,u}$ denote the times of $c^\pm_{i,u}$, and we define
+\[
+D_u\coloneqq\max_{i=1,2}\max\big(\tau-t^-_{i,u},\ t^+_{i,u}-\tau\big).
+\]
+For $P\in\mathfrak{P}_i$, we define $c^\pm(P)$ and $t^\pm(P)$ in the same way, with $(A_i^{\mathsf{B}_u},K_{\mathsf{B}_u})$ replaced by $(P,K_{\mathsf{B}_v})$, that is, using the points of $\Pi$ visited by both $P$ and $A_i$, and we let $D(P)=\max(\tau-t^-(P),t^+(P)-\tau)$.
+\end{definition}
+
+These points are well defined, because the configurations $\Pi$ and $\Pi^{\mathsf{B}_u}$ coincide outside $K_{\mathsf{B}_u}\times\R$, and paths in $\mathfrak{P}_i$ visit only finitely many points of $\Pi$ and of $\Pi^{\mathsf{B}_u}$ (Lemma~\ref{st:11.5}). Since $\tau\in\mathsf{B}_u\subset K_{\mathsf{B}_u}$, we have $t^-_{i,u}<\alpha_u\le\tau$ and $t^+_{i,u}>\beta_u>\tau$. In the same way, $t^-(P)<\alpha_v\le\tau<\beta_v<t^+(P)$.
+
+\begin{lemma}\label{st:11.7}
+Outside $\mathfrak{N}$, on $\mathcal{C}_\kappa$, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item We have $A_i=A_i^{\mathsf{B}_u}$ on $[0,t^-_{i,u}]\cup[t^+_{i,u},T]$, and $A_i$ and $A_i^{\mathsf{B}_u}$ visit no common point of $\Pi$ with time in $(t^-_{i,u},\alpha_u)\cup(\beta_u,t^+_{i,u})$.
+\item Let $P\in\mathfrak{P}_i$, and let $P'$ be the path that equals $A_i$ on $[0,t^-(P)]\cup[t^+(P),T]$ and equals $P$ on $[t^-(P),t^+(P)]$. Then $P'\in\mathfrak{P}_i$ and $\ell(P')\le\ell(P)$, and $P'$ visits no point of $\Pi$ visited by $A_i$ with time in $(t^-(P),\alpha_v)\cup(\beta_v,t^+(P))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The second assertion is the definition of the contact points. For the first, let $t^-=t^-_{i,u}$. If $t^-=0$, there is nothing to prove on the left, so we assume that $t^->0$. The restriction of $A_i$ to $[0,t^-]$ is a geodesic from $(0,0)$ to $c^-_{i,u}$ in $\Pi$, since scores are additive over $[0,t^-)$ and $[t^-,T)$, so that a path between these points with a larger score could replace this restriction and increase $\mathcal{S}(A_i)$. In the same way, $A_i^{\mathsf{B}_u}|_{[0,t^-]}$ is a geodesic between the same points in $\Pi^{\mathsf{B}_u}$. The scores of paths on $[0,t^-]$ involve only points with times in $[0,t^-)\subset[0,\alpha_u)$, where the two configurations coincide. Both restrictions are therefore geodesics in $\Pi$ from $(0,0)$ to the point $c^-_{i,u}$ of $\Pi$, and they coincide by Lemma~\ref{st:11.5}. The argument on the right is identical: the scores of paths between $c^+_{i,u}$ and $(T,y_i)$ involve only points with times in $[t^+_{i,u},T)\subset(\beta_u,T)$, and if $c^+_{i,u}=(T,y_i)$, there is nothing to prove.
+
+(b) The path $P'$ is continuous because $P=A_i$ at the times $t^\pm(P)$, and it has finite kinetic energy. We write $t^\pm=t^\pm(P)$. As in (a), $A_i|_{[0,t^-]}$ and $A_i|_{[t^+,T]}$ are geodesics between their endpoints. Since scores are additive over $[0,t^-), [t^-,t^+)$ and $[t^+,T)$, we have $\mathcal{S}(P')\ge\mathcal{S}(P)$, that is, $\ell(P')\le\ell(P)$. Since $P'$ equals $P$ on $(t^-,t^+)$, the last assertion is the definition of the contact points.
+\end{proof}
+
+\subsubsection*{Replacing a geodesic on an interval.}
+For $i\in\{1,2\}$, a path $\gamma\in\mathfrak{P}_i$, a configuration $\omega\in\mathbb{F}$ and an interval $K=[\alpha,\beta]\subset(0,T)$ with $\alpha,\beta\in\mathbb{T}$, we let $\gamma[\omega;K]$ denote the path that equals $\gamma$ on $[0,\alpha]\cup[\beta,T]$ and equals on $K$ a geodesic from $(\alpha,\gamma(\alpha))$ to $(\beta,\gamma(\beta))$ in $\omega$. Outside $\mathfrak{N}$, such a geodesic exists by Lemma~\ref{st:11.5}; if there are several, we choose one, and the statements below hold for every choice. For $\eta=(\eta_\alpha,\eta_\beta)\in\R^2$, we write $\mathcal{K}^\omega_K(\eta)=\mathcal{K}^\omega_K(\eta_\alpha,\eta_\beta)$ and $F^\omega_{\alpha,\beta}(\eta)=F^\omega_{\alpha,\beta}(\eta_\alpha,\eta_\beta)$.
+
+\begin{lemma}\label{st:11.8}
+Outside $\mathfrak{N}$, let $\omega,\omega'\in\mathbb{F}$ coincide outside $K\times\R$, where $K=[\alpha,\beta]\subset(0,T)$ with $\alpha,\beta\in\mathbb{T}$, let $i\in\{1,2\}$, and let $\gamma$ and $\gamma'$ be the geodesics from $(0,0)$ to $(T,y_i)$ in $\omega$ and $\omega'$. Let $x=(\gamma(\alpha),\gamma(\beta))$ and $x'=(\gamma'(\alpha),\gamma'(\beta))$, and let $\Delta=\mathcal{K}^{\omega'}_K-\mathcal{K}^\omega_K$. Then the paths $\gamma'[\omega;K]$ and $\gamma[\omega';K]$ belong to $\mathfrak{P}_i$, and their losses $\ell_\omega(\gamma'[\omega;K])$ and $\ell_{\omega'}(\gamma[\omega';K])$ are both at most
+\[
+\Delta(x')-\Delta(x)\le|\mathcal{K}^\omega_K(x)|+|\mathcal{K}^{\omega'}_K(x)|+|\mathcal{K}^\omega_K(x')|+|\mathcal{K}^{\omega'}_K(x')|.
+\]
+\end{lemma}
+
+\begin{proof}
+The paths $\gamma'[\omega;K]$ and $\gamma[\omega';K]$ run from $(0,0)$ to $(T,y_i)$, and they have finite kinetic energy, since each of them is a concatenation of three paths with finite kinetic energy. Hence they belong to $\mathfrak{P}_i$. For $\eta\in\R^2$, let $\Psi(\eta)=F^\omega_{0,\alpha}(0,\eta_\alpha)+F^\omega_{\beta,T}(\eta_\beta,y_i)$. This quantity involves only points with times in $[0,\alpha)\cup[\beta,T)$, where $\omega$ and $\omega'$ coincide, since there are no points at the time $\beta\in\mathbb{T}$. It is therefore the same for $\omega'$. By the additivity of scores, every path from $(0,0)$ to $(T,y_i)$ has score at most $\Psi(\eta)+F^\omega_{\alpha,\beta}(\eta)$, where $\eta$ is the pair of its values at $\alpha$ and $\beta$, and concatenating geodesics shows that this value is attained. Hence $F^\omega_{0,T}(0,y_i)=\max_\eta[\Psi(\eta)+F^\omega_{\alpha,\beta}(\eta)]=\Psi(x)+F^\omega_{\alpha,\beta}(x)$, and the same holds for $\omega'$ with $x'$ in place of $x$. Since $F^{\omega'}_{\alpha,\beta}-F^\omega_{\alpha,\beta}=\Delta$, because the deterministic terms cancel, we obtain
+\begin{align*}
+F^{\omega'}_{0,T}(0,y_i)&\ge\Psi(x)+F^{\omega'}_{\alpha,\beta}(x)=F^\omega_{0,T}(0,y_i)+\Delta(x)\quad\text{and}\\
+F^\omega_{0,T}(0,y_i)&\ge\Psi(x')+F^\omega_{\alpha,\beta}(x')=F^{\omega'}_{0,T}(0,y_i)-\Delta(x').
+\end{align*}
+Since the restrictions of $\gamma'$ to $[0,\alpha]$ and $[\beta,T]$ are geodesics between their endpoints in $\omega'$, hence also in $\omega$, the $\omega$-score of $\gamma'[\omega;K]$ is $\Psi(x')+F^\omega_{\alpha,\beta}(x')=F^{\omega'}_{0,T}(0,y_i)-\Delta(x')$. Then its loss in $\omega$ is $F^\omega_{0,T}(0,y_i)-F^{\omega'}_{0,T}(0,y_i)+\Delta(x')$, which is at most $\Delta(x')-\Delta(x)$ by the first inequality. In the same way, the $\omega'$-score of $\gamma[\omega';K]$ is $\Psi(x)+F^{\omega'}_{\alpha,\beta}(x)=F^\omega_{0,T}(0,y_i)+\Delta(x)$, and the second inequality implies that its loss in $\omega'$ is at most $\Delta(x')-\Delta(x)$. The last inequality in the statement follows from $\Delta(x')-\Delta(x)\le|\Delta(x')|+|\Delta(x)|$.
+\end{proof}
+
+We also use the following form of Lemma~\ref{st:4.5}(ix), which we prove for completeness.
+
+\begin{lemma}\label{st:11.9}
+Let $\omega$ be a locally finite configuration, let $\alpha<\beta$ and $y^-\le y^+$, and suppose that the geodesics $\gamma^\pm$ from $(\alpha,y^\pm)$ to $(\beta,y^\pm)$ in $\omega$ exist and are unique. Then every geodesic $\gamma$ in $\omega$ from $(\alpha,y_0)$ to $(\beta,y_1)$ with $y_0,y_1\in[y^-,y^+]$ satisfies $\gamma^-\le\gamma\le\gamma^+$ on $[\alpha,\beta]$.
+\end{lemma}
+
+\begin{proof}
+Let $M=\max(\gamma,\gamma^+)$ and $m=\min(\gamma,\gamma^+)$. These paths are absolutely continuous, $M$ runs from $(\alpha,y^+)$ to $(\beta,y^+)$, and $m$ runs from $(\alpha,y_0)$ to $(\beta,y_1)$. Since $f'=0$ almost everywhere on $\{f=0\}$ for an absolutely continuous function $f$, applied to $f=\gamma-\gamma^+$, we have $\{M',m'\}=\{\gamma',(\gamma^+)'\}$ almost everywhere. This implies that $\mathcal{E}(M)+\mathcal{E}(m)=\mathcal{E}(\gamma)+\mathcal{E}(\gamma^+)$. For every point $(r,z)$ of $\omega$ with $r\in[\alpha,\beta)$, we have $\1\{\gamma(r)=z\}+\1\{\gamma^+(r)=z\}=\1\{M(r)=z\}+\1\{m(r)=z\}$, because $\{M(r),m(r)\}=\{\gamma(r),\gamma^+(r)\}$. Summing over the points of $\omega$ and using the identity for the kinetic energies, we obtain $\mathcal{S}(M)+\mathcal{S}(m)=\mathcal{S}(\gamma)+\mathcal{S}(\gamma^+)$. Since $\gamma$ is a geodesic, $\mathcal{S}(m)\le\mathcal{S}(\gamma)$, and we conclude that $\mathcal{S}(M)\ge\mathcal{S}(\gamma^+)$. It follows that $M$ is a geodesic between the endpoints of $\gamma^+$, and $M=\gamma^+$ by uniqueness, that is, $\gamma\le\gamma^+$. The lower bound is symmetric.
+\end{proof}
+
+\subsection{Auxiliary estimates}\label{sec:11.3}
+For dyadic $U\ge v$, we let
+\[
+m^*_U\coloneqq L_U^{-20000}q_U.
+\]
+This is the bound on the losses of paths that appears in~\eqref{eq:11.7}.
+
+\begin{lemma}\label{st:11.10}
+If $A_0$ is larger than an absolute constant, then for all dyadic $U,u$ with $v\le u\le U$ the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item If $\Lambda_u\le U$, then $U/u\ge L_U^{500000}$; in particular, $U\ge64u$ and $q_u\le L_U^{-50000}q_U$.
+\item If $U<4uL_u^{10^6}$, in particular if $U\le\Lambda_u$, then $L_U\le2L_u$.
+\item Let $\Lambda=\Lambda_{2U}$. Then $\Lambda/U\le4\cdot2^{10^6}L_U^{10^6}$ and $\log_2(\Lambda/U)\le L_U$, and $L_\Lambda\le2L_U$ and $B_\Lambda\le(4\cdot2^{10^6})^{31/40}L_U^{775000}B_U$.
+\item We have $m^*_U\le m^*_{2U}$, and $m^*_U\le q_{U/16}$ if $U\ge16$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $j=\log_2(U/u)$, so that $L_U=L_u+j$. Since $U\ge\Lambda_u\ge uL_u^{10^6}$, we have $2^j\ge L_u^{10^6}$. If $j\le L_u$, then $L_U^{500000}\le(2L_u)^{500000}\le L_u^{10^6}\le2^j$, since $L_u\ge2$. If $j>L_u$, then $L_U^{500000}\le(2j)^{500000}\le2^j$ as soon as $j\ge j_0$ for an absolute constant $j_0$, which holds since $j>L_u\ge A\ge A_0$. Then $U/u\ge L_U^{500000}\ge64$, and by~\eqref{eq:11.4}, we have $q_u/q_U\le(u/U)^{1/10}\le L_U^{-50000}$.
+
+(b) We have $\log_2(U/u)<2+10^6\log_2L_u\le L_u$ for $L_u\ge A_0$ large, which gives $L_U=L_u+\log_2(U/u)\le2L_u$. Since $\Lambda_u<2uL_u^{10^6}$, the condition $U\le\Lambda_u$ implies that $U<4uL_u^{10^6}$.
+
+(c) We have $\Lambda<2\cdot2UL_{2U}^{10^6}=4U(L_U+1)^{10^6}\le4\cdot2^{10^6}UL_U^{10^6}$. Then $\log_2(\Lambda/U)\le2+10^6+10^6\log_2L_U\le L_U$ for $A_0$ large. Then $L_\Lambda=L_U+\log_2(\Lambda/U)\le2L_U$, and $B_\Lambda/B_U\le(\Lambda/U)^{31/40}$ by~\eqref{eq:11.4}.
+
+(d) By~\eqref{eq:11.4}, we have $m^*_{2U}/m^*_U=(1+1/L_U)^{-20000}q_{2U}/q_U\ge e^{-20000/L_U}2^{1/10}\ge1$ if $L_U\ge2\cdot10^5/\ln2$, which holds for $A_0\ge3\cdot10^5$. Further, since $q_U\le16^{11/20}q_{U/16}$ by~\eqref{eq:11.4}, we have $m^*_U\le16^{11/20}L_U^{-20000}q_{U/16}\le q_{U/16}$.
+\end{proof}
+
+\begin{lemma}\label{st:11.11}
+Let $s\in[v,U_0]$ be dyadic and $\eta\ge0$, and for every $Q\in\mathfrak{D}$ of length $s$ let $\mathcal{Y}(Q)\in\mathcal{F}$ be an event with $\P(\mathcal{Y}(Q)\mid\mathcal{G}_Q)\le\eta$ almost surely. Then
+\[
+\P\Big(\bigcup_{|Q|=s}E(Q)\cap\mathcal{Y}(Q)\Big)\le\eta\sum_{|Q|=s}\P(E(Q))\le C_EL_s^{250}\eta,
+\]
+where $C_E$ denotes the constant $C$ of Proposition~\ref{st:10.12}.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{st:11.4}(i), $E(Q)$ is $\sigma(\Pi_{\R\setminus K_Q})$-measurable, and in particular $\mathcal{G}_Q$-measurable. Conditioning on $\mathcal{G}_Q$, we obtain $\P(E(Q)\cap\mathcal{Y}(Q))=\E[\1_{E(Q)}\P(\mathcal{Y}(Q)\mid\mathcal{G}_Q)]\le\eta\P(E(Q))$. Summing over $Q$ and using Proposition~\ref{st:10.12}, we obtain the lemma.
+\end{proof}
+
+\begin{lemma}\label{st:11.12}
+There exist constants $C_K,c_K>0$, depending only on the constants of Lemma~\ref{st:6.7}, such that the following holds. Let $I$ be a deterministic interval of length $r\ge1$, let $\mathcal{G}$ be a $\sigma$-field, let $\omega$ be a Poisson process of unit intensity on $I\times\R$ independent of $\mathcal{G}$, let $X$ be a $\mathcal{G}$-measurable real random variable, and let $\lambda\ge1$. Then, almost surely,
+\[
+\P\Big(\exists y,z\in\R:\ |\mathcal{K}^\omega_I(y,z)|>C_Kq_r\Big[\lambda+\log\Big(2+\frac{|y-X|+|z-X|}{B_r}\Big)\Big]\ \Big|\ \mathcal{G}\Big)\le C_Ke^{-c_K\lambda}.
+\]
+\end{lemma}
+
+\begin{proof}
+The field $\mathcal{K}^\omega_I$ has the law of the field $\mathcal{K}_I$, since both depend only on the points with times in $I$. Let $x_0\in\R$ be deterministic. By Lemma~\ref{st:6.7}, applied with $y_0=x_0$, there exists a random variable $S$ with $\P(S>\lambda')\le Ce^{-c\lambda'}$ for $\lambda'\ge0$ such that, almost surely, $|\mathcal{K}^\omega_I(y,z)|\le Cq_r[1+S+\log(2+(|y-x_0|+|z-x_0|)/B_r)]$ for all $y,z\in\R$. Let $C_K=\max(C,Ce^c)$ and $c_K=c$. On the event $\{S\le\lambda-1\}$, we have $Cq_r[1+S+\log(\cdot)]\le C_Kq_r[\lambda+\log(\cdot)]$. It follows that the event in the statement, with $X$ replaced by $x_0$, is contained in $\{S>\lambda-1\}$, which has probability at most $Ce^ce^{-c\lambda}\le C_Ke^{-c_K\lambda}$. The identity of Lemma~\ref{st:11.2}, whose proof applies to every random element independent of a $\sigma$-field, gives the conditional bound with $X$ in place of $x_0$. The required joint measurability is shown in Remark~\ref{st:11.15}(c).
+\end{proof}
+
+\subsection{Events at deterministic dyadic intervals and the bad event}\label{sec:11.4}
+In this subsection, we define, for every deterministic $Q\in\mathfrak{D}$, a family of events whose conditional probabilities of failure given $\mathcal{G}_Q$ are small, and we combine their failures into the bad event $\mathfrak{B}$. We first fix the constants. Let
+\begin{equation}\label{eq:11.8}
+\begin{gathered}
+C_M\coloneqq\big(6\cdot2^{11/20}C_K\big)^{1/2}\qquad C_{\mathrm{top}}\coloneqq(C_*+2)\Big(\frac{512}{\kappa}\Big)^{31/40}\qquad C_R\coloneqq8\cdot9^{11/20}C_K\\
+\text{and}\qquad C_S\coloneqq\max\Big(C_{\mathrm{top}},\ \frac{C_M}{1-\frac{101}{100}2^{-9/40}}\Big).
+\end{gathered}
+\end{equation}
+Note that $\frac{101}{100}2^{-9/40}<0.87$. We require $A_0\ge100$, so that $1+1/L_U\le101/100$ for all dyadic $U\ge v$. None of these constants depends on $A_0$. We let
+\begin{equation}\label{eq:11.9}
+C_P\coloneqq\max\Big(18C_S\big(4\cdot2^{10^6}\big)^{31/40},\ 2(C_*+1)\Big(\frac{512}{\kappa}\Big)^{31/40}\big(4\cdot2^{10^6}\big)^{31/40}\Big),
+\end{equation}
+and we recall that $C_0=775003$. For dyadic $U\ge v$, we define
+\[
+r_1(U)\coloneqq C_PL_U^{C_0}B_U\qquad\text{and}\qquad r_2(U)\coloneqq r_1(U)+L_UB_{18U},
+\]
+and for $Q\in\mathfrak{D}$ of length $2U\le U_0$ and $j\in\{1,2\}$, we let $\mathcal{W}_j(Q)=[\xi_Q-r_j(U),\xi_Q+r_j(U)]$. Since $\xi_Q$ is $\mathcal{G}_Q$-measurable, $\mathcal{W}_j(Q)$ is a $\mathcal{G}_Q$-measurable random interval. We let
+\[
+\mathfrak{C}(Q)\coloneqq\{\Pi\}\cup\big\{\Pi^{Q''}:\ Q''\in\mathfrak{D}\text{ with }Q''\subsetneq Q\text{ and }\Lambda_{|Q''|}\le U\big\}.
+\]
+Note that $\mathfrak{C}(Q)\subset\mathbb{F}_Q$. Since $Q$ contains at most $2U/u$ dyadic intervals of length $u$, and $\Lambda_u\le U$ implies $u\le U$, we have
+\begin{equation}\label{eq:11.10}
+\#\mathfrak{C}(Q)\le1+\sum_{v\le u\le U}\frac{2U}{u}\le1+\frac{4U}{v}\le5\cdot2^{L_U-A}\le e^{L_U},
+\end{equation}
+where the sum runs over dyadic $u$.
+
+\subsubsection*{Avoidance events.}
+For a grid interval $J\subset[0,T]$ of length $w\ge v/16$ and $i,i'\in\{1,2\}$, we let $\mathcal{V}(J;i,i')$ denote the measurable event $\mathcal{E}^+_{\mathrm{av}}$ of Proposition~\ref{st:8.8} in the setting of Definition~\ref{st:8.7}, with the problem from $(0,0)$ to $(T,y_i)$ as the first problem, the problem from $(0,0)$ to $(T,y_{i'})$ as the second problem, the interval $[\min J,\max J)$ and $n=n_{16w}$, so that $r=\rho_{16w}$ and the mesh times are the points of $\mathcal{M}(J)$. Proposition~\ref{st:8.8} applies because $\rho_{16w}\ge r_0$ by~\eqref{eq:11.3}. Outside $\mathfrak{N}$, the leftmost geodesic of the first problem is $A_i$, by Lemma~\ref{st:11.5}. Outside $\mathfrak{N}$, let $P\in\mathfrak{P}_{i'}$ with $\ell(P)\le q_w$, and suppose that $P$ visits no point of $\Pi$ in the strip $J\times\R$ visited by $A_i$ and that $|P(t)-A_i(t)|<\delta B_{\rho_{16w}}$ for every $t\in\mathcal{M}(J)$. Then the event $\mathcal{E}_{\mathrm{av}}$ of Definition~\ref{st:8.7} occurs, with $P$ as the path $\gamma$ in its definition, and $\mathcal{E}_{\mathrm{av}}\subset\mathcal{E}^+_{\mathrm{av}}$ by Proposition~\ref{st:8.8}. Hence, outside $\mathfrak{N}$,
+\begin{equation}\label{eq:11.11}
+\text{if }\mathcal{V}(J;i,i')\text{ does not occur, then there is no path }P\in\mathfrak{P}_{i'}\text{ with these properties.}
+\end{equation}
+
+\subsubsection*{The events.}
+
+\begin{definition}\label{st:11.13}
+Let $Q\in\mathfrak{D}$ have length $2U\le U_0$. We define the events $\mathcal{T}_1(Q),\dots,\mathcal{T}_5(Q)$ as follows.
+\begin{itemize}[leftmargin=4.2em,align=left,labelwidth=3.6em,labelsep=0.6em]
+\item[$\mathcal{T}_1(Q)$:] The event that, for every $\omega\in\mathfrak{C}(Q)$ and each sign, the geodesic $\gamma^\pm_\omega$ from $(\alpha_Q,\xi_Q\pm r_1(U))$ to $(\beta_Q,\xi_Q\pm r_1(U))$ in $\omega$ is unique and satisfies $\sup_{t\in K_Q}|\gamma^\pm_\omega(t)-(\xi_Q\pm r_1(U))|<L_UB_{18U}$.
+\item[$\mathcal{T}_2(Q)$:] The event that $\sup_{y,z\in\mathcal{W}_2(Q)}|\mathcal{K}^\omega_I(y,z)|\le2C_KL_U^2q_{|I|}$ in each of the following cases: $\omega=\Pi$ and $I$ is a grid interval of length $2U$ or $U$ contained in $[a_Q-4U,a_Q+6U]$; $\omega\in\{\Pi,\Pi^{Q''}\}$ and $I=K_{Q''}$, where $Q''\in\mathfrak{D}$ satisfies $Q''\subsetneq Q$ and $\Lambda_{|Q''|}\le U$.
+\item[$\mathcal{T}_3(Q)$:] The event that, for every grid interval $J\subset K_Q$ of length $U/16$ and $i\in\{1,2\}$, the following hold:
+\begin{enumerate}[label=(\alph*)]
+\item there do not exist $P,P'\in\mathfrak{P}_i$ with $\ell(P),\ell(P')\le m^*_U$ and $t\in\mathcal{M}(J)$ such that $|(P-\operatorname{ch}_{K_Q}P)(t)-(P'-\operatorname{ch}_{K_Q}P')(t)|\ge R_U$;
+\item the event $\mathcal{V}(J;i,i)$ does not occur.
+\end{enumerate}
+\item[$\mathcal{T}_4(Q)$:] If $U\ge64v$, the event that $\mathcal{V}(J_f;1,2)$ does not occur for any $f\in(o+(U/16)\Z)\cap[a_Q,a_Q+2U)$, where we write $J_f=[f+U/2,f+9U/16]$.
+\item[$\mathcal{T}_5(Q)$:] If $U\ge64v$, the event that the bound
+\[
+|\mathcal{K}_I(y,z)|\le C_Kq_{|I|}\Big[L_U^2+\log\Big(2+\frac{|y-\xi_Q|+|z-\xi_Q|}{B_{|I|}}\Big)\Big]
+\]
+holds for every $t\in(o+v\Z)\cap[a_Q,a_Q+2U]$, every $I\in\{[\alpha_Q,t],[t,\beta_Q],K_Q\}$ and all $y,z\in\R$.
+\end{itemize}
+If $U<64v$, we let $\mathcal{T}_4(Q)$ and $\mathcal{T}_5(Q)$ be the sure event. We let $\mathcal{T}(Q)=\bigcap_{j=1}^5\mathcal{T}_j(Q)$. Further, we let $R_0=(C_*+L_{U_0})B_T$, and we define the events $\mathcal{T}^0_1,\dots,\mathcal{T}^0_5$ as follows.
+\begin{itemize}[leftmargin=4.2em,align=left,labelwidth=3.6em,labelsep=0.6em]
+\item[$\mathcal{T}^0_1$:] The event that $\sup_{t\in[0,T]}|A_i^\omega(t)-ty_i/T|<L_{U_0}B_T$ for every $\omega\in\mathbb{F}$ and $i\in\{1,2\}$.
+\item[$\mathcal{T}^0_2$:] The event that $\sup_{|y|,|z|\le R_0}|\mathcal{K}^\omega_{K_Q}(y,z)|\le2C_KL_{U_0}^2q_{|K_Q|}$ for every $Q\in\mathfrak{D}$ and $\omega\in\{\Pi,\Pi^Q\}$.
+\item[$\mathcal{T}^0_3$:] The event that, for every grid interval $J\subset[0,T]$ of length $U_0/16$ and $i\in\{1,2\}$, there do not exist $P,P'\in\mathfrak{P}_i$ with $\ell(P),\ell(P')\le m^*_{U_0}$ and $t\in\mathcal{M}(J)$ such that $|P(t)-P'(t)|\ge R_{U_0}$, and the event $\mathcal{V}(J;i,i)$ does not occur.
+\item[$\mathcal{T}^0_4$:] If $U_0\ge64v$, the event that $\mathcal{V}(J_f;1,2)$ does not occur for any $Q\in\mathfrak{D}$ of length $U_0$ and any $f\in(o+(U_0/16)\Z)\cap[a_Q,a_Q+U_0)$, where we write $J_f=[f+U_0/2,f+9U_0/16]$.
+\item[$\mathcal{T}^0_5$:] The event that the bound
+\[
+|\mathcal{K}_I(y,z)|\le C_Kq_{|I|}\Big[L_{U_0}^2+\log\Big(2+\frac{|y|+|z|}{B_{|I|}}\Big)\Big]
+\]
+holds for every $t\in(o+v\Z)\cap[\kappa T/2,(1-\kappa/2)T]$, every $I\in\{[0,t],[t,T],[0,T]\}$ and all $y,z\in\R$.
+\end{itemize}
+If $U_0<64v$, we let $\mathcal{T}^0_4$ be the sure event. We let $\mathcal{T}^0=\bigcap_{j=1}^5\mathcal{T}^0_j$.
+\end{definition}
+
+All grid intervals in this definition lie in $[0,T]$ and have length at least $v/16$, as required in the definition of the events $\mathcal{V}(J;i,i')$. For $\mathcal{T}^0_4$, note that $J_f\subset[0,T]$, since $f+U_0/2\ge a_Q>\kappa T-U_0>0$ and $f+9U_0/16<(1-\kappa)T+2U_0<T$.
+
+\begin{definition}\label{st:11.14}
+We define the \emph{bad event} to be
+\[
+\mathfrak{B}\coloneqq\mathfrak{N}\cup(\mathcal{T}^0)^c\cup\bigcup_Q\big(E(Q)\setminus\mathcal{T}(Q)\big),
+\]
+where the union runs over all $Q\in\mathfrak{D}$ of length $2U$ with $v\le U$ and $2U\le U_0$.
+\end{definition}
+
+\begin{remark}\label{st:11.15}
+Let $\mathcal{F}_0\subset\mathcal{F}$ be the completion of $\sigma(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$. Since every $\omega\in\mathbb{F}$ is a measurable function of $(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$ and a Poisson process of unit intensity, each of them avoids a given null set of configurations almost surely. All events of this section belong to $\mathcal{F}_0$, and the functions to which the identity of Lemma~\ref{st:11.2} is applied are jointly measurable, for the following reasons.
+\begin{enumerate}[label=(\alph*)]
+\item Events asserting the existence of paths with bounded losses, with closed conditions on their values at finitely many deterministic times and with agreement on deterministic intervals, such as part (a) of $\mathcal{T}_3(Q)$, the event $\mathcal{T}^0_3$ and the events $\{\omega\in\operatorname{Sep}(Q)\}$, are measurable by Lemma~\ref{st:10.3}(c), which applies to every $\omega\in\mathbb{F}$; see the paragraph following Lemma~\ref{st:10.3}.
+\item The events $\mathcal{V}(J;i,i')$ are the measurable events $\mathcal{E}^+_{\mathrm{av}}$ of Proposition~\ref{st:8.8}.
+\item The functions $\mathcal{K}^\mu_I$. For a deterministic interval $I$ of positive length and fixed $(y,z)$, the value $\mathcal{K}^\mu_I(y,z)$ is a measurable function of the configuration $\mu$ by~\eqref{eq:10.1}, and outside a null set of configurations it is continuous in $(y,z)$ by Lemma~\ref{st:4.5}(vi). Let $\chi(y,z,x)$ be a Borel function which is continuous in $(y,z)$, and let $\varrho\in(0,\infty]$. The event that $|\mathcal{K}^\mu_I(y,z)|>\chi(y,z,x)$ for some $y,z$ with $|y-x|,|z-x|\le\varrho$ is defined by an open condition in $(y,z)$. Outside that null set, this event does not change if $y$ and $z$ are restricted to the rationals, and the rational version is jointly measurable in $(\mu,x)$. This covers $\mathcal{T}_2(Q),\mathcal{T}_5(Q),\mathcal{T}^0_2,\mathcal{T}^0_5$ and Lemma~\ref{st:11.12}.
+\item Geodesics in $\mathcal{T}_1(Q)$ and $\mathcal{T}^0_1$. Fix deterministic $\alpha<\beta$. By Lemma~\ref{st:4.5}(i), outside a null set of configurations, for all $y,y'$ the geodesics from $(\alpha,y)$ to $(\beta,y')$ are exactly the polygons through the points of the maximizing finite lists of points of $\mu$. We index the finite lists through the enumeration of Section~\ref{sec:10.1}, with the order of their times fixed. For each index, the score of the list and the values of its polygon at all rational times and at its vertices are jointly measurable in $(\mu,y,y')$, and so is $F^\mu_{\alpha,\beta}(y,y')$, their countable supremum in~\eqref{eq:10.1}. Let $r>0$, and consider the event that the geodesic from $(\alpha,y)$ to $(\beta,y')$ is not unique or deviates from its chord by at least $r$ somewhere. Outside that null set, this event is the union of two families of events: over pairs of indices, the events that both lists are maximizing and their polygons differ at a rational time; and over single indices, the events that the list is maximizing and some vertex of its polygon is at distance at least $r$ from the chord, since a polygon deviates most from its chord at a vertex. This union is jointly measurable in $(\mu,y,y')$.
+\item Reference points. By Lemma~\ref{st:4.5}(vi), the value at a deterministic time of the almost surely unique geodesic with deterministic endpoints is a measurable function of the configuration. In the same way, the time $\tau$ is a measurable function of the maximizing lists of the two geodesics, which are random variables by Lemma~\ref{st:4.5}(vi), since $\tau$ is the largest time of a point in both lists, or $0$. In particular, $\mathcal{C}_\kappa$ and the events $\mathcal{C}_\kappa\cap\{\mathsf{B}_s=Q\}=\mathcal{C}_\kappa\cap\{\tau\in Q\}$ belong to $\mathcal{F}_0$.
+\end{enumerate}
+Finally, the null event $\mathfrak{N}$ of Lemma~\ref{st:11.5} may be taken in $\mathcal{F}_0$. Indeed, each of its finitely many parts is the event that some $\omega\in\mathbb{F}$ lies in a null set of configurations. Since $\omega$ is a measurable function of $(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$ with the law of $\Pi$, such an event is contained in a null event of $\sigma(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$.
+\end{remark}
+
+\subsubsection*{The probability of the bad event.}
+
+\begin{lemma}\label{st:11.16}
+Let $Q\in\mathfrak{D}$ have length $2U\le U_0$. If $A_0$ is large enough, depending on $C_P, C_0$ and the constants of the results cited below, then almost surely
+\[
+\P\big(\mathcal{T}(Q)^c\,\big|\,\mathcal{G}_Q\big)\le CL_U^{-19985}+Ce^{-cL_U^2}\qquad\text{and}\qquad\P\big((\mathcal{T}^0)^c\big)\le CL_{U_0}^{-19985}+Ce^{-cL_{U_0}^2}.
+\]
+Further, $\P(\mathfrak{B})\le CA^{-19734}$.
+\end{lemma}
+
+\begin{proof}
+We bound the conditional probabilities of the complements of the events of Definition~\ref{st:11.13} one by one.
+
+\emph{The event $\mathcal{T}_1(Q)$.} Given $\mathcal{G}_Q$, the endpoints $(\alpha_Q,\xi_Q\pm r_1(U))$ and $(\beta_Q,\xi_Q\pm r_1(U))$ are fixed, and by Lemma~\ref{st:11.2} the restriction to $K_Q\times\R$ of every $\omega\in\mathfrak{C}(Q)$ is a Poisson process independent of $\mathcal{G}_Q$. The geodesic on $K_Q$ depends only on $\omega_{K_Q}$. For deterministic endpoints, it is almost surely unique (Lemma~\ref{st:4.5}(vii)), and its deviation from its chord, which here is the constant $\xi_Q\pm r_1(U)$, has $\psi_2$-norm at most $CB_{18U}$ by Proposition~\ref{st:5.2}(d), after a translation in time and space. By the identity of Lemma~\ref{st:11.2} and Markov's inequality for $\exp((X/(CB_{18U}))^2)$, each of the $2\#\mathfrak{C}(Q)\le2e^{L_U}$ conditions fails with conditional probability at most $2e^{-L_U^2/C^2}$.
+
+\emph{The event $\mathcal{T}_2(Q)$.} Each interval $I$ in the definition of $\mathcal{T}_2(Q)$ is contained in $K_Q$; for $I=K_{Q''}$, this holds because $K_{Q''}\subset K_Q$. Each such $I$ has length at least $v\ge1$, and each $\omega$ there belongs to $\mathbb{F}_Q$. Then Lemmas~\ref{st:11.2} and~\ref{st:11.12} apply with $\mathcal{G}=\mathcal{G}_Q$, with $X=\xi_Q$ and with $\lambda=L_U^2$. For $y,z\in\mathcal{W}_2(Q)$, we use $B_{|I|}\ge B_v$, the bound $r_2(U)\le(C_P+1)L_U^{C_0}B_{18U}$ and, by~\eqref{eq:11.4}, the bound $B_{18U}/B_v\le18\cdot2^{31(L_U-A)/40}$ to obtain
+\[
+\log\Big(2+\frac{2r_2(U)}{B_{|I|}}\Big)\le\log\big(40(C_P+1)\big)+C_0\log L_U+\frac{31}{40}L_U\le L_U\le L_U^2
+\]
+for $A_0$ large. On the complement of the event of Lemma~\ref{st:11.12}, the bound in the definition of $\mathcal{T}_2(Q)$ therefore holds. Since there are at most $15+2e^{L_U}$ pairs $(\omega,I)$, the event $\mathcal{T}_2(Q)$ fails with conditional probability at most $Ce^{L_U-c_KL_U^2}$.
+
+\emph{Part (a) of $\mathcal{T}_3(Q)$.} This event depends only on $\Pi$. Since $\Phi_Q$ is independent of $\Pi$, its conditional probability given $\mathcal{G}_Q$ equals its conditional probability given $\Pi_{\R\setminus K_Q}$. Fix $J, i$ and $t\in\mathcal{M}(J)$. The existence of two paths in $\mathfrak{P}_i$ with losses at most $m^*_U$ whose displacements from their chords on $K_Q$ differ by at least $R_U$ at $t$ is the event of Corollary~\ref{st:10.5}(b) for the interval $K_Q$, which has length $18U$, and for the time $t$, with $m=m^*_U$ and $R=R_U$. This event is empty if $t\in\{\alpha_Q,\beta_Q\}$, and otherwise~\eqref{eq:10.5} bounds its conditional probability by $Cm^*_U\cdot18U/R_U^2$. By~\eqref{eq:11.5}, we have
+\[
+Cm^*_U\frac{18U}{R_U^2}\le C\frac{L_U^{-20000}q_U\cdot18U}{c_RUq_UL_U^{-9}}\le CL_U^{-19991}.
+\]
+There are at most $n_U+1\le3L_U^6$ points in $\mathcal{M}(J)$, at most $288$ grid intervals of length $U/16$ in $K_Q$, and at most two values of $i$. We conclude that part (a) of $\mathcal{T}_3(Q)$ fails with conditional probability at most $CL_U^{-19985}$.
+
+\emph{Part (b) of $\mathcal{T}_3(Q)$, and $\mathcal{T}_4(Q)$.} Let $J\subset K_Q$ be a grid interval of length $w=U/16$, divided into $n_U$ intervals of length $\rho_U\ge r_0$ by~\eqref{eq:11.3}, and let $J'=[\min J,\max J)$. By Proposition~\ref{st:8.8}, the conditional probability of $\mathcal{V}(J;i,i')$ given $\Pi_{\R\setminus J'}$ is at most $Ce^{-c\sqrt{n_U}}\le Ce^{-cL_U^3}$. The event $\mathcal{V}(J;i,i')$ is measurable with respect to the completion of $\sigma(\Pi)$, and $\mathcal{G}_Q\subset\sigma(\Pi_{\R\setminus J'},\Phi_Q)$ with $\Phi_Q$ independent of $\Pi$. Then its conditional probability given $\sigma(\Pi_{\R\setminus J'},\Phi_Q)$ equals that given $\Pi_{\R\setminus J'}$, and by the tower property the same bound holds given $\mathcal{G}_Q$. For $\mathcal{T}_4(Q)$, we have $J_f\subset[a_Q+U/2,a_Q+2U+9U/16]\subset K_Q$, and there are at most $32$ values of $f$.
+
+\emph{The event $\mathcal{T}_5(Q)$.} There are at most $2U/v+1\le3\cdot2^{L_U}$ times $t$. Each of the three intervals $I$ lies in $K_Q$ and has length in $[8U,18U]$, since $t-\alpha_Q\ge a_Q-\alpha_Q=8U$ and $\beta_Q-t\ge a_Q+10U-(a_Q+2U)=8U$. Lemma~\ref{st:11.12} with $\mathcal{G}=\mathcal{G}_Q$, with $X=\xi_Q$ and with $\lambda=L_U^2$ implies that $\mathcal{T}_5(Q)$ fails with conditional probability at most $9\cdot2^{L_U}C_Ke^{-c_KL_U^2}$.
+
+\emph{The events $\mathcal{T}^0_j$.} The number of dyadic intervals satisfies $\#\mathfrak{D}\le\sum_{v\le s\le U_0}(T/s+2)\le2T/v+2L_{U_0}$, and since $T<512U_0/\kappa$, as $U_0>\kappa T/512$, we find that $\#\mathfrak{D}\le C(\kappa)2^{L_{U_0}}$. For $\mathcal{T}^0_1$, we apply Proposition~\ref{st:5.2}(d) to the whole geodesic, which is possible since each $\omega\in\mathbb{F}$ is a Poisson process of unit intensity: each of the $2(1+\#\mathfrak{D})$ conditions fails with probability at most $2e^{-L_{U_0}^2/C^2}$. For $\mathcal{T}^0_2$, we argue as for $\mathcal{T}_2(Q)$, with the trivial $\sigma$-field and with $X=0$ and $\lambda=L_{U_0}^2$; since $B_T/B_v\le(T/v)^{31/40}$, we have
+\[
+\log\Big(2+\frac{2R_0}{B_v}\Big)\le\log\Big(2+\frac{2(C_*+L_{U_0})B_T}{B_v}\Big)\le C(\kappa)+\log L_{U_0}+\frac{31}{40}L_{U_0}\le L_{U_0}^2
+\]
+for $A_0$ large; moreover $|K_Q|\ge9v\ge1$ and $B_{|K_Q|}\ge B_v$. Since there are at most $2\#\mathfrak{D}$ pairs $(Q,\omega)$, the event $\mathcal{T}^0_2$ fails with probability at most $C(\kappa)2^{L_{U_0}}C_Ke^{-c_KL_{U_0}^2}$. For the first condition of $\mathcal{T}^0_3$, we apply Corollary~\ref{st:10.5}(b) on the interval $[0,T]$ with $m=m^*_{U_0}$, unconditionally; all paths in $\mathfrak{P}_i$ have the same chord $t\mapsto ty_i/T$ on $[0,T]$. By~\eqref{eq:11.5} and $T\le C(\kappa)U_0$, this yields the bound $Cm^*_{U_0}T/R_{U_0}^2\le C(\kappa)L_{U_0}^{-19991}$ for each time $t$; there are at most $3L_{U_0}^6$ points in each $\mathcal{M}(J)$ and at most $16T/U_0\le C(\kappa)$ grid intervals $J$. The second condition of $\mathcal{T}^0_3$ fails with probability at most $C(\kappa)e^{-cL_{U_0}^3}$, as for part (b) of $\mathcal{T}_3(Q)$. For $\mathcal{T}^0_4$, there are at most $C(\kappa)$ dyadic intervals of length $U_0$ and $16$ values of $f$ for each of them, and each event $\mathcal{V}(J_f;1,2)$ has probability at most $Ce^{-cL_{U_0}^3}$. For $\mathcal{T}^0_5$, there are at most $T/v+1\le C(\kappa)2^{L_{U_0}}$ times $t$ and three intervals of length at least $\kappa T/2\ge1$ for each of them, and by Lemma~\ref{st:11.12} each of them contributes at most $C_Ke^{-c_KL_{U_0}^2}$.
+
+Collecting these bounds, and using $e^{CL-cL^2}\le Ce^{-c'L^2}$, we obtain the two displayed bounds. Finally, we apply Lemma~\ref{st:11.11} with $s=2U$ and $\mathcal{Y}(Q)=\mathcal{T}(Q)^c$. Since $\P(\mathfrak{N})=0$, we obtain
+\[
+\P(\mathfrak{B})\le CL_{U_0}^{-19985}+Ce^{-cL_{U_0}^2}+\sum_UC_EL_{2U}^{250}\big(CL_U^{-19985}+Ce^{-cL_U^2}\big),
+\]
+where the sum runs over dyadic $U\ge v$ with $2U\le U_0$. Writing $L_U=A+j$ with $j\ge0$ and using $(A+j+1)^{250}\le2^{250}(A+j)^{250}$, we find that the sum is at most $C\sum_{j\ge0}\big[(A+j)^{-19735}+(A+j)^{250}e^{-c(A+j)^2}\big]\le CA^{-19734}$. The first two terms are at most $CA^{-19985}+Ce^{-cA^2}$ because $L_{U_0}\ge A$.
+\end{proof}
+
+\subsubsection*{Points visited in every strip.}
+
+\begin{lemma}\label{st:11.17}
+Outside $\mathfrak{N}$, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Let $Q\in\mathfrak{D}$ have length $2U\le U_0$, suppose that $\mathcal{T}_3(Q)$ holds, and let $i\in\{1,2\}$. Then every $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_U$ such that $P(\alpha_Q)=A_i(\alpha_Q)$ and $P(\beta_Q)=A_i(\beta_Q)$ visits, for every grid interval $J\subset K_Q$ of length $U/16$, a point of $\Pi$ in the strip $J\times\R$ which is visited by $A_i$.
+\item Suppose that $\mathcal{T}^0_3$ holds, and let $i\in\{1,2\}$. Then every $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_{U_0}$ visits, for every grid interval $J\subset[0,T]$ of length $U_0/16$, a point of $\Pi$ in the strip $J\times\R$ which is visited by $A_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The geodesic $A_i$ belongs to $\mathfrak{P}_i$ and has loss $0$, and $\operatorname{ch}_{K_Q}P=\operatorname{ch}_{K_Q}A_i$ because the values at $\alpha_Q$ and $\beta_Q$ agree. Then part (a) of $\mathcal{T}_3(Q)$, applied to the pair $(P,A_i)$, implies that $|P(t)-A_i(t)|<R_U<\delta B_{\rho_U}$ for every $t\in\mathcal{M}(J)$. By Lemma~\ref{st:11.10}(d), we have $\ell(P)\le m^*_U\le q_{U/16}$. Suppose that $P$ visits no point of $\Pi$ in $J\times\R$ visited by $A_i$. Then $P$ is a path as in~\eqref{eq:11.11}, with $i'=i$ and $w=U/16$, which is excluded because $\mathcal{V}(J;i,i)$ does not occur by part (b) of $\mathcal{T}_3(Q)$. (b) The proof is identical, with $\mathcal{T}^0_3$ in place of $\mathcal{T}_3(Q)$, since all paths in $\mathfrak{P}_i$ have the same chord on $[0,T]$.
+\end{proof}
+
+Lemma~\ref{st:11.17} is a statement about all paths at once. We apply it below to paths which depend on the resampled configurations and on the random dyadic intervals $\mathsf{B}_s$, without any further union bound.
+
+\subsection{The induction over scales}\label{sec:11.5}
+In this subsection, we show that outside $\mathfrak{B}$ the geodesics are localized at every scale $U$ such that $E$ holds for the dyadic intervals $\mathsf{B}_{s'}$ of all lengths $s'>U$. We first define the corresponding events $\mathcal{H}_s$ and the statements $\mathbf{I}(U)$. Lemma~\ref{st:11.21} proves $\mathbf{I}(U_0)$ using the events $\mathcal{T}^0_j$, and Lemma~\ref{st:11.22} proves $\mathbf{I}(U)$ for $U<U_0$ using the statements $\mathbf{I}(U')$ for $U<U'\le U_0$ and the events $\mathcal{T}_j(\mathsf{B}_{2U})$.
+
+\begin{definition}\label{st:11.18}
+Recall the events $E(\mathsf{B}_s)$ defined after Definition~\ref{st:11.3}. For dyadic $s\in[v,U_0]$, we define
+\[
+\mathcal{H}_s\coloneqq\mathcal{C}_\kappa\cap\bigcap_{s<s'\le U_0}E(\mathsf{B}_{s'}),
+\]
+where the intersection runs over dyadic $s'$; in particular, $\mathcal{H}_{U_0}=\mathcal{C}_\kappa$.
+\end{definition}
+
+Since the intersection defining $\mathcal{H}_s$ contains the one defining $\mathcal{H}_{s'}$, we have $\mathcal{H}_s\subset\mathcal{H}_{s'}$ for $s\le s'$. Further, $\mathcal{H}_U\subset E(\mathsf{B}_{2U})$ if $2U\le U_0$. We recall the contact points and the numbers $D_u$ and $D(P)$ of Definition~\ref{st:11.6}, and the paths $\gamma[\omega;K]$ defined before Lemma~\ref{st:11.8}.
+
+\begin{definition}\label{st:11.19}
+For dyadic $U\in[v,U_0]$, we let $\mathbf{I}(U)$ denote the statement that the following hold on $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_U$, where $a_{2U}$ denotes the left endpoint of $\mathsf{B}_{2U}$ when $2U\le U_0$.
+\begin{enumerate}[leftmargin=3.6em,labelwidth=2.4em,labelsep=0.5em]
+\item[(1)] $D_u\le2U$ for every dyadic $u\in[v,U_0]$ with $\Lambda_u\le U$.
+\item[(2)] If $U\ge64v$: $D(P)\le2U$ for every $i\in\{1,2\}$ and every $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_U$.
+\item[(3a)] If $U<U_0$: for $i=1,2$, every $t\in K_{\mathsf{B}_{2U}}$ and every dyadic $u\in[v,U_0]$ with $\Lambda_u\le U$, we have $|A_i(t)-x_{\mathsf{B}_U}|<r_2(U)$ and $|A_i^{\mathsf{B}_u}(t)-x_{\mathsf{B}_U}|<r_2(U)$. If $U=U_0$: $|A_i^\omega(t)|\le R_0$ for all $t\in[0,T]$ and $\omega\in\mathbb{F}$ and for $i=1,2$.
+\item[(3b)] For $i=1,2$ and every grid interval $[t,t+U]$ of length $U$ contained in $[a_{2U}-4U,a_{2U}+6U]$ if $U<U_0$, or contained in $[0,T]$ if $U=U_0$, we have $|A_i(t+U)-A_i(t)|\le C_SL_UB_U$.
+\item[(3c)] For $i=1,2$ and every dyadic $u\in[v,U_0]$ with $\Lambda_u=U$ if $U<U_0$, or with $\Lambda_u\ge U_0$ if $U=U_0$, the loss of $A_i[\Pi^{\mathsf{B}_u};K_{\mathsf{B}_u}]$ in $\Pi^{\mathsf{B}_u}$ and the loss of $A_i^{\mathsf{B}_u}[\Pi;K_{\mathsf{B}_u}]$ in $\Pi$ are at most $m_u$.
+\end{enumerate}
+\end{definition}
+
+In words, item (1) states that $A_i$ and $A_i^{\mathsf{B}_u}$ coincide outside $(\tau-2U,\tau+2U)$ (Lemma~\ref{st:11.7}(a)), and item (2) states that every path with loss at most $m^*_U$ shares with $A_i$ a point of $\Pi$ on each side of $K_{\mathsf{B}_v}$ within distance $2U$ of $\tau$. Item (3a) localizes the geodesics near the reference center, item (3b) bounds their increments, and item (3c) is used in the proof of Lemma~\ref{st:11.25}.
+
+\begin{proposition}\label{st:11.20}
+If $A_0$ is large enough, then $\mathbf{I}(U)$ holds for every dyadic $U\in[v,U_0]$.
+\end{proposition}
+
+The proof is a descending induction: Lemma~\ref{st:11.21} proves $\mathbf{I}(U_0)$, and Lemma~\ref{st:11.22} proves $\mathbf{I}(U)$ from the statements $\mathbf{I}(U')$ for $U<U'\le U_0$. Each statement $\mathbf{I}(U)$ is an inclusion between events, and no probability is computed in the induction. On $\mathcal{H}_U$, the hypotheses of $\mathbf{I}(U')$ for $U'>U$ are satisfied because $\mathcal{H}_U\subset\mathcal{H}_{U'}$. For $U<U_0$, the proof of $\mathbf{I}(U)$ uses the following information about the larger scales: item (1) of $\mathbf{I}(\Lambda_{2U})$ if $\Lambda_{2U}\le U_0$, or item (3a) of $\mathbf{I}(U_0)$ if $\Lambda_{2U}>U_0$; item (3b) of $\mathbf{I}(w)$ for the dyadic $w$ with $2U\le w\le\Lambda_{2U}$; items (1), (2) and (3b) of $\mathbf{I}(2U)$; and the events $\mathcal{T}_j(\mathsf{B}_{2U})$, which hold outside $\mathfrak{B}$ on $\mathcal{H}_U$.
+
+\begin{lemma}\label{st:11.21}
+The statement $\mathbf{I}(U_0)$ holds.
+\end{lemma}
+
+\begin{proof}
+We work on $\mathcal{C}_\kappa\cap\mathfrak{B}^c$; recall that $\mathcal{H}_{U_0}=\mathcal{C}_\kappa$. Then $\mathcal{T}^0$ holds and $\mathfrak{N}$ does not occur.
+
+\emph{Item (3a).} By $\mathcal{T}^0_1$, we have $|A_i^\omega(t)|\le|ty_i/T|+L_{U_0}B_T\le(C_*+L_{U_0})B_T=R_0$.
+
+\emph{Item (3b).} Let $[t,t+U_0]\subset[0,T]$ be a grid interval of length $U_0$. By $\mathcal{T}^0_1$, we have
+\[
+|A_i(t+U_0)-A_i(t)|\le\frac{|y_i|U_0}{T}+2L_{U_0}B_T\le(C_*+2)L_{U_0}B_T\le C_{\mathrm{top}}L_{U_0}B_{U_0}\le C_SL_{U_0}B_{U_0},
+\]
+where we use that $B_T/B_{U_0}\le(T/U_0)^{31/40}\le(512/\kappa)^{31/40}$ by~\eqref{eq:11.4}.
+
+\emph{The losses.} Let $u\in[v,U_0]$ be dyadic, and write $K_{\mathsf{B}_u}=[\alpha_u,\beta_u]$. By item (3a), the pairs $x=(A_i(\alpha_u),A_i(\beta_u))$ and $x'=(A_i^{\mathsf{B}_u}(\alpha_u),A_i^{\mathsf{B}_u}(\beta_u))$ lie in $[-R_0,R_0]^2$. We apply Lemma~\ref{st:11.8} with $\omega=\Pi$ and $\omega'=\Pi^{\mathsf{B}_u}$ and with $K=K_{\mathsf{B}_u}$, which lies in $(0,T)$ by~\eqref{eq:11.1}. By $\mathcal{T}^0_2$ with $Q=\mathsf{B}_u$, the paths $A_i[\Pi^{\mathsf{B}_u};K_{\mathsf{B}_u}]$ and $A_i^{\mathsf{B}_u}[\Pi;K_{\mathsf{B}_u}]$ have losses at most $8C_KL_{U_0}^2q_{9u}\le C_RL_{U_0}^2q_u$, where we use~\eqref{eq:11.4}. If $\Lambda_u\ge U_0$, then $L_{U_0}\le2L_u$ by Lemma~\ref{st:11.10}(b), and the losses are at most $4C_RL_u^2q_u\le L_u^4q_u=m_u$ for $A_0$ large; this is item (3c). If $\Lambda_u\le U_0$, then Lemma~\ref{st:11.10}(a) implies that the losses are at most $C_RL_{U_0}^{2-50000}q_{U_0}\le m^*_{U_0}$.
+
+\emph{Item (1).} Let $\Lambda_u\le U_0$ and $i\in\{1,2\}$, and let $\tilde P=A_i^{\mathsf{B}_u}[\Pi;K_{\mathsf{B}_u}]$. By the previous paragraph, $\tilde P\in\mathfrak{P}_i$ and $\ell(\tilde P)\le m^*_{U_0}$, and by definition $\tilde P=A_i^{\mathsf{B}_u}$ outside $(\alpha_u,\beta_u)$. Suppose that $t^+_{i,u}>\tau+2U_0$. The interval $[\tau+U_0/4,\tau+3U_0/4]$, of length $U_0/2$, contains a grid interval $J$ of length $U_0/16$, and $J\subset[0,T]$ since $\tau+U_0\le(1-\kappa)T+U_0<T$. By Lemma~\ref{st:11.10}(a), we have $5u\le5U_0/64<U_0/4$, and by~\eqref{eq:11.2}, $\beta_u\le\tau+5u<\min J$; further, $\max J<\tau+2U_0<t^+_{i,u}$. By Lemma~\ref{st:11.7}(a), $A_i$ and $A_i^{\mathsf{B}_u}$ visit no common point of $\Pi$ with time in $J$. Since $\tilde P=A_i^{\mathsf{B}_u}$ on $J$, the path $\tilde P$ visits no point of $\Pi$ in $J\times\R$ that is visited by $A_i$. This contradicts Lemma~\ref{st:11.17}(b). If $t^-_{i,u}<\tau-2U_0$, the same argument applies to a grid interval $J\subset[\tau-3U_0/4,\tau-U_0/4]$ of length $U_0/16$, which lies in $[0,T]$ because $\tau\ge\kappa T\ge256U_0$, and in $(t^-_{i,u},\alpha_u)$. We conclude that $D_u\le2U_0$.
+
+\emph{Item (2).} Let $U_0\ge64v$, let $i\in\{1,2\}$ and let $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_{U_0}$. Suppose that $t^+(P)>\tau+2U_0$. A grid interval $J\subset[\tau+U_0/4,\tau+3U_0/4]$ of length $U_0/16$ then lies in $(\beta_v,t^+(P))$, because $\beta_v\le\tau+5v\le\tau+5U_0/64$. By the definition of the contact points, $P$ visits no point of $\Pi$ in $J\times\R$ that is visited by $A_i$, which contradicts Lemma~\ref{st:11.17}(b). The left side is the same. Hence $D(P)\le2U_0$.
+\end{proof}
+
+\begin{lemma}\label{st:11.22}
+Let $U\in[v,U_0)$ be dyadic, and assume that $\mathbf{I}(U')$ holds for all dyadic $U'\in(U,U_0]$. Then $\mathbf{I}(U)$ holds.
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+% the rectangle K_{B_{2U}} x W_1(B_{2U})
+\fill[gray!18] (6.29,0.46) rectangle (9.84,3.01);
+\draw[gray!75] (6.29,0.46) rectangle (9.84,3.01);
+\node[gray!45!black,font=\footnotesize] at (8.06,0.72) {$K_{\mathsf{B}_{2U}}\times\mathcal{W}_1(\mathsf{B}_{2U})$};
+% the level of the reference point
+\draw[densely dotted] (1.97,1.73) -- (9.80,1.73);
+% the geodesics A_1 and A_2, common up to tau
+\draw[thick] (0,1.36) -- (1.17,1.66) -- (2.65,1.80) -- (4.52,2.10) -- (6.10,2.04) -- (7.96,2.30);
+\draw[thick] (7.96,2.30) -- (9.25,2.70) -- (10.82,2.84) -- (12.39,3.18) -- (13.77,3.43) node[right] {$A_2$};
+\draw[thick] (7.96,2.30) -- (9.05,1.90) -- (11.22,1.75) -- (12.60,1.66) -- (13.77,1.51) node[right] {$A_1$};
+% the resampled geodesic
+\draw[thick,dashed] (4.52,2.10) -- (5.90,2.40) -- (7.67,2.64) -- (9.44,2.35) -- (11.22,1.75);
+\node at (5.25,2.76) {$A_1^{\mathsf{B}_{2U}}$};
+% points visited by the paths
+\foreach \p in {(1.17,1.66),(2.65,1.80),(4.52,2.10),(6.10,2.04),(7.96,2.30),(9.25,2.70),(10.82,2.84),(12.39,3.18),(9.05,1.90),(11.22,1.75),(12.60,1.66),(5.90,2.40),(7.67,2.64),(9.44,2.35)}
+  \fill \p circle (1.7pt);
+% the reference point
+\draw[fill=white] (1.97,1.73) circle (2pt);
+\node[above] at (1.97,1.83) {$\xi_{\mathsf{B}_{2U}}$};
+% time axis
+\draw[->] (0,0) -- (14.35,0) node[right] {time};
+\foreach \x/\l in {0/0,1.97/a_\Lambda-3\Lambda,4.52/t^-_{1,2U},6.29/\alpha',7.96/\tau,9.84/\beta',11.22/t^+_{1,2U},13.77/T}
+  \draw (\x,0.08) -- (\x,-0.08) node[below,text height=1.6ex,text depth=0.6ex] {$\l$};
+\end{tikzpicture}
+\caption{The solid geodesics $A_1$ and $A_2$ coincide up to their last common point at time $\tau$ and then separate. Time runs horizontally, and filled circles are points visited by the paths. The dashed path is the geodesic $A_1^{\mathsf{B}_{2U}}$ in the resampled configuration $\Pi^{\mathsf{B}_{2U}}$. It coincides with $A_1$ before the time $t^-_{1,2U}$ of the left contact point and after the time $t^+_{1,2U}$ of the right contact point. When $\Lambda=\Lambda_{2U}\le U_0$, the reference point $\xi_{\mathsf{B}_{2U}}=x_{\mathsf{B}_U}$ is the value of $A_1^{\mathsf{B}_{2U}}$ at the time $a_\Lambda-3\Lambda$, where $a_\Lambda$ is the left endpoint of $\mathsf{B}_\Lambda$. Since this time precedes $t^-_{1,2U}$ and $\tau$, it is also the value of $A_1$ and of $A_2$ at that time. Step~1 of the proof of Lemma~\ref{st:11.22} shows that the values of $A_1$ and $A_2$ at the times of $o+2U\Z$ in $K_{\mathsf{B}_{2U}}=[\alpha',\beta']$ lie in $\mathcal{W}_1(\mathsf{B}_{2U})$, the vertical extent of the shaded rectangle.}
+\label{fig:14}
+\end{figure}
+
+\begin{proof}
+We work on $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_U$. Then the conclusions of $\mathbf{I}(U')$ for $U<U'\le U_0$ hold. Let $B'=\mathsf{B}_{2U}=[a',a'+2U)$, let $K'=K_{B'}=[\alpha',\beta']=[a'-8U,a'+10U]$, and let $\xi=\xi_{B'}$. Note that $\xi=x_{\mathsf{B}_U}$. Since $\mathcal{H}_U\subset E(B')$ and $\mathfrak{B}\supset E(Q)\setminus\mathcal{T}(Q)$ for every deterministic $Q$ of length $2U$, the events $\mathcal{T}_j(Q)$ for $j=1,\dots,5$ hold on $\{B'=Q\}$ for every such $Q$. From now until the end of this proof, we write $\mathcal{T}_j(B')$ for the event that equals $\mathcal{T}_j(Q)$ on $\{B'=Q\}$. In this notation, the events $\mathcal{T}_j(B')$ for $j=1,\dots,5$ hold. We proceed in seven steps.
+
+\emph{Step 1: the geodesics at the grid times of $K'$.} We claim that
+\begin{equation}\label{eq:11.12}
+|A_i(t)-\xi|\le r_1(U)\qquad\text{for }i=1,2\text{ and every }t\in(o+2U\Z)\cap K'.
+\end{equation}
+Let $\Lambda=\Lambda_{2U}$, and for dyadic $w\in[2U,U_0]$ let $a_w$ denote the left endpoint of $\mathsf{B}_w$; see Figure~\ref{fig:14}.
+
+\emph{Case $\Lambda\le U_0$.} Since $\Lambda>U$, the statement $\mathbf{I}(\Lambda)$ applies, and its item (1) with $u=2U$, for which $\Lambda_{2U}=\Lambda$, implies that $D_{2U}\le2\Lambda$. Since the ancestor of $B'$ of length $\Lambda$ is $\mathsf{B}_\Lambda$, we have $\xi=A_1^{B'}(a_\Lambda-3\Lambda)$. Since $t^-_{1,2U}\ge\tau-2\Lambda\ge a_\Lambda-2\Lambda>a_\Lambda-3\Lambda$, Lemma~\ref{st:11.7}(a) gives $A_1(a_\Lambda-3\Lambda)=A_1^{B'}(a_\Lambda-3\Lambda)=\xi$, and $A_2(a_\Lambda-3\Lambda)=A_1(a_\Lambda-3\Lambda)$ because $a_\Lambda-3\Lambda<\tau$ (Lemma~\ref{st:11.5}). We now connect the time $a_\Lambda-3\Lambda$ to $t$ by grid intervals.
+\begin{enumerate}[label=(\roman*)]
+\item The three grid intervals $[a_\Lambda-k\Lambda,a_\Lambda-(k-1)\Lambda]$ for $k=1,2,3$ have length $\Lambda$. They lie in $[a_{2\Lambda}-4\Lambda,a_{2\Lambda}+6\Lambda]$ if $\Lambda<U_0$, since $a_{2\Lambda}\in\{a_\Lambda-\Lambda,a_\Lambda\}$, and in $[0,T]$ if $\Lambda=U_0$, since $a_\Lambda-3\Lambda>\kappa T-4U_0>0$. By item (3b) of $\mathbf{I}(\Lambda)$, we have $|A_i(a_\Lambda)-A_i(a_\Lambda-3\Lambda)|\le3C_SL_\Lambda B_\Lambda$.
+\item Let $w$ be dyadic with $4U\le w\le\Lambda$. Then $a_{w/2}\in\{a_w,a_w+w/2\}$. If $a_{w/2}\neq a_w$, then $[a_w,a_w+w/2]$ is a grid interval of length $w/2$ contained in $[a_w-2w,a_w+3w]$, which is the range in item (3b) of $\mathbf{I}(w/2)$; note that $w/2\ge2U>U$ and $w/2<U_0$. This gives $|A_i(a_{w/2})-A_i(a_w)|\le C_SL_{w/2}B_{w/2}$.
+\item We have $a'=a_{2U}$, and $t$ is connected to $a'$ by at most five grid intervals of length $2U$ contained in $K'=[a'-8U,a'+10U]$. Since $a'\in\{a_{4U},a_{4U}+2U\}$, these grid intervals lie in $[a_{4U}-8U,a_{4U}+12U]$, which is the range in item (3b) of $\mathbf{I}(2U)$ if $2U<U_0$; if $2U=U_0$, they lie in $[0,T]$ by~\eqref{eq:11.1}. By item (3b) of $\mathbf{I}(2U)$, we obtain $|A_i(t)-A_i(a')|\le5C_SL_{2U}B_{2U}$.
+\end{enumerate}
+The function $w\mapsto L_wB_w$ is nondecreasing, and by Lemma~\ref{st:11.10}(c) the number of grid intervals in (ii) is at most $\log_2(\Lambda/U)\le L_U$. Using also $L_\Lambda\le2L_U$ and $B_\Lambda\le(4\cdot2^{10^6})^{31/40}L_U^{775000}B_U$ from Lemma~\ref{st:11.10}(c), we obtain
+\[
+|A_i(t)-\xi|\le C_S(8+L_U)L_\Lambda B_\Lambda\le18C_S\big(4\cdot2^{10^6}\big)^{31/40}L_U^{775002}B_U\le r_1(U),
+\]
+where in the last inequality we use~\eqref{eq:11.9} and $775002\le C_0$.
+
+\emph{Case $\Lambda>U_0$.} Then $\xi=0$, and by item (3a) of $\mathbf{I}(U_0)$, we have $|A_i(t)|\le R_0=(C_*+L_{U_0})B_T$. Since $U_0<\Lambda$, Lemma~\ref{st:11.10}(c) yields $\log_2(U_0/U)\le L_U$. Then $L_{U_0}\le2L_U$ and $B_{U_0}\le(U_0/U)^{31/40}B_U\le(4\cdot2^{10^6})^{31/40}L_U^{775000}B_U$. Together with $B_T\le(512/\kappa)^{31/40}B_{U_0}$, this gives
+\[
+|A_i(t)|\le2(C_*+1)\Big(\frac{512}{\kappa}\Big)^{31/40}\big(4\cdot2^{10^6}\big)^{31/40}L_U^{775001}B_U\le r_1(U),
+\]
+where in the last inequality we use~\eqref{eq:11.9}. This proves~\eqref{eq:11.12}. Only the scales $U'\ge2U$ are used.
+
+\emph{Step 2: the resampled geodesics agree with $A_i$ outside $K'$.} Let $u$ be dyadic with $\Lambda_u\le U$. Since $\Lambda_u<2U$, item (1) of $\mathbf{I}(2U)$ implies that $D_u\le4U$. By~\eqref{eq:11.2}, we have $\alpha'\le\tau-8U<\tau-4U$ and $\beta'\ge\tau+8U>\tau+4U$, which implies that $t^-_{i,u}>\alpha'$ and $t^+_{i,u}<\beta'$. By Lemma~\ref{st:11.7}(a), we obtain
+\begin{equation}\label{eq:11.13}
+A_i^{\mathsf{B}_u}=A_i\quad\text{on }[0,\alpha']\cup[\beta',T]\text{ for }i=1,2.
+\end{equation}
+
+\emph{Step 3: item (3a).} The restriction of $A_i$ to $K'$ is a geodesic from $(\alpha',A_i(\alpha'))$ to $(\beta',A_i(\beta'))$ in $\Pi$. Since $\alpha',\beta'\in o+2U\Z$, both endpoint values lie in $\mathcal{W}_1(B')=[\xi-r_1(U),\xi+r_1(U)]$ by~\eqref{eq:11.12}. By $\mathcal{T}_1(B')$ for $\omega=\Pi$, the geodesics $\gamma^\pm_\Pi$ are unique, and Lemma~\ref{st:11.9} implies that $\gamma^-_\Pi\le A_i\le\gamma^+_\Pi$ on $K'$, and by $\mathcal{T}_1(B')$ again, $\xi-r_2(U)<\gamma^-_\Pi$ and $\gamma^+_\Pi<\xi+r_2(U)$ on $K'$. Let $u$ be dyadic with $\Lambda_u\le U$. Then $u<2U$, which implies that $\mathsf{B}_u\subsetneq B'$ and $\Pi^{\mathsf{B}_u}\in\mathfrak{C}(B')$. By~\eqref{eq:11.13}, the restriction of $A_i^{\mathsf{B}_u}$ to $K'$ is a geodesic in $\Pi^{\mathsf{B}_u}$ between the same endpoints, and the same argument with $\omega=\Pi^{\mathsf{B}_u}$ applies. Since $\xi=x_{\mathsf{B}_U}$, this proves item (3a).
+
+\emph{Step 4: item (3b).} Let $[t,t+2U]\subset[a'-4U,a'+6U]$ be a grid interval of length $2U$, and let $p_k=A_i(t+kU)$ for $k=0,1,2$. By Step~3, we have $p_k\in\mathcal{W}_2(B')$. Since the restrictions of $A_i$ to $[t,t+U], [t+U,t+2U]$ and $[t,t+2U]$ are geodesics between their endpoints and scores are additive, we have $F_{t,t+2U}(p_0,p_2)=F_{t,t+U}(p_0,p_1)+F_{t+U,t+2U}(p_1,p_2)$. We write each term as $gz-(\Delta y)^2/(2z)+\mathcal{K}_I$, where $z$ is the duration of the interval $I$ and $\Delta y$ the displacement. We let $d_1=p_1-p_0$ and $d_2=p_2-p_1$, and we let $p_{\mathrm{mid}}=(p_0+p_2)/2$. The terms $gz$ cancel, and we obtain
+\begin{align*}
+\frac{d_1^2+d_2^2}{2U}-\frac{(d_1+d_2)^2}{4U}=\frac{(d_1-d_2)^2}{4U}&=\frac{(p_1-p_{\mathrm{mid}})^2}{U}\\
+&=\mathcal{K}_{[t,t+U]}(p_0,p_1)+\mathcal{K}_{[t+U,t+2U]}(p_1,p_2)-\mathcal{K}_{[t,t+2U]}(p_0,p_2).
+\end{align*}
+By $\mathcal{T}_2(B')$, applied to these three intervals, the right side is at most $6C_KL_U^2q_{2U}\le6\cdot2^{11/20}C_KL_U^2q_U$, that is, $|p_1-p_{\mathrm{mid}}|\le C_ML_UB_U$. Now let $[t_1,t_1+U]\subset[a'-4U,a'+6U]$ be a grid interval of length $U$, and let $[t,t+2U]$ be the grid interval of length $2U$ containing it. Since its endpoints lie in $o+2U\Z$, it also lies in $[a'-4U,a'+6U]$. Since $p_1-p_0=(p_2-p_0)/2+(p_1-p_{\mathrm{mid}})$ and $p_2-p_1=(p_2-p_0)/2-(p_1-p_{\mathrm{mid}})$, we have
+\[
+|A_i(t_1+U)-A_i(t_1)|\le\frac12|p_2-p_0|+C_ML_UB_U.
+\]
+The grid interval $[t,t+2U]$ lies in $[a'-4U,a'+6U]\subset[a_{4U}-8U,a_{4U}+12U]$, which is the range in item (3b) of $\mathbf{I}(2U)$ if $2U<U_0$, and it lies in $[0,T]$ if $2U=U_0$. By item (3b) of $\mathbf{I}(2U)$, we have $|p_2-p_0|\le C_SL_{2U}B_{2U}$. By~\eqref{eq:11.4}, we have
+\[
+\frac{L_{2U}B_{2U}}{2L_UB_U}\le\frac12\Big(1+\frac{1}{L_U}\Big)\big(2\cdot2^{11/20}\big)^{1/2}\le\frac{101}{100}2^{-9/40},
+\]
+and therefore
+\[
+|A_i(t_1+U)-A_i(t_1)|\le\Big(\frac{101}{100}2^{-9/40}C_S+C_M\Big)L_UB_U\le C_SL_UB_U
+\]
+by~\eqref{eq:11.8}. This is item (3b). Note that the constant $C_S$ is the same at every scale.
+
+\emph{Step 5: item (3c).} Let $u$ be dyadic with $\Lambda_u\le U$, and write $K_{\mathsf{B}_u}=[\alpha_u,\beta_u]$. Then $K_{\mathsf{B}_u}\subset K'$, and by Step~3 the pairs $x=(A_i(\alpha_u),A_i(\beta_u))$ and $x'=(A_i^{\mathsf{B}_u}(\alpha_u),A_i^{\mathsf{B}_u}(\beta_u))$ lie in $\mathcal{W}_2(B')^2$. By $\mathcal{T}_2(B')$, applied with $Q''=\mathsf{B}_u$, with $\omega\in\{\Pi,\Pi^{\mathsf{B}_u}\}$ and with $I=K_{\mathsf{B}_u}$, and by Lemma~\ref{st:11.8}, the paths $A_i[\Pi^{\mathsf{B}_u};K_{\mathsf{B}_u}]$ and $A_i^{\mathsf{B}_u}[\Pi;K_{\mathsf{B}_u}]$ have losses at most $8C_KL_U^2q_{9u}\le C_RL_U^2q_u$. By Lemma~\ref{st:11.10}(a), this is at most $C_RL_U^{2-50000}q_U\le m^*_U$. If $\Lambda_u=U$, then $L_U\le2L_u$ by Lemma~\ref{st:11.10}(b), and the losses are at most $4C_RL_u^2q_u\le m_u$ for $A_0$ large. This proves item (3c).
+
+\emph{Step 6: item (1).} Let $u$ be dyadic with $\Lambda_u\le U$, let $i\in\{1,2\}$, and let $\tilde P=A_i^{\mathsf{B}_u}[\Pi;K_{\mathsf{B}_u}]$. By Step~5, we have $\ell(\tilde P)\le m^*_U$. Since $\tilde P=A_i^{\mathsf{B}_u}$ outside $(\alpha_u,\beta_u)$, we find from~\eqref{eq:11.13} that $\tilde P(\alpha')=A_i(\alpha')$ and $\tilde P(\beta')=A_i(\beta')$. Suppose that $t^+_{i,u}>\tau+2U$. The interval $[\tau+U/4,\tau+3U/4]$ contains a grid interval $J$ of length $U/16$, and $J\subset K'$ by~\eqref{eq:11.2}. By Lemma~\ref{st:11.10}(a), we have $5u<U/4$, which gives $\beta_u\le\tau+5u<\min J$; further, $\max J<t^+_{i,u}$. By Lemma~\ref{st:11.7}(a), $A_i$ and $A_i^{\mathsf{B}_u}$ visit no common point of $\Pi$ with time in $J$. Since $\tilde P=A_i^{\mathsf{B}_u}$ on $J$, the path $\tilde P$ visits no point of $\Pi$ in $J\times\R$ visited by $A_i$. This contradicts Lemma~\ref{st:11.17}(a) with $Q=B'$, since $\mathcal{T}_3(B')$ holds. The case $t^-_{i,u}<\tau-2U$ is symmetric, with a grid interval $J\subset[\tau-3U/4,\tau-U/4]$. We conclude that $D_u\le2U$. No union over $u$, over the resampled configurations or over the intervals $\mathsf{B}_u$ is involved here, because Lemma~\ref{st:11.17} is a statement about all paths.
+
+\emph{Step 7: item (2).} Let $U\ge64v$, let $i\in\{1,2\}$ and let $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_U$. By Lemma~\ref{st:11.10}(d), we have $\ell(P)\le m^*_{2U}$. Since also $2U\ge64v$, item (2) of $\mathbf{I}(2U)$ implies that $D(P)\le4U$. Let $P'$ be the path of Lemma~\ref{st:11.7}(b). By that lemma, $\ell(P')\le\ell(P)\le m^*_U$, and $P'=A_i$ outside $(t^-(P),t^+(P))\subset(\tau-4U,\tau+4U)\subset(\alpha',\beta')$; in particular, $P'$ agrees with $A_i$ at $\alpha'$ and $\beta'$. Suppose that $t^+(P)>\tau+2U$. A grid interval $J\subset[\tau+U/4,\tau+3U/4]\subset K'$ of length $U/16$ satisfies $\min J>\tau+5v\ge\beta_v$, since $5v\le5U/64$, and $\max J<t^+(P)$. By Lemma~\ref{st:11.7}(b), $P'$ visits no point of $\Pi$ in $J\times\R$ visited by $A_i$, which contradicts Lemma~\ref{st:11.17}(a) with $Q=B'$. The left side is symmetric. We conclude that $D(P)\le2U$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:11.20}]
+The proposition follows from Lemmas~\ref{st:11.21} and~\ref{st:11.22} by a descending induction over the finitely many dyadic $U\in[v,U_0]$. The constants $C_0, C_K, C_M, C_S$ and $C_P$ are fixed in this order before $A_0$; see the list of constants in Section~\ref{sec:11.1}. Each use of the phrase ``for $A_0$ large'' imposes a lower bound on $A_0$ which depends only on these constants, on $C_*$ and on $\kappa$.
+\end{proof}
+
+\subsection{Separation, paths with small loss, and the restriction to \texorpdfstring{$\mathcal{H}_s$}{H\_s}}\label{sec:11.6}
+In this subsection, we complete the proof of Proposition~\ref{st:11.4}(ii). Lemma~\ref{st:11.23} shows that the geodesics $A_1$ and $A_2$ satisfy the condition in the second line of~\eqref{eq:10.11} for the dyadic interval $\mathsf{B}_s$, Lemma~\ref{st:11.24} proves the bound~\eqref{eq:11.7} on $\mathcal{H}_v$, and Lemma~\ref{st:11.25} bounds the probability that $\mathcal{H}_v$ fails on $\mathcal{C}_\kappa$.
+
+\begin{lemma}\label{st:11.23}
+Let $s\in[v,U_0]$ be dyadic. On $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_s$, for every dyadic $u$ with $64s\le u\le U_0$, there exists $t\in\mathcal{M}_u(a_s)$ with $|A_2(t)-A_1(t)|\ge R_u$.
+\end{lemma}
+
+\begin{proof}
+Let $f=f_u(a_s)$ and $J=J_u(a_s)=[f+u/2,f+9u/16]$. Then $f\le a_s<f+u/16$, and $J$ is a grid interval of length $u/16$ with $\mathcal{M}(J)=\mathcal{M}_u(a_s)$. We have $\min J>a_s+7u/16\ge a_s+28s>\tau$. Since $\tau$ is the time of the last common point of $A_1$ and $A_2$, no point of $\Pi$ with time in $J$ is visited by both. Suppose that $|A_2(t)-A_1(t)|<R_u$ for every $t\in\mathcal{M}(J)$. Since $R_u<\delta B_{\rho_u}$ and $A_2\in\mathfrak{P}_2$ has loss $0\le q_{u/16}$, the path $P=A_2$ is a path as in~\eqref{eq:11.11} with $(i,i')=(1,2)$, and $\mathcal{V}(J;1,2)$ occurs. We now show that this contradicts $\mathcal{T}_4$ at a suitable dyadic interval. Since $s<u$, we have $\mathsf{B}_s\subset\mathsf{B}_u$, so $a_s\in[a_u,a_u+u)$, and since $a_u\in o+(u/16)\Z$, also $f\in[a_u,a_u+u)\cap(o+(u/16)\Z)$. If $2u\le U_0$, then $a_u\in\{a_{2u},a_{2u}+u\}$, and $f\in[a_{2u},a_{2u}+2u)$ is one of the points $f$ in the definition of $\mathcal{T}_4(\mathsf{B}_{2u})$, with $U=u\ge64v$, and $J=J_f$. Since $2u>s$, we have $\mathcal{H}_s\subset E(\mathsf{B}_{2u})$, and outside $\mathfrak{B}$ the event $\mathcal{T}(\mathsf{B}_{2u})$ holds, which is a contradiction. If $u=U_0$, then $f$ is one of the points in the definition of $\mathcal{T}^0_4$ for $Q=\mathsf{B}_{U_0}$, where $U_0\ge64s\ge64v$, and $\mathcal{T}^0_4$ holds outside $\mathfrak{B}$, which is again a contradiction.
+\end{proof}
+
+For a given $u$, the event $\mathcal{T}_4(Q)$ of each dyadic interval $Q$ of length $2u$ enters the definition of $\mathfrak{B}$ only once, and the proof of Lemma~\ref{st:11.23} uses it for all $s\le u/64$ at once.
+
+\begin{lemma}\label{st:11.24}
+There exists $C$, depending only on $C_*$ and $\kappa$, such that on $\mathcal{C}_\kappa\cap\mathfrak{B}^c\cap\mathcal{H}_v$, for every dyadic $s\in[v,U_0]$, every $i\in\{1,2\}$ and every $P\in\mathfrak{P}_i$ with $\ell(P)\le m^*_s=L_s^{-20000}q_s$, we have
+\[
+\max_{t\in\partial\mathsf{B}_v}|P(t)-x_{\mathsf{B}_v}|\le CL_s^{C_0}B_s.
+\]
+\end{lemma}
+
+\begin{proof}
+On $\mathcal{H}_v$, all the events $\mathcal{H}_U$ with $U\ge v$ hold, and by Proposition~\ref{st:11.20} all the statements $\mathbf{I}(U)$ apply. Let $U=\min(U_0,\max(64v,s))$. Since $s\le U$, we have $\ell(P)\le m^*_U\le q_U$ by Lemma~\ref{st:11.10}(d). Since $U\le\max(64v,s)\le64s$, we have $L_U\le L_s+6\le2L_s$ and $B_U\le64^{31/40}B_s$. For $\sigma_1,\sigma_2>0$ and real numbers $p,p'$, we let $z_{\mathrm{ch}}=p+\sigma_1(p'-p)/(\sigma_1+\sigma_2)$. We use the following identity, obtained by completing the square: for every real number $z$, we have
+\begin{equation}\label{eq:11.14}
+\frac{(z-p)^2}{2\sigma_1}+\frac{(p'-z)^2}{2\sigma_2}-\frac{(p'-p)^2}{2(\sigma_1+\sigma_2)}=\frac12\Big(\frac{1}{\sigma_1}+\frac{1}{\sigma_2}\Big)(z-z_{\mathrm{ch}})^2\ge\frac{2}{\sigma_1+\sigma_2}(z-z_{\mathrm{ch}})^2.
+\end{equation}
+Indeed, the left side is a quadratic polynomial in $z$ with leading coefficient $(1/\sigma_1+1/\sigma_2)/2$, which is minimized at $z_{\mathrm{ch}}$ with minimum value $0$.
+
+\emph{Case $U<U_0$.} Then $U\ge64v$ and $v<U_0$, and $2U\le U_0$. By item (2) of $\mathbf{I}(U)$, we have $D(P)\le2U$. Let $Q=\mathsf{B}_{2U}$ and $K_Q=[\alpha,\beta]=[a_{2U}-8U,a_{2U}+10U]$. Since $\mathcal{H}_v\subset E(Q)$, the event $\mathcal{T}(Q)$ holds; in particular, $\mathcal{T}_5(Q)$ holds. Let $P'$ be the path of Lemma~\ref{st:11.7}(b). Then $\ell(P')\le\ell(P)\le q_U$; moreover $P'=A_i$ outside $(\tau-2U,\tau+2U)$, which is contained in $(\alpha,\beta)$ by~\eqref{eq:11.2}, and $P'=P$ on $[t^-(P),t^+(P)]\supset K_{\mathsf{B}_v}\supset\partial\mathsf{B}_v$. Fix $t\in\partial\mathsf{B}_v$. Since $\mathsf{B}_v\subset Q$, we have $t\in(o+v\Z)\cap[a_{2U},a_{2U}+2U]$. Let $z=P(t)$, and let $p=A_i(\alpha)$ and $p'=A_i(\beta)$. Note that $z=P'(t)$. Since $P'=A_i$ outside $(\alpha,\beta)$ and the restriction of $A_i$ to $[\alpha,\beta]$ is a geodesic, the additivity of scores gives $\ell(P')=F_{\alpha,\beta}(p,p')-\mathcal{S}(P'|_{[\alpha,\beta]})$, while $\mathcal{S}(P'|_{[\alpha,\beta]})\le F_{\alpha,t}(p,z)+F_{t,\beta}(z,p')$. We write each $F$ as $g\cdot(\text{duration})-(\text{displacement})^2/(2\cdot\text{duration})+\mathcal{K}$ and use~\eqref{eq:11.14} with $\sigma_1=t-\alpha$ and $\sigma_2=\beta-t$, so that $\sigma_1+\sigma_2=18U$. Combining these facts, we find that
+\[
+\frac{(z-z_{\mathrm{ch}})^2}{9U}\le\mathcal{K}_{[\alpha,t]}(p,z)+\mathcal{K}_{[t,\beta]}(z,p')-\mathcal{K}_{K_Q}(p,p')+\ell(P').
+\]
+By item (3a) of $\mathbf{I}(U)$, which applies since $\alpha,\beta\in K_{\mathsf{B}_{2U}}$ and $x_{\mathsf{B}_U}=\xi_Q$, we have $|p-\xi_Q|,|p'-\xi_Q|<r_2(U)$. Since $z_{\mathrm{ch}}$ is a convex combination of $p$ and $p'$, also $|z_{\mathrm{ch}}-\xi_Q|<r_2(U)\le(C_P+18)L_U^{C_0}B_U$. Let $\varrho=|z-\xi_Q|/B_U$. The three intervals have lengths in $[8U,18U]$, which gives $q_{|I|}\le18^{11/20}q_U$ and $B_{|I|}\ge B_U$, and $\mathcal{T}_5(Q)$ bounds each of the three values of $\mathcal{K}$ by
+\[
+C_K18^{11/20}q_U\big[L_U^2+\log\big(2+2(C_P+18)L_U^{C_0}+\varrho\big)\big]\le C_K18^{11/20}q_U\big[2L_U^2+\log(2+\varrho)\big]
+\]
+for $A_0$ large, where we use $\log(x+y)\le\log x+\log y$ for $x,y\ge2$. Using also $\ell(P')\le q_U$ and $Uq_U=B_U^2$, we obtain $(z-z_{\mathrm{ch}})^2\le C'B_U^2(L_U^2+\log(2+\varrho))$ with $C'=9(6\cdot18^{11/20}C_K+1)$, and then
+\[
+\varrho\le\frac{|z-z_{\mathrm{ch}}|+|z_{\mathrm{ch}}-\xi_Q|}{B_U}\le\sqrt{C'}\Big(L_U+\sqrt{\log(2+\varrho)}\Big)+(C_P+18)L_U^{C_0}.
+\]
+Since $\sqrt{C'\log(2+\varrho)}\le\varrho/2+C''$ for all $\varrho\ge0$, with $C''$ depending only on $C'$, we conclude that $\varrho\le C'''L_U^{C_0}$. Finally, item (3a) of $\mathbf{I}(U)$ at the time $t\in K_{\mathsf{B}_{2U}}$, and item (3a) of $\mathbf{I}(v)$ at the time $t\in K_{\mathsf{B}_v}\subset K_{\mathsf{B}_{2v}}$, give
+\[
+|P(t)-x_{\mathsf{B}_v}|\le|z-\xi_Q|+|\xi_Q-A_i(t)|+|A_i(t)-x_{\mathsf{B}_v}|\le C'''L_U^{C_0}B_U+r_2(U)+r_2(v)\le CL_s^{C_0}B_s.
+\]
+
+\emph{Case $U=U_0$.} Then $U_0\le\max(64v,s)\le64s$, and $\ell(P)\le m^*_{U_0}\le q_{U_0}$. Fix $t\in\partial\mathsf{B}_v$. By~\eqref{eq:11.1}, we have $t\in(o+v\Z)\cap[\kappa T/2,(1-\kappa/2)T]$. Let $z=P(t)$. We have $\mathcal{S}(P)=F_{0,T}(0,y_i)-\ell(P)$ and $\mathcal{S}(P)\le F_{0,t}(0,z)+F_{t,T}(z,y_i)$, and using~\eqref{eq:11.14} with $\sigma_1=t$ and $\sigma_2=T-t$, we find, with $z_{\mathrm{ch}}=ty_i/T$, that
+\[
+\frac{2(z-z_{\mathrm{ch}})^2}{T}\le\mathcal{K}_{[0,t]}(0,z)+\mathcal{K}_{[t,T]}(z,y_i)-\mathcal{K}_{[0,T]}(0,y_i)+\ell(P).
+\]
+Since the three intervals have lengths in $[\kappa T/2,T]$, we have $q_{|I|}\le q_T\le(512/\kappa)^{11/20}q_{U_0}$ and $B_{|I|}\ge B_{U_0}$. Also $|y_i|,|z_{\mathrm{ch}}|\le C_*B_T\le C_*(512/\kappa)^{31/40}B_{U_0}$. Let $\varrho=|z|/B_{U_0}$. By $\mathcal{T}^0_5$ and $T\le512U_0/\kappa$, we have $(z-z_{\mathrm{ch}})^2\le C(\kappa)Tq_{U_0}(L_{U_0}^2+\log(2+\varrho))\le CB_{U_0}^2(L_{U_0}^2+\log(2+\varrho))$. As in the first case, we obtain $\varrho\le CL_{U_0}$. By item (3a) of $\mathbf{I}(U_0)$, we have $|A_i(t)|\le R_0\le(C_*+1)(512/\kappa)^{31/40}L_{U_0}B_{U_0}$. Further, $|A_i(t)-x_{\mathsf{B}_v}|\le r_2(v)$ by item (3a) of $\mathbf{I}(v)$ if $v<U_0$, while $x_{\mathsf{B}_v}=0$ if $v=U_0$. Hence
+\[
+|P(t)-x_{\mathsf{B}_v}|\le|z|+|A_i(t)|+|A_i(t)-x_{\mathsf{B}_v}|\le CL_{U_0}B_{U_0}+CL_v^{C_0}B_v\le CL_s^{C_0}B_s,
+\]
+where in the last inequality we use $L_{U_0}\le L_s+6$ and $B_{U_0}\le64^{31/40}B_s$.
+\end{proof}
+
+\begin{lemma}\label{st:11.25}
+We have
+\[
+\P\big(\mathcal{C}_\kappa\cap\{E(\mathsf{B}_s)\text{ fails for some dyadic }s\in[v,U_0]\}\big)\le2\P(\mathfrak{B}).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $Q\in\mathfrak{D}$ have length $s$. Recall the function $h_Q$ and the events $E_0(Q)=\{h_Q(\Pi_{\R\setminus K_Q})\ge1/2\}$ and $E(Q)$ of Definition~\ref{st:10.11}, and recall that $E(Q)=E_0(Q)\cap\bigcap_{Q^+}E(Q^+)$, where the intersection runs over the strict ancestors $Q^+$ of $Q$. Since $\Pi^Q=\Pi_{\R\setminus K_Q}\cup\Phi_Q$, where $\Phi_Q$ is a Poisson process of unit intensity on $K_Q\times\R$ which is independent of $\Pi$, the identity~\eqref{eq:10.12} gives
+\begin{equation}\label{eq:11.15}
+\P\big(\Pi^Q\in\operatorname{Sep}(Q)\,\big|\,\Pi\big)=h_Q(\Pi_{\R\setminus K_Q})\qquad\text{almost surely.}
+\end{equation}
+Let $N(Q)=\{h_Q(\Pi_{\R\setminus K_Q})<1/2\}\cap\bigcap_{Q^+}E(Q^+)$, and let $\mathcal{A}(Q)=\mathcal{C}_\kappa\cap\{\mathsf{B}_{|Q|}=Q\}\cap N(Q)$. The event $\mathcal{A}(Q)$ is measurable with respect to the completion of $\sigma(\Pi)$.
+
+We first decompose the event in the statement. On $\mathcal{C}_\kappa$, suppose that $E(\mathsf{B}_s)$ fails for some $s$, and let $s^*$ be the largest $s$ with $h_{\mathsf{B}_s}(\Pi_{\R\setminus K_{\mathsf{B}_s}})<1/2$. This $s^*$ exists, since otherwise all the events $E(\mathsf{B}_s)$ would hold. For $s'>s^*$, the value of $h_{\mathsf{B}_{s'}}$ is at least $1/2$, so by a descending induction from $U_0$, all the events $E(\mathsf{B}_{s'})$ with $s'>s^*$ hold. Since these are the events $E$ at the strict ancestors of $\mathsf{B}_{s^*}$, the event $\mathcal{A}(\mathsf{B}_{s^*})$ occurs. Conversely, $\mathcal{A}(Q)$ implies that $E(\mathsf{B}_{|Q|})$ fails. The events $\mathcal{A}(Q)$ are pairwise disjoint. Indeed, for $|Q|=|Q'|$ with $Q\neq Q'$ this follows from $\mathsf{B}_{|Q|}=Q$; if $|Q|<|Q'|$, then on $\mathcal{A}(Q)$ the dyadic interval $\mathsf{B}_{|Q'|}$ is a strict ancestor of $Q$, so $E(\mathsf{B}_{|Q'|})$ holds, which excludes $\mathcal{A}(Q')$. Hence
+\[
+\mathcal{C}_\kappa\cap\{E(\mathsf{B}_s)\text{ fails for some }s\}=\bigsqcup_{Q\in\mathfrak{D}}\mathcal{A}(Q).
+\]
+
+We next show that $\mathcal{A}(Q)\cap\mathfrak{B}^c\subset\{\Pi^Q\in\operatorname{Sep}(Q)\}$. Let $s=|Q|$, and let $a$ be the left endpoint of $Q$. On $\mathcal{A}(Q)$, the events $\mathcal{C}_\kappa, \{\mathsf{B}_s=Q\}$ and $\mathcal{H}_s$ hold. Outside $\mathfrak{B}$, the statements $\mathbf{I}(U)$ with $U\ge s$ apply, since $\mathcal{H}_s\subset\mathcal{H}_U$, and so does Lemma~\ref{st:11.23}. For $i=1,2$, let $P_i=A_i[\Pi^Q;K_Q]$. If $\Lambda_s<U_0$, item (3c) of $\mathbf{I}(\Lambda_s)$ with $u=s$ implies that $P_i\in\mathfrak{P}_i$ has loss at most $m_s$ in $\Pi^Q$, and if $\Lambda_s\ge U_0$, item (3c) of $\mathbf{I}(U_0)$ implies the same. Next, $P_i=A_i$ on $[0,\alpha_Q]=[0,a-4s]$, and $A_1=A_2$ on $[0,\tau]\supset[0,a-4s]$ by Lemma~\ref{st:11.5}. It follows that $P_1=P_2$ on $[0,a-4s]$. Finally, let $u\in[64s,U_0]$ be dyadic. Since $\min J_u(a)>a+7u/16\ge a+28s>\beta_Q$, we have $P_i=A_i$ on $J_u(a)$, and by Lemma~\ref{st:11.23} there exists $t\in\mathcal{M}_u(a)$ with $|P_2(t)-P_1(t)|=|A_2(t)-A_1(t)|\ge R_u$. This shows that the paths $P_1,P_2$ satisfy the conditions in~\eqref{eq:10.11} in the configuration $\Pi^Q$, that is, $\Pi^Q\in\operatorname{Sep}(Q)$.
+
+Finally, by~\eqref{eq:11.15}, on $\mathcal{A}(Q)$ we have $\P(\Pi^Q\notin\operatorname{Sep}(Q)\mid\Pi)=1-h_Q(\Pi_{\R\setminus K_Q})>1/2$ almost surely. Since $\mathcal{A}(Q)$ is measurable with respect to the completion of $\sigma(\Pi)$, we obtain
+\begin{align*}
+\frac12\P(\mathcal{A}(Q))&\le\E\big[\1_{\mathcal{A}(Q)}\P(\Pi^Q\notin\operatorname{Sep}(Q)\mid\Pi)\big]\\
+&=\P\big(\mathcal{A}(Q)\cap\{\Pi^Q\notin\operatorname{Sep}(Q)\}\big)\le\P(\mathcal{A}(Q)\cap\mathfrak{B}),
+\end{align*}
+where in the last inequality we use the inclusion proved above. Summing over the disjoint events $\mathcal{A}(Q)$ proves the lemma.
+\end{proof}
+
+The proof of Lemma~\ref{st:11.25} does not condition on $\mathfrak{B}$, on the index $s^*$, on $\tau$ or on the contact points: the inclusion $\mathcal{A}(Q)\cap\mathfrak{B}^c\subset\{\Pi^Q\in\operatorname{Sep}(Q)\}$ holds pointwise, and $\mathfrak{B}$ may depend on all the Poisson processes $\Phi_{Q'}$.
+
+\begin{proof}[Proof of Proposition~\ref{st:11.4}(ii)]
+Let
+\[
+\mathfrak{E}\coloneqq\mathfrak{B}\cup\big(\mathcal{C}_\kappa\cap\{E(\mathsf{B}_s)\text{ fails for some dyadic }s\in[v,U_0]\}\big).
+\]
+By Remark~\ref{st:11.15}, $\mathfrak{E}$ belongs to the completion of $\sigma(\Pi,(\Phi_Q)_{Q\in\mathfrak{D}})$, since the second part is the union over $Q\in\mathfrak{D}$ of the events $(\mathcal{C}_\kappa\cap\{\mathsf{B}_{|Q|}=Q\})\setminus E(Q)$. By Lemmas~\ref{st:11.16} and~\ref{st:11.25}, we have $\P(\mathcal{C}_\kappa\cap\mathfrak{E})\le3\P(\mathfrak{B})\le CA^{-19734}$. On $\mathcal{C}_\kappa\setminus\mathfrak{E}$, all the events $E(\mathsf{B}_s)$ hold, so every $\mathcal{H}_s$ holds, and by Proposition~\ref{st:11.20} every statement $\mathbf{I}(U)$ with $v\le U\le U_0$ applies. Let $s\in[v,U_0]$ be dyadic. If $s<U_0$, item (3a) of $\mathbf{I}(s)$ and $K_{\mathsf{B}_s}\subset K_{\mathsf{B}_{2s}}$ give $\sup_{t\in K_{\mathsf{B}_s}}|A_i(t)-x_{\mathsf{B}_s}|<r_2(s)\le(C_P+18)L_s^{C_0}B_s$. If $s=U_0$, then $x_{\mathsf{B}_{U_0}}=0$, and item (3a) of $\mathbf{I}(U_0)$ yields $|A_i|\le R_0\le(C_*+1)(512/\kappa)^{31/40}L_{U_0}B_{U_0}$. For the increments, let first $s<U_0$. Then $a_s\in\{a_{2s},a_{2s}+s\}$, which gives $K_{\mathsf{B}_s}=[a_s-4s,a_s+5s]\subset[a_{2s}-4s,a_{2s}+6s]$, and item (3b) of $\mathbf{I}(s)$ gives $|A_i(t+s)-A_i(t)|\le C_SL_sB_s$ for every grid interval $[t,t+s]\subset K_{\mathsf{B}_s}$ of length $s$. If $s=U_0$, the same bound follows from item (3b) of $\mathbf{I}(U_0)$, since $K_{\mathsf{B}_{U_0}}\subset[0,T]$. This proves~\eqref{eq:11.6} with the exponent $C_0=775003$. Finally,~\eqref{eq:11.7} is Lemma~\ref{st:11.24}, since $\mathcal{H}_v$ holds. All constants depend only on $C_*$ and $\kappa$.
+\end{proof}

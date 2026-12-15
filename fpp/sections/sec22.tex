@@ -1,0 +1,43 @@
+\section{The signed comparison on an observation window}\label{sec:22}
+
+We now verify assumption (A3) of Section~\ref{sec:10}. In this section we use $N$ for the observation radius denoted by $n$ there. Let $n\coloneqq\lceil\sqrt{2N}\rceil$ denote the lower bound on the separation in the comparison of individual terms. We take $N$ even and use the strip in Lemma~\ref{st:16.1}, with $M=\log^2(2+N)$, launch depth $\lceil N^B\rceil$ for fixed sufficiently large $B$, and observation row at height zero. We recall the conventions
+\[
+P(Q)=\bigl((Q_i-Q_0-ei)/\sqrt{N}\bigr)_{|i|\le N}\qquad\text{and}\qquad\|g\|_{\mathrm{BL}}=\sup|g|+\operatorname{Lip}_\infty(g)
+\]
+for a profile $Q$ and a bounded Lipschitz function $g$ on $\R^{2N+1}$.
+
+\begin{theorem}\label{st:22.1}
+Under the moment hypothesis of Theorem~\ref{st:1.1}(i), there exist $\delta'>0$ and numbers $q_N(d)$ such that
+\begin{equation}\label{eq:22.1}
+|A_{FG}(g\circ P)-q_N(d)\E g(P(H))|\le CN^{-\delta'}\|g\|_{\mathrm{BL}}
+\end{equation}
+for $-N\le F<G\le N$, $G-F\ge n$, and all such $g$. The constants are uniform on compact interior label intervals. In particular \eqref{eq:10.11} holds at even radius $N$ for all pairs.
+\end{theorem}
+
+\begin{proof}
+\emph{The two signs and the reference pair.} We fix $\epsilon\in\{-1,1\}$. For the four non-leaf options we use the product realization of Section~\ref{sec:9.3}, with the minors and signed factors of \eqref{eq:9.4}--\eqref{eq:9.5}. As in Section~\ref{sec:14}, we take the nonnegative weights $K_p\coloneqq(\epsilon W_p^T)_+$ separately in each option, with $T\coloneqq\lceil N^B\rceil$. We take the eligible region of Lemma~\ref{st:16.1}. The omitted mass, including the leaf term, is at most $Cn^{-10}$. In the ordinary experiment the absence of an eligible meeting gives the flag.
+
+We relate the given pair $(F,G)$ to the reference pair $(-N,N)$ for the same $N,d$ and sign. In Section~\ref{sec:14} we take these as the first and second experiments, respectively. We fix all the partitions, bins and tests for the reference experiment independently of the given pair. By the first assertion of Theorem~\ref{st:18.1} we have the frequency of passing levels, the upper bound on the ordinary densities and the overlap condition. We use a fixed power bound on $A_i/\ell$ and take the error exponent $M_2$ sufficiently large. We then choose $\zeta>0$ sufficiently small for \eqref{eq:14.6} and $4\zeta<1/2$. By the second assertion of Theorem~\ref{st:18.1}, we can use the stopping rule of Section~\ref{sec:14.2} to obtain \eqref{eq:14.3} on principal reports. We may now apply \eqref{eq:14.6}.
+
+Let $q_N^+$ and $q_N^-$ denote the retained masses $\nu_2'(1)$ in the reference experiment for $\epsilon=1$ and $\epsilon=-1$, respectively. We suppress $d$ in this notation. Each mass depends only on $N,d$ for this choice of parameters and sign. Replacing either by the full eligible mass costs $O(n^{-10})$. By \eqref{eq:9.7} at $q=2$ both are $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$, since $B$ is fixed.
+
+\emph{Approximating the test by the initial report.} We first suppose $\|g\|_{\mathrm{BL}}\le1$. For any coarsest report off the flag let $\widetilde{H}$ denote the ordinary profile obtained from its exterior by setting all hidden ordinary costs to zero. We define $\bar g\coloneqq g(P(\widetilde{H}))$ there and $\bar g\coloneqq0$ on the flag. This function depends only on the report. Arrivals stay finite and attained, since on simple paths the total reduction is bounded by the sum of the finitely many original hidden costs and by \eqref{eq:9.1} we can exclude trials from arbitrarily distant stations. Let $T_0$ denote the coarsest record height. The coarsest box has coordinate diameter $O(T_0)$ and lies in the physical strip. Between the contacts bracketing the first and last altered edges of a simple optimizer one can restore a trial in the original graph by a coordinate walk of length $O(T_0)$. By monotonicity this bounds the absolute arrival error at every station by $O(T_0\log^2n)$. For each marked version we add at most $n^\nu$ by \eqref{eq:11.1} with fixed $0<\nu<1/4$. Let $\gamma<1/4$ denote the exponent in the construction of Lemma~\ref{st:16.1}. Since $T_0\le n^{\gamma/2}$ and $\sqrt{N}\asymp n$, the resulting error in the pinned test is at most $Cn^{-1/2}$. The product exceptions are rapidly small and so is their total marked cost by \eqref{eq:14.1} on the polynomial list. The ordinary flag costs at most $Cn^{-10}$ in probability.
+
+We apply the last estimate of Section~\ref{sec:14} with $s=1/2$ and with $g\circ P$ as the profile test. For the chosen sign and for the exponent $\eta$ in \eqref{eq:14.6}, we have
+\[
+\bigl|\nu_1(g\circ P)-\nu_2'(1)\E g(P(H))\bigr|\le C(n^{-\eta/2}+n^{4\zeta-1/2}+n^{-10}).
+\]
+We define $q_N(d)\coloneqq q_N^+-q_N^-$. We subtract the two contributions and restore the omitted terms. By adding the errors and using $n\asymp\sqrt{N}$, we have \eqref{eq:22.1} for some $\delta'>0$. By homogeneity the same estimate holds for arbitrary bounded Lipschitz $g$.
+
+\emph{Summing over the interval.} Fix $-N\le a<b\le N$. In the notation of Section~\ref{sec:10}, with $N$ in place of its radius $n$, we have
+\[
+B_{ab}(g)=\sum_{j=a}^{b-1}A_{jb}(g\circ P)+\sum_{j=a+1}^{b-1}A_{aj}(g\circ P).
+\]
+These sums contain $2(b-a)-1$ terms. At most $2n$ involve distances smaller than $n$. For each of these short distances, \eqref{eq:9.7} and the bound on $q_N^\pm$ give an absolute bound $C_\varepsilon N^\varepsilon\|g\|_{\mathrm{BL}}$ on the term and its proposed main term. On the remaining distances we apply \eqref{eq:22.1}. It follows that
+\[
+\bigl|B_{ab}(g)-2q_N(d)|b-a|\,\E g(P(H))\bigr|\le\|g\|_{\mathrm{BL}}\bigl(CN^{1-\delta'}+(2n+1)C_\varepsilon N^\varepsilon\bigr).
+\]
+Here we included one extra main term to account for the difference between $2(b-a)$ and the number of summands. We take $\varepsilon=1/8$ and $0<\delta<\min(1/4,\delta')$ to prove \eqref{eq:10.11}. The diagonal convention and symmetry give all remaining pairs.
+\end{proof}
+
+Theorem~\ref{st:10.3} now proves \eqref{eq:1.1}--\eqref{eq:1.2} for the original law, with the stated positivity and regularity of $D$.

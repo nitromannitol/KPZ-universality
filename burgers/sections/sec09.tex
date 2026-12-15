@@ -1,0 +1,589 @@
+\section{An identity at the last common point}\label{sec:9}
+
+We prove Theorem~\ref{st:9.3}. For $T>0$ and deterministic endpoints $y_1<\dots<y_m$, it expresses the expectation of the product of the derivative at $y_i$ of $y\mapsto F_{-T,0}(0,y)+y^2/(2T)$ and a smooth function of the values of this function at $y_1,\dots,y_m$ as a sum of contributions of the last common points of the geodesic to $(0,y_i)$ and the geodesics to $(0,y_j)$ with $j\neq i$. In particular, the derivative in $d$ of the second moment of $F_{-T,0}(0,d)+d^2/(2T)-F_{-T,0}(0,0)$ equals twice the expectation of a nonnegative random variable that is determined by the last common point of the geodesics to $(0,0)$ and to $(0,d)$. We also prove Lemma~\ref{st:9.6}, a version of the identity with a general weight in time, and Proposition~\ref{st:9.5}, which states that last common points close to the two ends of the time interval contribute little to this expectation. The proofs use the basic properties of the variational problem from Section~\ref{sec:4}, the Mecke formula (Lemma~\ref{st:A.2}) and, in the proof of Proposition~\ref{st:9.5}, Proposition~\ref{st:5.2} and Lemma~\ref{st:8.4}. The results of this section are used in Sections~\ref{sec:12}, \ref{sec:16} and~\ref{sec:17}.
+
+In Section~\ref{sec:9.1}, we define the objects attached to the last common point and state the results. In Section~\ref{sec:9.2}, we show that only finitely many lists of points of $\Pi$ are relevant, and we prove the moment bounds that justify the exchanges of limits and expectations below. The proof of Theorem~\ref{st:9.3} has three steps. In Section~\ref{sec:9.3}, we compute the derivative of this function in the endpoint and its derivative in the spatial position of a point of $\Pi$, and we write the former as a weighted sum of the latter by a summation by parts. In Section~\ref{sec:9.4}, we use the Mecke formula to turn this sum into an integral over the position of an inserted point, and we integrate a primitive in the spatial position of the inserted point. In Section~\ref{sec:9.5}, we apply the Mecke formula in the reverse direction and show that only the last common point contributes. Section~\ref{sec:9.6} contains the proof of Lemma~\ref{st:9.6}, and Section~\ref{sec:9.7} the proof of Proposition~\ref{st:9.5}.
+
+\subsection{Setting and statements}\label{sec:9.1}
+In this section, configurations are locally finite subsets of $\R^2$. For a configuration $\mu$ and a point $p\in\R^2$, we write $\mu\cup\{p\}$ for the configuration obtained by adding $p$ to $\mu$, and, if $p\in\mu$, we write $\mu\setminus\{p\}$ for the configuration obtained by removing $p$; in the notation of Lemma~\ref{st:A.2}, these are $\mu+\delta_p$ and $\mu-\delta_p$. For a configuration $\mu$, we write $F^{\mu}_{s,t}(x,y)$ for the quantity $F_{s,t}(x,y)$ computed with $\mu$ in place of $\Pi$, and $F_{s,t}=F^{\Pi}_{s,t}$.
+
+\begin{definition}\label{st:9.1}
+Let $T>0$. For a configuration $\mu$ and $y\in\R$, we define
+\[
+P_T(y;\mu)\coloneqq F^{\mu}_{-T,0}(0,y)+\frac{y^2}{2T},
+\]
+and we write $P_T(y)=P_T(y;\Pi)$. Let $y_1<\dots<y_m$ be deterministic real numbers. We write $P_k(\mu)\coloneqq P_T(y_k;\mu)$ for $1\le k\le m$. We also write $P_k\coloneqq P_k(\Pi)$ and $P\coloneqq(P_1,\dots,P_m)$.
+\end{definition}
+
+In this section, $P_T(y)$ with an argument $y$ always denotes the function of Definition~\ref{st:9.1}; it should not be confused with $P_T=F_{0,T}(0,0)$. By time translation, $P_T(0)$ has the law of $P_T$. By Lemma~\ref{st:4.5}(i),(vii), almost surely there exists a unique geodesic from $(-T,0)$ to $(0,y_k)$ for every $k$. We denote this geodesic by $\pi_k$.
+
+Let $\mu$ be a configuration. We say that a path $\pi$ from $(-T,0)$ to $(0,y)$ is \emph{polygonal in $\mu$} if it visits finitely many points of $\mu$ and is affine between consecutive visit times and between each end time and the adjacent visit time. By Lemma~\ref{st:4.5}(i), almost surely every geodesic from $(-T,0)$ to $(0,y)$ is polygonal in $\Pi$. More generally, by Lemma~\ref{st:4.2}(a), which holds for every locally finite configuration, every geodesic from $(-T,0)$ to $(0,y)$ in a configuration $\mu$ without points at time $-T$ is polygonal in $\mu$. For a path $\pi$ that is polygonal in $\mu$, we write $p_l=(t_l,z_l)$ with $1\le l\le N$ for the points of $\mu$ visited by $\pi$, ordered so that $t_1<\dots<t_N$, and we set $(t_0,z_0)\coloneqq(-T,0)$ and $(t_{N+1},z_{N+1})\coloneqq(0,y)$. For $0\le l\le N$, we define the velocity of the $l$th segment of $\pi$ to be $v_l\coloneqq(z_{l+1}-z_l)/(t_{l+1}-t_l)$. Then $\dot\pi=v_l$ on $(t_l,t_{l+1})$.
+
+\begin{definition}\label{st:9.2}
+Let $\mu$ be a configuration, and let $\pi$ be a path from $(-T,0)$ to $(0,y)$ that is polygonal in $\mu$, with visited points $p_1,\dots,p_N$ of $\mu$ and segment velocities $v_0,\dots,v_N$ as above.
+\begin{enumerate}[label=(\alph*)]
+\item For $1\le l\le N$, we define the \emph{incoming velocity} and the \emph{outgoing velocity} of $\pi$ at $p_l$ to be $v^-_{p_l}\coloneqq v_{l-1}$ and $v^+_{p_l}\coloneqq v_l$, respectively. We define the \emph{velocity jump} of $\pi$ at $p_l$ to be $J_{p_l}\coloneqq v^+_{p_l}-v^-_{p_l}$, and the \emph{final velocity} of $\pi$ to be $v_{\mathrm{final}}\coloneqq v_N$. For $\pi=\pi_k$, we write $J^{(k)}_p$ for the velocity jump at $p$ and $v_{\mathrm{final}}(y_k)$ for the final velocity.
+\item For $p=(t_p,z_p)\in\R^2$ with $t_p\in[-T,0)$, we define $\rho_p\coloneqq(T+t_p)/T$.
+\item For $p\in\Pi$ with $t_p\in[-T,0)$ and $1\le k\le m$, we define the \emph{deletion loss} of $p$ for the endpoint $y_k$ to be
+\[
+\Delta^k_p\coloneqq P_k(\Pi)-P_k(\Pi\setminus\{p\}),
+\]
+and we write $\Delta_p\coloneqq(\Delta^1_p,\dots,\Delta^m_p)$. More generally, for a configuration $\mu$ and $p\in\mu$ with $t_p\in[-T,0)$, we write $\Delta^k_p(\mu)\coloneqq P_k(\mu)-P_k(\mu\setminus\{p\})$.
+\item Let $i\neq j$, and assume that $\pi_i$ and $\pi_j$ visit at least one common point of $\Pi$. We define the \emph{last common point} $\bar p_{ij}$ of $\pi_i$ and $\pi_j$ to be the point with the largest time among the points of $\Pi$ visited by both $\pi_i$ and $\pi_j$, as in Definition~\ref{st:8.10}, and we write $\tau_{ij}$ for its time. We let $v^+_i$ and $v^+_j$ denote the outgoing velocities of $\pi_i$ and $\pi_j$ at $\bar p_{ij}$. We define
+\[
+b_{ij}\coloneqq\min\bigl(\Delta^i_{\bar p_{ij}},\Delta^j_{\bar p_{ij}}\bigr)\qquad\text{and}\qquad \mathcal{B}_{ij}\coloneqq\rho_{\bar p_{ij}}\bigl(v^+_{i\vee j}-v^+_{i\wedge j}\bigr)\,b_{ij},
+\]
+where $i\vee j=\max(i,j)$ and $i\wedge j=\min(i,j)$, and, for $0\le u\le 1$, we define $P^{ij}(u)\in\R^m$ by
+\[
+P^{ij}_k(u)\coloneqq P_k-\min\bigl(\Delta^k_{\bar p_{ij}},u\,b_{ij}\bigr)\qquad\text{for }1\le k\le m.
+\]
+\item If $i=j$, or if $\pi_i$ and $\pi_j$ visit no common point of $\Pi$, we define $b_{ij}\coloneqq\mathcal{B}_{ij}\coloneqq0$ and $P^{ij}(u)\coloneqq P$ for $0\le u\le 1$.
+\end{enumerate}
+\end{definition}
+
+The outgoing velocity $v^+_{p_l}$ is the right derivative of $\pi$ at $t_l$, and the incoming velocity is its left derivative. The quantities in Definition~\ref{st:9.2}(d),(e) are symmetric in $i$ and $j$. Since removing a point of $\Pi$ does not increase the score of any path and decreases it by at most one, we have $0\le\Delta^k_p\le1$. When the pair $(i,j)$ is fixed, we write $\bar p=\bar p_{ij}$ and $\tau=\tau_{ij}$. Figure~\ref{fig:9} shows two geodesics and their last common point.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.8467cm,y=0.8467cm]
+\draw[->] (-0.24,0) -- (13.9,0) node[right] {time};
+\foreach \x/\l in {0/-T,6.76/\tau_{ij},13/0} \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+\draw[dashed,gray] (6.76,2.91) -- (6.76,0);
+\foreach \p in {(1.43,3.51),(4.04,4.72),(5.59,4.02),(10.27,5.02),(9.50,2.96),(11.70,3.11),(0.79,1.00),(3.52,1.10),(7.94,1.00),(12.08,0.70)} \fill[gray] \p circle (0.065);
+\draw[thick] (0,2.01) -- (2.60,2.61) -- (4.68,2.31) -- (6.76,2.91) -- (8.46,3.61) -- (10.39,3.91) -- (13,4.41);
+\draw[thick] (6.76,2.91) -- (8.84,2.41) -- (10.80,1.91) -- (13,1.41);
+\foreach \p in {(2.60,2.61),(4.68,2.31),(6.76,2.91),(8.46,3.61),(10.39,3.91),(8.84,2.41),(10.80,1.91)} \fill \p circle (0.085);
+\foreach \p in {(0,2.01),(13,4.41),(13,1.41)} \fill \p circle (0.035);
+\node[left] at (0,2.01) {$(-T,0)$};
+\node[right] at (13,4.41) {$(0,y_j)$};
+\node[right] at (13,1.41) {$(0,y_i)$};
+\node at (2.18,3.03) {$\pi_i=\pi_j$};
+\node at (6.33,3.23) {$\bar p_{ij}$};
+\node at (7.45,3.82) {slope $v_j^+$};
+\node at (7.78,2.18) {slope $v_i^+$};
+\node at (11.83,4.63) {$\pi_j$};
+\node at (11.83,1.23) {$\pi_i$};
+\end{tikzpicture}
+\caption{The geodesics $\pi_i$ and $\pi_j$ from $(-T,0)$ to $(0,y_i)$ and to $(0,y_j)$, where $y_i<y_j$; time is horizontal and space is vertical. Black dots are points of $\Pi$ visited by $\pi_i$ or $\pi_j$, and gray dots are other points of $\Pi$. Both geodesics are polygonal. They coincide up to their last common point $\bar p_{ij}$, whose time is $\tau_{ij}$, and then separate. The outgoing velocities $v_i^+$ and $v_j^+$ are the slopes of the segments of $\pi_i$ and $\pi_j$ that start at $\bar p_{ij}$; here $v_i^+<v_j^+$, in accordance with Theorem~\ref{st:9.3}(ii).}\label{fig:9}
+\end{figure}
+
+\begin{theorem}\label{st:9.3}
+Let $T>0$ and let $y_1<\dots<y_m$ be deterministic.
+\begin{enumerate}[label=(\roman*)]
+\item For each deterministic $y\in\R$, almost surely $P_T$ is differentiable at $y$ and $P_T'(y)=y/T-v_{\mathrm{final}}(y)$, where $v_{\mathrm{final}}(y)$ is the final velocity of the geodesic from $(-T,0)$ to $(0,y)$. For each compact interval $I$, almost surely $P_T$ is Lipschitz on $I$ with a constant $\mathrm{Lip}_I$ such that $\E[\mathrm{Lip}_I^q(1+\sup_I|P_T|)^a]<\infty$ for all $q<3/2$ and $a\ge0$.
+\item Almost surely, for all $i\neq j$ such that $\pi_i$ and $\pi_j$ visit a common point of $\Pi$, the outgoing velocities at $\bar p_{ij}$ satisfy $v^+_{i\vee j}\ge v^+_{i\wedge j}$; in particular, $\mathcal{B}_{ij}\ge0$ for all $i\neq j$. Let $G:\R^m\to\mathbb{C}$ be continuously differentiable, and assume that there exist $C,a\ge0$ such that $|G(x)|+|\nabla G(x)|\le C(1+|x|)^a$ for all $x\in\R^m$. Then for every $i\in\{1,\dots,m\}$,
+\begin{equation}\label{eq:9.1}
+\E[P_T'(y_i)G(P)]=\sum_{j\neq i}\operatorname{sgn}(j-i)\,\E\Bigl[\mathcal{B}_{ij}\int_0^1\partial_jG\bigl(P^{ij}(u)\bigr)\,\dd u\Bigr],
+\end{equation}
+and all expectations in \eqref{eq:9.1} converge absolutely.
+\item Let $d>0$, let $D=P_T(d)-P_T(0)$, and let $\mathcal{B}_{12}$ be defined as in Definition~\ref{st:9.2} for the endpoints $y_1=0$ and $y_2=d$. For $d'\ge0$, let $w_T(d')=\E[(P_T(d')-P_T(0))^2]$. Let $g:\R\to\R$ be twice continuously differentiable, and assume that there exist $C,a\ge0$ such that $|g(x)|+|g'(x)|+|g''(x)|\le C(1+|x|)^a$ for all $x\in\R$. Then, regarding $D$ as a function of $d$,
+\begin{equation}\label{eq:9.2}
+\frac{\dd}{\dd d}\E g(D)=\E[\mathcal{B}_{12}\,g''(D)]\qquad\text{and}\qquad w_T'(d)=2\E\mathcal{B}_{12}.
+\end{equation}
+Further, $w_T$ is Lipschitz on compact subsets of $[0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+Translating time by $T$ preserves the law of $\Pi$. This implies that all statements of this section hold verbatim in the time interval $[0,T]$ in place of $[-T,0]$, with the endpoints $(T,y)$ in place of $(0,y)$, after the following change of notation. When we work in the time interval $[0,T]$, we write $P_T(y)=F_{0,T}(0,y)+y^2/(2T)$ and $\rho_p=t_p/T$. Proposition~\ref{st:9.5} and Lemma~\ref{st:9.6} below are stated in the time interval $[0,T]$; this is also the convention of Sections~\ref{sec:10} to~\ref{sec:12}. In this convention, $P_T(0)=F_{0,T}(0,0)$ is the quantity $P_T$ of Section~\ref{sec:3}.
+
+In the time interval $[0,T]$, the geodesics from $(0,0)$ to deterministic endpoints $(T,y)$ are almost surely unique, by Lemma~\ref{st:4.5}(i),(vii).
+
+\begin{definition}\label{st:9.4}
+We work in the time interval $[0,T]$. Let $y>0$. Let $\pi_0$ and $\pi_y$ denote the geodesics from $(0,0)$ to $(T,0)$ and to $(T,y)$. If $\pi_0$ and $\pi_y$ visit a common point of $\Pi$, we let $\bar p$ denote their last common point and $\tau$ its time, we let $v^+_1$ and $v^+_2$ denote the outgoing velocities of $\pi_0$ and $\pi_y$ at $\bar p$, we let $\Delta^1_{\bar p}$ and $\Delta^2_{\bar p}$ denote the deletion losses of $\bar p$ for the endpoints $0$ and $y$, and we define $J\coloneqq v^+_2-v^+_1$ and
+\[
+C_{12}\coloneqq J\,\min\bigl(\Delta^1_{\bar p},\Delta^2_{\bar p}\bigr)\qquad\text{and}\qquad\mathcal{B}_{12}\coloneqq(\tau/T)\,C_{12}.
+\]
+If $\pi_0$ and $\pi_y$ visit no common point of $\Pi$, we define $\tau\coloneqq0$ and $J\coloneqq C_{12}\coloneqq\mathcal{B}_{12}\coloneqq0$. We write $\E_y$ for the expectation $\E$ when the random variables involved are defined with the endpoints $0$ and $y$. We define $D_y(s)\coloneqq\pi_y(s)-sy/T$ for $s\in[0,T]$ and $\mathcal{V}_T\coloneqq q_T^2/B_T$. For $\kappa\in(0,1/2)$, we define the event
+\[
+\mathcal{C}_\kappa\coloneqq\{\kappa T\le\tau\le(1-\kappa)T\}.
+\]
+\end{definition}
+
+By the translation in time, $\mathcal{B}_{12}$ of Definition~\ref{st:9.4} is the quantity $\mathcal{B}_{12}$ of Definition~\ref{st:9.2} for the endpoints $0$ and $y$, with $\rho_{\bar p}=\tau/T$. In particular, $J\ge0$ and $C_{12}\ge0$ almost surely, by Theorem~\ref{st:9.3}(ii).
+
+\begin{proposition}\label{st:9.5}
+Let $0<d_0<d_1<\infty$ and $I_T=[d_0B_T,d_1B_T]$. Then
+\begin{equation}\label{eq:9.3}
+\lim_{\kappa\downarrow0}\limsup_{T\to\infty}\frac{1}{B_T\mathcal{V}_T}\int_{I_T}\E_y\bigl[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}\bigr]\,\dd y=0.
+\end{equation}
+\end{proposition}
+
+For a geodesic $\pi$, we write $\sum_{p\in\pi}$ for the sum over the points of $\Pi$ visited by $\pi$.
+
+\begin{lemma}\label{st:9.6}
+In the time interval $[0,T]$, let $y>0$, and let $f:[0,T)\to\R$ be bounded and measurable. Let $J_p$ denote the velocity jump of $\pi_y$ at a point $p$ visited by $\pi_y$. Then $\sum_{p\in\pi_y}|J_p|\in L^{4/3}$, and
+\begin{equation}\label{eq:9.4}
+\E_y[f(\tau)C_{12}]=\E\Bigl[\Bigl(\sum_{p\in\pi_y}f(t_p)J_p\Bigr)\bigl(P_T(0)-P_T(y)\bigr)\Bigr].
+\end{equation}
+Further, let $0<h\le T$, assume that $f=0$ on $[0,T-h)$, let $\mathcal{A}$ be the $\sigma$-field generated by $\Pi_{[0,T-h)}$, and let $\Lambda\in L^4$ be $\mathcal{A}$-measurable. Then
+\[
+\E_y[f(\tau)C_{12}]=\E\Bigl[\Bigl(\sum_{p\in\pi_y}f(t_p)J_p\Bigr)\bigl(P_T(0)-\Lambda\bigr)\Bigr].
+\]
+\end{lemma}
+
+\subsection{Lists and integrability}\label{sec:9.2}
+In this subsection and in Sections~\ref{sec:9.3} to~\ref{sec:9.5}, we work in the time interval $[-T,0]$. Fix $T>0$ and a compact interval $I$ containing $y_1,\dots,y_m$, and let $C_I\coloneqq1+\max_{y\in I}y^2/(2T)$.
+
+\begin{definition}\label{st:9.7}
+Let $\mu$ be a configuration. A \emph{list} of $\mu$ is a finite sequence $\ell=(p_1,\dots,p_j)$ of distinct points $p_l=(t_l,z_l)$ of $\mu$ with $-T\le t_1<\dots<t_j<0$; we write $|\ell|=j$ for its length, and we allow $j=0$. Lists of $\Pi$ are simply called lists. We set $(t_0,z_0)\coloneqq(-T,0)$, and we define the \emph{open energy} of $\ell$ to be
+\[
+\mathcal{E}^\circ(\ell)\coloneqq\sum_{l=1}^j\frac{(z_l-z_{l-1})^2}{2(t_l-t_{l-1})}.
+\]
+For $y\in\R$, we define the \emph{polygon of $\ell$ ending at $(0,y)$} to be the path from $(-T,0)$ to $(0,y)$ that passes through $p_1,\dots,p_j$ and is affine on $[t_{l-1},t_l]$ for $1\le l\le j$ and on $[t_j,0]$. We write
+\[
+\mathcal{E}_\ell(y)\coloneqq\mathcal{E}^\circ(\ell)+\frac{(y-z_j)^2}{2|t_j|}
+\]
+for its energy, where $(t_j,z_j)=(-T,0)$ if $j=0$. We define
+\[
+\phi_\ell(y)\coloneqq|\ell|-\mathcal{E}_\ell(y)+\frac{y^2}{2T}.
+\]
+If a path from $(-T,0)$ to $(0,y)$ visits finitely many points of $\mu$, we call the list of $\mu$ formed by these points in increasing order of time its \emph{visit list} in $\mu$. We let $\mathfrak{L}_I$ denote the set of lists $\ell$ of $\Pi$ with $\mathcal{E}^\circ(\ell)\le|\ell|+C_I$, and we let $\mathsf{K}$ denote the largest length of a list in $\mathfrak{L}_I$, with $\mathsf{K}=\infty$ if there is no largest length. For $n\ge0$, we define $R_n\coloneqq\sqrt{2(n+C_I)T}$ and $Q_n\coloneqq[-T,0)\times[-R_n,R_n]$, and we let $\vartheta_n$ denote the least distance between two distinct elements of the set $\{-T,0\}\cup\{t_p:p\in\Pi\cap Q_n\}$.
+\end{definition}
+
+The open energy is the energy of the polygon with its last segment removed; it does not depend on $y$, and it is the open energy of Section~\ref{sec:4} for the strip $[-T,0)\times\R$ and the starting point $(-T,0)$. The empty list belongs to $\mathfrak{L}_I$, and $\phi_\emptyset(y)=0$ for all $y$. Since a polygon of a list of $\mu$ visits every point of the list, its score in $\mu$ is at least $|\ell|-\mathcal{E}_\ell(y)$.
+
+\begin{lemma}\label{st:9.8}
+There exist $C,c>0$, depending on $T$ and $I$, such that the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $\P(\mathsf{K}\ge n)\le Ce^{-cn\log n}$ for $n\ge2$. In particular, almost surely $\mathsf{K}<\infty$ and $\mathfrak{L}_I$ is finite.
+\item Let $y\in I$. Every list $\ell$ with $\phi_\ell(y)\ge-1$ belongs to $\mathfrak{L}_I$; in particular, so does the visit list of every geodesic from $(-T,0)$ to $(0,y)$. If $p\in\R^2$ and $\ell$ is the visit list in $\Pi\cup\{p\}$ of a geodesic from $(-T,0)$ to $(0,y)$ in $\Pi\cup\{p\}$, then the list obtained from $\ell$ by removing $p$, if $p$ belongs to $\ell$, and $\ell$ itself otherwise, belongs to $\mathfrak{L}_I$. On the event $\{\mathsf{K}=n\}$, all points of all lists in $\mathfrak{L}_I$ lie in $Q_n$.
+\item $\P(\vartheta_n<r)\le C(1+n)r$ for $r>0$, and $\E\vartheta_n^{-3/4}\le C(1+n)^{3/4}$.
+\item Let $\Upsilon\coloneqq\sqrt{2(\mathsf{K}+C_I)/\vartheta_{\mathsf{K}}}$. If $y\in I$ and $\ell$ is a list with $\phi_\ell(y)\ge-1$, then every segment of the polygon of $\ell$ ending at $(0,y)$ has velocity at most $\Upsilon$ in absolute value. For every $a\ge0$ and $q<3/2$, we have $\E[(1+\mathsf{K})^a\Upsilon^q]<\infty$.
+\item Almost surely, for every $y\in\R$ with $y^2\le2TC_I$, we have $P_T(y)=\max_{\ell\in\mathfrak{L}_I}\phi_\ell(y)$. Further, $0\le P_T(y)\le\mathsf{K}+C_I$ for $y\in I$.
+\end{enumerate}
+\end{lemma}
+
+The set $\{y:y^2\le2TC_I\}=\{y:y^2\le2T+\max_{y'\in I}y'^2\}$ contains an open interval containing $I$.
+
+\begin{proof}
+(a) Let $j\ge1$ and $E_0>0$. We use the bound $\1\{\mathcal{E}^\circ(\ell)\le E_0\}\le e^{E_0-\mathcal{E}^\circ(\ell)}$ and the multivariate Mecke formula (Lemma~\ref{st:A.2}(i)) for ordered $j$-tuples of distinct points of $\Pi$ with increasing times. Integrating over $z_j$, then over $z_{j-1}$, and so on, as in the proof of Lemma~\ref{st:4.4}, we obtain
+\[
+\E\#\{\ell:|\ell|=j,\ \mathcal{E}^\circ(\ell)\le E_0\}\le e^{E_0}\int_{-T<t_1<\dots<t_j<0}\prod_{l=1}^j\sqrt{2\pi(t_l-t_{l-1})}\,\dd t\le e^{E_0}\frac{T^j}{j!}\Bigl(\frac{2\pi T}{j}\Bigr)^{j/2}.
+\]
+In the last inequality, we used the arithmetic--geometric mean inequality $\prod_{l=1}^j(t_l-t_{l-1})\le((t_j+T)/j)^j\le(T/j)^j$ and that the simplex $\{-T<t_1<\dots<t_j<0\}$ has volume $T^j/j!$. With $E_0=j+C_I$ and $j!\ge(j/e)^j$, the right side is at most $e^{C_I}[e^2\sqrt{2\pi}\,(T/j)^{3/2}]^j$. Let $j_1\ge2$ be an integer with $e^2\sqrt{2\pi}\,T^{3/2}\le j_1^{1/4}$. For $j\ge n\ge j_1$ we have $e^2\sqrt{2\pi}\,(T/j)^{3/2}\le j^{-5/4}\le n^{-5/4}$, which gives
+\[
+\P(\mathsf{K}\ge n)\le\sum_{j\ge n}\E\#\{\ell\in\mathfrak{L}_I:|\ell|=j\}\le e^{C_I}\sum_{j\ge n}n^{-5j/4}\le2e^{C_I}n^{-5n/4}.
+\]
+For $2\le n<j_1$ the bound $\P(\mathsf{K}\ge n)\le Ce^{-cn\log n}$ holds after enlarging $C$. The bounds above also show that the expected number of lists in $\mathfrak{L}_I$ is finite. This implies that $\mathfrak{L}_I$ is almost surely finite, and $\mathsf{K}<\infty$ almost surely.
+
+(b) Let $y\in I$. The polygon of a list $\ell$ ending at $(0,y)$ is a path from $(-T,0)$ to $(0,y)$ with score at least $|\ell|-\mathcal{E}_\ell(y)$, which gives $\phi_\ell(y)\le P_T(y)$. Since the affine path from $(-T,0)$ to $(0,y)$ has score at least $-y^2/(2T)$, we have $P_T(y)\ge0$. If $\phi_\ell(y)\ge-1$, then
+\[
+\mathcal{E}^\circ(\ell)\le\mathcal{E}_\ell(y)=|\ell|-\phi_\ell(y)+\frac{y^2}{2T}\le|\ell|+1+\frac{y^2}{2T}\le|\ell|+C_I,
+\]
+that is, $\ell\in\mathfrak{L}_I$. By Lemma~\ref{st:4.5}(i), a geodesic from $(-T,0)$ to $(0,y)$ is the polygon of its visit list $\ell$. Its score is $|\ell|-\mathcal{E}_\ell(y)$, and $\phi_\ell(y)=P_T(y)\ge0$ implies that $\ell\in\mathfrak{L}_I$.
+
+Next, let $\ell$ be the visit list in $\Pi\cup\{p\}$ of a geodesic from $(-T,0)$ to $(0,y)$ in $\Pi\cup\{p\}$. As above, we have $\phi_\ell(y)=P_T(y;\Pi\cup\{p\})\ge0$, which gives $\mathcal{E}_\ell(y)\le|\ell|+y^2/(2T)$. If $p\notin\ell$, then $\ell$ is a list of $\Pi$ with $\phi_\ell(y)\ge0$, and $\ell\in\mathfrak{L}_I$ by the first assertion. If $p\in\ell$, let $\ell'$ be the list obtained by removing $p$. Replacing the two segments of the polygon adjacent to $p$ by a single affine segment does not increase the energy, by the Cauchy--Schwarz inequality. We obtain
+\[
+\mathcal{E}^\circ(\ell')\le\mathcal{E}_{\ell'}(y)\le\mathcal{E}_\ell(y)\le|\ell|+\frac{y^2}{2T}=|\ell'|+1+\frac{y^2}{2T}\le|\ell'|+C_I,
+\]
+and $\ell'\in\mathfrak{L}_I$.
+
+Finally, let $\ell\in\mathfrak{L}_I$ with $|\ell|\le n$. By the Cauchy--Schwarz inequality, for $1\le l\le|\ell|$,
+\[
+|z_l|\le\sum_{l'=1}^l|z_{l'}-z_{l'-1}|\le\Bigl(\sum_{l'=1}^l(t_{l'}-t_{l'-1})\Bigr)^{1/2}\bigl(2\mathcal{E}^\circ(\ell)\bigr)^{1/2}\le\sqrt{2T(n+C_I)}=R_n.
+\]
+On $\{\mathsf{K}=n\}$, every list in $\mathfrak{L}_I$ has length at most $n$, and this bound shows that its points lie in $Q_n$.
+
+(c) Let $0<r\le T$. If $\vartheta_n<r$, then either two distinct points of $\Pi$ in $Q_n$ have times at distance less than $r$, or a point of $\Pi$ in $Q_n$ has time at distance less than $r$ from $-T$ or from $0$; the distance between $-T$ and $0$ is $T\ge r$. By the bivariate Mecke formula, the expected number of ordered pairs of distinct points of $\Pi$ in $Q_n$ whose times are at distance less than $r$ is at most $|Q_n|\cdot2R_n\cdot2r=(2R_nT)(4R_nr)=16(n+C_I)T^2r$, where $|Q_n|$ is the area of $Q_n$. The expected number of points of $\Pi$ in $Q_n$ with time at distance less than $r$ from $-T$ or from $0$ is at most $2r\cdot2R_n$. Since $R_n\le C(1+n)$, we obtain $\P(\vartheta_n<r)\le C(1+n)r$ for $r\le T$. For $r>T$ the bound holds after enlarging $C$, since then $C(1+n)r\ge1$. Further,
+\[
+\E\vartheta_n^{-3/4}=\int_0^\infty\P\bigl(\vartheta_n<s^{-4/3}\bigr)\,\dd s\le s_1+C(1+n)\int_{s_1}^\infty s^{-4/3}\,\dd s=s_1+3C(1+n)s_1^{-1/3}
+\]
+for every $s_1>0$, and the choice $s_1=(1+n)^{3/4}$ gives $\E\vartheta_n^{-3/4}\le(1+3C)(1+n)^{3/4}$.
+
+(d) We work on the event on which $\mathsf{K}<\infty$, no two points of $\Pi$ have the same time, and no point of $\Pi$ has time $-T$ or $0$; this event has probability one, by (a) and the Mecke formula. Let $y\in I$ and let $\ell$ be a list with $\phi_\ell(y)\ge-1$. By (b), we have $\ell\in\mathfrak{L}_I$. The vertices of the polygon of $\ell$ ending at $(0,y)$ other than its endpoint are $(-T,0)$ and points of $\Pi$ in $Q_{\mathsf{K}}$, and its endpoint has time $0$. Then every segment of the polygon has duration at least $\vartheta_{\mathsf{K}}$. Every segment has energy at most $\mathcal{E}_\ell(y)\le|\ell|+1+y^2/(2T)\le\mathsf{K}+C_I$. Since a segment of duration $\theta$ and energy $e$ has velocity $\pm\sqrt{2e/\theta}$, every segment has velocity at most $\Upsilon$ in absolute value.
+
+For the moment bound, note first that $\vartheta_n\le T$, which implies $\Upsilon\ge(2C_I/T)^{1/2}\ge(2/T)^{1/2}$. For $q\le0$, the claim follows from (a). Let $0<q<3/2$. By H\"older's inequality with exponents $(1-2q/3)^{-1}$ and $3/(2q)$, and by (a) and (c),
+\begin{align*}
+\E[(1+\mathsf{K})^a\Upsilon^q]&=\sum_{n\ge0}(1+n)^a\bigl(2(n+C_I)\bigr)^{q/2}\,\E\bigl[\vartheta_n^{-q/2}\1\{\mathsf{K}=n\}\bigr]\\
+&\le\sum_{n\ge0}(1+n)^a\bigl(2(n+C_I)\bigr)^{q/2}\,\P(\mathsf{K}=n)^{1-2q/3}\bigl(\E\vartheta_n^{-3/4}\bigr)^{2q/3}\\
+&\le C\sum_{n\ge0}(1+n)^{a+q}e^{-c(1-2q/3)n\log n}<\infty.
+\end{align*}
+In the last line, we used $(\E\vartheta_n^{-3/4})^{2q/3}\le C(1+n)^{q/2}$ and $1-2q/3>0$.
+
+(e) Let $y\in\R$, and let $\pi$ be a path from $(-T,0)$ to $(0,y)$. It visits finitely many points of $\Pi$; let $\ell$ be its visit list. By the Cauchy--Schwarz inequality on each segment, $\mathcal{E}(\pi)\ge\mathcal{E}_\ell(y)$, so $\mathcal{S}(\pi)+y^2/(2T)\le\phi_\ell(y)$. Conversely, the polygon of any list $\ell$ has score at least $|\ell|-\mathcal{E}_\ell(y)$. We obtain $P_T(y)=\sup_\ell\phi_\ell(y)$, the supremum over all lists. Since $\phi_\emptyset(y)=0$, the supremum may be restricted to lists with $\phi_\ell(y)\ge0$. If $y^2\le2TC_I$, every list with $\phi_\ell(y)\ge0$ satisfies $\mathcal{E}^\circ(\ell)\le\mathcal{E}_\ell(y)\le|\ell|+y^2/(2T)\le|\ell|+C_I$, so it belongs to $\mathfrak{L}_I$. Since $\mathfrak{L}_I$ is almost surely finite by (a), the supremum is a maximum over $\mathfrak{L}_I$. Finally, for $y\in I$ we have $0\le P_T(y)\le\max_{\ell\in\mathfrak{L}_I}|\ell|+y^2/(2T)\le\mathsf{K}+C_I$.
+\end{proof}
+
+We let $\Omega_I$ denote the event on which $\mathsf{K}<\infty$, the geodesics $\pi_1,\dots,\pi_m$ exist and are unique, no two points of $\Pi$ have the same time, and no point of $\Pi$ has time $-T$ or $0$. By Lemma~\ref{st:9.8}(a), Lemma~\ref{st:4.5}(i),(vii) and the Mecke formula, we have $\P(\Omega_I)=1$.
+
+On $\Omega_I$, let $y\in I$. A list $\ell$ maximizes $\ell\mapsto\phi_\ell(y)$ if and only if it is the visit list of a geodesic from $(-T,0)$ to $(0,y)$, and then its polygon ending at $(0,y)$ is that geodesic. Indeed, by Lemma~\ref{st:9.8}(e) the polygon of a maximizing list has score at least $P_T(y)-y^2/(2T)$, so it is a geodesic; if it visited a point of $\Pi$ not in $\ell$, adding this point to $\ell$ would give a list with the same polygon and with $\phi$ larger by one, which is impossible. This shows that the visit list of this polygon is $\ell$. Conversely, a geodesic is the polygon of its visit list (Lemma~\ref{st:4.5}(i)), and $\phi$ of this list equals the score of the geodesic plus $y^2/(2T)$, which is $P_T(y)$. In particular, on $\Omega_I$ the maximizing list at each $y_k$ is unique: two maximizing lists would be the visit lists of two geodesics to $(0,y_k)$, which coincide with $\pi_k$.
+
+\subsection{Derivatives in the endpoint and in the position of a point}\label{sec:9.3}
+
+\begin{definition}\label{st:9.9}
+Let $\mu$ be a configuration, let $p=(t_p,z_p)\in\mu$ with $t_p\in[-T,0)$, and let $z'\in\R$. We write $\mu^p_{z'}\coloneqq(\mu\setminus\{p\})\cup\{(t_p,z')\}$ for the configuration obtained from $\mu$ by moving $p$ to $(t_p,z')$. For $1\le k\le m$, we define $\partial_{z_p}P_k(\mu)$ to be the derivative of $z'\mapsto P_k(\mu^p_{z'})$ at $z'=z_p$ if this derivative exists, and $\partial_{z_p}P_k(\mu)\coloneqq0$ otherwise. We write $\partial_{z_p}P_k\coloneqq\partial_{z_p}P_k(\Pi)$.
+\end{definition}
+
+By Lemma~\ref{st:9.10}(b) below, on $\Omega_I$ the derivative in Definition~\ref{st:9.9} exists for every $p\in\Pi$ with $t_p\in[-T,0)$. Then, almost surely, $\partial_{z_p}P_k=\limsup_{n\to\infty}n\,(P_k(\Pi^p_{z_p+1/n})-P_k)$ for all such $p$, and the right side is a measurable function of $(p,\Pi)$. Here and below, sums $\sum_p$ involving $\partial_{z_p}P_k$ are over the points $p\in\Pi$ with $t_p\in[-T,0)$.
+
+\begin{lemma}\label{st:9.10}
+On the event $\Omega_I$, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $P_T$ is Lipschitz on $I$ with constant $\Upsilon+\max_{y\in I}|y|/T$. $P_T$ is differentiable at every $y\in I$ at which the list maximizing $\ell\mapsto\phi_\ell(y)$ is unique, in particular at $y_1,\dots,y_m$. At such $y$, we have $P_T'(y)=y/T-v_{\mathrm{final}}(y)$, where $v_{\mathrm{final}}(y)$ is the final velocity of the unique geodesic from $(-T,0)$ to $(0,y)$.
+\item For every $p\in\Pi$ with $t_p\in[-T,0)$ and every $k$, the derivative in Definition~\ref{st:9.9} exists, and $\partial_{z_p}P_k=J^{(k)}_p$ if $\pi_k$ visits $p$, while $\partial_{z_p}P_k=0$ if $\pi_k$ does not visit $p$. In particular, $\sum_p|\partial_{z_p}P_k|\le2\mathsf{K}\Upsilon$.
+\item For every Lipschitz function $f:[-T,0]\to\R$ and every $k$, with $\pi=\pi_k$ and $v_0$ the velocity of its first segment,
+\[
+\sum_pf(t_p)\,\partial_{z_p}P_k=f(0)\,v_{\mathrm{final}}(y_k)-f(-T)\,v_0-\int_{-T}^0f'(s)\dot\pi(s)\,\dd s.
+\]
+In particular, $\sum_p\rho_p\,\partial_{z_p}P_k=v_{\mathrm{final}}(y_k)-y_k/T=-P_T'(y_k)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Lemma~\ref{st:9.8}(e), on an open interval $I'\supset I$ the function $P_T$ is the maximum of the finitely many functions $\phi_\ell$ with $\ell\in\mathfrak{L}_I$, each of which is a polynomial of degree at most two in $y$. Then $P_T$ is locally Lipschitz on $I'$; in particular, it is absolutely continuous and differentiable almost everywhere on $I'$. Let $y\in I$ be a point of differentiability, and let $\ell=(p_1,\dots,p_j)$ maximize $\ell\mapsto\phi_\ell(y)$. Since the function $P_T-\phi_\ell$ is nonnegative near $y$ and vanishes at $y$, its derivative at $y$ vanishes, and
+\[
+P_T'(y)=\phi_\ell'(y)=\frac{y}{T}-\frac{y-z_j}{|t_j|}.
+\]
+The quotient $(y-z_j)/|t_j|$ is the velocity of the last segment of the polygon of $\ell$ ending at $(0,y)$. Since $\phi_\ell(y)=P_T(y)\ge0$, Lemma~\ref{st:9.8}(d) implies that this velocity is at most $\Upsilon$ in absolute value, so $|P_T'(y)|\le\Upsilon+|y|/T$. Integrating, we find that $P_T$ is Lipschitz on $I$ with constant $\Upsilon+\max_{y\in I}|y|/T$. Now let $y\in I$ be such that the maximizing list $\ell^*$ at $y$ is unique. Since the functions $\phi_\ell$ with $\ell\in\mathfrak{L}_I$ are finitely many and continuous, $\phi_{\ell^*}>\max_{\ell\neq\ell^*}\phi_\ell$ in a neighborhood of $y$. This implies that $P_T=\phi_{\ell^*}$ near $y$, and $P_T'(y)=\phi_{\ell^*}'(y)=y/T-v_{\mathrm{final}}(y)$. In the last equality, we used that the polygon of $\ell^*$ ending at $(0,y)$ is the unique geodesic from $(-T,0)$ to $(0,y)$, by the discussion after Lemma~\ref{st:9.8}.
+
+(b) Fix $p$ and $k$, let $y=y_k$, and write $\Pi_{z'}=\Pi^p_{z'}$. Since the affine path has score at least $-y^2/(2T)$, we have $P_k(\Pi_{z'})\ge0$, and by the argument of Lemma~\ref{st:9.8}(e), $P_k(\Pi_{z'})$ is the supremum of $\phi_\ell(y)$ over the lists $\ell$ of $\Pi_{z'}$ with $\phi_\ell(y)\ge0$. If such a list does not contain the point $(t_p,z')$, then it is a list of $\Pi$ with $\phi_\ell(y)\ge0$, and it belongs to $\mathfrak{L}_I$ by Lemma~\ref{st:9.8}(b). If it contains $(t_p,z')$, then the list obtained by removing $(t_p,z')$ belongs to $\mathfrak{L}_I$, by the argument in the second paragraph of the proof of Lemma~\ref{st:9.8}(b). Let $\mathfrak{F}$ be the finite family consisting of the lists $\ell\in\mathfrak{L}_I$ that do not contain $p$, and of the lists obtained from such $\ell$ by inserting the point $(t_p,z')$ at the position given by its time; on $\Omega_I$, no point of $\ell$ has time $t_p$. Every member of $\mathfrak{F}$ is a list of $\Pi_{z'}$. We conclude that, for every $z'\in\R$,
+\[
+P_k(\Pi_{z'})=\max_{\ell\in\mathfrak{F}}\phi_\ell(y),
+\]
+where each $\phi_\ell(y)$ is a polynomial of degree at most two in $z'$. At $z'=z_p$ the members of $\mathfrak{F}$ are distinct lists of $\Pi$, and the visit list $\ell^*$ of $\pi_k$ belongs to $\mathfrak{F}$: if $p\notin\ell^*$, this holds because $\ell^*\in\mathfrak{L}_I$ by Lemma~\ref{st:9.8}(b); if $p\in\ell^*$, the list obtained from $\ell^*$ by removing $p$ belongs to $\mathfrak{L}_I$ by Lemma~\ref{st:9.8}(b), applied to the configuration $(\Pi\setminus\{p\})\cup\{p\}=\Pi$. By the discussion after Lemma~\ref{st:9.8}, $\ell^*$ is the unique maximizer of $\phi_{\cdot}(y)$ among the lists of $\Pi$. By continuity, $P_k(\Pi_{z'})=\phi_{\ell^*}(y)$ for $z'$ in a neighborhood of $z_p$, where now $\ell^*$ denotes the member of $\mathfrak{F}$ that equals $\ell^*$ at $z'=z_p$. If $p\notin\ell^*$, this does not depend on $z'$, and the derivative is $0$. If $p=p_l\in\ell^*$, only the two segments of the polygon adjacent to $(t_p,z')$ depend on $z'$, and
+\[
+\frac{\dd}{\dd z'}\Bigl[-\frac{(z'-z_{l-1})^2}{2(t_p-t_{l-1})}-\frac{(z_{l+1}-z')^2}{2(t_{l+1}-t_p)}\Bigr]_{z'=z_p}=-v_{l-1}+v_l=J^{(k)}_p,
+\]
+where $(t_{l-1},z_{l-1})$ and $(t_{l+1},z_{l+1})$ are the vertices of $\pi_k$ before and after $p$. For the last assertion, note that $\pi_k$ visits $|\ell^*|\le\mathsf{K}$ points, and that $|J^{(k)}_p|\le|v_l|+|v_{l-1}|\le2\Upsilon$ by Lemma~\ref{st:9.8}(d), since $\phi_{\ell^*}(y)=P_T(y)\ge0$.
+
+(c) Let $p_1,\dots,p_N$ be the points visited by $\pi$, with the notation of Section~\ref{sec:9.1}; recall that $t_0=-T$ and $t_{N+1}=0$. By (b), the left side equals $\sum_{l=1}^Nf(t_l)(v_l-v_{l-1})$. Summation by parts gives
+\[
+\sum_{l=1}^Nf(t_l)(v_l-v_{l-1})=f(t_{N+1})v_N-f(t_0)v_0-\sum_{l=0}^N\bigl(f(t_{l+1})-f(t_l)\bigr)v_l.
+\]
+Indeed, both sides equal $\sum_{l=1}^Nf(t_l)v_l-\sum_{l=0}^{N-1}f(t_{l+1})v_l$. Since $f$ is Lipschitz and $\dot\pi=v_l$ on $(t_l,t_{l+1})$, we have $(f(t_{l+1})-f(t_l))v_l=\int_{t_l}^{t_{l+1}}f'(s)\dot\pi(s)\,\dd s$, and summing over $l$ gives the claimed identity. For $f=\rho$, that is, $f(s)=(T+s)/T$, we have $f(-T)=0$ and $f(0)=1$, and $f'=1/T$, so the right side equals $v_N-(\pi(0)-\pi(-T))/T=v_{\mathrm{final}}(y_k)-y_k/T$. By (a), this equals $-P_T'(y_k)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:9.3}(i)]
+Let $y$ be deterministic, and apply the results above with $m=1$, with $y_1=y$ and with a compact interval $I\ni y$. By Lemma~\ref{st:4.5}(vii), the geodesic from $(-T,0)$ to $(0,y)$ is almost surely unique; then the maximizing list at $y$ is unique on $\Omega_I$, and Lemma~\ref{st:9.10}(a) implies the differentiability and the formula for $P_T'(y)$. For the moment bound, let $I$ be a compact interval, and apply the results above with $m=1$ and $y_1\in I$. Let $C=\max_{y\in I}|y|/T$, and let $\mathrm{Lip}_I=\Upsilon+C$. By Lemma~\ref{st:9.10}(a), $P_T$ is Lipschitz on $I$ with constant $\mathrm{Lip}_I$, and by Lemma~\ref{st:9.8}(e) we have $\sup_I|P_T|\le\mathsf{K}+C_I$. For $q\ge0$ we have $\mathrm{Lip}_I^q\le2^q(\Upsilon^q+C^q)$, and for $q<0$ we have $\mathrm{Lip}_I^q\le\Upsilon^q$. Now Lemma~\ref{st:9.8}(d) implies that $\E[\mathrm{Lip}_I^q(1+\sup_I|P_T|)^a]<\infty$ for $q<3/2$ and $a\ge0$.
+\end{proof}
+
+\subsection{Inserting a point}\label{sec:9.4}
+Fix an index $i\in\{1,\dots,m\}$. For $x\in\R$ we write $x_+\coloneqq\max(x,0)$, and for $x\in\R^m$ and $r\in\R$ we write $(x-r)_+\coloneqq((x_k-r)_+)_{k=1}^m$ and $\min(x,r)\coloneqq(\min(x_k,r))_{k=1}^m$.
+
+\begin{definition}\label{st:9.11}
+Let $t\in[-T,0)$, and let $\mu$ be a configuration with no point at time $t$. For $z\in\R$ and $1\le k\le m$, we define
+\[
+a_k(t,z;\mu)\coloneqq1+F^{\mu}_{-T,t}(0,z)+F^{\mu}_{t,0}(z,y_k)-F^{\mu}_{-T,0}(0,y_k)\qquad\text{and}\qquad A_k(t,z;\mu)\coloneqq a_k(t,z;\mu)_+,
+\]
+and $\delta_k(t,z;\mu)\coloneqq a_k(t,z;\mu)-a_i(t,z;\mu)$. We call $A_k(t,z;\mu)$ the \emph{gain} of the endpoint $y_k$ from inserting the point $(t,z)$ into $\mu$, and we write $A\coloneqq(A_1,\dots,A_m)$ and $\bm{\delta}\coloneqq(\delta_1,\dots,\delta_m)$.
+\end{definition}
+
+We omit $\mu$ from the notation when $\mu=\Pi$, and we omit $t$ when it is fixed. A prime on $a_k$, on $A_k$ or on $\delta_k$ denotes the derivative in $z$. Note that $\delta_i\equiv0$.
+
+For a configuration $\mu$ and a path $\pi$, we write $\mathcal{S}_\mu(\pi)$ for the score of $\pi$ computed with $\mu$ in place of $\Pi$. Let $t,\mu,z$ be as in Definition~\ref{st:9.11}, and assume that the suprema below are finite. Every path $\pi$ from $(-T,0)$ to $(0,y_k)$ satisfies $\mathcal{S}_{\mu\cup\{(t,z)\}}(\pi)=\mathcal{S}_\mu(\pi)+\1\{\pi(t)=z\}$. By the half-open convention, the supremum of $\mathcal{S}_\mu(\pi)$ over the paths with $\pi(t)=z$ is $F^{\mu}_{-T,t}(0,z)+F^{\mu}_{t,0}(z,y_k)$, as we see by splitting the path at time $t$ and using Lemma~\ref{st:4.2}(b). We conclude that
+\[
+F^{\mu\cup\{(t,z)\}}_{-T,0}(0,y_k)=\max\bigl(F^{\mu}_{-T,0}(0,y_k),\,F^{\mu}_{-T,t}(0,z)+1+F^{\mu}_{t,0}(z,y_k)\bigr),
+\]
+and, since $F^{\mu}_{-T,t}(0,z)+F^{\mu}_{t,0}(z,y_k)\le F^{\mu}_{-T,0}(0,y_k)$, we obtain
+\begin{equation}\label{eq:9.5}
+P_k(\mu\cup\{(t,z)\})=P_k(\mu)+A_k(t,z;\mu)\qquad\text{and}\qquad0\le A_k(t,z;\mu)\le1.
+\end{equation}
+If $\mu=\Pi$ and the geodesic $\pi_k$ is unique, then $a_k(t,\pi_k(t))=1$, since $\pi_k$ passes through $(t,\pi_k(t))$. In particular, the gain $A_k(t,\cdot)$ attains its maximal value $1$ at $\pi_k(t)$. Figure~\ref{fig:10} illustrates the insertion of a point and the gains.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.8467cm,y=0.8467cm]
+\draw[->] (-0.15,0) -- (7.72,0) node[right] {time};
+\foreach \x/\l in {0/-T,4.02/t,7.31/0} \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+\draw[dashed,gray] (4.02,0) -- (4.02,4.12);
+\foreach \p in {(0.73,2.98),(3.21,3.58),(5.78,4.00),(6.65,3.83),(6.07,2.13),(1.16,0.94),(2.12,0.77),(4.82,0.85)} \fill[gray] \p circle (0.06);
+\draw[thick] (0,1.53) -- (1.45,2.04) -- (2.78,1.78) -- (4.02,2.38) -- (5.40,2.97) -- (6.43,3.15) -- (7.31,3.49);
+\draw[thick] (4.02,2.38) -- (5.26,1.87) -- (7.31,1.02);
+\foreach \p in {(1.45,2.04),(2.78,1.78),(5.40,2.97),(6.43,3.15),(5.26,1.87)} \fill \p circle (0.075);
+\fill (3.94,2.30) rectangle (4.10,2.46);
+\draw[->] (4.02,2.48) -- (4.02,3.32);
+\draw[->] (4.02,2.28) -- (4.02,1.47);
+\node at (0.42,4.07) {(a)};
+\node[left] at (0,1.53) {$(-T,0)$};
+\node[right] at (7.31,3.49) {$(0,y_j)$};
+\node[right] at (7.31,1.02) {$(0,y_i)$};
+\node at (3.37,2.65) {$(t,z)$};
+\node at (4.87,3.17) {$v_j^+$};
+\node at (4.82,1.62) {$v_i^+$};
+\begin{scope}[shift={(11.39,-0.33)}]
+\def\Ai{max(0,1-(\x-1.33)*(\x-1.33)/0.7225,0.645*(1-(\x-2.30)*(\x-2.30)/0.3364))}
+\def\Aj{max(0,0.55*(1-(\x-1.83)*(\x-1.83)/0.2304),1-(\x-2.80)*(\x-2.80)/0.8649)}
+\fill[gray!30] plot[domain=1.30:2.92,samples=200] (\x,{2.82*min(\Ai,\Aj)}) -- cycle;
+\draw[->] (-0.15,0) -- (4.55,0) node[right] {$z$};
+\draw[->] (0,-0.12) -- (0,3.5);
+\draw (-0.08,2.82) -- (0.08,2.82);
+\node[left] at (-0.05,2.82) {$1$};
+\foreach \x/\l in {1.33/\pi_i(t),2.80/\pi_j(t)} \draw (\x,0.08) -- (\x,-0.08) node[below] {$\l$};
+\draw[thick,dash pattern=on 3pt off 2pt] plot[domain=0.23:3.98,samples=301] (\x,{2.82*\Aj});
+\draw[thick] plot[domain=0.23:3.98,samples=301] (\x,{2.82*\Ai});
+\node at (-0.65,3.67) {(b)};
+\node at (0.45,2.12) {$A_i$};
+\node at (3.82,2.12) {$A_j$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A point $(t,z)$, drawn as a black square, inserted at a time $t>\tau_{ij}$, and the geodesics from $(-T,0)$ to $(0,y_i)$ and to $(0,y_j)$ in $\Pi\cup\{(t,z)\}$; time is horizontal and space is vertical, black dots are points of $\Pi$ visited by these geodesics, and gray dots are other points of $\Pi$. Both geodesics visit $(t,z)$, they coincide before time $t$, and $v_i^+$ and $v_j^+$ are the slopes of their segments starting at $(t,z)$. The inserted point is moved along the dashed line $\{t\}\times\R$, as the arrows indicate; this changes $P_k(\Pi\cup\{(t,z)\})=P_k+A_k(t,z)$. (b) A schematic graph of the gains $z\mapsto A_i(t,z)$ as a solid curve and $z\mapsto A_j(t,z)$ as a dashed curve. They take values in $[0,1]$, attain the value $1$ at $\pi_i(t)$ and at $\pi_j(t)$, vanish outside a bounded interval, and are maxima of finitely many quadratic functions of $z$ where they are positive. The shaded region lies below the graph of $z\mapsto\min(A_i(t,z),A_j(t,z))$, the upper limit of integration in Lemma~\ref{st:9.13}.}\label{fig:10}
+\end{figure}
+
+\begin{lemma}\label{st:9.12}
+There exists a Lebesgue-null Borel set $N_0\subset[-T,0)$ such that for every $t\in[-T,0)\setminus N_0$, almost surely the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For each $k$, the function $a_k(t,\cdot)$ is locally Lipschitz, and the function $A_k(t,\cdot)$ vanishes outside the interval $[-R_{\mathsf{K}+1},R_{\mathsf{K}+1}]$. In particular, the functions $a_k(t,\cdot)$ and $\delta_k(t,\cdot)$ are differentiable at Lebesgue-almost every $z$, and so is $A_k(t,\cdot)$.
+\item For Lebesgue-almost every $z$, the geodesics from $(-T,0)$ to $(0,y_k)$ in $\Pi\cup\{(t,z)\}$ are unique for all $k$.
+\item For $j>i$, the function $\delta_j(t,\cdot)$ is nondecreasing, and for $j<i$ it is nonincreasing.
+\item For Lebesgue-almost every $z$ with $A_i(t,z)>0$ and $A_j(t,z)>0$, the geodesics from $(-T,0)$ to $(0,y_i)$ and to $(0,y_j)$ in $\Pi\cup\{(t,z)\}$ both visit $p=(t,z)$ and coincide on $[-T,t]$, and $\delta_j'(t,z)=v^+_j-v^+_i$, where $v^+_i$ and $v^+_j$ are their outgoing velocities at $p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We show that (a) and (c) hold almost surely for every fixed $t$, that (b) holds almost surely for every $t$ outside a Lebesgue-null Borel set $N_0$ defined below, and that (d) holds whenever (a) and (b) hold. Fix $t$. Almost surely, no point of $\Pi$ has time $t$, and we work on this event and on $\Omega_I$.
+
+(a) Let $z$ range over a bounded interval $Z$. We apply Lemma~\ref{st:4.5}(i) to the strips $[-T,t)\times\R$ and $[t,0)\times\R$, with endpoints in compact sets. We find that, on $Z$, the functions $F_{-T,t}(0,\cdot)$ and $F_{t,0}(\cdot,y_k)$ are maxima of finitely many functions of the form $c_\ell-(z-z_\ell)^2/(2(t-t_\ell))$ and $c_\ell-(z_\ell-z)^2/(2(t_\ell-t))$, respectively. Here $\ell$ ranges over a finite set of lists, and only the segment of the polygon of $\ell$ that ends or starts at $(t,z)$ depends on $z$. It follows that $a_k(t,\cdot)$ is locally Lipschitz. If $A_k(t,z)>0$, then by \eqref{eq:9.5} every geodesic to $(0,y_k)$ in $\Pi\cup\{(t,z)\}$ visits $(t,z)$, since a path that does not visit $(t,z)$ has score at most $F_{-T,0}(0,y_k)$. Such a geodesic exists, by the argument at the end of the proof of (b) below, which does not use (a). Let $\ell$ be the visit list of such a geodesic. By Lemma~\ref{st:9.8}(b), the list $\ell'$ obtained by removing $(t,z)$ belongs to $\mathfrak{L}_I$, so $|\ell|\le\mathsf{K}+1$. As in the proof of Lemma~\ref{st:9.8}(b), $\mathcal{E}^\circ(\ell)\le\mathcal{E}_\ell(y_k)\le|\ell|+y_k^2/(2T)\le\mathsf{K}+1+C_I$, and the Cauchy--Schwarz bound in that proof yields $|z|\le\sqrt{2T(\mathsf{K}+1+C_I)}=R_{\mathsf{K}+1}$. Since a locally Lipschitz function of one variable is differentiable almost everywhere, the last assertion follows.
+
+(b) Let $\mathcal{N}$ be the set of configurations $\mu$ for which there exist $k$ and $q=(t_q,z_q)\in\mu$ with
+\begin{equation}\label{eq:9.6}
+F^{\mu\setminus\{q\}}_{-T,t_q}(0,z_q)+1+F^{\mu\setminus\{q\}}_{t_q,0}(z_q,y_k)=F^{\mu}_{-T,0}(0,y_k)=F^{\mu\setminus\{q\}}_{-T,0}(0,y_k).
+\end{equation}
+The first equality says that the supremum of the scores in $\mu$ of the paths through $q$ equals the maximal score, and the second that removing $q$ does not lower the maximal score. If a configuration $\mu$ has two distinct geodesics $\gamma\neq\gamma'$ to some $(0,y_k)$, then their visit lists differ, so some $q\in\mu$ is visited by $\gamma$ and not by $\gamma'$; then $\gamma'$ shows the second equality in \eqref{eq:9.6}, and $\gamma$ shows the first. We conclude that a configuration outside $\mathcal{N}$ has at most one geodesic to each $(0,y_k)$. The set $\mathcal{N}$ is measurable: with the measurable enumeration $(q_n)$ of the points of $\mu$ from Section~\ref{sec:10.1}, each $F^{\mu\setminus\{q_n\}}_{s,t'}(x,y)$, with $s,t',x,y$ deterministic or among the coordinates of $q_n$, is a countable supremum of measurable functions of $\mu$, by \eqref{eq:10.1}. Next, $\P(\Pi\in\mathcal{N})=0$. Indeed, if $\Pi\in\mathcal{N}$ with $k$ and $q$ as in \eqref{eq:9.6}, then a geodesic of $\Pi\setminus\{q\}$ to $(0,y_k)$ does not pass through $q$, since otherwise its score in $\Pi$ would exceed $F_{-T,0}(0,y_k)$. The concatenation of geodesics of $\Pi\setminus\{q\}$ from $(-T,0)$ to $q$ and from $q$ to $(0,y_k)$ passes through $q$. Both are geodesics of $\Pi$ to $(0,y_k)$. By Lemma~\ref{st:4.5}(i),(vii), almost surely these geodesics exist for all $q\in\Pi$ and the geodesic of $\Pi$ to $(0,y_k)$ is unique, which rules out this case. By the Mecke formula (Lemma~\ref{st:A.2}(i)) with $f(p;\mu)=\1\{t_p\in[-T,0)\}\1\{\mu\in\mathcal{N}\}$,
+\[
+\int_{[-T,0)\times\R}\P\bigl(\Pi\cup\{p\}\in\mathcal{N}\bigr)\,\dd p=\E\sum_{p\in\Pi,\,t_p\in[-T,0)}\1\{\Pi\in\mathcal{N}\}=0.
+\]
+Let $N_0\coloneqq\{t\in[-T,0):\int_\R\P(\Pi\cup\{(t,z)\}\in\mathcal{N})\,\dd z>0\}$. By Fubini's theorem, $N_0$ is a Lebesgue-null Borel set, and for $t\notin N_0$ we have $\E\int_\R\1\{\Pi\cup\{(t,z)\}\in\mathcal{N}\}\,\dd z=0$, so almost surely $\Pi\cup\{(t,z)\}\notin\mathcal{N}$ for almost every $z$. Further, the geodesics to the points $(0,y_k)$ in $\Pi\cup\{(t,z)\}$ exist. Indeed, by the argument of Lemma~\ref{st:9.8}(e), $P_k(\Pi\cup\{(t,z)\})$ is the supremum of $\phi_\ell(y_k)$ over the lists $\ell$ of $\Pi\cup\{(t,z)\}$ with $\phi_\ell(y_k)\ge0$; by the argument in the proof of Lemma~\ref{st:9.8}(b), each such list either belongs to $\mathfrak{L}_I$ or is obtained from a list in $\mathfrak{L}_I$ by inserting $(t,z)$. Since $\mathfrak{L}_I$ is finite, the supremum is attained, and the polygon of a maximizing list is a geodesic. This proves (b).
+
+(c) By Definition~\ref{st:9.11}, the terms $1+F_{-T,t}(0,z)$ cancel in $\delta_j=a_j-a_i$, and
+\[
+\delta_j(z)=F_{t,0}(z,y_j)-F_{t,0}(z,y_i)-\bigl[F_{-T,0}(0,y_j)-F_{-T,0}(0,y_i)\bigr].
+\]
+Let $z<z'$ and $y_i<y_j$. By the supermodularity in Lemma~\ref{st:4.5}(viii), $F_{t,0}(z,y_i)+F_{t,0}(z',y_j)\ge F_{t,0}(z,y_j)+F_{t,0}(z',y_i)$, which is equivalent to $\delta_j(z')\ge\delta_j(z)$. The case $j<i$ is the same with the roles of $y_i$ and $y_j$ exchanged.
+
+(d) Let $z$ be a point at which the conclusions of (a) and (b) hold and such that $A_i(z),A_j(z)>0$, and let $p=(t,z)$. By \eqref{eq:9.5}, inserting $p$ strictly raises both $P_i$ and $P_j$. This implies that every geodesic in $\Pi\cup\{p\}$ to $(0,y_i)$ or to $(0,y_j)$ visits $p$. Let $\pi^p_i$ and $\pi^p_j$ be the unique such geodesics. By Lemma~\ref{st:4.2}(b), their restrictions to $[-T,t]$ are geodesics from $(-T,0)$ to $p$. If these restrictions differed, replacing the restriction of $\pi^p_i$ to $[-T,t]$ by that of $\pi^p_j$ would give a path with the same score, that is, a second geodesic to $(0,y_i)$ in $\Pi\cup\{p\}$, contradicting (b). We find that $\pi^p_i=\pi^p_j$ on $[-T,t]$. For $k\in\{i,j\}$, the restriction of $\pi^p_k$ to $[t,0]$ is a geodesic for $F_{t,0}(z,y_k)$ in $\Pi$, and it is the unique one, since another one could be concatenated with the restriction of $\pi^p_k$ to $[-T,t]$ to give a second geodesic in $\Pi\cup\{p\}$. As in the proof of (a), $z'\mapsto F_{t,0}(z',y_k)$ is, near $z$, the maximum of finitely many quadratic polynomials in $z'$, indexed by lists. At $z'=z$ this maximum is attained only by the visit list of the unique geodesic, since distinct maximizing lists would give distinct geodesics. Then $F_{t,0}(z',y_k)$ equals, near $z$, the polynomial of this list, which is $c-(z_1-z')^2/(2(t_1-t))$, where $(t_1,z_1)$ is the first vertex of the geodesic after $p$. Its derivative at $z'=z$ is $(z_1-z)/(t_1-t)$, the velocity of the first segment, that is, the outgoing velocity $v^+_k$ of $\pi^p_k$ at $p$. By the formula for $\delta_j$ in (c), we conclude that $\delta_j'(z)=v^+_j-v^+_i$.
+\end{proof}
+
+\begin{lemma}\label{st:9.13}
+Let $G:\R^m\to\mathbb{C}$ be continuously differentiable. For every $t\in[-T,0)\setminus N_0$, almost surely
+\[
+-\int_\R A_i'(z)\,G\bigl(P+A(z)\bigr)\,\dd z=\sum_{j\neq i}\int_\R\delta_j'(z)\int_0^{\min(A_i(z),A_j(z))}\partial_jG\bigl(P+(A(z)-r)_+\bigr)\,\dd r\,\dd z,
+\]
+and both sides converge absolutely.
+\end{lemma}
+
+\begin{proof}
+We work on the event of Lemma~\ref{st:9.12}. For $v\in\R$ and $\mathbf{e}\in\R^m$, let
+\[
+\chi(v,\mathbf{e})\coloneqq G\bigl(P+((v+e_k)_+)_{k=1}^m\bigr),\qquad\text{and let}\qquad\Psi(z)\coloneqq\int_0^{A_i(z)}\chi\bigl(v,\bm{\delta}(z)\bigr)\,\dd v\quad\text{for }z\in\R.
+\]
+If $A_i(z)>0$, then $A_i(z)+\delta_k(z)=a_k(z)$ and $(A_i(z)+\delta_k(z))_+=A_k(z)$ for every $k$, so $\chi(A_i(z),\bm{\delta}(z))=G(P+A(z))$, and the derivative of the upper limit of integration in $\Psi$ produces the left side of the claim.
+
+The function $\chi$ is locally Lipschitz, since $G$ is continuously differentiable and $x\mapsto x_+$ is Lipschitz. By Lemma~\ref{st:9.12}(a), $A_i$ and $\bm{\delta}$ are locally Lipschitz and $A_i$ has compact support. Then $\Psi$ is Lipschitz with compact support, and $\int_\R\Psi'(z)\,\dd z=0$.
+
+Let $z$ be a point at which $A_i$ and all $\delta_k$ are differentiable. We have
+\[
+\Psi(z+h)-\Psi(z)=\int_{A_i(z)}^{A_i(z+h)}\chi\bigl(v,\bm{\delta}(z+h)\bigr)\,\dd v+\int_0^{A_i(z)}\Bigl[\chi\bigl(v,\bm{\delta}(z+h)\bigr)-\chi\bigl(v,\bm{\delta}(z)\bigr)\Bigr]\,\dd v.
+\]
+Divided by $h$, the first term tends to $A_i'(z)\chi(A_i(z),\bm{\delta}(z))$ as $h\to0$, by continuity of $\chi$. For $v\notin\{-\delta_k(z):1\le k\le m\}$, which is a finite set, the map $\mathbf{e}\mapsto\chi(v,\mathbf{e})$ is differentiable at $\bm{\delta}(z)$ with $\partial_{e_k}\chi(v,\mathbf{e})=\partial_kG(P+((v+e_l)_+)_l)\1\{v+e_k>0\}$. The difference quotients of $h\mapsto\chi(v,\bm{\delta}(z+h))$ are bounded uniformly in $v\in[0,1]$, because $\chi$ is Lipschitz on compact sets and $\bm{\delta}$ is Lipschitz near $z$, and $A_i(z)\le1$. By dominated convergence,
+\[
+\Psi'(z)=A_i'(z)\,\chi\bigl(A_i(z),\bm{\delta}(z)\bigr)+\sum_{k=1}^m\delta_k'(z)\int_0^{A_i(z)}\partial_kG\bigl(P+((v+\delta_l(z))_+)_{l=1}^m\bigr)\1\{v+\delta_k(z)>0\}\,\dd v.
+\]
+The term $k=i$ vanishes since $\delta_i\equiv0$; this is where the dependence of $G$ on its $i$th coordinate drops out.
+
+If $A_i(z)=0$, then $A_i'(z)=0$, since $A_i$ is nonnegative, vanishes at $z$ and is differentiable at $z$; then $\Psi'(z)=0=A_i'(z)G(P+A(z))$, and the integrals over $[0,\min(A_i(z),A_j(z))]$ in the claim vanish. If $A_i(z)>0$, then $\chi(A_i(z),\bm{\delta}(z))=G(P+A(z))$, and we substitute $r=A_i(z)-v$ in the $k$th integral. Then $v+\delta_l(z)=a_l(z)-r$, and $v\in[0,A_i(z)]$ if and only if $r\in[0,A_i(z)]$. For $r\ge0$ we have $(a_l(z)-r)_+=(A_l(z)-r)_+$, since both sides vanish if $a_l(z)\le0$, and $\1\{a_k(z)-r>0\}=\1\{r<A_k(z)\}$. The $k$th integral equals
+\[
+\int_0^{A_i(z)}\partial_kG\bigl(P+(A(z)-r)_+\bigr)\1\{r<A_k(z)\}\,\dd r=\int_0^{\min(A_i(z),A_k(z))}\partial_kG\bigl(P+(A(z)-r)_+\bigr)\,\dd r.
+\]
+Inserting this into the formula for $\Psi'(z)$, integrating over $z$ and using $\int_\R\Psi'(z)\,\dd z=0$, we obtain the claim. All integrands are bounded, since $A_i'$ and $\delta_j'$ are bounded on compact sets and $G$ and $\nabla G$ are bounded on the compact set $P+[0,1]^m$, and they vanish outside the support of $A_i$. This shows that both sides converge absolutely.
+\end{proof}
+
+\subsection{Proof of the identity}\label{sec:9.5}
+
+\begin{lemma}\label{st:9.14}
+Let $f:[-T,0)\to\R$ be bounded and measurable, let $i\neq j$, and let $\Gamma$ be a measurable complex-valued function of the configuration with $\E[\mathsf{K}\Upsilon\,|\Gamma(\Pi)|]<\infty$.
+\begin{enumerate}[label=(\alph*)]
+\item We have
+\[
+\E\Bigl[\sum_pf(t_p)\,\partial_{z_p}P_i\,\Gamma(\Pi)\Bigr]=\int_{-T}^0f(t)\,\E\int_\R A_i'(t,z)\,\Gamma\bigl(\Pi\cup\{(t,z)\}\bigr)\,\dd z\,\dd t.
+\]
+\item Let $G:\R^m\to\mathbb{C}$ be continuously differentiable, and assume that there exist $C,a\ge0$ such that $|G(x)|+|\nabla G(x)|\le C(1+|x|)^a$ for all $x$. Then
+\begin{multline*}
+\int_{-T}^0f(t)\,\E\int_\R\delta_j'(t,z)\int_0^{\min(A_i(t,z),A_j(t,z))}\partial_jG\bigl(P+(A(t,z)-r)_+\bigr)\,\dd r\,\dd z\,\dd t\\
+=\E\Bigl[f(\tau_{ij})\,(v^+_j-v^+_i)\int_0^{b_{ij}}\partial_jG\bigl(P-\min(\Delta_{\bar p_{ij}},r)\bigr)\,\dd r\Bigr],
+\end{multline*}
+where the expression inside the expectation on the right side is defined to be $0$ if $\pi_i$ and $\pi_j$ visit no common point of $\Pi$. Moreover, almost surely, for every point $p$ of $\Pi$ visited by both $\pi_i$ and $\pi_j$, in particular for $p=\bar p_{ij}$, the outgoing velocity of $\pi_j$ at $p$ minus the outgoing velocity of $\pi_i$ at $p$ is either $0$ or has the sign of $j-i$.
+\end{enumerate}
+All integrals and expectations in (a) and (b) converge absolutely.
+\end{lemma}
+
+\begin{proof}
+(a) Let $H(p,\mu)\coloneqq f(t_p)\,\partial_{z_p}P_i(\mu)\,\Gamma(\mu)$ for $t_p\in[-T,0)$, and $H(p,\mu)\coloneqq0$ otherwise. By the Mecke formula in Lemma~\ref{st:A.2}(i) with $k=1$,
+\[
+\E\sum_{p\in\Pi}H(p,\Pi)=\int_{\R^2}\E H\bigl(p,\Pi\cup\{p\}\bigr)\,\dd p.
+\]
+We apply this first to $|H|$: by Lemma~\ref{st:9.10}(b), the left side for $|H|$ is at most $2\|f\|_\infty\E[\mathsf{K}\Upsilon|\Gamma(\Pi)|]<\infty$. Then we apply it to the real and imaginary parts of $H$, split into positive and negative parts. Let $p=(t,z)$ with $t\in[-T,0)$. In $\Pi\cup\{p\}$, moving the inserted point to $(t,z')$ gives the configuration $\Pi\cup\{(t,z')\}$, and by \eqref{eq:9.5} its $i$th value is $P_i+A_i(t,z')$. This implies that $\partial_{z_p}P_i(\Pi\cup\{p\})=A_i'(t,z)$ at every $z$ at which $A_i(t,\cdot)$ is differentiable, that is, for almost every $z$, by Lemma~\ref{st:9.12}(a). By Fubini's theorem, the right side equals the right side of (a).
+
+(b) We first relate the gains to the deletion losses. Let $p\in\Pi$ with $t_p\in[-T,0)$, and let $\Pi'=\Pi\setminus\{p\}$. Since $\Pi'\cup\{p\}=\Pi$, \eqref{eq:9.5} gives $P(\Pi')+A(t_p,z_p;\Pi')=P(\Pi)$, so $A_k(t_p,z_p;\Pi')=\Delta^k_p$ for every $k$, and
+\begin{equation}\label{eq:9.7}
+P(\Pi')+\bigl(A(t_p,z_p;\Pi')-r\bigr)_+=P-\Delta_p+(\Delta_p-r)_+=P-\min(\Delta_p,r)\qquad\text{for }r\ge0.
+\end{equation}
+In the last equality, we used $x-(x-r)_+=\min(x,r)$ coordinatewise.
+
+Let $\mu$ be a configuration in which the geodesics from $(-T,0)$ to $(0,y_k)$ exist and are unique for $k=i,j$, and let $p\in\mu$ with $t_p\in[-T,0)$. If both of these geodesics visit $p$, we write $v^+_k(p;\mu)$ for the outgoing velocity at $p$ of the geodesic to $(0,y_k)$ in $\mu$, and we define
+\begin{multline*}
+\Theta(p,\mu)\coloneqq f(t_p)\1\{\Delta^i_p(\mu)>0,\ \Delta^j_p(\mu)>0\}\bigl(v^+_j(p;\mu)-v^+_i(p;\mu)\bigr)\\
+\times\int_0^{\min(\Delta^i_p(\mu),\Delta^j_p(\mu))}\partial_jG\bigl(P(\mu)-\min(\Delta_p(\mu),r)\bigr)\,\dd r.
+\end{multline*}
+In all other cases, we define $\Theta(p,\mu)\coloneqq0$. We write $v^+_k(p)\coloneqq v^+_k(p;\Pi)$. The function $\Theta$ is jointly measurable in $(p,\mu)$, up to a modification on the configurations in which one of the geodesics is not unique, which $\Pi$ avoids almost surely, and which $\Pi\cup\{p\}$ avoids almost surely for almost every $p$, by the proof of Lemma~\ref{st:9.12}(b). Indeed, where the geodesics are unique, their visit lists are indexed measurably through the enumeration of Section~\ref{sec:10.1}, and $v^+_k(p;\mu)$ is a Borel function of $p$ and of finitely many enumerated points, as in the paragraph on configurations, uniqueness and measurability in Section~\ref{sec:12.1}.
+
+On $\Omega_I$, we have $\Delta^k_p>0$ if and only if $\pi_k$ visits $p$. Indeed, assume that $\pi_k$ visits $p$. By the uniqueness of the maximizing list, every list not containing $p$ has $\phi<P_k$, and by Lemma~\ref{st:9.8}(b), the lists not containing $p$ with $\phi\ge0$ belong to the finite set $\mathfrak{L}_I$. By the argument of Lemma~\ref{st:9.8}(e) applied to $\Pi\setminus\{p\}$, the value $P_k(\Pi\setminus\{p\})$ is the maximum of $\phi$ over these lists, and we obtain $P_k(\Pi\setminus\{p\})<P_k$. If $\pi_k$ does not visit $p$, then $\pi_k$ has the same score in $\Pi\setminus\{p\}$, and $\Delta^k_p=0$. In particular, on $\Omega_I$ the indicator in $\Theta(p,\Pi)$ equals one if and only if both $\pi_i$ and $\pi_j$ visit $p$.
+
+Now consider the configuration $\Pi\cup\{p\}$ and the point $p=(t,z)$ with $t\notin N_0$. By \eqref{eq:9.5}, $\Delta^k_p(\Pi\cup\{p\})=A_k(t,z)$, and $P(\Pi\cup\{p\})-\min(A(t,z),r)=P+(A(t,z)-r)_+$ by the computation in \eqref{eq:9.7}. By Lemma~\ref{st:9.12}(b),(d), almost surely, for almost every $z$ with $A_i(t,z)>0$ and $A_j(t,z)>0$, the outgoing velocities at $p$ of the geodesics in $\Pi\cup\{p\}$ satisfy $v^+_j-v^+_i=\delta_j'(t,z)$. We obtain that, almost surely, for almost every $z$,
+\[
+\Theta\bigl(p,\Pi\cup\{p\}\bigr)=f(t)\,\delta_j'(t,z)\int_0^{\min(A_i(t,z),A_j(t,z))}\partial_jG\bigl(P+(A(t,z)-r)_+\bigr)\,\dd r;
+\]
+if $\min(A_i(t,z),A_j(t,z))=0$, both sides vanish. By the Mecke formula, as in (a), the left side of (b) equals $\E\sum_{p\in\Pi}\Theta(p,\Pi)$. The use of the Mecke formula is justified by absolute convergence: by Lemma~\ref{st:9.8}(d), $|v^+_j(p)-v^+_i(p)|\le2\Upsilon$; since $0\le\min(\Delta^k_p,r)\le1$, the argument of $\partial_jG$ lies within distance $\sqrt m$ of $P$, and $|P|\le\sqrt m(\mathsf{K}+C_I)$ by Lemma~\ref{st:9.8}(e); so
+\[
+|\Theta(p,\Pi)|\le\|f\|_\infty\,2\Upsilon\,C\bigl(1+\sqrt m(\mathsf{K}+C_I+1)\bigr)^a,
+\]
+and $\Theta(p,\Pi)\neq0$ only at the at most $\mathsf{K}$ points visited by $\pi_i$. By Lemma~\ref{st:9.8}(d), $\E[\mathsf{K}\Upsilon(1+\sqrt m(\mathsf{K}+C_I+1))^a]<\infty$.
+
+\emph{Only the last common point contributes.} We work on $\Omega_I$. If $p$ is visited by only one of $\pi_i$ and $\pi_j$, then $\Theta(p,\Pi)=0$, since one of the deletion losses vanishes. Let $p$ be a point visited by both $\pi_i$ and $\pi_j$, other than $\bar p=\bar p_{ij}$. Both geodesics visit $p$ and $\bar p$, and by Lemma~\ref{st:4.2}(b) their restrictions to $[t_p,\tau_{ij}]$ are geodesics from $p$ to $\bar p$. If these restrictions differed, replacing the restriction of $\pi_i$ to $[t_p,\tau_{ij}]$ by that of $\pi_j$ would give a path with the same score, that is, a second geodesic to $(0,y_i)$. This shows that $\pi_i=\pi_j$ on $[t_p,\tau_{ij}]$, which implies that $v^+_j(p)=v^+_i(p)$ and $\Theta(p,\Pi)=0$. We conclude that $\sum_{p\in\Pi}\Theta(p,\Pi)=\Theta(\bar p,\Pi)$, which is the expression inside the expectation on the right side of (b), since $b_{ij}=\min(\Delta^i_{\bar p},\Delta^j_{\bar p})$. If $\pi_i$ and $\pi_j$ visit no common point, the sum vanishes. This proves the identity in (b).
+
+\emph{The sign.} We work on $\Omega_I$. Let $p$ be a point visited by both $\pi_i$ and $\pi_j$, let $\Pi'=\Pi\setminus\{p\}$, and let $\Pi_{z'}=\Pi'\cup\{(t_p,z')\}$. The restrictions of $\pi_i$ and $\pi_j$ to $[-T,t_p]$ are geodesics from $(-T,0)$ to $p$, and they coincide, by the exchange of these restrictions as above. Then $v^-_i(p)=v^-_j(p)$, and by Lemma~\ref{st:9.10}(b), we have
+\[
+v^+_j(p)-v^+_i(p)=J^{(j)}_p-J^{(i)}_p=\partial_{z_p}P_j-\partial_{z_p}P_i,
+\]
+which is the derivative at $z'=z_p$ of $\Phi(z')\coloneqq P_j(\Pi_{z'})-P_i(\Pi_{z'})$. By the proof of Lemma~\ref{st:9.10}(b), for $z'$ near $z_p$ and $k\in\{i,j\}$, the maximum defining $P_k(\Pi_{z'})$ is attained by a list containing $(t_p,z')$. Together with \eqref{eq:9.5} for the configuration $\Pi'$, this gives
+\[
+P_k(\Pi_{z'})=F^{\Pi'}_{-T,t_p}(0,z')+1+F^{\Pi'}_{t_p,0}(z',y_k)+\frac{y_k^2}{2T}
+\]
+for $z'$ near $z_p$. Subtracting this identity for $k=i$ from the one for $k=j$, we obtain
+\[
+\Phi(z')=F^{\Pi'}_{t_p,0}(z',y_j)-F^{\Pi'}_{t_p,0}(z',y_i)+\frac{y_j^2-y_i^2}{2T}
+\]
+for $z'$ near $z_p$. By the exchange argument in the proof of Lemma~\ref{st:4.5}(viii), which is deterministic and applies to the configuration $\Pi'$, this function of $z'$ is nondecreasing if $j>i$ and nonincreasing if $j<i$. Since $v^+_j(p)-v^+_i(p)=\Phi'(z_p)$, we conclude that $v^+_j(p)-v^+_i(p)$ is $0$ or has the sign of $j-i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:9.3}(ii)]
+Let $I$ be a compact interval containing $y_1,\dots,y_m$. The sign statement holds on $\Omega_I$, for every pair $i\neq j$, by the last assertion of Lemma~\ref{st:9.14}(b); since $\rho_{\bar p_{ij}}\ge0$ and $b_{ij}\ge0$, it implies that $\mathcal{B}_{ij}\ge0$.
+
+For the identity, we apply Lemma~\ref{st:9.14} with $f=\rho$, that is, $f(t)=(T+t)/T$, and $\Gamma(\mu)=G(P(\mu))$. By Lemma~\ref{st:9.8}(e), $|G(P)|\le C(1+\sqrt m(\mathsf{K}+C_I))^a$, and the hypothesis $\E[\mathsf{K}\Upsilon|G(P)|]<\infty$ of Lemma~\ref{st:9.14} holds by Lemma~\ref{st:9.8}(d). By Lemma~\ref{st:9.10}(c) and Lemma~\ref{st:9.14}(a), and since $G(P(\Pi\cup\{(t,z)\}))=G(P+A(t,z))$ by \eqref{eq:9.5}, we have
+\[
+\E[P_T'(y_i)G(P)]=-\E\Bigl[\sum_p\rho_p\,\partial_{z_p}P_i\,G(P)\Bigr]=-\int_{-T}^0\rho(t)\,\E\int_\R A_i'(t,z)\,G\bigl(P+A(t,z)\bigr)\,\dd z\,\dd t.
+\]
+For $t\notin N_0$, Lemma~\ref{st:9.13} expresses the inner integral as a sum over $j\neq i$. Using Lemma~\ref{st:9.14}(b) for each $j$, and Fubini's theorem, justified by the absolute convergence in Lemma~\ref{st:9.14}(b), we obtain
+\[
+\E[P_T'(y_i)G(P)]=\sum_{j\neq i}\E\Bigl[\rho_{\bar p_{ij}}(v^+_j-v^+_i)\int_0^{b_{ij}}\partial_jG\bigl(P-\min(\Delta_{\bar p_{ij}},r)\bigr)\,\dd r\Bigr].
+\]
+We substitute $r=u\,b_{ij}$; then $P-\min(\Delta_{\bar p_{ij}},ub_{ij})=P^{ij}(u)$ and $\dd r=b_{ij}\,\dd u$. We also use $\rho_{\bar p_{ij}}(v^+_j-v^+_i)=\operatorname{sgn}(j-i)\,\rho_{\bar p_{ij}}(v^+_{i\vee j}-v^+_{i\wedge j})$. This gives \eqref{eq:9.1}. The terms for which $\pi_i$ and $\pi_j$ visit no common point vanish on both sides, and so do the terms in which $\pi_i$ visits no point of $\Pi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:9.3}(iii)]
+We apply (ii) with $m=2$, with $y_1=0$ and $y_2=d$, with $i=2$ and with $G(x)=g'(x_2-x_1)$. Then $G$ is continuously differentiable, satisfies the growth condition of (ii), and $\partial_1G(x)=-g''(x_2-x_1)$. Since $ub_{12}\le b_{12}\le\Delta^k_{\bar p_{12}}$ for $k=1,2$, both coordinates of $P^{12}(u)$ are obtained by subtracting $ub_{12}$ from those of $P$, so $P^{12}_2(u)-P^{12}_1(u)=D$. Since $\operatorname{sgn}(1-2)=-1$, equation \eqref{eq:9.1} gives
+\begin{equation}\label{eq:9.8}
+\E[P_T'(d)\,g'(D)]=\E[\mathcal{B}_{12}\,g''(D)].
+\end{equation}
+Let $I=[0,d+1]$, and let $\epsilon\neq0$ with $|\epsilon|<1$ and $d+\epsilon>0$. Writing $D(d')=P_T(d')-P_T(0)$, the mean value theorem gives
+\[
+\frac{|g(D(d+\epsilon))-g(D(d))|}{|\epsilon|}\le\sup_{|x|\le2\sup_I|P_T|}|g'(x)|\,\mathrm{Lip}_I\le C\bigl(1+2\sup_I|P_T|\bigr)^a\mathrm{Lip}_I.
+\]
+The right side is integrable by (i), and by (i) the difference quotient $(g(D(d+\epsilon))-g(D(d)))/\epsilon$ converges almost surely to $g'(D)P_T'(d)$ as $\epsilon\to0$. By dominated convergence and \eqref{eq:9.8}, we obtain $(\dd/\dd d)\E g(D)=\E[g'(D)P_T'(d)]=\E[\mathcal{B}_{12}g''(D)]$. The choice $g(x)=x^2$ gives $w_T'(d)=2\E\mathcal{B}_{12}$. Finally, let $d_1>0$ and $d,d'\in[0,d_1]$, and let $I=[0,d_1]$. Then
+\[
+|w_T(d)-w_T(d')|=\bigl|\E[(D(d)+D(d'))(D(d)-D(d'))]\bigr|\le\E\bigl[|D(d)+D(d')|\,\mathrm{Lip}_I\bigr]\,|d-d'|\le C|d-d'|,
+\]
+where in the last inequality we used $|D(d)+D(d')|\le4\sup_I|P_T|$ and (i).
+\end{proof}
+
+\subsection{The weighted identity}\label{sec:9.6}
+
+\begin{proof}[Proof of Lemma~\ref{st:9.6}]
+We work in the time interval $[0,T]$, with the results of Sections~\ref{sec:9.2} to~\ref{sec:9.5} translated in time, with $m=2$, with endpoints $y_1=0$ and $y_2=y$, and with $I=[0,y]$. Then $P_1=P_T(0)$ and $P_2=P_T(y)$, and $\pi_2=\pi_y$. By Lemma~\ref{st:9.10}(b), $\sum_{p\in\pi_y}|J_p|\le2\mathsf{K}\Upsilon$, which belongs to $L^{4/3}$ by Lemma~\ref{st:9.8}(d), applied with $a=q=4/3$.
+
+We apply Lemma~\ref{st:9.14}(a) with $i=2$ and $\Gamma(\mu)=P_1(\mu)-P_2(\mu)$. On $\Omega_I$ we have $|\Gamma(\Pi)|\le2(\mathsf{K}+C_I)$ by Lemma~\ref{st:9.8}(e), and the hypothesis $\E[\mathsf{K}\Upsilon|\Gamma|]<\infty$ holds by H\"older's inequality and Lemma~\ref{st:9.8}(d). By Lemma~\ref{st:9.10}(b), $\partial_{z_p}P_2=J_p$ for the points $p$ visited by $\pi_y$, and $\partial_{z_p}P_2=0$ otherwise. By \eqref{eq:9.5}, $\Gamma(\Pi\cup\{(t,z)\})=P_1+A_1(t,z)-P_2-A_2(t,z)$. We obtain
+\[
+\E\Bigl[\sum_{p\in\pi_y}f(t_p)J_p\,(P_1-P_2)\Bigr]=\int_0^Tf(t)\,\E\int_\R A_2'(t,z)\bigl(P_1+A_1(t,z)-P_2-A_2(t,z)\bigr)\,\dd z\,\dd t.
+\]
+Fix $t$. Since $A_2(t,\cdot)$ is Lipschitz with compact support (Lemma~\ref{st:9.12}(a)), we have $\int_\R A_2'\,\dd z=0$ and $\int_\R A_2'A_2\,\dd z=\int_\R(A_2^2/2)'\,\dd z=0$. The terms of the inner integral that come from the endpoint $y_2$ itself vanish, and the inner integral equals $\int_\R A_2'A_1\,\dd z$. By Lemma~\ref{st:9.13} with $i=2$ and $G(x)=x_1$, for which $\partial_1G=1$ and $G(P+A)=P_1+A_1$, we have
+\[
+-\int_\R A_2'(z)\bigl(P_1+A_1(z)\bigr)\,\dd z=\int_\R\delta_1'(z)\min\bigl(A_1(z),A_2(z)\bigr)\,\dd z,
+\]
+so $\int_\R A_2'A_1\,\dd z=-\int_\R\delta_1'\min(A_1,A_2)\,\dd z$. By Lemma~\ref{st:9.14}(b) with $j=1$ and $i=2$ and with $G(x)=x_1$, we obtain
+\[
+\E\Bigl[\sum_{p\in\pi_y}f(t_p)J_p\,(P_1-P_2)\Bigr]=-\E\bigl[f(\tau)\,(v^+_1-v^+_2)\min(\Delta^1_{\bar p},\Delta^2_{\bar p})\bigr]=\E_y[f(\tau)C_{12}],
+\]
+which is \eqref{eq:9.4}.
+
+For the second assertion, write $\Lambda=\lambda(\Pi_{[0,T-h)})$ with $\lambda$ measurable, which is possible by the Doob--Dynkin lemma, and apply Lemma~\ref{st:9.14}(a) with $i=2$ and $\Gamma(\mu)=P_1(\mu)-\lambda(\mu_{[0,T-h)})$. The hypothesis of Lemma~\ref{st:9.14} holds by H\"older's inequality, since $2\mathsf{K}\Upsilon\in L^{4/3}$ and $\Gamma(\Pi)\in L^4$. For $t\ge T-h$, inserting $(t,z)$ does not change $\Pi_{[0,T-h)}$, so $\Gamma(\Pi\cup\{(t,z)\})=P_1+A_1(t,z)-\Lambda$; and $f(t)=0$ for $t<T-h$. We have
+\begin{align*}
+\E\Bigl[\sum_{p\in\pi_y}f(t_p)J_p\,(P_1-\Lambda)\Bigr]&=\int_{T-h}^Tf(t)\,\E\int_\R A_2'(t,z)\bigl(P_1+A_1(t,z)-\Lambda\bigr)\,\dd z\,\dd t\\
+&=\int_{T-h}^Tf(t)\,\E\int_\R A_2'(t,z)A_1(t,z)\,\dd z\,\dd t,
+\end{align*}
+where we used $\int_\R A_2'\,\dd z=0$ again. This is the same expression as in the first part, and by the first part it equals $\E_y[f(\tau)C_{12}]$.
+\end{proof}
+
+\subsection{The contribution near the two ends}\label{sec:9.7}
+
+\begin{proof}[Proof of Proposition~\ref{st:9.5}]
+In this proof, the constants $c,C$ depend only on $d_0$ and $d_1$. Let $\kappa\in(0,1/4]$ with $\kappa\le d_0/(16d_1)$, and let $T\ge1/\kappa$. Since $\mathcal{B}_{12}\ge0$ and $\mathcal{C}_\kappa^c=\{\tau<\kappa T\}\cup\{\tau>(1-\kappa)T\}$, it suffices to bound the contributions of these two events separately.
+
+\emph{Measurability in $y$.} Fix $y>0$. Almost surely, the list maximizing $\phi_{\cdot}(y)$ for the endpoint $(T,y)$ is unique, and then it is a strict maximizer, so for $y'$ near $y$ the geodesic to $(T,y')$ is the polygon of the same list ending at $(T,y')$, by the proof of Lemma~\ref{st:9.10}(a). It follows that the set of common points with $\pi_0$, the time $\tau$, the deletion loss $\Delta^1_{\bar p}$ and the indicator $\1_{\mathcal{C}_\kappa^c}$ are locally constant in $y'$ near $y$, while $v^+_2$ and $\Delta^2_{\bar p}=P_T(y')-P_T(y';\Pi\setminus\{\bar p\})$ are continuous at $y'=y$, as maxima of finitely many continuous functions. For each fixed $y'$, the random variable $(\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c})(y')$ is a measurable function of $\Pi$: it is built from the almost surely unique maximizing lists and their polygons, which are random variables by Lemma~\ref{st:4.5}(vi), and from the values $F^{\Pi\setminus\{p\}}_{0,T}(0,y')$ at the points $p$ of $\Pi$, which are random variables by the measurable enumeration $(p_n)$ of Section~\ref{sec:10.1}: $F^{\Pi\setminus\{p_n\}}_{0,T}(0,y')$ is the supremum, over finite sets of indices not containing $n$, of the listed scores of the corresponding points, by \eqref{eq:10.1}, a countable supremum of measurable functions. See also Section~\ref{sec:12.1}. Let
+\[
+\bar{\mathcal{B}}(y)\coloneqq\limsup_{n\to\infty}\bigl(\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}\bigr)\bigl(\lceil ny\rceil/n\bigr).
+\]
+Then $\bar{\mathcal{B}}$ is jointly measurable in $(y,\Pi)$, and, for each $y$, almost surely $\bar{\mathcal{B}}(y)=(\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c})(y)$. The integral in \eqref{eq:9.3} equals $\int_{I_T}\E\bar{\mathcal{B}}(y)\,\dd y$, and the bounds below, which hold for each fixed $y$, apply to its integrand. Similarly, $P_T(y)$ is continuous in $y$, and $P_T'(y)$ and $D_y(s)$ are jointly measurable, where $P_T'(y)$ is defined as a $\limsup$ of difference quotients.
+
+We use the following moment bounds. For $|y|\le d_1B_T$, we have $P_T(y)-gT=K_T(0,y)$, which has $\psi_1$ norm at most $Cq_T$ by Proposition~\ref{st:5.2}(c). By Lemma~\ref{st:8.4}, the deviation $D_y(s)$ of $\pi_y$ from its chord satisfies $\|\sup_{s\in[0,h]\cup[T-h,T]}|D_y(s)|\|_{\psi_2}\le CB_h$ for $1\le h\le T$. Since $\psi_1$ and $\psi_2$ norms bound $L^4$ norms (Lemma~\ref{st:A.1}), we obtain
+\begin{equation}\label{eq:9.9}
+\|P_T(y)-gT\|_4\le Cq_T\qquad\text{and}\qquad\|D_y(s)\|_4\le CB_h\quad\text{for }s\in[0,h]\cup[T-h,T]\text{ and }1\le h\le T.
+\end{equation}
+
+\emph{Early contribution.} Let $f(s)\coloneqq\min(s/T,(2\kappa-s/T)_+)$ for $s\in[0,T]$. This function is Lipschitz and satisfies $f(0)=f(T)=0$. Its derivative $f'$ equals $1/T$ on $(0,\kappa T)$, equals $-1/T$ on $(\kappa T,2\kappa T)$ and vanishes on $(2\kappa T,T)$. By Lemma~\ref{st:9.10}(c), in the time interval $[0,T]$, and since $\pi_y(0)=0$,
+\[
+\sum_{p\in\pi_y}f(t_p)J_p=-\int_0^Tf'(s)\dot\pi_y(s)\,\dd s=\frac{\pi_y(2\kappa T)-2\pi_y(\kappa T)}{T}=\frac{D_y(2\kappa T)-2D_y(\kappa T)}{T}.
+\]
+On $\{\tau<\kappa T\}$ we have $\mathcal{B}_{12}=(\tau/T)C_{12}=f(\tau)C_{12}$, and $f(\tau)C_{12}\ge0$ always. By \eqref{eq:9.4}, the Cauchy--Schwarz inequality and \eqref{eq:9.9} with $h=2\kappa T\ge1$,
+\[
+\E_y\bigl[\mathcal{B}_{12}\1\{\tau<\kappa T\}\bigr]\le\E_y[f(\tau)C_{12}]\le\frac{\|D_y(2\kappa T)-2D_y(\kappa T)\|_2\,\|P_T(0)-P_T(y)\|_2}{T}\le\frac{CB_{2\kappa T}\,q_T}{T}
+\]
+for $y\in I_T$. Since $B_T^2=Tq_T$ and $q$ is nondecreasing (Proposition~\ref{st:5.2}(a)), we have $B_{2\kappa T}/B_T=(2\kappa q_{2\kappa T}/q_T)^{1/2}\le(2\kappa)^{1/2}$. Since $I_T$ has length $(d_1-d_0)B_T$ and $B_T\mathcal{V}_T=q_T^2$, we conclude that
+\[
+\frac{1}{B_T\mathcal{V}_T}\int_{I_T}\E_y\bigl[\mathcal{B}_{12}\1\{\tau<\kappa T\}\bigr]\,\dd y\le(d_1-d_0)\frac{CB_{2\kappa T}\,q_T\,B_T}{T\,q_T^2}=C(d_1-d_0)\frac{B_{2\kappa T}}{B_T}\le C'\kappa^{1/2}.
+\]
+
+\emph{Late contribution.} Let $h\coloneqq2\kappa T$ and $f(s)\coloneqq(1-(T-s)/h)_+$ for $s\in[0,T]$. Then $f=0$ on $[0,T-h]$ and $f(T)=1$, and $f'=1/h$ on $(T-h,T)$. On $\{\tau>(1-\kappa)T\}$ we have $f(\tau)\ge1/2$, so $\mathcal{B}_{12}\1\{\tau>(1-\kappa)T\}\le C_{12}\le2f(\tau)C_{12}$. By Lemma~\ref{st:9.10}(c), using $v_{\mathrm{final}}(y)=y/T-P_T'(y)$ (Theorem~\ref{st:9.3}(i)) and $\pi_y(T)=y$, we have
+\[
+\sum_{p\in\pi_y}f(t_p)J_p=v_{\mathrm{final}}(y)-\frac{y-\pi_y(T-h)}{h}=-P_T'(y)+\frac{D_y(T-h)}{h};
+\]
+here the first term is the boundary term $f(T)v_{\mathrm{final}}(y)$ of Lemma~\ref{st:9.10}(c). Let $\mathcal{A}$ be the $\sigma$-field generated by $\Pi_{[0,T-h)}$, and let $L\coloneqq P_T(0)-\E[P_T(0)\mid\mathcal{A}]$. Then $\E L=0$, and $\|L\|_4\le2\|P_T(0)-gT\|_4\le Cq_T$ by \eqref{eq:9.9}. The second assertion of Lemma~\ref{st:9.6} with $\Lambda=\E[P_T(0)\mid\mathcal{A}]$ gives
+\[
+\E_y[f(\tau)C_{12}]=\E\Bigl[\Bigl(-P_T'(y)+\frac{D_y(T-h)}{h}\Bigr)L\Bigr].
+\]
+We write $y^0\coloneqq d_0B_T$ and $y^1\coloneqq d_1B_T$, so that $I_T=[y^0,y^1]$. We integrate over $I_T$ before estimating the derivative. By Theorem~\ref{st:9.3}(i) and H\"older's inequality, we have
+\[
+\E\int_{I_T}|P_T'(y)L|\,\dd y\le|I_T|\,\|\mathrm{Lip}_{I_T}\|_{4/3}\|L\|_4<\infty.
+\]
+Since $P_T$ is absolutely continuous on $I_T$, Fubini's theorem and $\E L=0$ give
+\begin{equation}\label{eq:9.10}
+\int_{I_T}\E_y[f(\tau)C_{12}]\,\dd y=-\E\bigl[L(P_T(y^1)-gT)\bigr]+\E\bigl[L(P_T(y^0)-gT)\bigr]+\frac1h\int_{I_T}\E[L\,D_y(T-h)]\,\dd y.
+\end{equation}
+
+\emph{Independent resampling of the last strip.} Fix $y\in I_T$, and let $X$ be either $P_T(y)-gT$ or $D_y(T-h)$. Let $R\coloneqq[T-h,T)\times\R$ and $W_0\coloneqq[-d_0B_T/4,d_0B_T/4]$. Let $W_y\coloneqq y+W_0$, and let $S_0\coloneqq[T-h,T)\times W_0$ and $S_y\coloneqq[T-h,T)\times W_y$. Since $y\ge d_0B_T$, the sets $S_0$ and $S_y$ are disjoint. Let $\Pi'$ and $\Pi''$ be Poisson processes with the law of $\Pi$, such that $\Pi,\Pi',\Pi''$ are independent, and let
+\[
+\Pi^{(0)}\coloneqq\Pi_{R^c}\cup\Pi_{S_0}\cup\Pi'_{R\setminus S_0}\qquad\text{and}\qquad\Pi^{(y)}\coloneqq\Pi_{R^c}\cup\Pi_{S_y}\cup\Pi''_{R\setminus S_y},
+\]
+where $R^c=\R^2\setminus R$ and $\mu_A=\mu\cap A$. Each of $\Pi^{(0)}$ and $\Pi^{(y)}$ is a Poisson process with intensity Lebesgue measure. All quantities considered here depend only on the points with times in $[0,T)$, and $R^c\cap([0,T)\times\R)=[0,T-h)\times\R$. The restrictions $\Pi^{(0)}\cap R$ and $\Pi^{(y)}\cap R$ are independent of each other and of $\mathcal{A}$, since $S_0\cap S_y=\emptyset$, and each is a Poisson process on $R$. Let $\tilde L\coloneqq P_T(0;\Pi^{(0)})-\E[P_T(0)\mid\mathcal{A}]$, and let $\tilde X$ be the random variable $X$ computed with $\Pi^{(y)}$ in place of $\Pi$. Since the pair $(\Pi_{[0,T-h)},\Pi^{(0)}\cap R)$ has the law of $(\Pi_{[0,T-h)},\Pi\cap R)$ and $\Pi^{(0)}\cap R$ is independent of $\mathcal{A}$, we have $\E[\tilde L\mid\mathcal{A}]=0$. Since $\tilde L$ and $\tilde X$ are conditionally independent given $\mathcal{A}$, we have $\E[\tilde L\tilde X]=\E\bigl[\E[\tilde L\mid\mathcal{A}]\,\E[\tilde X\mid\mathcal{A}]\bigr]=0$. Then
+\[
+|\E[LX]|=|\E[LX]-\E[\tilde L\tilde X]|\le\|L-\tilde L\|_2\|X\|_2+\|\tilde L\|_2\|X-\tilde X\|_2,
+\]
+where we used $LX-\tilde L\tilde X=(L-\tilde L)X+\tilde L(X-\tilde X)$ and the Cauchy--Schwarz inequality.
+
+\emph{Confinement of the geodesics.} Let $\mathcal{G}_0$ be the event that the geodesics to $(T,0)$ in $\Pi$ and in $\Pi^{(0)}$ stay in $W_0$ during $[T-h,T]$, and let $\mathcal{G}_y$ be the event that the geodesics to $(T,y)$ in $\Pi$ and in $\Pi^{(y)}$ stay in $W_y$ during $[T-h,T]$. On $\mathcal{G}_0$, the geodesic to $(T,0)$ in $\Pi$ visits only points in $[0,T-h)\times\R$ or in $S_0$, where $\Pi$ and $\Pi^{(0)}$ agree, so it has the same score in $\Pi^{(0)}$, and $P_T(0;\Pi^{(0)})\ge P_T(0)$. Exchanging the roles of $\Pi$ and $\Pi^{(0)}$, we find that equality holds, so $L=\tilde L$ on $\mathcal{G}_0$. Likewise, $P_T(y;\Pi^{(y)})=P_T(y)$ on $\mathcal{G}_y$; the geodesic to $(T,y)$ in $\Pi$ is then a geodesic in $\Pi^{(y)}$, hence the geodesic there, since the latter is almost surely unique, and $D_y(T-h)$ computed in $\Pi^{(y)}$ equals $D_y(T-h)$. In particular, $X=\tilde X$ on $\mathcal{G}_y$. By the choice of $\kappa$, the chord of $\pi_y$ moves by at most $hy/T\le2\kappa d_1B_T\le d_0B_T/8$ during $[T-h,T]$. Leaving $W_y$ during $[T-h,T]$ therefore requires a deviation from the chord of at least $d_0B_T/8$ during the last $h$ units of time. Leaving $W_0$ requires a deviation of at least $d_0B_T/4$. Since each of the processes $\Pi,\Pi^{(0)},\Pi^{(y)}$ has the law of $\Pi$, Lemma~\ref{st:8.4} implies that
+\[
+\P(\mathcal{G}_0^c)+\P(\mathcal{G}_y^c)\le8\exp\bigl(-c(B_T/B_h)^2\bigr).
+\]
+We denote the right side by $\epsilon_T$. By H\"older's inequality and \eqref{eq:9.9}, $\|L-\tilde L\|_2\le\|L-\tilde L\|_4\P(\mathcal{G}_0^c)^{1/4}\le Cq_T\epsilon_T^{1/4}$ and $\|X-\tilde X\|_2\le2\|X\|_4\epsilon_T^{1/4}$, with $\|X\|_4\le Cq_T$ for $X=P_T(y)-gT$ and $\|X\|_4\le CB_h$ for $X=D_y(T-h)$. Further, $\|\tilde L\|_2\le Cq_T$. We obtain, for $y\in I_T$,
+\[
+|\E[L(P_T(y)-gT)]|\le Cq_T^2\epsilon_T^{1/4}\qquad\text{and}\qquad|\E[L\,D_y(T-h)]|\le Cq_TB_h\epsilon_T^{1/4}.
+\]
+Inserting these bounds into \eqref{eq:9.10}, and using the bound $\mathcal{B}_{12}\1\{\tau>(1-\kappa)T\}\le2f(\tau)C_{12}$ and the identities $B_T\mathcal{V}_T=q_T^2$ and $B_T/q_T=T/B_T$, we obtain
+\[
+\frac{1}{B_T\mathcal{V}_T}\int_{I_T}\E_y\bigl[\mathcal{B}_{12}\1\{\tau>(1-\kappa)T\}\bigr]\,\dd y\le\frac{2}{q_T^2}\Bigl[2Cq_T^2+(d_1-d_0)B_T\frac{Cq_TB_h}{h}\Bigr]\epsilon_T^{1/4}=C\Bigl(1+\frac{TB_h}{hB_T}\Bigr)\epsilon_T^{1/4}.
+\]
+With $h=2\kappa T$, the monotonicity of $q$ gives $B_h/B_T\le(2\kappa)^{1/2}$ and $(B_T/B_h)^2\ge1/(2\kappa)$. Then the right side is at most $C(1+(2\kappa)^{-1/2})e^{-c/(8\kappa)}$, uniformly in $T\ge1/\kappa$.
+
+Adding the two contributions, we find that
+\[
+\limsup_{T\to\infty}\frac{1}{B_T\mathcal{V}_T}\int_{I_T}\E_y\bigl[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}\bigr]\,\dd y\le C\kappa^{1/2}+C(1+\kappa^{-1/2})e^{-c/\kappa},
+\]
+which tends to $0$ as $\kappa\downarrow0$.
+\end{proof}

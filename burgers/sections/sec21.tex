@@ -1,0 +1,158 @@
+\section{Proof of the main theorem}\label{sec:21}
+
+In this section we prove Theorem~\ref{st:3.8}. We first verify the hypothesis of Theorem~\ref{st:20.24}, using Theorems~\ref{st:13.5} and~\ref{st:17.1}; this identifies the law of the evolution driven by a subsequential limit $M$, started from finitely many narrow wedges. A characterization of the directed landscape due to Dauvergne and Zhang \cite[Theorem 1.3]{DZ24}, which we state as Theorem~\ref{st:21.1} in Section~\ref{sec:21.1}, then identifies $M$ itself. The remaining assertions of Theorem~\ref{st:3.8} follow from Theorem~\ref{st:13.5}, Lemma~\ref{st:3.9} and the estimates of Sections~\ref{sec:5}, \ref{sec:6} and~\ref{sec:12}; we give the proof in Section~\ref{sec:21.2}. In Section~\ref{sec:21.3}, we prove Corollary~\ref{st:21.2}, which concerns the evolution from other initial data.
+
+Throughout this section, we let $\sigma>0$ be the constant of Theorem~\ref{st:17.1}. This constant does not depend on the subsequence. We let $b\coloneqq(2\sigma^2)^{1/3}$ and $a\coloneqq b^2/2$, we let $\mathcal{D}\coloneqq\{(s,x;t,y)\in\R^4:s<t\}$, and we let $\mathcal{L}_\sigma(s,x;t,y)\coloneqq a\,\mathcal{L}(x/b,s;y/b,t)$. We let $\mathbb{B}$ denote a standard two-sided Brownian motion. Recall that $\mathcal{D}[a',b']=\{(s,x;t,y)\in\mathcal{D}:a'\le s<t\le b'\}$ for $a'<b'$, and that $\mathcal{D}[a',\infty)$ is defined in the same way. Convergence of $(M_N,H_N)$ refers to the continuous interpolations $(\tilde{M}_N,\tilde{H}_N)$ of Definition~\ref{st:13.2}. By Theorem~\ref{st:13.5}, the interpolation errors vanish locally uniformly in probability, so every statement below holds equally for the rescaled functions themselves, evaluated at deterministic times.
+
+\subsection{The characterization theorem of Dauvergne and Zhang}\label{sec:21.1}
+
+We let $\mathrm{NW}$ denote the set of narrow wedge combinations (Definition~\ref{st:20.1}) whose sites and values are rational. We let $\mathrm{UC}_0$ denote the set of upper semicontinuous functions $f:\R\to[-\infty,\infty)$ that are not identically $-\infty$ and satisfy $\limsup_{|x|\to\infty}f(x)/x^2\le0$. For $f\in\mathrm{NW}$ and $t>0$, let
+\[
+\mathfrak{h}_tf(y)\coloneqq\sup_x\{f(x)+\mathcal{L}(x,0;y,t)\}\qquad\text{for } y\in\R,
+\]
+and let $\mathfrak{h}_0f\coloneqq f$. By the paragraph of \cite{DZ24} between Remark 2.2 and Proposition 2.3, $\mathfrak{h}_tf$ is the KPZ fixed point at time $t$ started from $f$, as defined there. The following is \cite[Theorem 1.3]{DZ24}.
+
+\begin{theorem}\label{st:21.1}
+For rational $s\le t$, let $K_{s,t}:\mathrm{NW}\to\mathrm{UC}_0$ be random operators, defined on a common probability space, with the following properties.
+\begin{enumerate}[label=\textup{(DZ\arabic*)}]
+\item For all rational $s\le t$ and $f\in\mathrm{NW}$, the random function $K_{s,t}f$ has the law of $\mathfrak{h}_{t-s}f$.
+\item For disjoint intervals $[s_i,t_i]$ with $i\le k$ and with rational endpoints, the families $(K_{s_i,t_i}f)_{f\in\mathrm{NW}}$ for $i\le k$ are independent.
+\item For rational $s\le r<t$ and $f,g\in\mathrm{NW}$, if $g\le K_{s,r}f$, then $K_{r,t}g\le K_{s,t}f$.
+\item For rational $s\le t$, for $f\in\mathrm{NW}$ and for $c\in\Q$, we have $K_{s,t}(f+c)=K_{s,t}f+c$.
+\end{enumerate}
+Then there exists a directed landscape $\mathcal{L}'$ on the same probability space such that almost surely, $K_{s,t}f(y)=\sup_x\{f(x)+\mathcal{L}'(x,s;y,t)\}$ for all rational $s<t$, all $f\in\mathrm{NW}$ and all $y\in\R$.
+\end{theorem}
+
+\subsection{Proof of Theorem~\ref{st:3.8}}\label{sec:21.2}
+
+\begin{proof}[Proof of Theorem~\ref{st:3.8}]
+\emph{Step 1.} We verify the hypothesis of Theorem~\ref{st:20.24}. Let $(t_k,y_k)_{k\ge1}$ be a deterministic sequence in $\R^2$, as in Theorem~\ref{st:3.8}, and let $\Gamma_N^k\coloneqq\Gamma_N^{(t_k,y_k)}$ be the rescaled semi-infinite geodesics of Definition~\ref{st:3.7}. By Theorem~\ref{st:13.5}(a),(h), every sequence of reals tending to infinity has a subsequence along which $(\tilde{M}_N,\tilde{H}_N)$ converges in law in $C(\mathcal{D})\times C(\R^2)$, with the topologies of locally uniform convergence, jointly with the rescaled semi-infinite geodesics ending at the points $(t_k,y_k)$. Let $(M,\mathcal{H})$, together with the limits of these rescaled semi-infinite geodesics, be the limit along such a subsequence. The hypothesis of Theorem~\ref{st:20.24} is Assumption~\ref{st:20.9}. Fix $t>0$. By \eqref{eq:13.8} of Theorem~\ref{st:13.5}(b), almost surely $\mathcal{H}(t,y)=\max_x\{\mathcal{H}(0,x)+M(0,x;t,y)\}$ for all $y$. Let $X\coloneqq\mathcal{H}(0,\cdot)$. This function satisfies $X(0)=0$ almost surely by Theorem~\ref{st:13.5}(e), since $H_N(0,0)=0$. It is independent of the restriction of $M$ to $\mathcal{D}[0,\infty)$ (Theorem~\ref{st:13.5}(e)), and it has the law of $\sigma\mathbb{B}$ (Theorem~\ref{st:17.1}). Let $B$ be a two-sided Brownian motion with $\Var B(x)=\sigma^2|x|$ and $B(0)=0$, independent of $M$. Then $(X,M(0,\cdot;t,\cdot))$ has the law of $(B,M(0,\cdot;t,\cdot))$, and $\mathcal{P}_tB\overset{d}{=}\mathcal{H}(t,\cdot)$, with $\mathcal{P}_t$ as in \eqref{eq:20.1}. By Theorem~\ref{st:13.5}(e), the profile $x\mapsto\mathcal{H}(t,x)-\mathcal{H}(t,0)$ at the fixed time $t$ also has the law of $X$. We conclude that $\mathcal{P}_tB-\mathcal{P}_tB(0)\overset{d}{=}B$, which is Assumption~\ref{st:20.9}. By Theorem~\ref{st:20.24}, for every $t>0$ and every narrow wedge combination $f$, with arbitrary real sites and values, we have $\mathcal{P}_tf\overset{d}{=}\mathcal{Q}_tf$ in $C(\R)$.
+
+\emph{Step 2.} We define the operators of Theorem~\ref{st:21.1} and verify its hypotheses. Let $\Omega_\star$ be the event on which $M$ is continuous on $\mathcal{D}$, satisfies the composition law \eqref{eq:13.7} for all arguments, and satisfies, for every pair of rational times $s<t$, the bound \eqref{eq:20.3} with $M(s,\cdot;t,\cdot)$ in place of $K^{\mathcal{P}}_{t-s}$ and with some finite random variable in place of $\Xi_{t-s}$. For each such pair, this bound holds almost surely by Lemma~\ref{st:20.3} and the time stationarity of $M$ (Theorem~\ref{st:13.5}(c)), hence it holds for all rational pairs simultaneously. Together with Theorem~\ref{st:13.5}(b),(c), this shows that $\P(\Omega_\star)=1$. On $\Omega_\star^c$, we replace $M$ by the deterministic kernel $(s,x;t,y)\mapsto-(y-x)^2/(2(t-s))$, which is continuous and satisfies \eqref{eq:13.7} exactly; this changes no law. For rational $s<t$ and $f\in\mathrm{NW}$, we define
+\[
+K_{s,t}f(y)\coloneqq a^{-1}\max_x\{af(x)+M(s,bx;t,by)\}\qquad\text{for } y\in\R,
+\]
+where the maximum is over the finitely many $x$ with $f(x)>-\infty$, and we let $K_{s,s}$ be the identity for rational $s$. Each $K_{s,t}f$ is continuous and finite, and by \eqref{eq:20.3} it is bounded above by $C(\omega)-y^2b^2/(4a(t-s))$ for large $|y|$. In particular, $K_{s,t}f\in\mathrm{UC}_0$; also $K_{s,s}f=f\in\mathrm{UC}_0$. If we regard the function identically equal to $-\infty$ as an element of $\mathrm{NW}$, then it is mapped to itself by every $K_{s,t}$ and by every operator $f\mapsto\sup_x\{f(x)+\mathcal{L}'(x,s;\cdot,t)\}$, and it plays no role below. We now verify the four hypotheses of Theorem~\ref{st:21.1}.
+
+\emph{Hypothesis} (DZ1). For $s=t$, both sides equal $f$. Let $s<t$ be rational, and let $f\in\mathrm{NW}$ have the finite values $f(q_i)$ at its sites $q_1,\dots,q_k$. By the time stationarity of $M$ (Theorem~\ref{st:13.5}(c)), $K_{s,t}f$ has the law of $a^{-1}(\mathcal{P}_{t-s}g)(b\,\cdot)$, where $g$ is the narrow wedge combination with sites $bq_i$ and values $af(q_i)$. By Step~1, this has the law of
+\[
+a^{-1}(\mathcal{Q}_{t-s}g)(by)=a^{-1}\max_i\{af(q_i)+a\mathcal{L}(q_i,0;y,t-s)\}=\mathfrak{h}_{t-s}f(y),
+\]
+jointly in $y$. In the first equality, we used $\mathcal{L}_\sigma(0,bq_i;t-s,by)=a\mathcal{L}(q_i,0;y,t-s)$.
+
+\emph{Hypothesis} (DZ2). After reordering, the intervals satisfy $s_1\le t_1\le s_2\le t_2\le\dots$. By Theorem~\ref{st:13.5}(c), the restrictions of $M$ to the sets $\mathcal{D}[s_i,t_i]$ with $s_i<t_i$ are independent. Off the null event $\Omega_\star^c$, the family $(K_{s_i,t_i}f)_{f\in\mathrm{NW}}$ coincides with a measurable function of the restriction of $M$ to $\mathcal{D}[s_i,t_i]$, and for $s_i=t_i$ it is deterministic. This gives (DZ2).
+
+\emph{Hypothesis} (DZ3). Let $s\le r<t$ be rational, and let $f,g\in\mathrm{NW}$ with $g\le K_{s,r}f$. If $s=r$, then $g\le f$, and $K_{r,t}g\le K_{s,t}f$ because the maximum in the definition of $K_{r,t}$ is monotone in the function: every site of $g$ is a site of $f$. If $s<r$, then on $\Omega_\star$, and also for the deterministic replacement, we have for every $y$
+\begin{align*}
+aK_{r,t}g(y)&=\max_z\{ag(z)+M(r,bz;t,by)\}\le\sup_z\Big\{\max_x\{af(x)+M(s,bx;r,bz)\}+M(r,bz;t,by)\Big\}\\
+&=\max_x\Big\{af(x)+\sup_z\{M(s,bx;r,bz)+M(r,bz;t,by)\}\Big\},
+\end{align*}
+where in the inequality we used that $ag(z)\le aK_{s,r}f(z)$. By \eqref{eq:13.7}, the inner supremum equals $M(s,bx;t,by)$. This gives $K_{r,t}g(y)\le K_{s,t}f(y)$.
+
+\emph{Hypothesis} (DZ4). This follows directly from the definition of $K_{s,t}$.
+
+\emph{Step 3.} We identify $M$ with a rescaled directed landscape. By Theorem~\ref{st:21.1}, there exists a directed landscape $\mathcal{L}'$ such that almost surely, $K_{s,t}f(y)=\sup_x\{f(x)+\mathcal{L}'(x,s;y,t)\}$ for all rational $s<t$, all $f\in\mathrm{NW}$ and all $y\in\R$. Taking for $f$ the narrow wedge at a rational point $q$ with value $0$, we obtain $M(s,bq;t,by)=a\mathcal{L}'(q,s;y,t)$ for all rational $q$, all rational $s<t$ and all real $y$, almost surely. Both sides are continuous on $\mathcal{D}$, since the directed landscape is continuous \cite{DOV22}, and the points $(s,bq;t,by)$ with $q,s,t$ rational and $y$ real are dense in $\mathcal{D}$. We conclude that almost surely,
+\begin{equation}\label{eq:21.1}
+M(s,x;t,y)=a\,\mathcal{L}'(x/b,s;y/b,t)\qquad\text{for all }(s,x;t,y)\in\mathcal{D}.
+\end{equation}
+In particular, the law of $M$ on $C(\mathcal{D})$ is that of $\mathcal{L}_\sigma$, independently of the subsequence.
+
+\emph{Step 4.} We identify the joint law of $(M,\mathcal{H})$ and the semi-infinite geodesics, and we prove convergence of the whole family. The field $\mathcal{H}$ plays the role of $H_\infty$ in Theorem~\ref{st:3.8}. The pair $(M,\mathcal{H})$ has the properties listed in Theorem~\ref{st:3.8}(ii): the law of $M$ is that of $\mathcal{L}_\sigma$ by Step~3; the variational identity holds for all $s<t$ and $y$, with the maximum attained, by Theorem~\ref{st:13.5}(b); $\mathcal{H}(0,0)=0$ almost surely by Theorem~\ref{st:13.5}(e); and for every $s$, the profile $x\mapsto\mathcal{H}(s,x)-\mathcal{H}(s,0)$ has the law of $X$, that is, of $\sigma\mathbb{B}$ (Theorem~\ref{st:17.1}), and it is independent of the restriction of $M$ to $\mathcal{D}[s,\infty)$ (Theorem~\ref{st:13.5}(e)). By Lemma~\ref{st:3.9}, these properties determine the law of $(M,\mathcal{H})$. Explicitly, for $s_0<0$, let $X_{s_0}\coloneqq\mathcal{H}(s_0,\cdot)-\mathcal{H}(s_0,0)$. Then
+\begin{align*}
+\mathcal{H}(t,y)&=\mathcal{H}(s_0,0)+\max_x\{X_{s_0}(x)+M(s_0,x;t,y)\}\qquad\text{for } t>s_0\quad\text{and}\\
+\mathcal{H}(s_0,0)&=-\max_x\{X_{s_0}(x)+M(s_0,x;0,0)\},
+\end{align*}
+where the second identity uses $\mathcal{H}(0,0)=0$. These identities show that the restriction of $(M,\mathcal{H})$ to times at least $s_0$ is a fixed measurable function of the independent pair $(X_{s_0},M|_{\mathcal{D}[s_0,\infty)})$.
+
+We turn to the semi-infinite geodesics. Let $\bar{\Gamma}^k$ be the limits in Theorem~\ref{st:13.5}(h), parametrized by time, and let $\Gamma^k(r)\coloneqq\bar{\Gamma}^k(t_k-r)$ for $r\ge0$. The function $\Gamma^k$ is parametrized by the elapsed time $r$ before $t_k$, as in Theorem~\ref{st:3.8}(iii). By Definition~\ref{st:3.7}, the value $\Gamma_N^k(r)$ is the value at time $t_k-r$ of the time-parametrized rescaled semi-infinite geodesic of Theorem~\ref{st:13.5}(h). Since the map $\phi\mapsto\phi(t_k-\cdot)$ from $C((-\infty,t_k])$ to $C([0,\infty))$ is a homeomorphism, the convergence in Theorem~\ref{st:13.5}(h) is equivalent to the convergence of $\Gamma_N^k$ to $\Gamma^k$, jointly with $(\tilde{M}_N,\tilde{H}_N)$. By Theorem~\ref{st:13.5}(h), we have $\Gamma^k(0)=y_k$ and
+\begin{equation}\label{eq:21.2}
+\mathcal{H}(t_k,y_k)=\mathcal{H}(t_k-r,\Gamma^k(r))+M(t_k-r,\Gamma^k(r);t_k,y_k)\qquad\text{for all } r>0.
+\end{equation}
+By the variational identity, the right side of \eqref{eq:21.2} is at most $\mathcal{H}(t_k,y_k)$ for every choice of the point $\Gamma^k(r)$. This implies that $\Gamma^k(r)$ is a maximizer of $x\mapsto\mathcal{H}(t_k-r,x)+M(t_k-r,x;t_k,y_k)$. By Theorem~\ref{st:13.5}(g), for each fixed $r>0$ this maximizer is almost surely unique. The event on which these maximizers are unique for all rational $r>0$ excludes countably many null events, so it is almost sure. On this event, every continuous function $\Gamma':[0,\infty)\to\R$ with $\Gamma'(0)=y_k$ such that \eqref{eq:21.2} holds with $\Gamma'$ in place of $\Gamma^k$ satisfies $\Gamma'(r)=\Gamma^k(r)$ for all rational $r>0$, and hence for all $r\ge0$ by continuity. Thus, almost surely, $\Gamma^k$ is the unique such function. Further, $\Gamma^k$ is a measurable function of $(M,\mathcal{H})$: for rational $r$, the point $\Gamma^k(r)$ is the limit of the leftmost maximizers over the finite grids $2^{-n}\Z\cap[-n,n]$, by uniqueness and because the maximized function tends to $-\infty$ at $\pm\infty$ almost surely, by the growth bound for $\mathcal{H}$ and \eqref{eq:13.9} in Theorem~\ref{st:13.5}(b). It follows that the joint law of $(M,\mathcal{H},(\Gamma^k)_k)$ is the same for every limit point. By Theorem~\ref{st:13.5}(a),(h), every sequence of reals tending to infinity has a subsequence along which $(\tilde{M}_N,\tilde{H}_N,(\Gamma_N^k)_k)$ converges in law, and all these limits have this law. By Lemma~\ref{st:A.6}(ix), the family converges in law as $N\to\infty$ through the reals. Together with the vanishing of the interpolation errors (Theorem~\ref{st:13.5}(a)), this proves Theorem~\ref{st:3.8}(i)--(iii); the constant $\sigma$ is unique by Lemma~\ref{st:3.9}.
+
+\emph{Step 5.} We prove Theorem~\ref{st:3.8}(iv), which concerns the velocity. By Definition~\ref{st:3.7}, $u_N=-\partial_xH_N$ in the sense of distributions: $\langle u_N,\varphi\rangle=\iint H_N\partial_x\varphi\,\dd x\,\dd t$ and $\langle u_N(\tau,\cdot),\psi\rangle=\int H_N(\tau,x)\psi'(x)\,\dd x$. This uses $u=\partial_xU=-\partial_xH$ and the local Lipschitz continuity of $U$ in space (\cite[Theorem 3.1]{BCK14} and Proposition~\ref{st:3.4}). These pairings are random variables. Indeed, since $\int\partial_x\varphi(t,x)\,\dd x=0$ for every $t$ and $\int\psi'=0$, the terms $H(0,0)+gNt$ in $H_N$ do not contribute, and the substitution $(t,x)=(t'/N,x'/N^{2/3})$ gives
+\begin{align*}
+\langle u_N,\varphi\rangle&=N^{-2}\iint H(t',x')\,(\partial_x\varphi)(t'/N,x'/N^{2/3})\,\dd x'\,\dd t',\\
+\langle u_N(\tau,\cdot),\psi\rangle&=N^{-1}\int H(N\tau,x')\,\psi'(x'/N^{2/3})\,\dd x',
+\end{align*}
+which are well-defined random variables by Lemma~\ref{st:3.6}, applied with bounded Borel test functions with compact support and the deterministic time $N\tau$. Moreover, by Lemma~\ref{st:3.6}(ii),(iii), almost surely $H_N$ is bounded on compact sets and agrees Lebesgue-almost everywhere with a jointly Borel function, so the integrals below are defined pathwise. Let $\varphi\in C_c^\infty(\R^2)$ be supported in a compact set $Q$, and let $\epsilon>0$. On the events $\Omega_N$ of Lemma~\ref{st:13.3} with $K'=Q$, whose probabilities tend to one, we have $|\iint(H_N-\tilde{H}_N)\partial_x\varphi|\le\epsilon\|\partial_x\varphi\|_{L^1}$; the same holds on a fixed time slice $\tau$ with $K'=\{\tau\}\times\operatorname{supp}\psi$. This implies that the differences between the pairings of $H_N$ and of $\tilde{H}_N$ tend to zero in probability. The maps $h\mapsto\iint h\,\partial_x\varphi$ and $h\mapsto\int h(\tau,x)\psi'(x)\,\dd x$ are continuous on $C(\R^2)$ for locally uniform convergence. By Step~4, the continuous mapping theorem and Lemma~\ref{st:A.6}(iv),(v), jointly with Theorem~\ref{st:3.8}(i)--(iii) and for finitely many test functions $\varphi_i$ and $\psi_j$ and time slices $\tau_j$, the pairings converge in law to $\iint\mathcal{H}\partial_x\varphi_i$ and $\int\mathcal{H}(\tau_j,x)\psi_j'(x)\,\dd x$. This is Theorem~\ref{st:3.8}(iv).
+
+\emph{Step 6.} We prove Theorem~\ref{st:3.8}(v). Here $Y_N$ and $A_N$ are the random variables of Theorem~\ref{st:3.8}(v), that is, the untranslated ones of Definition~\ref{st:3.7}, with endpoint $(0,0)$ and cut at time $-N$. Let $\gamma$ be the backward semi-infinite geodesic ending at $(0,0)$, and let $\gamma_N(s)\coloneqq N^{-2/3}\gamma(Ns)$ for $s\in[-1,0]$. Then $Y_N=N^{2/3}\gamma_N(-1)$ and, since $A_N=F_{-N,0}(Y_N,0)$,
+\[
+\frac{A_N-gN}{N^{1/3}}=\frac{F_{-N,0}(N^{2/3}\gamma_N(-1),0)-gN}{N^{1/3}}=M_N(-1,\gamma_N(-1);0,0).
+\]
+We take $(0,0)$ among the endpoints $(t_k,y_k)$, and we let $\bar{\gamma}$ denote the limit of $\gamma_N$, parametrized by time, that is, the corresponding limit $\bar{\Gamma}^k$. Then Step~4 gives $(\tilde{M}_N,\gamma_N(-1))\Rightarrow(M,\bar{\gamma}(-1))$. By Lemma~\ref{st:13.3}, $|M_N-\tilde{M}_N|\le\epsilon$ on compact subsets of $\mathcal{D}$ on events of probability tending to one. Further, $\gamma_N(-1)$ is tight, and $(m,z)\mapsto m(-1,z;0,0)$ is continuous on $C(\mathcal{D})\times\R$. By Lemma~\ref{st:A.6}(iv),(v), we obtain
+\[
+\Big(\frac{Y_N}{N^{2/3}},\frac{A_N-gN}{N^{1/3}}\Big)\Longrightarrow\big(\bar{\gamma}(-1),M(-1,\bar{\gamma}(-1);0,0)\big).
+\]
+By \eqref{eq:21.2} and Theorem~\ref{st:13.5}(g), $\bar{\gamma}(-1)$ is the almost surely unique maximizer of $x\mapsto X_{-1}(x)+M(-1,x;0,0)$, with $X_{-1}=\mathcal{H}(-1,\cdot)-\mathcal{H}(-1,0)$ as in Step~4. By \eqref{eq:21.1} with $x=bz$, the point $\bar{\gamma}(-1)/b$ is the almost surely unique maximizer of the function $z\mapsto a^{-1}X_{-1}(bz)+\mathcal{L}'(z,-1;0,0)$, and
+\[
+a^{-1}M(-1,\bar{\gamma}(-1);0,0)=\mathcal{L}'(\bar{\gamma}(-1)/b,-1;0,0).
+\]
+The function $a^{-1}X_{-1}(b\,\cdot)$ is a two-sided Brownian motion of variance $\sigma^2b/a^2=2$; that is, it has the law of $\sqrt{2}\,\mathbb{B}$. It is independent of $z\mapsto\mathcal{L}'(z,-1;0,0)$, by Theorem~\ref{st:13.5}(e). The latter function has the law of $z\mapsto\mathcal{L}(0,0;z,1)$, by \cite[Lemma B.1(iii)]{BSS24}, which states that $\mathcal{L}(x,s;y,t)\overset{d}{=}\mathcal{L}(y,-t;x,-s)$, and hence it has the law of $z\mapsto\mathcal{A}_2(z)-z^2$ \cite[Definition 1.2, Theorem 1.3]{DOV22}.
+
+Let $\mathcal{G}$ be the set of pairs $(f,k)\in C(\R)^2$ such that $f+k\to-\infty$ at $\pm\infty$ and $f+k$ has a unique maximizer. The set $\mathcal{G}$ is Borel: the first condition involves countably many evaluations, and the maximizer fails to be unique if and only if two disjoint compact intervals with rational endpoints both carry the global maximum. On $\mathcal{G}$, the maximizer is the limit of the leftmost maximizers over the grids $2^{-n}\Z\cap[-n,n]$, so the map $(f,k)\mapsto(\arg\max(f+k),k(\arg\max(f+k)))$ is Borel on $\mathcal{G}$. The pair $(a^{-1}X_{-1}(b\,\cdot),\mathcal{L}'(\cdot,-1;0,0))$ lies in $\mathcal{G}$ almost surely, by the uniqueness above and \eqref{eq:20.3}. The pair $(\sqrt{2}\,\mathbb{B},\mathcal{A}_2(\cdot)-(\cdot)^2)$, with $\mathbb{B}$ and $\mathcal{A}_2$ independent, has the same law, and since $\mathcal{G}$ is Borel, it also lies in $\mathcal{G}$ almost surely. In particular, the function $z\mapsto\sqrt{2}\,\mathbb{B}(z)+\mathcal{A}_2(z)-z^2$ has almost surely a unique maximizer. Let $Z$ denote this maximizer. Applying the Borel map above to the two pairs, which have the same law, we find that $(\bar{\gamma}(-1)/b,\,a^{-1}M(-1,\bar{\gamma}(-1);0,0))$ has the law of $(Z,\mathcal{A}_2(Z)-Z^2)$. Combining this with the convergence in law obtained above, we conclude that
+\[
+\Big(\frac{Y_N}{bN^{2/3}},\frac{A_N-gN}{aN^{1/3}}\Big)\Longrightarrow\big(Z,\mathcal{A}_2(Z)-Z^2\big),
+\]
+which is \eqref{eq:3.4}.
+
+\emph{Moments.} In this paragraph, $q_N$ denotes the scale function of Section~\ref{sec:5}, and $B_N$ denotes the scale $\sqrt{Nq_N}$, which is not a Brownian motion. By Lemma~\ref{st:6.7}, applied to the strip $[-N,0)\times\R$ of duration $N\ge1$ with $y_0=0$, there exists a random variable $S_N\ge0$ with $\P(S_N>z)\le Ce^{-cz}$ for $z\ge0$ such that $|F_{-N,0}(x,0)-gN+x^2/(2N)|\le Cq_N[1+S_N+\log(2+|x|/B_N)]$ for all $x$. Taking $x=Y_N$ and using $B_N^2=Nq_N$, we obtain
+\[
+|A_N-gN|\le Cq_N\big[1+S_N+\log(2+|Y_N|/B_N)\big]+\frac12q_N\Big(\frac{Y_N}{B_N}\Big)^2.
+\]
+By Proposition~\ref{st:5.2}(d), applied to the backward semi-infinite geodesic from the deterministic endpoint $(0,0)$ over the time interval $[-N,0]$, we have $\|Y_N/B_N\|_{\psi_2}\le C$. By Theorem~\ref{st:12.3}, there exists $N_0$ such that $cN^{1/3}\le q_N\le CN^{1/3}$, and hence $cN^{2/3}\le B_N\le CN^{2/3}$, for $N\ge N_0$; for $1\le N\le N_0$, we have $1\le q_N\le q_{N_0}$ by the monotonicity in Proposition~\ref{st:5.2}(a). In particular, $q_N/N^{1/3}$ and $B_N/N^{2/3}$ are bounded above for all $N\ge1$. Using the exponential tail of $S_N$, the Gaussian tail of $Y_N/B_N$ and $\log(2+z)\le1+z$, we find that for every $p<\infty$,
+\[
+\sup_{N\ge1}\E\big[|Y_N/N^{2/3}|^p+|(A_N-gN)/N^{1/3}|^p\big]<\infty.
+\]
+By H\"older's inequality, every monomial in the two rescaled random variables is bounded in $L^2$, uniformly in $N\ge1$, and hence uniformly integrable. The convergence in law therefore implies the convergence of all joint moments, by Lemma~\ref{st:A.6}(vi).
+
+\emph{Step 7.} We prove Theorem~\ref{st:3.8}(vi). By Lemma~\ref{st:4.5}(iii), $g\in(0,\infty)$. Since $A_N/N^{1/3}=gN^{2/3}+(A_N-gN)/N^{1/3}$ and the last term is tight by Step~6, we have $A_N/N^{1/3}\to+\infty$ in probability. This completes the proof of Theorem~\ref{st:3.8}.
+\end{proof}
+
+\subsection{Evolution from other initial data}\label{sec:21.3}
+
+\begin{corollary}\label{st:21.2}
+Let $f_N,f$ be deterministic continuous functions with $|f_N(x)|\le C_0(1+|x|)$ for all $N$ and $x$, and with $f_N\to f$ locally uniformly. Fix $s\in\R$, and for $t>s$ and $y\in\R$ let
+\[
+\Phi(t,y)\coloneqq\sup_x\{f(x)+\mathcal{L}_\sigma(s,x;t,y)\}
+\]
+and
+\[
+\Phi_N(t,y)\coloneqq\sup_x\{f_N(x)+M_N(s,x;t,y)\}\qquad\text{and}\qquad\tilde{\Phi}_N(t,y)\coloneqq\sup_x\{f_N(x)+\tilde{M}_N(s,x;t,y)\},
+\]
+where $\mathcal{L}_\sigma$ is the rescaled directed landscape of Theorem~\ref{st:3.8}. Let $Q\subset(s,\infty)\times\R$ be compact. Then $\tilde{\Phi}_N|_Q$ is almost surely continuous, $\tilde{\Phi}_N|_Q\Rightarrow\Phi|_Q$ in $C(Q)$ jointly with the convergence in Theorem~\ref{st:3.8}, and for all $\epsilon,\eta>0$ there exist events of probability at least $1-\eta$ for all large $N$ on which $\sup_Q|\Phi_N-\tilde{\Phi}_N|\le\epsilon$. The same holds if $f_N=f$ is a narrow wedge combination, with the suprema taken over the finitely many sites of $f$.
+\end{corollary}
+
+\begin{proof}
+For narrow wedge combinations, the suprema are maxima over finitely many fixed sites, and the claims follow from Theorem~\ref{st:3.8}(i) and the continuous mapping theorem. In general, we may assume that $Q=[s+\tau_0,s+A_0]\times[-K,K]$ with $0<\tau_0<A_0$ and $K\ge1$. We apply Lemma~\ref{st:13.4} with $A=|s|+A_0+3$, and we let $G_N(u)$ be the events of that lemma. Let $u\ge1$ and $N\ge\max(2,2/\tau_0)$. On $G_N(u)$, for all $(s',x';t',y')$ with $|s'-s|\le1$, with $t'-s'\in[\tau_0/2,A_0+1]$ and with $|y'|\le K+1$, and for all $x'\in\R$, we have
+\begin{equation}\label{eq:21.3}
+\Big|M_N(s',x';t',y')+\frac{(y'-x')^2}{2(t'-s')}\Big|\le C_1\big(1+u+\log(2+|x'|)\big)^2,
+\end{equation}
+with $C_1$ depending on $s,\tau_0,A_0,K$. This follows from \eqref{eq:13.4} and \eqref{eq:13.6}, since $t'-s'\ge1/N$ and $\log(1+|x'|+|y'|)\le\log(2+K)+\log(2+|x'|)$. For $(t,y)\in Q$ and $N\ge8/\tau_0$, the value $\tilde{M}_N(s,x;t,y)$ is a convex combination of values of $M_N$ at points $(s',x';t',y')$ with $|s'-s|,|x'-x|,|t'-t|,|y'-y|\le1/N$ (Definition~\ref{st:13.2}), at which \eqref{eq:21.3} applies. For these points, $|y'-x'|\ge|x|-K-1$ and $\log(2+|x'|)\le1+\log(2+|x|)$. Using these bounds, we find that on $G_N(u)$, after enlarging $C_1$, both $m=M_N$ and $m=\tilde{M}_N$ satisfy, for $(t,y)\in Q$ and all $x\in\R$, once $N$ is large,
+\begin{equation}\label{eq:21.4}
+\begin{aligned}
+m(s,x;t,y)&\le-\frac{(|x|-K-1)_+^2}{2(A_0+1)}+C_1\big(1+u+\log(2+|x|)\big)^2\quad\text{and}\\
+m(s,y;t,y)&\ge-1-C_1\big(1+u+\log(2+K)\big)^2.
+\end{aligned}
+\end{equation}
+The set of $m\in C(\mathcal{D})$ that satisfy \eqref{eq:21.4} for all $(t,y)\in Q$ and $x\in\R$ is closed. By the portmanteau theorem (Lemma~\ref{st:A.6}(i)) and Theorem~\ref{st:3.8}(i), the limit $\mathcal{L}_\sigma$ satisfies \eqref{eq:21.4} off an event of probability at most $\limsup_N\P(G_N(u)^c)\le C_Ae^{-u}$; for the limit kernel, this also follows from \eqref{eq:13.9} of Theorem~\ref{st:13.5}(b), after enlarging $C_1$. Since $f_N,f\le C_0(1+|x|)$, and $f_N(y),f(y)\ge-C_0(1+K)$ for $|y|\le K$, there exists $R=R(u)$, not depending on $N$, with the following property: on these events, for $(t,y)\in Q$ and $m\in\{M_N,\tilde{M}_N\}$, every $x$ with $f_N(x)+m(s,x;t,y)\ge\sup_{x'}\{f_N(x')+m(s,x';t,y)\}-1$ lies in $[-R,R]$, and the same holds for $(f,\mathcal{L}_\sigma)$ in place of $(f_N,m)$. Since $\P(\bigcup_uG_N(u))=1$, it follows that $\tilde{\Phi}_N|_Q$ coincides almost surely with a maximum over a compact set of $x$ of a continuous function, and hence it is almost surely continuous; it is measurable because the supremum may be taken over rational $x$.
+
+We define the map $\Psi^R$ from $C([-R,R])\times C(\mathcal{D})$ to $C(Q)$ by $\Psi^R(\phi,m)(t,y)\coloneqq\max_{|x|\le R}\{\phi(x)+m(s,x;t,y)\}$. This map is continuous. Since $f_N\to f$ uniformly on $[-R,R]$, Theorem~\ref{st:3.8} and Lemma~\ref{st:A.6}(iv) give
+\[
+\Psi^R(f_N|_{[-R,R]},\tilde{M}_N)\Rightarrow\Psi^R(f|_{[-R,R]},\mathcal{L}_\sigma)
+\]
+jointly with the other fields of Theorem~\ref{st:3.8}. On $G_N(u)$ for large $N$, and off the exceptional event for $\mathcal{L}_\sigma$ above, respectively, we have
+\[
+\tilde{\Phi}_N|_Q=\Psi^R(f_N|_{[-R,R]},\tilde{M}_N)\qquad\text{and}\qquad\Phi|_Q=\Psi^R(f|_{[-R,R]},\mathcal{L}_\sigma).
+\]
+Hence, for every bounded Lipschitz function $\varphi$ of $\tilde{\Phi}_N|_Q$ and of the fields of Theorem~\ref{st:3.8},
+\[
+\limsup_N\big|\E\varphi(\tilde{\Phi}_N|_Q,\dots)-\E\varphi(\Phi|_Q,\dots)\big|\le4\|\varphi\|_\infty C_Ae^{-u}.
+\]
+Letting $u\to\infty$ proves the convergence in law. Finally, let $\Omega_N$ be the event of Lemma~\ref{st:13.3} for the compact set $\{(s,x;t,y):|x|\le R,\ (t,y)\in Q\}$ and for $\min(\epsilon,1)$ in place of $\epsilon$. On $G_N(u)\cap\Omega_N$, both suprema $\Phi_N$ and $\tilde{\Phi}_N$ are attained up to $1$ in $[-R,R]$, so
+\[
+\sup_Q|\Phi_N-\tilde{\Phi}_N|\le\sup_{|x|\le R,\,(t,y)\in Q}|M_N(s,x;t,y)-\tilde{M}_N(s,x;t,y)|\le\epsilon.
+\]
+Choosing $u$ with $C_Ae^{-u}\le\eta/2$ gives the last claim, since $\P(\Omega_N)\to1$.
+\end{proof}

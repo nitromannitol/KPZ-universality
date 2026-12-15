@@ -1,0 +1,275 @@
+\section{Stationary surfaces and directional limits}\label{sec:28}
+
+We next prove joint convergence of the passage fields and the Busemann functions. In \cite{RV25}, Rahman and Vir\'ag constructed Busemann functions and semi-infinite geodesics in the directed landscape. In \cite{BSS24b}, Busani, Sepp\"al\"ainen and Sorensen described their dependence on the direction. In particular they identified the law of the Busemann increments along a horizontal line, jointly in the direction, with the stationary horizon. Here the \emph{stationary horizon} denotes the coupling of two-sided Brownian motions of different drifts obtained by Busani in \cite{Bus24} from exponential last-passage percolation. See also \cite{SS23} for the construction in Brownian last-passage percolation and \cite{BSS24a} for sufficient conditions for convergence of invariant measures of directed models.
+
+Our argument for the undirected model has two parts. We first show that the limiting passage field determines each limiting stationary surface, even though we only know the law of its increments on individual horizontal lines. For this we order the increments of two surfaces with nearby slopes, as in the ordering argument for Busemann functions in \cite[Section~7]{BSS24b}. We then prove a comparison between the original and modified costs that is uniform in a growing set of lattice sites. We need a weighted estimate in this step, since this set contains more sites than a compact set in the scaled coordinates.
+
+\subsection{The slope parameter and statement of convergence}\label{sec:28.1}
+Fix a frame as in Theorem~\ref{st:27.1}. We write $v\coloneqq v_N$, $\beta\coloneqq\beta(v)$ and $\alpha\coloneqq\alpha(v)$. For a parameter $a\in\R$, let $w\coloneqq v+\beta aN^{-1/3}$. Let $d_v\coloneqq f'(v)$, $d_w\coloneqq f'(w)$ and $b_v\coloneqq b(d_v)$. We refer to $a$ as the \emph{local slope}.
+
+\begin{definition}
+For $(i,\ell)\in\Z^2$, let $s\coloneqq\ell/N$ and $x\coloneqq(i-v\ell)/(\beta N^{2/3})$. We define the \emph{stationary surface} by
+\begin{equation}\label{eq:28.1}
+Z_N^a(s,x)\coloneqq\frac{H^{d_w}(i,\ell)-d_vi-b_v\ell}{\alpha N^{1/3}}.
+\end{equation}
+We extend this definition by bilinear interpolation in the original lattice coordinates. We normalize every potential to vanish at the origin.
+
+Let $\mathcal{L}$ be a standard directed landscape. For $T>0$ let $z_T$ be a real starting position such that $z_T/T\to-a$. We write $Z^a$ for the limit
+\begin{equation}\label{eq:28.2}
+Z^a(s,x)\coloneqq\lim_{T\to\infty}\{\mathcal{L}(z_T,-T;x,s)-\mathcal{L}(z_T,-T;0,0)\}
+\end{equation}
+in the topology of uniform convergence on compact subsets of $\R^2$. We make this definition whenever the limit exists and is independent of the choice of the starting positions.
+\end{definition}
+
+The sign in \eqref{eq:28.2} comes from taking the starting point to the past. To match the convention in \cite[Theorems~5.1, 5.3 and~5.5 of arXiv:2203.13242v8]{BSS24b}, we reverse time and space and interchange the endpoints. Then the distant point has coordinates $(-z_T,T)$ in space-time order and its velocity tends to $a$. The existence of the limit at a fixed direction and the Brownian row law are known consequences of these results. We give the argument for them below as part of our identification of the joint limit.
+
+For the integral in $a$ we specify a jointly measurable version of \eqref{eq:28.1}. We take the distance differences defining $H^{d_w}$ along $(-\lfloor mw\rfloor,-m)$ as $m\to\infty$, assigning zero to the entire potential if the limit fails at any vertex. By Theorem~\ref{st:1.1}(i) we have the desired version at each deterministic slope. By Fubini--Tonelli \cite[Theorem~2.37]{Fol99} the limits exist at almost every slope almost surely. For the rays, we order the incident edges at each vertex and follow the first edge increasing the potential by its cost, recording failure if there is no such edge. Calibration and the asymptotic direction of every resulting path can be tested by countably many measurable conditions. By Proposition~\ref{st:6.2} and strict convexity both properties hold almost surely for each prescribed slope. The triangle inequality also implies that the absolute value of every uncentered potential at a vertex is bounded by the distance from the origin to that vertex, uniformly in the slope.
+
+For a measurable family $a\mapsto F^a$ of continuous functions on $\R^2$ and $1\le p<\infty$, we define the seminorms
+\[
+\biggl(\int_{-m}^m\sup_{|s|,|x|\le m}|F^a(s,x)|^p\,da\biggr)^{1/p}\qquad(m\in\N).
+\]
+We write $L^p_{\mathrm{loc}}(da;C_{\mathrm{loc}}(\R^2))$ for the space of families for which all these seminorms are finite, identifying families that agree for almost every slope. We use the topology induced by these seminorms.
+
+\begin{theorem}\label{st:28.1}
+For each deterministic $a$, almost surely \eqref{eq:28.2} holds simultaneously for all choices of $z_T$ with $z_T/T\to-a$, with the same limit. For fixed $s$, the process $x\mapsto Z^a(s,x)-Z^a(s,0)$ has the law of a two-sided Brownian motion with variance rate two and drift $-2a$.
+
+Under the hypotheses of Theorem~\ref{st:27.1}, let $a_{j,N}\to a_j$ for each member of a deterministic countable list in each frame. Jointly with \eqref{eq:27.2}, we have convergence in law of the surfaces $Z_N^{a_{j,N}}$ to $Z^{a_j}$ in the product of the local uniform topologies. In frame $i$ we use $\mathcal{L}_i$ of \eqref{eq:27.2} in \eqref{eq:28.2}. The convergence holds jointly with that of $a\mapsto Z_N^a$ to $a\mapsto Z^a$ in $L^p_{\mathrm{loc}}(da;C_{\mathrm{loc}}(\R^2))$ for $1\le p<\infty$. These assertions include the countable families of frames in Theorem~\ref{st:27.1}.
+
+There exists a version of $a\mapsto Z^a$ that is right continuous with left limits in $C_{\mathrm{loc}}(\R^2)$ and almost surely continuous at each prescribed $a$.
+\end{theorem}
+
+The convergence in the slope parameter concerns the integrals in the preceding definition. In particular it does not imply convergence of the locations of individual jumps. We divide the proof of Theorem~\ref{st:28.1} into three parts.
+
+\subsection{Estimates for the modified costs and the variational identity}\label{sec:28.2}
+
+\begin{proof}[Proof of Theorem~\ref{st:28.1}, first part]
+Let $\widehat{Z}_N^a$ denote \eqref{eq:28.1} with $H^{[M],d_w}$ in place of $H^{d_w}$. In the measurable construction we take the targets at velocity $v^{[M]}(d_w)$, and set the auxiliary surface equal to zero if the label lies outside $(-\mu^{[M]}(1,0),\mu^{[M]}(1,0))$. On bounded sets of $a$ all the labels stay a fixed positive distance from these endpoints for large $N$, by \eqref{eq:23.2} and compactness of the range of $v$. The map $w\mapsto v^{[M]}(d_w)$ is strictly increasing, since it is a composition of two strictly decreasing maps. By \eqref{eq:23.16} we have $|v^{[M]}(d_w)-w|\le Ce^{-cM}$. In particular the modified velocities are uniformly bounded.
+
+\paragraph{Tightness}
+Let $U_N^a$ denote $\widehat{Z}^{[M],d_w}/(\alpha N^{1/3})$ in the central coordinates, with the same interpolation. Recall from Section~\ref{sec:23} that in $\widehat{Z}^{[M],d_w}$ we use the intercept $b(d_w)$ of the original law. Subtracting the two affine centerings, we find
+\begin{align*}
+\widehat{Z}_N^a(s,x)-U_N^a(s,x)&=\frac{(d_w-d_v)\beta N^{1/3}}{\alpha}x\\
+&\quad+\frac{N^{2/3}}{\alpha}\{f(w)-f(v)-d_w(w-v)\}s\\
+&=(-2a+o(1))x+(a^2+o(1))s.
+\end{align*}
+In the last line we used the Taylor expansion from Section~\ref{sec:27}. The errors are uniform on bounded sets of $a$. By \eqref{eq:23.2} the mean of $U_N^a$ tends to zero faster than any inverse power of $N$ in each polynomial box.
+
+For $1\le q<\infty$ and $0<\varepsilon<1/3$, applying \eqref{eq:23.5} with label $d_w$ and reference size $N$, we obtain
+\[
+\|U_N^a(t,y)-U_N^a(s,x)\|_q\le C_{q,\varepsilon}\{N^{-1/3+\varepsilon}+|t-s|^{1/3}+|y-x|^{1/2}+|t-s|^{1/2}\}.
+\]
+Indeed at the lattice sites the transverse displacement in the $w$ frame equals $\beta N^{2/3}(y-x-a(t-s))$. At interpolated points we apply the estimate at all pairs of neighboring vertices. A bounded lattice displacement contributes at most a constant times the first term on the right. Let $r\coloneqq\max(|t-s|,|y-x|)$. For $1/N\le r\le1$ the right side is bounded by $C_{q,\varepsilon}r^{1/3-\varepsilon}$. For $r<1/N$, domination of the score by the potential increment in both orders bounds each difference between adjacent sites by $C(M+1)$ before normalization. The partial derivatives of the bilinear interpolation within each lattice cell satisfy the same bound in the original coordinates. Integrating along the segment joining the two points, of lattice length $O(Nr)$, gives the deterministic bound
+\[
+C(M+1)N^{2/3}r\le C_\varepsilon r^{1/3-\varepsilon}
+\]
+after normalization.
+
+On a unit square let $D_j$ denote the largest absolute increment of $U_N^a$ across an edge of its dyadic grid of mesh $2^{-j}$. Summing the $q$-th powers of the preceding estimate over $O(2^{2j})$ edges, we obtain
+\[
+\|D_j\|_q\le C_{q,\varepsilon}2^{-j(1/3-\varepsilon-2/q)}.
+\]
+For $\varepsilon=1/24$, sufficiently large $q$, and $0<\gamma<1/3-\varepsilon-2/q$, it follows that $\sum_{j\ge0}2^{j\gamma}D_j$ is uniformly bounded in $L^q$. Two points at distance in $(2^{-k-1},2^{-k}]$ in maximum norm lie at most two grid steps apart after rounding down at level $k$. For either point, going from the approximation at level $j$ to that at level $j+1$ costs at most two steps of the finer grid. By continuity the increment between the two points is bounded by $C\sum_{j\ge k}D_j$. This proves the uniform moment bound for the $\gamma$-H\"older seminorm, independently of the position of the unit square in the allowed boxes. Since $U_N^a$ vanishes at the origin, covering compact sets by unit squares and applying Ascoli's theorem \cite[Theorem~45.4]{Mun00} proves tightness and bounds on all finite moments of the uniform norm on these sets.
+
+\paragraph{Increments along one row}
+For a fixed time, we take the nearest lattice row and subtract the value at its site nearest the central line. By stationarity the increments from this site have the law of the increments from the origin along row zero, with the deterministic drift computed above. For $k\asymp N^{2/3}$ we apply the second inequality of \eqref{eq:10.1} with radius $k$, and then \eqref{eq:1.2} with label $d_w$. As in \eqref{eq:23.6}, the expected maximum errors before scaling are bounded by $Ck^{1/4}\log(2+k)+Ck^{1/2-\gamma'}$ for some $\gamma'>0$. Both terms are $o(N^{1/3})$. By continuity of $D$ and $\beta(v)D(d_v)=2\alpha(v)^2$, the variance rate after Brownian scaling satisfies
+\[
+\beta(v)D(d_w)/\alpha(v)^2=2+o(1)
+\]
+as $N\to\infty$. Brownian sample paths are continuous, so their interpolations on meshes tending to zero converge locally uniformly. The modulus estimate proved above allows the rounding of both the row and the site where we subtract the value. This proves the Brownian row law for every subsequential limit along $a_N\to a$.
+
+\paragraph{The variational identity}
+In each frame we enlarge the list of slopes by all rational slopes and all constant slopes $a_j\pm2^{-k}$ with $k\ge1$. Fix a joint subsequential limit of the modified fields and surfaces, using the product tightness argument of Section~\ref{sec:27}. In one frame let $Z$ denote any limiting surface for a sequence of local slopes converging to $b$. Let $\mathcal{L}$ denote the landscape of that frame at local slope zero. We show that almost surely, simultaneously for all $s<t$ and $y\in\R$,
+\begin{equation}\label{eq:28.3}
+Z(t,y)=\sup_{x\in\R}\{Z(s,x)+\mathcal{L}(x,s;y,t)\}\qquad(s<t).
+\end{equation}
+First suppose that $s,t,y$ are rational with $s<t$. We round the terminal point to a lattice site $q=(i_q,\ell_q)$ and the earlier time to a lattice row $\ell_p$. Before scaling we have the exact identity
+\[
+H^{[M],d_w}(q)=\max_{i\in\Z}\{H^{[M],d_w}(i,\ell_p)-T^{[M]}((i,\ell_p),q)\}.
+\]
+Indeed, the triangle inequality gives the upper bound on each term in the maximum, and calibration gives equality at the first hit $p=(i_p,\ell_p)$ of that row by the backward ray from $q$. We can subtract the central affine function from the two potentials and its increment from the negative passage time in this identity.
+
+We first localize $p$ in a box of radius $CN$ about $q$. For $C$ large, a hit outside the box would give a chord whose direction is separated from the allowed downward directions by a fixed positive angle. For the original norm, strict convexity and continuity of the gradient imply a positive minimum separation of gradients on the compact set of pairs of unit vectors with such an angular separation. The same holds uniformly for all sufficiently large $M$. To see this, observe that the gradients for the modified norms converge uniformly on the unit circle by \eqref{eq:23.2} and the supporting plane inequalities. Any subsequential limit of the gradients along converging unit vectors supports the original norm at the limiting vector and equals its gradient there. We may therefore apply Proposition~\ref{st:6.1} at $q$ with a fixed sufficiently small tolerance and radius proportional to $N$. This proves the asserted localization with probability tending to one.
+
+To obtain the transverse scale, let $n$ be a sufficiently large fixed integer multiple of $N$. We translate the coordinates so that the two levels lie in $[0,n]$ and the line of velocity $w$ through $q$ passes within one lattice unit of the new origin. Define
+\[
+A\coloneqq n^{1/3}\quad\text{and}\quad W\coloneqq(i_q-i_p-w(\ell_q-\ell_p))/n^{2/3}.
+\]
+In this calculation $A$ denotes the scale of the score. For a function $V$ on the lattice, write $\Delta V\coloneqq V(q)-V(p)$. We apply \eqref{eq:24.3} with $d=d_w$ and $e=d_w+z/A$, for both $z=1$ and $z=-1$. Taking the sign for which $zW=-|W|$, using calibration at $d_w$ and domination at $e$, we find
+\[
+|W|\le C+A^{-1}\bigl(|\Delta\widehat{Z}^{[M],d_w}|+|\Delta\widehat{Z}^{[M],e}|\bigr),
+\]
+where $C$ bounds the quadratic term in \eqref{eq:24.3}. On the box of radius $CN$ the bound \eqref{eq:24.2} holds simultaneously at all radii up to $n^2$, in particular at a radius $C+|W|$ covering both points. With these estimates we obtain
+\[
+|W|\le C+X_N(1+|W|^{3/4})
+\]
+for some $X_N=O_{\Pb}(1)$. Since the exponent is strictly less than one, $W$ is tight. Returning from velocity $w$ to $v$ changes the transverse coordinate by a bounded amount in scaled units.
+
+For each positive integer $R$, the maximum restricted to the earlier row in scaled space $[-R,R]$ converges jointly with the terminal value to the corresponding compact maximum and $Z(t,y)$. Here we use uniform convergence on compact sets, the vanishing mesh and the positive time gap. The limiting maximum is bounded above by $Z(t,y)$. Equality is a closed condition on these two real values, so its limiting probability is at least the limsup of the probabilities of a first hit inside this interval by \cite[Theorem~2.1]{Bil99}. By tightness of the scaled hit, this lower bound tends to one as $R\to\infty$. This proves \eqref{eq:28.3} at the countably many rational arguments.
+
+We next show that there exists a finite random $C$ such that
+\begin{equation}\label{eq:28.4}
+|Z(t,y)+2by-b^2t|\le C(1+|t|+|y|)^{3/4}.
+\end{equation}
+At every integer point the $q$-norm on the left is bounded by $C_q(1+|t|+|y|)^{1/2}$, by applying the estimate for $U_N^a$ from zero and passing to the limit in truncated moments. The constant is independent of the integer point. By the same truncation we have uniform $q$-moment bounds on the oscillations of the centered process in unit squares. There are $O(1+j)$ such squares with the lower left corner at integer distance $j$ in maximum norm. By Markov's inequality the probability of violating the bound with constant one on at least one of them is at most $C_q(1+j)^{1-q/4}$. For $q>8$ these probabilities are summable. Enlarging the random constant to cover the finitely many exceptional squares proves \eqref{eq:28.4}.
+
+It remains to extend \eqref{eq:28.3} to all arguments. For $u=(x,s;y,s+h)$ with $h>0$, let $\|u\|$ denote the Euclidean norm. By \cite[Corollary~10.7]{DOV22}, almost surely there exists a finite random $C$ such that for all such $u$,
+\[
+|\mathcal{L}(x,s;y,s+h)+(x-y)^2/h|\le Ch^{1/3}\log^2(2+\|u\|+h^{-1}).
+\]
+Indeed, before taking the powers $4/3$ and $2/3$, both logarithms in that estimate are bounded by a constant times the logarithm above. On a compact set of $(s,t,y)$ with $s<t$, the bound \eqref{eq:28.4} and the negative quadratic term imply that the objective in \eqref{eq:28.3} tends to $-\infty$ uniformly as $|x|\to\infty$. The choice $x=0$ gives a uniform lower bound on the maximum. We may take all the maxima over a common random compact interval, which proves continuity in the parameters. This extends \eqref{eq:28.3} to all arguments on a single event of probability one. We intersect these events for the countable family of surfaces.
+\end{proof}
+
+\subsection{Identification of the stationary surfaces}\label{sec:28.3}
+
+\begin{proof}[Proof of Theorem~\ref{st:28.1}, second part]
+We show that \eqref{eq:28.3} and the increment laws determine the coupling of the surfaces with the landscape. In particular, any two sequences of slopes with the same limit give the same limiting surface in this coupling.
+
+\paragraph{Order of the increments}
+Almost surely for all $s<t$ and $x<y$, we have
+\[
+z\longmapsto\mathcal{L}(z,s;y,t)-\mathcal{L}(z,s;x,t)\quad\text{is nondecreasing.}
+\]
+To see this, fix starting sites $z_1<z_2$ on a common row and two terminal sites $x<y$ on another row of the modified open strip. Paths from $z_1$ to $y$ and $z_2$ to $x$ must intersect. This follows by applying the separation argument of Section~\ref{sec:2.4} in a rectangle with its sides beyond both finite paths. The intersection contains a common vertex on the square lattice. Interchanging the two tails at that vertex gives trials from $z_1$ to $x$ and $z_2$ to $y$ of the same total cost. Minimizing again can only lower this sum, and the affine centerings cancel. For rational arguments we round both starting sites to the same row and both terminal sites to the same row. By Theorem~\ref{st:25.1}, we obtain the inequality in the limit. We used the modified open strip here to avoid imposing the open-strip tail condition on the original costs. Continuity extends the inequality to all arguments.
+
+Let $b$ be the limiting slope of one of the surfaces. We show that every maximizing start $z$ in \eqref{eq:28.3} from time $-T$ to $(s,x)$ satisfies $z/T\to-b$, uniformly as $(s,x)$ varies over a compact set. Completing the square in the deterministic part of the objective, we find
+\[
+-2bz-b^2T-\frac{(x-z)^2}{T+s}=b^2s-2bx-\frac{(z-x+b(T+s))^2}{T+s}.
+\]
+By \eqref{eq:28.4} and the preceding landscape estimate, for large $T$ the remaining terms are bounded in absolute value by
+\[
+C\{(1+T+|z|)^{3/4}+T^{1/3}\log^2(2+T+|z|)\}.
+\]
+This expression is $o(T+z^2/T)$ uniformly in $z$. For $|z|\le T$ we divide by $T$, and for $|z|>T$ we divide by $z^2/T$ and use that $\log^2(2+2r)/r^2$ decreases for large $r$. Whenever $z/T$ stays outside a fixed neighborhood of $-b$, the loss in the completed square dominates a positive multiple of $T+z^2/T$ for all large $T$. Comparing to the trial $z=x-b(T+s)$ proves the claim.
+
+We next show that the increments of the limiting surfaces are nonincreasing in the limiting slope. Let $Z_1,Z_2$ be limiting surfaces in the same landscape with limiting slopes $b_1<b_2$. For $x<y$, let $z_1$ maximize the objective for $Z_1(s,x)$ and $z_2$ that for $Z_2(s,y)$, both from time $-T$. For all large $T$ we have $z_1>z_2$. Comparing to the trials $z_1$ at $y$ and $z_2$ at $x$, we obtain
+\begin{align*}
+Z_1(s,y)-Z_1(s,x)&\ge\mathcal{L}(z_1,-T;y,s)-\mathcal{L}(z_1,-T;x,s)\\
+&\ge\mathcal{L}(z_2,-T;y,s)-\mathcal{L}(z_2,-T;x,s)\\
+&\ge Z_2(s,y)-Z_2(s,x).
+\end{align*}
+In the second line we used monotonicity in the starting site. This comparison holds simultaneously in $s,x,y$.
+
+\paragraph{Recovery from the landscape on one row}
+Fix a limiting slope $a$ in the original list and a limiting surface at this slope. For a fixed rational time $s$, let $B_b$ denote the increment of the surface of slope $b$ along the row at time $s$, measured from spatial position zero. We use the chosen surface at $b=a$ and the auxiliary surfaces at $b=a\pm\delta$, where $\delta\coloneqq2^{-k}$ with $k\ge1$. For every $x<y$, the increment of $B_a$ from $x$ to $y$ lies between the corresponding increments of $B_{a-\delta}$ and $B_{a+\delta}$. In particular $B_{a-\delta}-B_{a+\delta}$ is nondecreasing and vanishes at zero. Its expected increment over $[-R,R]$ equals $8R\delta$, by the drifts of the Brownian rows. The increment bounds both $\|B_{a\pm\delta}-B_a\|_{C([-R,R])}$ from above. Summing the expectations in $k$, we conclude that both distances tend to zero almost surely, simultaneously for all positive integers $R$ and rational $s$.
+
+For a starting position $z$ at time $-T<s$, define
+\[
+D_{T,z}(x)\coloneqq\mathcal{L}(z,-T;x,s)-\mathcal{L}(z,-T;0,s).
+\]
+We claim that for fixed $R,\delta$, for all sufficiently large $T$ and all $|z/T+a|<\delta/2$,
+\[
+B_{a+\delta}(x)\le D_{T,z}(x)\le B_{a-\delta}(x)\qquad(0\le x\le R).
+\]
+The inequalities reverse for $-R\le x\le0$. Indeed, the maximizing start for the surface of slope $a-\delta$ at zero lies to the right of $z$. Using that start at $x\ge0$ and applying monotonicity in the starting position gives the upper bound. For the lower bound, a maximizing start for slope $a+\delta$ at $x$ lies to the left of $z$ uniformly in $0\le x\le R$, and we use that start at zero. For $x\le0$ we use the maximizing start at zero for $a+\delta$ and the maximizing start at $x$ for $a-\delta$.
+
+Letting $k\to\infty$ proves local uniform convergence to $B_a$ along every choice of $z=z_T$ in \eqref{eq:28.2}. We also need a bound outside the compact interval. The upper bounds for $D_{T,z}$ on the two half-lines use only the maximizing starts at zero. For one fixed $\delta$, once $T$ is large and $|z/T+a|<\delta/2$, both upper bounds hold on the entire respective half-lines. By \eqref{eq:28.4} we have $D_{T,z}(x)\le C(1+|x|)$ for all $x$, for a finite random $C$.
+
+\paragraph{Recovery on the entire plane}
+We fix a compact set of terminal space-time points containing the origin. Let $s$ be a rational time strictly before all times in this set. By simultaneous composition \cite[Lemma~10.8]{DOV22}, for all sufficiently large $T$,
+\[
+\mathcal{L}(z_T,-T;y,t)-\mathcal{L}(z_T,-T;0,s)=\sup_x\{D_{T,z_T}(x)+\mathcal{L}(x,s;y,t)\}.
+\]
+The linear upper bound, the landscape estimate and the trial $x=0$ allow us to take these suprema over a common compact interval. Let $Z$ denote the chosen limiting surface of slope $a$. Using $B_a(x)=Z(s,x)-Z(s,0)$ and \eqref{eq:28.3}, we find that the last display converges uniformly to $Z(t,y)-Z(s,0)$. Subtracting the same formula at $(0,0)$ proves \eqref{eq:28.2} in this coupling, with limit $Z$, since $Z(0,0)=0$.
+
+We verify that the event and limit in \eqref{eq:28.2} are measurable in the landscape. To define the limit as a measurable function, we use integer $T$ and $z_T=-aT$, replacing each terminal time $t$ by $\max(t,1-T)$ so the function is defined on the entire plane. We assign zero if the sequence fails to converge locally uniformly. This construction is jointly measurable in $a$ and the landscape. For a fixed $a$, on each square $[-m,m]^2$ and for each rational accuracy $\eta>0$, require the existence of a positive rational $\delta$ and an integer $T_0>m$ such that for all rational pairs $(T,z)$ with $T>T_0$ and $|z/T+a|<\delta$, the uniform error in \eqref{eq:28.2} is at most $\eta$. Continuity extends these tests to all real pairs in the open set. If this condition fails, we can select $T\to\infty$ and $z/T\to-a$ violating convergence on the square. This gives the asserted measurability by countably many tests.
+
+It follows that \eqref{eq:28.2} holds with the stated quantifiers under the standard landscape law. Each coordinate of each joint subsequential limit is now determined by the corresponding central landscape. This proves the joint convergence for countably many prescribed slopes at the modified law.
+
+\paragraph{One-sided limits as the slope varies}
+On a single event of probability one, we use \eqref{eq:28.2} and the increment order at all rational slopes. Fix a rational earlier time $s$ and a positive integer $R$, and define $I_b\coloneqq B_b(R)-B_b(-R)$ for rational $b$. For $b_1<b_2$ we have
+\[
+\|B_{b_1}-B_{b_2}\|_{C([-R,R])}\le I_{b_1}-I_{b_2}.
+\]
+On any bounded interval of slopes the monotone numbers $I_b$ are bounded by their values at two rational slopes outside the interval. They have one-sided limits at every slope. By completeness, the functions $B_b$ have one-sided limits locally uniformly in space. The same two outer rows give a common linear upper bound on the whole line by the increment order on the two half-lines and \eqref{eq:28.4}.
+
+We next construct a right continuous version with left limits. On a compact space-time square containing zero we take $s$ strictly before the square. We apply \eqref{eq:28.3} to each function $B_b$ and subtract the value of the resulting function at the origin. The common linear bound localizes all maxima to a common compact interval. The operation preserves the one-sided limits, which agree on overlapping squares because they are limits of the same surfaces. We define the desired version by the right-hand limits along the rationals. Indeed, the oscillation of the rational values on sufficiently short open intervals on either side of a given slope is arbitrarily small in each compact norm. This remains true for their right-hand limits inside the intervals, which proves right continuity and the existence of left limits. Approximation strictly from above along dyadic meshes gives measurability.
+
+At any prescribed real $a$ we adjoin its surface and pairs of rational slopes approaching $a$ from either side with summable separations. Since $\E(I_{b_1}-I_{b_2})=4R(b_2-b_1)$, both one-sided limits agree almost surely with $B_a$. By \eqref{eq:28.3} we have agreement for the entire surface. This proves continuity at each prescribed slope almost surely. By Fubini, the right continuous version agrees with the jointly measurable limit constructed above for almost every slope almost surely.
+\end{proof}
+
+\subsection{Removing the cutoff and integrating over slopes}\label{sec:28.4}
+
+\begin{proof}[Proof of Theorem~\ref{st:28.1}, conclusion]
+We start with a comparison in a lattice box of radius proportional to $N$. We also use this estimate in Section~\ref{sec:30} to control all the visits of a geodesic to a given row.
+
+\paragraph{Comparison of the two potentials}
+We may translate the coordinate origin to any deterministic lattice site. We use coordinates relative to this origin and define $u(i,\ell)\coloneqq(i-v\ell)/N^{2/3}$. For any fixed $C>0$ and any deterministic label $e$ in a compact interior interval, possibly varying with $N$, we claim that
+\begin{equation}\label{eq:28.5}
+\max_{|p|_\infty\le CN}\frac{|H^e(p)-H^{[M],e}(p)|}{N^{1/3}(1+|u(p)|)^{3/4}}\longrightarrow0\quad\text{in probability.}
+\end{equation}
+This estimate is uniform for one deterministic choice of $e$ at a time.
+
+We first represent both potentials through the first hits of a distant row. Let $\ell_*\coloneqq-\lceil(C+2)N\rceil$, $q_i\coloneqq(i,\ell_*)$ and $p_*\coloneqq q_0$. We apply Proposition~\ref{st:6.1} at the $O(N^2)$ starting sites of the box with fixed tolerance and radius proportional to $N$. By the angular separation proved in the first part, with probability tending to one all first hits of row $\ell_*$ by the backward rays for both laws satisfy $|i|\le C_1N$. A more distant hit would force a chord separated by a fixed angle from all the allowed downward directions when $C_1$ is sufficiently large. On this event, by calibration,
+\[
+H^e(p)-H^e(p_*)=\max_{|i|\le C_1N}\{H^e(q_i)-H^e(p_*)-T(q_i,p)\}
+\]
+and we have the same identity with $H^{[M],e}$ and $T^{[M]}$ in place of $H^e$ and $T$.
+
+By the second inequality in \eqref{eq:10.1} at radius $\lceil C_1N\rceil$, the expected maximum discrepancy of the row increments measured from $p_*$ is at most $CN^{1/4}\log(2+N)=o(N^{1/3})$. Here the two horizontal centerings are identical. For the passage times we return to the proof of Theorem~\ref{st:2.4}. Let $R\coloneqq\lceil C_3\log(2+N)\rceil$ for a sufficiently large fixed $C_3$. From a site $p$ we consider the eight trials in that proof, two in each direction to distance $8R$. We define $D_p$ to be the minimum of their costs computed with edge weights $W+1$. By the path length and square perimeter estimates there, with probability tending to one we have
+\[
+|T(q_i,p)-T^{[M]}(q_i,p)|\le C_2\log(2+N)+D_{q_i}+D_p
+\]
+simultaneously for all the pairs under consideration. Indeed the pairs are in a box of radius $O(N)$, their level differences exceed $N$, and the bounds in that proof allow a union over $O(N^4)$ pairs before we estimate $D_{q_i}$ and $D_p$.
+
+Fix $\varepsilon>0$. For $z\ge\varepsilon N^{1/3}$, the probability that both trials in one direction cost more than $z$ is at most
+\[
+2S(z/8)+\{CRS(z/(CR))\}^2=o(z^{-5/4})
+\]
+uniformly on this range. The first term bounds the probability that the two common steps cost more than $z/2$. For the second term we use independence of the continuations. Uniformity follows from $R=O_\varepsilon(\log z)$, \eqref{eq:1.3} and the extra power of the tail after squaring. Since the four directions have disjoint edge sets,
+\[
+\sup_p\sup_{z\ge\varepsilon N^{1/3}}z^5\Pb(D_p>z)\longrightarrow0.
+\]
+For the $O(N)$ sites $q_i$ we use the threshold $\varepsilon N^{1/3}$. The set of sites $p$ with $j\le|u(p)|<j+1$ in our box has cardinality at most $C'N^{5/3}$. In this set we use the threshold $\varepsilon N^{1/3}(1+j)^{3/4}$. The sum of the failure probabilities is bounded by a sequence tending to zero times $\sum_{j\ge0}(1+j)^{-15/4}$. Comparing the two maxima and then subtracting the same two representations at the origin proves \eqref{eq:28.5}.
+
+On each compact set in \eqref{eq:28.1} the weight in \eqref{eq:28.5} is bounded at every interpolation vertex. By \eqref{eq:28.5} at $e=d_w$ and a union bound we obtain joint convergence for finite lists in the original law. The argument in Section~\ref{sec:27} extends this conclusion to countable lists.
+
+\paragraph{A uniform bound over a slope interval}
+Let $K\subset\R^2$ be compact and $m>0$. We show that
+\begin{equation}\label{eq:28.6}
+\operatorname*{ess\,sup}_{|a|\le m}\|Z_N^a\|_{C(K)}=O_{\Pb}(1).
+\end{equation}
+We may include in this supremum the values at any additional deterministic countable set of slopes in $[-m,m]$. By enlarging $K$ we may assume that it contains the origin. Fix $s$ at least one unit earlier than all times in $K$. Let $\ell\coloneqq\lfloor Ns\rfloor$ and $p_*\coloneqq(i_0,\ell)$, with $i_0$ a nearest integer to $v\ell$. For the rest of this estimate we allow lattice sites as arguments of the rescaled fields and surfaces, evaluating them at the corresponding scaled points. Define
+\[
+h^a(i)\coloneqq Z_N^a(i,\ell)-Z_N^a(p_*),\qquad a_-\coloneqq-m-1\quad\text{and}\quad a_+\coloneqq m+1.
+\]
+We show that there exist nonnegative errors $\varepsilon_N$ such that with probability tending to one, simultaneously for all $i\in\Z$, almost every $|a|\le m$ and all slopes of the prescribed list,
+\begin{equation}\label{eq:28.7}
+h^a(i)\le\max\{h^{a_-}(i),h^{a_+}(i)\}+\varepsilon_N\quad\text{with}\quad\varepsilon_N=o_{\Pb}(1).
+\end{equation}
+
+Let $L\coloneqq\lceil C\log(2+N)\rceil$. We first prove \eqref{eq:28.7} with zero error for $|i-i_0|\ge L$. We apply the finite-geodesic conclusion of Proposition~\ref{st:6.1} at $p_*$ with radius $L/4$ and at each $(i,\ell)$ with $|i-i_0|\ge L$ with radius $|i-i_0|/4$. We use a tolerance small enough to separate the allowed downward directions from horizontal chords. The sum of the exponential failure probabilities tends to zero. The resulting comparison holds for every finite truncation of every ray through the indicated sites. Letting the truncation length tend to infinity, we see that the last return to the row from either of two such sites lies within $|i-i_0|/4$ of its starting site. In particular we have taken no union bound over labels. By Fubini and countability, the calibration and directional properties hold at every site for almost every slope, for the two outer slopes and for the additional list.
+
+For two such slopes we use the comparison of Section~\ref{sec:23.1}. The last visits of the rays to the row occur in the order of their two starting sites. The ray of the larger label from the left site and the ray of the smaller label from the right site are in reversed order on sufficiently low rows. They meet. Calibration on each ray and domination for the other potential imply that the increment from left to right is nondecreasing in the label. Since $d_w$ decreases with $a$, the difference from $p_*$ lies between the two outer differences, also when $p_*$ is the site on the right. This proves \eqref{eq:28.7} with zero error for $|i-i_0|\ge L$.
+
+For $|i-i_0|<L$, let $S_L$ denote the sum of the horizontal edge costs between $(i_0-L,\ell)$ and $(i_0+L,\ell)$. Each uncentered difference is bounded in absolute value by $S_L$. We may take
+\[
+\varepsilon_N\coloneqq\frac{2S_L+2|d_v|L}{\alpha N^{1/3}}.
+\]
+By \eqref{eq:1.3} we have $\E\varepsilon_N=O(N^{-1/3}\log(2+N))$, as needed.
+
+We now deduce \eqref{eq:28.6} from \eqref{eq:28.7}. For every vertex $p$ entering the interpolation on $K$, define $D^a(p)\coloneqq Z_N^a(p)-Z_N^a(p_*)$. Using the first hit of row $\ell$ as above, this time with no restriction on the horizontal coordinate, we have
+\[
+D^a(p)=\sup_{i\in\Z}\{h^a(i)+M_N^v((i,\ell);p)\}.
+\]
+Testing $i=i_0$ for the lower bound and using \eqref{eq:28.7} for the upper bound gives
+\[
+M_N^v(p_*;p)\le D^a(p)\le\max\{D^{a_-}(p),D^{a_+}(p)\}+\varepsilon_N.
+\]
+Since the time gap is bounded below in scaled units, both bounds are tight uniformly over the indicated vertices by Theorem~\ref{st:27.1} and convergence of the two outer surfaces. Subtracting $D^a(0)$ and interpolating by nonnegative weights summing to one proves \eqref{eq:28.6}.
+
+\paragraph{Integration in the local slope}
+Fix an integer $m\ge1$ and let $K\coloneqq[-m,m]^2$. We first note that
+\[
+\lim_{\delta\downarrow0}\limsup_{N\to\infty}\sup_{\substack{|a|,|b|\le m+1\\|a-b|\le\delta}}\E\min\{1,\|Z_N^a-Z_N^b\|_{C(K)}\}=0.
+\]
+Otherwise we could extract a sequence of deterministic pairs converging to a common slope with the expectations bounded below by a positive constant. This contradicts the joint convergence just proved, since the two limiting surfaces coincide. The same estimate holds for the limiting surfaces by passing to the limit for each fixed pair before taking the supremum.
+
+For $k\ge1$ define $a^{(k)}\coloneqq2^{-k}\lfloor2^ka\rfloor$. At fixed $k$ the processes with $a$ replaced by $a^{(k)}$ converge jointly with the fields and listed coordinates by the countable-list assertion, since each compact interval of slopes requires only finitely many values. By Tonelli's theorem the preceding estimate implies that
+\[
+\lim_{k\to\infty}\limsup_{N\to\infty}\E\int_{-m}^m\min\{1,\|Z_N^a-Z_N^{a^{(k)}}\|_{C(K)}\}\,da=0.
+\]
+On the event where the supremum in \eqref{eq:28.6} on $[-m-1,m+1]$, including the dyadic slopes, is bounded by $B\ge1$, the integral of the $p$-th power of the error is at most $(2B)^p$ times this truncated integral. The limiting right continuous version is almost surely bounded in $C(K)$ on this interval since it has one-sided limits everywhere. The same approximation holds for it. Choosing $B$ large and applying Markov's inequality proves convergence of the approximation errors to zero in probability for each seminorm.
+
+Finally, these random functions are measurable in the indicated spaces. On each square, joint measurability and continuity in the space-time variables give measurability into $C(K)$ by rational evaluations. Distances in $L^p$ to a countable dense set of simple functions are measurable by integration. Local membership follows from the distance bound on finite vertex sets for each $N$ and the one-sided limits for the limiting process. The compatible restrictions to nested squares form a closed subspace of the product of the corresponding separable Banach spaces. In a product metric with summable weights and distances truncated at one, we may discard a tail of arbitrarily small weight. The approximation in probability therefore holds in this metric. By the approximation theorem \cite[Theorem~3.2]{Bil99} applied to the rounded processes, we obtain joint convergence with all the listed coordinates. Finite restrictions and product tightness as in Section~\ref{sec:27} include countably many frames.
+\end{proof}

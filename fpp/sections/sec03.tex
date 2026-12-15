@@ -1,0 +1,373 @@
+\section{Local observations and conditional probabilities for crossings}\label{sec:3}
+
+In Lemma~\ref{st:4.2} we use log concavity to control the probability that a crossing has small score. The original edge density need not be log concave. In fact, its support need not contain an interval. The purpose of this section is to construct a conditioning under which we can apply a log concavity argument, and to relate probabilities before and after conditioning. The quantitative comparison is Lemma~\ref{st:3.6}.
+
+The construction has two parts. First, by revealing some local information about the costs we leave a collection of pairs of edges whose cost sums are conditionally independent and uniform. We arrange that the cost of a minimizing path depends on each such pair through its sum, up to a bounded error. Second, we bound the effect of the information that we revealed. For this step we bound the probability that a minimizing path uses a given edge in terms of the probability that it uses one of the pairs nearby. Local modifications forcing the use of a prescribed pattern also occur in the work of Jacquet \cite{Jac25}. The comparison we need here concerns the sum of \emph{squares} of edge probabilities, and must hold for mixtures over paths. In this section absolute continuity and a finite first moment suffice. Fix the exponents $B,c>0$. We may increase $M_0$ by a fixed amount depending on these exponents.
+
+\begin{definition}
+We use an admissible cap at size $n$. Fix a finite lattice rectangle with the horizontal edges of the bottom and top rows deleted. We assume that it contains at most $n^B$ edges and that both dimensions exceed a sufficiently large fixed constant. We call the product of the edge laws $\nu_M$ on this rectangle the \emph{ordinary law}. Let $\mathcal{D}$ denote the sites strictly between the two end rows. We call an edge \emph{interior} if both of its endpoints belong to $\mathcal{D}$.
+
+Fix a nonempty list of allowed pairs $(i,j)$ of bottom and top stations. We assume every crossing for this list has at least $n^c$ steps. For real offsets $b_{ij}$ and an array of edge costs $x=(x_e)_e$, we define
+\[
+R(x)\coloneqq\max_{i,j,P:i\to j}\Bigl(b_{ij}-\sum_{e\in P}x_e\Bigr)
+\]
+where the maximum is over the listed pairs and the simple open crossings $P$ from $i$ to $j$. We call a maximizing crossing an \emph{optimizer}. For an individual crossing we call the quantity in parentheses its score. For end rows $0,m$, the choice $b_{ij}=-d(j-i)-mb(d)$ recovers the score of Section~\ref{sec:2.1}.
+
+By a \emph{product observation} $I$ we mean a list of independent random variables, called the \emph{base variables}, from which we sample a cost array $X$ using additional independent random variables. We require $X$ to have the ordinary law after averaging over $I$. In this section and the next we write $\mathcal{T}$ and $\Pb_I$ for conditional expectation and probability given $I$.
+
+We call the coordinates of $X$ left random given $I$ the \emph{hidden} coordinates. We group them into disjoint pairs, which we call \emph{active pairs}. We use the term \emph{filling} for one joint draw of the hidden coordinates given $I$. We define the \emph{proxy} $\widehat{X}$ by replacing the two costs in each active pair by half their sum, leaving all other costs unchanged.
+\end{definition}
+
+The following constructions depend only on the graph, the law and the size parameters. We can use a single observation for all deterministic choices of pairs of stations and offsets. The exceptional sets for a particular estimate may depend on the test. We give separate constructions for bounded and unbounded support, as illustrated in Figure~\ref{fig:1}.
+
+\subsection{Bounded support}\label{sec:3.1}
+Suppose $L_*<\infty$ and let $b\coloneqq L_*$. Any segment of an optimal crossing with both ends in $\mathcal{D}$ costs at most as much as any replacement walk in $\mathcal{D}$. The replacement preserves the endpoints of the crossing and we can erase loops.
+
+We assign each interior edge to its lexicographically smaller endpoint. For an even integer $L$ suppose both dimensions of $\mathcal{D}$ are at least $3L$ steps. For $z\in\mathcal{D}$ let $B_z$ denote the square of side $L$ steps centered at $z$, translating each coordinate interval minimally to fit in $\mathcal{D}$. A path in $\mathcal{D}$ leaving $B_z$ from $z$ must first take at least $L/2$ steps inside the square. Indeed, every side through which it can leave is at least this far away. When we pair two edges incident to a vertex, we call their common endpoint the \emph{center} of the pair. By \emph{equal splitting} we mean the replacement of both costs by their average.
+
+\begin{lemma}\label{st:3.1}
+For sufficiently small $\varepsilon>0$ there exist arbitrarily large $L$ with bounded successive gaps for which the edges inside each $B_z$ admit a product of single-edge and disjoint paired laws with the following properties.
+\begin{enumerate}
+\item We call this product the \emph{pattern law}. It is dominated by a finite constant, allowed to depend on $L$, times the ordinary law. The two edges in each pair are opposite edges incident to one vertex, and their sum is uniform on a fixed nondegenerate interval. Pair centers have maximum-norm separation at least six.
+\item In any realization every optimizer uses both members of each pair or neither. The same is true after equal splitting. A turn using just one is excluded by a strictly cheaper bypass on a unit square.
+\item Suppose every simple path of $m\coloneqq\lfloor L/4\rfloor$ steps in the square in the original table costs at least $am+\varepsilon L$. If some optimizer uses an edge assigned to $z$, then replacing the internal edges of $B_z$ by the specified pattern, with either splitting, forces every new optimizer to use a pair in it.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $u\coloneqq b-a>0$. For an integer $H\ge4$ let $L\coloneqq2H+12m'$ with integer $m'$ large. In the square obtained by moving each side inward by $H$ steps, we take the horizontal and vertical lines of a grid of spacing twelve, including its four boundary lines. We call the segments between consecutive intersections \emph{roads} and their constituent edges \emph{road edges}. At the midpoint of every twelve-step interval between consecutive grid intersections we pair the two incident road edges. These centers have the stated separation.
+
+We first prescribe ranges for the costs and prove (ii). Fix $\sigma,\eta>0$, to be chosen below. We prescribe costs for the road edges in $(a,a+\sigma)$ and for all other edges in $(b-\eta,b)$, with the following exceptions. For each possible turn at a pair center, we require that the costs of the other two edges of its unit square lie in $[a+u_0,a+u/4]$. Here $u_0>0$ is small enough that the interval has positive probability. This is possible by the essential infimum and atomlessness. All prescribed bypasses are internal, their edges are off the roads and they use no perpendicular edge incident to a pair center. The prescriptions for distinct centers are disjoint. For $\eta<u/4$, a turn at a center costs at least $2a+3u/4$, whereas its bypass costs at most $2a+u/2$. A simple optimizer cannot terminate there or immediately retrace a step. This proves (ii), including after equal splitting.
+
+We next choose the laws within these ranges and prove (i). For each unpaired edge we use the ordinary law conditioned on the indicated range. Let $\rho$ denote the density of $\nu_M$. We choose a nonzero bounded measurable function $0\le\psi\le\rho$ supported on a compact subinterval of $(a,a+\sigma)$. We can choose $\psi$ with positive integral by exhausting the interval by compact intervals and truncating the density. The convolution $\psi*\psi$ is continuous, since a translation error in one factor in $L^1$ is multiplied by at most $\|\psi\|_\infty$ in the other. Translation continuity follows first for step functions on bounded intervals and then by $L^1$ approximation. Since the convolution has positive integral, there exists a compact interval $I_0\subset(2a,2a+2\sigma)$ of positive length on which $\psi*\psi$ is bounded below by a positive constant. For each pair with costs $u_1,u_2$ we prescribe the density
+\[
+\frac{\psi(u_1)\psi(u_2)\1_{\{u_1+u_2\in I_0\}}}{|I_0|\,(\psi*\psi)(u_1+u_2)}
+\]
+when $u_1+u_2\in I_0$, and zero otherwise. Indeed, for $s\in I_0$ the integral of the numerator over $u_1$ with $u_2=s-u_1$ equals $(\psi*\psi)(s)$. The density of the sum is therefore $1/|I_0|$ on $I_0$. Since $\psi\le\rho$, the density of the pair is bounded above by a fixed multiple of $\rho(u_1)\rho(u_2)$. Taking the product over the finite square proves (i).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[black!25] (0,0) rectangle (4,2);
+\draw[black!25] (1,0)--(1,2) (2,0)--(2,2) (3,0)--(3,2) (0,1)--(4,1);
+\draw[line width=1.4pt,dashed,color={rgb,255:red,152;green,63;blue,37}] (2,0)--(2,2);
+\draw[line width=1.4pt,color={rgb,255:red,22;green,59;blue,89}] (1,1)--(3,1);
+\draw[line width=1.4pt,color={rgb,255:red,0;green,100;blue,91}] (1,1)--(1,2)--(2,2);
+\foreach \p in {(1,2),(2,2),(1,1),(2,1),(3,1)} \fill \p circle (1.5pt);
+\node[above] at (2,2) {$x$};
+\node[below] at (1,1) {$y$};
+\node at (1.78,0.78) {$v$};
+\node at (2,-0.4) {\small Bounded support};
+\end{scope}
+\begin{scope}[xshift=6.9cm]
+\draw[black!25] (0,0) rectangle (4,2);
+\draw[black!25] (1,0)--(1,2) (2,0)--(2,2) (3,0)--(3,2) (0,1)--(4,1);
+\draw[line width=1.4pt,dashed,color={rgb,255:red,152;green,63;blue,37}] (2,1)--(2,2) (2,1)--(3,1);
+\draw[line width=1.4pt,color={rgb,255:red,22;green,59;blue,89}] (1,1)--(2,1)--(2,0);
+\draw[line width=1.4pt,color={rgb,255:red,0;green,100;blue,91}] (1,1)--(1,2)--(3,2)--(3,1);
+\foreach \p in {(1,2),(3,2),(2,1)} \fill \p circle (1.8pt);
+\foreach \p in {(2,2),(1,1),(3,1),(2,0)} \filldraw[fill=white,draw=black] \p circle (1.8pt);
+\node[below] at (1,0.95) {$y$};
+\node at (2.22,0.78) {$v$};
+\node[below] at (3,0.95) {$x$};
+\node at (2,-0.4) {\small Unbounded support};
+\end{scope}
+\end{tikzpicture}
+\caption{In each panel let $v$ denote the common endpoint of the blue edges, which form an active pair. Let $x$ and $y$ denote the indicated neighbors. Dashed edges have high cost. On the left the path $x,v,y$ costs more than the two green edges. On the right the edge from $x$ to $v$ alone costs more than the four green edges followed by the edge from $y$ to $v$. The two black vertices on the green path are at lattice distance two from $v$.}\label{fig:1}
+\end{figure}
+
+Let $\mathcal{D}_0$ denote the square enclosed by the outermost roads, enlarged by one step in all directions. Points in $\mathcal{D}_0$ at lattice distance $r$ can be joined inside $B_z$ at cost at most $(a+\sigma)r+C_1b$. To see this, note that each point can reach a nearest grid intersection in a bounded number of steps, and we can join any two grid intersections along roads using as many steps as their lattice distance. For arbitrary points of $B_z$ the same comparison holds with $C_1b(H+1)$ in place of $C_1b$.
+
+We now prove (iii). We consider the graph obtained by deleting the paired edges from the roads. Every remaining road component contains at most one intersection and has arms of length at most six. An optimizer avoiding all pairs can therefore use at most $24$ consecutive road edges. Let $c_0\coloneqq\min(u/2,u_0)>0$. Every edge outside the roads costs at least $a+c_0$. By a visit to a square we mean a maximal consecutive portion of the path in the square. Within one visit of this optimizer to $B_z$, the segment between its first and last contacts with $\mathcal{D}_0$, of length $r'$, costs at least $ar'+c_0(r'-24)/25$, even if it leaves $\mathcal{D}_0$ in between. Comparing with the path along the roads between the same two sites at distance at most $r'$ shows $r'\le C_2$ for $\sigma<c_0/100$, independently of $H,L,\eta$.
+
+Between its first and last contacts with $B_z$ an optimizer costs at most $2bL$ by an internal coordinate trial. Every visit reaching $\mathcal{D}_0$, except possibly the first, uses at least $H-1$ edges outside the interior edge set of $\mathcal{D}_0$, each costing at least $b-\eta\ge b/2$. It follows that there are at most $1+4L/(H-1)$ such visits. On each of the visits reaching $\mathcal{D}_0$, the saving on edges internal to $\mathcal{D}_0$ is at most $bC_2$. On every other edge of the square we save at most $\eta$. Since a simple path uses each edge at most once, we have the following upper bound on the cost decrease of a new optimizer which avoids all pairs.
+\begin{equation}\label{eq:3.1}
+bC_2(1+4L/(H-1))+8\eta(L+1)^2.
+\end{equation}
+The second term bounds all decreases outside the internal edges of $\mathcal{D}_0$.
+
+The old optimizer in (iii) passes through $z$, and its interior portion spans $\mathcal{D}$ vertically. It leaves $B_z$ in at least one direction along the path. It contains $m$ consecutive steps in the square. Between its first and last contacts with $B_z$, at distance $r\le2L$, its old cost is therefore at least $ar+\varepsilon L$. We replace this entire portion by the path along the roads between the same contacts, with the bounded connections at both ends described above. All edges of the old path outside that portion are unchanged. We take $\sigma<\varepsilon/16$ as well, then $H$ large, then $m'$ large and finally $\eta$ small enough depending on $L$. The trial improves by at least $\varepsilon L/2$, while \eqref{eq:3.1} is strictly smaller. The offsets are unchanged in each comparison. This excludes every optimizer avoiding the pairs, even if its endpoints differ from those of the original optimizer. This proves (iii).
+\end{proof}
+
+\begin{lemma}\label{st:3.2}
+There exists a product observation $I$ such that $X$ has the ordinary product marginal and only active pairs as above are random conditionally on $I$, independently with their prescribed laws. The active centers have mutual maximum-norm separation at least six. We have $R(X)=R(\widehat{X})$ and, given $I$, this common score is a maximum of affine functions with nonpositive coefficients of the independent uniform sums. Changing one base coordinate affects conditional sampling only within a bounded neighborhood.
+\end{lemma}
+
+\begin{proof}
+We take an ordinary product array $Y=(Y_e)_e$ and independent uniforms $U_z,V_z$ on $[0,1]$ for $z\in\mathcal{D}$ as the base variables. Fix $0<\kappa<1$. We call $z$ a \emph{proposal} if $U_z<\kappa$. We retain the proposals having no other proposal within maximum-norm distance $4L$. The corresponding squares have mutual distance at least $2L$, and are fixed given the proposal uniforms. Let $r_z$ denote the density of the pattern law relative to ordinary costs on $B_z$. We choose $c_*>0$ small enough that $c_*r_z\le1/2$ for every $z$. We call a retained square \emph{active} if $V_z<c_*r_z(Y|_{B_z})$. Activation given retention has probability $c_*$. We redraw all pairs in an active square from their prescribed laws using independent fresh variables, preserving all other entries of $Y$.
+
+We first condition on the proposals and the activation decisions. Since we integrate out the uniforms $V_z$, the old entries in each active square already have the law in Lemma~\ref{st:3.1}. The squares are conditionally independent of one another and of the exterior. The replacement preserves this conditional distribution and hence the ordinary marginal after averaging. Given the whole base list, including the old values of the redrawn entries, only the redrawn pairs remain random. The bypasses in Lemma~\ref{st:3.1} work in either splitting. An optimizer in either table has exactly the same score as a trial in the other because it uses complete pairs. The equal-split score of every fixed path is affine in the sums with nonpositive coefficients. The proposal radius and size of each square bound every possible change in the sampling rule caused by one base coordinate.
+\end{proof}
+
+\subsection{Unbounded support}\label{sec:3.2}
+Suppose $L_*=\infty$. We color a lattice site black if the sum of its coordinates is even and white otherwise. For each black vertex $v$ we call the set of edges incident to $v$ its \emph{star}. The stars partition the edges. We call any two distinct interior edges of a star a \emph{transit pair}.
+
+Fix $0<h<1$ and $D>a+3$. Since the support is unbounded, we can fix compact intervals $J_1,J_2$ of positive probability and a constant $D_*$ with
+\[
+7D<\inf J_1\le\sup J_1<\inf J_2\quad\text{and}\quad D_*>\sup J_2.
+\]
+We take $M_0>D_*+1$. We call an entry with cost in $(a,a+h)$ a low entry and one with cost in $J_1$ a high entry. The rectangle has at least two columns and two strictly interior rows.
+
+We use a cost array $Y$ with the ordinary law in this construction. We call its entries \emph{raw costs} to distinguish them from the final entries of $X$. To activate a pair means to leave its costs random given the observation, as specified in (i). In the proof we also refer to activation at a vertex if a pair at that vertex is active.
+
+\begin{lemma}\label{st:3.3}
+There exists a product observation $I$ with the following properties.
+\begin{enumerate}
+\item The marginal of $X$ equals the ordinary product law. Given $I$, the only random entries are independent active transit pairs with both costs in $(a,a+h)$ and their sums uniform on one fixed compact interval of positive length in $(2a,2a+2h)$.
+\item Given $I$, every finite maximum of path scores with fixed offsets and nonnegative edge counts in $\widehat{X}$ is a maximum of affine nonincreasing functions of the independent sums. For the open crossings, $|R(X)-R(\widehat{X})|\le2h$.
+\item The conditional sampling depends locally on the base variables. Suppose all raw costs in one star and the stars at black vertices of lattice distance two from it belong to $[a+h,D]$. Any specified transit pair in the star can be activated by a resampling of that star restricted to an event of fixed positive probability. Both entries decrease and all other incident costs increase into $J_1$, with other activations unchanged. A raw cost above $D_*$ can also be lowered into $J_2$ by conditioning at fixed positive probability without changing any activation.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\rho$ denote the density of $\nu_M$. We use the construction with $\psi$ in the proof of Lemma~\ref{st:3.1} on $(a,a+h)$ to obtain a pair density $\pi(x,y)\le C\rho(x)\rho(y)$ with uniform sum. We can sample such a pair using a uniform sum $u$ followed by a split with conditional density proportional to $\psi(x)\psi(u-x)$.
+
+At each black vertex $v$ let $Y_v$ denote the list of raw costs on its star. We adjoin independent uniforms $L_v$ on $[0,1]$, independent of $Y$, and use the combined list as our observation $I$. We call the star \emph{clean} if all its entries are at most $D$. We choose $c_1>0$ so that $c_1\pi\le\rho\otimes\rho/2$. We call a transit pair $e,f$ a \emph{candidate} if every other entry of this star lies in $J_1$ and
+\[
+L_v<c_1\frac{\pi(Y_e,Y_f)}{\rho(Y_e)\rho(Y_f)},
+\]
+with zero ratio outside the low range or at a zero denominator. Different choices are disjoint since precisely two entries are low. There is always at least one remaining edge at a vertex admitting a transit pair, including at a lateral wall. A star with a candidate cannot be clean. Let $m_v$ denote the number of edges in the star. Then the probability that the specified pair is a candidate equals $c_1\nu(J_1)^{m_v-2}$. Conditional on that choice and the high entries, the two low entries have density $\pi$.
+
+We write $\mathcal{B}(v)$ for the other black vertices at lattice distance two from $v$ in the rectangle. We activate a candidate at $v$ exactly when all stars in $\mathcal{B}(v)$ are clean. For each active pair we discard the two low entries and sample a new pair with joint density $\pi$, independently for different pairs. To check that $X$ has the ordinary law, we first condition on all candidate choices and cleanliness indicators, retaining all costs outside the low coordinates of the active pairs. On a star with a candidate, the cleanliness indicator vanishes. After integrating out the uniform we have the density $\pi$ for its low entries. The information determining the active subset therefore leaves these pairs independent with the required densities. Redrawing preserves the law. Conditioning on all base variables instead gives (i).
+
+In either splitting, an incident high edge from a neighbor $x$ to an active $v$, with both endpoints strictly interior, has a cheaper bypass. Let $y$ be a neighbor of $v$ along an edge of the active pair. If $x,y$ are perpendicular neighbors, we go around the opposite corner in two steps. If they are opposite, we translate their two-step interval one unit in a transverse direction and use two connecting steps as well. A side is available within the interior even at a wall by the dimension assumptions. Every step from $x$ to $y$ uses a star of $\mathcal{B}(v)$ and thus costs at most $D$ in both tables. We finish with the low edge at $y$, for a total cost at most $4D+a+h<7D$. Traversing the same path in reverse handles an outgoing high edge. Erasing loops yields a strict improvement. It follows that an optimizer uses both members of a visited active pair, except possibly at the first and last interior vertices where a high boundary edge can be mandatory. At any internal visit other than these two, both incident steps are low since they are distinct. The two possible exceptions cost at most $h$ each under equal splitting. We obtain (ii) by comparing each optimizer to the same path in the other array.
+
+Changing one base variable affects only its star and possible activations at lattice distance two. Under the hypothesis of (iii) all these stars were clean and none was a candidate. Conditioning the central star on the desired candidate makes it active while leaving all other activation decisions unchanged. An optimizer using the indicated two steps receives the entire decrease and no increase. Any path omitting one step receives strictly less decrease. Finally a raw entry above $D_*$ excludes both cleanliness and a candidate at its star, and lowering it into $J_2$ preserves both exclusions. This proves (iii).
+\end{proof}
+
+\subsection{A geometric bound for mixtures of paths}\label{sec:3.3}
+We next estimate the fraction of the squared edge weights of a mixture of paths which can be supported on a given exceptional set. The mixture may depend on that set. In particular, bounding the number of exceptional edges on each path separately would not give the estimate we need.
+
+\begin{definition}
+For an interior edge $e$ let $z(e)$ denote its lexicographically smaller endpoint. We assign $e$ to $z(e)$, as in Section~\ref{sec:3.1}. We call the sets $([0,2^j)^2+2^jz)\cap\Z^2$, with $z\in\Z^2$ and integer $j\ge0$, \emph{dyadic squares}. For such a square $Q$ we denote by $3Q$ the union of $Q$ with its eight neighbors of the same size. For an integer $k\ge1$ we use $(2k+1)Q$ for the union with the $k$ surrounding layers of squares.
+\end{definition}
+
+At most two edges are assigned to any site. For a path $P$ we call $(\1_{\{e\in P\}})_e$ its \emph{incidence vector}. We use \emph{mixture} to mean a nonnegative linear combination of such vectors, without a normalization requirement.
+
+\begin{lemma}\label{st:3.4}
+Fix $B,c,J,\varepsilon>0$ and a positive integer $q_0$. Fix a collection of at most $n^B$ interior edges and a dyadic side length $s_0\ge1$. We call a square of side $s_0$ containing an assigned site a \emph{base square}. For each base square $Q$, let $m_Q$ be a nonnegative integer-valued random variable. Fix a deterministic partition of the base squares into at most $q_0$ classes. Suppose that within each class, conditional on the other counts in it, $\Pb(m_Q\ge r\mid\text{other counts})\le2e^{-Ar}$ for every integer $r\ge1$, where $A=A(B,c,J,\varepsilon,q_0)$ is sufficiently large.
+
+Except with probability at most $n^{-J}$ for large $n$, the following holds for all choices simultaneously. Let $(w_e)_e$ be a nonnegative linear combination of incidence vectors of simple paths on the given edges with lengths at least $n^c$. Let $\mathcal{D}'$ be any subset of edges such that each contributing path uses at most $m_Q$ edges of $\mathcal{D}'$ assigned to $Q$ for each base square. Then
+\begin{equation}\label{eq:3.2}
+\sum_{e\in\mathcal{D}'}w_e^2\le\varepsilon\sum_ew_e^2.
+\end{equation}
+The paths, weights and $\mathcal{D}'$ may depend on the entire realization.
+\end{lemma}
+
+\begin{proof}
+We first bound the weights on edges assigned to a base square by sums of weights over a neighborhood. For $z\in\Z^2$ define $a(z)\coloneqq\sum_{e:z(e)=z}w_e$. Since each site has at most two assignments, $\sum_za(z)^2\le2\sum_ew_e^2$. Let $P$ be a dyadic square of side $s\le n^c$ containing a base square $Q$. For each contributing path which uses an edge assigned to $Q$, we choose $s$ consecutive steps of that path containing the edge. All assigned sites of those steps lie in $3P$ since they are within distance $s$ of the given site. The sum of the coefficients of these paths is at most $s^{-1}\sum_{3P}a$, where we sum over sites in $3P$. It follows that
+\begin{equation}\label{eq:3.3}
+\max_{z(e)\in Q}w_e\le s^{-1}\sum_{3P}a\quad\text{and}\quad\sum_{\substack{e\in\mathcal{D}'\\z(e)\in Q}}w_e\le m_Qs^{-1}\sum_{3P}a.
+\end{equation}
+
+We average \eqref{eq:3.3} over several choices of $P$ for each $Q$. We need enough distinct choices to compensate for the factor $m_Q$ in that estimate. We first work in one class, setting all counts outside that class to zero. Successive conditional quantiles couple its counts below independent integer counts of tails $2e^{-Ar}$ at positive integers. For any ordering, the bound given only the preceding counts follows by integrating out the other counts. Using an independent uniform for each successive conditional quantile gives the desired coupling. It suffices to construct the following packing for the dominating counts, since surplus assignments can be deleted. Fix an integer $L_0$ to be specified below. For every base square $Q$ we take $L_0m_Q$ copies of $Q$, called \emph{units}. We wish to assign to each unit a dyadic square containing $Q$ of side at most $n^c$, without assigning any square twice. Let $\mathcal{C}$ denote the collection of assigned squares. We require that
+\begin{equation}\label{eq:3.4}
+\sum_{\substack{Q\in\mathcal{C}\\Q\subseteq P}}|Q|\le2|P|
+\end{equation}
+for all dyadic $P$ in the range, with $|P|$ counting sites.
+
+At the base level we let $d_P$ be the number of units and $u_P\coloneqq0$. For each square $P$ above the base level let $P_i$ for $1\le i\le4$ denote its children. Let $d\coloneqq\sum_id_{P_i}$ and $u\coloneqq(\sum_iu_{P_i})/4$. If $d>0$ and $u\le1$, we assign one available unit to $P$, setting $d_P\coloneqq d-1$ and $u_P\coloneqq u+1$. Otherwise we let $d_P\coloneqq d$ and $u_P\coloneqq u$. By construction $d_P$ counts unassigned units in $P$ and $u_P$ equals the left side of \eqref{eq:3.4} divided by $|P|$. Inductively $u_P\le2$.
+
+We next bound the probability that some unit remains unassigned. Let $Y_P\coloneqq d_P+u_P/2$. If $d>0$ then $Y_P\le\sum_iY_{P_i}-1/2$. The decrease is $3u/2+1/2$ upon assignment and $3u/2$ otherwise, when $u>1$. If $d=0$ all children have zero remaining count and $Y_P=(\sum_iY_{P_i})/4$. Fix $\lambda>0$. At level $j$ of side $2^js_0$, we define
+\[
+T_j\coloneqq\sup_P\E e^{\lambda Y_P}\quad\text{and}\quad M_j'\coloneqq\sup_P\E[e^{\lambda Y_P}\1_{\{d_P>0\}}].
+\]
+When $d>0$ at least one child has positive count. Let $V_j\coloneqq4e^{-\lambda/2}M_j'T_j^3$. Summing over that choice and using independence of the four subtrees bounds the contribution from $d>0$ by $V_j$. For $d=0$ we use convexity at the average and drop its indicator. We obtain $M_{j+1}'\le V_j$ and $T_{j+1}\le T_j+V_j$. We choose $\lambda$ large enough that
+\[
+\sigma\coloneqq32e^{-\lambda/2}\le\min(1/2,2^{-(J+B+2)/c}).
+\]
+We take $A$ large so $M_0'\le\sum_{r\ge1}2e^{(\lambda L_0-A)r}\le1/4$ and $T_0\le5/4$. By induction and geometric summation we obtain $T_j\le2$ and $M_j'\le\sigma^j/4$. There are at most $n^B$ relevant top squares. Their probability of any unassigned unit is at most $n^B\sigma^{\lfloor\log_2(n^c/s_0)\rfloor}/4\le n^{-J-1}$ for large $n$ since $s_0$ is fixed. We conclude by taking a union bound over the classes.
+
+To use \eqref{eq:3.4} we give a discrete form of the Carleson embedding argument \cite{Car62} using the Hardy--Littlewood maximal function \cite{HL30}. Let $\mathcal{M}a(z)$ denote the supremum of averages of $a$ over axis-parallel lattice squares containing $z$. For $t>0$ only finitely many squares have average above $t$, since $a$ has finite support. We repeatedly take a largest such square and delete all intersecting it. The triples of the disjoint selected squares cover the level set. It follows that its size is at most $9\sum_za(z)/t$. Applying this bound at $t/2$ to $a\1_{\{a>t/2\}}$ gives
+\[
+\#\{\mathcal{M}a>t\}\le\frac{18}{t}\sum_{a(z)>t/2}a(z).
+\]
+Integrating against $2t\,dt$ proves $\sum_z(\mathcal{M}a(z))^2\le C\sum_za(z)^2$. We denote the average over $P$ by $\langle a\rangle_P$. The maximal dyadic squares of $\{P\in\mathcal{C}:\langle a\rangle_{3P}>t\}$ are disjoint and lie in $\{\mathcal{M}a>t\}$. By \eqref{eq:3.4} and another integration we have
+\[
+\sum_{P\in\mathcal{C}}|P|\langle a\rangle_{3P}^2\le C\sum_za(z)^2.
+\]
+For each $Q$ with $m_Q>0$ and each assigned square $P$, we multiply the two bounds in \eqref{eq:3.3}. Since $|3P|=9s^2$ and $|P|=s^2$, we obtain $\sum_{e\in\mathcal{D}':z(e)\in Q}w_e^2\le81m_Q|P|\langle a\rangle_{3P}^2$. We average over its $L_0m_Q$ assigned squares and sum over $Q$. Each square is used only once in the class. This bounds that class's sum by $(C/L_0)\sum_ew_e^2$. We choose $L_0$ sufficiently large in terms of $\varepsilon$ and $q_0$ before choosing $\lambda$ and $A$.
+\end{proof}
+
+\subsection{Good edges under the observations}\label{sec:3.4}
+
+\begin{definition}
+At fixed $I$ we consider mixtures $(w_e)_e$ of the incidences on interior edges of optimizing crossings in $\widehat{X}$. We allow different fillings in different summands.
+
+For bounded support we call $e$ \emph{good} if there is no proposal within maximum-norm distance $20L$ of $z(e)$ and the original path cost test of Lemma~\ref{st:3.1}(iii) holds in $B_{z(e)}$ for $Y$. For unbounded support we call $e$ \emph{good} if all raw costs in the star at its black endpoint and the neighboring stars at lattice distance two belong to $[a+h,D]$. In either case we call the remaining interior edges \emph{bad}.
+\end{definition}
+
+By a \emph{tilt} of $I$ we mean a change of its law by a strictly positive density of mean one. We locate each edge variable at its assigned site and each auxiliary uniform at its vertex. For an edge incident to an end row we again use the lexicographically smaller endpoint.
+
+\begin{lemma}\label{st:3.5}
+For any $J>0$ the parameters in the observations can be chosen so that, except with probability $n^{-J}$ for large $n$, simultaneously for all the indicated mixtures,
+\[
+\sum_{e\text{ not good}}w_e^2\le\tfrac12\sum_ew_e^2.
+\]
+This holds also under a normalized positive tilt of $I$ whose density changes by a factor at most two on resampling the variables of any square of side $1000L$ in the bounded case, or by at most four on resampling any single base variable in the unbounded case.
+\end{lemma}
+
+\begin{proof}
+Removing the two end edges leaves paths of at least $n^{c/2}$ steps for large $n$. We apply Lemma~\ref{st:3.4} with $(B,c,J,\varepsilon,q_0)$ there equal to $(B,c/2,J,1/2,110^2)$. We use the $110^2$ classes given by the two square indices modulo $110$. Then the enlargements $101Q$ for different squares in one class are disjoint. We fix the resulting constant $A$.
+
+In the unbounded case we let $s_0\coloneqq1$, and $m_Q\coloneqq2$ if any bad edge is assigned there and zero otherwise. This event depends on a bounded list of raw costs in $101Q$. Given the base variables except one of those costs, its probability under the tilt of lying outside $[a+h,D]$ is at most four times the ordinary probability by the ratio assumption. The same bound holds conditional on the other counts in this class, since they do not use the cost in question. By a union bound, we obtain the required estimates at $r=1,2$ by taking $h$ small and $D$ large. We subsequently choose $J_1$, $J_2$, $D_*$ and finally $M_0$.
+
+For bounded support we take $s_0$ dyadic in $[L,2L)$. We construct $m_Q$ using only $101Q$ with
+\begin{equation}\label{eq:3.5}
+\Pb(m_Q\ge r)\le e^{-Ar}\qquad(r=1,2,\dots)
+\end{equation}
+under the product base law. This suffices because $101Q$ fits in a square of side $1000L$, and conditional on its exterior the tilt can increase the probability by at most a factor two. The ratio bound applies to a subset of the variables of such a square by using Fubini and the essential oscillation on the whole square.
+
+If any proposal occurs in $101Q$, we take $m_Q\coloneqq8s_0^2$, a bound on the total number of relevant edges. The probability of this event is at most $CL^2\kappa$. After fixing $L$ we take $\kappa$ small enough that this bound is at most $e^{-8As_0^2}/4$. Otherwise all costs in $3Q\cap\mathcal{D}$ are the base costs, and a bad edge assigned to $Q$ requires a simple path there of length $m=\lfloor L/4\rfloor$ with total excess above $am$ less than $\varepsilon L$. At least half of its steps must have excess below $10\varepsilon$ for large $L$. By a union bound over starts, steps and choices of low edges, the probability that there exists such a path is at most
+\[
+CL^2\,8^m\nu([a,a+10\varepsilon])^{m/2}\le e^{-A'L}
+\]
+for any prescribed $A'$ by choosing $\varepsilon$ sufficiently small and then $L$ large.
+
+Since the lower endpoint $a$ may vanish, we also need a bound on the number of edges visited. Let $N_Q$ be the maximal total length of lists of vertex-disjoint simple paths inside $3Q\cap\mathcal{D}$ of individual lengths at least $s_0$ and total base cost at most $10bs_0$, allowing the empty list. With no proposals, the number of steps assigned to $Q$ on any one optimizer is at most $N_Q+s_0$. To see this, we consider the maximal visits to $3Q\cap\mathcal{D}$ containing one of these steps. If one has fewer than $s_0$ steps it contains the whole interior path by the distance from $Q$ to the complement of $3Q$ and absence of intermediate end-row contacts. Otherwise the visits are vertex-disjoint, and their total cost is bounded by a coordinate walk between the first and last contacts in $3Q\cap\mathcal{D}$, of cost at most $10bs_0$. This walk is available even at a wall since the intersection is rectangular.
+
+For a constant $C_3$ depending only on $A$ and the law, $\Pb(N_Q\ge r)\le e^{-4Ar}$ for $r\ge C_3s_0$. To see this, note that there are at most $2^m8^m(9s_0^2)^{m/s_0}$ lists of total length $m$, by the choices of composition, steps and starting points. At least half of their distinct edges must have cost $\le20bs_0/m$. A binomial union over these edges and summation over $m\ge r$ gives the assertion by increasing $C_3$, since $(9s_0^2)^{1/s_0}$ is bounded and $\nu(\{0\})=0$.
+
+In the absence of proposals we take $m_Q\coloneqq N_Q+s_0$ on the event that some simple path of $m$ steps in $3Q\cap\mathcal{D}$ has total cost below $am+\varepsilon L$ and zero otherwise. For $r\ge2(C_3+1)s_0$ we use the length estimate. Below this threshold we take $A'>4A(C_3+1)+1$. Including the probability of a proposal we obtain \eqref{eq:3.5}, taking the constants in the order $C_3,A',\varepsilon,L,\kappa$. The observation of Lemma~\ref{st:3.2} is then fixed and Lemma~\ref{st:3.4} applies.
+\end{proof}
+
+\subsection{Two power mean inequalities}\label{sec:3.5}
+We now fix the parameters of the observations using Lemma~\ref{st:3.5} with $J=B+2$. In this subsection the letter $f$ denotes a positive function on the joint probability space of the observation and the filling. For $r\in\R$ we define
+\[
+\|f\|_r\coloneqq\begin{cases}(\E f^r)^{1/r} & \text{if }r\ne0,\\ \exp(\E\log f) & \text{if }r=0,\end{cases}
+\]
+whenever the indicated expectations exist. We use this notation for power means also when they are not norms.
+
+Our proof uses differentiation of power means as in the argument of Gross \cite{Gro75} for hypercontractivity and its reverse form, for which we refer to \cite{MOS13}. Here we need a comparison for a particular class of functions of the score. The estimate which allows us to differentiate along both choices of exponents is \eqref{eq:3.9}. Its proof uses the geometry of the crossings through the squared weights in Lemma~\ref{st:3.5}.
+
+\begin{lemma}\label{st:3.6}
+Let $I$ be the product observation of Lemma~\ref{st:3.2} or Lemma~\ref{st:3.3}, according to whether $L_*$ is finite or infinite. Given $I$, the score $R(\widehat{X})$ is a maximum of affine functions of independent uniform sums with coefficients in $[-1,0]$. It differs from $R(X)$ by at most a fixed $C_0$. For any upper bound $U\to\infty$ on the costs and sufficiently large fixed $K$ let
+\[
+\lambda\coloneqq\frac{\log2}{KU}\quad\text{and}\quad f\coloneqq\bigl(1+\exp(\lambda(\sigma R(\widehat{X})-t))\bigr)^{-1}\qquad\text{for}\quad\sigma=\pm1\quad\text{and}\quad t\in\R.
+\]
+There exist $1<q<2$, $0<\alpha<1$ and $C$ independent of size, pairs, offsets and threshold, such that
+\begin{equation}\label{eq:3.6}
+\|\mathcal{T}f\|_2\le e^{C(U^{-1}+n^{-2})}\|f\|_q\quad\text{and}\quad\|\mathcal{T}f\|_{-\alpha}\ge e^{-C(U^{-1}+n^{-2})}\|f\|_\alpha.
+\end{equation}
+Fix $\delta>0$. For a deterministic $A>0$, let $E$ be the event that $R(X)/A$ or $R(\widehat{X})/A$ belongs to a given half-line. We allow either convention at its finite endpoint. Let $E^+$ denote the corresponding event with this endpoint moved outwards by $n^{2\delta}/A$. Then
+\begin{equation}\label{eq:3.7}
+\E\Pb_I(E)^2\le C\Pb(E^+)^{2/q}+O_J(n^{-J})\qquad(J<\infty).
+\end{equation}
+When $\Pb(E)\ge p_*>0$ is bounded below, there exists an event $\mathcal{H}$ measurable with respect to $I$, with $\Pb(\mathcal{H}^c)=O_J(n^{-J})$ for every $J>0$, such that
+\begin{equation}\label{eq:3.8}
+\E[\1_{\mathcal{H}}\Pb_I(E^+)^{-\alpha}]\le C/p_*\quad\text{and}\quad\E\Bigl[\1_{\mathcal{H}}\log\frac{1}{\Pb_I(E^+)}\Bigr]\le\alpha^{-1}\log(1+C/p_*).
+\end{equation}
+The integrands are zero off $\mathcal{H}$.
+\end{lemma}
+
+\begin{proof}
+The first two assertions follow from Lemmas~\ref{st:3.2} and~\ref{st:3.3}. Each hidden edge in $\widehat{X}$ contributes half the corresponding sum, and a simple path uses that edge at most once.
+
+\noindent\emph{Notation for the entropy estimate.} We fix a deterministic tie order and let $P$ denote the selected maximizing path in $\widehat{X}$. For $0<s\le2$, $|r|\le2$, $|r/s|\le2$ and an arbitrary edge $e$ we define
+\begin{gather*}
+p\coloneqq r/s,\quad h_s\coloneqq f^s,\quad g\coloneqq\mathcal{T}h_s,\quad L_s\coloneqq\lambda f^s(1-f),\\
+w_e\coloneqq\mathcal{T}[L_s\1_{\{e\in P\}}]\quad\text{and}\quad\mathcal{E}_s\coloneqq\mathcal{T}(h_s\log h_s)-g\log g.
+\end{gather*}
+As functions of the score, $|h_s'|=sL_s$ and $|(\log L_s)'|\le\lambda\max(s,1)$. For each potential pair we use independent auxiliary uniforms, which we call its \emph{seeds}, to sample the sum and split given activation. We use the same seeds before and after a change in the base variables. For each base coordinate $i$, let $\mathcal{N}_i$ be a deterministic neighborhood of edges containing every edge whose cost in $\widehat{X}$ can change upon resampling $i$. By the local constructions in Lemmas~\ref{st:3.2} and~\ref{st:3.3}, these neighborhoods have bounded size and each edge belongs to a bounded number of them. We choose $K\ge\sup_i|\mathcal{N}_i|$. By simplicity the score of each path changes by at most $KU$. The maximum satisfies the same bound. Since $\lambda KU=\log2$, we can integrate the bounds on the logarithmic derivatives of $L_s$ and $h_s$ between the two maxima. The ratios of $L_s$ and of $h_s$ in either direction are at most four, with the sharper bound $2^s$ for $h_s$ and hence for $g$. For $g^p$ we have the bound $2^{s|p|}\le4$. In the bounded case, replacing $U$ in the score change by the fixed support bound shows that the ratio for $g^p$ tends uniformly to one even under any fixed number of coordinate changes. These observations also bound the ratios for $g^{p-2}$ by a constant under any fixed number of changes.
+
+We denote by $\operatorname{Ent}_I$ the entropy over the base array, with the convention of Lemma~\ref{st:2.1}. We prove, for $p\ne0$,
+\begin{equation}\label{eq:3.9}
+p^{-2}\operatorname{Ent}_I(g^p)\le C\E[g^{p-1}\mathcal{E}_s]+Cs^2(U^{-1}+n^{-2})\E g^p.
+\end{equation}
+Indeed, let $I'$ be obtained by replacing coordinate $i$ in $I$ by an independent copy. We write $g'\coloneqq g(I')$ in the summand indexed by $i$. By the entropy tensorization used in Lemma~\ref{st:2.1}, we have
+\begin{equation}\label{eq:3.10}
+p^{-2}\operatorname{Ent}_I(g^p)\le C\sum_i\E[g^{p-2}|g-g'|^2].
+\end{equation}
+To see this, for each summand we use $x\log(x/y)-x+y$ with $x\coloneqq g^p$ and $y\coloneqq(g')^p$ as an upper bound on the entropy after taking the conditional expectation in the two copies of coordinate $i$. This follows by convexity in $y$ and conditional independence. Since $y/x$ stays in a fixed compact subset of $(0,\infty)$, this integrand is bounded by $C(x-y)^2/x$. By the mean value theorem we have $|x-y|\le C|p|g^{p-1}|g-g'|$ with a constant uniform as $p$ tends to zero. This proves \eqref{eq:3.10}.
+
+\noindent\emph{Influence of a single coordinate.} We derive
+\begin{equation}\label{eq:3.11}
+p^{-2}\operatorname{Ent}_I(g^p)\le Cs^2\E\Bigl[g^{p-2}\sum_ew_e^2\Bigr]+Cs^2U^{-1}\E g^p.
+\end{equation}
+First suppose the support is bounded. For each filling we test the maximizing path of the first array in the second array, and then interchange the roles of the arrays. A positive score difference is bounded by the sum of cost increases on the path attaining the larger score. Since the derivative of $h_s$ between the two scores is bounded by $4sL_s$ evaluated at either endpoint, averaging over the common seeds gives
+\[
+|g-g'|\le Cs\sum_{e\in\mathcal{N}_i}\bigl(w_e(I)+w_e(I')\bigr).
+\]
+Since $|\mathcal{N}_i|$ is bounded, the square of the last sum is at most a constant times the sum of the squared terms. We interchange $I$ and $I'$ in the terms involving $w_e(I')$, use the ratio bound for $g^{p-2}$ and sum over $i$. The bounded overlap proves \eqref{eq:3.11} without its last term.
+
+For unbounded support the same proof applies to changes of acceptance uniforms. Suppose now that we replace the raw cost $Y_e$ of edge $e$ by an independent copy $Y_e'$. We write $\widehat{X}'$ for the proxy after this change. Only at $e$ can the cost difference exceed a fixed constant. Every other change arises by activation or deactivation of a low pair, all of whose possible entries are bounded by a fixed $C_1$. For an interior $e$ we fix a three-edge bypass on a unit square strictly between the end rows, available even at a wall. Let $D_e$ denote the sum of $C_1+Y_j$ on its three edges. This bounds the cost of the bypass in both fillings. We let $D_e\coloneqq U$ when $e$ is incident to an end row. Testing the old path in the new filling, and also using the bypass followed by loop erasure in the interior, gives
+\[
+R(\widehat{X})-R(\widehat{X}')\le C_1\sum_{j\in\mathcal{N}_i}\1_{\{j\in P\}}+\min(Y_e',D_e)\1_{\{e\in P\}}.
+\]
+For the direct trial the possible hidden cost at $e$ is covered by the first term. The reverse comparison and averaging add at most $4s(\min(Y_e',D_e)w_e(I)+\min(Y_e,D_e)w_e(I'))$ to the previous bound. Since $\E[\min(Y_e',D_e)^2\mid I]\le D_e\E Y_e'\le CD_e$, the extra contribution to \eqref{eq:3.10} is at most
+\[
+Cs^2\E\Bigl[g^{p-2}\sum_eD_ew_e^2\Bigr].
+\]
+Every path uses exactly two edges incident to an end row. Summing over just those edges, we obtain $\sum_ew_e=2\mathcal{T}L_s\le2\lambda g$. Their contribution is at most $Cs^2U^{-1}\E g^p$.
+
+It remains to bound the contribution of the interior edges with the factors $D_e$. Fix an edge $j$ in the bypass of an interior edge $e$. On $\{Y_j>D_*\}$ let $I^*$ denote the observation after replacing $Y_j$ by an independent draw from $\nu_M$ conditioned to belong to $J_2$. By Lemma~\ref{st:3.3}(iii), all activations persist and only this cost changes. With the same seeds, every path avoiding $j$ has unchanged score. By the fixed order for ties, the selected optimizer either uses $j$ or coincides with the old optimizer. Using the bound on the ratio of the two values of $L_s$, we obtain
+\[
+w_e(I)\le4(w_e(I^*)+w_j(I^*)).
+\]
+We also use the ratio bound for $g^{p-2}$ at the two observations. The resulting integrand, apart from $Y_j\1_{\{Y_j>D_*\}}$, is independent of the old $Y_j$. Integrating it out costs at most the common first moment. The law of the replacement is dominated by a fixed multiple of product law. For smaller bypass costs we use the deterministic bound $D_*$. Since each $j$ occurs in a bounded number of these fixed bypasses, this proves \eqref{eq:3.11}.
+
+\noindent\emph{Transfer to active pairs.} We apply Lemma~\ref{st:3.5} with $J=B+2$ and tilted density $g^p/\E g^p$. For unbounded support a change of one coordinate costs a factor at most four. For bounded support the relevant square of side $1000L$ contains a fixed number of coordinates, and we proved that the ratio for any such number tends uniformly to one. The weights $w_e/g$ on interior edges are a mixture of the specified path incidences with each weight at most $\lambda$ because $L_s\le\lambda h_s$. On the exceptional set the sum of squared weights is at most $n^B\lambda^2$, and end steps always contribute at most $4\lambda^2$. Thus
+\[
+\E\Bigl[g^{p-2}\sum_ew_e^2\Bigr]\le2\E\Bigl[g^{p-2}\sum_{e\text{ good}}w_e^2\Bigr]+C(n^{-2}+U^{-2})\E g^p.
+\]
+For unbounded support, in computing $w_e$ for a good edge $e$ we now discard the paths whose first or last interior vertex is its black endpoint. Since at most one interior step is incident to each such visit, the sum of removed weights is at most $2\lambda g$. Their squared sum is covered by the same error upon using $(x+y)^2\le2x^2+2y^2$. We write $w_e^\circ$ for the retained weights, taking $w_e^\circ=w_e$ in the bounded case.
+
+For each interior edge $e$ we resample a fixed local list of base coordinates independently, without imposing a condition. Here $I'$ denotes the observation after resampling this entire list. In the bounded case these are the base costs in $B_{z(e)}$ and $U_{z(e)},V_{z(e)}$. For unbounded support we take the raw costs on the star at the black endpoint $v$ and the uniform $L_v$. The transition, defined also at bad edges, preserves the product law. Let $S_e$ be a fixed neighborhood containing all edges whose costs can change in this resampling. These sets have bounded size and overlap.
+
+We now suppose that $e$ is good. Given an old filling contributing to $w_e^\circ$, we describe an event for the resampling which forces the new optimizer to use an active pair in $S_e$. In the bounded case we require proposal and acceptance at $z(e)$, of probability $\kappa c_*$. Since $e$ is good, there are no nearby proposals, and all other active squares are unchanged. The original path test holds on the square with base costs, and Lemma~\ref{st:3.1} forces every new optimizer through a new active pair. For unbounded support we require a candidate with the two interior steps of the old path through the black endpoint as its low pair. This has probability bounded below over the finitely many local choices. All neighboring stars are clean and the only new activation is this pair. The old path receives the full decrease on both entries without any increase. Every path omitting either one receives a strictly smaller decrease. Each new optimizer must use both entries. In either case the forcing conclusion holds for all new local seeds, with old seeds unchanged outside the neighborhood.
+
+Let $\mathcal{A}(I)$ denote the union of the active pairs. For each active pair $b$ we denote its cost sum by $U_b$ and the midpoint of its interval of support by $u_b$. For $j\in b$ we define
+\[
+w_j^+(I)\coloneqq\mathcal{T}[L_s\1_{\{j\in P\}}\1_{\{U_b\ge u_b\}}].
+\]
+In the event just described we require additionally that every newly sampled sum lies in the upper half of its interval. This costs only a fixed probability factor, since the number of new pairs is bounded and the new seeds are independent. Comparing $L_s$ before and after resampling, we have
+\[
+\1_{\{e\text{ good}\}}w_e^\circ(I)\le C\E\Bigl[\sum_{j\in S_e\cap\mathcal{A}(I')}w_j^+(I')\Bigm|I\Bigr].
+\]
+To justify this comparison, we first average the old weighted incidence over the old fillings given $I$. For each such filling we impose the two requirements just described inside the integral over the unrestricted resampling. We retain at least a fixed fraction of its mass. On this restriction the new weighted sum bounds the old contribution up to a constant. We drop these requirements on the right side of the inequality. Conditional on $I,I'$ the new filling then has its full product law by using the old seeds only off the resampled region. This argument permits the chosen transit pair to depend on the old path. By Jensen's inequality, the comparison of $g^{p-2}$ at the two observations, and bounded overlap, we obtain
+\[
+\E\Bigl[g^{p-2}\sum_{e\text{ good}}(w_e^\circ)^2\Bigr]\le C\E\Bigl[g^{p-2}\sum_{j\in\mathcal{A}(I)}(w_j^+)^2\Bigr].
+\]
+
+\noindent\emph{Covariance with the remaining randomness.} For $b=\{j,j'\}$ active let $Y_b^*\coloneqq U_b-\mathcal{T}U_b$. We hold the other sums fixed. For an allowed value $v$ of $U_b$ let $P_v$ denote the path maximizing the proxy score, and write $h_s(v)$ and $L_s(v)$ for the functions evaluated with this sum. For two allowed values $u<v$, the proxy score at $u$ exceeds that at $v$ by at least
+\[
+(v-u)\bigl(\1_{\{j\in P_v\}}+\1_{\{j'\in P_v\}}\bigr)/2
+\]
+by using the path selected at $v$. The covariance of $h_s$ with the sum is the integral of $(h_s(v)-h_s(u))(v-u)$ over two independent copies ordered as $u<v$, using their product measure on that region. All terms have the same sign. We restrict $v$ to the upper half and $u$ to the lower quarter. Their separation is at least a fixed positive constant. The absolute derivative of $h_s$ with respect to the score between these values is at least $c_1sL_s(v)$ by the bounded change in score. Averaging also over other sums yields
+\[
+|\mathcal{T}(h_sY_b^*)|\ge c_2s(w_j^++w_{j'}^+).
+\]
+The $Y_b^*$ are independent, centered and bounded by a fixed $H$ given $I$. For any choice of real coefficients $t_b$, we apply Jensen's inequality under the density $h_s/g$ to the logarithm of $\exp(\sum_bt_bY_b^*)/(h_s/g)$. We obtain
+\[
+\sum_bt_b\frac{\mathcal{T}(h_sY_b^*)}{g}\le\frac{\mathcal{E}_s}{g}+\log\mathcal{T}\exp\Bigl(\sum_bt_bY_b^*\Bigr)\le\frac{\mathcal{E}_s}{g}+\tfrac12H^2\sum_bt_b^2.
+\]
+The last inequality uses the chord bound $\mathcal{T}e^{t_bY_b^*}\le\cosh(Ht_b)\le e^{H^2t_b^2/2}$. By taking $t_b=\mathcal{T}(h_sY_b^*)/(H^2g)$ we obtain $\sum_b|\mathcal{T}(h_sY_b^*)|^2\le2H^2g\mathcal{E}_s$. Combining this inequality with our bound for the good edges and \eqref{eq:3.11}, we obtain \eqref{eq:3.9}.
+
+\noindent\emph{Interpolation.} For $r\ne0$, let $\Psi(s,r)\coloneqq r^{-1}\log\E g^{r/s}$. We define $\Psi(s,0)\coloneqq s^{-1}\E\log g$. At fixed data $f$ is bounded away from zero and the derivatives extend across $r=0$ for $s>0$. Differentiation and \eqref{eq:3.9} yield
+\[
+\partial_s\Psi=\frac{\E[g^{p-1}\mathcal{E}_s]}{s^2\E g^p}\ge0\quad\text{and}\quad\partial_r\Psi=\frac{\operatorname{Ent}_I(g^p)}{r^2\E g^p}\le C\partial_s\Psi+C(U^{-1}+n^{-2}).
+\]
+We choose $1<q<2$ and $0<\alpha<1$ with $C(2-q)\le q-1$ and $2C\alpha\le1-\alpha$. On the segment from $(q,q)$ to $(1,2)$ the derivative in the unit-interval parameter is bounded above by $C'(U^{-1}+n^{-2})$. On the segment from $(\alpha,\alpha)$ to $(1,-\alpha)$ it is bounded below by its negative. Both segments obey the restrictions on $s,r,p$. Since $\Psi(s,s)=\log\|f\|_s$ and $\Psi(1,r)=\log\|\mathcal{T}f\|_r$, integration proves \eqref{eq:3.6}.
+
+To obtain the probability estimates, we take $U=n^\delta$, which bounds the costs for all sufficiently large $n$ since the cap is admissible. Let $u$ denote the finite endpoint of the half-line defining $E$. In the lower half-line case we set $(\sigma,t)=(1,Au+n^{2\delta}/2)$. In the upper half-line case we set $(\sigma,t)=(-1,-Au+n^{2\delta}/2)$. Let $\eta_n\coloneqq\exp(-c_3n^\delta)$ for a sufficiently small $c_3>0$. With either choice we have $1-f\le\eta_n$ on $E$ and $f\le\eta_n$ off $E^+$. Here we used the bounded difference between the original and proxy scores. This gives
+\[
+\Pb_I(E)-\eta_n\le\mathcal{T}f\le\Pb_I(E^+)+\eta_n.
+\]
+Applying the first inequality in \eqref{eq:3.6} and using $\E f^q\le\E f\le\Pb(E^+)+\eta_n$ gives \eqref{eq:3.7}. When $\Pb(E)\ge p_*$, we have $\E f^\alpha\ge p_*/2$ for all large $n$. The second inequality in \eqref{eq:3.6} implies that $\E(\mathcal{T}f)^{-\alpha}\le C/p_*$. Let $\mathcal{H}\coloneqq\{\mathcal{T}f>2\eta_n\}$. Its complement has probability at most $C(2\eta_n)^\alpha/p_*$ and on $\mathcal{H}$ we have $\Pb_I(E^+)\ge\mathcal{T}f/2$. We apply Jensen's inequality for the logarithm to the variable equal to $\Pb_I(E^+)^{-\alpha}$ on $\mathcal{H}$ and one on $\mathcal{H}^c$ to obtain \eqref{eq:3.8}.
+\end{proof}
+
+\paragraph{Revealing additional costs}
+In Section~\ref{sec:13} we need a lower bound on a conditional probability even after revealing some of the active pairs. We explain here which restrictions are allowed on the paths that remain after this extra conditioning.
+
+\begin{corollary}\label{st:3.7}
+For the full maxima, $|R(X)-R(\widehat{X})|\le C_0$. Suppose $\Pb(R(X)\le t)\ge p_*>0$. Fix $\delta>0$. Using $I$ and independent exterior data, we choose a list of active pairs before sampling their costs. We then reveal these costs including their splits, and retain any subfamily of the original crossings. This choice may depend on the revealed data. Assume that every retained path uses at most $m_0=o(n^{2\delta})$ edges belonging to the revealed pairs. Let $R'$ denote the actual maximum on this family with the original offsets, with value $-\infty$ for the empty family.
+
+Then \eqref{eq:3.8} holds with $\Pb_I(E^+)$ replaced by the conditional probability of $R'\le t+n^{2\delta}$ given $I$ and the additional data. The event $\mathcal{H}$ can be chosen using $I$ alone, uniformly in these choices.
+\end{corollary}
+
+\begin{proof}
+The first assertion was proved in Lemma~\ref{st:3.6}. We use the function $f$ from that lemma with $(\sigma,t_{\mathrm{mid}},U)=(1,t+n^{2\delta}/2,n^\delta)$, writing $t_{\mathrm{mid}}$ for the parameter denoted by $t$ there. Given $I$, we redraw the exposed pairs independently from their original conditional law, using the original conditional distribution for the remaining pairs as well. The full proxy is at most $t+3n^{2\delta}/4$ with conditional probability at least $\mathcal{T}f-\eta_n$, decreasing $c_3$ if necessary. On this event every actual path in that completion has score at most $t+3n^{2\delta}/4+C_0$. Restoring any allowed values to the exposed pairs changes each surviving path score by at most $Cm_0$, since hidden entries are bounded uniformly. This proves the conditional probability lower bound $\mathcal{T}f-\eta_n$ for every restoration. The previous negative-moment argument applies.
+
+One may retain a smaller information set $\mathcal{J}$ disclosing the identities and data needed for the chosen test. Averaging gives the bound $\E[\mathcal{T}f\mid\mathcal{J}]-\eta_n$, and conditional Jensen preserves the negative-moment bound for the first term. The good set is now chosen at this smaller level. For a subgraph with independent costs we complete the subgraph to a rectangle independently of the fixed exterior and keep only the ordinary costs on the subgraph. Pairs at a lateral boundary may be exposed if the surviving family stays a fixed distance inside. In a fixed neighborhood of either end we may expose pairs when the surviving paths use only $o(n^{2\delta})$ such edges. Further pairs chosen without using their hidden values may be revealed and all paths using them deleted, since a completion then changes no surviving cost on those edges. These claims concern the product integral before imposing any inequalities for competing paths.
+\end{proof}

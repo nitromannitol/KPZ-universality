@@ -1,0 +1,635 @@
+\section{The scaling exponents}\label{sec:12}
+
+The goal of this section is to prove Theorem~\ref{st:12.3}, which determines the orders of growth of the scale function, of the fluctuations of $P_t$, and of the fluctuations of the stationary solution. For positive functions $X$ and $Y$ of $t$, we write $X_t \asymp Y_t$ if there exist constants $0 < c \le C$ such that $cY_t \le X_t \le CY_t$ for all sufficiently large $t$. Theorem~\ref{st:12.3} states that $q_t \asymp t^{1/3}$ and $B_t \asymp t^{2/3}$, that the standard deviations of $P_t$, of $A_t$ and of $U(0,t) - U(0,0)$ are of order $t^{1/3}$, that $\|Y_t\|_2$ is of order $t^{2/3}$, and that $\sd W(x)$ is of order $|x|^{1/2}$. The main step is Lemma~\ref{st:12.2}, which, in the notation of Definition~\ref{st:12.1} below, bounds $\E[J^{3/2}\1_{\mathcal{C}_\kappa}]$ from above and $\E[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]$ from below by constants that do not depend on $T$. Integrating the identity~\eqref{eq:9.2} of Theorem~\ref{st:9.3} over an interval $[d_0B_T, d_1B_T]$ and inserting these two bounds, we obtain $q_T^2 \asymp B_T$; since $B_T = (Tq_T)^{1/2}$, this is equivalent to $q_T \asymp T^{1/3}$. Besides Theorem~\ref{st:9.3}, we use Propositions~\ref{st:5.2} and~\ref{st:9.5} and Corollary~\ref{st:8.11}, the results of Section~\ref{sec:7}, and Propositions~\ref{st:11.4} and~\ref{st:10.12}. Theorem~\ref{st:12.3} is used in Sections~\ref{sec:13} to~\ref{sec:19} and~\ref{sec:21}, and Lemma~\ref{st:12.2} is used again in Sections~\ref{sec:16} and~\ref{sec:17}.
+
+In Section~\ref{sec:12.1}, we collect consequences of Proposition~\ref{st:5.2}, prove three elementary lemmas, and list the facts from Sections~\ref{sec:10} and~\ref{sec:11} that we use. Sections~\ref{sec:12.2} and~\ref{sec:12.3} contain the proofs of the two parts of Lemma~\ref{st:12.2}, and Section~\ref{sec:12.4} contains the proof of Theorem~\ref{st:12.3}.
+
+We now fix the setting of this section. It is the setting of Definition~\ref{st:10.9}, together with notation for configurations other than $\Pi$. Recall from Section~\ref{sec:3.1} that we identify a configuration $\omega$ with the counting measure $\sum_{p\in\omega}\delta_p$. For $p_1,\dots,p_k \in \R^2$, we write $\omega + \sum_{j=1}^k \delta_{p_j}$ for the counting measure obtained by adding these points to $\omega$, and for $p \in \omega$, we write $\omega - \delta_p$ for the configuration $\omega \setminus \{p\}$.
+
+\begin{definition}\label{st:12.1}
+Let $T > 0$ and $C_* \ge 1$, and let $y_1 < y_2$ be real numbers with $|y_1|, |y_2| \le C_*B_T$.
+\begin{enumerate}[label=(\arabic*)]
+\item Recall from Section~\ref{sec:3.1} that $\mathsf{N}$ denotes the space of locally finite counting measures on $\R^2$, and that a configuration is a simple element of $\mathsf{N}$. Recall also that, for a configuration $\omega$ and a Borel set $I \subset \R$, the restriction of $\omega$ to the strip $I \times \R$ is denoted by $\omega_I$. For a configuration $\omega$, the score $\mathcal{S}_\omega(\pi)$ of a path $\pi$, the supremum $F^\omega_{s,t}(x,y)$ and the geodesics for $\omega$ are defined in Definition~\ref{st:3.1}. When $\omega = \Pi$, we omit $\omega$ from the notation.
+\item Let $i \in \{1,2\}$, and let $\omega$ be a configuration such that exactly one path from $(0,0)$ to $(T,y_i)$ is a geodesic for $\omega$. We write $A_i(\omega)$ for this path, and $A_i \coloneqq A_i(\Pi)$. For a Borel set $I \subset \R$, we let $N_i(I) = N_i(I;\omega)$ denote the number of points of $\omega$ that are visited by $A_i(\omega)$ and have their time in $I$. For a path $\pi$ and an interval $I$ contained in the domain of $\pi$, we write $\mathcal{E}_I(\pi)$ for the kinetic energy of the restriction of $\pi$ to $I$.
+\item Suppose that $A_1(\omega)$ and $A_2(\omega)$ are defined. We call a point of $\omega$ that is visited by both $A_1(\omega)$ and $A_2(\omega)$ a \emph{common point}. If a common point exists, we let $\bar p = (\tau, \bar z)$ denote the common point with the largest time, and we call $\bar p$ the \emph{last common point} and $\tau$ its time. If no common point exists, we let $\tau = 0$.
+\item If a common point exists, we let $v_i^+$ denote the \emph{outgoing velocity} of $A_i(\omega)$ at $\bar p$, that is, the right derivative of $A_i(\omega)$ at $\tau$, for $i = 1,2$, and we define
+\[
+J \coloneqq v_2^+ - v_1^+ \quad\text{and}\quad \Delta^i \coloneqq F^\omega_{0,T}(0,y_i) - F^{\omega-\delta_{\bar p}}_{0,T}(0,y_i) \quad\text{for } i = 1,2, \quad\text{and}\quad \mathcal{B}_{12} \coloneqq \frac{\tau}{T}\, J \min(\Delta^1, \Delta^2).
+\]
+We call $\Delta^i$ the \emph{deletion loss} of $\bar p$ for $A_i(\omega)$. If no common point exists, we let $J = \mathcal{B}_{12} = 0$.
+\item For $\kappa \in (0,1/2)$, we define the event $\mathcal{C}_\kappa \coloneqq \{\kappa T \le \tau \le (1-\kappa)T\}$.
+\end{enumerate}
+\end{definition}
+
+By Lemma~\ref{st:4.5}(i),(vii), the geodesics $A_1$ and $A_2$ are almost surely well defined. Since the graph of a path is compact, a path visits finitely many points of a locally finite configuration, and the last common point exists whenever a common point exists. Since $\kappa T > 0$, a common point exists on $\mathcal{C}_\kappa$. For $\omega = \Pi$, the objects of Definition~\ref{st:12.1} agree almost surely with those of Definition~\ref{st:10.9}. Further, the time translation by $T$ maps the strip over $[-T,0]$, in which Theorem~\ref{st:9.3} is stated, onto the strip over $[0,T]$, and it maps the quantity $\mathcal{B}_{12}$ of Theorem~\ref{st:9.3} for the two endpoints $y_1 < y_2$ to the quantity $\mathcal{B}_{12}$ of Definition~\ref{st:12.1}. In particular, the factor $\rho_{\bar p_{12}}$ in the definition of $\mathcal{B}_{12}$ in Definition~\ref{st:9.2} becomes $\tau/T$.
+
+\begin{lemma}\label{st:12.2}
+Fix $C_* \ge 1$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\kappa \in (0,1/2)$. Then there exist $T_0, C < \infty$, depending only on $\kappa$ and $C_*$, such that for all $T \ge T_0$, all $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$, and all $R \ge 1$,
+\begin{equation}\label{eq:12.1}
+\P\{J > R,\ \mathcal{C}_\kappa\} \le CR^{-13/8} \qquad\text{and}\qquad \E\bigl[J^{3/2}\1_{\mathcal{C}_\kappa}\bigr] \le 13\,C.
+\end{equation}
+\item For every $d_0 > 0$, there exists $\kappa_0 = \kappa_0(d_0, C_*) \in (0,1/2)$ such that the following holds for every $\kappa \in (0,\kappa_0]$. There exist $c > 0$ and $T_1 < \infty$, depending only on $\kappa, d_0$ and $C_*$, such that
+\begin{equation}\label{eq:12.2}
+\E\bigl[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}\bigr] \ge c
+\end{equation}
+for all $T \ge T_1$ and all $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$ and $y_2 - y_1 \ge d_0B_T$.
+\end{enumerate}
+\end{lemma}
+
+Recall from Section~\ref{sec:3} that $H(t,x) = -U(x,t)$. In particular, $U(0,t) - U(0,0) = -(H(t,0) - H(0,0))$. Recall also the function $C_t$ of Definition~\ref{st:3.7}. By Proposition~\ref{st:3.4}(a) with $s = 0$, we have $C_t(0) = H(t,0) - H(0,0)$ almost surely, which gives $U(0,t) - U(0,0) = -C_t(0)$ almost surely.
+
+\begin{theorem}\label{st:12.3}
+There exist constants $0 < c \le C < \infty$ and $t_0 < \infty$ such that for every real $t \ge t_0$,
+\begin{gather*}
+c\,t^{1/3} \le q_t \le C\,t^{1/3} \quad\text{and}\quad c\,t^{1/3} \le \sd(P_t) \le C\,t^{1/3}\\
+\text{and}\quad c\,t^{1/3} \le \sd(A_t) \le C\,t^{1/3} \quad\text{and}\quad c\,t^{1/3} \le \sd\bigl(U(0,t) - U(0,0)\bigr) \le C\,t^{1/3}\\
+\text{and}\quad c\,t^{2/3} \le B_t \le C\,t^{2/3} \quad\text{and}\quad c\,t^{2/3} \le \|Y_t\|_2 \le C\,t^{2/3},
+\end{gather*}
+and $c\sqrt{|x|} \le \sd W(x) \le C\sqrt{|x|}$ for every $x \in \R$ with $|x| \ge t_0$.
+\end{theorem}
+
+\subsection{Preliminaries}\label{sec:12.1}
+In this subsection, we collect the facts that the proofs of Lemma~\ref{st:12.2} and Theorem~\ref{st:12.3} use: consequences of Proposition~\ref{st:5.2}, the measurability of the objects of Definition~\ref{st:12.1}, three elementary lemmas, and the input from Sections~\ref{sec:10} and~\ref{sec:11}.
+
+\subsubsection*{Consequences of Proposition~\ref{st:5.2}.}
+By the second assertion of Proposition~\ref{st:5.2}(b), there exist $s_0 < \infty$ and $C$ such that $q_t/q_s \le C(t/s)^{1/2}$ for $t \ge s \ge s_0$. Since $q$ is increasing, we have $q_t \le q_{s_0}$ for $1 \le t \le s_0$, and we have $q_t \le Cq_{s_0}(t/s_0)^{1/2}$ for $t \ge s_0$. Since also $q_t \ge 1 + h_t \ge 1$ for $t \ge 1$ by Proposition~\ref{st:5.2}(a), there exists a constant $C_q \ge 1$ such that
+\begin{equation}\label{eq:12.3}
+1 \le q_t \le C_qt^{1/2} \qquad\text{and}\qquad t^{1/2} \le B_t \le C_q^{1/2}t^{3/4} \qquad\text{for } t \ge 1.
+\end{equation}
+The second pair of inequalities follows from the first, because $B_t = (tq_t)^{1/2}$. Since $q$ is continuous and nondecreasing, the function $t \mapsto B_t$ is continuous and strictly increasing on $[1,\infty)$, and $B_t \to \infty$ as $t \to \infty$.
+
+By Proposition~\ref{st:5.2}(d), there exists a constant $C_d$ such that the following holds for every $t \ge 1$. Let $\gamma$ be the almost surely unique geodesic between deterministic points $(s,x)$ and $(s+t,y)$. Then the maximal distance between $\gamma$ and its chord, $\sup_{r\in[s,s+t]}|\gamma(r) - x - (y-x)(r-s)/t|$, has $\psi_2$ norm at most $C_dB_t$. Further, for every deterministic point $(t',y')$, almost surely there exists exactly one backward semi-infinite geodesic $\gamma$ ending at $(t',y')$, and it satisfies $\|\sup_{0\le r\le t}|\gamma(t'-r) - y'|\|_{\psi_2} \le C_dB_t$. We also use the bound $\P(|X| > x) \le 2\exp(-x^2/\|X\|_{\psi_2}^2)$, which follows from Markov's inequality applied to $\exp(X^2/d^2)$ for every $d > \|X\|_{\psi_2}$, and the bound $\|X\|_2 \le \|X\|_{\psi_2}$, which follows from the inequality $e^u \ge 1 + u$.
+
+\subsubsection*{Configurations, uniqueness and measurability.}
+The maps $(\omega, p_1, \dots, p_k) \mapsto \omega + \sum_j \delta_{p_j}$ and $\omega \mapsto \omega_D$, for a Borel set $D \subset \R$, are measurable, since every count of their value is a measurable function of the arguments. We define $\mathfrak{U}$ to be the set of configurations $\omega$ with the following properties:
+\begin{itemize}
+\item $\omega \in \mathcal{N}_{\neq}$, that is, $\omega$ is simple and its points have pairwise distinct times (Definition~\ref{st:10.1}), and no point of $\omega$ has time $0$;
+\item the suprema $F^\omega_{0,T}(0,y_i)$ and $F^{\omega-\delta_p}_{0,T}(0,y_i)$, for $p \in \omega$ and $i = 1,2$, are attained;
+\item for $i = 1,2$, exactly one path from $(0,0)$ to $(T,y_i)$ is a geodesic for $\omega$.
+\end{itemize}
+The set $\mathfrak{U}$ depends on $T, y_1$ and $y_2$. We claim that $\Pi \in \mathfrak{U}$ almost surely. Indeed, $\Pi \in \mathcal{N}_{\neq}$ almost surely by Lemma~\ref{st:10.2}(a), and $\E\Pi(\{0\}\times\R) = 0$. Attainment and uniqueness in $\Pi$ hold almost surely by Lemma~\ref{st:4.5}(i),(vii). Attainment in $\Pi - \delta_p$, simultaneously for all $p \in \Pi$, holds almost surely by the transfer of null events in Lemma~\ref{st:A.2}(iv), applied to the set of configurations that are not in $\mathcal{N}_{\neq}$, or have a point at time $0$, or in which one of the two suprema $F^\omega_{0,T}(0,y_i)$ is not attained; this set is measurable, as we show below. We use only this property of $\mathfrak{U}$. For configurations with inserted points, we always impose membership in $\mathfrak{U}$ explicitly by an indicator.
+
+We now show that $\mathfrak{U}$ and the functionals used below are measurable. Let $(p_n)_{n\ge1}$ be the measurable enumeration of the points of $\omega \in \mathcal{N}_{\neq}$ of Definition~\ref{st:10.1} (Lemma~\ref{st:10.2}(b)), re-indexed by $\N$, with $p_n = \partial$ for missing points, where $\partial$ is the point of Definition~\ref{st:10.1} that does not belong to $\R^2$. For a finite set $S \subset \N$ such that every point $p_n(\omega)$ with $n \in S$ has time in $(0,T)$, we call the piecewise affine path from $(0,0)$ through the points $p_n(\omega)$ with $n \in S$, in increasing order of time, to $(T,y_i)$ the \emph{polygonal path} of $S$ for $i$, and we define $\lambda_{i,S}(\omega)$ to be $|S|$ minus the kinetic energy of this path. If some $p_n(\omega)$ with $n \in S$ equals $\partial$ or has its time outside $(0,T)$, we let $\lambda_{i,S}(\omega) = -\infty$. The function $\lambda_{i,S}$ is measurable. Let $\omega \in \mathcal{N}_{\neq}$ have no point at time $0$. The deterministic argument of Lemma~\ref{st:4.2}(a) shows that $F^\omega_{0,T}(0,y_i) = \sup_S \lambda_{i,S}(\omega)$, which is a measurable function of $\omega$, and that a path is a geodesic for $\omega$ if and only if it is the polygonal path of some $S$ with $\lambda_{i,S}(\omega) = F^\omega_{0,T}(0,y_i)$. For such $S$, the set $\{p_n : n \in S\}$ is exactly the set of points visited by the polygonal path of $S$, since this path has score at least $\lambda_{i,S}(\omega)$, with equality only if it visits no further point. Distinct such $S$ give distinct geodesics, and attainment and uniqueness are the measurable conditions
+\[
+\#\{S : \lambda_{i,S}(\omega) = F^\omega_{0,T}(0,y_i)\} \ge 1 \qquad\text{and}\qquad \#\{S : \lambda_{i,S}(\omega) = F^\omega_{0,T}(0,y_i)\} = 1,
+\]
+respectively. The same holds for the configurations $\omega - \delta_{p_n(\omega)}$, which are measurable functions of $\omega$, and we conclude that $\mathfrak{U}$ is measurable.
+
+For $\omega \in \mathfrak{U}$, we let $S_i(\omega)$ denote the set of the indices of the points visited by $A_i(\omega)$. The map $S_i$ is measurable on $\mathfrak{U}$ and takes countably many values. On each event $\{S_1 = S,\ S_2 = S'\}$, the geodesics, the points they visit, the counts $N_i(I)$, the common points, the time $\tau$, the last common point $\bar p$, the velocities $v_i^+$, the quantity $J$, the points $p_-, q_1, q_2$ and the event $\mathcal{V}$ used in Section~\ref{sec:12.3} are Borel functions of finitely many of the $p_n(\omega)$, and on $\{\bar p = p_n\}$, we have $\Delta^i = F^\omega_{0,T}(0,y_i) - F^{\omega-\delta_{p_n(\omega)}}_{0,T}(0,y_i)$. We conclude that all these functionals, $\mathcal{B}_{12}$, the indicator of $\mathfrak{U}$ and the events built from them are measurable, and so is the set
+\[
+\{(q,\omega) : q \text{ is visited by } A_i(\omega)\} = \bigcup_n \{(q,\omega) : q = p_n(\omega),\ n \in S_i(\omega)\}.
+\]
+Outside $\mathfrak{U}$, we give all these functionals the value $0$. For finitely many inserted points, joint measurability in $(\omega, p_1, \dots, p_k)$ follows by composition with the map $(\omega, p_1, \dots, p_k) \mapsto \omega + \sum_j \delta_{p_j}$.
+
+\subsubsection*{Three elementary lemmas.}
+
+\begin{lemma}\label{st:12.4}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\pi$ be a path on $[s,t]$, and let $\ell$ be its chord. Then $\mathcal{E}(\pi) = \mathcal{E}(\ell) + \mathcal{E}(\pi - \ell)$. In particular, for $s < r < t$ and $\delta \in \R$, the piecewise affine path from $(s,\ell(s))$ through $(r,\ell(r)+\delta)$ to $(t,\ell(t))$ has kinetic energy
+\[
+\mathcal{E}(\ell) + \frac{\delta^2}{2}\Bigl(\frac{1}{r-s} + \frac{1}{t-r}\Bigr).
+\]
+\end{enumerate}
+Let $\omega \in \mathfrak{U}$. In \textup{(b)}, we write $A_i$ for $A_i(\omega)$.
+\begin{enumerate}[label=(\alph*),resume]
+\item Let $i \in \{1,2\}$ and $0 \le s < t \le T$. Then $A_i|_{[s,t]}$ is a geodesic for $\omega$ from $(s,A_i(s))$ to $(t,A_i(t))$. The path $A_i$ is affine between consecutive points visited by it, between $(0,0)$ and the first point visited by it, and between the last point visited by it and $(T,y_i)$. If it visits no point, it is affine on $[0,T]$. Further,
+\begin{equation}\label{eq:12.4}
+\mathcal{E}_{[s,t]}(A_i) \le N_i([s,t)) + \frac{(A_i(t) - A_i(s))^2}{2(t-s)}.
+\end{equation}
+\item Suppose that $\omega$ has a common point. Then $A_1(\omega) = A_2(\omega)$ on $[0,\tau]$. Moreover, $J \ge 0$ and $0 < \Delta^i \le 1$ for $i = 1,2$. In particular, $0 \le \mathcal{B}_{12} \le J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\phi \coloneqq \pi - \ell$. Then $\phi(s) = \phi(t) = 0$, and the derivative $\dot\ell$ is constant. Expanding the square in the definition of the kinetic energy, we have $\mathcal{E}(\pi) = \mathcal{E}(\ell) + \dot\ell\int_s^t \dot\phi(r)\,\dd r + \mathcal{E}(\phi)$, and $\int_s^t \dot\phi(r)\,\dd r = \phi(t) - \phi(s) = 0$. For the piecewise affine path in the second assertion, $\phi$ is the piecewise affine function with $\phi(s) = \phi(t) = 0$ and $\phi(r) = \delta$, whose kinetic energy is $\delta^2/(2(r-s)) + \delta^2/(2(t-r))$.
+
+(b) Here and in the proof of (c), we write $A_i$ for $A_i(\omega)$. By the half-open convention, we have the disjoint union $[0,T) = [0,s) \cup [s,t) \cup [t,T)$ of time intervals. Since the kinetic energy is additive, the score of a path from $(0,0)$ to $(T,y_i)$ is the sum of the scores of its restrictions to $[0,s]$, to $[s,t]$ and to $[t,T]$, where a restriction to a degenerate interval is omitted if $s = 0$ or $t = T$. If a path from $(s,A_i(s))$ to $(t,A_i(t))$ had a larger score in $\omega$ than $A_i|_{[s,t]}$, then replacing $A_i|_{[s,t]}$ by it would produce a path with a larger total score, which is impossible since $A_i$ is a geodesic. This proves that $A_i|_{[s,t]}$ is a geodesic for $\omega$.
+
+Let $p$ and $p'$ be consecutive points visited by $A_i$, with times $t_p < t_{p'}$. Then $A_i$ visits exactly one point, namely $p$, at times in $[t_p,t_{p'})$, while the segment from $p$ to $p'$ visits at least this point. By (a), the segment has strictly smaller kinetic energy than $A_i|_{[t_p,t_{p'}]}$ unless $A_i$ is affine on $[t_p,t_{p'}]$. So replacing $A_i$ by the segment on $[t_p,t_{p'}]$ would strictly increase the score unless $A_i$ is already affine there. The same argument applies between $(0,0)$ and the first point visited by $A_i$, and between the last point visited by $A_i$ and $(T,y_i)$, and on $[0,T]$ if $A_i$ visits no point. On the first of these pieces, $A_i$ visits at most the point $(0,0)$, if it belongs to $\omega$, and so does the segment.
+
+Finally, the restriction of $A_i$ to $[s,t]$ has score $N_i([s,t)) - \mathcal{E}_{[s,t]}(A_i)$. Since this restriction is a geodesic, its score is at least the score of its chord, which is at least $-(A_i(t) - A_i(s))^2/(2(t-s))$. This is~\eqref{eq:12.4}.
+
+(c) By (b), $A_1|_{[0,\tau]}$ and $A_2|_{[0,\tau]}$ are both geodesics for $\omega$ from $(0,0)$ to $\bar p$. In particular, they have the same score. The concatenation of $A_2|_{[0,\tau]}$ and $A_1|_{[\tau,T]}$ then has the same score as $A_1$. By uniqueness, this concatenation equals $A_1$, and we have $A_1 = A_2$ on $[0,\tau]$.
+
+Suppose that $v_1^+ > v_2^+$. Then $A_1 > A_2$ on $(\tau,\tau+\epsilon]$ for some $\epsilon > 0$, while $A_1(T) = y_1 < y_2 = A_2(T)$. By continuity, there exists $\sigma \in (\tau,T)$ with $A_1(\sigma) = A_2(\sigma)$ and $A_1 > A_2$ on $(\tau,\sigma)$. Let $\gamma$ be the concatenation of $A_2|_{[0,\sigma]}$ and $A_1|_{[\sigma,T]}$, and let $\gamma'$ be the concatenation of $A_1|_{[0,\sigma]}$ and $A_2|_{[\sigma,T]}$. Then $\gamma$ is a path from $(0,0)$ to $(T,y_1)$, and $\gamma'$ is a path from $(0,0)$ to $(T,y_2)$. By additivity, we have $\mathcal{S}_\omega(\gamma) + \mathcal{S}_\omega(\gamma') = \mathcal{S}_\omega(A_1) + \mathcal{S}_\omega(A_2)$, while $\mathcal{S}_\omega(\gamma) \le \mathcal{S}_\omega(A_1)$ and $\mathcal{S}_\omega(\gamma') \le \mathcal{S}_\omega(A_2)$. It follows that $\mathcal{S}_\omega(\gamma) = \mathcal{S}_\omega(A_1)$, that is, $\gamma$ is a geodesic for $\omega$ from $(0,0)$ to $(T,y_1)$, and $\gamma \ne A_1$ because $\gamma = A_2 < A_1$ on $(\tau,\sigma)$. This contradicts uniqueness and proves that $J \ge 0$.
+
+Let $\omega' \coloneqq \omega - \delta_{\bar p}$. Every path has a score in $\omega'$ that is at most its score in $\omega$, so $\Delta^i \ge 0$. Since $\mathcal{S}_{\omega'}(A_i) = \mathcal{S}_\omega(A_i) - 1$, we also have $\Delta^i \le 1$. Suppose that $\Delta^i = 0$. Since $\omega \in \mathfrak{U}$, there exists a geodesic $\gamma$ for $\omega'$ from $(0,0)$ to $(T,y_i)$. Then $\mathcal{S}_{\omega'}(\gamma) = F^{\omega'}_{0,T}(0,y_i) = F^\omega_{0,T}(0,y_i)$. The path $\gamma$ does not visit $\bar p$, since otherwise $\gamma(\tau) = \bar z$ and $\mathcal{S}_\omega(\gamma) = \mathcal{S}_{\omega'}(\gamma) + 1 = F^\omega_{0,T}(0,y_i) + 1$, which is impossible. It follows that $\mathcal{S}_\omega(\gamma) = \mathcal{S}_{\omega'}(\gamma) = F^\omega_{0,T}(0,y_i)$, and $\gamma$ is a geodesic for $\omega$ that is different from $A_i$, which visits $\bar p$; this contradicts uniqueness. We conclude that $\Delta^i > 0$. The last assertion follows from $0 \le \tau/T \le 1$ and $J \ge 0$ and $0 \le \Delta^i \le 1$.
+\end{proof}
+
+\begin{lemma}\label{st:12.5}
+Let $\Xi$ be a random element of a measurable space $(\mathsf{X},\mathcal{X})$, independent of $\Pi$. Let $K \subset \R$ be Borel, and let $k \ge 1$. Then for every measurable function $f\colon (\R^2)^k \times \mathsf{N} \times \mathsf{X} \to [0,\infty]$,
+\[
+\E \sum_{(p_1,\dots,p_k)\in(\Pi_K)^k_{\neq}} f(p_1,\dots,p_k;\Pi,\Xi) = \E\int_{(K\times\R)^k} f\Bigl(p_1,\dots,p_k;\Pi + \sum_{j=1}^k\delta_{p_j},\Xi\Bigr)\,\dd p_1\cdots\dd p_k,
+\]
+where the sum runs over ordered $k$-tuples of distinct points of $\Pi_K$. Moreover, if $Y(\omega,\xi) = y(\omega_{\R\setminus K},\xi)$ for a measurable function $y$, then $Y(\omega + \sum_j\delta_{p_j},\xi) = Y(\omega,\xi)$ whenever $p_1,\dots,p_k \in K\times\R$. Further, the identity remains true when $f$ is multiplied by a bounded nonnegative measurable function of $(\omega_{\R\setminus K},\xi)$; that is, it holds conditionally on $\sigma(\Pi_{\R\setminus K},\Xi)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{G} \coloneqq \sigma(\Pi_{\R\setminus K},\Xi)$. Since restrictions of a Poisson process to disjoint sets are independent and $\Xi$ is independent of $\Pi$, the $\sigma$-field $\mathcal{G}$ is independent of $\Pi_K$. We apply the conditional Mecke equation Lemma~\ref{st:A.2}(iii) to the Poisson process $\Pi_K$ on the Borel set $K\times\R \subset \R^2$, with this $\mathcal{G}$ and with $\zeta = (\Pi_{\R\setminus K},\Xi)$, to the measurable function $(p,\mu,(\nu,\xi)) \mapsto f(p;\mu+\nu,\xi)$, and we take expectations, using Tonelli's theorem. Here we used that $\Pi = \Pi_K + \Pi_{\R\setminus K}$. The second statement holds because $(\omega + \sum_j\delta_{p_j})_{\R\setminus K} = \omega_{\R\setminus K}$ for $p_1,\dots,p_k \in K\times\R$. The third statement follows by applying the identity to the product of $f$ and a bounded nonnegative measurable function $g$ of $(\omega_{\R\setminus K},\xi)$, and by using the second statement for $g$.
+\end{proof}
+
+\begin{lemma}\label{st:12.6}
+Let $j \ge 3$ and $n \coloneqq j - 2$. For points $p_k = (t_k,x_k)$ with $1 \le k \le j$ and $t_1 < \dots < t_j$, let $\ell$ be the affine function with $\ell(t_1) = x_1$ and $\ell(t_j) = x_j$, let $\tilde x_k \coloneqq x_k - \ell(t_k)$, and define
+\[
+\widetilde{\mathcal{E}}(p_1,\dots,p_j) \coloneqq \sum_{k=2}^{j-1}\frac{(\tilde x_k - \tilde x_{k-1})^2}{2(t_k - t_{k-1})}.
+\]
+Then $\widetilde{\mathcal{E}}(p_1,\dots,p_j)$ is the kinetic energy of the piecewise affine path through the points $(t_k,\tilde x_k)$ with $1 \le k \le j-1$. Fix $p_1$ and $p_j$ with $t_1 < t_j$, and let $h \coloneqq t_j - t_1$. Then
+\begin{align*}
+\int \1\bigl\{t_1 < t_2 < \dots < t_{j-1} < t_j,\ \widetilde{\mathcal{E}}(p_1,\dots,p_j) \le j\bigr\}\,\dd p_2\cdots\dd p_{j-1} &\le e^j\frac{h^n}{n!}\Bigl(\frac{2\pi h}{n}\Bigr)^{n/2}\\
+&\le e^2\bigl[3^{3/2}e^2\sqrt{2\pi}\,(h/j)^{3/2}\bigr]^{j-2}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+This is the computation in the proof of Lemma~\ref{st:4.4}, after a shear and with the bound $j$ on the kinetic energy for $j-2$ points. For fixed times, the map $(x_2,\dots,x_{j-1}) \mapsto (\tilde x_2,\dots,\tilde x_{j-1})$ is a translation, which has unit Jacobian. We bound $\1\{\widetilde{\mathcal{E}} \le j\} \le e^{j-\widetilde{\mathcal{E}}}$ and integrate successively over $\tilde x_{j-1}, \tilde x_{j-2}, \dots, \tilde x_2$. Let $\delta_k \coloneqq t_k - t_{k-1}$. Recalling that $\tilde x_1 = 0$, we see that each integration contributes the factor
+\[
+\int_\R e^{-(u-\tilde x_{k-1})^2/(2\delta_k)}\,\dd u = \sqrt{2\pi\delta_k}.
+\]
+By the inequality of arithmetic and geometric means, we have $\prod_{k=2}^{j-1}\delta_k \le (n^{-1}\sum_{k=2}^{j-1}\delta_k)^n \le (h/n)^n$, and the set of $(t_2,\dots,t_{j-1})$ with $t_1 < t_2 < \dots < t_{j-1} < t_j$ has volume $h^n/n!$. This gives the first bound. For the second bound, we use $n! \ge (n/e)^n$ and $e^j = e^2e^n$ and $n \ge j/3$, which give
+\[
+e^j\frac{h^n}{n!}\Bigl(\frac{2\pi h}{n}\Bigr)^{n/2} \le e^2\bigl[e^2\sqrt{2\pi}\,(h/n)^{3/2}\bigr]^n \le e^2\bigl[e^2\sqrt{2\pi}\,3^{3/2}(h/j)^{3/2}\bigr]^n. \qedhere
+\]
+\end{proof}
+
+\subsubsection*{Input from Sections~\ref{sec:10} and~\ref{sec:11}.}
+We use Definitions~\ref{st:10.9} and~\ref{st:10.11} and Propositions~\ref{st:11.4} and~\ref{st:10.12} only for intervals of a single length $v$, with grid origin $0$, through the following facts. Recall that a number is dyadic if it is an integer power of $2$. Fix $\kappa \in (0,1/2)$ and $C_* \ge 1$, and let $A_0, C_{\mathrm{loc}}, C_0 \ge 1$ be constants such that Propositions~\ref{st:11.4} and~\ref{st:10.12} hold with this $A_0$, with the constant $C = C_{\mathrm{loc}}$ and with the exponent $C_0$; these constants depend only on $\kappa$ and $C_*$, and not on $A, v, T, y_1, y_2$ or the grid origin. Let $A \ge A_0$, and let $v \ge A^{10}$ be a dyadic number with $v \le U_0$, where $U_0$ denotes the largest dyadic number with $U_0 \le \kappa T/256$. In the notation of Definition~\ref{st:10.9}, we have $L_v = A$. We write $\mathfrak{B}_v$ for the set of intervals $B = [a,a+v)$ with $a \in v\Z$ that intersect $[\kappa T,(1-\kappa)T]$. The set $\mathfrak{B}_v$ is finite, and its elements are the dyadic intervals of length $v$ of Definition~\ref{st:10.9}. For $B = [a,a+v) \in \mathfrak{B}_v$, we let $K_B \coloneqq [a-4v,a+5v]$. On $\mathcal{C}_\kappa$, we write $\mathsf{B}_v$ for the interval in $\mathfrak{B}_v$ that contains $\tau$. Since $5v \le 5U_0 < \kappa T/2$, every $K_B$ with $B \in \mathfrak{B}_v$ is contained in $(0,T)$. Let $\Phi = (\Phi_Q)_Q$ be the family of independent Poisson processes of Definition~\ref{st:11.1}; recall that $\Phi$ is independent of $\Pi$. For $B \in \mathfrak{B}_v$, let $\widehat{\mathcal{G}}_B \coloneqq \sigma(\Pi_{\R\setminus K_B},\Phi)$. We use the events $E(B)$ of Definition~\ref{st:10.11} and the random variables $x_B$ of Definition~\ref{st:11.3}.
+\begin{enumerate}[label=(S\arabic*),ref=(S\arabic*)]
+\item\label{item:12.S1} By Definition~\ref{st:10.11}, we have $E(B) = \{\Pi_{\R\setminus K_B} \in \Gamma_B\}$ for a measurable set $\Gamma_B$ of configurations, since the intervals $K_{B'}$ of all dyadic intervals $B' \supset B$ of the grid contain $K_B$. If $v < U_0$, we let $B'$ denote the parent of $B$. By Proposition~\ref{st:11.4}(i), we have $x_B = 0$ if $v = U_0$, and otherwise $x_B$ is measurable with respect to the completion of $\sigma(\Pi_{\R\setminus K_{B'}},\Phi_{B'})$. Since $K_B \subset K_{B'}$, in both cases the random variable $x_B$ is measurable with respect to the completion of $\widehat{\mathcal{G}}_B$. Changing $x_B$ on a null event does not affect~\ref{item:12.S3}, so we fix a version $x_B = \xi_B(\Pi_{\R\setminus K_B},\Phi)$ with a measurable function $\xi_B$. Moreover, $\Pi_{K_B}$ is independent of $\widehat{\mathcal{G}}_B$, by the last assertion of Lemma~\ref{st:11.2} with $J = K_B$.
+\item\label{item:12.S2} By~\eqref{eq:10.15} of Proposition~\ref{st:10.12} with $s = v$, we have $\sum_{B\in\mathfrak{B}_v}\P(E(B)) \le C_{\mathrm{loc}}A^{250}$.
+\item\label{item:12.S3} By Proposition~\ref{st:11.4}(ii), that is, by~\eqref{eq:11.6} with $s = v$, there exists an event $\mathfrak{E}$ with $\P(\mathcal{C}_\kappa \cap \mathfrak{E}) \le C_{\mathrm{loc}}A^{-10000}$ such that on $\mathcal{C}_\kappa \setminus \mathfrak{E}$, the following hold: $E(\mathsf{B}_v)$ holds; $|A_i(t) - x_{\mathsf{B}_v}| \le C_{\mathrm{loc}}A^{C_0}B_v$ for $t \in K_{\mathsf{B}_v}$ and $i = 1,2$; and $|A_i(t+v) - A_i(t)| \le C_{\mathrm{loc}}A^2B_v$ for $i = 1,2$ and every $t \in v\Z$ with $[t,t+v] \subset K_{\mathsf{B}_v}$.
+\end{enumerate}
+
+\subsection{Proof of Lemma~\ref{st:12.2}(a)}\label{sec:12.2}
+Fix $C_* \ge 1$ and $\kappa \in (0,1/2)$. In this subsection, the constants $C$ and $c$ and the numbered constants depend only on $\kappa$ and $C_*$. Let $T_0 \coloneqq 1/\kappa$. For $T \ge T_0$, we have $\tau \ge \kappa T \ge 1$ and $T - \tau \ge \kappa T \ge 1$ on $\mathcal{C}_\kappa$. We prove that there exists $R_0 = R_0(\kappa,C_*) \ge 1$ such that
+\begin{equation}\label{eq:12.5}
+\P\{J > R,\ \mathcal{C}_\kappa\} \le CR^{-13/8}
+\end{equation}
+for all $R \ge R_0$, all $T \ge T_0$ and all $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$. For $1 \le R < R_0$, the probability in~\eqref{eq:12.5} is at most $1 \le R_0^{13/8}R^{-13/8}$. Then~\eqref{eq:12.5} implies the first bound in~\eqref{eq:12.1} for all $R \ge 1$, with $C$ replaced by $\max(C,R_0^{13/8},1)$, which we again denote by $C$. Since $J \ge 0$ by Lemma~\ref{st:12.4}(c), the first bound in~\eqref{eq:12.1} gives
+\[
+\E\bigl[J^{3/2}\1_{\mathcal{C}_\kappa}\bigr] = \int_0^\infty \frac32 R^{1/2}\,\P\{J > R,\ \mathcal{C}_\kappa\}\,\dd R \le \int_0^1 \frac32 R^{1/2}\,\dd R + C\int_1^\infty \frac32 R^{-9/8}\,\dd R = 1 + 12C \le 13C,
+\]
+which is the second bound in~\eqref{eq:12.1}. It remains to prove~\eqref{eq:12.5}.
+
+\subsubsection*{Choice of parameters.}
+Let $R \ge R_0$, where $R_0 \ge A_0^{400}$ is increased finitely many times below, each time depending only on $\kappa$ and $C_*$. Let $A \coloneqq R^{1/400}$, and let $v$ be the least dyadic number with $v \ge R^{1/4}$. Then $A \ge A_0$, we have $R^{1/4} \le v < 2R^{1/4}$, and $v \ge A^{10}$. We distinguish two cases.
+
+\emph{Case 1: $v \le U_0$.} In this case, we use~\ref{item:12.S1} to~\ref{item:12.S3} with these $A$ and $v$, we let $\mathfrak{B} \coloneqq \mathfrak{B}_v$, and on $\mathcal{C}_\kappa$, we let $\mathsf{B} \coloneqq \mathsf{B}_v$.
+
+\emph{Case 2: $v > U_0$.} Since $2U_0 > \kappa T/256$ by the maximality of $U_0$, we have $U_0 > \kappa T/512$ and $T < 512v/\kappa$. In this case, we use a single interval: we let $\mathfrak{B} \coloneqq \{B_*\}$ with $B_* \coloneqq [0,T)$, we let $K_{B_*} \coloneqq [0,T]$, we let $E(B_*)$ be the sure event and $x_{B_*} \coloneqq 0$, and on $\mathcal{C}_\kappa$, we let $\mathsf{B} \coloneqq B_*$.
+
+In both cases, we have $\tau \in \mathsf{B}$ on $\mathcal{C}_\kappa$ and $\sum_{B\in\mathfrak{B}}\P(E(B)) \le C_{\mathrm{loc}}A^{250}$, and the event $E(B)$ and the random variable $x_B$ are functions of $(\Pi_{\R\setminus K_B},\Phi)$, by~\ref{item:12.S1} and~\ref{item:12.S2} in Case 1. Let $\lambda_B \coloneqq |K_B|$ denote the length of $K_B$. Then $512/\kappa \ge 9$, and in both cases, we have $\lambda_B \le 512v/\kappa$. Let $C_1 \coloneqq C_0/400 + 1$ and $r_R \coloneqq R^{C_1}$, and for $B \in \mathfrak{B}$ let
+\[
+\mathcal{Z}_B \coloneqq K_B \times [x_B - r_R, x_B + r_R].
+\]
+
+\subsubsection*{Step 1: localization.}
+We define the event $\mathcal{L}$ by
+\[
+\mathcal{L} \coloneqq \mathcal{C}_\kappa \setminus \mathfrak{E} \quad\text{in Case 1} \qquad\text{and}\qquad \mathcal{L} \coloneqq \mathcal{C}_\kappa \cap \Bigl\{\sup_{0\le t\le T}|A_i(t)| \le r_R \text{ for } i = 1,2\Bigr\} \quad\text{in Case 2}.
+\]
+We claim that for $R \ge R_0$, we have $\P(\mathcal{C}_\kappa \setminus \mathcal{L}) \le C_{\mathrm{loc}}R^{-25}$, and that on $\mathcal{L}$, with $B = \mathsf{B}$ and $K_B = [\alpha_B,\beta_B]$,
+\begin{equation}\label{eq:12.6}
+E(B) \text{ holds}, \quad |A_i(t) - x_B| \le r_R \text{ for } t \in K_B, \quad\text{and}\quad \frac{(A_i(\beta_B) - A_i(\alpha_B))^2}{2\lambda_B} \le C_3v \text{ for } i = 1,2,
+\end{equation}
+where the constant $C_3$ is defined below.
+
+In Case 1, we have $\P(\mathcal{C}_\kappa \cap \mathfrak{E}) \le C_{\mathrm{loc}}A^{-10000} = C_{\mathrm{loc}}R^{-25}$ by~\ref{item:12.S3}. On $\mathcal{L}$, the event $E(B)$ holds, and by~\ref{item:12.S3} and~\eqref{eq:12.3}, we have
+\[
+|A_i(t) - x_B| \le C_{\mathrm{loc}}A^{C_0}B_v \le C_{\mathrm{loc}}C_q^{1/2}R^{C_0/400}(2R^{1/4})^{3/4} \le R^{C_1} \qquad\text{for } t \in K_B
+\]
+for $R \ge R_0$. We write $B = [a,a+v)$ with $a \in v\Z$. The interval $K_B$ is the union of the nine intervals $[a+kv,a+(k+1)v]$ with $-4 \le k \le 4$. Applying~\ref{item:12.S3} to each of them and using~\eqref{eq:12.3}, we find
+\[
+|A_i(\beta_B) - A_i(\alpha_B)| \le 9C_{\mathrm{loc}}A^2B_v \le 9C_{\mathrm{loc}}C_q^{1/2}R^{1/200}v^{3/4} \le 9C_{\mathrm{loc}}C_q^{1/2}v,
+\]
+where in the last inequality we used that $R^{1/200} \le v^{1/50} \le v^{1/4}$, which follows from $R \le v^4$. Since $\lambda_B = 9v$, the third bound in~\eqref{eq:12.6} holds with $C_3 = 9C_{\mathrm{loc}}^2C_q/2$.
+
+In Case 2, the chord of $A_i$ is the function $t \mapsto ty_i/T$, whose absolute value is at most $C_*B_T$. Since $T \ge T_0 \ge 1$ and $T < 512v/\kappa \le 1024R^{1/4}/\kappa$, we have $B_T^2 \le C_qT^{3/2} \le CR^{3/8}$ by~\eqref{eq:12.3}. The bound on the distance between a geodesic and its chord in Proposition~\ref{st:5.2}(d), together with the tail bound for $\psi_2$ norms recalled above, implies that
+\[
+\P\Bigl(\sup_{0\le t\le T}|A_i(t) - ty_i/T| > R^{1/2}\Bigr) \le 2\exp\bigl(-R/(C_dB_T)^2\bigr) \le 2\exp(-cR^{5/8}) \le R^{-25}/2
+\]
+for $R \ge R_0$ and $i = 1,2$. Outside these two events, we have $|A_i(t)| \le C_*B_T + R^{1/2} \le CR^{3/16} + R^{1/2} \le r_R$ for all $t \in [0,T]$, so $\P(\mathcal{C}_\kappa \setminus \mathcal{L}) \le R^{-25}$. Moreover,
+\[
+\frac{(A_i(T) - A_i(0))^2}{2T} = \frac{y_i^2}{2T} \le \frac{C_*^2B_T^2}{2T} = \frac{C_*^2q_T}{2} \le C_*^2C_qT^{1/2} \le C_*^2C_q(512v/\kappa)^{1/2},
+\]
+which is at most $C_3v$ after increasing $C_3$. In Case 2, the first condition in~\eqref{eq:12.6} holds since $E(B_*)$ is the sure event, and the second holds by the definition of $\mathcal{L}$. This proves the claim.
+
+\subsubsection*{Step 2: the number of points visited in $K_{\mathsf{B}}$.}
+Let $C' \coloneqq \max\{3,\ (512/\kappa)(2\cdot 3^{3/2}e^2\sqrt{2\pi})^{2/3}\}$. Then $3^{3/2}e^2\sqrt{2\pi}\,(\lambda_B/j)^{3/2} \le 1/2$ whenever $j \ge C'v$, since $\lambda_B \le 512v/\kappa$. We claim that
+\begin{equation}\label{eq:12.7}
+\P\bigl(\mathcal{L} \cap \{N_i(K_{\mathsf{B}}) > C'v \text{ for some } i\}\bigr) \le C_{\mathrm{loc}}R^{-29}.
+\end{equation}
+For $B \in \mathfrak{B}$ and an integer $j \ge 3$, let $f_{B,j}(p_1,\dots,p_j)$ be the indicator of the event that $t_1 < \dots < t_j$, that $t_k \in K_B$ for all $k$, that $p_1, p_j \in \mathcal{Z}_B$, and that $\widetilde{\mathcal{E}}(p_1,\dots,p_j) \le j$, in the notation of Lemma~\ref{st:12.6}. The function $f_{B,j}$ depends on the configuration only through $x_B$. Let $\mathrm{Bad}_B$ be the event that for some integer $j > C'v$, there exist distinct points $p_1,\dots,p_j \in \Pi_{K_B}$ with $f_{B,j}(p_1,\dots,p_j) = 1$.
+
+We begin with a deterministic inclusion. Suppose that $\Pi \in \mathfrak{U}$, that $\mathcal{L}$ holds, and that $N_i(K_{\mathsf{B}}) = j > C'v$ for some $i$, and let $B = \mathsf{B}$. Since $C' \ge 3$ and $v \ge 1$, we have $j \ge 3$. A path visits at most one point at a given time, so we can let $p_1,\dots,p_j$ be the points visited by $A_i$ with times in $K_B$, in increasing order of time. Then~\eqref{eq:12.6} implies that $p_1, p_j \in \mathcal{Z}_B$. Let $\ell$ be the chord of $A_i|_{[t_1,t_j]}$. By~\eqref{eq:12.4}, we have $\mathcal{E}_{[t_1,t_j]}(A_i) \le N_i([t_1,t_j)) + \mathcal{E}(\ell) = j - 1 + \mathcal{E}(\ell)$, and Lemma~\ref{st:12.4}(a) implies that $\mathcal{E}(A_i|_{[t_1,t_j]} - \ell) \le j - 1$. By Lemma~\ref{st:12.4}(b), the function $A_i - \ell$ is affine on $[t_{k-1},t_k]$, with values $\tilde x_{k-1}$ and $\tilde x_k$ at the endpoints, for $2 \le k \le j$. Then $\widetilde{\mathcal{E}}(p_1,\dots,p_j) \le \mathcal{E}(A_i|_{[t_1,t_j]} - \ell) \le j$, and the event $E(B) \cap \mathrm{Bad}_B$ holds. Since $\Pi \in \mathfrak{U}$ almost surely, we have shown that
+\[
+\1_{\mathcal{L}\cap\{N_i(K_{\mathsf{B}}) > C'v \text{ for some } i\}} \le \sum_{B\in\mathfrak{B}} \1_{E(B)}\1_{\mathrm{Bad}_B} \qquad\text{almost surely.}
+\]
+
+Next, we bound the probability. Fix $B \in \mathfrak{B}$. Since $\1_{E(B)}$ and $x_B$ are functions of $(\Pi_{\R\setminus K_B},\Phi)$, Lemma~\ref{st:12.5} with $\Xi = \Phi$ and $K = K_B$ gives
+\begin{align*}
+\E\bigl[\1_{E(B)}\1_{\mathrm{Bad}_B}\bigr] &\le \sum_{j > C'v}\E\Bigl[\1_{E(B)}\sum_{(p_1,\dots,p_j)\in(\Pi_{K_B})^j_{\neq}} f_{B,j}(p_1,\dots,p_j)\Bigr]\\
+&= \sum_{j > C'v}\E\Bigl[\1_{E(B)}\int f_{B,j}(p_1,\dots,p_j)\,\dd p_1\cdots\dd p_j\Bigr].
+\end{align*}
+For fixed $x_B$, we integrate first over $p_2,\dots,p_{j-1}$, using Lemma~\ref{st:12.6} with $h = t_j - t_1 \le \lambda_B$, and then over $p_1, p_j \in \mathcal{Z}_B$, a set of area $2\lambda_Br_R$. This gives
+\[
+\int f_{B,j}(p_1,\dots,p_j)\,\dd p_1\cdots\dd p_j \le (2\lambda_Br_R)^2e^2\bigl[3^{3/2}e^2\sqrt{2\pi}\,(\lambda_B/j)^{3/2}\bigr]^{j-2} \le (1024vR^{C_1}/\kappa)^2e^2\,2^{-(j-2)}.
+\]
+Using $R^{1/4} \le v < 2R^{1/4}$, we see that the sum of these bounds over $j > C'v$ is at most
+\[
+(2048R^{1/4+C_1}/\kappa)^2e^2\,2^{3-C'R^{1/4}} \le R^{-30},
+\]
+where the inequality holds for $R \ge R_0$. This gives $\E[\1_{E(B)}\1_{\mathrm{Bad}_B}] \le R^{-30}\P(E(B))$. Summing over $B$ and using $\sum_B\P(E(B)) \le C_{\mathrm{loc}}A^{250} = C_{\mathrm{loc}}R^{5/8}$ proves~\eqref{eq:12.7}.
+
+\subsubsection*{Step 3: the kinetic energy on $K_{\mathsf{B}}$.}
+Let $\mathcal{W} \coloneqq \mathcal{L} \cap \{N_i(K_{\mathsf{B}}) \le C'v \text{ for } i = 1,2\} \cap \{\Pi \in \mathfrak{U}\}$. By Steps 1 and 2, and since $\Pi \in \mathfrak{U}$ almost surely,
+\begin{equation}\label{eq:12.8}
+\P(\mathcal{C}_\kappa \setminus \mathcal{W}) \le C_{\mathrm{loc}}R^{-25} + C_{\mathrm{loc}}R^{-29} \le 2C_{\mathrm{loc}}R^{-25}.
+\end{equation}
+Let $K_{\mathsf{B}} = [\alpha,\beta]$, and let $C_2 \coloneqq C' + C_3$. On $\mathcal{W}$, by~\eqref{eq:12.4} on $[\alpha,\beta]$ and by~\eqref{eq:12.6}, we have
+\begin{equation}\label{eq:12.9}
+\mathcal{E}_{K_{\mathsf{B}}}(A_i) \le N_i([\alpha,\beta)) + \frac{(A_i(\beta) - A_i(\alpha))^2}{2\lambda_{\mathsf{B}}} \le C'v + C_3v = C_2v \qquad\text{for } i = 1,2.
+\end{equation}
+
+\subsubsection*{Step 4: the first point visited after the last common point.}
+Let $\theta_R \coloneqq 8C_2v/R^2$, and for $p = (t_p,z_p) \in \R^2$, let
+\[
+\mathcal{R}(p) \coloneqq (t_p,t_p+\theta_R] \times \bigl[z_p - 4C_2v/R,\ z_p + 4C_2v/R\bigr].
+\]
+The area of $\mathcal{R}(p)$ is $|\mathcal{R}(p)| = 64C_2^2v^2/R^3$. Since $v < 2R^{1/4}$, we have $\theta_R \le 16C_2R^{-7/4}$, and after increasing $R_0$, we have $\theta_R < 1$. We claim the following: on $\mathcal{W} \cap \{J > R\}$, there exists $i \in \{1,2\}$ such that $A_i$ visits a point with time larger than $\tau$, and the first point $q$ visited by $A_i$ after time $\tau$ lies in $\mathcal{R}(\bar p)$. The situation is shown in Figure~\ref{fig:15}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,line cap=round,line join=round]
+\fill[gray!22] (4.07,0.68) rectangle (4.59,3.81);
+\draw[gray!70!black,thin] (4.07,0.68) rectangle (4.59,3.81);
+\node at (4.33,4.08) {$\mathcal{R}(\bar p)$};
+\draw[-{Stealth[length=2.2mm]},thin] (0,0) to (9.52,0) node[right] {time};
+\draw[dashed,gray!70!black,thin] (4.07,0) to (4.07,0.68);
+\draw[dashed,gray!70!black,thin] (4.59,0) to (4.59,0.68);
+\node at (3.93,-0.2) {$\tau$};
+\node at (4.88,-0.25) {$\tau+\theta_R$};
+\draw[thick] (0.18,1.30) to (1.56,1.73) to (2.86,1.82) to (4.07,2.25);
+\draw[thick] (4.07,2.25) to (4.45,3.47) to (6.92,3.81) to (8.82,3.99);
+\draw[thick] (4.07,2.25) to (6.49,1.65) to (8.82,1.30);
+\node[right] at (8.86,3.97) {$A_2$};
+\node[right] at (8.86,1.28) {$A_1$};
+\foreach \p in {(1.56,1.73),(2.86,1.82),(4.07,2.25),(4.45,3.47),(6.92,3.81),(6.49,1.65)}
+  \fill \p circle (1.5pt);
+\foreach \p in {(5.37,4.25),(2.08,3.55),(2.95,3.38),(0.87,2.68),(5.54,2.68),(7.88,2.68),(2.33,0.87),(1.21,0.61),(5.89,0.95),(8.23,0.69)}
+  \fill[gray] \p circle (1.5pt);
+\node at (3.28,2.56) {$\bar p = (\tau,\bar z)$};
+\node at (4.22,3.54) {$q$};
+\end{tikzpicture}
+\caption{Step 4 in the proof of Lemma~\ref{st:12.2}(a). Time is horizontal and space is vertical. Black dots are points of $\Pi$ visited by $A_1$ or $A_2$, and gray dots are other points of $\Pi$. The geodesics $A_1$ and $A_2$ coincide up to the last common point $\bar p = (\tau,\bar z)$. On $\mathcal{W} \cap \{J > R\}$, one of them, here $A_2$, has an outgoing velocity at $\bar p$ of absolute value larger than $R/2$. Since its kinetic energy on $K_{\mathsf{B}}$ is at most $C_2v$, the first point $q$ visited by it after time $\tau$ lies in the shaded rectangle $\mathcal{R}(\bar p)$, which has width $\theta_R = 8C_2v/R^2$ and height $8C_2v/R$.}\label{fig:15}
+\end{figure}
+
+Indeed, we have $|v_1^+| + |v_2^+| \ge J > R$, so $|v_i^+| > R/2$ for some $i$. Let $\tau'$ be the time of the first point visited by $A_i$ after time $\tau$, or $\tau' = T$ if there is none. By Lemma~\ref{st:12.4}(b), $A_i$ is affine with slope $v_i^+$ on $[\tau,\tau']$. Let $\theta \coloneqq \min(\tau',\tau+1) - \tau$. Then $\theta > 0$, since $\tau' > \tau$. We have $\tau + 1 \le T$, since $T - \tau \ge \kappa T \ge 1$, and $[\tau,\tau+1] \subset K_{\mathsf{B}}$. Indeed, in Case 1, we have $\mathsf{B} = [a,a+v)$ for some $a \in v\Z$, and $a \le \tau < a+v$ and $\tau + 1 \le a + 5v$; in Case 2, we have $K_{\mathsf{B}} = [0,T]$. By~\eqref{eq:12.9}, we then have
+\[
+\frac{R^2\theta}{8} < \frac{(v_i^+)^2\theta}{2} = \mathcal{E}_{[\tau,\tau+\theta]}(A_i) \le \mathcal{E}_{K_{\mathsf{B}}}(A_i) \le C_2v,
+\]
+which gives $\theta < \theta_R < 1$. Then $\tau' < \tau + 1$, that is, the first point $q = (\tau+\theta,w)$ visited by $A_i$ after time $\tau$ exists, and $0 < \theta < \theta_R$. Moreover, we have $(w-\bar z)^2/(2\theta) = \mathcal{E}_{[\tau,\tau+\theta]}(A_i) \le C_2v$, which gives $|w - \bar z| \le (2\theta C_2v)^{1/2} < (2\theta_RC_2v)^{1/2} = 4C_2v/R$. We conclude that $q \in \mathcal{R}(\bar p)$, which proves the claim. Note also that $\mathcal{R}(\bar p) \subset (\tau,\tau+1)\times\R \subset K_{\mathsf{B}}\times\R$.
+
+\subsubsection*{Step 5: deleting only the first point visited after the last common point.}
+For $B \in \mathfrak{B}$ and $i \in \{1,2\}$ with $i' \coloneqq 3 - i$, for a configuration $\omega$ and for $q \in \R^2$, let
+\begin{multline*}
+\chi_{B,i}(q;\omega) \coloneqq \1_{\mathfrak{U}}(\omega)\,\1_{E(B)}(\omega)\,\1\{\tau(\omega) \in B\}\,\1\{N_{i'}(K_B;\omega) \le C'v\}\\
+\times \1\{q \text{ is visited by } A_i(\omega)\}\,\1\{q \in \mathcal{R}(\bar p(\omega))\},
+\end{multline*}
+where $\1_{E(B)}(\omega) = \1\{\omega_{\R\setminus K_B} \in \Gamma_B\}$ in Case 1 and $\1_{E(B)} \equiv 1$ in Case 2, and where $\1\{\tau(\omega) \in B\}$ includes the requirement that $\omega$ has a common point. The function $\chi_{B,i}$ is jointly measurable, and it does not depend on $\Phi$. By Step 4, on $\mathcal{W} \cap \{J > R\}$, we have $\chi_{\mathsf{B},i}(q;\Pi) = 1$ for an index $i$ with $|v_i^+| > R/2$ and for the first point $q$ visited by $A_i$ after time $\tau$. Summing over all $B \in \mathfrak{B}$ and $i \in \{1,2\}$ and $q \in \Pi$, we have
+\begin{equation*}
+\1_{\mathcal{W}\cap\{J>R\}} \le \sum_{B\in\mathfrak{B}}\sum_{i=1,2}\sum_{q\in\Pi}\chi_{B,i}(q;\Pi) \quad\text{and}\quad \P(\mathcal{W}\cap\{J > R\}) \le \sum_{B\in\mathfrak{B}}\sum_{i=1,2}\E\int_{\R^2}\chi_{B,i}(q;\Pi+\delta_q)\,\dd q,
+\end{equation*}
+where the second inequality follows from the first by Lemma~\ref{st:12.5} with $k = 1$ and $K = \R$.
+
+We claim that for every $\omega \in \mathfrak{U}$,
+\begin{equation}\label{eq:12.10}
+\int_{\R^2}\chi_{B,i}(q;\omega+\delta_q)\,\dd q \le \1_{E(B)}(\omega)\,C'v\cdot\frac{64C_2^2v^2}{R^3}.
+\end{equation}
+The points of $\omega$ form a Lebesgue null set. Fix $q \notin \omega$ with $\chi_{B,i}(q;\omega^q) = 1$, where $\omega^q \coloneqq \omega + \delta_q$, and let $\bar p = (\tau,\bar z)$ denote the last common point in $\omega^q$. Then the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The point $q$ is not visited by $A_{i'}(\omega^q)$.} Indeed, $q \in \mathcal{R}(\bar p)$ has time larger than $\tau$ and is visited by $A_i(\omega^q)$. If it were also visited by $A_{i'}(\omega^q)$, it would be a common point with time larger than $\tau$.
+\item \emph{We have $A_{i'}(\omega) = A_{i'}(\omega^q)$.} Let $\gamma \coloneqq A_{i'}(\omega^q)$. By (i), for every path $\eta$ from $(0,0)$ to $(T,y_{i'})$, we have $\mathcal{S}_\omega(\gamma) = \mathcal{S}_{\omega^q}(\gamma) \ge \mathcal{S}_{\omega^q}(\eta) \ge \mathcal{S}_\omega(\eta)$. Then $\gamma$ is a geodesic for $\omega$, and $\gamma = A_{i'}(\omega)$ by uniqueness in $\omega$. The points visited by $\gamma$ in $\omega$ and in $\omega^q$ coincide.
+\item \emph{The point $\bar p$ is visited by $A_{i'}(\omega)$, its time lies in $B$, and $N_{i'}(K_B;\omega) \le C'v$.} Since $\bar p \ne q$, we have $\bar p \in \omega$, and $\bar p$ is visited by $A_{i'}(\omega^q) = A_{i'}(\omega)$. Its time $\tau$ lies in $B$. By (ii), we have $N_{i'}(K_B;\omega) = N_{i'}(K_B;\omega^q) \le C'v$.
+\item \emph{The event $E(B)$ and the random variable $x_B$ are the same for $\omega$ and $\omega^q$.} In Case 1, we have $q \in \mathcal{R}(\bar p) \subset (\tau,\tau+1)\times\R$ and $\tau \in B = [a,a+v)$, so $q \in (a,a+v+1)\times\R \subset K_B\times\R$. In Case 2, $q$ is visited by a path from $(0,0)$ to $(T,y_i)$, so its time lies in $[0,T) \subset K_B$. In both cases, we have $(\omega^q)_{\R\setminus K_B} = \omega_{\R\setminus K_B}$, so that $\1_{E(B)}(\omega) = \1_{E(B)}(\omega^q) = 1$. The random variable $x_B$ is also the same for $\omega$ and $\omega^q$, although we do not need $x_B$ in this step.
+\end{enumerate}
+Let $V$ denote the set of points visited by $A_{i'}(\omega)$ with time in $B$. By (i) to (iv), the set $\{q : \chi_{B,i}(q;\omega+\delta_q) = 1\}$ is empty unless $E(B)$ holds for $\omega$ and $N_{i'}(K_B;\omega) \le C'v$, and in that case, it is contained in $\bigcup_{p\in V}\mathcal{R}(p)$. Since $B \subset K_B$, the set $V$ then has at most $N_{i'}(K_B;\omega) \le C'v$ elements, and it is determined by $\omega$ alone. This proves~\eqref{eq:12.10}. Throughout, the interval $B$ is a deterministic summation index and does not depend on the configuration $\omega$, in which the last common point may differ from $\bar p$.
+
+Since $\Pi \in \mathfrak{U}$ almost surely,~\eqref{eq:12.10} and the bound $\sum_{B\in\mathfrak{B}}\P(E(B)) \le C_{\mathrm{loc}}A^{250}$ give
+\begin{align*}
+\P(\mathcal{W}\cap\{J > R\}) &\le 2\,C'v\,\frac{64C_2^2v^2}{R^3}\sum_{B\in\mathfrak{B}}\P(E(B)) \le 128\,C'C_2^2C_{\mathrm{loc}}\,A^{250}\,\frac{v^3}{R^3}\\
+&\le 1024\,C'C_2^2C_{\mathrm{loc}}\,R^{5/8+3/4-3} = CR^{-13/8},
+\end{align*}
+where in the last line we used $v^3 < 8R^{3/4}$ and $A^{250} = R^{5/8}$. Combining this with~\eqref{eq:12.8}, we conclude that $\P\{J > R,\ \mathcal{C}_\kappa\} \le 2C_{\mathrm{loc}}R^{-25} + CR^{-13/8}$, which proves~\eqref{eq:12.5}. All constants depend only on $\kappa$ and $C_*$, and $T \ge T_0$ and the endpoints $y_1 < y_2$ were arbitrary. This completes the proof of Lemma~\ref{st:12.2}(a).
+
+\subsection{Proof of Lemma~\ref{st:12.2}(b)}\label{sec:12.3}
+Fix $C_* \ge 1$ and $d_0 > 0$. We may assume that $d_0 \le 2C_*$, since otherwise there are no $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$ and $y_2 - y_1 \ge d_0B_T$.
+
+\subsubsection*{Order of the choices.}
+We fix the constants in the following order; none of them depends on $T$ or on $y_1$ and $y_2$.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{The constant $\kappa_0$.} The geodesics $A_1$ and $A_2$ have a common starting point, and the difference $d = y_2 - y_1$ of their endpoints lies in $[d_0B_T, 2C_*B_T]$. By Corollary~\ref{st:8.11}(c), applied with $D = 2C_* + 1 > d_0$ and $\epsilon' = 1/8$, there exists $\kappa_0 = \kappa_0(d_0,C_*) \in (0,1/2)$ such that for every $\kappa \in (0,\kappa_0]$, there exists $T'(\kappa)$ with
+\begin{equation}\label{eq:12.11}
+\P(\mathcal{C}_\kappa^c) \le 1/8
+\end{equation}
+for all $T \ge T'(\kappa)$ and all $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$ and $y_2 - y_1 \ge d_0B_T$. The supremum in Corollary~\ref{st:8.11}(c) runs over all $y_1 \in \R$, and we decrease the $\kappa_0$ given there if necessary. Fix $\kappa \in (0,\kappa_0]$, and let $A_0, C_{\mathrm{loc}}, C_0$ be the constants of~\ref{item:12.S1} to~\ref{item:12.S3} for $\kappa$ and $C_*$.
+\item \emph{The parameter $A$.} Fix $A \ge A_0$ with $C_{\mathrm{loc}}A^{-10000} \le 1/8$, and let $C_A \coloneqq C_{\mathrm{loc}}A^{C_0}$.
+\item \emph{The parameter $v$.} Fix a dyadic number $v \ge \max(A^{10},256)$ so large that
+\begin{equation}\label{eq:12.12}
+\frac12 + 2C_AC_q^{1/2}v^{-9/4} \le \frac{\sqrt v}{8} \qquad\text{and}\qquad C_{\mathrm{loc}}A^{250}\,P_A(v)\,e^{-v^{3/2}/20} \le \frac18,
+\end{equation}
+where $P_A(v) \coloneqq 3v^3(2C_AC_q^{1/2}v^{3/4} + 3)^2$. This is possible, since the left side of the first inequality is bounded in $v$ while its right side tends to infinity, and the left side of the second inequality is at most a polynomial in $v$ times $e^{-v^{3/2}/20}$.
+\item \emph{The parameter $\rho$.} Fix $\rho \in (0,1]$ with $40\,C_{\mathrm{loc}}A^{250}v^5(C_AC_q^{1/2}v^{3/4})^3(\rho + \sqrt\rho) \le 1/8$.
+\item \emph{The time $T$.} Let $T_1 \coloneqq \max(T'(\kappa), 256v/\kappa)$, and let $T \ge T_1$. Then $v \le U_0$, since $v$ is dyadic and $v \le \kappa T/256$, and $\kappa T \ge v$.
+\end{enumerate}
+Let $c \coloneqq \kappa\rho^2/2$. We show that $\E[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}] \ge c$ for $T \ge T_1$. We use~\ref{item:12.S1} to~\ref{item:12.S3} with these $A$ and $v$, and on $\mathcal{C}_\kappa$, we write $\mathsf{B} = \mathsf{B}_v = [a,a+v)$. Note that $B_v \le C_q^{1/2}v^{3/4}$ by~\eqref{eq:12.3}. For $B \in \mathfrak{B}_v$, we define the rectangle
+\[
+\mathcal{Z}_B \coloneqq K_B \times [x_B - C_AB_v,\ x_B + C_AB_v],
+\]
+and we let $\mathcal{L} \coloneqq (\mathcal{C}_\kappa \setminus \mathfrak{E}) \cap \{\Pi \in \mathfrak{U}\}$. Then~\ref{item:12.S3} and the choice of $A$ imply that $\P(\mathcal{C}_\kappa \setminus \mathcal{L}) \le 1/8$, and on $\mathcal{L}$, the event $E(\mathsf{B})$ holds and both geodesics lie in $\mathcal{Z}_{\mathsf{B}}$ at all times in $K_{\mathsf{B}}$.
+
+\subsubsection*{Step 1: four points within time $v$ of $\tau$.}
+On $\{\Pi \in \mathfrak{U}\} \cap \mathcal{C}_\kappa$, let $p_-$ be the last point visited by $A_1$ with time smaller than $\tau$, let $t_-$ be its time, and let $q_i$ be the first point visited by $A_i$ with time larger than $\tau$, for $i = 1,2$, whenever these points exist. Let $\mathcal{V}$ be the event that $p_-, q_1$ and $q_2$ exist, that $t_- \ge \tau - v$, and that the times of $q_1$ and $q_2$ are at most $\tau + v$. By Lemma~\ref{st:12.4}(c), $p_-$ is also the last point visited by $A_2$ before time $\tau$. On $\mathcal{L} \cap \mathcal{V}$, the four points $p_-, \bar p, q_1$ and $q_2$ are distinct, since $q_1 = q_2$ would be a common point with time larger than $\tau$. They lie on the geodesics at times in $[\tau-v,\tau+v] \subset [a-v,a+2v] \subset K_{\mathsf{B}}$. Since both geodesics lie in $\mathcal{Z}_{\mathsf{B}}$ at all times in $K_{\mathsf{B}}$ on $\mathcal{L}$, the four points lie in $\mathcal{Z}_{\mathsf{B}}$; see Figure~\ref{fig:16}. We claim that
+\begin{equation}\label{eq:12.13}
+\P(\mathcal{L} \setminus \mathcal{V}) \le 1/8.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,line cap=round,line join=round]
+\draw[-{Stealth[length=2.2mm]},thin] (0,0) to (9.52,0) node[right] {time};
+\foreach \x in {1.90,4.50,7.10}
+  \draw[dashed,gray!70!black,thin] (\x,0) to (\x,4.06);
+\node at (1.90,-0.2) {$\tau-v$};
+\node at (4.50,-0.18) {$\tau$};
+\node at (7.10,-0.2) {$\tau+v$};
+\draw[thick] (0.18,1.22) to (0.95,1.39) to (2.51,1.99) to (4.50,2.25);
+\draw[thick] (4.50,2.25) to (5.72,3.29) to (8.82,3.64);
+\draw[thick] (4.50,2.25) to (6.32,1.47) to (8.82,1.12);
+\node[right] at (8.86,3.62) {$A_2$};
+\node[right] at (8.86,1.10) {$A_1$};
+\foreach \p in {(0.95,1.39),(2.51,1.99),(4.50,2.25),(5.72,3.29),(6.32,1.47)}
+  \fill \p circle (1.5pt);
+\foreach \p in {(1.47,3.12),(3.02,3.20),(3.72,3.55),(7.71,2.34),(3.46,0.78),(5.37,0.61),(8.31,0.52)}
+  \fill[gray] \p circle (1.5pt);
+\node at (2.20,2.23) {$p_-$};
+\node at (3.71,2.56) {$\bar p = (\tau,\bar z)$};
+\node at (5.46,3.51) {$q_2$};
+\node at (6.06,1.29) {$q_1$};
+\end{tikzpicture}
+\caption{The four points of Step 1 in the proof of Lemma~\ref{st:12.2}(b). Time is horizontal and space is vertical. Black dots are points of $\Pi$ visited by $A_1$ or $A_2$, and gray dots are other points of $\Pi$. On the event $\mathcal{V}$, the geodesics $A_1$ and $A_2$ both visit $p_-$ and then the last common point $\bar p = (\tau,\bar z)$, and after time $\tau$, the first points visited by $A_1$ and $A_2$ are $q_1$ and $q_2$, respectively. All four points have times in $[\tau-v,\tau+v]$. By~\eqref{eq:12.16}, $J$ is the difference of the slopes of the segments from $\bar p$ to $q_2$ and from $\bar p$ to $q_1$.}\label{fig:16}
+\end{figure}
+
+We first show that certain regions contain no point of $\Pi$. Suppose that $\mathcal{L} \setminus \mathcal{V}$ holds. Then one of the following occurs: (i) $A_1$ visits no point with time in $[\tau-v,\tau)$; (ii) $A_i$ visits no point with time in $(\tau,\tau+v]$ for some $i \in \{1,2\}$. Let $t_0 \coloneqq \tau - v$ in case (i) and $t_0 \coloneqq \tau$ in case (ii), and let $\ell$ denote the restriction $A_1|_{[t_0,t_0+v]}$ in case (i) and the restriction $A_i|_{[t_0,t_0+v]}$ in case (ii). Since $\tau \ge \kappa T \ge v$ and $T - \tau \ge \kappa T \ge v$, the interval $[t_0,t_0+v]$ is contained in $[0,T]$. By Lemma~\ref{st:12.4}(b), $\ell$ is affine. Indeed, in case (i), the last point visited by $A_1$ before $\bar p$ has time smaller than $\tau - v$, or $A_1$ visits no point before $\bar p$ and is affine on $[0,\tau]$, where $0 \le \tau - v$; in case (ii), the first point visited by $A_i$ after $\bar p$ has time larger than $\tau + v$, or $A_i$ visits no point after $\bar p$ and is affine on $[\tau,T]$, where $T \ge \tau + v$. Both endpoints of $\ell$ have times in $[a-v,a+2v] \subset K_{\mathsf{B}}$. Since both geodesics lie in $\mathcal{Z}_{\mathsf{B}}$ at all times in $K_{\mathsf{B}}$, these endpoints lie in $\mathcal{Z}_{\mathsf{B}}$, whose spatial side has length $2C_AB_v$. This implies that the slope of $\ell$ is at most $2C_AB_v/v$ in absolute value. The number of points of $\Pi$ visited by $\ell$ at times in $[t_0,t_0+v)$ is $0$ in case (i) and $1$ in case (ii), where the visited point is $\bar p$.
+
+We claim that $\Pi$ has no point in the set
+\[
+\mathcal{Q}(\ell) \coloneqq \bigl\{(s,y) :\ t_0 + v/3 \le s \le t_0 + 2v/3,\ |y - \ell(s)| \le \sqrt v/4\bigr\}.
+\]
+Indeed, let $(s,y) \in \Pi \cap \mathcal{Q}(\ell)$ and $\delta \coloneqq y - \ell(s)$. The point $(s,y)$ is not visited by $\ell$, since it would be a point visited at a time in $(t_0,t_0+v)$. The piecewise affine path from $(t_0,\ell(t_0))$ through $(s,y)$ to $(t_0+v,\ell(t_0+v))$ visits $(s,y)$, and also $\bar p$ in case (ii), that is, it visits at least one point more than $\ell$ at times in $[t_0,t_0+v)$. By Lemma~\ref{st:12.4}(a), its kinetic energy exceeds $\mathcal{E}(\ell)$ by
+\[
+\frac{\delta^2}{2}\Bigl(\frac{1}{s-t_0} + \frac{1}{t_0+v-s}\Bigr) \le \frac{3\delta^2}{v} \le \frac{3}{16} < 1.
+\]
+Then its score exceeds that of $\ell$, which contradicts the fact that $\ell$ is a geodesic between its endpoints (Lemma~\ref{st:12.4}(b)).
+
+Next, we discretize. Let $\mathcal{S}$ be the countable set of pairs $\sigma = ((\tilde t,\tilde x_0),(\tilde t+v,\tilde x_1))$ with $\tilde t \in v^{-2}\Z$ and $\tilde x_0, \tilde x_1 \in \Z$. For $\sigma \in \mathcal{S}$, let $\ell_\sigma$ be the affine function with $\ell_\sigma(\tilde t) = \tilde x_0$ and $\ell_\sigma(\tilde t+v) = \tilde x_1$, and let
+\[
+\mathcal{D}(\sigma) \coloneqq \bigl\{(s,y) :\ \tilde t + 2v/5 \le s \le \tilde t + 3v/5,\ |y - \ell_\sigma(s)| \le \sqrt v/8\bigr\}.
+\]
+The area of $\mathcal{D}(\sigma)$ is $|\mathcal{D}(\sigma)| = (v/5)(\sqrt v/4) = v^{3/2}/20$. For $\ell$ as above, let $\tilde t \coloneqq v^{-2}\lfloor v^2t_0\rfloor$, let $\tilde x_0$ and $\tilde x_1$ be integers nearest to $x_0 \coloneqq \ell(t_0)$ and $x_1 \coloneqq \ell(t_0+v)$, respectively, and let $\sigma$ be the corresponding pair. We check that $\mathcal{D}(\sigma) \subset \mathcal{Q}(\ell)$. For $s \in [\tilde t + 2v/5, \tilde t + 3v/5]$, we have $s - t_0 \ge 2v/5 - v^{-2} \ge v/3$, since $v \ge 256$, and $s - t_0 \le 3v/5 \le 2v/3$. Let $\lambda \coloneqq (s-t_0)/v$ and $\tilde\lambda \coloneqq (s-\tilde t)/v$. Then $0 \le \tilde\lambda - \lambda \le v^{-3}$, and
+\begin{align*}
+|\ell_\sigma(s) - \ell(s)| &= \bigl|(1-\tilde\lambda)(\tilde x_0 - x_0) + \tilde\lambda(\tilde x_1 - x_1) + (\tilde\lambda - \lambda)(x_1 - x_0)\bigr|\\
+&\le \frac12 + v^{-3}\cdot 2C_AB_v \le \frac12 + 2C_AC_q^{1/2}v^{-9/4} \le \frac{\sqrt v}{8},
+\end{align*}
+where we used that $|x_1 - x_0| \le 2C_AB_v$, that $B_v \le C_q^{1/2}v^{3/4}$, and~\eqref{eq:12.12}. In particular, $|y - \ell_\sigma(s)| \le \sqrt v/8$ implies $|y - \ell(s)| \le \sqrt v/4$. Since $\Pi$ has no point in $\mathcal{Q}(\ell)$, we have $\Pi(\mathcal{D}(\sigma)) = 0$. Let $B = \mathsf{B}$. Since $t_0 \in [\tau-v,\tau] \subset [a-v,a+v)$, we have $\tilde t \in [a-v-1,a+v]$; and since $x_0, x_1 \in [x_B - C_AB_v, x_B + C_AB_v]$, we have $\tilde x_0, \tilde x_1 \in [x_B - C_AB_v - 1, x_B + C_AB_v + 1]$.
+
+Finally, we bound the probability. For $B = [a,a+v) \in \mathfrak{B}_v$, let $\mathcal{S}'_B$ be the deterministic countable set of $\sigma \in \mathcal{S}$ with $\tilde t \in [a-v-1,a+v]$, and let $\mathcal{S}_B$ be the set of $\sigma \in \mathcal{S}'_B$ with $\tilde x_0, \tilde x_1 \in [x_B - C_AB_v - 1, x_B + C_AB_v + 1]$. The number of possible values of $\tilde t$ is at most $v^2(2v+1) + 1 \le 3v^3$, and the number of possible values of $\tilde x_0$, or of $\tilde x_1$, is at most $2C_AB_v + 3$, so $|\mathcal{S}_B| \le P_A(v)$. For $\sigma \in \mathcal{S}'_B$, the region $\mathcal{D}(\sigma)$ has times in $[a-v-1,a+2v] \subset K_B$. We have shown that
+\[
+\1_{\mathcal{L}\setminus\mathcal{V}} \le \sum_{B\in\mathfrak{B}_v}\sum_{\sigma\in\mathcal{S}'_B}\1_{E(B)}\,\1\{\sigma \in \mathcal{S}_B\}\,\1\{\Pi(\mathcal{D}(\sigma)) = 0\}.
+\]
+The first two indicators are $\widehat{\mathcal{G}}_B$-measurable, while $\Pi(\mathcal{D}(\sigma))$ is a function of $\Pi_{K_B}$, which is independent of $\widehat{\mathcal{G}}_B$ by~\ref{item:12.S1}. By this independence, each term has expectation $\E[\1_{E(B)}\1\{\sigma \in \mathcal{S}_B\}]\,e^{-v^{3/2}/20}$. Summing over $\sigma$, we find that the expectation of the inner sum is at most $\E[\1_{E(B)}|\mathcal{S}_B|]\,e^{-v^{3/2}/20} \le P_A(v)\P(E(B))e^{-v^{3/2}/20}$. Summing over $B$ and using~\ref{item:12.S2} and~\eqref{eq:12.12} gives~\eqref{eq:12.13}.
+
+\subsubsection*{Step 2: the Mecke formula with four points.}
+We claim that
+\begin{equation}\label{eq:12.14}
+\P\bigl(\mathcal{L} \cap \mathcal{V} \cap \{J \le \rho \text{ or } \min(\Delta^1,\Delta^2) \le \rho\}\bigr) \le 1/8.
+\end{equation}
+For $B \in \mathfrak{B}_v$ and $x = (x_1,x_2,x_3,x_4) \in (\R^2)^4$, for a configuration $\omega$ and for a value $\phi$ of $\Phi$, let $\Psi_B(x;\omega,\phi)$ be the product of the indicators of the following conditions: $\omega \in \mathfrak{U}$; $E(B)$ holds for $\omega$; $\omega$ has a common point and $\tau(\omega) \in B$; $\mathcal{V}$ holds for $\omega$ and $(p_-,\bar p,q_1,q_2)(\omega) = x$; $x_k \in \mathcal{Z}_B$ for $k = 1,\dots,4$, where $\mathcal{Z}_B$ is computed with $x_B = \xi_B(\omega_{\R\setminus K_B},\phi)$; and $J(\omega) \le \rho$ or $\min_i\Delta^i(\omega) \le \rho$. On the event in~\eqref{eq:12.14}, we have $\Psi_{\mathsf{B}}((p_-,\bar p,q_1,q_2);\Pi,\Phi) = 1$, since the four points lie in $\mathcal{Z}_{\mathsf{B}}$ by Step 1. Since $\Psi_B(x;\cdot) = 0$ unless $x \in (K_B\times\R)^4$, Lemma~\ref{st:12.5} with $\Xi = \Phi$ and $K = K_B$ and $k = 4$ gives
+\[
+\P\bigl(\mathcal{L} \cap \mathcal{V} \cap \{J \le \rho \text{ or } \min_i\Delta^i \le \rho\}\bigr) \le \sum_{B\in\mathfrak{B}_v}\E\int_{(\R^2)^4}\Psi_B\Bigl(x;\Pi + \sum_{k=1}^4\delta_{x_k},\Phi\Bigr)\,\dd x.
+\]
+We show that for every configuration $\omega$ and every $\phi$,
+\begin{equation}\label{eq:12.15}
+\int_{(\R^2)^4}\Psi_B\Bigl(x;\omega + \sum_{k=1}^4\delta_{x_k},\phi\Bigr)\,\dd x \le \1_{E(B)}(\omega)\,40\,v^5(C_AB_v)^3(\rho + \sqrt\rho).
+\end{equation}
+Then~\ref{item:12.S2}, the bound $B_v \le C_q^{1/2}v^{3/4}$ and the choice of $\rho$ give~\eqref{eq:12.14}.
+
+Fix $\omega$ and $\phi$, write $x_k = (s_k,u_k)$, and let $\omega^x \coloneqq \omega + \sum_k\delta_{x_k}$. Suppose that $\Psi_B(x;\omega^x,\phi) = 1$. Since $x_k \in \mathcal{Z}_B \subset K_B\times\R$, the configurations $\omega^x$ and $\omega$ agree outside $K_B\times\R$. By~\ref{item:12.S1} and Lemma~\ref{st:12.5}, the event $E(B)$ holds for $\omega$, and $x_B$ is the same for $\omega^x$ and $\omega$. Let $I_B \coloneqq [x_B - C_AB_v, x_B + C_AB_v]$. Further, we have $s_2 = \tau(\omega^x) \in B$ and $s_2 - v \le s_1 < s_2 < s_3, s_4 \le s_2 + v$; all $u_k$ lie in $I_B$, which has length $2C_AB_v$; and, by Lemma~\ref{st:12.4}(b),(c), the geodesic $A_i(\omega^x)$ visits $x_1, x_2$ and $x_{2+i}$ consecutively and is affine between them. In particular,
+\begin{equation}\label{eq:12.16}
+v_i^+(\omega^x) = \frac{u_{2+i} - u_2}{s_{2+i} - s_2} \qquad\text{and}\qquad J(\omega^x) = \frac{u_4 - u_2}{s_4 - s_2} - \frac{u_3 - u_2}{s_3 - s_2} \ge 0.
+\end{equation}
+
+We first consider the event $\{J \le \rho\}$. Fix $x_1, x_2, x_3$ and $s_4$. By~\eqref{eq:12.16}, the set of $u_4$ with $\Psi_B(x;\omega^x,\phi) = 1$ and $J(\omega^x) \le \rho$ is contained in the set of $u_4$ with
+\[
+0 \le \frac{u_4 - u_2}{s_4 - s_2} - \frac{u_3 - u_2}{s_3 - s_2} \le \rho,
+\]
+which is an interval of length $(s_4 - s_2)\rho \le v\rho$. The remaining coordinates range over sets of length $v$, namely $s_2 \in B$ and $s_1 \in [s_2-v,s_2)$ and $s_3, s_4 \in (s_2,s_2+v]$, and over $u_1, u_2, u_3 \in I_B$. Integrating over all coordinates, we find that the integral of $\Psi_B(x;\omega^x,\phi)\1\{J(\omega^x) \le \rho\}$ over $x$ is at most $\1_{E(B)}(\omega)\,v^4(2C_AB_v)^3v\rho = 8\,\1_{E(B)}(\omega)\,v^5(C_AB_v)^3\rho$.
+
+Next, we consider the events $\{\Delta^i \le \rho\}$. Fix $i \in \{1,2\}$ and all coordinates except $z \coloneqq u_2$. Let $\omega^x_{-2} \coloneqq \omega + \delta_{x_1} + \delta_{x_3} + \delta_{x_4}$; this configuration does not depend on $z$. Let
+\[
+\Theta^- \coloneqq F^{\omega^x_{-2}}_{0,s_1}(0,u_1) \quad\text{and}\quad \Theta_i^+ \coloneqq F^{\omega^x_{-2}}_{s_{2+i},T}(u_{2+i},y_i) \quad\text{and}\quad M_i \coloneqq F^{\omega^x_{-2}}_{0,T}(0,y_i),
+\]
+and let
+\[
+f_i(z) \coloneqq \Theta^- + \Theta_i^+ + 2 - \frac{(z-u_1)^2}{2(s_2-s_1)} - \frac{(u_{2+i}-z)^2}{2(s_{2+i}-s_2)} - M_i.
+\]
+We claim that if $\Psi_B(x;\omega^x,\phi) = 1$, then $\Delta^i(\omega^x) = f_i(z) > 0$. Indeed, the score of a path is additive over the time intervals of the partition $[0,T) = [0,s_1) \cup [s_1,s_2) \cup [s_2,s_{2+i}) \cup [s_{2+i},T)$. On $[s_1,s_2)$ and on $[s_2,s_{2+i})$, the geodesic $A_i(\omega^x)$ is a segment visiting exactly one point, namely $x_1$ and $x_2$, respectively. Using Lemma~\ref{st:12.4}(b), we find
+\[
+F^{\omega^x}_{0,T}(0,y_i) = F^{\omega^x}_{0,s_1}(0,u_1) + \Bigl(1 - \frac{(z-u_1)^2}{2(s_2-s_1)}\Bigr) + \Bigl(1 - \frac{(u_{2+i}-z)^2}{2(s_{2+i}-s_2)}\Bigr) + F^{\omega^x}_{s_{2+i},T}(u_{2+i},y_i).
+\]
+The first and last terms equal $\Theta^-$ and $\Theta_i^+$, because $F^\omega_{s,t}$ depends only on $\omega_{[s,t)}$ and $x_2$ has time $s_2 \notin [0,s_1) \cup [s_{2+i},T)$. Further, we have $F^{\omega^x-\delta_{x_2}}_{0,T}(0,y_i) = F^{\omega^x_{-2}}_{0,T}(0,y_i) = M_i$. Subtracting $M_i$, we find $\Delta^i(\omega^x) = f_i(z)$, and $f_i(z) > 0$ by Lemma~\ref{st:12.4}(c), since $\omega^x \in \mathfrak{U}$. This proves the claim. It follows that the set of $z$ with $\Psi_B(x;\omega^x,\phi) = 1$ and $\Delta^i(\omega^x) \le \rho$ is contained in $\{z : 0 < f_i(z) \le \rho\}$.
+
+We have $f_i(z) = M - \mu(z-z^*)^2$ with constants $M$ and $z^*$ and with
+\[
+\mu = \frac12\Bigl(\frac{1}{s_2-s_1} + \frac{1}{s_{2+i}-s_2}\Bigr) \ge \frac1v.
+\]
+If $M \le 0$, the set $\{z : 0 < f_i(z) \le \rho\}$ is empty. Otherwise, it is the set $\{z : (M-\rho)_+/\mu \le (z-z^*)^2 < M/\mu\}$, whose Lebesgue measure is
+\[
+2\Bigl(\sqrt{M/\mu} - \sqrt{(M-\rho)_+/\mu}\Bigr) \le 2\sqrt{\rho/\mu} \le 2\sqrt{v\rho},
+\]
+where we used that $\sqrt M \le \sqrt{(M-\rho)_+} + \sqrt\rho$. The lower bound $f_i(z) > 0$ is needed here, since the set $\{z : f_i(z) \le \rho\}$ is unbounded. The remaining coordinates range over $s_2 \in B$ and $s_1 \in [s_2-v,s_2)$ and $s_3, s_4 \in (s_2,s_2+v]$ and $u_1, u_3, u_4 \in I_B$. Integrating over these coordinates, we find that the integral of $\Psi_B(x;\omega^x,\phi)\1\{\Delta^i(\omega^x) \le \rho\}$ over $x$ is at most
+\[
+\1_{E(B)}(\omega)\,v^4(2C_AB_v)^3\,2\sqrt{v\rho} \le 16\,\1_{E(B)}(\omega)\,v^5(C_AB_v)^3\sqrt\rho,
+\]
+where we used that $v \ge 1$. Adding the bound for $\{J \le \rho\}$ and the two bounds for $\{\Delta^i \le \rho\}$ with $i = 1,2$ yields~\eqref{eq:12.15}.
+
+\subsubsection*{Step 3: conclusion.}
+By~\eqref{eq:12.11}, \eqref{eq:12.13} and~\eqref{eq:12.14} and by the bound $\P(\mathcal{C}_\kappa \setminus \mathcal{L}) \le 1/8$, we have
+\[
+\P\bigl(\mathcal{L} \cap \mathcal{V} \cap \{J > \rho,\ \Delta^1 > \rho,\ \Delta^2 > \rho\}\bigr) \ge 1 - \frac48 = \frac12.
+\]
+This event is contained in $\mathcal{C}_\kappa$, and on it we have $\mathcal{B}_{12} = (\tau/T)J\min(\Delta^1,\Delta^2) \ge \kappa\rho^2$. Since $\mathcal{B}_{12} \ge 0$ almost surely by Lemma~\ref{st:12.4}(c), we conclude that $\E[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}] \ge \kappa\rho^2/2 = c$ for all $T \ge T_1$ and all $y_1 < y_2$ with $|y_1|, |y_2| \le C_*B_T$ and $y_2 - y_1 \ge d_0B_T$. The constants $c$ and $T_1$ depend only on $\kappa, d_0$ and $C_*$. This completes the proof of Lemma~\ref{st:12.2}(b).
+
+\subsection{Proof of Theorem~\ref{st:12.3}}\label{sec:12.4}
+For $y > 0$, let $D_T(y) \coloneqq K_T(0,y) - K_T(0,0)$ and $w_T(y) \coloneqq \E[D_T(y)^2]$. By~\eqref{eq:9.2}, the derivative of $w_T$ at $y$ equals $2\E_y[\mathcal{B}_{12}]$, where $\E_y$ denotes the expectation of the quantities of Definition~\ref{st:12.1} for the endpoints $y_1 = 0$ and $y_2 = y$. We integrate this identity over the interval $I_T = [d_0B_T, d_1B_T]$, for suitable constants $0 < d_0 < d_1 < 1$, and we restrict the integrand to the event $\mathcal{C}_\kappa$ for a small constant $\kappa$. Schematically, the argument reads
+\begin{equation}\label{eq:12.17}
+q_T^2 \asymp w_T(d_1B_T) - w_T(d_0B_T) = 2\int_{I_T}\E_y[\mathcal{B}_{12}]\,\dd y \asymp \int_{I_T}\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]\,\dd y \asymp |I_T| = (d_1 - d_0)B_T.
+\end{equation}
+The first relation in~\eqref{eq:12.17} is proved in Steps 1 and 2: in Step 1, we prove that $w_T(d_1B_T) \ge c_1q_T^2$ by relating $D_T$ to an increment of the stationary solution, and in Step 2, we prove that $w_T(d_0B_T) \le c_1q_T^2/2$ and that $w_T \le C_wq_T^2$ on $(0,B_T]$, using the tightness in Proposition~\ref{st:5.2}(c). The equality in~\eqref{eq:12.17} is the integrated identity of Step 3. The second relation holds by Proposition~\ref{st:9.5}, which shows that the contribution of $\mathcal{C}_\kappa^c$ is at most a small multiple of $q_T^2$; we use this in Step 4. The last relation holds by Lemma~\ref{st:12.2}, which bounds the integrand $\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]$ above and below by positive constants; we also use this in Step 4. Since $B_T = (Tq_T)^{1/2}$, the resulting relation $q_T^2 \asymp B_T$ is equivalent to $q_T^{3/2} \asymp T^{1/2}$, and in Step 5, we conclude that $q_T \asymp T^{1/3}$ and $B_T \asymp T^{2/3}$. In Step 6, we deduce the remaining assertions from these bounds and the results of Section~\ref{sec:7}.
+
+\subsubsection*{The increment and its second moment.}
+For $T > 0$ and $y > 0$, we define
+\[
+D_T(y) \coloneqq F_{0,T}(0,y) + \frac{y^2}{2T} - F_{0,T}(0,0) = K_T(0,y) - K_T(0,0) \qquad\text{and}\qquad w_T(y) \coloneqq \E\bigl[D_T(y)^2\bigr].
+\]
+For $y > 0$, we write $\E_y[\mathcal{B}_{12}]$ and $\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]$ and so on for the expectations of the quantities of Definition~\ref{st:12.1} computed with the endpoints $y_1 = 0$ and $y_2 = y$. The law of $\Pi$ is invariant under the time translation by $T$. This translation maps the strip over $[-T,0]$ used in Section~\ref{sec:9} onto the strip over $[0,T]$, it maps the difference $P_T(y) - P_T(0)$ of Section~\ref{sec:9} onto $D_T(y)$, and it maps the quantity $\mathcal{B}_{12}$ of Theorem~\ref{st:9.3} for the endpoints $0 < y$ onto $\mathcal{B}_{12}$. Using this translation, we see that Theorem~\ref{st:9.3}(iii), that is,~\eqref{eq:9.2}, implies that for every $T > 0$, the function $w_T$ is Lipschitz on compact subsets of $[0,\infty)$ and differentiable at every $y > 0$, with
+\begin{equation}\label{eq:12.18}
+w_T'(y) = 2\,\E_y[\mathcal{B}_{12}].
+\end{equation}
+In particular, $y \mapsto \E_y[\mathcal{B}_{12}]$ is a Borel function on $(0,\infty)$, since it is a pointwise limit of difference quotients of the continuous function $w_T$.
+
+\subsubsection*{Step 1: a lower bound on $w_T(d_1B_T)$.}
+Recall the upper bound $q_t/q_s \le (t/s)^{11/20}$ for $t \ge s \ge 1$ of Proposition~\ref{st:5.2}(b). We first show that if $1 \le s \le T$ and $B_s = dB_T$ with $0 < d \le 1$, then
+\begin{equation}\label{eq:12.19}
+q_s \ge d^{22/31} q_T.
+\end{equation}
+Indeed, we have $T/s = (B_T^2/q_T)/(B_s^2/q_s) = d^{-2}q_s/q_T$, and Proposition~\ref{st:5.2}(b) gives
+\[
+q_T/q_s \le (T/s)^{11/20} = d^{-11/10}(q_s/q_T)^{11/20},
+\]
+that is, $(q_T/q_s)^{31/20} \le d^{-11/10}$. Taking the power $20/31$, we obtain $q_T/q_s \le d^{-22/31}$, which is~\eqref{eq:12.19}.
+
+By Lemma~\ref{st:7.6} with $\mathfrak{H} = 1$, there exist $p_1 > 0$ and $s_1$ such that $\P\{W(B_s) \ge q_s\} \ge p_1$ for all $s \ge s_1$. Fix $\Lambda \ge 2$ with $4\exp(-(\Lambda-1)^2/C_d^2) \le p_1/4$, then fix $d_1 \in (0,1)$ with $4\Lambda d_1^{9/31} \le p_1/4$, and let $c_1 \coloneqq p_1d_1^{44/31}/8$. We claim that there exists $T^{(1)}$ such that
+\begin{equation}\label{eq:12.20}
+w_T(d_1B_T) \ge c_1q_T^2 \qquad\text{for } T \ge T^{(1)}.
+\end{equation}
+Since~\eqref{eq:12.3} implies that $B_T \ge T^{1/2}$, and since $B$ is increasing, there exists $T^{(1)} \ge 1$ such that $d_1B_T \ge B_{\max(s_1,1)}$ for all $T \ge T^{(1)}$. Let $T \ge T^{(1)}$, and let $y \coloneqq d_1B_T$. Since $B$ is continuous and increasing, there exists a unique $s \in [\max(s_1,1),T]$ with $B_s = y$. From now until the end of Step 1, we write $F$ for $F_{0,T}$. We define
+\[
+\varphi(x) \coloneqq F(x,y) - F(x,0) \qquad\text{for } x \in \R.
+\]
+By the supermodularity in Lemma~\ref{st:4.5}(viii), we have $F(x,y) + F(x',0) \le F(x,0) + F(x',y)$ for $x \le x'$, so the function $\varphi$ is nondecreasing. Note that $D_T(y) = \varphi(0) + y^2/(2T) \ge \varphi(0)$.
+
+We now relate $\varphi$ to an increment of the stationary solution. Recall from Definition~\ref{st:3.7} that $C_T(x) = \sup_u\{W(u) + F(u,x)\}$. By Proposition~\ref{st:3.4}(a) with $s = 0$ and $t = T$, almost surely, the supremum is attained and $C_T(x) = H(T,x) - H(0,0)$ for all $x \in \R$. By Proposition~\ref{st:3.4}(b), for each of the deterministic points $(T,0)$ and $(T,y)$, there exists almost surely exactly one backward semi-infinite geodesic ending at it. Let $X_0$ and $X_y$ be the positions at time $0$ of these backward semi-infinite geodesics ending at $(T,0)$ and at $(T,y)$, respectively. Then Proposition~\ref{st:3.4}(b) also implies that $C_T(0) = W(X_0) + F(X_0,0)$ and $C_T(y) = W(X_y) + F(X_y,y)$. Evaluating the maximum defining $C_T(y)$ at $u = X_0$ and the maximum defining $C_T(0)$ at $u = X_y$, we find
+\[
+\varphi(X_0) \le \widetilde W \le \varphi(X_y), \qquad\text{where}\qquad \widetilde W \coloneqq C_T(y) - C_T(0).
+\]
+By Proposition~\ref{st:3.4}(c), the increments of $H$ are invariant in law under the time translation by $T$, so $\widetilde W = H(T,y) - H(T,0)$ has the law of $W(y) = W(B_s)$. Let $\mathcal{K} \coloneqq \{|X_0| \le \Lambda B_T,\ |X_y| \le \Lambda B_T\}$. On $\mathcal{K}$, since $\varphi$ is nondecreasing, we have $\varphi(-\Lambda B_T) \le \widetilde W \le \varphi(\Lambda B_T)$ and $\varphi(-\Lambda B_T) \le \varphi(0) \le \varphi(\Lambda B_T)$. Let
+\[
+G \coloneqq \varphi(\Lambda B_T) - \varphi(-\Lambda B_T) \ge 0.
+\]
+Then $|\widetilde W - \varphi(0)| \le G$ on $\mathcal{K}$. Since $D_T(y) \ge \varphi(0)$, this gives
+\begin{equation}\label{eq:12.21}
+D_T(y) \ge \varphi(0) \ge \widetilde W - G \qquad\text{on } \mathcal{K}.
+\end{equation}
+
+We now bound the probabilities of $\mathcal{K}^c$, of $\{G > q_s/2\}$ and of $\{\widetilde W \ge q_s\}$.
+\begin{enumerate}[label=(\roman*)]
+\item By Proposition~\ref{st:5.2}(d) for the backward semi-infinite geodesics, with $r$ ranging over $[0,T]$ and $T \ge 1$, we have $\P(|X_0| > \Lambda B_T) \le 2e^{-\Lambda^2/C_d^2}$. Since $0 < y \le B_T$, we also have $\P(|X_y| > \Lambda B_T) \le \P(|X_y - y| > (\Lambda-1)B_T) \le 2e^{-(\Lambda-1)^2/C_d^2}$. By the choice of $\Lambda$, we conclude that $\P(\mathcal{K}^c) \le p_1/4$.
+\item We have $F(x,y) = K_T(x,y) + gT - (y-x)^2/(2T)$, and by Lemma~\ref{st:4.5}(v),(xi), $\E K_T(x,y) = \E K_T(0,0)$ is finite and does not depend on $(x,y)$. This implies that $\E\varphi(x) = -((y-x)^2 - x^2)/(2T) = (2xy - y^2)/(2T)$, and
+\[
+\E G = \frac{2\Lambda B_Ty}{T} = 2\Lambda d_1\frac{B_T^2}{T} = 2\Lambda d_1q_T.
+\]
+By Markov's inequality and~\eqref{eq:12.19} with $d = d_1$, we obtain $\P(G > q_s/2) \le 4\Lambda d_1q_T/q_s \le 4\Lambda d_1^{9/31} \le p_1/4$.
+\item Since $s \ge s_1$, we have $\P(\widetilde W \ge q_s) = \P(W(B_s) \ge q_s) \ge p_1$.
+\end{enumerate}
+Combining (i) to (iii) with~\eqref{eq:12.21}, we find that with probability at least $p_1 - p_1/4 - p_1/4 = p_1/2$, we have $D_T(y) \ge q_s - q_s/2 = q_s/2$, and $q_s/2 \ge d_1^{22/31} q_T/2 > 0$ by~\eqref{eq:12.19}. Since $w_T(d_1B_T) = \E[D_T(y)^2]$, this gives
+\[
+w_T(d_1B_T) \ge \frac{p_1}{2}\cdot\frac{d_1^{44/31}q_T^2}{4} = c_1q_T^2.
+\]
+This proves~\eqref{eq:12.20}.
+
+\subsubsection*{Step 2: upper bounds on $w_T$.}
+Let $Z_T(u_1,u_2) \coloneqq K_T(B_Tu_1,B_Tu_2)/q_T$, and let $Z_T^* \coloneqq \sup_{[0,1]^2}|Z_T|$. By Lemma~\ref{st:4.5}(vi), $Z_T$ is a random continuous function on $\R^2$. By Proposition~\ref{st:5.2}(c), we have $\sup_{T\ge1}\|Z_T^*\|_{\psi_1} \le C$, and Lemma~\ref{st:A.1} implies that $m_4 \coloneqq \sup_{T\ge1}\E(Z_T^*)^4$ is finite. For $0 < d \le 1$, we have $D_T(dB_T) = q_T(Z_T(0,d) - Z_T(0,0))$, so
+\begin{equation}\label{eq:12.22}
+w_T(dB_T) \le 4q_T^2\,\E(Z_T^*)^2 \le 4m_4^{1/2}q_T^2 = C_wq_T^2 \qquad\text{for } T \ge 1 \text{ and } 0 < d \le 1,
+\end{equation}
+where $C_w \coloneqq 4m_4^{1/2}$. By Proposition~\ref{st:5.2}(c), the laws of $Z_T$ with $T \ge 1$ are tight in $C(\R^2)$. Let $\epsilon > 0$ be such that $4m_4^{1/2}\epsilon^{1/2} \le c_1/4$, and let $\mathfrak{K}_\epsilon \subset C(\R^2)$ be a compact set with $\P(Z_T \notin \mathfrak{K}_\epsilon) \le \epsilon$ for all $T \ge 1$ (Lemma~\ref{st:A.6}). For $\delta > 0$, let
+\[
+m_\epsilon(\delta) \coloneqq \sup_{f\in\mathfrak{K}_\epsilon}\sup\bigl\{|f(u) - f(u')| : u, u' \in [0,1]^2,\ |u - u'| \le \delta\bigr\}.
+\]
+By the Arzel\`a--Ascoli theorem (Lemma~\ref{st:A.6}(viii)), the functions in $\mathfrak{K}_\epsilon$ are uniformly equicontinuous on $[0,1]^2$, that is, $m_\epsilon(\delta)$ tends to $0$ as $\delta \downarrow 0$. Fix $d_0 \in (0,d_1)$ with $m_\epsilon(d_0)^2 \le c_1/4$. On the event $\{Z_T \in \mathfrak{K}_\epsilon\}$, we have $|Z_T(0,d_0) - Z_T(0,0)| \le m_\epsilon(d_0)$, and on its complement, we have $|Z_T(0,d_0) - Z_T(0,0)| \le 2Z_T^*$. Then for all $T \ge 1$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:12.23}
+\frac{w_T(d_0B_T)}{q_T^2} = \E\bigl[(Z_T(0,d_0) - Z_T(0,0))^2\bigr] \le m_\epsilon(d_0)^2 + \E\bigl[4(Z_T^*)^2\1\{Z_T \notin \mathfrak{K}_\epsilon\}\bigr] \le \frac{c_1}{4} + 4m_4^{1/2}\epsilon^{1/2} \le \frac{c_1}{2}.
+\end{equation}
+
+\subsubsection*{Step 3: integration of the identity.}
+Let $I_T \coloneqq [d_0B_T, d_1B_T]$. Since $w_T$ is Lipschitz on the compact interval $I_T \subset (0,\infty)$, it is absolutely continuous there. By~\eqref{eq:12.18} and the fundamental theorem of calculus, we have
+\begin{equation}\label{eq:12.24}
+2\int_{d_0B_T}^{d_1B_T}\E_y[\mathcal{B}_{12}]\,\dd y = w_T(d_1B_T) - w_T(d_0B_T).
+\end{equation}
+We bound the right side of~\eqref{eq:12.24} from below by~\eqref{eq:12.20} and~\eqref{eq:12.23}, which give $w_T(d_1B_T) - w_T(d_0B_T) \ge c_1q_T^2 - c_1q_T^2/2$, and from above by~\eqref{eq:12.22} and $w_T \ge 0$, which give $w_T(d_1B_T) - w_T(d_0B_T) \le C_wq_T^2$. We obtain, for $T \ge \max(T^{(1)},1)$,
+\begin{equation}\label{eq:12.25}
+\frac{c_1}{4}\,q_T^2 \le \int_{I_T}\E_y[\mathcal{B}_{12}]\,\dd y \le \frac{C_w}{2}\,q_T^2.
+\end{equation}
+
+\subsubsection*{Step 4: restriction to $\mathcal{C}_\kappa$.}
+The pairs of geodesics in~\eqref{eq:12.25} have the endpoints $y_1 = 0$ and $y_2 = y \in I_T$. These satisfy $|y_1|, |y_2| \le d_1B_T \le B_T$ and $y_2 - y_1 \ge d_0B_T$, and Lemma~\ref{st:12.2} applies with $C_* = 1$. Recall from Definition~\ref{st:9.4} that $\mathcal{V}_T = q_T^2/B_T$, so that the normalization $B_T\mathcal{V}_T$ in~\eqref{eq:9.3} equals $q_T^2$. Fix $\kappa \in (0,1/2)$ so small that
+\begin{enumerate}[label=(\roman*)]
+\item $\kappa \le \kappa_0(d_0,1)$, where $\kappa_0$ is given by Lemma~\ref{st:12.2}(b), and
+\item $\limsup_{T\to\infty}q_T^{-2}\int_{I_T}\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}]\,\dd y < c_1/8$; this is possible by Proposition~\ref{st:9.5}, applied with our fixed $d_0 < d_1$.
+\end{enumerate}
+Note that $c_1, d_0$ and $d_1$ do not depend on $\kappa$. By (ii), there exists $T^{(2)}$ such that $\int_{I_T}\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}]\,\dd y \le c_1q_T^2/8$ for $T \ge T^{(2)}$.
+
+We check that the integrands are measurable. The function $y \mapsto \E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}]$ is Borel on $I_T$. Indeed, in the paragraph on measurability in $y$ of the proof of Proposition~\ref{st:9.5}, a function $\bar{\mathcal{B}}$ of $(y,\Pi)$ is constructed that is jointly measurable and, for each fixed $y$, equals $\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}$ for the endpoints $0$ and $y$ almost surely. Since $\mathcal{B}_{12} \ge 0$ almost surely by Lemma~\ref{st:12.4}(c), the positive part $\bar{\mathcal{B}}^+$ also has this property. It follows that $\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}] = \E\bar{\mathcal{B}}^+(y)$ for every $y$, which is Borel in $y$ by Tonelli's theorem; this is the integrand in~\eqref{eq:9.3}. Also, $y \mapsto \E_y[\mathcal{B}_{12}]$ is Borel by~\eqref{eq:12.18}, and hence so is $y \mapsto \E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}] = \E_y[\mathcal{B}_{12}] - \E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa^c}]$. Subtracting the bound of (ii) from the lower bound in~\eqref{eq:12.25}, and using $\mathcal{B}_{12} \ge 0$ for the upper bound, we obtain
+\begin{equation}\label{eq:12.26}
+\frac{c_1}{8}\,q_T^2 \le \int_{I_T}\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]\,\dd y \le \frac{C_w}{2}\,q_T^2 \qquad\text{for } T \ge T^{(3)},
+\end{equation}
+where $T^{(3)} \coloneqq \max(T^{(1)},T^{(2)},1)$.
+
+On the other hand, let $T_0$ and $C$ be the constants of Lemma~\ref{st:12.2}(a), and let $c$ and $T_1$ be those of Lemma~\ref{st:12.2}(b), for our $\kappa$ and $d_0$ and for $C_* = 1$. For $T \ge \max(T_0,T_1)$ and every $y \in I_T$, using $0 \le \mathcal{B}_{12} \le J$ (Lemma~\ref{st:12.4}(c)) and H\"older's inequality, we have
+\begin{equation}\label{eq:12.27}
+c \le \E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}] \le \E_y[J\1_{\mathcal{C}_\kappa}] \le \bigl(\E_y[J^{3/2}\1_{\mathcal{C}_\kappa}]\bigr)^{2/3} \le (13C)^{2/3}.
+\end{equation}
+The interval $I_T$ has length $(d_1 - d_0)B_T$. Integrating~\eqref{eq:12.27} over $I_T$, we find
+\[
+c\,(d_1 - d_0)B_T \le \int_{I_T}\E_y[\mathcal{B}_{12}\1_{\mathcal{C}_\kappa}]\,\dd y \le (13C)^{2/3}(d_1 - d_0)B_T.
+\]
+Let $T_* \coloneqq \max(T^{(3)},T_0,T_1)$. Combining the last display with~\eqref{eq:12.26}, we find that for $T \ge T_*$,
+\[
+\frac{c_1}{8}\,q_T^2 \le (13C)^{2/3}(d_1 - d_0)\,B_T \qquad\text{and}\qquad c\,(d_1 - d_0)\,B_T \le \frac{C_w}{2}\,q_T^2.
+\]
+Let $c_{\mathrm{e}} \coloneqq 2c(d_1 - d_0)/C_w$ and $C_{\mathrm{e}} \coloneqq 8(13C)^{2/3}(d_1 - d_0)/c_1$. These are absolute constants, and the last two inequalities state that
+\begin{equation}\label{eq:12.28}
+c_{\mathrm{e}}B_T \le q_T^2 \le C_{\mathrm{e}}B_T \qquad\text{for } T \ge T_*.
+\end{equation}
+In particular, $c_{\mathrm{e}} \le C_{\mathrm{e}}$.
+
+\subsubsection*{Step 5: the exponents of $q_T$ and $B_T$.}
+Let $T \ge T_*$. Inserting $B_T = T^{1/2}q_T^{1/2}$ into~\eqref{eq:12.28}, we obtain
+\[
+c_{\mathrm{e}}T^{1/2}q_T^{1/2} \le q_T^2 \le C_{\mathrm{e}}T^{1/2}q_T^{1/2}.
+\]
+Dividing by $q_T^{1/2} > 0$, we find
+\[
+c_{\mathrm{e}}T^{1/2} \le q_T^{3/2} \le C_{\mathrm{e}}T^{1/2},
+\]
+and taking the power $2/3$ yields
+\begin{equation}\label{eq:12.29}
+c_{\mathrm{e}}^{2/3}T^{1/3} \le q_T \le C_{\mathrm{e}}^{2/3}T^{1/3} \qquad\text{for } T \ge T_*.
+\end{equation}
+Inserting~\eqref{eq:12.29} into $B_T = (Tq_T)^{1/2}$, we find
+\[
+c_{\mathrm{e}}^{1/3}T^{2/3} \le B_T \le C_{\mathrm{e}}^{1/3}T^{2/3} \qquad\text{for } T \ge T_*.
+\]
+
+\subsubsection*{Step 6: the remaining assertions.}
+Let $t \ge t_0$, where $t_0 \ge T_*$ is so large that all the thresholds below are exceeded.
+
+\emph{The standard deviation of $P_t$.} By Proposition~\ref{st:5.2}(a), we have $c\,q_t \le h_t \le q_t - 1 \le q_t$ for $t \ge t_0$. Since $h_t = \sd(P_t)$, combining this with Step 5 gives the asserted bounds on $\sd(P_t)$.
+
+\emph{The standard deviations of $A_t$ and $U(0,t) - U(0,0)$.} Since $\sd(X) = \min_m\|X - m\|_2$, Lemma~\ref{st:7.3} implies that $\sd(A_t) \le \|A_t - gt\|_2 \le Cq_t$ and $\sd(C_t(0)) \le \|C_t(0) - gt\|_2 \le Cq_t$. By Lemma~\ref{st:7.5}, we also have $\sd(A_t) \ge cq_t$ and $\sd(C_t(0)) \ge cq_t$. Since $U(0,t) - U(0,0) = -C_t(0)$ almost surely, both standard deviations are of order $q_t$, which is of order $t^{1/3}$ by Step 5.
+
+\emph{The norm $\|Y_t\|_2$.} Recall from Definition~\ref{st:3.7} that, from Section~\ref{sec:7} on, $Y_t$ denotes the translated version: almost surely there exists exactly one backward semi-infinite geodesic ending at the deterministic point $(t,0)$, and $Y_t$ is its position at time $0$. By Proposition~\ref{st:5.2}(d) with $r$ ranging over $[0,t]$, we have $\|Y_t\|_2 \le \|Y_t\|_{\psi_2} \le C_dB_t$; see also Lemma~\ref{st:7.3}. By Lemma~\ref{st:7.8}, there exist $\epsilon, c' > 0$ with $\P(|Y_t| > \epsilon B_t) \ge c'$ for large $t$, so $\|Y_t\|_2 \ge \epsilon\sqrt{c'}\,B_t$. Combining these bounds with Step 5 gives the asserted bounds on $\|Y_t\|_2$.
+
+\emph{The standard deviation of $W(x)$.} Lemma~\ref{st:7.2} implies that $W(x) \in L^2$ and $\E W(x) = 0$. Then $\sd W(x) = \|W(x)\|_2$. By Proposition~\ref{st:3.4}(c), the increments of $H(0,\cdot)$ are stationary, so $-W(-x) = H(0,0) - H(0,-x)$ has the law of $H(0,x) - H(0,0) = W(x)$. In particular, $\|W(x)\|_2 = \|W(|x|)\|_2$. Let $s_W \ge \max(T_*,s_1,1)$ exceed the thresholds of Lemmas~\ref{st:7.2} and~\ref{st:7.6}, let $t_0 \ge B_{s_W}$, and let $|x| \ge t_0$. Since $B$ is continuous and increases to $\infty$, there exists a unique $s \ge s_W$ with $B_s = |x|$. By~\eqref{eq:7.4} of Lemma~\ref{st:7.2} with $z = 1$ and $p = 2$, we have
+\[
+\|W(|x|)\|_2 \le \Bigl\|\sup_{|u|\le B_s}|W(u)|\Bigr\|_2 \le C_pq_s,
+\]
+where $C_p$ is the constant of~\eqref{eq:7.4} with $p = 2$. By Lemma~\ref{st:7.6} with $\mathfrak{H} = 1$, and since $s \ge s_1$, we have
+\[
+\|W(|x|)\|_2 \ge \|W(B_s)\1\{W(B_s) \ge q_s\}\|_2 \ge \sqrt{p_1}\,q_s.
+\]
+Then~\eqref{eq:12.28} at time $s$ implies that $c_{\mathrm{e}}^{1/2}|x|^{1/2} \le q_s \le C_{\mathrm{e}}^{1/2}|x|^{1/2}$. We conclude that $\sd W(x)$ is bounded above and below by constant multiples of $\sqrt{|x|}$ for $|x| \ge t_0$.
+
+All constants obtained are absolute, which completes the proof of Theorem~\ref{st:12.3}.

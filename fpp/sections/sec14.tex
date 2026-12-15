@@ -1,0 +1,189 @@
+\section{Comparison of positive and negative contributions}\label{sec:14}
+
+\subsection{Local bounds for an unnormalized bin}\label{sec:14.1}
+Our goal in this section is to bound the difference between the integrals of a test function under the ordinary law and under one sign of the marked measure. We do this by observing successively more of the array. A lower bound on the ordinary probability of a report, even at a single late level, gives a bound for the density at \emph{every} earlier level. We then use many earlier levels to prove that the density at the initial level has small variance.
+
+Let $\Pi$ denote the product law of all coordinates in Section~\ref{sec:9.3}. For a set of addresses $D$, let $\Pi_D$ denote its marginal on $D$, including the corresponding auxiliary variables. Fix a sign $\epsilon\in\{-1,1\}$. For each option $p$ we define
+\[
+K_p\coloneqq(\epsilon W^T_p)_+.
+\]
+When the option is clear we write $K$ in place of $K_p$. For an interior option every box in which we test it includes all incident, auxiliary and bypass coordinates needed for the estimate in Section~\ref{sec:9.3}. By \eqref{eq:9.6}, for each fresh filling and each exterior we have
+\begin{equation}\label{eq:14.1}
+0\le K\le CU_*^2.
+\end{equation}
+By the area calculation following \eqref{eq:9.6}, the weighted fresh probability of a terminal gap in an interval of length $\ell$ determined by the exterior is at most $C\ell$ per term.
+
+For the ordinary law, suppose there exists $\kappa_1>0$ such that every path of at most $m\coloneqq\lfloor n^{\kappa_1}\rfloor$ steps from a candidate meeting site uses only fresh coordinates and avoids both terminals. This holds in both applications below by the geometry of Lemma~\ref{st:16.1}, \eqref{eq:8.16} and the boundedness of the velocities. Let $\pi_0\coloneqq\Pb(W\notin D_{\mathrm{reg}})$ for an ordinary cost $W$. Recall that $\pi_0<1/64$. On the event of a meeting at a given site, the first $m$ steps from the site towards the first terminal are exclusive by uniqueness. We sort the paths by the first regular edge along these steps. For each $1\le j\le m$ we enumerate simple paths of length $j$ from this site, requiring the first $j-1$ costs to be nonregular and the last regular. We fix all but the last cost. On the event that only the first optimizer uses this edge, the gap has a single affine expression of unit absolute slope, since the minimum over paths using this edge has slope one and the minimum over paths avoiding it has slope zero. By the regular density bound the last edge contributes at most $C\ell$. Integrating in the other coordinates, we obtain the additional factor $\pi_0^{j-1}$. We include all length-$m$ paths for the event that no edge is regular. At this candidate the total cost is at most
+\[
+C\ell\sum_{j=1}^m4^j\pi_0^{j-1}+(4\pi_0)^m=O(\ell)
+\]
+provided $\ell$ is at least an inverse polynomial in $n$.
+
+\begin{definition}
+Given a difference $d_0$ of continuation prices fixed by the exterior, we say a bin $I$ has \emph{strict clearance} on the prescribed side of $d_0$ if its closure lies entirely on that open side.
+\end{definition}
+
+Suppose the raw gap is on the prescribed side, with equality allowed. Failure of strict clearance places this gap in $[d_0-2\ell,d_0+2\ell]$. The preceding estimates give a bound $C\ell$ for this event both at one ordinary candidate and under one weighted interior option. We apply the estimates before selecting the report. In particular the bound does not involve the number of bins.
+
+\subsection{Report densities and a retained measure}\label{sec:14.2}
+
+\begin{definition}
+Fix $F<G$ and a finite set of centers, which we call \emph{eligible}. We use the reports of Section~\ref{sec:13.3} for nested finite partitions of this set. For a cell $c$ we write $\#c$ for its cardinality and $C(c)$ for its box of hidden addresses. We require $C(c')\subset C(c)$ for every descendant $c'$ of $c$. Let $\omega$ denote the full array. Let $O$ denote the ordinary meeting if it exists and a cemetery point otherwise. We define
+\[
+\Delta\coloneqq H_F-H_G\quad\text{and}\quad\Delta_p\coloneqq Q^{p,T}_F-Q^{p,T}_G.
+\]
+We take one partition of $\R$ into bins $I=[u_0,u_0+\ell)$ at all levels. In the ordinary experiment we report
+\[
+h\coloneqq(c,I,\omega_{C(c)^c}),\qquad O\in c\qquad\text{and}\qquad\Delta\in I.
+\]
+In a marked sample we use the center of $p$ in place of $O$ and $\Delta_p$ in place of $\Delta$. In both cases we use the same absorbing flag for ineligible or absent centers. We also call a report a \emph{history}. By nesting, a report determines all its ancestors. Let $\nu$ denote the measure on marked samples obtained by giving $(\omega,p)$ weight $K_p(\omega)\Pi(d\omega)$ and summing over the options.
+\end{definition}
+
+The raw gap has the opposite orientation to the increment in $X_{G-F}$. The ordinary experiment uses the law $\Pi$. We write $\Pb$ for the resulting probability measure and also for its projections onto reports.
+
+At level $i$, define the reference measure
+\[
+\chi_i\coloneqq\sum_{c,I}\delta_{(c,I)}\otimes\Pi_{C(c)^c}.
+\]
+We use the notation $p\in c$ when the center of an option belongs to $c$. For a fixed reported exterior, let $\omega'$ be the array obtained by filling $C(c)$ with $\xi$. We define
+\begin{align*}
+a_i(h)&\coloneqq\int\1\{O(\omega')\in c,\ \Delta(\omega')\in I\}\,\Pi_{C(c)}(d\xi)\quad\text{and}\\
+b_i(h)&\coloneqq\int\sum_{p\in c}K_p(\omega')\1\{\Delta_p(\omega')\in I\}\,\Pi_{C(c)}(d\xi).
+\end{align*}
+These are the ordinary and marked report densities relative to $\chi_i$ off the flag. Indeed, we can integrate any nonnegative function of the report against the given measures by integrating first in the hidden coordinates of each possible cell. By the local bounds in Section~\ref{sec:14.1}, we have
+\begin{equation}\label{eq:14.2}
+a_i(h)+b_i(h)\le C_5\,\#c\,\ell.
+\end{equation}
+The ordinary bound uses the margin and bin assumption above, and only the marked bound is needed for stopping. In particular it is valid also when $a_i(h)=0$. All applications have almost sure existence and uniqueness, with arbitrary deterministic conventions at ties. We can take the integrated formulas simultaneously outside a null set of exteriors by finiteness of the lists and countability of bins.
+
+For a refinement at $k>i$ we define
+\[
+y\coloneqq(c',\omega_{C(c)\setminus C(c')})\quad\text{and}\quad N_h(dy)\coloneqq\sum_{c'\subset c}\delta_{c'}\otimes\Pi_{C(c)\setminus C(c')},
+\]
+where $c'$ ranges over level-$k$ descendants of $c$. We identify the finer report with $(h,y)$. By partition over descendants and Fubini, the integral of either refined density at $(h,y)$ against $N_h$ gives the coarser density at $h$. This remains true upon restriction in either experiment to any fixed measurable set of full samples. The ordinary conditional law of the refinement at $a_i(h)>0$ is therefore $a_k(h,y)N_h(dy)/a_i(h)$.
+
+\subsubsection*{Stopping at the first lower bound} We call levels $0,\dots,J$ the \emph{principal levels} and the succeeding finite list the \emph{fine levels}. Fix $\zeta>0$. For deterministic $A_i>0$ let $\delta_i\coloneqq\ell/A_i$. We suppose $\#c\le C_6n^{2\zeta}$ and $A_i\le C_6n^\zeta$ on the fine levels. For a given $c_f>0$, we call the first fine level with a report off the flag satisfying $a_i(h)\ge c_f\delta_i$ the \emph{stopping level}. We let $\nu'$ be the restriction of $\nu$ to samples with a stopping level. Suppose
+\[
+(\nu-\nu')(1)\le C_7n^{-10},
+\]
+where evaluation at $1$ denotes total mass. This bound includes flags and any other omitted contributions. We define $L_*\coloneqq n^{4\zeta}$. On each principal report space,
+\begin{equation}\label{eq:14.3}
+\nu'\le L_*\Pb.
+\end{equation}
+Indeed, for any principal event, we consider its inverse image in the fine reports at each possible stopping level. At the stopping level, \eqref{eq:14.2} implies $b_i\le C_8n^{3\zeta}a_i$. The event of stopping here depends only on the fine report and its ancestors. The ancestor maps are common to both experiments, so these events are also disjoint in the ordinary experiment. We sum and take $n$ large with fixed $\zeta>0$ to obtain \eqref{eq:14.3}. This comparison is needed only on the indicated projections and only for the retained mass.
+
+\subsection{An overlap condition for two histories}\label{sec:14.3}
+We relate two ordinary histories which may come from different terminal pairs. We need a part of each refinement on which the densities can be matched using the same variables.
+
+\begin{definition}
+Fix two histories $h_j$ with $j=1,2$ at a common level $i$. For a fixed lag $l\ge1$ with a refinement at $i+l$ we define
+\[
+a_{0j}\coloneqq a_i(h_j),\qquad(a_j,b_j)(y)\coloneqq(a_{i+l},b_{i+l})(h_j,y),\qquad N_j\coloneqq N_{h_j}\qquad\text{and}\qquad\delta\coloneqq\delta_i.
+\]
+Each density on the right refers to its own experiment. Fix $c_*,p_*>0$ and $\varepsilon_*\ge0$. We say that the histories satisfy the \emph{overlap condition} if there exist restrictions to measurable sets $\mathcal{R}_j$, maps $\theta_j$ from these sets to a common measurable space, a measure $\lambda$ on this space and common nonnegative measurable functions $a,b$ such that
+\[
+(\theta_j)_*(\1_{\mathcal{R}_j}N_j)\ge c_*\lambda
+\]
+and
+\begin{align}
+\int a\,d\lambda&\ge p_*\delta\quad\text{and}\label{eq:14.4}\\
+\int_{\mathcal{R}_j}(|a_j-a\circ\theta_j|+|b_j-b\circ\theta_j|)\,dN_j&\le\varepsilon_*.\label{eq:14.5}
+\end{align}
+\end{definition}
+
+We record a consequence for a single history. We need only the hypotheses involving the ordinary densities $a_j$ and $a$. By integration over refinements,
+\[
+a_{0j}=\int a_j\,dN_j\ge\int_{\mathcal{R}_j}a\circ\theta_j\,dN_j-\varepsilon_*\ge c_*p_*\delta-\varepsilon_*.
+\]
+In particular, we do not need prior positivity or an upper bound for $a_{0j}$ in this argument. We use this fact in Section~\ref{sec:20}.
+
+\subsubsection*{Sufficient conditions for overlap} We fix the parent exteriors. We may also fix a previous sample realizing the required conditions on prices and stations at each exterior. The fresh draws below always have their full product law, independently of this choice. We suppose that the following three conditions hold.
+\begin{enumerate}[label=(\arabic*)]
+\item We call the descendants at level $i+l$ the \emph{children} in this comparison. For each child $c'$ we can split the fresh data into independent parts $u,\xi,v$. We call $(u,\xi)$ the \emph{prefix} and $v$ the \emph{later draw}. We take $\xi$ to be the part hidden in the child. We let $\lambda_{c'}$ denote the law of $u$. For each child, combining $u,\xi$ gives the same full prefix distribution in the two experiments, independent of the choice of child. The refinement measure counts $c'$ and draws $u,v$. Suppose there exists a prefix event $E_0$ determined by $u$ for each child. On $E_0$, conditionally on $u$, assume that for each history the image of a specified restriction of the later draw by a measurable function $q_j(u,v)$ dominates $c_*\,dq$ on a common interval $I_0$. We let $\mathcal{R}_j$ impose $E_0$ and this restriction. Let $\theta_j\coloneqq(c',u,q_j)$ and
+\[
+\lambda\coloneqq\sum_{c'}\delta_{c'}\otimes\1_{E_0}\lambda_{c'}(du)\,\1_{I_0}(q)\,dq.
+\]
+\item For the ordinary and each relevant marked option, a common prefix test specifies the meeting in $c'$ or the determinant and sign at the given center in $c'$. We require a common weight in the marked case. For each option, including the ordinary one, let $m$ denote a common real function of the prefix, allowed to depend on the option. On the restricted draws the actual test including its gap bin agrees with the prefix test multiplied by $\1_{\{q_j<m\le q_j+\delta\}}$, and the contributing weights agree. Exceptions are allowed on a set of full fresh probability at most $n^{-M_1}$ per child and option, given the parent exterior.
+\item Under the recombined full ordinary prefix, with probability at least $p_*$ the event $E_0$ holds, exactly one child contains the specified meeting, and $[m-\delta,m)\subset I_0$.
+\end{enumerate}
+
+We define $a,b$ by integrating the common tests with threshold $q$ in the hidden draw, summing the marked options for $b$ and clipping their reference weights at $n^D$ for any fixed $D>0$. In the ordinary integral we sum over children and recombine their prefix distributions before imposing condition~(3). On that event the available $q$ interval has length exactly $\delta$, proving \eqref{eq:14.4}. To bound \eqref{eq:14.5} we integrate absolute discrepancies in the full fresh law. The ordinary discrepancy costs at most $n^{-M_1}$ per child. For each marked term the bound is $(CU_*^2+n^D)n^{-M_1}$ by \eqref{eq:14.1}, since on agreement clipping changes no contributing weight for large $n$. Polynomially many terms allow any prescribed accuracy by increasing $M_1$. There is no division by the probability of the gap bin.
+
+\subsubsection*{The threshold and the sign of the gap} We explain how the indicator in condition~(2) arises. Fix one history $j$ and let $\Delta^\circ$ be the raw gap of its previous sample in the bin $[u_0,u_0+\ell)$. Let $\Delta^{\mathrm{new}}$ denote the new raw gap, ordinary or marked as appropriate. We define
+\[
+z\coloneqq\frac{\Delta^\circ-u_0-\ell}{A_i}\quad\text{and}\quad Z\coloneqq\frac{\Delta^\circ-\Delta^{\mathrm{new}}}{A_i}.
+\]
+The required bin condition is equivalent to $z<Z\le z+\delta$. Suppose we have real prefix scores $m_-,m_+$ and later scores $V_{\sigma,Y}$, for $\sigma\in\{-,+\}$ and $Y\in\{F,G\}$, such that
+\[
+Z=\max_{\sigma\in\{-,+\}}(m_\sigma+V_{\sigma,F})-\max_{\sigma\in\{-,+\}}(m_\sigma+V_{\sigma,G}).
+\]
+We define $D_\sigma\coloneqq V_{\sigma,F}-V_{\sigma,G}$ and $m\coloneqq m_--m_+$. Suppose $D_+<z<z+\delta<D_-$. Then
+\[
+Z=\max\{D_+,\ \min\{D_-,\ m+V_{-,F}-V_{+,G}\}\}.
+\]
+Indeed as $m$ increases the first maximum switches from plus to minus at $V_{+,F}-V_{-,F}$ and the second at the larger $V_{+,G}-V_{-,G}$. Let $q_j\coloneqq z-V_{-,F}+V_{+,G}$. It follows that
+\[
+\Delta^{\mathrm{new}}\in[u_0,u_0+\ell)\quad\Longleftrightarrow\quad q_j<m\le q_j+\delta.
+\]
+On this event the maximizing sides are uniquely determined, minus at $F$ and plus at $G$. We must separately verify the domination of Lebesgue measure under $q_j$ in condition~(1).
+
+\subsection{Variance of the projected density}\label{sec:14.4}
+Let $c_J,C_J>0$ be fixed, with $c_J\log n\le J\le C_J\log n$. We take two independent ordinary experiments and let $\mathcal{F}_i$ be the $\sigma$-algebra generated by their two reports at level $i$. For $i\le J-l$, suppose we have an event in $\mathcal{F}_i$, called \emph{passing} at $i$, on which both reports are off the flag, satisfy the overlap condition of Section~\ref{sec:14.3} and obey
+\[
+0<a_{0j}\le C_a\delta_i\qquad\text{for}\quad j=1,2.
+\]
+We suppose that except with probability $C_{10}n^{-\eta_0}$, at least $J/2$ indices pass, for fixed $\eta_0>0$. We assume $\varepsilon_*\le n^{-M_2}$ and $\max_i\delta_i^{-1}\le n^P$ for fixed $P$. We keep the constants on the principal levels, in particular $l,c_J,\eta_0,c_*,p_*,C_a$, independent of the eventual small choice of $\zeta$. We assume the hypotheses giving \eqref{eq:14.3} hold at that choice. For the retained measures $\nu_1',\nu_2'$ let $M_{ij}$ denote their principal report densities relative to the corresponding ordinary probabilities. Then for sufficiently small $\zeta>0$ and large $M_2$ there exists $\eta>0$ such that
+\begin{equation}\label{eq:14.6}
+\Var M_{01}+\Var M_{02}+|\nu_1'(1)-\nu_2'(1)|^2\le C_{11}n^{-\eta}.
+\end{equation}
+
+\emph{Comparison of conditional second moments.} We write $L\coloneqq L_*$. For nonnegative $a,b$, we define $x(a,b)\coloneqq\min(L,b/a)$ for $a>0$, with value zero at $a=0$. We use a second pair $a',b'\ge0$ and abbreviate $x\coloneqq x(a,b)$ and $x'\coloneqq x(a',b')$. For $0\le d\le L$ we have
+\[
+\bigl|a(x(a,b)-d)^2-a'(x(a',b')-d)^2\bigr|\le5L^2|a-a'|+2L|b-b'|.
+\]
+Indeed $ax=\min(La,b)$, giving $a|x-x'|\le2L|a-a'|+|b-b'|$, and the square on the indicated interval is $2L$-Lipschitz. At a passing index we fix any $d_1,d_2\in[0,L]$. We restrict each nonnegative integral to $\mathcal{R}_j$ and replace the denominator by its upper bound before applying the last inequality. Equations \eqref{eq:14.4}--\eqref{eq:14.5} and the image domination give
+\begin{align*}
+\sum_j\frac1{a_{0j}}\int a_j(x(a_j,b_j)-d_j)^2\,dN_j&\ge\frac{c_*}{C_a\delta}\int a\sum_j(x(a,b)-d_j)^2\,d\lambda-\frac{10L^2\varepsilon_*}{C_a\delta}\\
+&\ge\frac{c_*p_*}{2C_a}|d_1-d_2|^2-\frac{10L^2\varepsilon_*}{C_a\delta}.
+\end{align*}
+The last inequality minimizes the sum of squares over a common value of $x$. The left side is a sum of conditional moments under ordinary refinement.
+
+The densities $M_{ij}$ are martingales bounded by $L$ since they project fixed measures. We define $X_{ij}\coloneqq x(a_i,b_i)$ evaluated at the report in experiment $j$, with value zero on flags. We suppress $j$ in the next estimate. Then $0\le M_i\le X_i\le L$ and
+\[
+\E(X_i-M_i)^2\le L(\nu-\nu')(1)\le C_7Ln^{-10}.
+\]
+Indeed $a_i(X_i-M_i)$ is bounded by the discarded density wherever $a_i>0$, and the retained projection gives no mass to flags. Zero-density ordinary reports do not contribute.
+
+\emph{Growth of the squared difference.} We restore $j$ and let
+\[
+D_i\coloneqq M_{i1}-M_{i2}\quad\text{and}\quad\Lambda\coloneqq1+\frac{c_*p_*}{4C_a}.
+\]
+For each $i\le J-l$, let
+\[
+R_i\coloneqq\sum_{j=1}^2\E[(X_{i+l,j}-M_{i+l,j})^2\mid\mathcal{F}_i]+5L^2n^{P-M_2}/C_a.
+\]
+At a passing index, by the preceding comparison of conditional moments with $d_j=M_{ij}$, we have
+\[
+\sum_{j=1}^2\E[(M_{i+l,j}-M_{ij})^2\mid\mathcal{F}_i]\ge(\Lambda-1)D_i^2-R_i.
+\]
+Indeed, we bound each squared difference from $X_{i+l,j}$ by twice the sum of the squared differences through $M_{i+l,j}$ and divide by two. By independence of the two experiments, conditionally on $\mathcal{F}_i$ their increments remain independent with mean zero. Expanding the square and using the bound on the clipping errors yields
+\[
+\E[D_{i+l}^2\mid\mathcal{F}_i]\ge\Lambda D_i^2-R_i\quad\text{and}\quad\E R_i\le C_{12}(Ln^{-10}+L^2n^{P-M_2}).
+\]
+At any index which does not pass we can use $\E[D_{i+1}^2\mid\mathcal{F}_i]\ge D_i^2$ provided $i<J$.
+
+We start at $0$ and advance by $l$ at passing indices and by one otherwise, up to $J$. We write $m$ for the number of passing moves so far. Each decision is measurable at the current index. At each move the conditional expected decrease in $D_i^2\Lambda^{-m}$ is bounded by the current error, or zero at a one-step nonpassing move. We sum by conditioning at each possible current index, which we visit at most once. On the event that at least $J/2$ levels pass we have $m\ge J/(2l)$ since each passing move covers at most $l$ passing levels. With $|D_J|\le L$ this yields
+\[
+\E D_0^2\le C_{13}L^2\bigl(n^{-\eta_0}+n^{-c_J\log\Lambda/(2l)}\bigr)+C_{13}J\bigl(Ln^{-10}+L^2n^{P-M_2}\bigr).
+\]
+We take $8\zeta<\min(\eta_0,c_J\log\Lambda/(2l),1)/2$ and $M_2>P+2$. At level zero the two variables are independent and their means are the retained masses, proving \eqref{eq:14.6}.
+
+\emph{Comparison of profile integrals.} Let $g$ be a function of profiles with $|g|\le1$, evaluated on the ordinary and marked profiles in the first experiment. We write $\E_1$ and $\Cov_1$ for ordinary expectation and covariance in this experiment. Let $\bar g$ be a common approximation depending only on the coarsest report, with $|\bar g|\le1$. Suppose the pointwise error is at most $Cn^{-s}$ except on sets of ordinary probability and total marked mass at most $Cn^{-s}$, with $s>4\zeta$. Then
+\[
+|\nu_1(g)-\nu_2'(1)\E_1g|\le C_{14}(n^{-\eta/2}+n^{4\zeta-s}+n^{-10}).
+\]
+Indeed, we discard the unretained mass and replace the tests by $\bar g$, paying at most $Cn^{4\zeta-s}$ by \eqref{eq:14.3} in addition to the discarded mass. For the remaining difference, we have
+\[
+\nu_1'(\bar g)-\nu_2'(1)\E_1\bar g=\Cov_1(M_{01},\bar g)+(\nu_1'(1)-\nu_2'(1))\E_1\bar g.
+\]
+We bound the covariance by the standard deviation of $M_{01}$ and apply \eqref{eq:14.6} to both terms. For instance, let $T_0$ denote the coarsest record height. We can set all hidden costs in the ordinary array to zero within a physical box of coordinate diameter $O(T_0)$. A walk from first to last changed contact in the original strip costs $O(T_0\log^2n)$ by a coordinate trial, giving that bound on the change at every arrival. For a profile pinned and divided by a quantity of order $n$ this costs $O(T_0\log^2n/n)$ in a unit Lipschitz test. With $T_0\le n^{1/4}$ and separate displaced-to-ordinary errors of order $n^{1/4}$, one may take $s=1/2$ provided the exceptional sets satisfy the stated bounds. We fix the second experiment at one reference pair, apply this estimate separately to both signs and subtract.

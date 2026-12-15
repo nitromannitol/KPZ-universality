@@ -1,0 +1,169 @@
+\section{Curvature of the shape}\label{sec:12}
+
+We now use Proposition~\ref{thm:11.2} to prove regularity of the second derivatives of $b$ and $f$. For each slope $e$, we denote the stationary profile by $H^e$ and define $Z^e_i\coloneqq H^e_i(0)-H^e_0(0)-ei$. We use the arrival convention with the independent array of Section~\ref{sec:4}. Recall that the centered layer kernel satisfies
+\[
+K^e_{\ell,k}(i,j)=L_{\ell,k}(i,j)-e(j-i)-b(e)(k-\ell).
+\]
+We first note that, by the stationary recursion, for all integers $T\ge1$ and $j\in\mathbb{Z}$ we have
+\begin{equation}\label{eq:12.1}
+\mathbb{E}\max_{j-T\le i\le j}\{Z^e_i+ei+L_{0,T}(i,j)\}=ej+Tb(e).
+\end{equation}
+In fact $Z^e_i+ei=H^e_i(0)-H^e_0(0)$. Evolving through $T$ layers, we find that the maximum on the left equals $H^e_j(T)-H^e_0(0)$, whose mean is $p(e)j+b(e)(T-j)=ej+Tb(e)$. The differences in the initial profile depend only on weights in layers through zero. They are independent of all the passage values in \eqref{eq:12.1}.
+
+\begin{proposition}\label{thm:12.1}
+On every compact subinterval of $\mathbb{R}$ for $b$, and of $(0,1)$ for $f$, these functions are $C^{2,\delta}$ for some $\delta>0$. The functions $b''$ and $-f''$ are bounded above and away from zero there. Uniformly on compact slope intervals,
+\[
+W_T(d)\asymp T^{2/3}\quad\text{and}\quad A^d_T\asymp T^{1/3}.
+\]
+\end{proposition}
+
+We do not have bounds on how the law of the initial profile in \eqref{eq:12.1} varies with $e$ that would allow us to differentiate the expected maximum twice. We relate this expression, for a short interval of slopes, to an expected maximum in which the dependence on the slope is entirely through an added linear function. By projecting the Brownian input onto one Gaussian variable, we then estimate the derivatives of the latter maximum.
+
+\subsection{Approximation of the dual shape by a Gaussian convolution}\label{sec:12.1}
+
+\begin{proof}[Proof of Proposition~\ref{thm:12.1}]
+Fix a compact interval for $d$. We use the estimates of Section~\ref{sec:11} on a fixed compact enlargement for all the nearby slopes in the proof. Recall that $v(d)=-b'(d)$ by \eqref{eq:6.23} and that $M_d(r)=v(d-r)-v(d+r)$. For a small real $r>0$ let $n\coloneqq r^{-2}$, which need not be an integer. Let $T$ be the first dyadic height with $W_T(d)\ge n$. We have
+\[
+W_T(d)\asymp n\quad\text{and}\quad cn^{1/(1-\omega)}\le T\le Cn^2\quad\text{and}\quad r^2TM_d(r)\asymp1.
+\]
+For the first estimate we used $W_{T/2}(d)<n$ and \eqref{eq:11.6} at $h=T/2$. Inserting $W_T(d)\asymp n$ into $c\sqrt{T}\le W_T(d)\le CT^{1-\omega}$ gives the second estimate. For the third, we use \eqref{eq:11.7} with $u=r\sqrt{W_T(d)}\asymp1$ to get $TM_d(r)\asymp W_T(d)$.
+
+We abbreviate $v\coloneqq v(d)$, take $j$ to be a nearest integer to $vT$, and define
+\[
+L\coloneqq\log^4(2+n)\quad\text{and}\quad a\coloneqq\lceil nL\rceil\quad\text{and}\quad K_i\coloneqq K^d_{0,T}(i,j).
+\]
+The bound $a/T\le Cn^{-\omega/(1-\omega)}L$ implies that $a/T$ tends to zero uniformly. Since $v$ stays in a compact subinterval of $(0,1)$, every station $|i|\le a$ can reach $j$ for small $r$.
+
+\begin{definition}
+Let $W$ be a standard two-sided Brownian motion, independent of the weights in the slab from layer zero to layer $T$. In the rest of this proof we use $p$ for a real perturbation parameter. We define
+\begin{align*}
+B_r(p)&\coloneqq rT\{b(d+rp)-b(d)+rpv\}\quad\text{and}\\
+F_r(p)&\coloneqq\mathbb{E}\max_{|i|\le a}\Big\{rK_i+r\sqrt{D(d)}\,W(i)+\frac{pi}{n}\Big\}.
+\end{align*}
+We suppress the dependence of both functions on $d$.
+\end{definition}
+
+\emph{Truncation of the maximum.} We first show that there exists $\varepsilon>0$ such that
+\begin{equation}\label{eq:12.2}
+\sup_{|p|\le2}|B_r(p)-F_r(p)|\le Cr^{\varepsilon}.
+\end{equation}
+Let $e\coloneqq d+rp$ with $|p|\le2$. For any feasible station $i$, we have
+\[
+rK_i+rZ^e_i+\frac{p\,i}{n}=r\{Z^e_i+ei+L_{0,T}(i,j)-dj-Tb(d)\},
+\]
+where we used $p\,i/n=r(e-d)i$. Taking the maximum and applying \eqref{eq:12.1}, we find that
+\[
+\mathbb{E}\max_{j-T\le i\le j}\Big\{rK_i+rZ^e_i+\frac{pi}{n}\Big\}=B_r(p)+pr^2(j-vT).
+\]
+Since $|j-vT|\le1/2$, the last term has absolute value at most $r^2$. Further, the identity before taking expectations implies that the maximizing station is exactly the one at slope $e$ considered in \eqref{eq:11.10}. Since $|e-d|\sqrt{W_T(d)}\le C$, we may apply \eqref{eq:11.8}. Using $|j-v(e)T|\le1/2+T|v(d)-v(e)|$, we have
+\[
+W_T(e)+|j-v(e)T|\le Cn.
+\]
+If the maximizing station has absolute value greater than $a$, its distance from $j-v(e)T$ is at least $a-Cn\ge cLW_T(e)$ for small $r$. By \eqref{eq:11.10} this has probability at most $C\exp(-c\sqrt{L})$.
+
+For every feasible $i$, we have $|i|\le T$, and both $|K_i|$ and $|rp\,i|$ are bounded by $CT$. Further, \eqref{eq:4.3} gives $\|\max_{|i|\le T}|Z^e_i|\|_2\le C\sqrt{T}$. Testing $i=0$ in the restricted maximum and using these bounds in the unrestricted one, we find that the loss from truncating to $|i|\le a$ has second norm at most $CrT$. Multiplying by the indicator of the exceptional event and using Cauchy--Schwarz, we find that the expected loss is at most $CrT\exp(-c'\sqrt{L})$.
+
+\emph{Comparison with a single Brownian motion.} We complete the proof of \eqref{eq:12.2} by replacing $Z^e_i$ with $\sqrt{D(d)}\,W(i)$ in the truncated maximum. Conditionally on the slab, the offsets $K_i+rp\,i$ are fixed. In Proposition~\ref{thm:11.2} we use the slope $e$, the radius $a$ and the offsets $c_i=K_i+rp\,i$, and multiply by $r$. The error in replacing $Z^e_i$ by $\sqrt{D(e)}\,W(i)$ in the scaled expected maximum is at most $Cra^{1/2-\gamma'}$. By the positive lower bound and H\"older continuity of $D$ from Section~\ref{sec:11},
+\[
+\big|\sqrt{D(e)}-\sqrt{D(d)}\big|\le Cr^{\nu}
+\]
+for some $\nu>0$. Using the same Brownian motion at both slopes, we can bound the additional error in the expected maximum by
+\[
+Cr^{1+\nu}\,\mathbb{E}\max_{|i|\le a}|W(i)|\le Cr^{1+\nu}\sqrt{a}\le Cr^{\nu}\sqrt{2L}.
+\]
+For the first inequality we used Doob's maximal inequality \cite[Theorem 9.17]{Kal21} on each side of zero. Combining the preceding bounds, we obtain
+\[
+|B_r(p)-F_r(p)|\le C\big(r^2+rTe^{-c'\sqrt{L}}+ra^{1/2-\gamma'}+r^{\nu}\sqrt{L}\big).
+\]
+Since $T\le Cn^2$ and $\sqrt{L}=\log^2(2+n)$, for any $A>0$ we have $rTe^{-c'\sqrt{L}}\le C_Ar^A$. Further, $ra^{1/2-\gamma'}\le Cr^{2\gamma'}L^{1/2-\gamma'}$. For any $0<\varepsilon<\min(2,2\gamma',\nu)$, we obtain \eqref{eq:12.2}. We used the estimates separately at each $p$ with uniform constants, which suffices since \eqref{eq:12.2} concerns deterministic expectations.
+
+\emph{Projection onto a Gaussian variable.} We write $F_r$ as a Gaussian convolution of a convex function and bound its second and third derivatives. For $-a\le i<a$ we define $\xi_i\coloneqq W(i+1)-W(i)$ and let $G\coloneqq(2a)^{-1/2}\sum_{i=-a}^{a-1}\xi_i$. The $\xi_i$ are independent standard normal variables. We have $\mathbb{E}[W(i)G]=i/\sqrt{2a}$ also for $i<0$, since then $W(i)=-\sum_{l=i}^{-1}\xi_l$. Defining $W^\perp$ by the orthogonal decomposition
+\[
+W(i)=W^\perp(i)+iG/\sqrt{2a}\qquad(-a\le i\le a),
+\]
+we find that $G$ is standard normal and independent of the residual vector and the slab. Here we used joint Gaussianity for the residual vector and $G$, and independence of $W$ and the slab.
+
+We define $H_r$ by the same expected maximum as $F_r$, replacing $W$ by $W^\perp$. Substituting the projection in the formula for $F_r$, we see that the coefficient of $i/n$ becomes $p+rn\sqrt{D(d)}\,G/\sqrt{2a}$. Since $r^2n=1$, we have
+\[
+F_r(p)=\mathbb{E}H_r(p+sG)\quad\text{with}\quad s^2\coloneqq\frac{D(d)n}{2a}\asymp L^{-1},
+\]
+where $s>0$ denotes the standard deviation of the added term. For the comparison with $L^{-1}$ we used that $D(d)$ is bounded above and away from zero and $a\asymp nL$.
+
+For each realization of the residual vector and the slab, the maximum in $H_r$ is a convex function of $p$ with slopes in $[-a/n,a/n]$. Then $H_r$ is convex, and for any $p,p'\in\mathbb{R}$ we have $|H_r(p)-H_r(p')|\le(a/n)|p-p'|$. We denote by $\mu_r$ the Stieltjes measure of the nondecreasing right derivative of $H_r$. It has total mass at most $2a/n$ and is the distributional second derivative of $H_r$. Indeed, integrating the right derivative over any interval recovers the increment of $H_r$ there, and integration by parts against a smooth test function of compact support gives the measure identity.
+
+Let $\phi_s$ denote the centered Gaussian density of variance $s^2$. We have $F_r''=\phi_s*\mu_r$ by integrating by parts twice, using that $H_r$ has at most linear growth and bounded right derivative. The bounds $\|\phi_s\|_\infty\le C/s$ and $\|\phi_s'\|_\infty\le C/s^2$, together with $\mu_r(\mathbb{R})\le2a/n\le CL$, imply that
+\[
+0\le F_r''\le CL^{3/2}\quad\text{and}\quad\|F_r'''\|_\infty\le CL^2.
+\]
+To bound the value of $F_r''$ at zero from below, we use that
+\[
+\phi_s(p-z)^2=\exp(p^2/s^2)\phi_s(-z)\phi_s(2p-z).
+\]
+Taking square roots, integrating against the positive measure $\mu_r$ and using Cauchy--Schwarz, we obtain
+\[
+F_r''(p)^2\le e^{p^2/s^2}F_r''(0)F_r''(2p).
+\]
+
+\emph{A lower bound at the center of the interval.} We show that $F_r''(0)\ge cL^{-C}$. For a function $H$ of one variable and $u>0$, we write $\Delta_uH\coloneqq H(u)+H(-u)-2H(0)$. We bound the second difference of $B_r$ from below at $u=s$ and then use \eqref{eq:12.2}. By the doubling estimate for $M_d$ following \eqref{eq:11.8}, there exists $q\ge1$ such that $M_d(ru/2)\ge cu^qM_d(r)$ for $0<u\le1$. In fact, if $j$ is the first index with $2^{-j}\le u/2$, then $2^{-j}>u/4$ and $M_d(ru/2)\ge M_d(2^{-j}r)\ge C^{-j}M_d(r)$. We may take $q=\max(1,\log_2C)$.
+
+Since $b'(d)=-v(d)$, we have $B_r'(t)-B_r'(-t)=r^2TM_d(rt)$. Integrating and using monotonicity on $[u/2,u]$, we obtain
+\[
+\Delta_uB_r=r^2T\int_0^uM_d(rt)\,dt\ge\tfrac12r^2TuM_d(ru/2)\ge cu^{q+1}.
+\]
+In the last inequality we used $r^2TM_d(r)\asymp1$. We now take $u=s$. For small $r$ we have $s\le1$ and $r^\varepsilon=o(s^{q+1})$ uniformly, since $s\asymp L^{-1/2}$. By \eqref{eq:12.2} we have $|\Delta_sB_r-\Delta_sF_r|\le4Cr^\varepsilon$, which implies that
+\[
+\int_{-s}^s(s-|p|)F_r''(p)\,dp=\Delta_sF_r\ge c's^{q+1}.
+\]
+Since the triangular weight integrates to $s^2$, there exists $p\in[-s,s]$ such that $F_r''(p)\ge c's^{q-1}$. Inserting this bound into the estimate for $F_r''(p)^2$ above, and using $\exp(p^2/s^2)\le\exp(1)$ and $F_r''(2p)\le CL^{3/2}$, we find that
+\[
+F_r''(0)\ge c''s^{2q-2}L^{-3/2}\ge cL^{-C}.
+\]
+The bound is uniform in $d$ and $r$, although the dyadic choice of $T$ may change discontinuously in either variable.
+
+\emph{Comparison of second differences at two radii.} We show that the second difference quotient of $b$ at radius $x$ changes by a factor $1+O(x^\tau)$ when $x$ is halved, for some $\tau>0$. We define
+\[
+Q_d(x)\coloneqq\frac{b(d+x)+b(d-x)-2b(d)}{x^2}\qquad(x>0).
+\]
+For $0<u\le1$, we claim that
+\[
+r^3TQ_d(ru)=u^{-2}\Delta_uB_r=F_r''(0)+O\big(uL^2+r^\varepsilon u^{-2}\big).
+\]
+For the first equality we use the definition of $B_r$. In the second we first replace $B_r$ by $F_r$ using \eqref{eq:12.2}, at a cost of at most $Cr^\varepsilon u^{-2}$. We then integrate $F_r''$ against the triangular weight on $[-u,u]$ divided by $u^2$. Since $|F_r''(p)-F_r''(0)|\le CL^2|p|$ by the bound on $F_r'''$, the remaining error is at most $CuL^2$.
+
+We apply this estimate first at $u=r^{\varepsilon/4}$ and then at $u=r^{\varepsilon/4}/2$ with the \emph{same} $T,d,r$. In both applications the error divided by $F_r''(0)$ is at most $CL^C(r^{\varepsilon/4}L^2+r^{\varepsilon/2})\le C'r^{\varepsilon/8}$ for small $r$. Taking the ratio cancels the unknown factor $r^3T$. Writing $x=r^{1+\varepsilon/4}$ and $\tau\coloneqq(\varepsilon/8)/(1+\varepsilon/4)>0$, we obtain
+\[
+\Big|\frac{Q_d(x/2)}{Q_d(x)}-1\Big|\le Cx^\tau.
+\]
+Every sufficiently small real $x>0$ has the required form.
+
+\emph{Identification of the second derivative.} We show that $b''$ exists, is H\"older continuous, and is bounded above and away from zero on the compact interval. The strict decrease of $v$ implies strict convexity of $b$, since $b'=-v$. We fix $x_0>0$ sufficiently small that the preceding estimate holds on $0<x\le x_0$ and $Cx_0^\tau\le1/2$. The continuous positive function $d\mapsto Q_d(x_0)$ is bounded above and away from zero on our compact interval. For $x_j\coloneqq2^{-j}x_0$, the bound $|\log(1+t)|\le2|t|$ for $|t|\le1/2$ implies that
+\[
+|\log Q_d(x_{j+1})-\log Q_d(x_j)|\le2Cx_j^\tau.
+\]
+Since $\sum_{i\ge j}x_i^\tau\le Cx_j^\tau$, the logarithms converge uniformly. We denote the limit of $Q_d(x_j)$ by $q_0(d)$. Exponentiating the bound on the sum of the logarithmic differences, we have $|Q_d(x_j)-q_0(d)|\le C'x_j^\tau$. By uniform convergence, $q_0$ is continuous and bounded above and away from zero.
+
+For any smooth test function $\varphi$ compactly supported in the interior of the interval, we integrate the difference quotients against $\varphi$. Changing variables in the two translated terms gives
+\begin{align*}
+\int q_0(z)\varphi(z)\,dz&=\lim_{j\to\infty}\int b(z)\frac{\varphi(z+x_j)+\varphi(z-x_j)-2\varphi(z)}{x_j^2}\,dz\\
+&=\int b(z)\varphi''(z)\,dz.
+\end{align*}
+For the last equality we used uniform convergence of the second difference quotients of $\varphi$ to $\varphi''$ on a common compact support. This proves $b''=q_0$ also in the classical sense. Indeed, for an interior point $d_0$ the continuous function
+\[
+b(d)-\int_{d_0}^d(d-z)q_0(z)\,dz
+\]
+has vanishing distributional second derivative. Its convolutions with smooth approximate identities of sufficiently small compact support are affine on every smaller interval. Their uniform limit there is affine as well.
+
+For nearby $d,e$ the bound $|b'|\le1$ implies that $|Q_d(x_j)-Q_e(x_j)|\le4|d-e|/x_j^2$. Taking $x_j\asymp|d-e|^{1/(2+\tau)}$ for $d\ne e$, we obtain
+\[
+|q_0(d)-q_0(e)|\le2C'x_j^\tau+4|d-e|/x_j^2\le C|d-e|^{\tau/(2+\tau)}.
+\]
+We may work throughout on a larger interval containing the original one in its interior. This proves the stated regularity up to the endpoints of the original interval.
+
+\emph{Curvature of the shape and the two scales.} We now deduce the assertions about $f$ and the asymptotics of $W_T(d)$ and $A^d_T$. We have $f'(v(d))=d$ and $v'(d)=-b''(d)<0$. Differentiating the local inverse of $v$ gives
+\[
+-f''(v(d))=\frac{1}{b''(d)}.
+\]
+The image of each compact subinterval of $(0,1)$ under $f'$ lies in a compact slope interval. The upper and lower bounds on $b''$ there imply the corresponding bounds on $-f''$. Since $f'$ is Lipschitz on the original interval, composing $1/b''$ with $f'$ gives the asserted H\"older continuity of $f''$.
+
+Finally $M_d(r)=\int_{d-r}^{d+r}b''(e)\,de\asymp r$ uniformly on compact slope intervals for sufficiently small $r>0$. Substituting $r=W_T^{-1/2}$ in this estimate and using \eqref{eq:11.7} at $u=1$, we find that $W_T/T\asymp W_T^{-1/2}$. Solving for $W_T$ gives $W_T\asymp T^{2/3}$. Equation \eqref{eq:11.6} then implies that $A^d_T\asymp T^{1/3}$. Adjusting the constants for bounded $T$ completes the proof.
+\end{proof}

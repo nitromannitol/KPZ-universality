@@ -1,0 +1,720 @@
+\section{Tightness and properties of subsequential limits}\label{sec:13}
+
+The goal of this section is to prove Theorem~\ref{st:13.5}. It states that the continuous interpolations of $M_N$ and of the rescaled stationary solution $H_N$ form a tight family, and it lists the properties of every subsequential limit $(M,\mathcal{H})$ that are used later: the composition law \eqref{eq:13.7}, the variational formula \eqref{eq:13.8}, invariance under translations, reflections, time reversal and shears, independence over disjoint time intervals, bounds on $M(s,x;t,y)+(y-x)^2/(2(t-s))$, the law of the profile $x\mapsto\mathcal{H}(s,x)-\mathcal{H}(s,0)$, and uniqueness of geodesics. The main estimate is Lemma~\ref{st:13.4}, a bound on $M_N(s,x;t,y)+(y-x)^2/(2(t-s))$ that holds simultaneously for all arguments in a bounded time range. Its proof uses the bounds on the scale function $q_t$ from Proposition~\ref{st:5.2} and Theorem~\ref{st:12.3}. The input on the stationary solution comes from Proposition~\ref{st:3.4} and Lemma~\ref{st:7.2}, and the uniqueness of limiting geodesics rests on Corollary~\ref{st:10.5}. Lemma~\ref{st:13.4} is used in Sections~\ref{sec:14}, \ref{sec:15} and~\ref{sec:21}, and Theorem~\ref{st:13.5} is used in Sections~\ref{sec:15} and \ref{sec:17} to~\ref{sec:21}.
+
+In Section~\ref{sec:13.1}, we fix notation, define the continuous interpolations and state Lemmas~\ref{st:13.3} and~\ref{st:13.4} and Theorem~\ref{st:13.5}. Section~\ref{sec:13.2} contains the proof of Lemma~\ref{st:13.4}. In Section~\ref{sec:13.3}, we use it to bound rescaled geodesics and the modulus of continuity of $M_N$. In Section~\ref{sec:13.4}, we prove the estimates on the stationary solution that we need, and we prove Lemma~\ref{st:13.3}. We prove Theorem~\ref{st:13.5} in Section~\ref{sec:13.5}.
+
+\subsection{Notation and statement of the results}\label{sec:13.1}
+
+Throughout this section, $N$ denotes a real number with $N\ge 2$, and $N\to\infty$ along arbitrary sequences of real numbers. Recall from Definition~\ref{st:3.7} that
+\begin{align*}
+M_N(s,x;t,y) &= \frac{F_{Ns,Nt}(N^{2/3}x,N^{2/3}y)-gN(t-s)}{N^{1/3}} &&\text{for } (s,x;t,y)\in\R^4 \text{ with } s<t, \text{ and}\\
+H_N(t,y) &= \frac{H(Nt,N^{2/3}y)-H(0,0)-gNt}{N^{1/3}} &&\text{for } (t,y)\in\R^2,
+\end{align*}
+and $X_N=H_N(0,\cdot)$. Since $W(x)=H(0,x)-H(0,0)$, we have $X_N(x)=N^{-1/3}W(N^{2/3}x)$ for $x\in\R$. As in Definition~\ref{st:3.7}, we write
+\[
+\mathcal{D}=\{(s,x;t,y)\in\R^4: s<t\},
+\]
+and for $-\infty\le a<b\le\infty$ we write $\mathcal{D}[a,b]=\{(s,x;t,y)\in\mathcal{D}: a\le s<t\le b\}$. We define $K_N\colon\mathcal{D}\to\R$ by
+\[
+K_N(s,x;t,y)=M_N(s,x;t,y)+\frac{(y-x)^2}{2(t-s)}.
+\]
+Recall the random field $K^{[s,t)}$ from Section~\ref{sec:4}. For $a\in\R$ and $r>0$, we write $K^a_r$ for $K^{[a,a+r)}$, that is,
+\[
+K^a_r(x,y)=F_{a,a+r}(x,y)-gr+\frac{(y-x)^2}{2r}\qquad\text{for } x,y\in\R.
+\]
+By Lemma~\ref{st:4.5}(xi), the random field $K^a_r$ has the law of $K_r=K^0_r$. For a configuration $\Pi'$, we write $F^{\Pi'}_{s,t}, M_N[\Pi']$ and $K_N[\Pi']$ for the quantities defined as above with $\Pi'$ in place of $\Pi$.
+
+We write $\log_+z=\max(\log z,0)$ for $z>0$. We define functions $\lambda,\bar\lambda,\varpi\colon(0,\infty)\to(0,\infty)$ by $\lambda(r)=r^{2/3}\bigl(1+\log_+(1/r)\bigr)$ and
+\[
+\bar\lambda(r)=\sup_{0<\rho\le r}\lambda(\rho)\qquad\text{and}\qquad \varpi(r)=\sup_{0<\rho\le r}\rho^{1/3}\bigl(1+\log_+(1/\rho)\bigr)^2.
+\]
+For $0<\rho\le 1$, we have $\lambda(\rho)=\rho^{2/3}(1-\log\rho)$ and
+\[
+\frac{\dd}{\dd\rho}\bigl[\rho^{2/3}(1-\log\rho)\bigr]=\rho^{-1/3}\Bigl(-\frac13-\frac23\log\rho\Bigr).
+\]
+The function $\lambda$ increases on $(0,e^{-1/2}]$, decreases on $[e^{-1/2},1]$ from $3e^{-1/3}/2<2$ to $1$, and increases on $[1,\infty)$, where $\lambda(\rho)=\rho^{2/3}$. From these properties, we obtain
+\begin{equation}\label{eq:13.1}
+\bar\lambda(r)\le 2\lambda(r)\qquad\text{for all } r>0.
+\end{equation}
+For $\theta\ge1$ and $r>0$, we have $\log_+(1/(\theta r))\le\log_+(1/r)$, and therefore
+\begin{equation}\label{eq:13.2}
+\lambda(\theta r)\le\theta^{2/3}\lambda(r)\le\theta\lambda(r)\qquad\text{for } \theta\ge1 \text{ and } r>0.
+\end{equation}
+The function $\varpi$ is finite and nondecreasing, and $\varpi(r)\to0$ as $r\downarrow0$. The same monotonicity argument, applied to $\rho\mapsto\rho^{1/3}(1+\log_+(1/\rho))^2$, shows that there exists a constant $C$ such that $\varpi(r)\le Cr^{1/3}(1+\log_+(1/r))^2$ for all $r>0$.
+
+By Theorem~\ref{st:12.3}, there exist constants $c,C>0$ and $t_1\ge1$ such that $ct^{1/3}\le q_t\le Ct^{1/3}$ for $t\ge t_1$. By Proposition~\ref{st:5.2}(a), the function $q$ is continuous and strictly increasing, and $q_1\ge1$, which gives $1\le q_1\le q_t\le q_{t_1}$ for $1\le t\le t_1$. We conclude that there exist constants $0<c_\star\le1\le C_0$ such that
+\begin{equation}\label{eq:13.3}
+c_\star t^{1/3}\le q_t\le C_0t^{1/3}\quad\text{and}\quad c_\star t^{2/3}\le B_t=\sqrt{tq_t}\le C_0t^{2/3}\qquad\text{for } t\ge1.
+\end{equation}
+Further, the function $t\mapsto B_t$ is continuous and strictly increasing on $[1,\infty)$, and $B_t\to\infty$ as $t\to\infty$.
+
+By Lemma~\ref{st:4.5}(i), almost surely, for all real $s<t$ and $x,y\in\R$, there exists a geodesic from $(s,x)$ to $(t,y)$. Let $s<t$ and $x,y\in\R$, and let $\pi^\circ$ be a geodesic from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$. We call the path $\pi\colon[s,t]\to\R$ defined by $\pi(\theta)=N^{-2/3}\pi^\circ(N\theta)$ a \emph{rescaled geodesic} from $(s,x)$ to $(t,y)$. If $(s,x)$ and $(t,y)$ are deterministic, then by Lemma~\ref{st:4.5}(vii), almost surely there exists exactly one geodesic from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$. In this case, we write $\pi_N$ for the corresponding rescaled geodesic; on the null event where this geodesic is not unique, we let $\pi_N$ be the affine function on $[s,t]$ with $\pi_N(s)=x$ and $\pi_N(t)=y$.
+
+We equip the spaces $C(\mathcal{D})$ and $C(\R^2)$, and $C(E)$ for an interval $E\subset\R$, with the topology of uniform convergence on compact sets. These spaces are Polish, and their Borel $\sigma$-fields are generated by the evaluation maps, since a metric for this topology can be written as a function of the values at the countably many points with rational coordinates.
+
+\begin{definition}\label{st:13.1}
+Let $\phi\in C(\mathcal{D})$, let $s<t$ and let $x,y\in\R$. We call a continuous function $\gamma\colon[s,t]\to\R$ a \emph{geodesic of $\phi$} from $(s,x)$ to $(t,y)$ if $\gamma(s)=x$ and $\gamma(t)=y$, and if
+\[
+\phi(s,x;t,y)=\sum_{i=1}^m\phi\bigl(\theta_{i-1},\gamma(\theta_{i-1});\theta_i,\gamma(\theta_i)\bigr)
+\]
+for every $m\ge1$ and every partition $s=\theta_0<\theta_1<\dots<\theta_m=t$.
+\end{definition}
+
+The functions $M_N$ and $H_N$ are not continuous. Indeed, by the half-open convention for visits, $F_{s,t}(x,y)$ can jump when the terminal time $t$ passes the time $t_p$ of a point $p\in\Pi$. For this reason, we work with continuous interpolations on deterministic meshes. In the following definition, we identify $(s,x;t,y)\in\R^4$ with $(s,x,t,y)$.
+
+\begin{definition}\label{st:13.2}
+Let $h=1/N$. For $a=(a_1,a_2,a_3,a_4)\in(h\Z)^4$ with $a_3-a_1\ge3h$, let $Q_a=\prod_{i=1}^4[a_i,a_i+h]$, and let $U_N$ be the union of these cubes $Q_a$. We define $\hat M_N\colon U_N\to\R$ by requiring that, on each cube $Q_a$, the function $\hat M_N$ is the multilinear interpolation of the values of $M_N$ at the sixteen vertices of $Q_a$. We define $\tilde M_N\colon\mathcal{D}\to\R$ by
+\[
+\tilde M_N(s,x;t,y)=\hat M_N\bigl(s,x;\max(t,s+4h),y\bigr).
+\]
+We define $\tilde H_N\colon\R^2\to\R$ to be the bilinear interpolation of the values of $H_N$ on the mesh $(h\Z)^2$. We call $\tilde M_N$ and $\tilde H_N$ the \emph{continuous interpolations} of $M_N$ and $H_N$.
+\end{definition}
+
+We check that these functions are well defined and continuous. Every vertex $(s,x;t,y)$ of a cube $Q_a$ lies in $\mathcal{D}$, since $t-s\ge a_3-(a_1+h)\ge2h$. The function $\hat M_N$ is well defined and continuous on $U_N$, since on a common face of two cubes both multilinear interpolations depend only on the values at the vertices of that face. Let $(s,x;t,y)\in\mathcal{D}$ with $t-s\ge4h$, and let $a_i$ be the image of the $i$-th coordinate of $(s,x,t,y)$ under $z\mapsto h\lfloor z/h\rfloor$. Then $(s,x,t,y)\in Q_a$ and $a_3-a_1>t-h-s\ge3h$. This shows that $\{(s,x;t,y)\in\mathcal{D}:t-s\ge4h\}\subset U_N$; in particular, $\tilde M_N$ is well defined and continuous on $\mathcal{D}$, and it coincides with $\hat M_N$ on $\{t-s\ge4h\}$. The function $\tilde H_N$ is continuous on $\R^2$, and since $0\in h\Z$, the function $\tilde H_N(0,\cdot)$ is the piecewise linear interpolation of $X_N$ on $h\Z$.
+
+Each value of $\tilde M_N$ or $\tilde H_N$ is a finite convex combination of values of $M_N$ or $H_N$ at deterministic points, and these values are random variables by Lemma~\ref{st:4.5}(vi) and Proposition~\ref{st:3.4}. We conclude that $\tilde M_N$ and $\tilde H_N$ are random elements of $C(\mathcal{D})$ and $C(\R^2)$. The following lemma, which we prove in Section~\ref{sec:13.4}, states in which sense the interpolations approximate $M_N$ and $H_N$.
+
+\begin{lemma}\label{st:13.3}
+For every compact set $\mathcal{K}\subset\mathcal{D}$, every compact set $\mathcal{K}'\subset\R^2$ and every $\epsilon>0$, there exist events $\Omega_N=\Omega_N(\mathcal{K},\mathcal{K}',\epsilon)$ such that $\P(\Omega_N)\to1$ as $N\to\infty$ and, on $\Omega_N$,
+\[
+\sup_{\mathcal{K}}|\tilde M_N-M_N|+\sup_{\mathcal{K}'}|\tilde H_N-H_N|\le\epsilon.
+\]
+In particular, for every $n\ge1$, on the event $\Omega_N(\mathcal{K},\{0\}\times[-n,n],\epsilon)$ we have $\sup_{|x|\le n}|\tilde H_N(0,x)-X_N(x)|\le\epsilon$.
+\end{lemma}
+
+We state Lemma~\ref{st:13.3} with events because the suprema of the interpolation errors need not be measurable. We express the conclusion of Lemma~\ref{st:13.3} by saying that the \emph{interpolation errors vanish locally uniformly in probability}.
+
+The main estimate of this section is the following bound on $M_N$, simultaneous in all arguments in a bounded time range. It includes time differences smaller than $1/N$, and endpoints at times of points of $\Pi$.
+
+\begin{lemma}\label{st:13.4}
+Let $A\ge1$. There exists $C_A<\infty$ such that for all real $N\ge2$ and $u\ge1$, there exists an event $G_{N,A}(u)$ with $\P(G_{N,A}(u)^c)\le C_Ae^{-u}$ on which the following holds for all $-A\le s<t\le A$ and $x,y\in\R$. Let $d=t-s$ and $D=1+|x|+|y|$, let $d_N=\max(d,N^{-1})$ and let $L=1+u+\log D+\log_+(1/d_N)$. If $d\ge1/N$, then
+\begin{equation}\label{eq:13.4}
+\Bigl|M_N(s,x;t,y)+\frac{(y-x)^2}{2d}\Bigr|\le C_Ad_N^{1/3}L^2.
+\end{equation}
+If $d<1/N$, then
+\[
+-\frac{(y-x)^2}{2d}-C_Ad_N^{1/3}L^2\le M_N(s,x;t,y)\le-\frac{(y-x)^2}{4d}+C_Ad_N^{1/3}L^2.
+\]
+\end{lemma}
+
+When $A$ is fixed, we write $G_N(u)$ for $G_{N,A}(u)$. Since $-(y-x)^2/(2d)\le-(y-x)^2/(4d)$, in both cases we have, on $G_N(u)$,
+\begin{equation}\label{eq:13.5}
+-\frac{(y-x)^2}{2d}-C_Ad_N^{1/3}L^2\le M_N(s,x;t,y)\le-\frac{(y-x)^2}{4d}+C_Ad_N^{1/3}L^2.
+\end{equation}
+Since $\rho\mapsto\rho^{1/3}(1+\log_+(1/\rho))^2$ is bounded on $(0,2A]$, there exists $C'_A$ such that the error term satisfies
+\begin{equation}\label{eq:13.6}
+C_Ad_N^{1/3}L^2\le C'_A(1+u+\log D)^2\qquad\text{for } 0<d\le2A \text{ and } N\ge2.
+\end{equation}
+The proof of Lemma~\ref{st:13.4} shows that $G_N(u)$ increases with $u$ and that $\bigcup_{u\in\N}G_N(u)$ has probability one.
+
+\begin{theorem}\label{st:13.5}
+Let $\tilde M_N$ and $\tilde H_N$ be the continuous interpolations of $M_N$ and $H_N$ (Definition~\ref{st:13.2}).
+\begin{enumerate}[label=(\alph*)]
+\item For every sequence of real numbers $N_k\to\infty$, the sequence $(\tilde M_{N_k},\tilde H_{N_k})_{k\ge1}$ of random elements of $C(\mathcal{D})\times C(\R^2)$ is tight; in particular, it has a subsequence that converges in law. The interpolation errors vanish locally uniformly in probability (Lemma~\ref{st:13.3}).
+\end{enumerate}
+Let $(M,\mathcal{H})$ be a random element of $C(\mathcal{D})\times C(\R^2)$ whose law is the limit in law of $(\tilde M_N,\tilde H_N)$ along a sequence $N_k\to\infty$. Let $X=\mathcal{H}(0,\cdot)$, and let
+\[
+K(s,x;t,y)=M(s,x;t,y)+\frac{(y-x)^2}{2(t-s)}\qquad\text{for } (s,x;t,y)\in\mathcal{D}.
+\]
+Then the following hold.
+\begin{enumerate}[label=(\alph*),resume]
+\item Almost surely, we have
+\begin{align}
+M(s,x;t,y)&=\max_{z\in\R}\bigl\{M(s,x;r,z)+M(r,z;t,y)\bigr\}\qquad\text{for all } s<r<t \text{ and } x,y\in\R, \label{eq:13.7}\\
+\mathcal{H}(t,y)&=\max_{x\in\R}\bigl\{\mathcal{H}(s,x)+M(s,x;t,y)\bigr\}\qquad\text{for all } s<t \text{ and } y\in\R, \label{eq:13.8}
+\end{align}
+and the maxima are attained. Almost surely, the maximizers $z$ in \eqref{eq:13.7} lie in a bounded set when $(s,x,r,t,y)$ ranges over a compact subset of $\{(s,x,r,t,y)\in\R^5: s<r<t\}$, and the maximizers $x$ in \eqref{eq:13.8} lie in a bounded set when $(s,t,y)$ ranges over a compact subset of $\{(s,t,y)\in\R^3:s<t\}$. Almost surely, for every $A\ge1$, we have $\sup\{|\mathcal{H}(t,y)|(1+|y|)^{-3/4}:|t|\le A,\ y\in\R\}<\infty$. For all $A,u\ge1$, with probability at least $1-C_Ae^{-u}$, where $C_A$ is the constant of Lemma~\ref{st:13.4}, we have
+\begin{equation}\label{eq:13.9}
+\Bigl|M(s,x;t,y)+\frac{(y-x)^2}{2d}\Bigr|\le2C_Ad^{1/3}\bigl[1+u+\log D+\log_+(1/d)\bigr]^2
+\end{equation}
+for all $(s,x;t,y)\in\mathcal{D}[-A,A]$, where $d=t-s$ and $D=1+|x|+|y|$.
+\item The random field $M$ is continuous. Almost surely, for all $s<t$, all $x_1<x_2$ and all $y_1<y_2$, we have
+\[
+M(s,x_1;t,y_1)+M(s,x_2;t,y_2)\ge M(s,x_1;t,y_2)+M(s,x_2;t,y_1).
+\]
+For all $a,b\in\R$, each of the random fields $M(s+a,x+b;t+a,y+b)$ with translated arguments, $M(s,-x;t,-y)$ with reflected arguments and $M(-t,y;-s,x)$ with reversed time, indexed by $(s,x;t,y)\in\mathcal{D}$, has the law of $M$, and the random field $K(s,x+a+bs;t,y+a+bt)$, indexed by $(s,x;t,y)\in\mathcal{D}$, has the law of $K$. For all $m\ge1$ and $a_1<b_1\le a_2<b_2\le\dots\le a_m<b_m$, the restrictions of $M$ to $\mathcal{D}[a_1,b_1],\dots,\mathcal{D}[a_m,b_m]$ are independent.
+\item There exists an absolute constant $C$ such that for every $s\in\R$, every $h>0$ and all intervals $I,J\subset\R$ of length $h^{2/3}$, we have $\|\sup_{x\in I,\,y\in J}|K(s,x;s+h,y)|\|_{\psi_1}\le Ch^{1/3}$.
+\item For every fixed $s\in\R$, the process $(\mathcal{H}(s,x)-\mathcal{H}(s,0))_{x\in\R}$ has the law of $X$, and it is independent of the restriction of $M$ to $\mathcal{D}[s,\infty)$. Almost surely, $X(0)=\mathcal{H}(0,0)=0$. The process $X$ has stationary increments, and there exist constants $c,C>0$ such that $\|X(x)\|_{\psi_1}\le C\sqrt{|x|}$ and $\Var X(x)\ge c|x|$ for all $x\in\R$. For all $(t,y)\in\R^2$, the random variable $\mathcal{H}(t,y)$ is integrable and $\E\mathcal{H}(t,y)=0$.
+\item Fix $s<t$ and $x,y\in\R$. Almost surely, there exists exactly one geodesic $\gamma$ of $M$ from $(s,x)$ to $(t,y)$ (Definition~\ref{st:13.1}), and for every rational $r\in(s,t)$ the maximizer $z$ in \eqref{eq:13.7} is unique. Let $\pi_N$ be the rescaled geodesic from $(s,x)$ to $(t,y)$. Then $(\tilde M_N,\tilde H_N,\pi_N)$ converges in law along $N_k$ to $(M,\mathcal{H},\gamma)$ in $C(\mathcal{D})\times C(\R^2)\times C([s,t])$.
+\item Fix $s<t$ and $y\in\R$. Almost surely, the maximizer $x$ in \eqref{eq:13.8} is unique.
+\item Let $(t_j,y_j)_{j\ge1}$ be a deterministic sequence in $\R^2$. For $j\ge1$, let $\gamma^j=\gamma^{N,(t_j,y_j)}$ be the semi-infinite geodesic ending at $(Nt_j,N^{2/3}y_j)$ of Definition~\ref{st:3.7}, and let $\Gamma^j_N(\theta)=N^{-2/3}\gamma^j(N\theta)$ for $\theta\le t_j$. Let $(s_i,x_i;s'_i,x'_i)_{i\ge1}$ be a deterministic sequence in $\mathcal{D}$, and let $\pi^i_N$ be the rescaled geodesic from $(s_i,x_i)$ to $(s'_i,x'_i)$. Then, along $N_k$,
+\[
+\bigl(\tilde M_N,\tilde H_N,(\Gamma^j_N)_{j\ge1},(\pi^i_N)_{i\ge1}\bigr)\Rightarrow\bigl(M,\mathcal{H},(\Gamma^j)_{j\ge1},(\gamma^i)_{i\ge1}\bigr)
+\]
+in law in $C(\mathcal{D})\times C(\R^2)\times\prod_jC((-\infty,t_j])\times\prod_iC([s_i,s'_i])$, where $\Gamma^j$ for $j\ge1$ and $\gamma^i$ for $i\ge1$ are random elements of $C((-\infty,t_j])$ and $C([s_i,s'_i])$, respectively, defined jointly with $(M,\mathcal{H})$. Here, almost surely, for every $i$, the function $\gamma^i$ is the geodesic of $M$ from $(s_i,x_i)$ to $(s'_i,x'_i)$, and, for every $j$, we have $\Gamma^j(t_j)=y_j$ and
+\begin{equation}\label{eq:13.10}
+\mathcal{H}(t_j,y_j)=\mathcal{H}\bigl(\theta,\Gamma^j(\theta)\bigr)+M\bigl(\theta,\Gamma^j(\theta);t_j,y_j\bigr)\qquad\text{for all } \theta<t_j,
+\end{equation}
+and $\Gamma^j(\theta)/\theta\to0$ as $\theta\to-\infty$. The law of the limit is determined by the law of $(M,\mathcal{H})$.
+\end{enumerate}
+\end{theorem}
+
+In the notation of Definition~\ref{st:3.7}, we have $\Gamma^j_N(\theta)=\Gamma^{(t_j,y_j)}_N(t_j-\theta)$ for $\theta\le t_j$. We prove Theorem~\ref{st:13.5} in Section~\ref{sec:13.5}.
+
+\subsection{Proof of Lemma~\ref{st:13.4}}\label{sec:13.2}
+
+We first bound the random fields $K^a_r$ for dyadic time intervals $[a,a+r)$, and the numbers of points of $\Pi$ in unit parallelograms, simultaneously, outside an event of probability at most $C_Ae^{-u}$. We then decompose the time interval $[Ns,Nt)$ into maximal dyadic intervals and two end pieces (Figure~\ref{fig:17}), and relate the score of an arbitrary path to the sum of these bounds.
+
+\begin{proof}[Proof of Lemma~\ref{st:13.4}]
+Fix $A\ge1$, fix $N\ge2$ and fix $u\ge1$. All unrescaled times in this proof lie in $[-AN,AN]$. Throughout this proof, $C_1,C_2,\dots$ denote constants that depend only on $A$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.54cm]
+\foreach \j in {0,1,2,3} {
+  \draw[gray!45,dashed] (2.4,\j+1) -- (21.6,\j+1);
+  \node[anchor=east] at (2.25,\j+1) {$j=\j$};
+}
+\draw[gray,densely dotted] (3,0) -- (3,1);
+\draw[gray,densely dotted] (4,0) -- (4,3);
+\draw[gray,densely dotted] (8,0) -- (8,4);
+\draw[gray,densely dotted] (16,0) -- (16,4);
+\draw[gray,densely dotted] (20,0) -- (20,3);
+\draw[gray,densely dotted] (21,0) -- (21,1);
+\draw[->] (1.9,0) -- (22.9,0) node[right] {time};
+\foreach \x in {2,...,22} \draw (\x,-0.12) -- (\x,0.12);
+\foreach \x in {3,4,8,16,20,21} \node[below] at (\x,-0.1) {\scriptsize$\x$};
+\draw[line width=2pt,gray] (2.4,0) -- (3,0);
+\draw[line width=2pt,gray] (21,0) -- (21.7,0);
+\fill (2.4,0) circle (1.7pt);
+\fill (21.7,0) circle (1.7pt);
+\node at (2.05,0.5) {$S$};
+\node at (22.1,0.5) {$T$};
+\foreach \a/\b/\h in {3/4/1,20/21/1,4/8/3,16/20/3,8/16/4} {
+  \draw[line width=1.1pt] (\a,\h) -- (\b,\h);
+  \draw[line width=0.6pt] (\a,\h-0.15) -- (\a,\h+0.15);
+  \draw[line width=0.6pt] (\b,\h-0.15) -- (\b,\h+0.15);
+}
+\end{tikzpicture}
+\caption{The decomposition of $[S,T)$ in Step~3 of the proof of Lemma~\ref{st:13.4} for $S=2.4$ and $T=21.7$, so that $S'=3$ and $T'=21$. Time runs along the horizontal axis. The black segments are the dyadic pieces of $[S,T)$: the pieces $[3,4)$ and $[20,21)$ have length $1$, the pieces $[4,8)$ and $[16,20)$ have length $4$, and the piece $[8,16)$ has length $8$. Each is drawn on the dashed line labelled $j$ if its length is $2^j$. There are at most two dyadic pieces of each length. The thick gray segments on the axis are the end pieces $[S,S')$ and $[T',T)$.}
+\label{fig:17}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=6cm,y=0.9cm]
+\begin{scope}
+\clip (0,-0.2) rectangle (1,4.38);
+\fill[gray!20] (0,1) -- (1,3) -- (1,4) -- (0,2) -- cycle;
+\foreach \i in {-2,...,4} \draw[gray] (0,\i) -- (1,\i+2);
+\end{scope}
+\draw (0,-0.2) -- (0,4.38);
+\draw (1,-0.2) -- (1,4.38);
+\draw[->] (-0.05,-0.2) -- (1.12,-0.2) node[right] {time};
+\node at (0,-0.42) {$n$};
+\node at (1,-0.47) {$n+1$};
+\draw[dashed] (0.2225,-0.2) -- (0.2225,1.2007);
+\draw[thick] plot[smooth,tension=0.6] coordinates {(0.2225,1.2007) (0.2733,1.359) (0.3242,1.4965) (0.375,1.5458) (0.4258,1.5106) (0.4767,1.4824) (0.5275,1.5704) (0.5784,1.7958) (0.6292,1.9507) (0.6801,1.9824) (0.7309,1.9965) (0.7818,2.0423) (0.8326,2.1444) (0.8835,2.2570) (0.9343,2.3768) (1,2.542)};
+\foreach \p in {(0.1197,3.387),(0.2998,2.887),(0.4703,3.092),(0.7203,3.887),(0.3506,1.542),(0.6208,1.944),(0.7807,2.042),(0.5508,0.394),(0.9502,0.993)} \fill \p circle (1.5pt);
+\node at (0.93,2.76) {$\pi$};
+\node at (0.199,2.0) {$R_{nik}$};
+\draw[thick] (0.2225,-0.75) -- (1,-0.75);
+\draw (0.2225,-0.85) -- (0.2225,-0.65);
+\draw (1,-0.85) -- (1,-0.65);
+\node at (0.611,-1.05) {$P$};
+\end{tikzpicture}
+\caption{The parallelograms $R_{nik}$ for $i\in\Z$ and fixed integers $n$ and $k$, used in Steps~2, 5 and~6 of the proof of Lemma~\ref{st:13.4}. Time runs along the horizontal axis, and one parallelogram $R_{nik}$ is shaded. The dots are points of $\Pi$, and here $k=2$. The thick curve is the graph of a path $\pi$ over an end piece $P=[S,n+1)$ with $n<S<n+1$, as in Step~5, where $k$ is an integer nearest to the slope $v$ of the chord $\ell$. The points of $\Pi$ visited by $\pi$ at times in $P$ lie in the parallelograms that this graph meets.}
+\label{fig:18}
+\end{figure}
+
+\emph{Step 1.} We bound the random fields $K^{mr}_r$ on dyadic time intervals. Let $\mathcal{J}$ be the set of pairs $(j,m)\in\Z^2$ such that $j\ge0$ and $2^j\le2AN$ and such that $[m2^j,(m+1)2^j)\subset[-AN,AN]$. For $(j,m)\in\mathcal{J}$, we abbreviate $r=2^j$. For fixed $j$, there are at most $2AN/r+1$ integers $m$ with $(j,m)\in\mathcal{J}$. By Proposition~\ref{st:5.2}(c), there exists a constant $C_*$ such that $\|\sup_{(x,y)\in Q}|K_r(B_rx,B_ry)|\|_{\psi_1}\le C_*q_r$ for every $r\ge1$ and every unit square $Q=[x_0,x_0+1]\times[y_0,y_0+1]$. Since the law of $\Pi$ is invariant under time translations, the same bound holds with $K^{mr}_r$ in place of $K_r$. For $(j,m)\in\mathcal{J}$ and $(i,k)\in\Z^2$, let $Q_{ik}=[i,i+1]\times[k,k+1]$, let
+\[
+\alpha_{jik}=u+2\log_+(N/r)+3\log(2+|i|+|k|)+\log(4A+4),
+\]
+and let $E_{jmik}$ be the event that $\sup_{(x,y)\in Q_{ik}}|K^{mr}_r(B_rx,B_ry)|>C_*q_r\alpha_{jik}$. By Lemma~\ref{st:A.1}(ii), we have $\P(|V|\ge\alpha\|V\|_{\psi_1})\le2e^{-\alpha}$ for every random variable $V$ and every $\alpha\ge0$, and hence
+\[
+\P(E_{jmik})\le2e^{-\alpha_{jik}}=2e^{-u}(4A+4)^{-1}\min\bigl(1,(r/N)^2\bigr)(2+|i|+|k|)^{-3}.
+\]
+Let $S_3=\sum_{(i,k)\in\Z^2}(2+|i|+|k|)^{-3}$. Since $\#\{(i,k)\in\Z^2:|i|+|k|=n\}\le4n+1$ for $n\ge0$, we have $S_3<\infty$; this is the reason for the factor $3$ in $\alpha_{jik}$. For dyadic $r\le N$, we have $(2AN/r+1)(r/N)^2\le(2A+1)r/N$, and the sum of $r/N$ over dyadic $r\le N$ is at most $2$. There are at most $\log_2(2A)+1\le2A$ dyadic numbers $r\in(N,2AN]$, and for each of them there are at most $2A+1$ integers $m$ with $(j,m)\in\mathcal{J}$. Summing over $(j,m)\in\mathcal{J}$ and $(i,k)\in\Z^2$, we obtain
+\[
+\P\Bigl(\bigcup_{j,m,i,k}E_{jmik}\Bigr)\le2S_3e^{-u}(4A+4)^{-1}(2A+1)(2+2A)\le C_1e^{-u}.
+\]
+Let $(j,m)\in\mathcal{J}$ and $x,y\in\R$, and let $i=\lfloor x/B_r\rfloor$ and $k=\lfloor y/B_r\rfloor$. By \eqref{eq:13.3}, we have
+\[
+2+|i|+|k|\le4+\frac{|x|+|y|}{c_\star r^{2/3}}\le4c_\star^{-1}\Bigl(1+\frac{|x|+|y|}{N^{2/3}}\Bigr)\max\bigl(1,(N/r)^{2/3}\bigr)
+\]
+and $q_r\le C_0r^{1/3}$. Since $(x/B_r,y/B_r)\in Q_{ik}$, off the union of the events $E_{jmik}$ we have $|K^{mr}_r(x,y)|\le C_*q_r\alpha_{jik}$, and the last two bounds give
+\begin{multline}\label{eq:13.11}
+|K^{mr}_r(x,y)|\le C_2\,r^{1/3}\Bigl[1+u+\log_+(N/r)+\log\Bigl(1+\frac{|x|+|y|}{N^{2/3}}\Bigr)\Bigr]\\
+\text{for all } (j,m)\in\mathcal{J} \text{ and } x,y\in\R.
+\end{multline}
+
+\emph{Step 2.} We bound the numbers of points of $\Pi$ in parallelograms. For integers $n,i,k$ with $[n,n+1)\cap[-AN,AN]\neq\emptyset$, we define the parallelogram (Figure~\ref{fig:18})
+\[
+R_{nik}=\{(\theta,z)\in\R^2:n\le\theta<n+1,\ i\le z-k(\theta-n)<i+1\}.
+\]
+There are at most $2AN+2\le4AN$ such integers $n$. Since $R_{nik}$ has area one, $\#(\Pi\cap R_{nik})$ is a Poisson random variable with mean one, and by Markov's inequality,
+\[
+\P\bigl(\#(\Pi\cap R_{nik})\ge\nu\bigr)\le e^{-\nu}\E e^{\#(\Pi\cap R_{nik})}=e^{e-1-\nu}\le e^{2-\nu}\qquad\text{for } \nu\ge0.
+\]
+Let $\nu_{nik}=2+u+\log(4AN)+3\log(2+|i|+|k|)$. Then the sum of the probabilities $\P(\#(\Pi\cap R_{nik})\ge\nu_{nik})$ over all such $n$ and all $(i,k)\in\Z^2$ is at most $4AN\cdot e^{-u}(4AN)^{-1}S_3=S_3e^{-u}$. Off the union of these events, we have
+\begin{equation}\label{eq:13.12}
+\#(\Pi\cap R_{nik})\le C_3\bigl[u+\log N+\log(2+|i|+|k|)\bigr]\qquad\text{for all such } n,i,k.
+\end{equation}
+
+Let $\Omega_{\mathrm{c}}$ be an event of probability one on which the conclusions of Lemma~\ref{st:4.5}(i) hold and, for each of the countably many pairs $(j,m)\in\mathcal{J}$, the random field $(x,y)\mapsto F_{mr,(m+1)r}(x,y)$ is continuous (Lemma~\ref{st:4.5}(vi)). We define $G_N(u)$ to be the event $\Omega_{\mathrm{c}}$ minus the union of the events $E_{jmik}$ of Step~1 and of the events $\{\#(\Pi\cap R_{nik})\ge\nu_{nik}\}$. On $\Omega_{\mathrm{c}}$, the suprema in the definition of $E_{jmik}$ may be taken over the rational points of $Q_{ik}$. Then $G_N(u)$ is defined by countably many conditions on random variables, and it is measurable. On $G_N(u)$, both \eqref{eq:13.11} and \eqref{eq:13.12} hold. Further, $\P(G_N(u)^c)\le(C_1+S_3)e^{-u}$, and $G_N(u)$ increases with $u$, since the thresholds $\alpha_{jik}$ and $\nu_{nik}$ do. It follows that $\bigcup_{u\in\N}G_N(u)$ has probability one.
+
+From now on, we work on $G_N(u)$, and we fix $-A\le s<t\le A$ and $x,y\in\R$. For the rest of this proof, we write $S=Ns$ and $T=Nt$, and $X=N^{2/3}x$ and $Y=N^{2/3}y$. Then $T-S=Nd$ and $\max(|X|,|Y|)\le N^{2/3}D$. Let $v=(Y-X)/(T-S)$, and let $\ell(\theta)=X+v(\theta-S)$ for $\theta\in[S,T]$. Then $v=N^{-1/3}(y-x)/d$, and $\ell$ is the chord of every path from $(S,X)$ to $(T,Y)$. Note that $(Y-X)^2/(2(T-S))=N^{1/3}(y-x)^2/(2d)$.
+
+\emph{Step 3.} We decompose $[S,T)$ into dyadic pieces and end pieces. Let $d\ge1/N$, and let $S'=\lceil S\rceil$ and $T'=\lfloor T\rfloor$. Since $T-S\ge1$, we have $S'\le T'$. Let $\mathcal{I}$ be the set of dyadic intervals $[m2^j,(m+1)2^j)$, with $j\ge0$ and $m\in\Z$, that are contained in $[S',T')$ and are maximal for inclusion among such intervals. The intervals in $\mathcal{I}$ are pairwise disjoint, since two dyadic intervals are either nested or disjoint. They cover $[S',T')$, since every interval $[n,n+1)\subset[S',T')$ with $n\in\Z$ is dyadic. Since $[S',T')\subset[-AN,AN]$, each interval in $\mathcal{I}$ is of the form $[mr,(m+1)r)$ with $(j,m)\in\mathcal{J}$.
+
+There are at most two intervals of each length in $\mathcal{I}$. Indeed, for $I\in\mathcal{I}$, let $\hat I$ be the dyadic interval of twice the length of $I$ that contains $I$. Since $I$ is maximal, $\hat I$ is not contained in $[S',T')$. Since $\hat I$ is an interval that contains $I$, either $\hat I$ contains $S'-\epsilon$ for all small $\epsilon>0$, or $\hat I$ contains $T'$. Let $I_1,I_2\in\mathcal{I}$ have the same length, and suppose that $\hat I_1$ and $\hat I_2$ both contain $S'-\epsilon$ for all small $\epsilon>0$. Then $\hat I_1=\hat I_2$, since two dyadic intervals of the same length that contain a common point coincide. Since $I_1$ and $I_2$ are contained in $[S',T')$, both are equal to the half of $\hat I_1$ that does not contain $S'-\epsilon$, and $I_1=I_2$. The same argument applies when $\hat I_1$ and $\hat I_2$ both contain $T'$.
+
+We call the intervals in $\mathcal{I}$ the \emph{dyadic pieces} of $[S,T)$, and we call $[S,S')$ and $[T',T)$ the \emph{end pieces} of $[S,T)$ (Figure~\ref{fig:17}). The end pieces have length less than $1$, and they are contained in the unit intervals $[\lfloor S\rfloor,\lfloor S\rfloor+1)$ and $[T',T'+1)$, respectively. For a path $\pi$ from $(S,X)$ to $(T,Y)$ and an interval $J\subset[S,T)$, we define the \emph{score of $\pi$ on $J$} to be the number of points of $\Pi$ visited by $\pi$ at times in $J$ minus $\int_J|\dot\pi(\theta)|^2\,\dd\theta/2$. By the half-open convention, the score of a path from $(S,X)$ to $(T,Y)$ is the sum of its scores on the dyadic pieces and on the end pieces, since each point of $\Pi$ with time in $[S,T)$, including a point with time $S$, is counted in exactly one piece. For later use, we note that for $\Theta\ge1$,
+\begin{equation}\label{eq:13.13}
+\sum_{j\ge0:\,2^j\le\Theta}2\cdot2^{j/3}\bigl(1+\log(\Theta/2^j)\bigr)\le C\Theta^{1/3},
+\end{equation}
+where $C$ is an absolute constant. Indeed, if we write $2^j=\Theta2^{-\varrho}$, then the exponents $\varrho\ge0$ are spaced by $1$, and the left side equals $2\Theta^{1/3}\sum_\varrho2^{-\varrho/3}(1+\varrho\log2)$.
+
+\emph{Step 4.} We prove the lower bound in \eqref{eq:13.4} for $d\ge1/N$. On each dyadic piece $[a,a+r)$, we choose a geodesic from $(a,\ell(a))$ to $(a+r,\ell(a+r))$ (Lemma~\ref{st:4.5}(i)), and on the end pieces we take the chord $\ell$ itself. The concatenation of these paths is a path from $(S,X)$ to $(T,Y)$. For an interval $P$, we write $|P|$ for its length. The score of the concatenation on an end piece $P$ is at least $-v^2|P|/2$, and its score on a dyadic piece $[a,a+r)$ equals
+\[
+F_{a,a+r}\bigl(\ell(a),\ell(a+r)\bigr)=gr-\frac{v^2r}{2}+K^a_r\bigl(\ell(a),\ell(a+r)\bigr).
+\]
+The end pieces have total length less than $2$, and the sum of $v^2|P|/2$ over all pieces $P$ equals $v^2(T-S)/2=(Y-X)^2/(2(T-S))$. Summing the bounds over all pieces, we obtain
+\[
+F_{S,T}(X,Y)-g(T-S)+\frac{(Y-X)^2}{2(T-S)}\ge-2g-\sum_{[a,a+r)\in\mathcal{I}}\bigl|K^a_r\bigl(\ell(a),\ell(a+r)\bigr)\bigr|.
+\]
+We have $|\ell|\le N^{2/3}D$ on $[S,T]$, and $\log_+(N/r)\le\log_+(1/d)+\log(Nd/r)$ for $r\le Nd$. Since $d_N=d$, the bound \eqref{eq:13.11} implies that the term of the last sum for a dyadic piece of length $r$ is at most $Cr^{1/3}L(1+\log(Nd/r))$. Since there are at most two dyadic pieces of each length, \eqref{eq:13.13} with $\Theta=Nd$ implies that the last sum is at most $C_4(Nd)^{1/3}L$. Dividing by $N^{1/3}$ and using $2gN^{-1/3}\le2gd^{1/3}$, we obtain
+\[
+M_N(s,x;t,y)+\frac{(y-x)^2}{2d}\ge-C_5d^{1/3}L\ge-C_5d_N^{1/3}L^2.
+\]
+
+\emph{Step 5.} We prove the upper bound in \eqref{eq:13.4} for $d\ge1/N$. Let $\pi$ be a path from $(S,X)$ to $(T,Y)$. For a dyadic piece $I=[a,a+r)$, let $\Delta_I=\pi(a+r)-\pi(a)$ and $\rho_I=(\Delta_I-vr)^2/(2r)$. For an end piece $P$, let $e_P=\int_P|\dot\pi(\theta)-v|^2\,\dd\theta/2$, let $\Delta_P$ be the increment of $\pi$ over $P$, and let $n_P$ be the number of points $(\theta,\pi(\theta))\in\Pi$ with $\theta\in P$. The score of $\pi$ on $I$ is at most
+\[
+F_{a,a+r}\bigl(\pi(a),\pi(a+r)\bigr)=gr-\frac{\Delta_I^2}{2r}+K^a_r\bigl(\pi(a),\pi(a+r)\bigr),
+\]
+and we split the last quadratic term as
+\[
+\frac{\Delta_I^2}{2r}=v\Delta_I-\frac{v^2r}{2}+\frac{(\Delta_I-vr)^2}{2r}.
+\]
+Expanding $|\dot\pi|^2/2=|\dot\pi-v|^2/2+v\dot\pi-v^2/2$, we find that the score of $\pi$ on $P$ equals
+\[
+n_P-\frac12\int_P|\dot\pi(\theta)|^2\,\dd\theta=n_P-\Bigl(v\Delta_P-\frac{v^2|P|}{2}+e_P\Bigr).
+\]
+The terms $-v\Delta_I+v^2r/2$ and $-v\Delta_P+v^2|P|/2$, summed over all dyadic pieces and end pieces, add up to $-v(Y-X)+v^2(T-S)/2=-(Y-X)^2/(2(T-S))$. Dropping the term $-g\sum_P|P|\le0$, we obtain
+\begin{equation}\label{eq:13.14}
+\mathcal{S}(\pi)-g(T-S)+\frac{(Y-X)^2}{2(T-S)}\le\sum_IK^a_r\bigl(\pi(a),\pi(a+r)\bigr)-\sum_I\rho_I+\sum_P(n_P-e_P),
+\end{equation}
+where $I=[a,a+r)$ ranges over the dyadic pieces and $P$ over the end pieces.
+
+Let $E=\sum_I\rho_I+\sum_Pe_P$. Let $\tilde\pi$ be the path that equals $\pi$ on the end pieces and is affine on each dyadic piece. Then $E=\int_S^T|\dot{\tilde\pi}(\theta)-v|^2\,\dd\theta/2$. By the Cauchy--Schwarz inequality, we have $|\tilde\pi(\theta)-\ell(\theta)|\le\sqrt{2(\theta-S)E}\le\sqrt{2NdE}$ for $\theta\in[S,T]$. Since $\tilde\pi=\pi$ at the endpoints of the dyadic pieces and on the end pieces, all endpoints $\pi(a)$ of dyadic pieces, and all positions $\pi(\theta)$ with $\theta$ in an end piece, are bounded in absolute value by $N^{2/3}D+\sqrt{2NdE}$. Let $Z=E/(Nd)^{1/3}$. Then
+\[
+\sqrt{2NdE}=\sqrt2(Nd)^{2/3}Z^{1/2}\le\sqrt2(2A)^{2/3}N^{2/3}(1+Z).
+\]
+
+We first bound the contribution of the dyadic pieces. For a dyadic piece $[a,a+r)$, we have $\log(1+(|\pi(a)|+|\pi(a+r)|)N^{-2/3})\le C_6+\log D+\log(2+Z)$. As in Step~4, \eqref{eq:13.11} and \eqref{eq:13.13} then imply that
+\[
+\sum_IK^a_r\bigl(\pi(a),\pi(a+r)\bigr)\le C_7(Nd)^{1/3}\bigl[L+\log(2+Z)\bigr].
+\]
+
+Next, we bound the contribution of an end piece $P$. Let $n\in\Z$ be such that $P\subset[n,n+1)$, let $k$ be an integer nearest to $v$, and let $\zeta(\theta)=\pi(\theta)-k(\theta-n)$ for $\theta\in P$. Then $\dot\zeta=(\dot\pi-v)+(v-k)$ and $|v-k|\le1/2$. By the Cauchy--Schwarz inequality, the range of $\zeta$ on $P$ is an interval of length at most $\sqrt{2e_P}+1/2$, and it meets at most $\sqrt{2e_P}+3$ unit intervals $[i,i+1)$ with $i\in\Z$. A point of $\Pi$ visited by $\pi$ at a time $\theta\in P$ lies in $R_{nik}$ for the integer $i$ with $\zeta(\theta)\in[i,i+1)$. Here $|k|\le|v|+1\le2N^{2/3}D+1$, since $Nd\ge1$, and $|i|\le|\pi(\theta)|+|k|+1\le3N^{2/3}D+\sqrt{2NdE}+2$. Let
+\[
+\Lambda=C_8\bigl[u+\log N+\log D+\log(2+Z)\bigr],
+\]
+where $C_8\ge1$ is a suitable constant. By \eqref{eq:13.12}, each of these parallelograms then contains at most $\Lambda$ points of $\Pi$. Writing $\sigma=\sqrt{e_P}$ and maximizing over $\sigma$, we obtain
+\[
+n_P-e_P\le\bigl(\sqrt{2e_P}+3\bigr)\Lambda-e_P\le3\Lambda+\sup_{\sigma\ge0}\Bigl(\sqrt2\sigma\Lambda-\frac{\sigma^2}{2}\Bigr)-\frac{e_P}{2}=3\Lambda+\Lambda^2-\frac{e_P}{2}\le4\Lambda^2-\frac{e_P}{2}.
+\]
+
+We now sum these bounds. Since $-\sum_I\rho_I-\sum_Pe_P/2\le-E/2$ and there are two end pieces, the right side of \eqref{eq:13.14} is at most
+\[
+C_7(Nd)^{1/3}\bigl[L+\log(2+Z)\bigr]+8\Lambda^2-\frac E2.
+\]
+We have $\log N\le\log_+(1/d)+\log(Nd)$, and $\log^2(Nd)\le C(Nd)^{1/3}$ since $Nd\ge1$. Squaring the bound on $\Lambda$, we find that $\Lambda^2\le C_9[L^2+(Nd)^{1/3}+\log^2(2+Z)]$. Using $E/2=(Nd)^{1/3}Z/2$ and $(Nd)^{1/3}\ge1$, we find
+\begin{align*}
+\mathcal{S}(\pi)-g(T-S)+\frac{(Y-X)^2}{2(T-S)}&\le C_{10}(Nd)^{1/3}L^2\\
+&\qquad+(Nd)^{1/3}\sup_{Z'\ge0}\Bigl[C_{10}\log(2+Z')+C_{10}\log^2(2+Z')-\frac{Z'}{2}\Bigr]\\
+&\le C_{11}(Nd)^{1/3}L^2.
+\end{align*}
+Taking the supremum over $\pi$ and dividing by $N^{1/3}$, we obtain the upper half of \eqref{eq:13.4}, since $d_N=d$.
+
+\emph{Step 6.} We prove the bounds for $d<1/N$. The chord $\ell$ is a path from $(S,X)$ to $(T,Y)$ with score at least $-(Y-X)^2/(2(T-S))$. Since $M_N(s,x;t,y)=N^{-1/3}(F_{S,T}(X,Y)-gNd)$, this gives
+\[
+M_N(s,x;t,y)\ge-gNdN^{-1/3}-\frac{(y-x)^2}{2d}\ge-gd_N^{1/3}-\frac{(y-x)^2}{2d},
+\]
+which is the lower bound for $d<1/N$. For the upper bound, let $\pi$ be a path from $(S,X)$ to $(T,Y)$, and let $E_0=\int_S^T|\dot\pi(\theta)|^2\,\dd\theta/2$. By Jensen's inequality, $E_0\ge(Y-X)^2/(2(T-S))$. Since $T-S<1$, the interval $[S,T)$ meets at most two unit intervals $[n,n+1)$ with $n\in\Z$. The range of $\pi$ is an interval of length at most $\sqrt{2(T-S)E_0}\le\sqrt{2E_0}$, and $|\pi|\le N^{2/3}D+\sqrt{2E_0}$. Let $\Lambda_1=C_{12}[u+\log N+\log D]$ and $\Lambda_0=\Lambda_1+C_{12}\log(2+E_0)$. For each of these unit intervals $[n,n+1)$, the points of $\Pi$ visited by $\pi$ at times in $[n,n+1)$ lie in at most $\sqrt{2E_0}+2$ of the sets $R_{ni0}$ with $i\in\Z$, all with $|i|\le N^{2/3}D+\sqrt{2E_0}+1$. Let $n_0$ be the number of points of $\Pi$ visited by $\pi$. Using \eqref{eq:13.12} with $k=0$, we find that $n_0\le2(\sqrt{2E_0}+2)\Lambda_0$. We use half of the kinetic energy to absorb this number:
+\begin{align*}
+2\bigl(\sqrt{2E_0}+2\bigr)\Lambda_0-\frac{E_0}{2}&\le\Bigl[4\Lambda_1+\sup_{\sigma\ge0}\Bigl(2\sqrt2\sigma\Lambda_1-\frac{\sigma^2}{4}\Bigr)\Bigr]+\sup_{E'\ge0}\Bigl[2\bigl(\sqrt{2E'}+2\bigr)C_{12}\log(2+E')-\frac{E'}{4}\Bigr]\\
+&\le4\Lambda_1+8\Lambda_1^2+C_{13}.
+\end{align*}
+The other half of the kinetic energy satisfies $E_0/2\ge(Y-X)^2/(4(T-S))$. Here $d_N=1/N$, which gives $\log N=\log_+(1/d_N)$ and $\Lambda_1\le C_{12}L$. Combining these bounds, we find that $\mathcal{S}(\pi)=n_0-E_0\le C_{14}L^2-(Y-X)^2/(4(T-S))$. Taking the supremum over $\pi$, dividing by $N^{1/3}$ and dropping the term $-gNdN^{-1/3}\le0$, we obtain
+\[
+M_N(s,x;t,y)\le C_{14}d_N^{1/3}L^2-\frac{(y-x)^2}{4d}.
+\]
+The lemma follows with $C_A=\max(C_1+S_3,C_5,C_{11},C_{14},g)$.
+
+No step of the proof uses that $S$ and $T$ are not times of points of $\Pi$, or that $X$ and $Y$ avoid the points of $\Pi$. Indeed, the estimates \eqref{eq:13.11} and \eqref{eq:13.12} hold for all spatial arguments at the deterministic times $mr$, and points of $\Pi$ at the times $S$ and $T$ enter only through the half-open decomposition of Step~3.
+\end{proof}
+
+\subsection{Rescaled geodesics and the modulus of continuity of \texorpdfstring{$M_N$}{M\_N}}\label{sec:13.3}
+
+In this subsection, we use Lemma~\ref{st:13.4} to bound the range and the modulus of continuity of rescaled geodesics (Lemma~\ref{st:13.7}), and the modulus of continuity of $M_N$ on compact subsets of $\mathcal{D}$ (Lemma~\ref{st:13.8}). We begin with the composition properties of $M_N$.
+
+\begin{lemma}\label{st:13.6}
+On the event of probability one of Lemma~\ref{st:4.5}(i), the following holds for all $N\ge2$, all $s<r<t$ and all $x,y,z\in\R$.
+\begin{enumerate}[label=(\roman*)]
+\item We have $M_N(s,x;t,y)\ge M_N(s,x;r,z)+M_N(r,z;t,y)$.
+\item There exists a rescaled geodesic from $(s,x)$ to $(t,y)$. Let $\pi$ be such a rescaled geodesic, and let $\pi^\circ$ be the geodesic with $\pi(\theta)=N^{-2/3}\pi^\circ(N\theta)$. Then for all $s\le a<\theta<b\le t$, we have
+\[
+M_N\bigl(a,\pi(a);b,\pi(b)\bigr)=M_N\bigl(a,\pi(a);\theta,\pi(\theta)\bigr)+M_N\bigl(\theta,\pi(\theta);b,\pi(b)\bigr),
+\]
+and the restriction of $\pi^\circ$ to $[Na,Nb]$ is a geodesic between its endpoints.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the half-open convention, scores and kinetic energies are additive under concatenation of paths at a common point of $\R^2$. A point of $\Pi$ at the junction, if there is one, is counted once, in the later path. Concatenating a geodesic from $(Ns,N^{2/3}x)$ to $(Nr,N^{2/3}z)$ with a geodesic from $(Nr,N^{2/3}z)$ to $(Nt,N^{2/3}y)$, which exist by Lemma~\ref{st:4.5}(i), we obtain a path from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$ with score $F_{Ns,Nr}(N^{2/3}x,N^{2/3}z)+F_{Nr,Nt}(N^{2/3}z,N^{2/3}y)$. Since the terms $gN(\cdot)$ in the definition of $M_N$ are additive, this gives (i). For (ii), the existence of a geodesic is Lemma~\ref{st:4.5}(i). If the restriction of $\pi^\circ$ to $[Na,Nb]$ had a score smaller than $F_{Na,Nb}$ between its endpoints, then replacing it by a geodesic between these endpoints would increase the score of $\pi^\circ$, which is impossible. This restriction is therefore a geodesic. Splitting it at the time $N\theta$, we find that $M_N(a,\pi(a);b,\pi(b))$ is at most the right side of the identity in (ii), and together with (i) this gives the identity.
+\end{proof}
+
+\begin{lemma}\label{st:13.7}
+Let $A,R,u\ge1$ and $\delta>0$. There exist $R_1$ and $C$, depending on $A,R,u,\delta$, such that for $N\ge2/\delta$ the following holds on the intersection of $G_{N,A}(u)$ with the event of Lemma~\ref{st:4.5}(i). Let $-A\le s<t\le A$ with $t-s\ge\delta$, let $|x|,|y|\le R$, and let $\pi$ be a rescaled geodesic from $(s,x)$ to $(t,y)$. Then $\sup_{[s,t]}|\pi|\le R_1$ and
+\[
+|\pi(\theta)-\pi(\theta')|\le C\lambda\bigl(\max(|\theta-\theta'|,1/N)\bigr)\qquad\text{for all } \theta,\theta'\in[s,t].
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{The range.} Let $\theta\in(s,t)$ and let $z=\pi(\theta)$. By Lemma~\ref{st:13.6}(ii), we have $M_N(s,x;t,y)=M_N(s,x;\theta,z)+M_N(\theta,z;t,y)$. By \eqref{eq:13.5} and \eqref{eq:13.6}, the left side is at least $-2R^2/\delta-C'_A(1+u+\log(1+2R))^2$, the first term on the right side is at most $-(z-x)^2/(4(\theta-s))+C'_A(1+u+\log(1+R+|z|))^2$, and the second term is at most $-(y-z)^2/(4(t-\theta))+C'_A(1+u+\log(1+R+|z|))^2$. Since $\theta-s\le2A$ and $|z-x|\ge(|z|-R)_+$, we obtain
+\[
+\frac{(|z|-R)_+^2}{8A}\le\frac{2R^2}{\delta}+3C'_A\bigl(1+u+\log(1+2R+|z|)\bigr)^2.
+\]
+Since the right side grows only logarithmically in $|z|$, this inequality implies that $|z|\le R_1$ for some $R_1$ depending on $A,R,u,\delta$.
+
+\emph{Midpoints.} Let $[a,b]\subset[s,t]$ with $w=b-a\ge2/N$, let $m=(a+b)/2$ and let $\Delta=\pi(m)-(\pi(a)+\pi(b))/2$. We write $\Delta_1=\pi(m)-\pi(a)$ and $\Delta_2=\pi(b)-\pi(m)$. Then
+\[
+\frac{\Delta_1^2+\Delta_2^2}{w}=\frac{(\pi(b)-\pi(a))^2}{2w}+\frac{2\Delta^2}{w}.
+\]
+Let $L_w=1+u+\log(1+2R_1)+\log_+(2/w)$. We apply Lemma~\ref{st:13.6}(ii) at the time $m$, the bound \eqref{eq:13.4} to the two halves, whose durations $w/2$ are at least $1/N$, and the lower bound in \eqref{eq:13.5} to $[a,b]$, all with $D\le1+2R_1$. This gives
+\[
+-\frac{(\pi(b)-\pi(a))^2}{2w}-C_Aw^{1/3}L_w^2\le M_N\bigl(a,\pi(a);b,\pi(b)\bigr)\le-\frac{\Delta_1^2+\Delta_2^2}{w}+2C_A(w/2)^{1/3}L_w^2.
+\]
+Combining this with the previous display, we obtain $2\Delta^2/w\le3C_Aw^{1/3}L_w^2$, which implies that $|\Delta|\le C_1\lambda(w)$, where $C_1$ depends on $A,R,u,\delta$.
+
+\emph{Dyadic interpolation.} Let $T_0=t-s$, let $w_j=T_02^{-j}$ for $j\ge0$, and let $J=\max\{j:w_j\ge2/N\}$. Then $T_0\in[\delta,2A]$, and $J\ge0$ since $N\ge2/\delta$. Let $\pi_j$ be the piecewise linear interpolation of $\pi$ at the points $s+iw_j$ for $0\le i\le2^j$. Let $j\le J$. On each interval $[s+iw_j,s+(i+1)w_j]$, the function $\pi_{j+1}-\pi_j$ vanishes at the endpoints and is affine on each of the two halves. By the previous paragraph, its absolute value at the midpoint is at most $C_1\lambda(w_j)$. It follows that $\pi_{j+1}-\pi_j$ has supremum norm at most $C_1\lambda(w_j)$ and Lipschitz constant at most $2C_1\lambda(w_j)/w_j$. Further, $\pi_0$ is affine with slope at most $2R/\delta$ in absolute value. For $\theta<\theta'$ in $[s,t]$ with $r=\theta'-\theta$, we have
+\[
+|\pi_{J+1}(\theta')-\pi_{J+1}(\theta)|\le\frac{2Rr}{\delta}+2C_1\sum_{j\le J}\lambda(w_j)\min(1,r/w_j).
+\]
+If $w_{j_0}$ is the largest $w_j$ with $w_j\le r$, then $\lambda(w_{j_0}2^{-i})\le(1+i)2^{-2i/3}\lambda(w_{j_0})$ for $i\ge0$. Together with \eqref{eq:13.1}, this implies that $\sum_{w_j\le r}\lambda(w_j)\le C\bar\lambda(r)\le2C\lambda(r)$. For $w_j>r$, we have $r\lambda(w_j)/w_j=rw_j^{-1/3}(1+\log_+(1/w_j))$, and the sum of these terms over the geometric sequence of $w_j>r$ is at most $Cr^{2/3}(1+\log_+(1/r))$. Since $r\le2A$, we have $r\le(2A)^{1/3}\lambda(r)$. We conclude that $|\pi_{J+1}(\theta')-\pi_{J+1}(\theta)|\le C_2\lambda(r)$.
+
+\emph{Short intervals.} Let $[a,b]=[s+iw_{J+1},s+(i+1)w_{J+1}]$ for some $i$, let $w=b-a$, and let $\theta\in(a,b)$. Then $w\in[1/N,2/N)$. Since $\pi_{J+1}=\pi$ at $a$ and $b$, the previous paragraph together with \eqref{eq:13.1} and \eqref{eq:13.2} gives $|\pi(b)-\pi(a)|\le C_2\bar\lambda(2/N)\le4C_2\lambda(1/N)$. Since $w\ge1/N$, this implies that $(\pi(b)-\pi(a))^2/(2w)\le CN^{-1/3}(1+\log N)^2$. We apply Lemma~\ref{st:13.6}(ii) at $\theta$, the lower bound in \eqref{eq:13.5} on $[a,b]$ and the upper bound in \eqref{eq:13.5} on $[a,\theta]$ and $[\theta,b]$, whose values of $d_N$ lie in $[1/N,2/N]$. Combining these bounds, we obtain
+\begin{align*}
+\frac{(\pi(\theta)-\pi(a))^2}{4(\theta-a)}&\le\frac{(\pi(b)-\pi(a))^2}{2w}+3C_A(2/N)^{1/3}\bigl[1+u+\log(1+2R_1)+\log N\bigr]^2\\
+&\le C_3N^{-1/3}(1+\log N)^2,
+\end{align*}
+which implies that $|\pi(\theta)-\pi(a)|\le C_4N^{-2/3}(1+\log N)=C_4\lambda(1/N)$, since $\theta-a\le2/N$.
+
+\emph{Conclusion.} For $\theta,\theta'\in[s,t]$, let $a$ and $a'$ be the left endpoints of intervals of the form $[s+iw_{J+1},s+(i+1)w_{J+1}]$ that contain $\theta$ and $\theta'$, respectively. Let $\rho=\max(|\theta-\theta'|,1/N)$. Then $|a-a'|\le|\theta-\theta'|+2/N\le3\rho$, and the two previous paragraphs give
+\[
+|\pi(\theta)-\pi(\theta')|\le2C_4\lambda(1/N)+C_2\bar\lambda(3\rho)\le C\lambda(\rho).
+\]
+In the last inequality, we used that $\bar\lambda(3\rho)\le2\lambda(3\rho)\le6\lambda(\rho)$ and $\lambda(1/N)\le\bar\lambda(\rho)\le2\lambda(\rho)$, by \eqref{eq:13.1} and \eqref{eq:13.2}.
+\end{proof}
+
+For a function $\phi$ defined on a set containing a compact set $\mathcal{K}$, and for $r>0$, we define
+\[
+\omega_{\mathcal{K}}(\phi,r)=\sup\bigl\{|\phi(p)-\phi(p')|:p,p'\in\mathcal{K},\ |p-p'|_\infty\le r\bigr\},
+\]
+where $|\cdot|_\infty$ denotes the maximum norm.
+
+\begin{lemma}\label{st:13.8}
+Let $A\ge1$ and $u\ge1$, and let $\mathcal{K}\subset\mathcal{D}[-A,A]$ be compact. Let $\delta$ be the minimum of $t-s$ over $(s,x;t,y)\in\mathcal{K}$, and let $R$ be the maximum of $\max(|x|,|y|)$ over $(s,x;t,y)\in\mathcal{K}$. There exists $C=C(A,\mathcal{K},u)$ such that for $N\ge10/\delta$, on the intersection of $G_{N,A}(u)$ with the event of Lemma~\ref{st:4.5}(i), we have $\sup_{\mathcal{K}}|M_N|\le C$ and the following holds. Let $p=(s,x;t,y)$ and $p'=(s',x';t',y')$ be points of $\mathcal{K}$, and let $r\in[1/N,\delta/10]$ be such that $|s-s'|$ and $|t-t'|$ are at most $r$ and $|x-x'|$ and $|y-y'|$ are at most $r^{2/3}$. Then
+\[
+|M_N(p)-M_N(p')|\le Cr^{1/3}\bigl(1+\log_+(1/r)\bigr)^2.
+\]
+In particular, $\omega_{\mathcal{K}}(M_N,r)\le C\varpi(\max(r,1/N))$ for $0<r\le\min(\delta/10,1)$.
+\end{lemma}
+
+\begin{proof}
+Since $t-s\ge\delta\ge1/N$ on $\mathcal{K}$, the bound on $\sup_{\mathcal{K}}|M_N|$ follows from \eqref{eq:13.4} and \eqref{eq:13.6}. Let $\pi$ be a rescaled geodesic from $(s,x)$ to $(t,y)$, let $\sigma_1=s+2r$ and $\sigma_2=t-2r$, and let $z_1=\pi(\sigma_1)$ and $z_2=\pi(\sigma_2)$. Since $4r<\delta$, we have $\sigma_1<\sigma_2$. By Lemma~\ref{st:13.7}, applied with $(A,\max(R,1),u,\delta)$ in place of $(A,R,u,\delta)$, and by \eqref{eq:13.2}, we have $|z_1|,|z_2|\le R_1$ and $|z_1-x|,|z_2-y|\le C\lambda(2r)\le2C\lambda(r)$. By Lemma~\ref{st:13.6}, we have
+\begin{align*}
+M_N(p)&=M_N(s,x;\sigma_1,z_1)+M_N(\sigma_1,z_1;\sigma_2,z_2)+M_N(\sigma_2,z_2;t,y) \quad\text{and}\\
+M_N(p')&\ge M_N(s',x';\sigma_1,z_1)+M_N(\sigma_1,z_1;\sigma_2,z_2)+M_N(\sigma_2,z_2;t',y').
+\end{align*}
+The four terms that involve an endpoint of $p$ or $p'$ have durations in $[r,3r]$, which are at least $1/N$, and displacements at most $2C\lambda(r)+r^{2/3}\le C'\lambda(r)$. By \eqref{eq:13.4}, each of them has absolute value at most
+\[
+\frac{C'^2\lambda(r)^2}{2r}+C_A(3r)^{1/3}\bigl[1+u+\log(1+R+R_1)+\log_+(1/r)\bigr]^2\le C''r^{1/3}\bigl(1+\log_+(1/r)\bigr)^2.
+\]
+Subtracting the two displays, we find $M_N(p')-M_N(p)\ge-4C''r^{1/3}(1+\log_+(1/r))^2$. Since a rescaled geodesic from $(s',x')$ to $(t',y')$ satisfies the same bounds, exchanging the roles of $p$ and $p'$ gives the claim. For the last assertion, let $|p-p'|_\infty\le r$ and $\rho=\max(r,1/N)\le\min(\delta/10,1)$. Then the differences of the times are at most $\rho$, and the differences of the spatial coordinates are at most $r\le\rho\le\rho^{2/3}$. The claim with $\rho$ in place of $r$ then gives $|M_N(p)-M_N(p')|\le C\varpi(\rho)$.
+\end{proof}
+
+\subsection{Estimates for the stationary solution}\label{sec:13.4}
+
+In this subsection, we bound the processes $X^s_N$ defined below, we represent $H_N$ through $M_N$ by the variational identity of Proposition~\ref{st:3.4}(a), and we prove Lemma~\ref{st:13.3}. For $s\in\R$, we define the process $X^s_N$ by
+\[
+X^s_N(x)=N^{-1/3}\bigl[H(Ns,N^{2/3}x)-H(Ns,0)\bigr]\qquad\text{for } x\in\R.
+\]
+Note that $X^0_N=X_N$. The first claim of the following lemma is the case $z=1$ of the second inequality in \eqref{eq:7.3} of Lemma~\ref{st:7.2}; for completeness, we recall its short derivation.
+
+\begin{lemma}\label{st:13.9}
+There exists a constant $C$ such that $\|\sup_{|x|\le B_t}|W(x)|\|_{\psi_1}\le Cq_t$ for all $t\ge1$. Further, there exist constants $C,c>0$ such that the following holds for every fixed $s\in\R$. The process $X^s_N$ has the law of $X_N$, and $\|\sup_{|x|\le R}|X^s_N(x)|\|_{\psi_1}\le C\sqrt R$ whenever $N^{2/3}R\ge B_1$. Let $N_1=\max(2,B_1^{3/2})$. For $\beta\ge1$ and $N\ge N_1$, we have
+\begin{equation}\label{eq:13.15}
+\P\bigl(\text{there exists } x\in\R \text{ with } |X^s_N(x)|>\beta(1+|x|)^{3/4}\bigr)\le Ce^{-c\beta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $t\ge1$. Recall from Definition~\ref{st:3.7} that
+\[
+C_t(x)=\max_{y\in\R}\bigl\{W(y)+F_{0,t}(y,x)\bigr\}=H(t,x)-H(0,0),
+\]
+where the maximum is attained by Proposition~\ref{st:3.4}(a). We call $y$ a \emph{starting point} for $x$ if $y$ attains this maximum. By Proposition~\ref{st:3.4}(c), the process $C_t(\cdot)-C_t(0)=H(t,\cdot)-H(t,0)$ has the law of $W$, and it is continuous.
+
+\emph{Starting points of crossing geodesics.} We first show the following. Let $x_1<x_2$, let $y_1$ be a starting point for $x_1$ and $y_2$ a starting point for $x_2$, and suppose that $y_1>y_2$. Then $y_2$ is a starting point for $x_1$, and $y_1$ is a starting point for $x_2$. Indeed, let $\pi_i$ be a geodesic from $(0,y_i)$ to $(t,x_i)$ for $i=1,2$. Since $\pi_1-\pi_2$ changes sign on $[0,t]$, there exist $\theta\in(0,t)$ and $w\in\R$ with $\pi_1(\theta)=\pi_2(\theta)=w$. By the additivity under concatenation used in the proof of Lemma~\ref{st:13.6}, we have $F_{0,t}(y_i,x_i)=F_{0,\theta}(y_i,w)+F_{\theta,t}(w,x_i)$ for $i=1,2$, while
+\[
+F_{0,t}(y_2,x_1)+F_{0,t}(y_1,x_2)\ge F_{0,\theta}(y_2,w)+F_{\theta,t}(w,x_1)+F_{0,\theta}(y_1,w)+F_{\theta,t}(w,x_2).
+\]
+The right side equals $F_{0,t}(y_1,x_1)+F_{0,t}(y_2,x_2)$, and adding $W(y_1)+W(y_2)$ to both sides, we obtain
+\[
+\bigl[W(y_2)+F_{0,t}(y_2,x_1)\bigr]+\bigl[W(y_1)+F_{0,t}(y_1,x_2)\bigr]\ge C_t(x_1)+C_t(x_2).
+\]
+Since the two brackets are at most $C_t(x_1)$ and $C_t(x_2)$, respectively, both are equalities.
+
+\emph{Starting points for $\pm B_t$.} By Proposition~\ref{st:3.4}(b), each of the points $(t,\pm B_t)$ is the end of a semi-infinite geodesic $\gamma_\pm$, and $y_\pm=\gamma_\pm(0)$ is a starting point for $\pm B_t$. Let $R_\pm=\sup_{\theta\in[0,t]}|\gamma_\pm(\theta)\mp B_t|/B_t$ and $R_*=R_++R_-$. Then $|y_\pm\mp B_t|\le R_\pm B_t$, and by Proposition~\ref{st:5.2}(d), we have $\|R_\pm\|_{\psi_2}\le C$. Let $|x|\le B_t$, and let $y_x$ be a starting point for $x$. If $y_x<y_-$, then $y_-$ is a starting point for $x$, by the previous paragraph with $x_1=-B_t$ and $x_2=x$; if $x=-B_t$, there is nothing to prove. Similarly, if $y_x>y_+$, then $y_+$ is a starting point for $x$. We conclude that every $x$ with $|x|\le B_t$ has a starting point $y^*_x$ with $|y^*_x|\le\max(|y_-|,|y_+|)\le(1+R_*)B_t$.
+
+\emph{Differences of $F_{0,t}$.} We bound the maximum that defines $C_t(0)$ from below by its value at $y=y^*_x$, and the maximum that defines $C_t(x)$ from below by its value at $y=y^*_0$. Since $y^*_x$ and $y^*_0$ are starting points for $x$ and $0$, respectively, we obtain
+\[
+C_t(x)-C_t(0)\le F_{0,t}(y^*_x,x)-F_{0,t}(y^*_x,0)\qquad\text{and}\qquad C_t(0)-C_t(x)\le F_{0,t}(y^*_0,0)-F_{0,t}(y^*_0,x).
+\]
+We write $F_{0,t}(y,x)=gt-(x-y)^2/(2t)+K_t(y,x)$. For $|y|\le(1+R_*)B_t$ and $|x|\le B_t$, we have
+\[
+\frac{|(x-y)^2-y^2|}{2t}=\frac{|x||x-2y|}{2t}\le\frac{(3+2R_*)B_t^2}{2t}=\frac{(3+2R_*)q_t}{2}.
+\]
+Further, by Lemma~\ref{st:6.7} applied to the time interval $[0,t)$ with $y_0=0$, there exists a random variable $S\ge0$ with $\P(S>z)\le Ce^{-cz}$ for $z\ge0$ such that $|K_t(y,x)|\le Cq_t[1+S+\log(5+R_*)]$ for all such $x,y$. We conclude that
+\[
+\sup_{|x|\le B_t}|C_t(x)-C_t(0)|\le Cq_t\,(1+S+R_*).
+\]
+By Lemma~\ref{st:6.7}, we have $\|S\|_{\psi_1}\le C$, and by Lemma~\ref{st:A.1}(i),(iii), we have $\|R_*\|_{\psi_1}\le2\|R_*\|_{\psi_2}\le2\|R_+\|_{\psi_2}+2\|R_-\|_{\psi_2}\le C$. By the triangle inequality for $\|\cdot\|_{\psi_1}$, the right side of the last display has $\psi_1$ norm at most $Cq_t$. Since $C_t(\cdot)-C_t(0)$ has the law of $W$ and both processes are continuous, the first claim follows.
+
+\emph{Rescaling.} By Proposition~\ref{st:3.4}(c), the process $X^s_N$ has the law of $X_N$. Further, we have
+\[
+\sup_{|x|\le R}|X_N(x)|=N^{-1/3}\sup_{|x'|\le N^{2/3}R}|W(x')|.
+\]
+Let $N^{2/3}R\ge B_1$. Since $t\mapsto B_t$ is continuous and increases to infinity, there exists $t\ge1$ with $B_t=N^{2/3}R$. By \eqref{eq:13.3}, we have $t^{2/3}\le N^{2/3}R/c_\star$ and $q_t\le C_0t^{1/3}\le C_0c_\star^{-1/2}N^{1/3}R^{1/2}$. The first claim implies that the $\psi_1$ norm of $\sup_{|x|\le R}|X_N(x)|$ is at most $CN^{-1/3}q_t\le C\sqrt R$.
+
+We now prove \eqref{eq:13.15}. If $\sup_{|x|\le2^k}|X^s_N(x)|\le\beta2^{3(k-1)/4}$ for all integers $k\ge0$, then $|X^s_N(x)|\le\beta(1+|x|)^{3/4}$ for all $x$, as we see by using the least $k\ge0$ with $|x|\le2^k$. For $N\ge N_1$, we have $N^{2/3}2^k\ge B_1$ for all $k\ge0$, and the previous paragraph and Lemma~\ref{st:A.1}(ii) imply that the $k$-th condition fails with probability at most
+\[
+2\exp\Bigl(-\frac{\beta2^{3(k-1)/4}}{C2^{k/2}}\Bigr)\le2\exp\bigl(-c\beta2^{k/4}\bigr).
+\]
+Summing over $k\ge0$, we obtain \eqref{eq:13.15}.
+\end{proof}
+
+For $s\in\R$ and $\beta\ge1$, we write $\mathrm{Gr}^s_N(\beta)$ for the event that $|X^s_N(x)|\le\beta(1+|x|)^{3/4}$ for all $x\in\R$. By \eqref{eq:13.15}, we have $\P(\mathrm{Gr}^s_N(\beta)^c)\le Ce^{-c\beta}$ for $N\ge N_1$.
+
+\begin{lemma}\label{st:13.10}
+For $s_0<t$ and $y\in\R$, let
+\[
+\Xi^{s_0}_N(t,y)=\sup_{x\in\R}\bigl\{X^{s_0}_N(x)+M_N(s_0,x;t,y)\bigr\}.
+\]
+Almost surely, for all $N$, all $s_0<t$ and all $y\in\R$, the supremum is attained and
+\begin{equation}\label{eq:13.16}
+H_N(t,y)-H_N(s_0,0)=\Xi^{s_0}_N(t,y).
+\end{equation}
+Let $A\ge1$ and $s_0\in[-A,A)$, let $\delta\in(0,1]$ and let $u,\beta,R\ge1$. There exist $C$, depending on $A,\delta,u,\beta$, and $R'$, depending on $A,\delta,u,\beta,R$, such that for $N\ge1/\delta$, on $G_{N,A}(u)\cap\mathrm{Gr}^{s_0}_N(\beta)$, the following holds for all $t\in[s_0+\delta,A]$ and $y\in\R$. We have $|\Xi^{s_0}_N(t,y)|\le C(1+|y|)^{3/4}$, and if $|y|\le R$, then every maximizer $x$ in the definition of $\Xi^{s_0}_N(t,y)$ satisfies $|x|\le R'$. In particular, let $s_0=-A-1$, and let $C$ be the constant obtained with $A+1$ in place of $A$ and with $\delta=1$. Then almost surely $H_N(t,y)=\Xi^{s_0}_N(t,y)-\Xi^{s_0}_N(0,0)$ for $|t|\le A$ and $y\in\R$, and on $G_{N,A+1}(u)\cap\mathrm{Gr}^{s_0}_N(\beta)$ we have $|H_N(t,y)|\le2C(1+|y|)^{3/4}$ for $|t|\le A$ and $y\in\R$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{st:3.4}(a), almost surely, for all real $s'<t'$ and $y'\in\R$, we have $H(t',y')=\max_{x'}\{H(s',x')+F_{s',t'}(x',y')\}$, and the maximum is attained. We set $(s',t',y')=(Ns_0,Nt,N^{2/3}y)$, substitute $x'=N^{2/3}x$, subtract $H(Ns_0,0)+gN(t-s_0)$ and divide by $N^{1/3}$. Since
+\[
+H_N(t,y)-H_N(s_0,0)=N^{-1/3}\bigl[H(Nt,N^{2/3}y)-H(Ns_0,0)-gN(t-s_0)\bigr],
+\]
+this gives \eqref{eq:13.16}.
+
+For the bounds, let $d=t-s_0$. Then $d\in[\delta,2A]$ and $d\ge1/N$, and by \eqref{eq:13.4} and \eqref{eq:13.6}, we have
+\[
+\Bigl|M_N(s_0,x;t,y)+\frac{(y-x)^2}{2d}\Bigr|\le C'_A\bigl(1+u+\log(1+|x|+|y|)\bigr)^2\qquad\text{for all } x\in\R.
+\]
+Taking $x=y$ in the supremum that defines $\Xi^{s_0}_N(t,y)$, we find $\Xi^{s_0}_N(t,y)\ge-\beta(1+|y|)^{3/4}-C'_A(1+u+\log(1+2|y|))^2$. For any $x$, we write $w=x-y$. Using the bounds $(1+|x|)^{3/4}\le(1+|y|)^{3/4}+|w|^{3/4}$ and $\log(1+|x|+|y|)\le\log(1+2|y|)+\log(1+|w|)$ together with $d\le2A$, we obtain
+\begin{align*}
+X^{s_0}_N(x)+M_N(s_0,x;t,y)&\le\beta(1+|y|)^{3/4}+2C'_A\bigl(1+u+\log(1+2|y|)\bigr)^2\\
+&\qquad+\Bigl[\beta|w|^{3/4}+2C'_A\log^2(1+|w|)-\frac{w^2}{4A}\Bigr].
+\end{align*}
+The bracket is bounded above by a constant depending on $A,u,\beta$, and it tends to $-\infty$ as $|w|\to\infty$. We conclude that $|\Xi^{s_0}_N(t,y)|\le C(1+|y|)^{3/4}$. Comparing the last display with the lower bound, we find that, when $|y|\le R$, every maximizer $x$ satisfies $|x-y|\le R''$ for some $R''$ depending on $A,\delta,u,\beta,R$; we let $R'=R+R''$. Finally, \eqref{eq:13.16} with $t=0$ gives $H_N(s_0,0)=-\Xi^{s_0}_N(0,0)$, since $H_N(0,0)=0$. For $s_0=-A-1$, both $0$ and every $t\in[-A,A]$ lie in $[s_0+1,A+1]$, which gives the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:13.3}]
+Let $\delta=\min_{\mathcal{K}}(t-s)$, and let $\mathcal{K}_1$ be the closed $\delta/4$-neighbourhood of $\mathcal{K}$ with respect to $|\cdot|_\infty$. Then $\mathcal{K}_1$ is a compact subset of $\mathcal{D}$ with $\min_{\mathcal{K}_1}(t-s)\ge\delta/2$. We choose $A,R\ge1$ with $\mathcal{K}_1\subset\mathcal{D}[-A,A]$ and $\mathcal{K}'\subset[-A+1,A-1]\times[-R+1,R-1]$, and we let $s_0=-A-1$. Fix $\eta>0$. We choose $u\ge1$ with $(C_A+C_{A+1})e^{-u}<\eta$, and $\beta\ge1$ with $Ce^{-c\beta}<\eta$, where $C,c$ are the constants of \eqref{eq:13.15}. The constants below depend on $\mathcal{K},\mathcal{K}',u,\beta$.
+
+\emph{The interpolation of $M_N$.} Let $N\ge40/\delta$ and $p\in\mathcal{K}$. Since $t-s\ge4/N$, the value $\tilde M_N(p)$ is a convex combination of the values of $M_N$ at the vertices $v$ of a cube $Q_a$ that contains $p$, and these vertices satisfy $|v-p|_\infty\le1/N$ and $v\in\mathcal{K}_1$. By Lemma~\ref{st:13.8} for $\mathcal{K}_1$, on $G_{N,A}(u)$ we have
+\[
+\sup_{\mathcal{K}}|\tilde M_N-M_N|\le\omega_{\mathcal{K}_1}(M_N,1/N)\le C\varpi(1/N).
+\]
+
+\emph{The interpolation of $H_N$.} We work on $G_{N,A+1}(u)\cap\mathrm{Gr}^{s_0}_N(\beta)$ with $N\ge N_1$. By Lemma~\ref{st:13.10}, applied with $A+1$ in place of $A$ and with $\delta=1$, for $(t,y)$ and $(t',y')$ in $[-A,A]\times[-R,R]$, all maximizers in the definitions of $\Xi^{s_0}_N(t,y)$ and $\Xi^{s_0}_N(t',y')$ lie in $[-R',R']$. We obtain
+\[
+|H_N(t,y)-H_N(t',y')|=\bigl|\Xi^{s_0}_N(t,y)-\Xi^{s_0}_N(t',y')\bigr|\le\sup_{|x|\le R'}\bigl|M_N(s_0,x;t,y)-M_N(s_0,x;t',y')\bigr|.
+\]
+We apply Lemma~\ref{st:13.8} to the compact set $\{(s_0,x;t,y):|x|\le R',\ |t|\le A,\ |y|\le R\}$, on which $t-s_0\ge1$. It implies that, for $|t-t'|,|y-y'|\le r\le1/10$, the right side is at most $C\varpi(\max(r,1/N))$. Each value $\tilde H_N(t,y)$ is a convex combination of values of $H_N$ at points within $|\cdot|_\infty$-distance $1/N$ of $(t,y)$, and these points lie in $[-A,A]\times[-R,R]$ when $(t,y)\in\mathcal{K}'$. The last bound therefore implies that $\sup_{\mathcal{K}'}|\tilde H_N-H_N|\le C\varpi(1/N)$.
+
+Both bounds hold on an event of probability at least $1-3\eta$, and $C\varpi(1/N)\le\epsilon/2$ for $N\ge N(\eta,\epsilon)$. Letting $\eta\downarrow0$ along a sequence and choosing the events diagonally, we obtain events $\Omega_N$ with $\P(\Omega_N)\to1$ as $N\to\infty$.
+\end{proof}
+
+We record two consequences. First, on the events of the proof of Lemma~\ref{st:13.3}, Lemma~\ref{st:13.8} and the bound on $\omega_{\mathcal{K}'}(H_N,r)$ obtained in that proof imply that
+\begin{equation}\label{eq:13.17}
+\begin{aligned}
+\omega_{\mathcal{K}}(\tilde M_N,r)&\le C\varpi(\max(r,1/N))+2C\varpi(1/N)\qquad\text{for } 0<r\le\min(\delta/10,1) \text{ and}\\
+\omega_{\mathcal{K}'}(\tilde H_N,r)&\le C\varpi(\max(r,1/N))+2C\varpi(1/N)\qquad\text{for } 0<r\le1/10.
+\end{aligned}
+\end{equation}
+Second, suppose that $(\tilde M_N,\tilde H_N)$ converges in law to $(M,\mathcal{H})$ along a sequence $N_k$. Then, for all finitely many $p_1,\dots,p_m\in\mathcal{D}$ and $q_1,\dots,q_n\in\R^2$, we have
+\begin{equation}\label{eq:13.18}
+\bigl(M_N(p_i),H_N(q_l)\bigr)_{i\le m,\,l\le n}\Rightarrow\bigl(M(p_i),\mathcal{H}(q_l)\bigr)_{i\le m,\,l\le n}\qquad\text{along } N_k,
+\end{equation}
+since evaluation is continuous and the differences between $M_N$ and $\tilde M_N$ and between $H_N$ and $\tilde H_N$ at these points tend to zero in probability by Lemma~\ref{st:13.3}; here we use Lemma~\ref{st:A.6}(iv) and~(v). The same holds jointly with any further coordinates that converge in law jointly with $(\tilde M_N,\tilde H_N)$. We also use the portmanteau theorem (Lemma~\ref{st:A.6}(i)), which states that, along $N_k$, we have $\P((M,\mathcal{H})\in F)\ge\limsup\P((\tilde M_N,\tilde H_N)\in F)$ for closed sets $F$, and $\P((M,\mathcal{H})\in O)\le\liminf\P((\tilde M_N,\tilde H_N)\in O)$ for open sets $O$. Finally, we use the Fatou form of Lemma~\ref{st:A.6}(i), which states that if $Z_N\Rightarrow Z$ in a metric space and $f\ge0$ is continuous, then $\E f(Z)\le\liminf\E f(Z_N)$. Indeed, for each $m\ge1$ we have $\E\min(f(Z),m)=\lim\E\min(f(Z_N),m)\le\liminf\E f(Z_N)$, and we let $m\to\infty$ and use monotone convergence.
+
+\subsection{Proof of Theorem~\ref{st:13.5}}\label{sec:13.5}
+
+We use the following form of the tightness criterion in spaces of continuous functions, which follows from Lemma~\ref{st:A.6}(vii) together with the Arzel\`a--Ascoli and Prokhorov theorems. Let $E$ be $\mathcal{D}$ or $\R^2$ or a compact interval or a closed half-line, and let $(\mathcal{K}_n)_{n\ge1}$ be compact subsets of $E$ such that every compact subset of $E$ is contained in some $\mathcal{K}_n$. A sequence of random elements $\Phi_N$ of $C(E)$, indexed by $N=N_1,N_2,\dots$, is tight if, for every $n$, the random variables $\sup_{\mathcal{K}_n}|\Phi_N|$ form a tight sequence and $\lim_{r\downarrow0}\limsup_N\P(\omega_{\mathcal{K}_n}(\Phi_N,r)>\epsilon)=0$ for every $\epsilon>0$. A countable product of tight sequences is tight in the product space (Lemma~\ref{st:A.6}(ix)).
+
+\begin{proof}[Proof of Theorem~\ref{st:13.5}]
+\emph{Part~(a).} Let $N_k\to\infty$, let $A\ge1$, let $\mathcal{K}\subset\mathcal{D}[-A,A]$ be compact, let $\epsilon\in(0,1]$ and let $\eta>0$. We choose $u$ with $C_Ae^{-u}<\eta$. By Lemma~\ref{st:13.8}, on $G_{N,A}(u)\cap\Omega_N(\mathcal{K},\{(0,0)\},\epsilon/4)$ (Lemma~\ref{st:13.3}), we have, for large $N$ and small $r>0$,
+\[
+\sup_{\mathcal{K}}|\tilde M_N|\le C+1\qquad\text{and}\qquad\omega_{\mathcal{K}}(\tilde M_N,r)\le\omega_{\mathcal{K}}(M_N,r)+\frac\epsilon2\le C\varpi(\max(r,1/N))+\frac\epsilon2.
+\]
+Choosing $r$ small and then $N$ large, we obtain $\limsup_k\P(\omega_{\mathcal{K}}(\tilde M_{N_k},r)>\epsilon)\le\eta$. The same argument, with Lemma~\ref{st:13.10}, \eqref{eq:13.15} and \eqref{eq:13.17}, applies to $\tilde H_N$; for $\tilde H_N$, the bound on the supremum over $[-A,A]\times[-R,R]$ follows from the bound $|H_N(t,y)|\le2C(1+|y|)^{3/4}$ of Lemma~\ref{st:13.10} and from Lemma~\ref{st:13.3}. By the tightness criterion above, both sequences are tight, and so is the sequence of pairs. By Prokhorov's theorem (Lemma~\ref{st:A.6}(ii)), there exists a subsequence that converges in law. The claim on the interpolation errors is Lemma~\ref{st:13.3}.
+
+From now on, $(M,\mathcal{H})$ is a limit in law along $N_k$, and all limits in $N$ are taken along $N_k$, or along a further subsequence when we say so.
+
+\emph{Step 1.} We prove the bounds on the limit in part~(b). For $A,u\ge1$, let $\mathsf{F}_{A,u}$ be the set of $\phi\in C(\mathcal{D})$ that satisfy \eqref{eq:13.9} with $\phi$ in place of $M$, for all $(s,x;t,y)\in\mathcal{D}[-A,A]$. We claim that $\P(M\in\mathsf{F}_{A,u})\ge1-C_Ae^{-u}$. Indeed, for $n\ge1$, let $\mathcal{K}_n=\{(s,x;t,y)\in\mathcal{D}[-A,A]:t-s\ge1/n,\ |x|,|y|\le n\}$, and let $\mathsf{F}^n$ be the set of $\phi\in C(\mathcal{D})$ that satisfy \eqref{eq:13.9} with $\phi$ in place of $M$ for all $(s,x;t,y)\in\mathcal{K}_n$. Then $\mathsf{F}^n$ is closed, since it is defined by inequalities on the values of $\phi$ at the points of $\mathcal{K}_n$. For $N\ge n$, on $G_{N,A}(u)\cap\Omega_N(\mathcal{K}_n,\{(0,0)\},C_An^{-1/3})$, the bound \eqref{eq:13.4}, in which $d_N=d$, and the bound on the interpolation error imply that $\tilde M_N\in\mathsf{F}^n$; here we use that $n^{-1/3}\le d^{1/3}$ on $\mathcal{K}_n$. By the portmanteau theorem, $\P(M\in\mathsf{F}^n)\ge1-C_Ae^{-u}$, and $\mathsf{F}^n\downarrow\mathsf{F}_{A,u}$ as $n\to\infty$. This proves the claim, which is the last assertion of part~(b).
+
+Similarly, let $C=C(A+1,1,u,\beta)$ be the constant of Lemma~\ref{st:13.10}, and let $\mathsf{G}_{A,u,\beta}$ be the set of $\psi\in C(\R^2)$ with $|\psi(t,y)|\le3C(1+|y|)^{3/4}$ for $|t|\le A$ and $y\in\R$. This set is closed, and the same argument, with Lemma~\ref{st:13.10} and \eqref{eq:13.15}, shows that $\P(\mathcal{H}\in\mathsf{G}_{A,u,\beta})\ge1-C_{A+1}e^{-u}-C_{\mathrm{g}}e^{-c\beta}$, where $C_{\mathrm{g}}$ and $c$ are the constants $C$ and $c$ of \eqref{eq:13.15}. Since $\P(M\in\mathsf{F}_{A,n},\ \mathcal{H}\in\mathsf{G}_{A,n,n})\to1$ as $n\to\infty$ through the integers, the union over $n$ of these events has probability one. Taking the intersection over the integers $A\ge1$, we find that almost surely, for every integer $A\ge1$, there exist $u,\beta\ge1$ with $M\in\mathsf{F}_{A,u}$ and $\mathcal{H}\in\mathsf{G}_{A,u,\beta}$. This proves the growth bound for $\mathcal{H}$ in part~(b).
+
+\emph{Step 2.} We confine the maximizers to bounded sets. Let $\phi\in\mathsf{F}_{A,u}$ and $\psi\in\mathsf{G}_{A,u,\beta}$, and let $\delta\in(0,1]$ and $R\ge1$. The computation in the first paragraph of the proof of Lemma~\ref{st:13.7}, with \eqref{eq:13.9} in place of \eqref{eq:13.5}, shows the following. If $-A\le s<r<t\le A$ with $r-s\ge\delta$ and $t-r\ge\delta$, if $|x|,|y|\le R$ and if $\phi(s,x;r,z)+\phi(r,z;t,y)\ge\phi(s,x;t,y)-1$, then $|z|\le R_2$ for some $R_2$ depending on $A,u,\delta,R$. Next, let $-A\le s<t\le A$ with $d=t-s\ge\delta$, let $|y|\le R$, and let $x$ satisfy
+\[
+\psi(s,x)+\phi(s,x;t,y)\ge\psi(s,y)+\phi(s,y;t,y)-1.
+\]
+By \eqref{eq:13.9} and the definition of $\mathsf{G}_{A,u,\beta}$, the left side is at most $3C(1+|x|)^{3/4}-(y-x)^2/(4A)+C'(1+u+\log(1+|x|+R))^2$, and the right side is at least $-3C(1+R)^{3/4}-C'(1+u+\log(1+2R))^2-1$, where $C'$ depends on $A$ and $\delta$. Since the quadratic term dominates, we find $|x|\le R_3$ for some $R_3$ depending on $A,u,\beta,\delta,R$.
+
+\emph{Part~(b), the composition law.} Fix $s<r<t$ and $x,y\in\R$. For each $z$, Lemma~\ref{st:13.6}(i) and \eqref{eq:13.18} imply that $M(s,x;t,y)\ge M(s,x;r,z)+M(r,z;t,y)$ almost surely; by continuity, almost surely this holds for all $z$. For $R'>0$, we define the functional $\Delta_{R'}$ on $C(\mathcal{D})$ by
+\[
+\Delta_{R'}(\phi)=\phi(s,x;t,y)-\max_{|z|\le R'}\bigl\{\phi(s,x;r,z)+\phi(r,z;t,y)\bigr\}.
+\]
+The functional $\Delta_{R'}$ is continuous on $C(\mathcal{D})$. We take $A\ge\max(|s|,|t|)$ and $R\ge\max(|x|,|y|)$, and, for given $u$, we let $R_1=R_1(A,R,u,t-s)$ be as in Lemma~\ref{st:13.7}. For $N\ge2/(t-s)$, on $G_{N,A}(u)$, every rescaled geodesic $\pi$ from $(s,x)$ to $(t,y)$ satisfies $|\pi(r)|\le R_1$ and, by Lemma~\ref{st:13.6}(ii), $M_N(s,x;t,y)=M_N(s,x;r,\pi(r))+M_N(r,\pi(r);t,y)$. Then, on $G_{N,A}(u)\cap\Omega_N$, where $\Omega_N$ is the event of Lemma~\ref{st:13.3} for the compact set $\mathcal{K}=\{(s,x;t,y)\}\cup\{(s,x;r,z),(r,z;t,y):|z|\le R_1\}$, for $\mathcal{K}'=\{(0,0)\}$ and for $\epsilon/3$, we have $\Delta_{R_1}(\tilde M_N)\le\epsilon$. By the portmanteau theorem for the open set $\{\Delta_{R_1}>\epsilon\}$, we have $\P(\Delta_{R_1}(M)>\epsilon)\le C_Ae^{-u}$. Since
+\[
+M(s,x;t,y)-\sup_{z\in\R}\bigl\{M(s,x;r,z)+M(r,z;t,y)\bigr\}\le\Delta_{R_1}(M)
+\]
+for every $u$, letting $u\to\infty$ and then $\epsilon\downarrow0$ shows that the supremum equals $M(s,x;t,y)$ almost surely. By Step~2, it is a maximum over a compact set.
+
+Let $\Omega_1$ be an event of probability one on which \eqref{eq:13.7} holds at all rational $(s,x,r,t,y)$ with $s<r<t$, the inequality $M(s,x;t,y)\ge M(s,x;r,z)+M(r,z;t,y)$ holds for all $s<r<t$ and $x,y,z$, and the conclusion of Step~1 holds. By continuity, the inequality for all arguments follows from the case of rational arguments. On $\Omega_1$, let $s<r<t$ and $x,y\in\R$ be arbitrary, take rational $(s_n,x_n,r_n,t_n,y_n)\to(s,x,r,t,y)$, and let $z_n$ be a maximizer in \eqref{eq:13.7} for $(s_n,x_n,r_n,t_n,y_n)$. By Step~2, applied with $\delta$ equal to half the smallest of $r-s$ and $t-r$ and with $A,R$ such that a neighbourhood of the parameters is covered, the $z_n$ are bounded. Along a subsequence, $z_n\to z^*$, and by the continuity of $M$ on $\mathcal{D}$, we have $M(s,x;t,y)=M(s,x;r,z^*)+M(r,z^*;t,y)$. We conclude that \eqref{eq:13.7} holds everywhere with the maximum attained, and by Step~2 the maximizers are locally bounded as claimed.
+
+\emph{Part~(b), the variational formula.} The proof is the same, with Proposition~\ref{st:3.4}(a) in the form \eqref{eq:13.16} in place of Lemma~\ref{st:13.6}. For fixed $s<t$ and $x,y$, the inequality $H_N(t,y)\ge H_N(s,x)+M_N(s,x;t,y)$, which holds exactly, passes to the limit by \eqref{eq:13.18}. For the reverse inequality, we define the functional $\Delta'_{R'}$ on $C(\mathcal{D})\times C(\R^2)$ by
+\[
+\Delta'_{R'}(\phi,\psi)=\psi(t,y)-\max_{|x|\le R'}\bigl\{\psi(s,x)+\phi(s,x;t,y)\bigr\}.
+\]
+This functional is continuous. We use it together with Lemma~\ref{st:13.10} with $s_0=s$, which confines the maximizers in \eqref{eq:13.16} to $[-R',R']$ on $G_{N,A}(u)\cap\mathrm{Gr}^s_N(\beta)$. As before, this implies that $\P(\Delta'_{R'}(M,\mathcal{H})>\epsilon)\le C_Ae^{-u}+Ce^{-c\beta}$. The extension to all arguments uses rational approximation, Step~2 and the continuity of $M$ and $\mathcal{H}$.
+
+\emph{Part~(c).} The random field $M$ is continuous, since $M\in C(\mathcal{D})$. Since the Borel $\sigma$-field of $C(\mathcal{D})$ is generated by the evaluation maps, the law of a continuous random field on $\mathcal{D}$ is determined by its finite-dimensional distributions; by \eqref{eq:13.18}, these are the limits of those of $M_N$. Each of the listed properties holds for $M_N$ at finitely many deterministic points, exactly or up to an error $O(N^{-1/3})$, and therefore it holds for $M$. We verify this property by property.
+\begin{itemize}[leftmargin=*]
+\item \emph{Supermodularity.} By Lemma~\ref{st:4.5}(viii), the inequality holds for $M_N$ at fixed arguments. It passes to $M$ almost surely at rational arguments, and then everywhere by continuity.
+\item \emph{Translation and reflection.} The maps $(\theta,z)\mapsto(\theta+Na,z+N^{2/3}b)$ and $(\theta,z)\mapsto(\theta,-z)$ preserve the law of $\Pi$, and they map paths to paths with the same score and kinetic energy. It follows that the random fields obtained from $M_N$ by these transformations have the law of $M_N$.
+\item \emph{Time reversal.} Let $\Pi^R=\{(-\theta,z):(\theta,z)\in\Pi\}$. Then $\Pi^R$ has the law of $\Pi$. Let $x'=N^{2/3}x$ and $y'=N^{2/3}y$. The map $\rho\mapsto\rho(-\cdot)$ is a bijection from paths from $(-Nt,y')$ to $(-Ns,x')$ onto paths from $(Ns,x')$ to $(Nt,y')$, and it preserves kinetic energy. The points of $\Pi$ visited by $\rho$ at times in $[-Nt,-Ns)$ correspond to the points of $\Pi^R$ visited by $\rho(-\cdot)$ at times in $(Ns,Nt]$. The two numbers of visited points differ by at most one, because of the points at $(Ns,x')$ and $(Nt,y')$, as in Lemma~\ref{st:4.5}(x). Taking suprema over paths, we find $|M_N(-t,y;-s,x)[\Pi]-M_N(s,x;t,y)[\Pi^R]|\le N^{-1/3}$, and the finite-dimensional distributions of the random field $M_N(-t,y;-s,x)$, indexed by $(s,x;t,y)\in\mathcal{D}$, are within $N^{-1/3}$ of those of $M_N$.
+\item \emph{Shear.} Let $v=N^{-1/3}b$ and $\Phi(\theta,z)=(\theta,z+N^{2/3}a+v\theta)$. Since $\Phi$ preserves Lebesgue measure, $\Phi^{-1}(\Pi)$ has the law of $\Pi$. Let $S<T$ and $X,Y\in\R$, and let $X'=X+N^{2/3}a+vS$ and $Y'=Y+N^{2/3}a+vT$. The map $\pi\mapsto\pi-(N^{2/3}a+v\,\cdot)$ is a bijection from paths from $(S,X')$ to $(T,Y')$ onto paths from $(S,X)$ to $(T,Y)$, the points of $\Pi$ visited by $\pi$ correspond to the points of $\Phi^{-1}(\Pi)$ visited by the image of $\pi$, and
+\[
+\frac12\int_S^T|\dot\pi(\theta)|^2\,\dd\theta=\frac12\int_S^T|\dot\pi(\theta)-v|^2\,\dd\theta+v(Y-X)+\frac12v^2(T-S).
+\]
+Taking the supremum over paths, we obtain $F^\Pi_{S,T}(X',Y')=F^{\Phi^{-1}(\Pi)}_{S,T}(X,Y)-v(Y-X)-v^2(T-S)/2$. Since $(Y'-X')^2=(Y-X)^2+2v(Y-X)(T-S)+v^2(T-S)^2$, the values of $K_N$ agree exactly. Taking $S=Ns$ and $T=Nt$, and $X=N^{2/3}x$ and $Y=N^{2/3}y$, we obtain $K_N(s,x+a+bs;t,y+a+bt)[\Pi]=K_N(s,x;t,y)[\Phi^{-1}(\Pi)]$, as in Lemma~\ref{st:4.5}(xi).
+\item \emph{Independence.} The restriction of $M_N$ to $\mathcal{D}[a_i,b_i]$ is a function of $\Pi_{[Na_i,Nb_i)}$, the restriction of $\Pi$ to the strip $[Na_i,Nb_i)\times\R$. Since these strips are disjoint, finitely many values from different strips are independent. In the limit, the joint finite-dimensional distributions factorize. Since the $\sigma$-field generated by the restriction of $M$ to $\mathcal{D}[a_i,b_i]$ is generated by its evaluations, the restrictions are independent.
+\end{itemize}
+
+\emph{Part~(d).} Let $s\in\R$ and $h>0$, let $I,J$ be intervals of length $h^{2/3}$, and let $Q_0\subset I\times J$ be countable and dense. Let $N\ge1/h$. Then the time interval $[Ns,Ns+Nh)$ has length $Nh\ge1$, and by \eqref{eq:13.3}, $N^{2/3}I\times N^{2/3}J$ is a square of side length $(Nh)^{2/3}\le c_\star^{-1}B_{Nh}$. In the coordinates $(x,y)\mapsto(x/B_{Nh},y/B_{Nh})$, this square is covered by at most $(c_\star^{-1}+2)^2$ unit squares. By Proposition~\ref{st:5.2}(c), the triangle inequality for $\|\cdot\|_{\psi_1}$ and the bound $q_{Nh}\le C_0(Nh)^{1/3}$, we find that, for every finite set $F\subset Q_0$,
+\[
+\Bigl\|\max_{(x,y)\in F}|K_N(s,x;s+h,y)|\Bigr\|_{\psi_1}\le C_1h^{1/3},\quad\text{that is,}\quad\E\exp\Bigl(\frac{\max_F|K_N(s,\cdot;s+h,\cdot)|}{C_1h^{1/3}}\Bigr)\le2,
+\]
+where $C_1$ is an absolute constant. By \eqref{eq:13.18} and the Fatou form of the portmanteau theorem, we find that the same holds for $K$. Using monotone convergence over finite sets $F\uparrow Q_0$ and the continuity of $K$, we obtain $\E\exp(\sup_{I\times J}|K(s,\cdot;s+h,\cdot)|/(C_1h^{1/3}))\le2$.
+
+\emph{Part~(e).} Since $(0,0)$ is a mesh point, we have $\tilde H_N(0,0)=H_N(0,0)=0$. Since $\{\psi\in C(\R^2):\psi(0,0)=0\}$ is closed, the portmanteau theorem implies that $X(0)=\mathcal{H}(0,0)=0$ almost surely. Fix $s\in\R$. By Proposition~\ref{st:3.4}(c), the process $H_N(s,\cdot)-H_N(s,0)=X^s_N$ has the law of $X_N$, and it is almost surely equal to a function of $\Pi_{(-\infty,Ns)}$, while the restriction of $M_N$ to $\mathcal{D}[s,\infty)$ is a function of $\Pi_{[Ns,\infty)}$. In particular, for finitely many $x_l\in\R$ and $p_i\in\mathcal{D}[s,\infty)$, the vectors $(X^s_N(x_l))_l$ and $(M_N(p_i))_i$ are independent, and $(X^s_N(x_l))_l$ has the law of $(X_N(x_l))_l$. By \eqref{eq:13.18} and $X_N=H_N(0,\cdot)$, the limiting vectors $(\mathcal{H}(s,x_l)-\mathcal{H}(s,0))_l$ and $(M(p_i))_i$ are independent, and the former has the law of $(X(x_l))_l$. As in part~(c), this gives the asserted law and independence. Since $X_N(\cdot+a)-X_N(a)$ has the law of $X_N$ for every $a\in\R$ (Proposition~\ref{st:3.4}(c)), the process $X$ has stationary increments.
+
+Let $x\neq0$. For $N^{2/3}|x|\ge B_1$, Lemma~\ref{st:13.9} implies that $\E\exp(|X_N(x)|/(C\sqrt{|x|}))\le2$, and the Fatou form of the portmanteau theorem gives $\|X(x)\|_{\psi_1}\le C\sqrt{|x|}$. The bound for $X_N(x)$ implies that $\sup_N\E X_N(x)^4<\infty$. It follows that $X_N(x)$ and $X_N(x)^2$ are uniformly integrable, and that $\Var X_N(x)\to\Var X(x)$. By Theorem~\ref{st:12.3}, there exist $c,z_0>0$ such that $\Var W(z)\ge c|z|$ for $|z|\ge z_0$. Then $\Var X_N(x)=N^{-2/3}\Var W(N^{2/3}x)\ge c|x|$ for large $N$, and we conclude that $\Var X(x)\ge c|x|$.
+
+For the mean, we write $H_N(t,y)=X^t_N(y)+H_N(t,0)$. We first note that $\E W(z)=0$ for $z\in\R$. Indeed, by the stationarity of the increments of $H$ (Proposition~\ref{st:3.4}(c)), the random variable $-W(z)=H(0,0)-H(0,z)$ has the law of $W(-z)$, which has the law of $W(z)$ by Proposition~\ref{st:3.4}(d); and $W(z)$ is integrable by Lemma~\ref{st:13.9}. We conclude that $\E X^t_N(y)=0$; further, Lemma~\ref{st:13.9} gives $\|X^t_N(y)\|_2\le C\sqrt{|y|}+C$. Next, for $t>0$ and $T=Nt\ge1$, we have $H(T,0)-H(0,0)=C_T(0)$ in the notation of Definition~\ref{st:3.7}, and Lemma~\ref{st:7.3} gives $\E[H(T,0)-H(0,0)]=gT$ and $\|H(T,0)-H(0,0)-gT\|_2\le Cq_T$. For $t<0$, by the stationarity of the increments of $H$, the random variable $H(0,0)-H(Nt,0)$ has the law of $C_{N|t|}(0)$, with the same consequences. Using also $H_N(0,y)=X_N(y)$ for $t=0$, we obtain $\E H_N(t,y)=0$ and, by \eqref{eq:13.3},
+\[
+\|H_N(t,y)\|_2\le C\sqrt{|y|}+C+CN^{-1/3}q_{N|t|}\le C\bigl(1+\sqrt{|y|}+|t|^{1/3}\bigr)
+\]
+for large $N$. By uniform integrability and \eqref{eq:13.18}, the random variable $\mathcal{H}(t,y)$ is integrable and $\E\mathcal{H}(t,y)=\lim\E H_N(t,y)=0$.
+
+\emph{Part~(f).} Fix $s<t$ and $x,y\in\R$, and let $A\ge\max(|s|,|t|)$ and $R\ge\max(|x|,|y|)$. We proceed in four steps.
+
+\emph{(f1)} We show that $\pi_N$ is measurable and that the sequence $(\pi_N)$ is tight. By Lemma~\ref{st:4.5}(vii), the geodesic $\pi^\circ$ from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$ is almost surely unique, and $\pi_N$ is its rescaling. For rational $\theta\in(s,t)$, let $f_\theta(z)=M_N(s,x;\theta,z)+M_N(\theta,z;t,y)$ for $z\in\R$. Every maximizer $z$ of $f_\theta$ yields, by concatenation and Lemma~\ref{st:13.6}, a geodesic through $(N\theta,N^{2/3}z)$. Since this geodesic is almost surely unique, $\pi_N(\theta)$ is almost surely the unique maximizer of $f_\theta$. Almost surely, $N\theta$ is not the time of a point of $\Pi$, the function $f_\theta$ is continuous (Lemma~\ref{st:4.5}(vi)), and $f_\theta(z)\to-\infty$ as $z\to\pm\infty$, by \eqref{eq:13.5} on $\bigcup_uG_N(u)$. Up to a null set, we therefore have
+\[
+\{\pi_N(\theta)\le a\}=\Bigl\{\sup_{z\le a,\,z\in\Q}f_\theta(z)\ge\sup_{z\in\Q}f_\theta(z)\Bigr\}\qquad\text{for } a\in\R,
+\]
+and $\pi_N(\theta)$ is measurable. Since $\pi_N$ is continuous, it is a random element of $C([s,t])$. By Lemma~\ref{st:13.7}, on $G_{N,A}(u)$ we have $\pi_N(s)=x$ and $\omega_{[s,t]}(\pi_N,r)\le C\lambda(\max(r,1/N))$. By the tightness criterion above, the sequence $(\pi_N)$ is tight, and so is $(\tilde M_N,\tilde H_N,\pi_N)$.
+
+\emph{(f2)} We show that the limits of $\pi_N$ are geodesics. Let $(M',\mathcal{H}',\gamma')$ be the limit in law along a subsequence of $N_k$. For a partition $s=\theta_0<\dots<\theta_m=t$ and $\epsilon\ge0$, let $\mathsf{P}_\epsilon$ be the set of $(\phi,\psi,\gamma)\in C(\mathcal{D})\times C(\R^2)\times C([s,t])$ with $\gamma(s)=x$ and $\gamma(t)=y$ and with
+\[
+\Bigl|\phi(s,x;t,y)-\sum_{i=1}^m\phi\bigl(\theta_{i-1},\gamma(\theta_{i-1});\theta_i,\gamma(\theta_i)\bigr)\Bigr|\le\epsilon.
+\]
+This set is closed, since for each $i$ the map that sends $(\phi,\gamma)$ to $\phi(\theta_{i-1},\gamma(\theta_{i-1});\theta_i,\gamma(\theta_i))$ is continuous. By Lemma~\ref{st:13.6}(ii) and Lemma~\ref{st:13.7}, on $G_{N,A}(u)$ the identity in the definition of $\mathsf{P}_0$ holds for $M_N$ and $\pi_N$, and $|\pi_N|\le R_1$. On $G_{N,A}(u)\cap\Omega_N$, where $\Omega_N$ is the event of Lemma~\ref{st:13.3} for the compact set $\mathcal{K}=\{(s,x;t,y)\}\cup\{(\theta_{i-1},z;\theta_i,z'):1\le i\le m,\ |z|,|z'|\le R_1\}$, for $\mathcal{K}'=\{(0,0)\}$ and for $\epsilon/(m+1)$, the triple $(\tilde M_N,\tilde H_N,\pi_N)$ lies in $\mathsf{P}_\epsilon$. By the portmanteau theorem, $\P((M',\mathcal{H}',\gamma')\in\mathsf{P}_\epsilon)\ge1-C_Ae^{-u}$ for all $u$. Letting $u\to\infty$ and $\epsilon\downarrow0$, we find that the identity holds almost surely. We take all partitions with rational interior points, and we approximate an arbitrary partition by these, keeping the endpoints $s,t$ fixed. Using the continuity of $M'$ on $\mathcal{D}$ and of $\gamma'$, we conclude that $\gamma'$ is almost surely a geodesic of $M'$ from $(s,x)$ to $(t,y)$.
+
+\emph{(f3)} We show that the maximizer at a fixed intermediate time is unique. Fix $r\in(s,t)$ and $b,R'>0$. Let $\mathsf{A}_{b,R'}$ be the set of $\phi\in C(\mathcal{D})$ for which there exist $z_1,z_2\in[-R',R']$ with $|z_1-z_2|\ge b$ and $\phi(s,x;r,z_i)+\phi(r,z_i;t,y)=\phi(s,x;t,y)$ for $i=1,2$. Since the set of such pairs $(z_1,z_2)$ is compact, the continuity of the evaluations implies that $\mathsf{A}_{b,R'}$ is closed. For $\eta>0$, let $\mathsf{O}_\eta$ be the set of $\phi\in C(\mathcal{D})$ for which there exist $z_1,z_2\in(-R'-1,R'+1)$ with $|z_1-z_2|>b/2$ and $\phi(s,x;r,z_i)+\phi(r,z_i;t,y)>\phi(s,x;t,y)-\eta$ for $i=1,2$. The set $\mathsf{O}_\eta$ is open, since the same points $z_1,z_2$ work after a small uniform perturbation of $\phi$ on the compact set $\mathcal{K}_*=\{(s,x;t,y)\}\cup\{(s,x;r,z),(r,z;t,y):|z|\le R'+1\}$. Further, $\mathsf{A}_{b,R'}\subset\mathsf{O}_\eta$. On $\Omega_N(\mathcal{K}_*,\{(0,0)\},\eta/3)$, if $\tilde M_N\in\mathsf{O}_\eta$, then the corresponding points $z_1,z_2$ satisfy
+\[
+M_N(s,x;r,z_i)+M_N(r,z_i;t,y)>M_N(s,x;t,y)-2\eta\qquad\text{for } i=1,2.
+\]
+Concatenating geodesics from $(Ns,N^{2/3}x)$ to $(Nr,N^{2/3}z_i)$ and from there to $(Nt,N^{2/3}y)$, we obtain two paths $\gamma_1,\gamma_2$ from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$ with losses
+\[
+N^{1/3}\bigl[M_N(s,x;t,y)-M_N(s,x;r,z_i)-M_N(r,z_i;t,y)\bigr]<2\eta N^{1/3}
+\]
+and with $|\gamma_1(Nr)-\gamma_2(Nr)|>N^{2/3}b/2$. We apply Corollary~\ref{st:10.5}(b), in its unconditional form, to the point-to-point problem from $(Ns,N^{2/3}x)$ to $(Nt,N^{2/3}y)$, with the interval $[Ns,Nt]$ in place of $I$ and the intermediate time $Nr$. Since the two paths have the same endpoints, the difference of their displacements at $Nr$ from their chords equals $\gamma_1(Nr)-\gamma_2(Nr)$. Further, the quantity $J_*=1/(N(r-s))+1/(N(t-r))$ of Corollary~\ref{st:10.5}(b) satisfies $1/J_*\le N(t-s)$. We conclude that the event $\{\tilde M_N\in\mathsf{O}_\eta\}\cap\Omega_N(\mathcal{K}_*,\{(0,0)\},\eta/3)$ is contained in the event of Corollary~\ref{st:10.5}(b) with $2\eta N^{1/3}$ in place of $m$ and $N^{2/3}b/2$ in place of $R$, whose probability is at most $2^{10}\cdot2\eta N^{1/3}\cdot N(t-s)/(N^{2/3}b/2)^2=2^{13}\eta(t-s)/b^2$, where $2^{10}$ is the constant of Corollary~\ref{st:10.5}. This bound does not depend on $N$. By the portmanteau theorem,
+\begin{align*}
+\P(M\in\mathsf{A}_{b,R'})\le\P(M\in\mathsf{O}_\eta)&\le\liminf_N\P(\tilde M_N\in\mathsf{O}_\eta)\\
+&\le\limsup_N\P\bigl(\Omega_N(\mathcal{K}_*,\{(0,0)\},\eta/3)^c\bigr)+\frac{2^{13}\eta(t-s)}{b^2}=\frac{2^{13}\eta(t-s)}{b^2}.
+\end{align*}
+Letting $\eta\downarrow0$ and taking the union over $b=1/n$ and $R'=n$ for $n\ge1$, we find that almost surely the maximizer in \eqref{eq:13.7} at the intermediate time $r$ is unique. This is a property of the law of $M$, and it holds almost surely simultaneously for all rational $r\in(s,t)$.
+
+\emph{(f4)} We prove that the geodesic of $M$ exists and is unique, and that $(\tilde M_N,\tilde H_N,\pi_N)$ converges. On the event of (f3) for all rational $r$, let $\gamma$ be a geodesic of $M$ from $(s,x)$ to $(t,y)$. Considering the partition $s<r<t$, we see that $\gamma(r)$ is a maximizer in \eqref{eq:13.7} at the intermediate time $r$. Two such geodesics therefore agree at all rational times, and since they are continuous, they coincide. For existence, let $(M',\mathcal{H}',\gamma')$ be as in (f2), and let $\mathsf{S}$ be the set of pairs $(\phi,\gamma)\in C(\mathcal{D})\times C([s,t])$ such that $\gamma$ is a geodesic of $\phi$ from $(s,x)$ to $(t,y)$. This set is closed. Given $m\ge1$, we choose a compact set $\mathsf{K}_m\subset C([s,t])$ with $\P(\gamma'\in\mathsf{K}_m)\ge1-1/m$. The set $\mathsf{S}_m$ of $\phi$ for which there exists $\gamma\in\mathsf{K}_m$ with $(\phi,\gamma)\in\mathsf{S}$ is closed, as we see by extracting a convergent subsequence of the corresponding functions $\gamma\in\mathsf{K}_m$. Since $M'$ has the law of $M$ and $(M',\gamma')\in\mathsf{S}$ almost surely by (f2), we have $\P(M\in\mathsf{S}_m)=\P(M'\in\mathsf{S}_m)\ge1-1/m$. Letting $m\to\infty$, we find that almost surely $M$ has a geodesic from $(s,x)$ to $(t,y)$.
+
+Finally, let $\nu_1,\nu_2$ be the laws of two subsequential limits in law of $(\tilde M_N,\tilde H_N,\pi_N)$. The marginal of each $\nu_i$ on the first two coordinates is the law $\mu$ of $(M,\mathcal{H})$. Using regular conditional laws (Lemma~\ref{st:A.7}(ii)), we write $\nu_i(\dd\phi\,\dd\psi\,\dd\gamma)=\mu(\dd\phi\,\dd\psi)\kappa_i(\phi,\psi;\dd\gamma)$, and we construct $(M',\mathcal{H}',\gamma_1,\gamma_2)$ with law
+\[
+\mu(\dd\phi\,\dd\psi)\,\kappa_1(\phi,\psi;\dd\gamma_1)\,\kappa_2(\phi,\psi;\dd\gamma_2).
+\]
+Then $(M',\mathcal{H}',\gamma_i)$ has law $\nu_i$. By (f2), applied to the subsequential limit with law $\nu_i$, and since $\mathsf{S}$ is closed, almost surely both $\gamma_1$ and $\gamma_2$ are geodesics of $M'$. The event of (f3) for all rational $r$ is the complement of the countable union of the closed sets $\{\phi\in\mathsf{A}_{b,R'}\}$, with $r,b,R'$ rational, for the respective intermediate times. Since $M'$ has the law of $M$, this event has probability one for $M'$ as well, and by the uniqueness proved above, $\gamma_1=\gamma_2$ almost surely. We conclude that $\nu_1=\nu_2$. Since every subsequence of $N_k$ has a further subsequence along which the triple converges in law, the triple converges in law along $N_k$. Its limit is $(M,\mathcal{H},\gamma)$, where $\gamma$ is the almost surely unique geodesic of $M$ from $(s,x)$ to $(t,y)$. The same argument applies jointly to countably many pairs of points.
+
+\emph{Part~(g).} Fix $s<t$ and $y\in\R$, and let $d=t-s$ and let $A\ge\max(|s|,|t|)$ be an integer. We work on the event of probability one on which \eqref{eq:13.8} holds and, by Step~1, $M\in\mathsf{F}_{A,u}$ and $\mathcal{H}\in\mathsf{G}_{A,u,\beta}$ for some $u,\beta$. For $p\in\R$, let
+\[
+O_p(x)=\mathcal{H}(s,x)+M(s,x;t,y)+p(x-y)\quad\text{for } x\in\R\qquad\text{and}\qquad\Phi(p)=\max_{x\in\R}O_p(x).
+\]
+By \eqref{eq:13.9} and the growth bound for $\mathcal{H}$, we have $O_p(x)\to-\infty$ as $|x|\to\infty$ faster than any linear function; the maximum is therefore attained, and $\Phi$ is finite. As a supremum of affine functions of $p$, the function $\Phi$ is convex. If $\Phi$ is differentiable at $p$, then $O_p$ has a unique maximizer. Indeed, if $x_1\neq x_2$ both maximize $O_p$, then $\Phi(p')\ge O_{p'}(x_i)=\Phi(p)+(p'-p)(x_i-y)$ for all $p'\in\R$ and $i=1,2$. Then $x_1-y$ and $x_2-y$ are both subgradients of $\Phi$ at $p$, which contradicts the differentiability of $\Phi$ at $p$.
+
+We next show that the probability that $O_p$ has several maximizers does not depend on $p$. Substituting $x=z+pd$, we complete the square:
+\[
+-\frac{(y-z-pd)^2}{2d}+p(z+pd-y)=-\frac{(y-z)^2}{2d}+\frac{p^2d}{2}.
+\]
+This identity gives $O_p(z+pd)=\mathcal{H}(s,pd)+p^2d/2+\Psi_p(z)$, where
+\[
+\Psi_p(z)=\bigl[\mathcal{H}(s,z+pd)-\mathcal{H}(s,pd)\bigr]+K(s,z+pd;t,y)-\frac{(y-z)^2}{2d}.
+\]
+The first bracket is a function of the process $\mathcal{H}(s,\cdot)-\mathcal{H}(s,0)$, and $K(s,\cdot+pd;t,y)$ is a function of the restriction of $M$ to $\mathcal{D}[s,\infty)$; by part~(e), they are independent. By part~(e) again, the process $\mathcal{H}(s,\cdot)-\mathcal{H}(s,0)$ has the law of $X$. Since $X$ has stationary increments, the law of the first bracket, as a process in $z$, does not depend on $p$. By the invariance under shears in part~(c), with $a=pt$ and $b=-p$, for which $a+bs=pd$ and $a+bt=0$, the process $z\mapsto K(s,z+pd;t,y)$ has the law of $z\mapsto K(s,z;t,y)$. Since the two terms are independent, $\Psi_p$ has the law of $\Psi_0$ as a random element of $C(\R)$. Let $\mathsf{Mult}\subset C(\R)$ be the set of functions that attain their supremum at two or more points. Using rational points and the compactness of the intervals $[-n,n]$, we can write $\mathsf{Mult}$ as a countable union of countable intersections of countable unions of sets of the form $\{f:f(z_1)>\sup_\Q f-1/k,\ f(z_2)>\sup_\Q f-1/k\}$. Here $z_1,z_2$ are rational points of $[-n,n]$ at distance at least $1/m$ from each other. In particular, $\mathsf{Mult}$ is measurable. Since $O_p$ has several maximizers if and only if $\Psi_p\in\mathsf{Mult}$, the probability $\varrho=\P(\Psi_p\in\mathsf{Mult})$ does not depend on $p$.
+
+We now apply Fubini's theorem. The function $\Phi(p)=\sup_{x\in\Q}O_p(x)$ is measurable in $\omega$ and continuous in $p$, and it is therefore jointly measurable. So is the set $\mathsf{Nd}$ of pairs $(\omega,p)$ such that $\Phi$ is not differentiable at $p$, since the one-sided derivatives of a convex function are monotone limits of difference quotients with steps $1/n$. For each $\omega$, the section of $\mathsf{Nd}$ is countable. Therefore
+\[
+\varrho=\int_0^1\P(\Psi_p\in\mathsf{Mult})\,\dd p\le\int_0^1\P\bigl((\cdot,p)\in\mathsf{Nd}\bigr)\,\dd p=\E\operatorname{Leb}\bigl\{p\in[0,1]:(\omega,p)\in\mathsf{Nd}\bigr\}=0.
+\]
+With $p=0$, this is the claim. By the same description, the event that the maximizer is unique is measurable with respect to $(M,\mathcal{H})$, and the statement is a property of the law of $(M,\mathcal{H})$.
+
+\emph{Part~(h).} Fix $j\ge1$. By Proposition~\ref{st:3.4}(b), the semi-infinite geodesic $\gamma^j$ ending at $(Nt_j,N^{2/3}y_j)$ is almost surely unique, its restriction to each interval $[\theta',Nt_j]$ is a geodesic, and it satisfies
+\[
+H(Nt_j,N^{2/3}y_j)=H\bigl(\theta',\gamma^j(\theta')\bigr)+F_{\theta',Nt_j}\bigl(\gamma^j(\theta'),N^{2/3}y_j\bigr)\qquad\text{for } \theta'<Nt_j.
+\]
+Further, if $x'$ attains the maximum in Proposition~\ref{st:3.4}(a) for $(s',t',y')$ and $\pi$ is a geodesic from $(s',x')$ to $(t',y')$, then the concatenation of a semi-infinite geodesic ending at $(s',x')$ with $\pi$ is a semi-infinite geodesic ending at $(t',y')$. Let $\theta<t_j$ be rational. By the last display and \eqref{eq:13.16} with $s_0=\theta$, the point $\Gamma^j_N(\theta)$ maximizes the function $x\mapsto X^\theta_N(x)+M_N(\theta,x;t_j,y_j)$. If this function had another maximizer $x'$, then the previous sentence would give a semi-infinite geodesic ending at $(Nt_j,N^{2/3}y_j)$ that differs from $\gamma^j$ at the time $N\theta$. Since $\gamma^j$ is almost surely unique, $\Gamma^j_N(\theta)$ is almost surely the unique maximizer of this function. This function is almost surely continuous (Proposition~\ref{st:3.4}(c) and Lemma~\ref{st:4.5}(vi)), and it almost surely tends to $-\infty$ as $x\to\pm\infty$, since $X^\theta_N(x)/x\to0$ as $|x|\to\infty$ by Proposition~\ref{st:3.4}(c), and by \eqref{eq:13.5} on $\bigcup_{u\in\N}G_N(u)$. As in (f1), it follows that $\Gamma^j_N$ is a random element of $C((-\infty,t_j])$. In rescaled form, we have
+\begin{equation}\label{eq:13.19}
+H_N(t_j,y_j)=H_N\bigl(\theta,\Gamma^j_N(\theta)\bigr)+M_N\bigl(\theta,\Gamma^j_N(\theta);t_j,y_j\bigr)\qquad\text{for all } \theta<t_j.
+\end{equation}
+
+\emph{Tightness.} Let $a\ge1$. By Proposition~\ref{st:5.2}(d), applied to the semi-infinite geodesic ending at the deterministic point $(Nt_j,N^{2/3}y_j)$ over the time interval $[N(t_j-a),Nt_j]$, and by \eqref{eq:13.3}, we have
+\[
+\Bigl\|\sup_{[t_j-a,t_j]}|\Gamma^j_N-y_j|\Bigr\|_{\psi_2}\le CN^{-2/3}B_{Na}\le Ca^{2/3}.
+\]
+By Lemma~\ref{st:A.1}(ii), this implies that
+\begin{equation}\label{eq:13.20}
+\P\Bigl(\sup_{[t_j-a,t_j]}|\Gamma^j_N-y_j|>\rho\Bigr)\le2\exp\bigl(-\rho^2/(Ca^{4/3})\bigr)\qquad\text{for } \rho>0.
+\end{equation}
+On the event that this supremum is at most $\rho$, intersected with $G_{N,A}(u)$ for some $A\ge|t_j|+a$, the restriction of $\Gamma^j_N$ to $[t_j-a,t_j]$ is a rescaled geodesic with endpoints bounded in absolute value by $\rho+|y_j|$ and with duration $a\ge1$. By Lemma~\ref{st:13.7}, its modulus of continuity satisfies $\omega_{[t_j-a,t_j]}(\Gamma^j_N,r)\le C\lambda(\max(r,1/N))$. By the tightness criterion above, the sequence $(\Gamma^j_N)$ is tight in $C((-\infty,t_j])$, and by (f1) and part~(a), the whole family in the statement is tight in the countable product.
+
+\emph{The identity \eqref{eq:13.10} and the growth of $\Gamma^j$.} Let $(M',\mathcal{H}',(\Gamma'^j)_j,(\gamma'^i)_i)$ be a subsequential limit in law. For fixed $\theta<t_j$ and $\epsilon>0$, the set of $(\phi,\psi,\Gamma)$ with $\Gamma(t_j)=y_j$ and
+\[
+\bigl|\psi(t_j,y_j)-\psi\bigl(\theta,\Gamma(\theta)\bigr)-\phi\bigl(\theta,\Gamma(\theta);t_j,y_j\bigr)\bigr|\le\epsilon
+\]
+is closed. By \eqref{eq:13.19}, \eqref{eq:13.20} and Lemma~\ref{st:13.3}, applied to the compact sets $\{(\theta,z;t_j,y_j):|z|\le\rho'\}\subset\mathcal{D}$ and $\{(t_j,y_j)\}\cup(\{\theta\}\times[-\rho',\rho'])\subset\R^2$, the family $(\tilde M_N,\tilde H_N,\Gamma^j_N)$ lies in this set with probability at least $1-\P(|\Gamma^j_N(\theta)|>\rho')-o(1)$, which is arbitrarily close to one for large $\rho'$. By the portmanteau theorem, the identity \eqref{eq:13.10}, with $(M',\mathcal{H}',\Gamma'^j)$ in place of $(M,\mathcal{H},\Gamma^j)$, holds almost surely at $\theta$. Then it holds almost surely at all rational $\theta<t_j$ simultaneously, and at all $\theta<t_j$ by the continuity of $M'$ and $\mathcal{H}'$ and of $\Gamma'^j$. Next, since the set $\{\Gamma:\sup_{[t_j-a,t_j]}|\Gamma-y_j|>\rho\}$ is open, the portmanteau theorem shows that \eqref{eq:13.20} holds for $\Gamma'^j$ in place of $\Gamma^j_N$. With $a=2^k$ and $\rho=\epsilon2^k$, the right side of \eqref{eq:13.20} is summable in $k$. By the Borel--Cantelli lemma, almost surely $\sup_{[t_j-2^k,t_j]}|\Gamma'^j-y_j|\le\epsilon2^k$ for all large $k$. This implies that $\limsup_{\theta\to-\infty}|\Gamma'^j(\theta)|/|\theta|\le2\epsilon$. Since $\epsilon>0$ is arbitrary, $\Gamma'^j(\theta)/\theta\to0$ as $\theta\to-\infty$.
+
+\emph{Identification of the limit.} By \eqref{eq:13.10} and \eqref{eq:13.8}, for every $\theta<t_j$, the point $\Gamma'^j(\theta)$ is a maximizer in \eqref{eq:13.8} for $(s,t,y)=(\theta,t_j,y_j)$. Let $\nu_1,\nu_2$ be two subsequential limit laws. As in (f4), using regular conditional laws given the first two coordinates, we construct a random element $(M',\mathcal{H}',\xi_1,\xi_2)$ such that $(M',\mathcal{H}',\xi_l)$ has the law $\nu_l$ for $l=1,2$. By part~(g), applied to the pair $(M',\mathcal{H}')$, which has the law of $(M,\mathcal{H})$, for each rational $\theta<t_j$ the maximizer in \eqref{eq:13.8} for $(s,t,y)=(\theta,t_j,y_j)$ is almost surely unique. The coordinates of $\xi_1$ and $\xi_2$ that correspond to $\Gamma^j$ therefore agree at all rational $\theta$, and by continuity everywhere; the coordinates that correspond to the geodesics agree by (f4). We conclude that $\nu_1=\nu_2$, the family converges in law along $N_k$, and its law is determined by the law of $(M,\mathcal{H})$. This completes the proof of Theorem~\ref{st:13.5}.
+\end{proof}
