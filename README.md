@@ -54,6 +54,6 @@ The full record, with every draft and the time each result was found, is in [KPZ
 
 Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
 
-## Authors
+## Contributors
 
 Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang.
