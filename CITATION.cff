@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: >-
+  The texts in this repository are AI-generated and no person has verified them.
+  Do not cite them as papers by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang,
+  who ran the AI agents and released the texts but are not their authors.
+  Cite each text as described in the README, under "How to cite these texts".
+title: "KPZ universality: AI-generated, unverified proofs"
+type: dataset
+authors:
+  - name: "AI-generated text, unverified"
+abstract: >-
+  AI-generated proposed proofs, not verified by any person, of convergence to the
+  directed landscape for planar last-passage and first-passage percolation with
+  some general weights and for the Burgers equation with Poisson forcing.
+  Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang.
+url: "https://github.com/nitromannitol/KPZ-universality"
+repository-code: "https://github.com/nitromannitol/KPZ-universality"
+date-released: "2026-12-16"
+keywords:
+  - AI-generated
+  - unverified

@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
 \usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Strong KPZ universality for last-passage percolation},pdfauthor={AI-generated text, produced under the direction of A. Bou-Rabee, Z. Yang and L. Zhang; not verified by any person},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\hypersetup{pdftitle={Strong KPZ universality for last-passage percolation},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
 
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
@@ -29,7 +29,7 @@
 
 \usepackage{xcolor}
 \usepackage{eso-pic}
-\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see the notice on page 1}}}}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
 
 \begin{document}
 
@@ -43,7 +43,10 @@ This AI-generated text, which no person has verified, gives a proposed proof tha
 
 \begin{center}
 \fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
-\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by other AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang, who chose the problems, ran the AI agents and released the result. They are not its authors and do not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked; the full record is at \url{https://github.com/nitromannitol/KPZ-universality-history}. This version: 16 December 2026.}}
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by other AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang, who chose the problems, ran the AI agents and released the result. They are not its authors and do not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked; the full record is at \url{https://github.com/nitromannitol/KPZ-universality-history}. This version: 16 December 2026.\par\medskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, Yang and Zhang. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Strong KPZ universality for last-passage percolation.} Produced with AI agents run by A.~Bou-Rabee, Z.~Yang and L.~Zhang. Version of 16 December 2026. \url{https://github.com/nitromannitol/KPZ-universality}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
 \end{center}
 \tableofcontents
 
@@ -71,6 +74,19 @@ This AI-generated text, which no person has verified, gives a proposed proof tha
 \textbf{What has been checked.} Only AI checks: ten reviews by Codex agents and fifteen by Claude Opus 5.5 agents of an earlier draft of the same result (\texttt{checks/lpp-laws-*.md}), which left some long arguments and external inputs unchecked; the comparison of this text with its source; and an AI-written Lean formalization that reaches Theorem~1.1 assuming three published results, which also found that a change of coordinates on page 88 of the source misses a factor $1+\rho$ in its constant term. The rewriting agent listed 2 places where it suspected an error (\texttt{work/latex-rewrite/lpp/NOTES.md}). None of these has been repaired in this text, and no person has examined them.
 
 \textbf{What the people named on the first page did.} They chose the problems, ran and directed the AI agents, combined their drafts and released this text. They have not verified the proofs and are not the authors of this text. It will not be posted to arXiv. If people come to understand the arguments, a human-written exposition, with its own authors, would cite this text and the people who produced it. The models used at each step are named in the history repository where they are recorded.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, Yang and Zhang. They are not its authors. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{kpz-ai-lpp,
+  author       = {{AI-generated text, unverified}},
+  title        = {Strong {KPZ} universality for last-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee,
+                  Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
 
 
 \input{bibliography}

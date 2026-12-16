@@ -1,6 +1,6 @@
 # KPZ universality: AI-generated, unverified proofs
 
-> **AI-generated and unverified.** Every text in this repository was written by AI models and has been checked only by other AI models. No person has verified any of the proofs. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the AI agents and released the texts. They are not the authors of these texts and do not take responsibility for their correctness or clarity. They are responsible for this README and for the decision to release the texts.
+> **AI-generated and unverified.** Every text in this repository was written by AI models and has been checked only by other AI models. No person has verified any of the proofs. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the AI agents and released the texts. They are not the authors of these texts and do not take responsibility for their correctness or clarity. They are responsible for this README and for the decision to release the texts. Do not cite the texts as papers by them: see [How to cite these texts](#how-to-cite-these-texts).
 
 This repository contains AI-generated proposed proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing. AI agents run by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang produced them between November and 13 December 2026. These are preliminary texts, which will be updated.
 
@@ -14,7 +14,7 @@ The complete record of how these results were found is public in **[KPZ-universa
 | [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 248 | [LaTeX](fpp/paper.tex) | No |
 | [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 331 | [LaTeX](burgers/paper.tex) | No |
 
-Each PDF lists no authors. Its first page carries the notice above, every page carries the line "AI-generated text, not verified by any person", and a final section, *Provenance of this text*, says how it was produced and what has been checked. Phrases such as "we prove" in the texts are the models' wording and are claims, not verified results.
+Each PDF lists no authors. Its first page carries the notice above and says how to cite the text. Every page carries the line "AI-generated text, not verified by any person". A final section, *Provenance of this text*, says how the text was produced and what has been checked, and gives a BibTeX entry. Phrases such as "we prove" in the texts are the models' wording and are claims, not verified results.
 
 Each folder holds the LaTeX source, which compiles with `latexmk -pdf paper.tex`. These versions replaced the PDFs first posted here on 13 December, which had no LaTeX source. AI agents rebuilt each paper in LaTeX from its PDF, keeping every statement, formula, proof step and number and rewriting the prose to be plainer. Then other AI agents compared every statement, display and proof step with the original. The first versions, the comparisons and the lists of suspected errors the agents found are in the history repository, in [work/latex-rewrite](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/latex-rewrite).
 
@@ -54,11 +54,41 @@ We find that the overall strategy and many of the ideas come from the literature
 
 The full record, with every draft and the time each result was found, is in [KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history); its [HISTORY.md](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md) gives the dated account.
 
-## Posting and citing
+## How to cite these texts
+
+Do not cite these texts as papers by Bou-Rabee, Yang and Zhang. They are not the authors. Cite each text as AI-generated, with the repository and the version date. For example:
+
+> AI-generated text, unverified. *Strong KPZ universality for last-passage percolation.* Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026. https://github.com/nitromannitol/KPZ-universality
+
+```bibtex
+@misc{kpz-ai-lpp,
+  author       = {{AI-generated text, unverified}},
+  title        = {Strong {KPZ} universality for last-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}
+
+@misc{kpz-ai-fpp,
+  author       = {{AI-generated text, unverified}},
+  title        = {Strong {KPZ} universality for planar first-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}
+
+@misc{kpz-ai-burgers,
+  author       = {{AI-generated text, unverified}},
+  title        = {Convergence from the {B}urgers equation to the directed landscape},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}
+```
+
+The double braces around the author make BibTeX print it as a single label. The same reference is on the first page of each PDF, and the BibTeX entry is in its last section.
 
 These texts will not be posted to arXiv. If we come to understand the arguments, we will write a human exposition, with its own authors, that cites these texts and the people who produced them.
-
-To cite a text here, cite it as AI-generated, for example: *Strong KPZ universality for last-passage percolation*, AI-generated text produced under the direction of A. Bou-Rabee, Z. Yang and L. Zhang, not verified by any person, https://github.com/nitromannitol/KPZ-universality, version of 16 December 2026.
 
 ## License
 
