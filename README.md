@@ -1,22 +1,26 @@
-# KPZ universality
+# KPZ universality: AI-generated, unverified proofs
 
-This repository contains proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing, obtained by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang using a combination of AI models. The three of us directed the project; AI agents wrote the proofs.
+> **AI-generated and unverified.** Every text in this repository was written by AI models and has been checked only by other AI models. No person has verified any of the proofs. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the AI agents and released the texts. They are not the authors of these texts and do not take responsibility for their correctness or clarity. They are responsible for this README and for the decision to release the texts.
 
-**Every proof here was written by AI agents and has been checked only by AI agents.** No person has yet verified any of them in full. These are preliminary versions of the papers, which will be updated.
+This repository contains AI-generated proposed proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing. AI agents run by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang produced them between November and 13 December 2026. These are preliminary texts, which will be updated.
 
 The complete record of how these results were found is public in **[KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history)**: every draft, agent log, referee report, failed attempt and simulation, with a [dated history](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md).
 
-## The papers
+## The texts
 
-| Paper | Pages | Source |
-|---|---|---|
-| [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 200 | [LaTeX](lpp/paper.tex) |
-| [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 247 | [LaTeX](fpp/paper.tex) |
-| [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 330 | [LaTeX](burgers/paper.tex) |
+| Text (AI-generated, unverified) | Pages | Source | Checked by a person |
+|---|---|---|---|
+| [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 201 | [LaTeX](lpp/paper.tex) | No |
+| [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 248 | [LaTeX](fpp/paper.tex) | No |
+| [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 331 | [LaTeX](burgers/paper.tex) | No |
+
+Each PDF lists no authors. Its first page carries the notice above, every page carries the line "AI-generated text, not verified by any person", and a final section, *Provenance of this text*, says how it was produced and what has been checked. Phrases such as "we prove" in the texts are the models' wording and are claims, not verified results.
 
 Each folder holds the LaTeX source, which compiles with `latexmk -pdf paper.tex`. These versions replaced the PDFs first posted here on 13 December, which had no LaTeX source. AI agents rebuilt each paper in LaTeX from its PDF, keeping every statement, formula, proof step and number and rewriting the prose to be plainer. Then other AI agents compared every statement, display and proof step with the original. The first versions, the comparisons and the lists of suspected errors the agents found are in the history repository, in [work/latex-rewrite](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/latex-rewrite).
 
-## Main results
+## Claimed results (AI-generated, unverified)
+
+The statements below are what the texts claim. No person has verified them.
 
 ### 1. Last-passage percolation
 
@@ -28,7 +32,7 @@ First-passage percolation on $\mathbb Z^2$ with independent, identically distrib
 
 ### 3. The Burgers equation
 
-The inviscid Burgers equation with Poisson space-time forcing, in the variational formulation of Bakhtin, Cator and Khanin ([arXiv:1205.6721](https://arxiv.org/abs/1205.6721)). Under the KPZ $1:2:3$ scaling, the optimal score between two points converges to the directed landscape. This holds jointly with the convergence of the global solution of Bakhtin, Cator and Khanin, whose spatial increments converge to Brownian motion. The fluctuation exponents are $1/3$ and $2/3$. These results answer the question of Bakhtin, Cator and Khanin and prove the Brownian behavior of the global solution conjectured by Bakhtin and Khanin.
+The inviscid Burgers equation with Poisson space-time forcing, in the variational formulation of Bakhtin, Cator and Khanin ([arXiv:1205.6721](https://arxiv.org/abs/1205.6721)). Under the KPZ $1:2:3$ scaling, the optimal score between two points converges to the directed landscape. This holds jointly with the convergence of the global solution of Bakhtin, Cator and Khanin, whose spatial increments converge to Brownian motion. The fluctuation exponents are $1/3$ and $2/3$. If correct, these results would answer the question of Bakhtin, Cator and Khanin and prove the Brownian behavior of the global solution conjectured by Bakhtin and Khanin.
 
 ## Work in progress
 
@@ -50,10 +54,16 @@ We find that the overall strategy and many of the ideas come from the literature
 
 The full record, with every draft and the time each result was found, is in [KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history); its [HISTORY.md](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md) gives the dated account.
 
+## Posting and citing
+
+These texts will not be posted to arXiv. If we come to understand the arguments, we will write a human exposition, with its own authors, that cites these texts and the people who produced them.
+
+To cite a text here, cite it as AI-generated, for example: *Strong KPZ universality for last-passage percolation*, AI-generated text produced under the direction of A. Bou-Rabee, Z. Yang and L. Zhang, not verified by any person, https://github.com/nitromannitol/KPZ-universality, version of 16 December 2026.
+
 ## License
 
 Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
 
-## Contributors
+## Directed by
 
-Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang.
+Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the AI agents. They chose the problems, ran the agents, combined drafts and released the texts; the History section above says who did what. They have not verified the proofs.

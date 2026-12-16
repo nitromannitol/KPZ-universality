@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
 \usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdftitle={Strong KPZ universality for last-passage percolation},pdfauthor={Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang}}
+\hypersetup{pdftitle={Strong KPZ universality for last-passage percolation},pdfauthor={AI-generated text, produced under the direction of A. Bou-Rabee, Z. Yang and L. Zhang; not verified by any person},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
 
 \numberwithin{equation}{section}
 \setcounter{tocdepth}{1}
@@ -27,18 +27,24 @@
 \DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\supp}{supp}
 
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see the notice on page 1}}}}
+
 \begin{document}
 
 \title{Strong KPZ universality for last-passage percolation}
-\author{Ahmed Bou-Rabee}
-\author{Zongrui Yang}
-\author{Lingfu Zhang}
 
 \begin{abstract}
-We prove that the passage values of planar last-passage percolation with independent, identically distributed vertex weights converge to the directed landscape under the KPZ scaling, jointly in all starting and ending points. In particular, the diagonal passage value has GUE Tracy--Widom fluctuations. We assume that the weights have bounded interval support, a log-concave distribution function and a density in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are included. The curvature of the shape function and the variance per unit length of the Busemann function determine the scaling constants. We also prove that the shape function on the unit simplex has a locally H\"older continuous, strictly negative second derivative in the interior.
+This AI-generated text, which no person has verified, gives a proposed proof that the passage values of planar last-passage percolation with independent, identically distributed vertex weights converge to the directed landscape under the KPZ scaling, jointly in all starting and ending points. In particular, the diagonal passage value would have GUE Tracy--Widom fluctuations. The text assumes that the weights have bounded interval support, a log-concave distribution function and a density in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are included. The curvature of the shape function and the variance per unit length of the Busemann function determine the scaling constants. The text also claims that the shape function on the unit simplex has a locally H\"older continuous, strictly negative second derivative in the interior.
 \end{abstract}
 
 \maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by other AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang, who chose the problems, ran the AI agents and released the result. They are not its authors and do not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked; the full record is at \url{https://github.com/nitromannitol/KPZ-universality-history}. This version: 16 December 2026.}}
+\end{center}
 \tableofcontents
 
 \input{sections/sec01}
@@ -55,6 +61,17 @@ We prove that the passage values of planar last-passage percolation with indepen
 \input{sections/sec12}
 \input{sections/sec13}
 \input{sections/sec14}
+
+\section*{Provenance of this text}
+
+\textbf{How the mathematics was produced.} The results were obtained between November and 13 December 2026 by AI agents run by the three people named on the first page. On 12 December an agent run by Bou-Rabee (OpenAI GPT-6.3 Astra, through Codex) wrote a proof that the Busemann increments converge to Brownian motion for uniform weights on $[0,1]$. The same day agents run by Zhang (GPT-6.3 Astra) combined that proof with Yang's AI-generated work on the Burgers equation and obtained convergence to the directed landscape. Agents run by Yang then wrote the 173-page version from which this text was made.
+
+\textbf{This text.} On 13 December AI agents (Anthropic Claude Opus 5.5) rewrote that version in LaTeX, with the same statements, proofs and numbering and plainer prose, and another AI agent compared the two. The record is in \texttt{work/latex-rewrite} of the history repository.
+
+\textbf{What has been checked.} Only AI checks: ten reviews by Codex agents and fifteen by Claude Opus 5.5 agents of an earlier draft of the same result (\texttt{checks/lpp-laws-*.md}), which left some long arguments and external inputs unchecked; the comparison of this text with its source; and an AI-written Lean formalization that reaches Theorem~1.1 assuming three published results, which also found that a change of coordinates on page 88 of the source misses a factor $1+\rho$ in its constant term. The rewriting agent listed 2 places where it suspected an error (\texttt{work/latex-rewrite/lpp/NOTES.md}). None of these has been repaired in this text, and no person has examined them.
+
+\textbf{What the people named on the first page did.} They chose the problems, ran and directed the AI agents, combined their drafts and released this text. They have not verified the proofs and are not the authors of this text. It will not be posted to arXiv. If people come to understand the arguments, a human-written exposition, with its own authors, would cite this text and the people who produced it. The models used at each step are named in the history repository where they are recorded.
+
 
 \input{bibliography}
 

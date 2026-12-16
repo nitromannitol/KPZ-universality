@@ -10,7 +10,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns,shapes.geometric,fit,backgrounds}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
-\hypersetup{pdftitle={Convergence from the Burgers equation to the directed landscape},pdfauthor={Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang}}
+\hypersetup{pdftitle={Convergence from the Burgers equation to the directed landscape},pdfauthor={AI-generated text, produced under the direction of A. Bou-Rabee, Z. Yang and L. Zhang; not verified by any person},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -43,17 +43,24 @@
 
 \setlist[enumerate]{leftmargin=*}
 
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see the notice on page 1}}}}
+
 \begin{document}
 
 \title[Convergence from the Burgers equation to the directed landscape]{Convergence from the Burgers equation to the directed landscape}
 
-\author{Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang}
 
 \begin{abstract}
-We consider the inviscid Burgers equation in one space dimension with forcing given by a Poisson point process in space-time, in the variational formulation of Bakhtin, Cator and Khanin. We prove that the negative of the minimal action between two space-time points, rescaled according to the KPZ $1:2:3$ scaling, converges to the directed landscape. This holds jointly with the convergence of the global solution, whose spatial increments converge to a two-sided Brownian motion. We identify the joint limit law of the position and the action of the backward one-sided minimizer that ends at a given point, and we prove that the fluctuation exponents are $1/3$ and $2/3$.
+This AI-generated text, which no person has verified, considers the inviscid Burgers equation in one space dimension with forcing given by a Poisson point process in space-time, in the variational formulation of Bakhtin, Cator and Khanin. It gives a proposed proof that the negative of the minimal action between two space-time points, rescaled according to the KPZ $1:2:3$ scaling, converges to the directed landscape. This holds jointly with the convergence of the global solution, whose spatial increments converge to a two-sided Brownian motion. It also identifies the joint limit law of the position and the action of the backward one-sided minimizer that ends at a given point, and claims that the fluctuation exponents are $1/3$ and $2/3$.
 \end{abstract}
 
 \maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by other AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang, who chose the problems, ran the AI agents and released the result. They are not its authors and do not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and checked; the full record is at \url{https://github.com/nitromannitol/KPZ-universality-history}. This version: 16 December 2026.}}
+\end{center}
 
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -81,6 +88,17 @@ We consider the inviscid Burgers equation in one space dimension with forcing gi
 \input{sections/sec21}
 \appendix
 \input{sections/appendixA}
+
+\section*{Provenance of this text}
+
+\textbf{How the mathematics was produced.} The results were obtained between November and 13 December 2026 by AI agents run by Zongrui Yang. They first obtained the exponents $1/3$ and $2/3$ up to logarithmic corrections and then, with a newer model, convergence to the directed landscape. On 13 December they wrote the 285-page version from which this text was made.
+
+\textbf{This text.} On 13 December an AI agent (Anthropic Claude Opus 5.5) rewrote that version in LaTeX, with the same statements, proofs and numbering and plainer prose, and another AI agent compared the two. The record is in \texttt{work/latex-rewrite} of the history repository.
+
+\textbf{What has been checked.} Only AI checks: the comparison of this text with its source, which found eight differences (two changed claims about the literature in Section~2.11, one in a citation and five minor), since corrected. The rewriting agent listed 13 places where it suspected an error or found a symbol used with two meanings (\texttt{work/latex-rewrite/burgers/NOTES.md}). None of these has been repaired in this text, and no person has examined them.
+
+\textbf{What the people named on the first page did.} They chose the problems, ran and directed the AI agents, combined their drafts and released this text. They have not verified the proofs and are not the authors of this text. It will not be posted to arXiv. If people come to understand the arguments, a human-written exposition, with its own authors, would cite this text and the people who produced it. The models used at each step are named in the history repository where they are recorded.
+
 
 \input{bibliography}
 
