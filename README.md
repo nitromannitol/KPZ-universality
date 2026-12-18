@@ -2,7 +2,7 @@
 
 > **AI-generated and unverified.** Every text in this repository was written by AI models and has been checked only by other AI models. No person has verified any of the proofs. Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang directed the AI agents and released the texts. They are not the authors of these texts and do not take responsibility for their correctness or clarity. They are responsible for this README and for the decision to release the texts. Do not cite the texts as papers by them: see [How to cite these texts](#how-to-cite-these-texts).
 
-This repository contains AI-generated proposed proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing. AI agents run by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang produced them between November and 13 December 2026. These are preliminary texts, which will be updated.
+This repository contains AI-generated proposed proofs of convergence to the directed landscape of Dauvergne, Ortmann and Virág for planar last-passage and first-passage percolation with some general weights and for the Burgers equation with Poisson forcing. AI agents run by Ahmed Bou-Rabee, Zongrui Yang and Lingfu Zhang produced them between November and 13 December 2026. A shorter last-passage text for general weights was produced on 17 and 18 December 2026. These are preliminary texts, which will be updated.
 
 The complete record of how these results were found is public in **[KPZ-universality-history](https://github.com/nitromannitol/KPZ-universality-history)**: every draft, agent log, referee report, failed attempt and simulation, with a [dated history](https://github.com/nitromannitol/KPZ-universality-history/blob/main/HISTORY.md).
 
@@ -10,6 +10,7 @@ The complete record of how these results were found is public in **[KPZ-universa
 
 | Text (AI-generated, unverified) | Pages | Source | Checked by a person |
 |---|---|---|---|
+| [The directed landscape for last-passage percolation with general vertex weights](lpp-general/paper.pdf) | 68 | [LaTeX](lpp-general/paper.tex) | No |
 | [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 201 | [LaTeX](lpp/paper.tex) | No |
 | [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 248 | [LaTeX](fpp/paper.tex) | No |
 | [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 331 | [LaTeX](burgers/paper.tex) | No |
@@ -18,13 +19,17 @@ Each PDF lists no authors. Its first page carries the notice above and says how 
 
 Each folder holds the LaTeX source, which compiles with `latexmk -pdf paper.tex`. These versions replaced the PDFs first posted here on 13 December, which had no LaTeX source. AI agents rebuilt each paper in LaTeX from its PDF, keeping every statement, formula, proof step and number and rewriting the prose to be plainer. Then other AI agents compared every statement, display and proof step with the original. The first versions, the comparisons and the lists of suspected errors the agents found are in the history repository, in [work/latex-rewrite](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/latex-rewrite).
 
+The general-weights text in `lpp-general` is newer and self-contained. On 17 December 2026 AI agents wrote it in six rounds, and on 18 December an AI agent rewrote its exposition, replaced its proofs of standard results by citations and added an account of the main ideas. Its only checks are comparisons among the agents that wrote it and finite numerical tests. The record of the six rounds is in [work/track-kpz-clean](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/track-kpz-clean) of the history repository.
+
 ## Claimed results (AI-generated, unverified)
 
 The statements below are what the texts claim. No person has verified them.
 
 ### 1. Last-passage percolation
 
-Planar last-passage percolation with independent, identically distributed vertex weights. After a positive affine change, the weights are supported on $[0,1]$, their distribution function is log-concave, and their density lies in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are an example. The passage times, rescaled in each interior direction, converge to the directed landscape. The shape function restricted to the unit simplex has a locally Hölder continuous, strictly negative second derivative in the interior.
+**General weights** ([68-page text](lpp-general/paper.pdf)). Planar last-passage percolation with independent, identically distributed, nonconstant vertex weights $Y$. After a translation with $EY>0$ and $0<P(Y\le0)<1$, assume that there are $a\ge0$ and $C,c>0$ such that $P(Y>u+v+a)\le C\,P(Y>u)\,P(Y>v)$ and $P(Y\le-u-v)\le Ce^{-cv}P(Y\le-u)$ for all $u,v\ge0$. In every direction in which the shape function lies strictly below the essential supremum of $Y$, the rescaled passage values converge to the directed landscape, jointly in both endpoints; the shape function is twice continuously differentiable there with strictly negative second derivative; the directional Busemann limits exist; and when the diagonal direction is one of these directions, the diagonal passage value has GUE Tracy–Widom fluctuations. The assumptions hold for every nonconstant bounded law, including Bernoulli and other laws with atoms, and for Gaussian and exponential weights with independent bounded perturbations. The text also states that this convergence fails in the excluded directions and that tightness of the field requires $u^5P(|Y|>u)\to0$.
+
+**Log-concave weights** ([201-page text](lpp/paper.pdf)). Planar last-passage percolation with independent, identically distributed vertex weights. After a positive affine change, the weights are supported on $[0,1]$, their distribution function is log-concave, and their density lies in $L^{1+\eta}$ for some $\eta>0$. Uniform weights are an example. The passage times, rescaled in each interior direction, converge to the directed landscape. The shape function restricted to the unit simplex has a locally Hölder continuous, strictly negative second derivative in the interior.
 
 ### 2. First-passage percolation
 
@@ -61,6 +66,14 @@ Do not cite these texts as papers by Bou-Rabee, Yang and Zhang. They are not the
 > AI-generated text, unverified. *Strong KPZ universality for last-passage percolation.* Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026. https://github.com/nitromannitol/KPZ-universality
 
 ```bibtex
+@misc{kpz-ai-lpp-general,
+  author       = {{AI-generated text, unverified}},
+  title        = {The directed landscape for last-passage percolation with general vertex weights},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 18 December 2026},
+  year         = {2026}
+}
+
 @misc{kpz-ai-lpp,
   author       = {{AI-generated text, unverified}},
   title        = {Strong {KPZ} universality for last-passage percolation},
