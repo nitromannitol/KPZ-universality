@@ -1721,11 +1721,10 @@ Since $a_1<\rho$, both error terms and $k^{-\rho}$ are $o(a)$. Hence, for $|d|\g
 \emph{Step 5.} We prove that $D$ is locally H\"older continuous in the slope. For slopes $d<e$, use the same weights in the directional limits at the two slopes. The switching comparison used for those limits orders the uncentered increments on a layer. Hence the first norm of the difference of the centered increments over $n$ sites is at most $2n|d-e|$. By H\"older's inequality, together with the bound $C\sqrt n$ on the fourth moment in~\eqref{eq:oscrow}, the second norm of this difference is at most $C\sqrt n(\sqrt n|d-e|)^{\nf{1}{3}}$. Writing the difference of the squares in $V(n)$ as a product and applying the Cauchy--Schwarz inequality, we obtain $|V_e(n)-V_d(n)|/n\leq C(\sqrt n|d-e|)^{\nf{1}{3}}$, where $V_d$ and $V_e$ are the variances at the two slopes. Taking $n$ comparable to $|d-e|^{-1}$ in~\eqref{eq:variance} proves the local H\"older continuity of $D$.
 
 \section{Brownian motion and curvature}\label{sec:curvature}
-In this section we prove Proposition~\ref{prop:brownian}, which compares the stationary row with Brownian motion at a power rate. We then change the slope twice at one height and obtain the curvature of the shape together with the exponents of $A_T$ and $W_T$.
-
+In this section we prove Proposition~\ref{prop:brownian}, which compares the stationary row with Brownian motion at a power rate. In Section~\ref{sec:slopes} we then change the slope twice at one height, and we obtain the curvature of the shape together with the exponents of $A_T$ and $W_T$.
 
 \begin{proposition}\label{prop:brownian}
-Let $G$ be two-sided Brownian motion of variance rate $D(d)$, with independent halves and $G(0)=0$. For every function $\Phi$ of $2N+1$ coordinates that is one-Lipschitz in the supremum norm,
+Let $G$ be a two-sided Brownian motion with variance rate $D(d)$, with independent halves and $G(0)=0$. For every function $\Phi$ of $2N+1$ coordinates that is one-Lipschitz in the supremum norm,
 \begin{equation}\label{eq:rowclt}
  \left|\E\Phi\big((H_i-H_0-di)_{|i|\leq N}\big)-\E\Phi\big((G(i))_{|i|\leq N}\big)\right|
  \leq C\sqrt N\,N^{-\rho/4}\log(2+N)\,.
@@ -1733,83 +1732,82 @@ Let $G$ be two-sided Brownian motion of variance rate $D(d)$, with independent h
 In particular the estimate applies to maxima with arbitrary deterministic offsets.
 \end{proposition}
 
-The proof follows Lindeberg's replacement method~\citep{Lindeberg}. We move the last observed site one step at a time and compare each step with an independent Gaussian increment, using~\eqref{eq:ibp} and~\eqref{eq:comparison}.
+The proof follows Lindeberg's replacement method~\citep{Lindeberg}. We reveal the row one site at a time. By the integration formula~\eqref{eq:ibp} and the comparison~\eqref{eq:comparison}, each new increment acts on smooth tests like an independent Gaussian increment of variance $D/n$, up to a small error. Summing these errors over the sites, after reducing the test to a coarse grid and smoothing it, proves the proposition.
 
 \begin{proof}
-\emph{Step 1.} We compute the effect of moving the last observed site by one. Let $n=2N,\ Y_i=H_i-H_0-di$ and $h=d/\sqrt n$. For $-n<a_0<\cdots<a_{k-1}\leq j<n$ let
+\emph{Step 1.} We compute the effect of moving the last observed site by one. Let $n=2N$, $Y_i=H_i-H_0-di$ and $h=d/\sqrt n$. For $-n<a_0<\cdots<a_{k-1}\leq j<n$ and a profile $\eta$, let
 \begin{equation*}
  X_j=(Y_{a_0},\ldots,Y_{a_{k-1}},Y_j)/\sqrt n,\qquad
- z(Q)=(\mathcal Z_n(Q)_{a_0-1}-h,\ldots,\mathcal Z_n(Q)_{a_{k-1}-1}-h,\mathcal Z_n(Q)_j)\,.
+ z(\eta)=(\mathcal Z_n(\eta)_{a_0-1}-h,\ldots,\mathcal Z_n(\eta)_{a_{k-1}-1}-h,\mathcal Z_n(\eta)_j)\,.
 \end{equation*}
-Write $u$ for the last unit vector. Let $f$ be a smooth function of these $k+1$ sites, invariant under adding a constant, with bounded second and third derivatives. Use $\varphi=f_k\circ z$ in~\eqref{eq:ibp}, numbering arguments from zero. Along the translation the earlier sites already have the desired values. Modulo constants, the arguments are exactly $X_j+tJ_j u/\sqrt n$. Before translation $z(H)$ has the law of $X_{j+1}+hu$ modulo constants, by shifting all sites up one. Divide by $\sqrt n$, integrate the derivative and subtract the shift of the last coordinate. For $w(t)=f(X_{j+1}+thu)$ use $w'(1)-w(1)+w(0)=\int_0^1t w''(t)\dd t$. This gives
+Write $\mathbf 1_k$ for the last unit vector, and number the coordinates from zero. Let $g$ be a smooth function of these $k+1$ coordinates, invariant under adding a constant, with bounded second and third derivatives, and write $g_i$ and $g_{ik}$ for its partial derivatives. We use $\varphi=g_k\circ z$ in~\eqref{eq:ibp}. Along the translation, the earlier sites already have the desired values, and modulo constants the arguments are exactly $X_j+tJ_j\mathbf 1_k/\sqrt n$. Before the translation, $z(H)$ has the law of $X_{j+1}+h\mathbf 1_k$ modulo constants, as follows by shifting all sites up by one and using stationarity. We divide~\eqref{eq:ibp} by $\sqrt n$, integrate the derivative in $t$, and subtract the shift $h$ of the last coordinate. For $r(t)=g(X_{j+1}+th\mathbf 1_k)$ we use $r'(1)-r(1)+r(0)=\int_0^1t\, r''(t)\dd t$. This gives
 \begin{align*}
- \E[f(X_{j+1})-f(X_j)]
- &=\frac{d^2}{n}\int_0^1t\,\E f_{kk}(X_{j+1}+thu)\dd t
- -\frac1n\sum_{i<k}\mathcal D_{a_i-1,j}(f_{ik}\circ z)\,.
+ \E[g(X_{j+1})-g(X_j)]
+ &=\frac{d^2}{n}\int_0^1t\,\E g_{kk}(X_{j+1}+th\mathbf 1_k)\dd t
+ -\frac1n\sum_{i<k}\mathcal D_{a_i-1,j}(g_{ik}\circ z)\,.
 \end{align*}
 
-\emph{Step 2.} We compare one step with a Gaussian increment. Let $M_2$ bound the mixed entries $f_{ik}$ for $i<k$ and let $M_3$ bound the Lipschitz constants of all second partial derivatives in the supremum norm. Replace the measures by $q$ times the ordinary law using~\eqref{eq:comparison}. Since $\sum_{i<k} f_{ik}=-f_{kk}$, the main terms combine. Moving the last argument to $X_j$ costs at most $CM_3n^{-\nf{3}{2}}$ by the unit moment bound. The resulting coefficient is $D/(2n)$ by~\eqref{eq:variance}. A centered independent normal variable $\xi$ of variance $D/n$ gives the same term by Taylor's formula. Thus
+\emph{Step 2.} We compare one step with a Gaussian increment. Let $M_2$ bound the mixed derivatives $g_{ik}$ for $i<k$, and let $M_3$ bound the Lipschitz constants of all second partial derivatives, in the supremum norm. We replace the measures $\mathcal D_{a_i-1,j}$ by $q$ times the ordinary law, using~\eqref{eq:comparison}. Since $g$ is invariant under adding constants, $\sum_{i<k} g_{ik}=-g_{kk}$, so the main terms combine into a multiple of $\E g_{kk}$. Moving the last argument to $X_j$ costs at most $CM_3n^{-\nf{3}{2}}$, by the bound on the first moment of one increment. The resulting coefficient of $\E g_{kk}(X_j)$ is $(d^2+2q)/(2n)=D/(2n)$, by~\eqref{eq:variance}. A centered normal variable $\xi$ of variance $D/n$, independent of everything else, gives the same term by Taylor's formula. Hence
 \begin{align*}
- |\E f(X_{j+1})-\E f(X_j+\xi u)|
+ |\E g(X_{j+1})-\E g(X_j+\xi\mathbf 1_k)|
  \leq C\left(M_3 n^{-\nf{3}{2}}+
  \frac1n\sum_{i<k}\left[\frac{M_2}{(j-a_i+1)^\rho}+M_3 n^{-\nf{7}{16}}\right]\right)\,.
 \end{align*}
 
-\emph{Step 3.} We smooth the test and sum over the steps. Take a rounded uniform grid of $m+1$ sites including $-N,0,N$ with $m\asymp n^{\rho/2}$. On normalized heights subtract the value at zero from the list and extend by the nearest grid point before testing. This gives a translation-invariant test of Lipschitz constant two. Smooth it by adding independent normals of variance $\sigma^2$ at the grid sites, at expected cost at most $C\sigma\sqrt{\log(2m)}$ by the Gaussian tail bound.
+\emph{Step 3.} We reduce the test to a grid and smooth it. Take a rounded uniform grid of $m+1$ sites, including $-N$, $0$ and $N$, with $m\asymp n^{\rho/2}$. Apply the test to the normalized heights at the grid sites as follows: subtract the value at zero from the list, and extend the list to all sites by the value at the nearest grid site. This gives a test that is invariant under adding constants and has Lipschitz constant two. We smooth it by adding independent normal variables of variance $\sigma^2$ at the grid sites; by the Gaussian tail bound, this costs at most $C\sigma\sqrt{\log(2m)}$ in expectation.
 
-Move the last observed site through one gap at a time. After reaching $j$ complete the current gap and every later gap with independent Gaussian increments of variance $D/n$ per step. Average the smoothed test over these future increments. For the comparison from $j$ to $j+1$ keep the same future after $j+1$. At a new gap the moving coordinate initially duplicates the preceding one, so the comparisons telescope. Varying an earlier argument changes just one grid site, while varying the last changes a whole final interval. In $f_{ik}$ transfer the earlier derivative to the Gaussian density and use the Lipschitz bound in the other direction to get $M_2\leq C/\sigma$. For $M_3$ transfer both derivatives to the density. Its second directional derivative along $a,b$ has first norm at most $2|a|_2|b|_2/\sigma^2$ by the Gaussian formula. Each direction has Euclidean length at most $\sqrt{m+1}$. Changing all arguments by at most $\delta$ changes the completed list by at most $\delta$ in supremum norm. Thus $M_3\leq Cm/\sigma^2$.
+\emph{Step 4.} We sum over the steps. We move the last observed site through one gap of the grid at a time. After reaching $j$, we complete the current gap and every later gap with independent Gaussian increments of variance $D/n$ per step, and we average the smoothed test over these future increments. For the comparison from $j$ to $j+1$ we keep the same future after $j+1$. At the start of a new gap, the moving coordinate duplicates the preceding one, so the comparisons telescope. Varying an earlier argument changes the value at just one grid site, while varying the last argument changes the values on a whole final interval. In $g_{ik}$ we transfer the derivative in the earlier argument to the Gaussian density and use the Lipschitz bound in the other direction; this gives $M_2\leq C/\sigma$. For $M_3$ we transfer both derivatives to the density. Its second directional derivative along vectors $a$ and $b$ has first norm at most $2|a|_2|b|_2/\sigma^2$, by the Gaussian formula, and each direction has Euclidean length at most $\sqrt{m+1}$. Since changing all arguments by at most $\delta$ changes the completed list by at most $\delta$ in the supremum norm, $M_3\leq Cm/\sigma^2$.
 
-For each earlier site the indices $j$ are distinct, so summing over at most $2n$ steps costs at most
+For each earlier site the indices $j$ are distinct, so summing the bound of Step 2 over at most $2n$ steps, and including the cost of smoothing, gives at most
 \begin{equation*}
- C\left(M_2 m n^{-\rho}+M_3 m n^{-\nf{7}{16}}+\sigma\log(2m)\right)\,,
+ C\left(M_2 m n^{-\rho}+M_3 m n^{-\nf{7}{16}}+\sigma\log(2m)\right)\,.
 \end{equation*}
-including smoothing. With $\sigma=m^{-\nf{1}{2}}$ the first two terms are bounded by $C(m^{\nf{3}{2}}n^{-\rho}+m^3 n^{-\nf{7}{16}})\leq Cn^{-\rho/4}$ since $\rho\leq1/8$. Off the grid the maximum discrepancy from a nearest endpoint costs $C m^{-\nf{1}{2}}\log(2m)$ in normalized first mean by~\eqref{eq:oscrow} with moment order $2+\log m$, and similarly for Brownian motion by reflection. Multiplying by $\sqrt n$ proves~\eqref{eq:rowclt}.
+With $\sigma=m^{-\nf{1}{2}}$, the first two terms are bounded by $C(m^{\nf{3}{2}}n^{-\rho}+m^3 n^{-\nf{7}{16}})\leq Cn^{-\rho/4}$, since $\rho\leq1/8$. Off the grid, the largest discrepancy from the nearest grid site costs $C m^{-\nf{1}{2}}\log(2m)$ in normalized first mean, by~\eqref{eq:oscrow} with moment of order $2+\log m$, and similarly for Brownian motion by the reflection principle. Multiplying by $\sqrt n$ to return to unnormalized heights proves~\eqref{eq:rowclt}.
 \end{proof}
 
-\subsection{Two changes of slope at the same height}
-In this subsection we change the slope of the stationary input by $\pm z/A_T$ at one height $T$ and compare the maxima with their Brownian counterparts. Second differences in $z$ then give the curvature of the dual $b$, and hence of the shape.
+\subsection{Two changes of slope at the same height}\label{sec:slopes}
+In this subsection we change the slope of the stationary input by $\pm z/A_T$ at one height $T$, and we compare the maxima with their Brownian counterparts. Second differences in $z$ then give the curvature of the dual function $b$, and hence of the shape.
 
-Take $j$ nearest $vT$ and $A=A_T,\ W=W_T$. With $G$ independent of the slab and variance rate $D(d)$ define
+Take the station $j$ nearest $vT$, and let $A=A_T$ and $W=W_T$. With $G$ independent of the weights between the times $0$ and $T$, which we call the \textbf{slab}, and with variance rate $D(d)$, define
 \begin{align*}
  F_T(z)&=\E\max_i\{K_{0,T}(i,j)/A+G(i/A^2)+zi/A^2\},\\
  P_T(z)&=\frac{T}{A}\{b(d+z/A)-b(d)\}+\frac{jz}{A^2}\,.
 \end{align*}
-The maxima run over feasible starts. For $e=d+z/A$, stationarity gives exactly
+The maxima run over feasible starts. For $e=d+z/A$, let $Z^e_i=H_i^e(0)-H_0^e(0)-ei$. Since the stationary row of slope $e$ has mean increment $ej+b(e)T$ from $[0,0]$ to $[j,T]$, and the row at time zero is independent of the slab,
 \begin{equation*}
- P_T(z)=\E\max_i\{K_{0,T}(i,j)/A+Z^e_i/A+zi/A^2\}\,,
+ P_T(z)=\E\max_i\{K_{0,T}(i,j)/A+Z^e_i/A+zi/A^2\}\,.
 \end{equation*}
-where $Z^e_i=H_i^e(0)-H_0^e(0)-ei$. For some $z_0,\epsilon>0$ we show that
+We show that there are $z_0,\epsilon>0$ such that, for all sufficiently large $T$,
 \begin{equation}\label{eq:smooth}
  \sup_{|z|\leq z_0}|P_T(z)-F_T(z)|\leq CA^{-\epsilon},\qquad
- \sup_{|z|\leq z_0}\sum_{l=0}^3|F_T^{(l)}(z)|\leq C,\qquad F_T''(0)\geq c\,,
+ \sup_{|z|\leq z_0}\sum_{l=0}^3|F_T^{(l)}(z)|\leq C,\qquad F_T''(0)\geq c\,.
 \end{equation}
-for all sufficiently large $T$.
 
-\emph{Step 1.} We localize the maxima and prove the first bound in~\eqref{eq:smooth}. By~\eqref{eq:path}, $K_{0,T}(i,j)/A\leq X-c|i|/W$ simultaneously with an exponential upper tail for $X$. The competitor at zero has exponential lower tail in these units by~\eqref{eq:pair} and~\eqref{eq:negative}. Absorb the tilt in half the penalty using $A^2\asymp W$. On shells $lA^2\leq |i|\leq2lA^2$, the probability that the row exceeds the remaining linear penalty divided by two is at most $C e^{-c\sqrt l}$ by~\eqref{eq:oscrow} or Brownian reflection. Summing on dyadic shells, the cost of restricting either maximum to $|i|\leq LA^2$ is at most $Ce^{-c\sqrt L}$ in second norm. Indeed before restriction the fourth norm of the positive excess over the competitor at zero in each shell is at most $C(1+l)$, absorbed by Cauchy--Schwarz. The same estimates give uniform moments of all finite orders for the maxima.
+\emph{Step 1.} We localize the maxima and prove the first bound in~\eqref{eq:smooth}. By~\eqref{eq:path}, $K_{0,T}(i,j)/A\leq \Xi-c|i|/W$ for all $i$ simultaneously, where $\Xi$ has an exponential upper tail. The competitor starting at zero has an exponential lower tail in these units, by~\eqref{eq:pair} and~\eqref{eq:negative}. Since $A^2\asymp W$, the tilt $zi/A^2$ is absorbed in half the penalty for $z_0$ small. On the shells $lA^2\leq |i|\leq2lA^2$, the probability that the row exceeds half of the remaining linear penalty is at most $C e^{-c\sqrt l}$, by~\eqref{eq:oscrow}, or by the reflection principle for Brownian motion. Summing over dyadic shells, the cost of restricting either maximum to $|i|\leq LA^2$ is at most $Ce^{-c\sqrt L}$ in second norm. Indeed, before the restriction, the fourth norm of the positive excess over the competitor at zero in each shell is at most $C(1+l)$, and the Cauchy--Schwarz inequality absorbs it. The same estimates give uniform bounds on the moments of all finite orders of the maxima.
 
-Take $L=\log^4(2+A)$. Apply~\eqref{eq:rowclt} at slope $e$ conditionally on the slab, omitting unused sites, and use the same Brownian motion with coefficient $\sqrt{D(d)}$ in place of $\sqrt{D(e)}$. If $\nu$ is a local H\"older exponent of $\sqrt D$, then the error is at most
+Take $L=\log^4(2+A)$. Apply~\eqref{eq:rowclt} at slope $e$, conditionally on the slab and omitting the unused sites, and use the same Brownian motion with the coefficient $\sqrt{D(d)}$ in place of $\sqrt{D(e)}$. If $\nu$ is a local H\"older exponent of $\sqrt D$, then the error is at most
 \begin{equation*}
  C\left(e^{-c\sqrt L}+A^{-\rho/2}\sqrt L\log(2+LA^2)+A^{-\nu}\sqrt L\right)\,.
 \end{equation*}
-This gives the first bound for $0<\epsilon<\min(\rho/2,\nu)$.
+This gives the first bound in~\eqref{eq:smooth} for $0<\epsilon<\min(\rho/2,\nu)$.
 
-\emph{Step 2.} We prove the bounds on the derivatives of $F_T$ and the lower bound on $F_T''(0)$. For the difference of the two truncated maxima at radii $2L,L$ in Brownian coordinates use the Gaussian drift density on $[-2L,2L]$,
+\emph{Step 2.} We prove the bounds on the derivatives of $F_T$ and the lower bound on $F_T''(0)$. For the difference of the two maxima truncated at the radii $2L$ and $L$ in Brownian coordinates, we use the density of Brownian motion with drift $z$ on $[-2L,2L]$ with respect to $G$,
 \begin{equation*}
  \exp\{z(G(2L)-G(-2L))/D-2Lz^2/D\}\,.
 \end{equation*}
-Its $l$th derivative divided by itself has second norm at most $C_l L^{l/2}$ under the tilt. Thus the differentiated difference of expectations is bounded by $C_l L^{l/2}e^{-c\sqrt L}$. Sum on dyadic radii starting at one. The sum stops when all starts are included.
+Its $l$th derivative in $z$, divided by itself, has second norm at most $C_l L^{l/2}$ under the tilted law. Hence the $l$th derivative of the difference of the two expectations is at most $C_l L^{l/2}e^{-c\sqrt L}$. We sum over the dyadic radii starting at one; the sum stops when all starts are included. This gives the bounds on the derivatives.
 
-Let $\psi(x)=(-R)\vee(x\wedge R)$ with fixed $R$ large enough to include $i=\pm\lfloor W\rfloor$ in units $A^2$. Replacing $zx$ by $z\psi(x)$ decreases the symmetric second difference of the maximum at zero, since the sum at opposite signs optimizes over an unordered pair with extra reward $|z|$ times its separation. Write $G(x)=G^\perp(x)+U\psi(x)$ where $U=(G(R)-G(-R))/(2R)$ is independent of $G^\perp$ by zero covariance and has variance $D/(2R)$. Let $u(w)$ be the expectation of the maximum with $G^\perp+w\psi$ in place of the Brownian motion and tilt. This function is convex, $R$-Lipschitz and $u(0)\leq F_T(0)$ by Jensen. The two outer competitors have expected scores bounded below by~\eqref{eq:pair} and separation bounded below by~\eqref{eq:powers}. They are feasible for large $T$. Thus at a fixed large $a$ we have $u(a)+u(-a)-2u(0)\geq1$. Its second derivative measure has mass at least $1/a$ on $[-a,a]$ by integration against $(a-|x|)_+$. Convolution with the density of $U$ gives a second derivative at zero bounded below uniformly. The contraction of distances proves the last part of~\eqref{eq:smooth}.
+For the lower bound, let $\psi(x)=(-R)\vee(x\wedge R)$, with $R$ fixed and large enough that the starts $i=\pm\lfloor W\rfloor$ lie in $[-R,R]$ in units $A^2$. Replacing $zx$ by $z\psi(x)$ decreases the symmetric second difference of the maximum at zero. Indeed the sum of the maxima at $z$ and $-z$ is a maximum over unordered pairs of starts, with an extra reward $|z|$ times their separation, and $\psi$ does not increase separations. Write $G(x)=G^\perp(x)+U\psi(x)$, where $U=(G(R)-G(-R))/(2R)$. Then $U$ and $G^\perp$ are jointly Gaussian with zero covariance, hence independent, and $U$ has variance $D/(2R)$. Let $\mathcal U(w)$ be the expectation of the maximum with $G^\perp+w\psi$ in place of the Brownian motion and the tilt. This function is convex and $R$-Lipschitz, and $\mathcal U(0)\leq F_T(0)$ by Jensen's inequality in $U$. The two outer competitors, starting at $\pm\lfloor W\rfloor$, have expected scores bounded below by~\eqref{eq:pair}, their separation is bounded below by~\eqref{eq:powers}, and they are feasible for large $T$. Hence, at a fixed large $y$, we have $\mathcal U(y)+\mathcal U(-y)-2\mathcal U(0)\geq1$. Integrating against $(y-|x|)_+$ shows that the second derivative measure of $\mathcal U$ has mass at least $1/y$ on $[-y,y]$. The function $z\mapsto\E\,\mathcal U(U+z)$ is the convolution of $\mathcal U$ with the density of $U$, so its second derivative at zero is bounded below uniformly. Since replacing $zx$ by $z\psi(x)$ decreases second differences, this proves $F_T''(0)\geq c$, the last part of~\eqref{eq:smooth}.
 
-\emph{Step 3.} We deduce the curvature of the shape and~\eqref{eq:kpz}. For $Q_d(x)=(b(d+x)+b(d-x)-2b(d))/x^2$, Taylor's formula gives
+\emph{Step 3.} We deduce the curvature of the shape and~\eqref{eq:kpz}. Let $Q_d(x)=(b(d+x)+b(d-x)-2b(d))/x^2$. Then $P_T(u)+P_T(-u)-2P_T(0)=(Tu^2/A^3)Q_d(u/A)$, so~\eqref{eq:smooth} and Taylor's formula give
 \begin{equation}\label{eq:quot}
  \frac{T}{A^3}Q_d(u/A)=F_T''(0)+O(u+A^{-\epsilon}u^{-2}),\qquad 0<u\leq z_0\,.
 \end{equation}
-For small $x>0$ choose the first dyadic $T$ with $A_T\geq x^{-1/(1+\epsilon/4)}$. By~\eqref{eq:powers}, $u=xA\asymp A^{-\epsilon/4}$. Use~\eqref{eq:quot} at $u$ and $u/2$ at this same height. The unknown factor cancels. With $\tau=\epsilon/(4+\epsilon)$,
+For small $x>0$, choose the first dyadic $T$ with $A_T\geq x^{-1/(1+\epsilon/4)}$. By~\eqref{eq:powers}, $u=xA\asymp A^{-\epsilon/4}$. We use~\eqref{eq:quot} at $u$ and at $u/2$, at this same height; the unknown factor $T/A^3$ cancels in the ratio. With $\tau=\epsilon/(4+\epsilon)$, this gives
 \begin{equation*}
  Q_d(x)>0,\qquad |Q_d(x/2)/Q_d(x)-1|\leq Cx^\tau\,.
 \end{equation*}
-Choose $x_0$ uniformly small with $Cx_0^\tau<\nf{1}{2}$. Continuity gives positive upper and lower bounds at $x_0$ on a compact slope interval. Summing logarithmic differences at $x_l=2^{-l}x_0$ gives uniform convergence at rate $Cx_l^\tau$ to a positive continuous function bounded away from zero. Moving second differences onto test functions identifies the limit with $b''$ in distributions, hence classically by integrating twice. Since $b$ is one-Lipschitz, $|Q_d(x_l)-Q_e(x_l)|\leq4|d-e|/x_l^2$. Taking $x_l\asymp |d-e|^{1/(2+\tau)}$ gives H\"older exponent $\tau/(2+\tau)$. Invert $v(d)=-b'(d)$ to obtain $f'(v(d))=d$ and $-f''(v(d))=1/b''(d)$ with the same local regularity. Every velocity of $\mathcal V$ has an allowed supporting slope. Finally use $u=A^{-\epsilon/4}$ in~\eqref{eq:quot} at every large $T$. Since $Q_d(u/A)\asymp1$ this gives
+Choose $x_0$ uniformly small, with $Cx_0^\tau<\nf{1}{2}$. By continuity, $Q_d(x_0)$ has positive upper and lower bounds on a compact slope interval. Summing the differences of logarithms at the points $x_l=2^{-l}x_0$ shows that $Q_d(x_l)$ converges uniformly, at rate $Cx_l^\tau$, to a positive continuous function bounded away from zero. Moving the second differences onto test functions identifies the limit with $b''$ in the sense of distributions, hence classically, by integrating twice. For two slopes $d$ and $d_1$, since $b$ is one-Lipschitz, $|Q_d(x_l)-Q_{d_1}(x_l)|\leq4|d-d_1|/x_l^2$, and taking $x_l\asymp |d-d_1|^{1/(2+\tau)}$ shows that $b''$ is H\"older continuous with exponent $\tau/(2+\tau)$. Inverting $v(d)=-b'(d)$ gives $f'(v(d))=d$ and $-f''(v(d))=1/b''(d)$, with the same local regularity. Every velocity of $\mathcal V$ has an allowed supporting slope. Finally we use $u=A^{-\epsilon/4}$ in~\eqref{eq:quot} at every large $T$. Since $Q_d(u/A)\asymp1$, this gives $A_T^3\asymp T$, and with $W_T\asymp A_T^2$ we obtain
 \begin{equation}\label{eq:kpz}
  A_T\asymp T^{\nf{1}{3}},\qquad W_T\asymp T^{\nf{2}{3}}\,.
 \end{equation}
