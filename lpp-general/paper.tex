@@ -211,101 +211,142 @@ The proof has the following steps.
 The power rate of the central step pays for the later losses: it survives in the Brownian approximation, and the second differences at one height need a power rate. In Section~\ref{sec:tails} we show that the scales are sharp, that tightness of the field requires $u^5\Prob(|Y|>u)\to0$ and that saturated directions must be excluded (Proposition~\ref{prop:sharp}).
 
 \subsection{Conventions}
+Write $\omega_a$ for the weight at a site $a$. The \textbf{layer} at time $t$ is the set of sites $[i,t]$ with $i\in\Z$, and $i$ is the \textbf{station} of $[i,t]$. A path counts at most one weight on each layer, and a \textbf{vertical path} keeps its station fixed. For $s<t$ the \textbf{kernel} of the time interval $(s,t]$ is the random function $(i,j)\mapsto L_{s,t}(i,j)$; kernels of disjoint time intervals are independent.
+
 Throughout, $c,C$ denote positive constants that may change. They depend on the law and on a compact interval of slopes whose contacts lie in $\mathcal V$. Such intervals can be enlarged by a fixed neighborhood, as shown below. A subscript or a statement of dependence indicates additional parameters. We write $X\asymp Y$ for $cY\leq X\leq CY$ and $\|\cdot\|_r$ for the $L^r$ norm. An exponential tail means a bound $C e^{-cz}$ at $z\geq1$, and a stretched exponential tail means $C e^{-cz^\theta}$ for a fixed $\theta>0$.
 
 \section{A stationary height function}\label{sec:stationary}
 
-In this section we prove Proposition~\ref{prop:stationary}, which gives for each slope a solution of the last-passage recursion with stationary differences. This stationary row is the object studied in the rest of the text. The main input is the bound on horizontal differences in Lemma~\ref{lem:launch}.
+In this section we prove Proposition~\ref{prop:stationary}, which gives for each slope $d$ a solution of the last-passage recursion whose increments are stationary under lattice translations. This solution, the stationary row, is the object studied in the rest of the text. The section has three parts.
+\begin{itemize}
+\item In Section~\ref{sec:shapefacts} we record tail bounds for the weights, a concentration bound for maxima of path sums (Lemma~\ref{lem:concentration}) and the properties of the shape used later, including the fact that a slope supporting the shape where it reaches the largest possible weight is zero (Lemma~\ref{lem:flat}).
+\item In Section~\ref{sec:translation} we prove Lemma~\ref{lem:launch}, an exponential moment bound for horizontal differences of rows started from a linear profile.
+\item In Section~\ref{sec:rowlimit} we average these rows over their depth and pass to a limit.
+\end{itemize}
 
-Write $m=\E Y$. For slope $d$ let $p=b(d)+d$. We construct a random function $H$ with stationary differences, independent of the future on each time slice, satisfying
+Write $m=\E Y$. For a slope $d$ let $p=b(d)+d$. We construct a random function $H$ on $\Z^2$, written $H_i(t)=H([i,t])$, that satisfies the last-passage recursion
 \begin{equation}\label{eq:update}
- H_i(t)=\omega_{[i,t]}+\max(H_{i-1}(t-1),H_i(t-1))\,.
+ H_i(t)=\omega_{[i,t]}+\max(H_{i-1}(t-1),H_i(t-1))\,,
 \end{equation}
-Here $H_i(t)=H([i,t])$. Its mean increments along the two axes will be $p,b(d)$. No regularity of the shape is required.
+whose increments are stationary jointly with the weights, and whose increments on each layer are independent of the weights at later times. Its increments along the horizontal and vertical axes will have means $p$ and $b(d)$. No regularity of the shape is required.
 
-\subsection{Tails, concentration and the shape}
-We first record exponential bounds on the tails of the weights. Choose $b$ with $CS(b)\leq1/2$ in~\eqref{eq:survival} and iterate at $v=b$. For $x,t\geq0$ we have
+\subsection{Tails, concentration and the shape}\label{sec:shapefacts}
+In this subsection we record exponential tail bounds for the weights, prove a concentration bound for maxima of path sums, and collect the properties of the shape used later.
+
+Choose $u_0>0$ with $CS(u_0)\leq\nf12$, where $C$ is the constant in~\eqref{eq:survival}. Applying the first inequality in~\eqref{eq:survival} repeatedly with $v=u_0$, we obtain for $x,t\geq0$
 \begin{equation}\label{eq:residual}
  S(x+t)\leq C e^{-ct}S(x),\qquad F(-x-t)\leq C e^{-ct}F(-x)\,.
 \end{equation}
-The second is an assumption. The first also holds for $x$ bounded below, with adjusted constants. Its left limit at positive $t$ bounds $\Prob(Y\geq x+t)$ by the same right side. In particular $|Y|$ has an exponential moment.
+The second inequality is the second inequality in~\eqref{eq:survival}. The first also holds, with adjusted constants, for $x$ bounded below, and taking left limits in $t$ bounds $\Prob(Y\geq x+t)$ by the same right side. In particular $|Y|$ has an exponential moment.
 
-Next we prove concentration for maxima of path sums. For a maximum of sums over a finite nonempty family of paths with deterministic prices and at most one counted arrival per layer, condition on all layers but one. Its dependence on this layer is $\max_i(a_i+Y_i)$, possibly clipped from below by a constant. Before clipping let $M$ be a median, $r_i=M-a_i$. Then $F(r_i)\geq1/2$ for all $i$ and $\sum_i S(r_i)\leq\log 2$ by independence, while $\sum_i\Prob(Y\geq r_i)\geq1/2$ by the union bound. The upper tail at $M+t$ costs $Ce^{-ct}$ by~\eqref{eq:residual}. For the lower tail at $M-t$, if some $r_i\leq t/2$, then use $F(-t/2)$. Otherwise~\eqref{eq:residual} gives $\sum_i S(r_i-t/2)\geq c e^{ct}$ and we use the product formula. Clipping contracts distances. Thus the centered conditional moment generating function is at most $e^{C\theta^2}$ for $|\theta|\leq c$ by Taylor's formula. Reveal layers in order. Jensen's inequality over future layers gives the same conditional estimate for each martingale difference. Multiplication at $\theta=\pm c/\sqrt n$ gives centered $L^r$ norm at most $Cr\sqrt n$ for maxima using at most $n$ layers.
+Next we bound the fluctuations of maxima of path sums. The bound applies to maxima over paths that count at most one weight on each layer, with a deterministic number added to the sum of each path.
 
-We now turn to the shape. For a lattice displacement $z\geq0$ let $g(z)=\sup_n n^{-1}\E L(0,nz)$, extended by homogeneity. Since $|Y|$ has an exponential moment, $g$ is finite, homogeneous and superadditive, hence concave, $n^{-1}L(0,nz)\to g(z)$ almost surely and in first mean, and $g$ is continuous on the closed quadrant, including its boundary~\citep[Propositions 2.1 and 2.2 and Theorem 2.3]{Martin}. By definition every mean is bounded by $g$ at its displacement. The section $f(v)=g(v,1-v)$ is at least $m$. At a finite upper endpoint $b_*$ without an atom, the path count gives
+\begin{lemma}[Concentration]\label{lem:concentration}
+Let $Z$ be the maximum, over a finite nonempty family of paths, of the sum of the weights counted by the path plus a deterministic number depending on the path. Suppose that each path counts at most one weight on each layer and that all counted weights lie on at most $n$ layers. Then for every $r\geq1$,
+\begin{equation}\label{eq:concentration}
+ \|Z-\E Z\|_r\leq Cr\sqrt n\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on the weights of all layers but one. As a function of the weights $Y_i$ at the sites $i$ of the remaining layer that some path counts, $Z$ equals $\max_i(a_i+Y_i)$, possibly clipped from below by a constant, where the numbers $a_i$ are determined by the other layers. Before clipping, let $M$ be a median of this maximum and let $x_i=M-a_i$. Since $\prod_iF(x_i)\geq\nf12$ by independence, $F(x_i)\geq\nf12$ for every $i$ and $\sum_iS(x_i)\leq\log2$, while $\sum_i\Prob(Y\geq x_i)\geq\nf12$ by the union bound. The upper tail at $M+t$ is at most $\sum_i\Prob(Y\geq x_i+t)\leq Ce^{-ct}$, by~\eqref{eq:residual}. For the lower tail at $M-t$, if some $x_i\leq t/2$, then it is at most $F(-t/2)$. Otherwise~\eqref{eq:residual} gives $\sum_iS(x_i-t/2)\geq ce^{ct}$, and the lower tail is at most $\prod_iF(x_i-t)\leq\exp(-\sum_iS(x_i-t/2))$. Clipping from below by a constant does not increase distances, so the same bounds hold after clipping. By Taylor's formula the conditional moment generating function of the centered variable is therefore at most $e^{C\theta^2}$ for $|\theta|\leq c$.
+
+Reveal the layers one at a time in increasing order of time. By Jensen's inequality over the later layers, each increment of the resulting martingale satisfies the same conditional bound. Multiplying these bounds at $\theta=\pm c/\sqrt n$ gives~\eqref{eq:concentration}.
+\end{proof}
+
+We now turn to the shape. For a lattice displacement $z\geq0$ let $g(z)=\sup_nn^{-1}\E L(0,nz)$, and extend $g$ to real displacements by homogeneity. Since $|Y|$ has an exponential moment, $g$ is finite, homogeneous and superadditive, hence concave, $n^{-1}L(0,nz)\to g(z)$ almost surely and in first mean, and $g$ is continuous on the closed quadrant, including its boundary~\citep[Propositions 2.1 and 2.2 and Theorem 2.3]{Martin}. By definition $\E L(0,z)\leq g(z)$ for every lattice displacement $z\geq0$. The section $f(v)=g(v,1-v)$ is at least $m$. At a finite upper endpoint $b_*$ without an atom, a union bound over the paths and the exponential Markov inequality give
 \begin{equation*}
  f(v)\leq\{\log\E e^{\lambda Y}-v\log v-(1-v)\log(1-v)\}/\lambda
 \end{equation*}
-for each $\lambda>0$, and $\E e^{\lambda(Y-b_*)}\to0$ as $\lambda\to\infty$ gives $\sup f<b_*$. To see uniform convergence of the means divided by $n$, round both displacement coordinates down to multiples of $\lfloor n/K\rfloor$ for fixed $K$. The rounded points use finitely many rays. Append a deterministic path for the lower bound, then use uniform continuity and send $K$ to infinity. By the concentration bound, convergence at duration $n$ holds uniformly for all pairs in boxes of side $O(n)$, almost surely and in first mean, by a polynomial union bound.
+for each $\lambda>0$, and $\E e^{\lambda(Y-b_*)}\to0$ as $\lambda\to\infty$ gives $\sup f<b_*$.
 
-The two boundary paths to $(n,1)$ give independent sums of $n$ variables after removing the common counted endpoint. The central limit theorem gives an expected absolute difference at least $c\sqrt n$ for large $n$. Thus $g(n,1)\geq(n+1)m+c\sqrt n$, and likewise at $(1,n)$. For every $d$ this implies $p,b(d)>m$. A \textbf{contact} of $d$ is a velocity $x$ with $f(x)=b(d)+dx$. All contacts stay in a compact interior interval when $d$ ranges over a compact interval. By homogeneity $b(d)=\sup_{z\geq0}(g(z,1)-pz)$.
+The convergence of the means is uniform: $n^{-1}(\E L(0,z)-g(z))\to0$ uniformly over lattice displacements $z\geq0$ with $|z|_1\leq n$. Indeed, for fixed $K$ round both coordinates of $z$ down to multiples of $\lfloor n/K\rfloor$. The rounded points lie on finitely many rays. Appending a deterministic path from the rounded point to $z$ gives the lower bound; then use the uniform continuity of $g$ and let $K\to\infty$. By Lemma~\ref{lem:concentration} and a union bound over polynomially many pairs, the passage values themselves satisfy $n^{-1}(L(a,z)-g(z-a))\to0$ uniformly over pairs of sites $a\leq z$ in a box of side $O(n)$, almost surely and in first mean.
 
-Finally we show that every supporting slope at $w$ with $f(w)=b_*<\infty$ is zero. For $z<b_*$ let $R_h(z)$ be the rightmost station reachable from $\{i\leq0\}$ in $h$ steps using only arrivals above $z$. It is at most $h$ and has a geometric lower tail at fixed $h$ by independent vertical trials. We first show that
+The two paths from $0$ to $(n,1)$ that make their vertical step first or last share only their counted starting site, so their remaining weights form two independent sums of $n$ weights. By the central limit theorem the expected absolute difference of these sums is at least $c\sqrt n$ for large $n$. Since the maximum of two numbers is their average plus half their distance, $g(n,1)\geq(n+1)m+c\sqrt n$, and likewise $g(1,n)\geq(n+1)m+c\sqrt n$. Since $b(d)\geq f(u)-du$ and $p\geq f(u)+d(1-u)$ for every $u$, taking $u=1/(n+1)$ in the first bound and $u=n/(n+1)$ in the second, with $n$ large, gives $b(d)>m$ and $p>m$ for every $d$.
+
+A \textbf{contact} of $d$ is a direction $x\in[0,1]$ with $f(x)=b(d)+dx$, that is, a point at which the line of slope $d$ supporting $f$ touches it. When $d$ ranges over a compact interval, the contacts of all these slopes lie in a compact subinterval of $(0,1)$. By homogeneity, $b(d)=\sup_{z\geq0}(g(z,1)-pz)$.
+
+Finally we show that the shape cannot have a nonzero supporting slope at a direction in which it reaches the largest possible weight. The \textbf{loss} of a path is $b_*$ times its number of counted weights minus its sum, and a \textbf{top arrival} is a counted weight equal to $b_*$.
+
+\begin{lemma}[Saturated directions]\label{lem:flat}
+Suppose that $b_*<\infty$ and that $f(w)=b_*$ for some direction $w$. Then every slope of which $w$ is a contact is zero.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that paths arriving only at weights above $z<b_*$ can advance at speed $w$. For $z<b_*$ and an integer $h\geq1$, let $R_h(z)$ be the largest station at time $h$ that can be reached by a path that starts at time $0$ at a station $i\leq0$ and arrives only at weights above $z$. Then $R_h(z)\leq h$, and at fixed $h$ it has a geometric lower tail, since the vertical paths from the stations $i\leq0$ are independent and each arrives only at weights above $z$ with probability $\Prob(Y>z)^h>0$. We show that
 \begin{equation}\label{eq:edge}
  \E R_h(z)\geq hw\,.
 \end{equation}
-Indeed a geodesic from zero to $\lfloor nhw\rfloor$ uses $o_{\Prob}(n)$ other arrivals in $nh$ steps by the shape limit. For a prescribed list of at most $\epsilon n$ exceptional blocks of $h$ steps, start an upper bound at zero. Advance it by $h$ on listed blocks and otherwise take the new right edge from the entire half-line up to it. This bounds the endpoint of every path with exceptions only on the list. The other increments are independent copies of $R_h(z)$ by independence of layers. If~\eqref{eq:edge} fails, then $\log\E\exp(\lambda(R_h(z)-hw))<0$ for some $\lambda>0$. Exponential Markov bounds the chance of reaching $\lfloor nhw\rfloor$ or beyond by $Ce^{-cn}$ uniformly for all small $\epsilon$. The number of lists has exponential rate at most $-\epsilon\log\epsilon-(1-\epsilon)\log(1-\epsilon)$. Choose $\epsilon$ small to obtain a contradiction.
+By the shape limit and $f(w)=b_*$, a geodesic from $[0,0]$ to $[\lfloor nhw\rfloor,nh]$ arrives at only $o_{\Prob}(n)$ weights at most $z$. Divide the $nh$ steps into $n$ blocks of $h$ steps. For a prescribed list of at most $\epsilon n$ blocks, define an upper bound as follows: start it at zero; on a listed block, advance it by $h$; on every other block, replace it by the largest station reachable at the end of the block from the half-line of stations up to it, through arrivals above $z$. This bounds the final station of every path from $[0,0]$ whose arrivals at weights at most $z$ all lie in listed blocks. By independence of the layers, its increments on unlisted blocks are independent copies of $R_h(z)$. If~\eqref{eq:edge} failed, then $\log\E\exp(\lambda(R_h(z)-hw))<0$ for some $\lambda>0$, and the exponential Markov inequality would bound the probability that the upper bound reaches $\lfloor nhw\rfloor$ or beyond by $Ce^{-cn}$, uniformly for all small $\epsilon$. The number of lists grows at the exponential rate $-\epsilon\log\epsilon-(1-\epsilon)\log(1-\epsilon)$ at most. Choosing $\epsilon$ small gives a contradiction.
 
-There is an atom at $b_*$ by the path count. Let $z\uparrow b_*$ in~\eqref{eq:edge} using the geometric bound from vertical paths of top arrivals and finiteness of backward cones at fixed $h$. Suppose a support at $w$ has slope $-d_0<0$. Take $B>0$ with $\Prob(b_*-B\leq Y<b_*)>0$ and an integer $l>B/d_0+1$. Evolve the reached set from the half-line in $n$ blocks of $l$ steps using top arrivals. With current edge $x$, test for all arrivals in column $x+1$ throughout the block to lie in $[b_*-B,b_*)$ and all others in columns $x,\ldots,x+l$ to equal $b_*$. This has fixed conditional probability $\rho>0$. On success the new edge is $x$. Allow adding $D=\{x+1,\ldots,x+l\}$, each site reachable from $x$ at loss at most $B$ by waiting and then moving right.
+\emph{Step 2.} We pass to top arrivals. There is an atom at $b_*$, since otherwise $\sup f<b_*$ by the union bound over paths above. Let $z\uparrow b_*$ in~\eqref{eq:edge}, using the geometric lower bound from vertical paths of top arrivals and the finiteness of backward cones at fixed $h$. Thus~\eqref{eq:edge} also holds for the largest station reachable at time $h$ from the half-line $\{i\leq0\}$ through top arrivals only.
 
-Compare allowing this change in the first $k$ blocks with allowing it in just the first $k-1$. On success at block $k$ the ordinary set $A$ at that block end is contained in $H=\{i\leq x\}$. Let $r(\cdot)$ be the final edge using the remaining ordinary blocks. Since unions go to maxima,
+\emph{Step 3.} We exclude negative slopes. Suppose that $w$ is a contact of $-d_0<0$. Take $B>0$ with $\Prob(b_*-B\leq Y<b_*)>0$ and an integer $l>B/d_0+1$. Starting from the half-line $\{i\leq0\}$, follow the set of stations reachable through top arrivals for $n$ blocks of $l$ steps. A \textbf{column} is the set of sites with a given station. At the start of a block let $x$ be the largest reachable station, and test whether all arrivals in column $x+1$ during the block lie in $[b_*-B,b_*)$ while all other arrivals in the columns $x,\ldots,x+l$ equal $b_*$. This test succeeds with a fixed conditional probability $\rho>0$, and on success the largest reachable station at the end of the block is $x$. On success we allow adding the stations $I=\{x+1,\ldots,x+l\}$ to the reachable set at the end of the block: each of them is reachable from $x$ with loss at most $B$, by waiting at $x$ and then moving right.
+
+Compare allowing this change in the first $k$ blocks with allowing it only in the first $k-1$. On success at block $k$, the reachable set $A$ at the end of block $k$ without the change at block $k$ is contained in $J=\{i\leq x\}$. For a set $X$ of stations, let $e(X)$ be the largest station reachable from $X$ at the end of the remaining blocks, through top arrivals and without further changes. Since $e$ of a union is the maximum of the values of $e$ on the two sets, and $e(A)\leq e(J)$,
 \begin{equation*}
- r(A\cup D)-r(A)\geq r(H\cup D)-r(H)\,.
+ e(A\cup I)-e(A)\geq e(J\cup I)-e(J)\,.
 \end{equation*}
-The half-line descendants are infinite almost surely by vertical trials. The right side has conditional mean $l$ by translation. Thus the final edge $R$ allowing all changes satisfies $\E R\geq nl(w+\rho)$ by telescoping and~\eqref{eq:edge}. Its loss is at most $BN$ with $N$ the number of successes and $\E N=n\rho$. On $R\geq0$ a realizing start lies in $[-nl,0]$. The support inequality gives $d_0(R-nlw)\leq BN+E_{nl}$, where $E_{nl}$ is the largest positive deviation above the mean over those starts and feasible ends. This holds also for $R<0$. Taking expectations contradicts $ld_0>B$ since $\E E_{nl}=o(n)$. Reflection excludes positive slopes.
+By the vertical paths of top arrivals, the stations reachable from a half-line form an infinite set almost surely, and by translation the right side has conditional mean $l$. Summing over $k$ and using~\eqref{eq:edge} for top arrivals, the largest station $R$ reachable at time $nl$ when all changes are allowed satisfies $\E R\geq nl(w+\rho)$. A path realizing $R$ has loss at most $BN$, where $N$ is the number of successes, and $\E N=n\rho$. If $R\geq0$, such a path starts at a station in $[-nl,0]$, and since $w$ is a contact of $-d_0$, we obtain $d_0(R-nlw)\leq BN+E_{nl}$, where $E_{nl}$ is the largest positive deviation of a passage value above its mean over those starts and feasible ends. This inequality also holds for $R<0$. Taking expectations contradicts $ld_0>B$, since $\E E_{nl}=o(n)$. Reflection excludes positive slopes.
+\end{proof}
 
-Consequently each supporting slope at a point of $\mathcal V$ has all contacts there. Such slopes form an open set by compactness of the contact graph over bounded slope intervals. The supports of a compact subset of $\mathcal V$ lie in a compact subset of this open set. We work locally inside it, including the reflected intervals as needed.
+Consequently, if a slope has a contact in $\mathcal V$, then all its contacts lie in $\mathcal V$: a contact $x$ with $f(x)=b_*$ forces the slope to be zero by Lemma~\ref{lem:flat}, and then every contact is a maximum point of $f$. These slopes form an open set, by compactness of the set of pairs of a slope in a bounded interval and one of its contacts. The slopes with a contact in a compact subset of $\mathcal V$ lie in a compact subset of this open set. We work locally inside it, including reflected intervals as needed.
 
 \subsection{Translation of a profile}\label{sec:translation}
-In this subsection we prove Lemma~\ref{lem:launch}, which bounds exponential moments of horizontal differences of a row started from a plane. We move the initial profile one entry at a time and integrate the resulting change of a test function along this motion.
-
-For a profile $h$ let $m_a(h)$ change $h_r$ to $h_{r+1}+a$ in order of increasing $r$. On its $r$th segment the entries strictly to the left have already changed and those to the right have not. The integral through a sequence $Q$ of updates will be denoted by
-\begin{equation*}
- M_j^a(h,Q,T)=\E\int_{m_a(h)}T(Q)\dd Q_j\,.
-\end{equation*}
-The test $T$ depends on a finite list of outputs and is invariant under addition of constants. The orientation includes decreasing segments.
-
-We will use the following formula twice. Suppose two coordinates are free, denoted $u,w$, and each tested output is a maximum of translates of $u$, translates of $w$ and constants. Terms may be absent. The two coordinates correspond to sites in that order, and the outputs are in spatial order. Paths with reversed endpoints meet, so exchanging tails shows that
-\begin{equation}\label{eq:curl}
- \det\frac{\partial(Q_i,Q_j)}{\partial(u,w)}
- =\ind_{\{u\text{ chosen at }i,\ w\text{ chosen at }j\}}\quad(i<j)\,,
-\end{equation}
-almost everywhere. Indeed an inverted pair would give two other maximizers by exchange, hence a tie between different affine functions. This also works for horizontal rows when the first coordinate supplies one site and the second supplies a group of sites to its right. Two geodesics from these separate sites cannot arrive in reversed order without meeting. Green's formula integrates the curl $\sum_i\partial_iT(Q)\det\partial(Q_i,Q_j)/\partial(u,w)$ over the oriented area between the curves. Apply it on each polygon of affinity. The shared edges cancel by continuity and equality of tangential derivatives.
+In this subsection we prove Lemma~\ref{lem:launch}, which bounds exponential moments of horizontal differences of rows started from a linear profile. A \textbf{profile} is a function $h\colon\Z\to\R$, and a row is produced from the previous one by the update in the following statement, with independent weights for each row.
 
 \begin{lemma}[Horizontal differences]\label{lem:launch}
-For $p>m$ let $h_i^0=pi$ and on each successive horizontal row use fresh weights and the update
+Let $p>m$. Let $h_i^0=pi$ for $i\in\Z$, and for $r\geq0$ let $h^{r+1}$ be obtained from $h^r$ and a row $(Y_k)_{k\in\Z}$ of weights, independent of the earlier rows, by
 \begin{equation*}
  h_i^{r+1}=\max_{j\leq i}\left(h_j^r+\sum_{k=j}^iY_k\right)
  =Y_i+\max(h_i^r,h_{i-1}^{r+1})\,.
 \end{equation*}
-For all $r\geq0,\ k\geq1$ and $|\theta|\leq c$,
+Then there exist $C,c>0$, uniform for $p$ in compact subsets of $(m,\infty)$, such that for all $r\geq0$, $k\geq1$ and $|\theta|\leq c$,
 \begin{equation}\label{eq:launch}
- \E\exp\{\theta(h_k^r-h_0^r-pk)\}\leq\exp(Ck\theta^2)\,,
+ \E\exp\{\theta(h_k^r-h_0^r-pk)\}\leq\exp(Ck\theta^2)\,.
 \end{equation}
-locally uniformly in $p>m$.
 \end{lemma}
 
-\begin{proof}
-We first treat a finite lower endpoint $a_-$. For the remaining case see Appendix~\ref{sec:signed}. Shift the weights and $p$ by the same constant to obtain nonnegative $W$ and slope $P$, with survival function $S_W$ satisfying
+The lemma says that horizontal differences of the rows have subgaussian fluctuations on the scale $\sqrt k$, uniformly in the depth $r$. In Section~\ref{sec:rowlimit} this uniformity gives the tightness needed to pass to a stationary limit.
+
+The proof moves a profile to its translate by one site, one entry at a time, and integrates the resulting change of a test function of the outputs along this motion. Green's formula compares two such integrals, and a sign condition on the weights makes the comparison an inequality. For a profile $h$ and $a\in\R$, let $\gamma_a(h)$ be the curve in the space of profiles that changes $h_r$ to $h_{r+1}+a$, one entry at a time in order of increasing $r$. On its $r$th segment, the entries strictly to the left of $r$ have already changed and those to the right have not. We call $\gamma_a(h)$ the \textbf{motion} of $h$. For a random map $Q$ from profiles to profiles, given by finitely many updates with independent rows of weights, and a function $T$ of finitely many outputs that is invariant under addition of a constant to all of them, let
+\begin{equation*}
+ M_j^a(h,Q,T)=\E\int_{\gamma_a(h)}T(Q)\dd Q_j
+\end{equation*}
+be the expected integral of $T(Q)$ against the change of the $j$th output as the input moves along $\gamma_a(h)$. The segments are oriented, including those on which an entry decreases.
+
+We will use the following formula twice. Suppose that only two input coordinates vary, denoted $u$ and $v$, where $u$ is the input at a site to the left of the site of $v$, and that each tested output is a maximum of translates of $u$, translates of $v$ and constants; some of these terms may be absent. Index the outputs in spatial order, and say that $u$ is chosen at $i$ if a translate of $u$ attains the maximum defining $Q_i$. Two paths with reversed endpoints meet, so exchanging their parts after the meeting shows that
+\begin{equation}\label{eq:curl}
+ \det\frac{\partial(Q_i,Q_j)}{\partial(u,v)}
+ =\ind_{\{u\text{ chosen at }i,\ v\text{ chosen at }j\}}\quad(i<j)\,,
+\end{equation}
+almost everywhere. Indeed an inverted pair would give two other maximizers by the exchange, hence a tie between two different affine functions of $(u,v)$. The same holds for horizontal rows when $u$ supplies one site and $v$ supplies a group of sites to its right, since two geodesics from these separate sites cannot arrive in reversed order without meeting. For two curves in the $(u,v)$-plane with common endpoints, Green's formula expresses the difference of the integrals of $T(Q)\dd Q_j$ along them as the integral of the curl $\sum_i\partial_iT(Q)\det\partial(Q_i,Q_j)/\partial(u,v)$ over the oriented region between them. We apply it on each polygon on which the outputs are affine; the shared edges cancel by continuity and equality of tangential derivatives.
+
+\begin{proof}[Proof of Lemma~\ref{lem:launch}]
+We shift the weights to make them nonnegative with a submultiplicative survival function, check that the maxima are attained, compare the integrals along the motions before and after one update, iterate this comparison back to the linear profile, and apply the result to an exponential test function.
+
+\emph{Step 1.} We reduce to nonnegative weights with a submultiplicative survival function. Let $a_-=\operatorname{ess\,inf}Y$. We treat a finite lower endpoint $a_-$ here and the case $a_-=-\infty$ in Appendix~\ref{sec:signed}. Shift the weights and $p$ by the same constant to obtain nonnegative weights $W$ and slope $P$, with survival function $S_W$ satisfying
 \begin{equation*}
  S_W(u+v)\leq S_W(u)S_W(v)\qquad (u,v\geq0)\,.
 \end{equation*}
-Indeed for $Y_0=Y-a_-$ with survival $S_0$ and large $L$,~\eqref{eq:residual} and~\eqref{eq:survival} give $S_0(u+v+L)\leq C e^{-cL}S_0(u)S_0(v)$ since $a_-\leq0$. Take $W=Y_0+L$. When either argument is below $L$ use monotonicity, and otherwise subtract $L$ from both. For $Y$ already in $[0,1]$ take $W=Y+1$. The shift in heights at station $i$ and depth $r$ is $(i+r)(P-p)$.
+Indeed, let $Y_0=Y-a_-$ with survival function $S_0$. For large $K$,~\eqref{eq:residual} and~\eqref{eq:survival} give $S_0(u+v+K)\leq Ce^{-cK}S_0(u)S_0(v)$, since $a_-\leq0$. Take $W=Y_0+K$. When $u$ or $v$ is below $K$, use monotonicity; otherwise apply the previous bound to $u-K$ and $v-K$. If $Y$ takes values in $[0,1]$, the choice $W=Y+1$ also works. The shift changes the height at station $i$ and depth $r$ by $(i+r)(P-p)$.
 
-At fixed depth $r$ the number of paths of horizontal displacement $l$ is at most $\binom{l+r}r$. The gap $P-\E W>0$ and the exponential bound for sums give probability $C_r e^{-c(l+z)}$ of an offer above $Pi+z,\ z\geq0$, from that displacement. Thus maxima are attained and excesses are stationary and integrable. The rows are increasing. For a finite list of outputs after finitely many more rows only finitely many origins matter on $m_0(h)$. Indeed the final input dominates the entire translation and has the initial law shifted by $P$. The same path count at the total depth makes its remote offers tend to $-\infty$ almost surely, whereas the initial input supplies a finite lower trial. The expected total increase of every output is $P$.
+\emph{Step 2.} We show that the maxima are attained and that only finitely many starting stations matter along a motion. At fixed depth $r$ the number of paths with horizontal displacement $l$ is at most $\binom{l+r}r$. The gap $P-\E W>0$ and the exponential Markov inequality for sums show that some path with displacement $l$ gives the station $i$ a value above $Pi+z$, for $z\geq0$, with probability at most $C_r e^{-c(l+z)}$. Thus the maxima are attained, and the differences $h^r_i-Pi$ are stationary in $i$ and integrable. Every row is nondecreasing in the station. Fix finitely many output stations after finitely many further rows. Along the motion $\gamma_0(h)$ of a row $h$, only finitely many starting stations can attain the maxima at these outputs. Indeed, every profile on $\gamma_0(h)$ lies below the translate $(h_{i+1})_{i\in\Z}$, which has the law of $h$ shifted by $P$; the same path count at the total depth sends the values of paths from remote starting stations to $-\infty$ almost surely, whereas the initial profile gives a finite lower bound. Along $\gamma_0(h)$ the expected total increase of every output is $P$.
 
-Let $y=\Psi h$ denote one row, $Q$ the remaining independent rows and $T(Q)=\phi(Q_j-Q_i)$ for $i<j$ and bounded nondecreasing $C^1$ function $\phi$ with bounded derivative. We show
+\emph{Step 3.} We compare the integrals along the motions before and after one update. Let $y=\Psi h$ be the update of $h$ with weights $(W_l)_{l\in\Z}$, let $Q$ be the composition of the remaining independent updates, and let $T(Q)=\phi(Q_j-Q_i)$, where $i<j$ and $\phi$ is a bounded nondecreasing $C^1$ function with bounded derivative. We show that
 \begin{equation}\label{eq:commute}
  M^0_j(y,Q,T)\leq M^0_j(h,Q\circ\Psi,T)\,.
 \end{equation}
-Subtract $\sup\phi$ on both sides. At segment $r\leq j$ write $c_0=y_r,\ H=h_{r+1},\ B=\max(c_0,H)$ and $w=W_{r+1}$. Use an independent copy $U$ of $w$. To the left of $r$ supply $y_{l+1}$ to $Q$ at site $l$. At $r,r+1$ supply $X,Z$ and continue the recursion to the right from $Z$. This map is independent of $w,U$.
+Subtracting $\sup\phi$ from $\phi$ changes both sides by the same amount, since along both motions the expected total increase of $Q_j$ is $P$. We may therefore assume that $\phi\leq0$.
 
-The direct motion changes $X$ from $c_0$ to $B+w$ at $Z=B+w$. For the motion through $\Psi$ use $W_{l+1}$ on $l<r,\ U$ at $r$ and $W_l$ on $l>r$, a product row for each fixed segment. Its image changes $X$ from $c_0+U$ to $B+U$ on $Z=\max(H,X)+w$, since $c_0\geq h_r$. Prepend the part of this graph from $c_0$ to $c_0+U$. Append to the direct motion the next such correction, raising $Z$ by $U$ at $X=B+w$. Consecutive corrections agree in the full profile. After exchanging $w,U$ on the extended image, both motions end together. On $c_0\leq X\leq B$ they have equal expected integrals. On the remainder let $u=X-B,\ v=Z-B$. The signed area of the direct curve followed by the reversed image has integral
+Fix a segment $r\leq j$ and write $c_0=y_r$, $c_1=\max(c_0,h_{r+1})$ and $w=W_{r+1}$, so that $y_{r+1}=c_1+w$. Let $U$ be an independent copy of $w$. On this segment, feed $Q$ the profile equal to $y_{l+1}$ at the sites $l<r$, to $X$ at $r$ and to $Z$ at $r+1$, continued to the right of $r+1$ by the update started from $Z$. This map from $(X,Z)$ to profiles is independent of $w$ and $U$. The \textbf{direct motion}, segment $r$ of $\gamma_0(y)$, moves $X$ from $c_0$ to $c_1+w$ at $Z=c_1+w$. For the \textbf{image}, segment $r$ of $\gamma_0(h)$ followed by $\Psi$, use the weights $W_{l+1}$ at the sites $l<r$, $U$ at $r$ and $W_l$ at the sites $l>r$; for each fixed segment these form a row of independent weights. The image moves $X$ from $c_0+U$ to $c_1+U$ along the curve $Z=\max(h_{r+1},X)+w$, since $c_0\geq h_r$. Prepend to the image the part of this curve from $X=c_0$ to $X=c_0+U$. Append to the direct motion the next such correction, which raises $Z$ by $U$ at $X=c_1+w$. Consecutive corrections agree as changes of the full profile. After $w$ and $U$ are exchanged on the extended image, the two curves end at the same point; Figure~\ref{fig:green}, left, shows them.
+
+On $c_0\leq X\leq c_1$ the two curves have equal expected integrals. On the remainder let $u=X-c_1$ and $v=Z-c_1$. The signed area enclosed by the direct curve followed by the reversed image has integral
 \begin{equation*}
- \int_0^w\int_w^{U+u} C(u,v)\dd v\dd u,\qquad
- C=-\phi'\det\frac{\partial(Q_i,Q_j)}{\partial(u,v)}\leq0\,.
+ \int_0^w\int_w^{U+u} \kappa(u,v)\dd v\dd u,\qquad
+ \kappa=-\phi'\det\frac{\partial(Q_i,Q_j)}{\partial(u,v)}\leq0\,,
 \end{equation*}
-The vertical segment closing the curves at $u=0$ has mean integral zero by exchangeability. The expected signed multiplicity is $S_W(u)S_W(v-u)-S_W(\max(u,v))$ for $u,v\geq0$. It vanishes for $v<u$ and is nonnegative for $v\geq u$ by the choice of shift. This proves the inequality with the corrections. Sum from $-n$ to $j$. The last appended segment leaves $Q_j$ unchanged. The first prepended segment on the right has nonpositive integral since $\phi\leq0$. Drop it and pass to the limit by the integrable variations.
+by~\eqref{eq:curl}. The vertical segment closing the curves at $u=0$ has mean integral zero by exchangeability. The expected signed multiplicity of the region at $(u,v)$ is $S_W(u)S_W(v-u)-S_W(\max(u,v))$ for $u,v\geq0$. It vanishes for $v<u$, and it is nonnegative for $v\geq u$ by the submultiplicativity in Step 1. Since $\kappa\leq0$, this proves the inequality~\eqref{eq:commute} for one segment with the corrections included. Sum over the segments from $-n$ to $j$. The last appended correction leaves $Q_j$ unchanged. The first prepended correction on the right side has nonpositive integral since $\phi\leq0$. Drop it and let $n\to\infty$, using that the variations are integrable.
 
 \begin{figure}[ht]
 \centering
@@ -326,39 +367,41 @@ The vertical segment closing the curves at $u=0$ has mean integral zero by excha
 \caption{The direct motion and the image of the earlier motion on a horizontal row, left, and on a time layer, right. Vertical closure at the left edge has zero mean.}\label{fig:green}
 \end{figure}
 
-Iterate~\eqref{eq:commute} back to the plane. Each intermediate translated plane differs from the initial one by a nonincreasing function of the site. The output difference $Q_j-Q_i$ can only decrease by path order, as is seen by interpolating the change and differentiating the two maxima away from their finitely many breakpoints. Several offers can coincide on a whole interval. At a differentiability point all maximizing offers have the same derivative for each output, so we may choose ordered origins. The total increase of $Q_j$ is now exactly $P$. Hence $M_j^0(h,\id,T)\leq P\E T(h)$ on the final row. Bounded continuous nondecreasing $\phi$ follow by smoothing.
+\emph{Step 4.} We iterate~\eqref{eq:commute} back to the linear profile and show that $M_j^0(h,\id,T)\leq P\,\E T(h)$ for every row $h=h^r$. Applying~\eqref{eq:commute} $r$ times bounds $M_j^0(h^r,\id,T)$ by the integral along the motion of $h^0$ through the $r$ updates. Each intermediate profile on this motion differs from $h^0$ by a nonincreasing function of the site. By the order of paths, such a change can only decrease the output difference $Q_j-Q_i$, as is seen by interpolating the change and differentiating the two maxima away from their finitely many breakpoints. Several path values can coincide on a whole interval; at a point of differentiability all maximizing paths give each output the same derivative, so we may choose their starting stations in order. Along the motion of $h^0$ the total increase of $Q_j$ is exactly $P$. Hence $M_j^0(h,\id,T)\leq P\,\E T(h)$. Bounded, continuous and nondecreasing $\phi$ follow by smoothing.
 
-Apply this with $i=-1,\ j\geq0$ and $\phi=g'$ for $g(x)=e^{\theta x/P}$ on $x\geq0$, extended linearly to the left and, for $\theta>0$, by its tangent above a large cutoff. When $j$ moves, site $-1$ already has value $h_0$. Thus for $X_j=h_j-h_0$, stationarity gives
+\emph{Step 5.} We apply Step 4 to an exponential test function. Take $i=-1$, $j\geq0$ and $\phi=G'$, where $G(x)=e^{\theta x/P}$ for $x\geq0$, extended linearly to $x<0$ and, for $\theta>0$, by its tangent line above a large cutoff. When entry $j$ moves along $\gamma_0(h)$, the entry at site $-1$ already has the value $h_0$. Thus, for $\xi_j=h_j-h_0$, Step 4 and stationarity give
 \begin{equation*}
- \E[g(X_{j+1})-P g'(X_{j+1})]\leq\E g(X_j)\,.
+ \E[G(\xi_{j+1})-P G'(\xi_{j+1})]\leq\E G(\xi_j)\,.
 \end{equation*}
-The expression on the left inside the expectation dominates $(1-\theta)g(X_{j+1})$ since $X_{j+1}\geq0$. Iterate from zero and remove the cutoff monotonically. For $|\theta|\leq1/2$ the centered moment is at most $(e^{-\theta}/(1-\theta))^k\leq e^{2k\theta^2}$. Undo the shift.
+Since $\xi_{j+1}\geq0$, the expression inside the expectation on the left dominates $(1-\theta)G(\xi_{j+1})$. Iterate from $j=0$ and remove the cutoff by monotone convergence. For $|\theta|\leq\nf12$ the centered moment is at most $(e^{-\theta}/(1-\theta))^k\leq e^{2k\theta^2}$. Undoing the shift of Step 1 gives~\eqref{eq:launch}.
 \end{proof}
 
-\subsection{The limit of the rows}
+\subsection{The limit of the rows}\label{sec:rowlimit}
 Seen from a uniformly chosen depth, the rows of Lemma~\ref{lem:launch} converge to a stationary solution of~\eqref{eq:update}. This solution is the stationary row used in all later sections.
 
 \begin{proposition}\label{prop:stationary}
-For each $d\in\R$ there is a solution of~\eqref{eq:update}, defined up to a constant, with jointly stationary differences and weights, and with the stated mean increments $p,b(d)$. The differences at time $t$ are independent of all later weights. Centered increments over $l$ steps on either axis have $L^r$ norm at most $Cr\sqrt l$ for $r\geq1$. On every layer,
+For each $d\in\R$ there is a solution of~\eqref{eq:update}, defined up to a constant, with jointly stationary differences and weights, and with mean increments $p$ along the horizontal axis and $b(d)$ along the vertical axis. The differences at time $t$ are independent of all later weights. Centered increments over $l$ steps along either axis have $L^r$ norm at most $Cr\sqrt l$ for $r\geq1$. On every layer,
 \begin{equation}\label{eq:oscrow}
  \left\|\max_{|i|\leq l}|H_i(t)-H_0(t)-di|\right\|_r\leq Cr\sqrt l\,.
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Use $H_i(t)=h_i^{t-i}$ in the construction of Lemma~\ref{lem:launch}. At depth $r\geq1$, allowing horizontal steps on the lower row,
+\emph{Step 1.} We bound the vertical increments of the rows uniformly in the depth. Let $H_i(t)=h_i^{t-i}$ in the construction of Lemma~\ref{lem:launch}, so that row $r$ is the horizontal line at height $r$. Fix a depth $r\geq1$ and $k\geq1$. The value at height $r+k$ is the maximum over starting sites on row $r$ of the value there plus the passage value, so
 \begin{equation*}
  H_0(r+k)-H_0(r)=\max_{l\geq0}\{B_l+L_{r-l,r+k}(-l,0)-pl\},
  \quad B_l=H_{-l}(r-l)-H_0(r)+pl\,.
 \end{equation*}
-Indeed a horizontal step on the lower row after taking the initial price cannot improve on the price at its end, by the same recursion. The variables $B_l$ need not be independent of the kernels. For $l>D_0 k$ with $D_0$ large the probability of beating the vertical trial by $z\geq0$ is at most $Ce^{-c(l+z)}$. In fact, for $a=(p-m)/8$, the exceptions $B_l>al+z/3,\ L-pl>-2al+z/3$ and a vertical trial below $-al-z/3$ each cost this much by~\eqref{eq:launch}, the path count $\binom{k+l}{k}\leq e^{o_{D_0}(1)l}$ and the exponential moment. Summing over $l$, truncating the maximum costs $Cu$ in $L^u$ for every $u\geq1$.
+Here the paths may take horizontal steps along row $r$. This does not change the maximum, since by the same recursion a horizontal step along row $r$ after the initial value cannot improve on the initial value at its end. The variables $B_l$ need not be independent of the passage values. For $l>D_0 k$ with $D_0$ large, the probability that the term with index $l$ exceeds the term with $l=0$, given by the vertical path, by $z\geq0$ is at most $Ce^{-c(l+z)}$. Indeed, for $a=(p-m)/8$, each of the events $B_l>al+z/3$, $L_{r-l,r+k}(-l,0)-pl>-2al+z/3$ and that the vertical path has value below $-al-z/3$ has probability at most $Ce^{-c(l+z)}$, by~\eqref{eq:launch}, the path count $\binom{k+l}{k}\leq e^{o_{D_0}(1)l}$ and the exponential moment of $Y$. Summing over $l$ shows that restricting the maximum to $l\leq D_0k$ changes it by at most $Cu$ in $L^u$, for every $u\geq1$.
 
-On the truncated range replacing $B_l$ by zero costs $Cu\sqrt k$ in $L^u$. Indeed~\eqref{eq:launch} with both signs at $c/\sqrt l$ bounds increments of length $l$ by $Cu\sqrt l$. On subdividing a dyadic interval covering the range, of length at most $2D_0 k+2$, the largest increment at level $j$ has norm at most $Cu\sqrt k\,2^{-j(\nf{1}{2}-1/u)}$. Sum for $u\geq4$ and use order four below four. The remaining maximum uses at most $(D_0+1)k+1$ independent time layers. Its centered norm is at most $Cu\sqrt k$, and its mean $m_k$ is independent of depth. The shape limit and the formula for $b$ give $m_k/k\to b(d)$ by including all maximizing ratios in the truncation.
+On the restricted range, replacing $B_l$ by zero changes the maximum by at most $Cu\sqrt k$ in $L^u$. Indeed,~\eqref{eq:launch} with both signs of $\theta$ at $|\theta|=c/\sqrt l$ bounds the increments of length $l$ of a row by $Cu\sqrt l$ in $L^u$. Subdivide dyadically an interval of length at most $2D_0k+2$ covering the range; the largest increment at level $j$ has $L^u$ norm at most $Cu\sqrt k\,2^{-j(\nf{1}{2}-1/u)}$. Sum over $j$ for $u\geq4$, and use $u=4$ when $u<4$. The remaining maximum uses at most $(D_0+1)k+1$ independent layers. By Lemma~\ref{lem:concentration} its centered $L^u$ norm is at most $Cu\sqrt k$, and its mean $\mu_k$ does not depend on the depth. The shape limit and the formula $b(d)=\sup_{z\geq0}(g(z,1)-pz)$ give $\mu_k/k\to b(d)$, since the restricted range includes all maximizing ratios $l/k$.
 
-Extend the field by $pi$ at station $i$ and nonpositive depth. Translate the origin to an independent uniform depth among $1,\ldots,n$, pin there and pass to a subsequential weak limit with the environment. The unit estimates give tightness in the countable product. Only a bounded number of initial shifts take a given finite list across the boundary. They have finite moments by the fixed-depth bounds. The remaining shifts have uniform increment bounds. Horizontal stationarity and telescoping the depth average give joint stationarity. The recursion passes on finite sets. Each shifted profile on a time slice uses only weights up through that time. The future product law is the same for each shift, so independence passes too. Uniform integrability gives horizontal mean $p$. The vertical mean $b_*$ satisfies $|kb_*-m_k|\leq C\sqrt k$ for every $k$, hence equals $b(d)$. The centered moment estimates pass by truncation. Split a same-layer displacement into one horizontal and one reversed vertical displacement and repeat the subdivision to get~\eqref{eq:oscrow}.
+\emph{Step 2.} We pass to a stationary limit. Extend the field by $H_i(t)=pi$ at nonpositive depth $t-i\leq0$. Move the origin to an independent depth chosen uniformly among $1,\ldots,n$, subtract the value there, and pass to a subsequential weak limit jointly with the weights. The bounds on unit increments give tightness in the countable product. Only a bounded number of the shifts move a given finite set of sites across depth zero; these have finite moments by the bounds at fixed depth, and the remaining shifts satisfy the increment bounds of Step 1 uniformly. Horizontal stationarity and telescoping of the average over depth give joint stationarity. The recursion~\eqref{eq:update} passes to the limit on finite sets. Each shifted profile on a layer uses only the weights up to that time, and the later weights have the same product law for every shift, so the independence from later weights also passes to the limit.
+
+\emph{Step 3.} We identify the means and pass the moment bounds to the limit. Uniform integrability gives the horizontal mean $p$. The vertical mean $\bar b$ satisfies $|k\bar b-\mu_k|\leq C\sqrt k$ for every $k$, hence equals $b(d)$. The centered moment bounds pass to the limit by truncation. To prove~\eqref{eq:oscrow}, split a displacement within a layer into one horizontal and one reversed vertical displacement and repeat the dyadic subdivision of Step 1.
 \end{proof}
 
-Reverse both axes to get a departure field $C(a,z)=H(-a)-H(-z)$ in the reversed weights. It dominates departure sums and recovers the weight at $a$ as the smaller of its two forward increments by~\eqref{eq:update}. A path taking edges of equality is a geodesic. By the moment bounds and summability over cones its plane error is sublinear, simultaneously at every starting point. The shape theorem therefore makes every limiting direction of such a path a contact.
+Reversing both axes gives the \textbf{departure field} $C(a,z)=H(-a)-H(-z)$ in the reversed weights. It dominates the passage values $L(a,z)$, and by~\eqref{eq:update} the weight at $a$ is the smaller of its two forward increments $C(a,a+(1,0))$ and $C(a,a+(0,1))$. A path that takes only edges on which the forward increment equals the weight is therefore a geodesic. By the moment bounds and summability over cones, the deviation of $C$ from its mean along such a path is sublinear, simultaneously for every starting point. The shape theorem therefore makes every limiting direction of such a path a contact.
 
 \section{The two scales}\label{sec:scales}
 
