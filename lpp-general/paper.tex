@@ -1572,8 +1572,7 @@ Integrate over the first draws, of probability bounded below uniformly, then ove
 with $B_*=\int_{\mathcal E}\sum_{O\in c}\sigma^2\ind_{\{\text{reference success at }O\}}\dd\Pi$. Both $A_*,B_*$ are common to the two exteriors since their translated cells, initial event, product law and reference tests agree. Taking $q_*=B_*/A_*$ proves~\eqref{eq:rawcommon}. In particular the error is controlled by the ordinary mass alone.
 
 \section{Returning to the stationary row}\label{sec:recover}
-In this section we complete the proof of Proposition~\ref{prop:maincomparison} and return to the stationary row. We obtain the power rate, identify the variance rate as $D(d)=d^2+2q(d)$ and show that $q$ is bounded below by a positive constant, so that $D(d)>d^2$.
-
+In this section we complete the proof of Proposition~\ref{prop:maincomparison} and return to the stationary row. We obtain the power rate, identify the variance rate as $D(d)=d^2+2q(d)$ and show that $q$ is bounded below by a positive constant, so that $D(d)>d^2$. The proof takes five steps.
 
 \emph{Step 1.} We choose the last observation used for comparison and bound the discarded marked mass. Take $0<\omega<\delta_*/4$ and $a_0=\omega/2$ in~\eqref{eq:bupper}. Keep marked outcomes for which at least one level $i>J'$ satisfies all the tests used there, is admissible for the lower bound and has $g_i\geq P^{-\delta_*}$. The discarded mass is at most
 \begin{equation*}
@@ -1591,22 +1590,22 @@ All constants here were fixed before $\omega$. The squared error inside~\eqref{e
 \end{equation*}
 Sum on $P,P^2,P^4,\ldots$ to obtain $q_k\to q$ at this power, locally bounded since a fixed initial mass is bounded by~\eqref{eq:mass} and~\eqref{eq:oscrow}.
 
-\emph{Step 3.} We prove~\eqref{eq:variance}. Apply the initial comparison with both separations equal to $k$ and $P=k$, translating the grid with the left terminal. From the first observation fill the missing box by zeros and evolve the ordinary update to obtain $\widehat H$. On exceptional ordinary records use the actual data. The ordinary height error is at most $4T_0$ times the largest absolute weight in that box, by nonexpansion per layer. For the marked experiment first compare with the ordinary array before filling. The changed step costs at most one plus the sum of the absolute old and new arrivals and the largest neighboring stationary increment on the relevant cones. Each of these maxima has tail at $u$ at most $\min(C,Cn^C e^{-cu})$ under either measure, by the mass bound, the polynomial list of possible sources and sites,~\eqref{eq:oscrow} and~\eqref{eq:marklaw}. Its integral is $O(\log(2+n))$. Later updates preserve the supremum bound. Pinning costs a factor two. Since $T_0\leq k^{9\gamma_0/20}$ with $9\gamma_0/20<\nf{1}{16}$, testing the first observation at $G(\mathcal Z_n(\widehat H))$ gives~\eqref{eq:comparison} with $\rho=\eta_*/8$, adjusting constants at bounded $k$. Summing~\eqref{eq:mass} gives
+\emph{Step 3.} We prove~\eqref{eq:variance}. Apply~\eqref{eq:mart} at the first observation, with both separations equal to $k$ and $P=k$, translating the grid with the left terminal. From the first observation fill the missing box by zeros and evolve the ordinary update to obtain $\widehat H$. On exceptional ordinary records use the actual data. The ordinary height error is at most $4T_0$ times the largest absolute weight in that box, by nonexpansion per layer. For the marked experiment first compare with the ordinary array before filling. The changed step costs at most one plus the sum of the absolute old and new arrivals and the largest neighboring stationary increment on the relevant cones. Each of these maxima has tail at $u$ at most $\min(C,Cn^C e^{-cu})$ under either measure, by the mass bound, the polynomial list of possible sources and sites,~\eqref{eq:oscrow} and~\eqref{eq:marklaw}. Its integral is $O(\log(2+n))$. Later updates preserve the supremum bound. Pinning costs a factor two. Since $T_0\leq k^{9\gamma_0/20}$ with $9\gamma_0/20<\nf{1}{16}$, testing the first observation at $G(\mathcal Z_n(\widehat H))$ gives~\eqref{eq:comparison} with $\rho=\eta_*/8$, adjusting constants at bounded $k$. Summing~\eqref{eq:mass} gives
 \begin{equation}\label{eq:variance}
  D(d)=d^2+2q(d),\qquad |V(k)/k-D(d)|\leq Ck^{-\rho}\,.
 \end{equation}
 
-\emph{Step 4.} We show that $q$ is bounded below by a positive constant. Fix $0<a_0<\rho$. For $0\leq\beta\leq\alpha\leq1/8$ apply the simultaneous count of Section~\ref{sec:volume} to the shifted experiment with $P=k$. We obtain
+\emph{Step 4.} We show that $q$ is bounded below by a positive constant. Fix $0<a_1<\rho$. For $0\leq\beta\leq\alpha\leq1/8$ apply the simultaneous count of Section~\ref{sec:volume} to the shifted experiment with $P=k$. We obtain
 \begin{equation}\label{eq:shifted}
- \sum_{s< k^{K_0}}\sum_{x=-s}^0 P_{sx}(\alpha,\beta)\leq C k^{a_0}\,.
+ \sum_{s< k^{K_0}}\sum_{x=-s}^0 P_{sx}(\alpha,\beta)\leq C k^{a_1}\,.
 \end{equation}
 Indeed the sum is an expected count. On the exceptional event use the deterministic bound $Ck^{2K_0}$ and take $M>2K_0$ in the count.
 
-Reflect the axes for $d<0$, which preserves $V(k)$ and hence $q_k$. In~\eqref{eq:excess} take $n=k^{K_0}$ and $a=k^{-(\rho+a_0)/2}$. By~\eqref{eq:mass},~\eqref{eq:shifted} and Tonelli,
+Reflect the axes for $d<0$, which preserves $V(k)$ and hence $q_k$. In~\eqref{eq:excess} take $n=k^{K_0}$ and $a=k^{-(\rho+a_1)/2}$. By~\eqref{eq:mass},~\eqref{eq:shifted} and Tonelli,
 \begin{equation*}
- q_k\geq |d|a+\tfrac12 a^2-C k^{1-K_0/8}-C k^{a_0}a^2\,.
+ q_k\geq |d|a+\tfrac12 a^2-C k^{1-K_0/8}-C k^{a_1}a^2\,.
 \end{equation*}
-Since $a_0<\rho$, both errors and $k^{-\rho}$ are $o(a)$. For $|d|\geq d_*>0$ choose a single large $k$ to get $q\geq d_* a/2$. Near zero use~\eqref{eq:insert} and~\eqref{eq:variance}, taking $d_*^2$ to be half the uniform positive lower bound in~\eqref{eq:insert}. This finishes Proposition~\ref{prop:maincomparison}.
+Since $a_1<\rho$, both errors and $k^{-\rho}$ are $o(a)$. For $|d|\geq d_*>0$ choose a single large $k$ to get $q\geq d_* a/2$. Near zero use~\eqref{eq:insert} and~\eqref{eq:variance}, taking $d_*^2$ to be half the uniform positive lower bound in~\eqref{eq:insert}. This finishes Proposition~\ref{prop:maincomparison}.
 
 \emph{Step 5.} We prove regularity of $D$ in the slope. For $d<e$ take the same weights in the directional limits. The switching comparison used for those limits orders the uncentered layer increments. Thus the first norm of the difference of centered increments over $n$ sites is at most $2n|d-e|$. Interpolation with the fourth moment bound $C\sqrt n$ in~\eqref{eq:oscrow} gives second norm at most $C\sqrt n(\sqrt n|d-e|)^{\nf{1}{3}}$. Factor the squares in $V(n)$ and take $n$ comparable to $|d-e|^{-1}$ in~\eqref{eq:variance}. This proves local H\"older continuity of $D$.
 
@@ -1623,8 +1622,10 @@ Let $G$ be two-sided Brownian motion of variance rate $D(d)$, with independent h
 In particular the estimate applies to maxima with arbitrary deterministic offsets.
 \end{proposition}
 
+The proof follows Lindeberg's replacement method~\citep{Lindeberg}. We move the last observed site one step at a time and compare each step with an independent Gaussian increment, using~\eqref{eq:ibp} and~\eqref{eq:comparison}.
+
 \begin{proof}
-Let $n=2N,\ Y_i=H_i-H_0-di$ and $h=d/\sqrt n$. For $-n<a_0<\cdots<a_{k-1}\leq j<n$ let
+\emph{Step 1.} We compute the effect of moving the last observed site by one. Let $n=2N,\ Y_i=H_i-H_0-di$ and $h=d/\sqrt n$. For $-n<a_0<\cdots<a_{k-1}\leq j<n$ let
 \begin{equation*}
  X_j=(Y_{a_0},\ldots,Y_{a_{k-1}},Y_j)/\sqrt n,\qquad
  z(Q)=(\mathcal Z_n(Q)_{a_0-1}-h,\ldots,\mathcal Z_n(Q)_{a_{k-1}-1}-h,\mathcal Z_n(Q)_j)\,.
@@ -1636,14 +1637,14 @@ Write $u$ for the last unit vector. Let $f$ be a smooth function of these $k+1$ 
  -\frac1n\sum_{i<k}\mathcal D_{a_i-1,j}(f_{ik}\circ z)\,.
 \end{align*}
 
-Let $M_2$ bound the mixed entries $f_{ik}$ for $i<k$ and let $M_3$ bound the Lipschitz constants of all second partial derivatives in the supremum norm. Replace the measures by $q$ times the ordinary law using~\eqref{eq:comparison}. Since $\sum_{i<k} f_{ik}=-f_{kk}$, the main terms combine. Moving the last argument to $X_j$ costs at most $CM_3n^{-\nf{3}{2}}$ by the unit moment bound. The resulting coefficient is $D/(2n)$ by~\eqref{eq:variance}. A centered independent normal variable $\xi$ of variance $D/n$ gives the same term by Taylor's formula. Thus
+\emph{Step 2.} We compare one step with a Gaussian increment. Let $M_2$ bound the mixed entries $f_{ik}$ for $i<k$ and let $M_3$ bound the Lipschitz constants of all second partial derivatives in the supremum norm. Replace the measures by $q$ times the ordinary law using~\eqref{eq:comparison}. Since $\sum_{i<k} f_{ik}=-f_{kk}$, the main terms combine. Moving the last argument to $X_j$ costs at most $CM_3n^{-\nf{3}{2}}$ by the unit moment bound. The resulting coefficient is $D/(2n)$ by~\eqref{eq:variance}. A centered independent normal variable $\xi$ of variance $D/n$ gives the same term by Taylor's formula. Thus
 \begin{align*}
  |\E f(X_{j+1})-\E f(X_j+\xi u)|
  \leq C\left(M_3 n^{-\nf{3}{2}}+
  \frac1n\sum_{i<k}\left[\frac{M_2}{(j-a_i+1)^\rho}+M_3 n^{-\nf{7}{16}}\right]\right)\,.
 \end{align*}
 
-Take a rounded uniform grid of $m+1$ sites including $-N,0,N$ with $m\asymp n^{\rho/2}$. On normalized heights subtract the value at zero from the list and extend by the nearest grid point before testing. This gives a translation-invariant test of Lipschitz constant two. Smooth it by adding independent normals of variance $\sigma^2$ at the grid sites, at expected cost at most $C\sigma\sqrt{\log(2m)}$ by the Gaussian tail bound.
+\emph{Step 3.} We smooth the test and sum over the steps. Take a rounded uniform grid of $m+1$ sites including $-N,0,N$ with $m\asymp n^{\rho/2}$. On normalized heights subtract the value at zero from the list and extend by the nearest grid point before testing. This gives a translation-invariant test of Lipschitz constant two. Smooth it by adding independent normals of variance $\sigma^2$ at the grid sites, at expected cost at most $C\sigma\sqrt{\log(2m)}$ by the Gaussian tail bound.
 
 Move the last observed site through one gap at a time. After reaching $j$ complete the current gap and every later gap with independent Gaussian increments of variance $D/n$ per step. Average the smoothed test over these future increments. For the comparison from $j$ to $j+1$ keep the same future after $j+1$. At a new gap the moving coordinate initially duplicates the preceding one, so the comparisons telescope. Varying an earlier argument changes just one grid site, while varying the last changes a whole final interval. In $f_{ik}$ transfer the earlier derivative to the Gaussian density and use the Lipschitz bound in the other direction to get $M_2\leq C/\sigma$. For $M_3$ transfer both derivatives to the density. Its second directional derivative along $a,b$ has first norm at most $2|a|_2|b|_2/\sigma^2$ by the Gaussian formula. Each direction has Euclidean length at most $\sqrt{m+1}$. Changing all arguments by at most $\delta$ changes the completed list by at most $\delta$ in supremum norm. Thus $M_3\leq Cm/\sigma^2$.
 
@@ -1655,14 +1656,14 @@ including smoothing. With $\sigma=m^{-\nf{1}{2}}$ the first two terms are bounde
 \end{proof}
 
 \subsection{Two changes of slope at the same height}
-We now change the slope of the stationary input by $\pm z/A_T$ at one height $T$ and compare the maxima with their Brownian counterparts. Second differences in $z$ then give the curvature of the dual $b$, and hence of the shape.
+In this subsection we change the slope of the stationary input by $\pm z/A_T$ at one height $T$ and compare the maxima with their Brownian counterparts. Second differences in $z$ then give the curvature of the dual $b$, and hence of the shape.
 
 Take $j$ nearest $vT$ and $A=A_T,\ W=W_T$. With $G$ independent of the slab and variance rate $D(d)$ define
 \begin{align*}
  F_T(z)&=\E\max_i\{K_{0,T}(i,j)/A+G(i/A^2)+zi/A^2\},\\
  P_T(z)&=\frac{T}{A}\{b(d+z/A)-b(d)\}+\frac{jz}{A^2}\,.
 \end{align*}
-All starts are feasible ones. For $e=d+z/A$, stationarity gives exactly
+The maxima run over feasible starts. For $e=d+z/A$, stationarity gives exactly
 \begin{equation*}
  P_T(z)=\E\max_i\{K_{0,T}(i,j)/A+Z^e_i/A+zi/A^2\}\,,
 \end{equation*}
@@ -2244,6 +2245,11 @@ Shape fluctuations and random matrices.
 S.~Karlin and J.~McGregor.
 \href{https://msp.org/pjm/1959/9-4/p13.xhtml}{Coincidence probabilities}.
 \emph{Pacific J. Math.} 9 (1959), 1141--1164.
+
+\bibitem[Lindeberg(1922)]{Lindeberg}
+J.~W. Lindeberg.
+Eine neue Herleitung des Exponentialgesetzes in der Wahrscheinlichkeitsrechnung.
+\emph{Math. Z.} 15 (1922), 211--225.
 
 \bibitem[Martin(2004)]{Martin}
 J.~B. Martin.
