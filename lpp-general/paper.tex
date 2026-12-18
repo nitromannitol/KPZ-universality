@@ -1670,42 +1670,55 @@ We integrate this bound over the first draws, which have probability bounded bel
 with $B_*=\int_{\mathcal E}\sum_{O\in c}\sigma^2\ind_{\{\text{reference success at }O\}}\dd\Pi$. Both $A_*$ and $B_*$ are common to the two exteriors, since their translated cells, initial events, product laws and reference tests agree. Since $A_*$ is bounded below by~\eqref{eq:commonprob} and at most one, taking $q_*=B_*/A_*$ proves~\eqref{eq:rawcommon}. In particular the error is controlled by the ordinary mass alone.
 
 \section{Returning to the stationary row}\label{sec:recover}
-In this section we complete the proof of Proposition~\ref{prop:maincomparison} and return to the stationary row. We obtain the power rate, identify the variance rate as $D(d)=d^2+2q(d)$ and show that $q$ is bounded below by a positive constant, so that $D(d)>d^2$. The proof takes five steps.
+In this section we complete the proof of Proposition~\ref{prop:maincomparison} and return to the stationary row. We obtain the power rate, we identify the variance rate as $D(d)=d^2+2q(d)$, and we show that $q$ is bounded below by a positive constant, so that $D(d)>d^2$. Finally we show that $D$ is locally H\"older continuous in the slope. The argument has five steps.
+\begin{itemize}
+\item In Step 1 we prove the third estimate of Section~\ref{sec:extinterval}.
+\item In Step 2 we combine the three estimates with Lemma~\ref{lem:mart} and show that $q_k$ converges at a power rate.
+\item In Step 3 we pass from the observations to the stationary row, which proves~\eqref{eq:comparison} and the formula~\eqref{eq:variance} for the variance.
+\item In Step 4 we show that $q$ is bounded below by a positive constant.
+\item In Step 5 we show that $D$ is locally H\"older continuous.
+\end{itemize}
 
-\emph{Step 1.} We choose the last observation used for comparison and bound the discarded marked mass. Take $0<\omega<\delta_*/4$ and $a_0=\omega/2$ in~\eqref{eq:bupper}. Keep marked outcomes for which at least one level $i>J'$ satisfies all the tests used there, is admissible for the lower bound and has $g_i\geq P^{-\delta_*}$. The discarded mass is at most
+\emph{Step 1.} We choose the last observation used for the comparison, and we bound the discarded marked mass. Take $0<\omega<\delta_*/4$, and take $a_0=\omega/2$ in~\eqref{eq:bupper}. We keep the marked outcomes for which at least one level $i>J'$ satisfies all the tests used there, is admissible for the lower bound $a\geq cg$, and has $g_i\geq P^{-\delta_*}$. We show that the discarded mass is at most
 \begin{equation*}
  CP^{-10}+C_\omega J P^{2a_0-\delta_*}\leq C_\omega' P^{-\delta_*/2}\,.
 \end{equation*}
-Indeed Lemma~\ref{lem:frequency} with failure fraction below $\nf{1}{8}$ and the simultaneous list estimate give the tests at some such level except for the first error. Sum the small gap bound after~\eqref{eq:bupper} for the second. For an event measured at $J'$ sum over the later levels and use $b_i^{\,0}\leq C P^{a_0}g_i\leq C'P^{a_0} a_i$ on each retained part. Since $C'JP^{a_0}\leq P^\omega$ for large $P$, this gives~\eqref{eq:retain}.
+By Lemma~\ref{lem:frequency}, with a fraction of failures below $\nf{1}{8}$, and the simultaneous estimate on the lists of sources, the tests hold at some level $i>J'$, except for marked mass at most the first term. The marked mass at the levels with $g_i<P^{-\delta_*}$ is bounded by the remark after~\eqref{eq:bupper}, and summing it over the levels gives the second term. Since $2a_0=\omega<\delta_*/4$ and $J\leq C\log P$, the sum is at most $C_\omega'P^{-\delta_*/2}$.
 
-\emph{Step 2.} We prove the power rate in Proposition~\ref{prop:maincomparison}. In an ordinary experiment allow $J/16$ failures of the exterior upper estimate and $J/32$ of the remaining admissibility tests. Discard also the bounded number of end indices. These losses fit within a quarter of $0,\ldots,J'-l$ for large $P$. For two independent experiments at least $c_b\log P/6$ joint indices then satisfy~\eqref{eq:common} outside probability $CP^{-\eta_1}$. Let
+For an event measured at level $J'$, we sum over the later levels $i$, according to the first retained level, and use on each retained part that
+\begin{equation*}
+ b_i^{\,0}\leq C P^{a_0}g_i\leq C'P^{a_0} a_i\,,
+\end{equation*}
+by~\eqref{eq:bupper}, by $A_i^{-1}\leq g_i$, and by the lower bound $a\geq cg$ of the second estimate. Since $C'JP^{a_0}\leq P^\omega$ for large $P$, this gives~\eqref{eq:retain} with $L=P^\omega$ and $\epsilon=C_\omega'P^{-\delta_*/2}$, which is the third estimate.
+
+\emph{Step 2.} We prove the power rate in Proposition~\ref{prop:maincomparison}. In an ordinary experiment we allow $J/16$ failures of the upper bound of Lemma~\ref{lem:ordinaryupper} and $J/32$ failures of the remaining tests of admissibility, and we discard the bounded number of indices at the end. These losses fit within a quarter of the indices $0,\ldots,J'-l$ for large $P$. Hence, for two independent experiments, at least $c_b\log P/6$ joint indices satisfy~\eqref{eq:common}, except with probability $CP^{-\eta_1}$. Let
 \begin{equation*}
  \eta_*=\min(1,\eta_1,\delta_*/2,c_b\log\Lambda/(6l)),\qquad 0<\omega<\eta_*/12\,.
 \end{equation*}
-All constants here were fixed before $\omega$. The squared error inside~\eqref{eq:mart} is at most $C_\omega(1+\log P)P^{2\omega-\eta_*}$. Thus the variation bound is $O(P^{-\eta_*/4})$. Test at one and restore the age tails. For all $P\leq k_1,k_2\leq P^2$ this gives
+All constants here were fixed before $\omega$. In~\eqref{eq:mart} we have $L=P^\omega$, $\tau\leq CP^{-\eta_1}$, $\Lambda^{-m/l}\leq P^{-\eta_*}$ with $m=c_b\log P/6$, $\epsilon\leq C_\omega P^{-\delta_*/2}$ and $\xi\leq CP^{-\delta_*}$. Hence the expression under the square root in~\eqref{eq:mart} is at most $C_\omega(1+\log P)P^{2\omega-\eta_*}$, and the bound in total variation is $O(P^{-\eta_*/4})$. We test this bound with the constant function one, and we restore the omitted mass of sources at large ages, which is $O(P^{-10})$ by~\eqref{eq:mass}. For all $P\leq k_1,k_2\leq P^2$ this gives
 \begin{equation*}
  |q_{k_1}-q_{k_2}|\leq CP^{-\eta_*/4}\,.
 \end{equation*}
-Sum on $P,P^2,P^4,\ldots$ to obtain $q_k\to q$ at this power, locally bounded since a fixed initial mass is bounded by~\eqref{eq:mass} and~\eqref{eq:oscrow}.
+Summing these bounds along $P,P^2,P^4,\ldots$ shows that $q_k$ converges to a limit $q$ with $|q_k-q|\leq Ck^{-\eta_*/8}$. The limit is bounded on compact slope intervals, since for a fixed $k$ the mass $q_k$ is bounded by~\eqref{eq:mass} and~\eqref{eq:oscrow}.
 
-\emph{Step 3.} We prove~\eqref{eq:variance}. Apply~\eqref{eq:mart} at the first observation, with both separations equal to $k$ and $P=k$, translating the grid with the left terminal. From the first observation fill the missing box by zeros and evolve the ordinary update to obtain $\widehat H$. On exceptional ordinary records use the actual data. The ordinary height error is at most $4T_0$ times the largest absolute weight in that box, by nonexpansion per layer. For the marked experiment first compare with the ordinary array before filling. The changed step costs at most one plus the sum of the absolute old and new arrivals and the largest neighboring stationary increment on the relevant cones. Each of these maxima has tail at $u$ at most $\min(C,Cn^C e^{-cu})$ under either measure, by the mass bound, the polynomial list of possible sources and sites,~\eqref{eq:oscrow} and~\eqref{eq:marklaw}. Its integral is $O(\log(2+n))$. Later updates preserve the supremum bound. Pinning costs a factor two. Since $T_0\leq k^{9\gamma_0/20}$ with $9\gamma_0/20<\nf{1}{16}$, testing the first observation at $G(\mathcal Z_n(\widehat H))$ gives~\eqref{eq:comparison} with $\rho=\eta_*/8$, adjusting constants at bounded $k$. Summing~\eqref{eq:mass} gives
+\emph{Step 3.} We prove~\eqref{eq:comparison} and~\eqref{eq:variance}. We apply~\eqref{eq:mart} at the first observation, with both separations equal to $k$ and with $P=k$, translating the grid with the left terminal. From the first observation, fill the missing box with zeros and evolve the ordinary update, to obtain a profile $\widehat H$; on the exceptional ordinary records we use the actual data. Since each layer of the update does not increase the supremum distance between profiles, the error in the ordinary heights is at most $4T_0$ times the largest absolute weight in that box. For the marked experiment we first compare with the ordinary array before filling. The changed step costs at most one plus the sum of the absolute values of the old and new weights and the largest neighboring stationary increment on the relevant cones. Each of these maxima has a tail at $u$ of at most $\min(C,Cn^C e^{-cu})$ under either measure, by the bound~\eqref{eq:mass} on the mass, the polynomial list of possible sources and sites,~\eqref{eq:oscrow} and~\eqref{eq:marklaw}. Its integral is therefore $O(\log(2+n))$. Later updates preserve the bound on the supremum, and pinning costs a factor two. Since $T_0\leq k^{9\gamma_0/20}$ and $9\gamma_0/20<\nf{1}{16}$, testing the first observation with $G(\mathcal Z_n(\widehat H))$ gives~\eqref{eq:comparison} with $\rho=\eta_*/8$, after adjusting the constants at bounded $k$. Summing~\eqref{eq:mass} over $k$ then gives
 \begin{equation}\label{eq:variance}
  D(d)=d^2+2q(d),\qquad |V(k)/k-D(d)|\leq Ck^{-\rho}\,.
 \end{equation}
 
-\emph{Step 4.} We show that $q$ is bounded below by a positive constant. Fix $0<a_1<\rho$. For $0\leq\beta\leq\alpha\leq1/8$ apply the simultaneous count of Section~\ref{sec:volume} to the shifted experiment with $P=k$. We obtain
+\emph{Step 4.} We show that $q$ is bounded below by a positive constant. Fix $0<a_1<\rho$. For $0\leq\beta\leq\alpha\leq1/8$, apply the simultaneous count of sources in Section~\ref{sec:volume} to the shifted experiment, with $P=k$. We obtain
 \begin{equation}\label{eq:shifted}
  \sum_{s< k^{K_0}}\sum_{x=-s}^0 P_{sx}(\alpha,\beta)\leq C k^{a_1}\,.
 \end{equation}
-Indeed the sum is an expected count. On the exceptional event use the deterministic bound $Ck^{2K_0}$ and take $M>2K_0$ in the count.
+Indeed the sum is the expected number of sources of successes. On the exceptional event we use the deterministic bound $Ck^{2K_0}$, and we take $M>2K_0$ in the count.
 
-Reflect the axes for $d<0$, which preserves $V(k)$ and hence $q_k$. In~\eqref{eq:excess} take $n=k^{K_0}$ and $a=k^{-(\rho+a_1)/2}$. By~\eqref{eq:mass},~\eqref{eq:shifted} and Tonelli,
+Reflecting the axes for $d<0$ preserves $V(k)$, and hence $q_k$, so we may assume $d\geq0$. In~\eqref{eq:excess} take $n=k^{K_0}$ and $a=k^{-(\rho+a_1)/2}$. By~\eqref{eq:mass},~\eqref{eq:shifted} and Tonelli's theorem,
 \begin{equation*}
  q_k\geq |d|a+\tfrac12 a^2-C k^{1-K_0/8}-C k^{a_1}a^2\,.
 \end{equation*}
-Since $a_1<\rho$, both errors and $k^{-\rho}$ are $o(a)$. For $|d|\geq d_*>0$ choose a single large $k$ to get $q\geq d_* a/2$. Near zero use~\eqref{eq:insert} and~\eqref{eq:variance}, taking $d_*^2$ to be half the uniform positive lower bound in~\eqref{eq:insert}. This finishes Proposition~\ref{prop:maincomparison}.
+Since $a_1<\rho$, both error terms and $k^{-\rho}$ are $o(a)$. Hence, for $|d|\geq d_*>0$, choosing a single large $k$ gives $q\geq d_* a/2$. For $|d|<d_*$ we use~\eqref{eq:insert} and~\eqref{eq:variance}: they give $d^2+2q(d)=D(d)\geq c$, where $c$ is the uniform positive lower bound in~\eqref{eq:insert}, so $q(d)\geq c/4$ when $d_*^2=c/2$. This completes the proof of Proposition~\ref{prop:maincomparison}.
 
-\emph{Step 5.} We prove regularity of $D$ in the slope. For $d<e$ take the same weights in the directional limits. The switching comparison used for those limits orders the uncentered layer increments. Thus the first norm of the difference of centered increments over $n$ sites is at most $2n|d-e|$. Interpolation with the fourth moment bound $C\sqrt n$ in~\eqref{eq:oscrow} gives second norm at most $C\sqrt n(\sqrt n|d-e|)^{\nf{1}{3}}$. Factor the squares in $V(n)$ and take $n$ comparable to $|d-e|^{-1}$ in~\eqref{eq:variance}. This proves local H\"older continuity of $D$.
+\emph{Step 5.} We prove that $D$ is locally H\"older continuous in the slope. For slopes $d<e$, use the same weights in the directional limits at the two slopes. The switching comparison used for those limits orders the uncentered increments on a layer. Hence the first norm of the difference of the centered increments over $n$ sites is at most $2n|d-e|$. By H\"older's inequality, together with the bound $C\sqrt n$ on the fourth moment in~\eqref{eq:oscrow}, the second norm of this difference is at most $C\sqrt n(\sqrt n|d-e|)^{\nf{1}{3}}$. Writing the difference of the squares in $V(n)$ as a product and applying the Cauchy--Schwarz inequality, we obtain $|V_e(n)-V_d(n)|/n\leq C(\sqrt n|d-e|)^{\nf{1}{3}}$, where $V_d$ and $V_e$ are the variances at the two slopes. Taking $n$ comparable to $|d-e|^{-1}$ in~\eqref{eq:variance} proves the local H\"older continuity of $D$.
 
 \section{Brownian motion and curvature}\label{sec:curvature}
 In this section we prove Proposition~\ref{prop:brownian}, which compares the stationary row with Brownian motion at a power rate. We then change the slope twice at one height and obtain the curvature of the shape together with the exponents of $A_T$ and $W_T$.
