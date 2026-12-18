@@ -1904,7 +1904,7 @@ For two continuous profiles $a,b$ with limiting slopes $a_0>b_0$ at both infinit
 \begin{equation*}
  T_ba(x)=b(x)+\sup_{u\leq x}(a(u)-b(u))\,.
 \end{equation*}
-To repin a function means to subtract its value at zero. Take independent Brownian motions $B,A$ of variance rate two and drifts zero and one.
+We repin functions as in Section~\ref{sec:limits}. Take independent Brownian motions $B,A$ of variance rate two and drifts zero and one.
 
 \begin{proposition}\label{prop:pair}
 In Proposition~\ref{prop:transition}, suppose also that applying $Q_t$ to both components of $(B,T_BA)$ preserves their joint law after repinning. Then $P,Q$ have the same field law on the given time cuts.
@@ -1913,6 +1913,8 @@ In Proposition~\ref{prop:transition}, suppose also that applying $Q_t$ to both c
 We use the comparison on one short interval of~\citet[Sections 3.2 and 4]{DZ}. The extra observation is that one common upper profile suffices for arbitrarily many inputs. An error of second order on the event of variation then suffices.
 
 \subsection{A Brownian identity}
+
+In this subsection we recall the Brownian Burke theorem and deduce that one row with Brownian weights preserves the law of a repinned pair.
 
 \emph{Step 1.} We recall the Brownian Burke theorem. Let $a,b$ be independent Brownian motions with a common variance rate and drifts $a_0>b_0$. Let $W=a-b$ and $S(x)=\sup_{u\leq x}W(u)$, so that
 \begin{equation}\label{eq:queue}
@@ -1931,7 +1933,7 @@ when $f$ has limiting slope above $a_0$. The first supremum is $-S(x)$, attained
 When $S$ changes, take the first visit to $S(u)$ in the interval. Otherwise the equality is immediate. In particular a row $T_b$ with independent Brownian $b$ of strictly lower drift preserves the repinned pair $(a,T_a f)$ for independent Brownian $a,f$ of strictly increasing drifts. The output is $(c,T_c T_e f)$, with $c,T_e f$ independent copies in law of $a,f$ after repinning by~\eqref{eq:queue}. Adding constants before each step leaves the repinned result unchanged.
 
 \subsection{Replacing one time interval}
-We now replace the kernel on one short time interval of length $h$ by the other kernel and show that the joint law of finitely many maxima changes by $o(h)$.
+In this subsection we replace the kernel on one short time interval of length $h$ by the other kernel and show that the joint law of finitely many maxima changes by $o(h)$.
 
 Take $R$ Brownian of drift one and $D_i,V_i+|\cdot|$ Brownian of drift zero, $1\leq i\leq k$, all independent and independent of the kernels. Repin each
 \begin{equation}\label{eq:family}
@@ -1939,7 +1941,7 @@ Take $R$ Brownian of drift one and $D_i,V_i+|\cdot|$ Brownian of drift zero, $1\
 \end{equation}
 By~\eqref{eq:queue} and~\eqref{eq:interchange}, each repinned pair $(R_i,R)$ has the law of the repinned pair $(B,T_BA)$. No larger stationary family is needed.
 
-For $0\leq s\leq T-h$ set
+For $0\leq s\leq T-h$ let
 \begin{align*}
  &H_i=Q_sR_i,\quad H=Q_s R,\quad G_i=P_{T-s-h}^\top V_i,\\
  &z_i=\max_x (H_i+G_i)(x),\qquad Z_i^K=\max_y(K_h H_i+G_i)(y)\,,
@@ -1960,7 +1962,7 @@ Replace the increments of $G_i$ on this window by Brownian increments. On the le
 \begin{equation*}
  Z_i^K=\sup_{y\in E_i}\{K_hH(y)+H_i(y)-H(y)+G_i(y)\}\,.
 \end{equation*}
-Every maximizer lies in $E_i$ and the inputs differ by a constant on the interval containing both optimizing starts. Set the expression to zero for an empty set. The vector on the right has the same conditional law for both choices by~\eqref{eq:transition} applied just to $H$.
+Every maximizer lies in $E_i$ and the inputs differ by a constant on the interval containing both optimizing starts. The expression is zero for an empty set. The vector on the right has the same conditional law for both choices by~\eqref{eq:transition} applied just to $H$.
 
 On $F$ clip each $Z_i^K-z_i$ to $[-\eta,\eta]$, again at cost $O(h^\infty)$ after averaging. Expand $\Phi$ to first order at $z$. The conditional expectations of each linear term agree since the individual clipped coordinates have identical conditional laws. The error is bounded after averaging by $C\eta^2\Prob(F)+O(h^\infty)\leq h^{\nf{27}{25}-o(1)}$. Sum over $T/h$ replacements with $h=T/n$. Composition gives equality in law for $K=P,Q$ of
 \begin{equation}\label{eq:joint}
@@ -1996,6 +1998,8 @@ Use independent two-sided standard Brownian motions $W_j,\ j\in\Z$. At a rationa
 
 \subsection{Stationary boundary values}
 
+In this subsection we recall the increment-stationary Brownian last passage and bound the mean deviation of a maximizing start from its center.
+
 \emph{Step 1.} We show that the increments $E_j$ defined below are independent exponential variables of rate $a$. Start at row zero with $F_0(x)=W_0(x)+ax,\ a>0$, and let $F_j=T_{W_j}F_{j-1}$. At a fixed $X$,
 \begin{equation*}
  Z_a=F_m(X)=\max_{u\leq X}\{F_0(u)+\mathcal B_m(u,X)\}
@@ -2017,6 +2021,8 @@ Indeed the mean difference is $mw^2/(a^2(a+w))$ and $U_{a+w}\geq U_a$, so the la
 
 \subsection{Compactness and one-point bounds}
 
+In this subsection we prove that the rescaled kernels~\eqref{eq:reference} are tight on rational cuts, and that their limits satisfy the tail bound~\eqref{eq:btail} and property~2.
+
 \emph{Step 1.} We bound spatial increments and prove tightness. On a fixed spatial rectangle with duration in a compact subset of $(0,\infty)$ bracket all terminal increments by stationary outputs with slopes $1\pm Dn^{-\nf{1}{3}}$. For large fixed $D$ the maximizer of the larger slope at the leftmost terminal starts to the right of every start in the rectangle, and for the smaller slope at the rightmost terminal to the left, with probability $1-O(1/D)$ by the mean deviations. Indeed the changes of the centers are of order $Dn^{\nf{2}{3}}$. Switching paths shows increasing differences and monotonicity of extreme maximizing starts. Testing at a larger terminal the winning start of the upper profile at a smaller terminal bounds the point-to-point increment above. Use the lower profile in reverse order for the lower bound. In~\eqref{eq:reference} these bounds are Brownian increments of variance rate two with drifts $\pm2D$. Reverse rows and space for the starting coordinate. Taking $D$ large then the mesh small gives tight oscillations and equicontinuity in probability.
 
 At $X=m$,~\eqref{eq:variancebrownian} bounds $\|(Z_1-2m)/m^{\nf{1}{3}}\|_2$ and $|U_1|/m^{\nf{2}{3}}$ is tight. On $|U_1|\leq Rm^{\nf{2}{3}}$ the difference between $Z_1$ and $\mathcal B_m(0,m)$ is at most the oscillations there of $W_0$ and $u\mapsto\mathcal B_m(u,m)+u$. Both are tight in units $m^{\nf{1}{3}}$. Thus the values at a point are tight. Diagonal extraction gives subsequential joint convergence locally uniformly in space on all rational cuts. Each compact rectangle is feasible for all large $n$.
@@ -2032,6 +2038,8 @@ see, for example,~\citet*[Theorem 2.5.2]{AGZ}. This density is log-concave, sinc
 Expanding $2\sqrt{m(v-u)}$ gives~\eqref{eq:rectangle} pointwise for all fixed pairs in the limit. Superadditivity at every fixed intermediate position follows by concatenation and spatial continuity. The rectangle argument in Section~\ref{sec:limits} now applies, giving property 2.
 
 \subsection{Composition and the Brownian pair}
+
+In this subsection we prove that every limit composes and has properties~1, 3 and~4, and that it preserves the law of the coupled pair in Proposition~\ref{prop:pair}.
 
 \emph{Step 1.} We show that optimizers rarely leave a strip. First take $n$ rows and a fixed pair of endpoints $|x|,|y|\leq r/8$ in~\eqref{eq:reference}. For each fixed $r\geq1$, the limiting upper probability that some optimizer uses horizontal positions outside the two walls
 \begin{equation*}
@@ -2056,7 +2064,7 @@ whose unconditional law is exponential of rate $\nf{1}{2}$. Moving the horizonta
 \emph{Step 3.} We prove property~3 and the pair hypothesis. Take a pair as in Section~\ref{sec:pair} with raw variance rate one and drifts $1,1+1/(2n^{\nf{1}{3}})$. Subtract the horizontal coordinate and scale as in~\eqref{eq:reference}. This common change commutes with $T$ and yields variance rate two and drifts zero and one after repinning. The pair law is preserved at every boundary by~\eqref{eq:interchange} and spatial translation. The starts of both profiles at each fixed terminal are tight in normalized coordinates by the first moment estimate. Pass to the limit jointly with the independent inputs by restriction to compact starts, first at finitely many terminals and then by continuity. This proves property 3 and the pair hypothesis.
 
 \subsection{Conclusion of the proof}
-For each lattice limit $P$ and Brownian limit $Q$, Propositions~\ref{prop:transition} and~\ref{prop:pair} identify the laws at rational cuts. All $P$ agree by comparison with the same $Q$ and continuity. Conversely the same $P$ identifies all $Q$. Tightness gives convergence of the full sequences in their respective topologies.
+In this subsection we prove Theorem~\ref{thm:main}. For each lattice limit $P$ and Brownian limit $Q$, Propositions~\ref{prop:transition} and~\ref{prop:pair} identify the laws at rational cuts. All $P$ agree by comparison with the same $Q$ and continuity. Conversely the same $P$ identifies all $Q$. Tightness gives convergence of the full sequences in their respective topologies.
 
 By Brownian scaling the unit slab in~\eqref{eq:reference} has exactly the law in~\eqref{eq:sheet}, giving existence of the Airy sheet limit. At rational duration $h$ the slab law is that of $h_n^{\nf{1}{3}}$ times the $m$-row expression in~\eqref{eq:sheet} at spatial arguments divided by $h_n^{\nf{2}{3}}$, with $h_n=m/n\to h$. This gives the required marginal at rational durations and then at real durations by continuity of $P$. Proposition~\ref{prop:compact} gives simultaneous composition. These marginals, independence and composition determine the law on every finite list of cuts and hence the continuous law. By Lemma~\ref{lem:gue} the diagonal unit marginal is the stated GUE edge limit. On the lattice symmetry gives $d=0$ at $v=\nf{1}{2}$. Take $N=2n$ to conclude Theorem~\ref{thm:main}.\hfill$\square$
 
