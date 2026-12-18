@@ -401,18 +401,18 @@ On the restricted range, replacing $B_l$ by zero changes the maximum by at most 
 \emph{Step 3.} We identify the means and pass the moment bounds to the limit. Uniform integrability gives the horizontal mean $p$. The vertical mean $\bar b$ satisfies $|k\bar b-\mu_k|\leq C\sqrt k$ for every $k$, hence equals $b(d)$. The centered moment bounds pass to the limit by truncation. To prove~\eqref{eq:oscrow}, split a displacement within a layer into one horizontal and one reversed vertical displacement and repeat the dyadic subdivision of Step 1.
 \end{proof}
 
-Reversing both axes gives the \textbf{departure field} $C(a,z)=H(-a)-H(-z)$ in the reversed weights. It dominates the passage values $L(a,z)$, and by~\eqref{eq:update} the weight at $a$ is the smaller of its two forward increments $C(a,a+(1,0))$ and $C(a,a+(0,1))$. A path that takes only edges on which the forward increment equals the weight is therefore a geodesic. By the moment bounds and summability over cones, the deviation of $C$ from its mean along such a path is sublinear, simultaneously for every starting point. The shape theorem therefore makes every limiting direction of such a path a contact.
+Reversing both axes gives the \textbf{departure field} $C(a,z)=H(-a)-H(-z)$ in the reversed weights. It dominates the passage values $L(a,z)$, and by~\eqref{eq:update} the weight at $a$ is the smaller of its two forward increments $C(a,a+(1,0))$ and $C(a,a+(0,1))$. A path that takes only edges on which the forward increment equals the weight, which we call an \textbf{equality path}, is therefore a geodesic. By the moment bounds and summability over cones, the deviation of $C$ from its mean along such a path is sublinear, simultaneously for every starting point. The shape theorem therefore makes every limiting direction of such a path a contact.
 
 \section{The two scales}\label{sec:scales}
 
-In this section we prove Proposition~\ref{prop:scales}, which compares the typical loss $A_T$ in score over $T$ steps with the number $W_T$ of displacements affordable at this cost, and gives differentiability of the shape and the directional limits. These two quantities are the units of score and length in all later sections.
+In this section we prove Proposition~\ref{prop:scales}, which asserts that the typical loss $A_T$ in score over $T$ steps and the number $W_T$ of displacements affordable at this cost satisfy $W_T\asymp A_T^2$ and grow as powers of $T$, and that the shape is differentiable with a unique contact for each slope, so that the directional Busemann limits exist. These two quantities are the units of score and length in all later sections.
 
-From now on use only slopes $d$ with all contacts in $\mathcal V$. Subtract the increase of the plane $di+b(d)t$ from every path sum, writing $R(\pi)$ for the resulting score and $K_{s,t}(i,j)$ for its maximum. Set $K_h(y)=K_{0,h}(0,y),\ a_h(y)=-\E K_h(y)$, and let $c_h$ be the first minimizer of $\E K_h(y)^-$ over $0\leq y\leq h$. Write $\psi_d(x)=b(d)+dx-f(x)$. For a sufficiently large fixed $M$ use
+From now on we use only slopes $d$ all of whose contacts lie in $\mathcal V$. The \textbf{plane} of slope $d$ is the function $[i,t]\mapsto di+b(d)t$. The \textbf{score} $R(\pi)$ of a path $\pi$ is its sum minus the increase of the plane between its endpoints, and $K_{s,t}(i,j)$ is the largest score of a path from $[i,s]$ to $[j,t]$. Let $K_h(y)=K_{0,h}(0,y)$ and $a_h(y)=-\E K_h(y)$, and let the \textbf{preferred displacement} $c_h$ be the first minimizer of $\E K_h(y)^-$ over $0\leq y\leq h$. Write $\psi_d(x)=b(d)+dx-f(x)$ for the gap between the line of slope $d$ supporting $f$ and $f$. For a sufficiently large fixed $M$ let
 \begin{equation}\label{eq:scales}
  A_T=(1+T)^{\nf{1}{8}}+\max_{0\leq h\leq T}\E K_h(c_h)^-,\quad
  I_T=\{y:a_T(y)\leq MA_T\},\quad W_T=\# I_T\,.
 \end{equation}
-Thus $A_T$ measures a loss in score and $W_T$ counts displacements affordable at this cost. The term $(1+T)^{\nf{1}{8}}$ will absorb single large weights and be of smaller order than $A_T$. For bounded weights it may be replaced by one. A subscript or argument $d$ will be restored when more than one slope is used.
+Thus $A_T$ measures a loss in score and $W_T$ counts the displacements affordable at this cost. The term $(1+T)^{\nf{1}{8}}$ will absorb single large weights, and it will be of smaller order than $A_T$; for bounded weights it may be replaced by one. A subscript or argument $d$ will be restored when more than one slope is used.
 
 \begin{proposition}\label{prop:scales}
 Each such $d$ has a unique contact $v(d)$. The shape is locally $C^{1,\nf{1}{2}}$ on $\mathcal V$ and the directional limits in Theorem~\ref{thm:main} exist. Uniformly on compact slope intervals there is $0<\kappa<\nf{1}{4}$ such that for $1\leq h\leq T$,
@@ -422,83 +422,92 @@ Each such $d$ has a unique contact $v(d)$. The shape is locally $C^{1,\nf{1}{2}}
 \end{equation}
 \end{proposition}
 
-We prove the proposition in steps. Only the upper bound on stationary fluctuations is available at first. It bounds $A_T^2/W_T$ from above. To reverse it, we insert one vertex between two competing starting points. This also explains the need to prove differentiability before uniqueness of the contact.
+The proof occupies the rest of the section. At first only the upper bound on stationary fluctuations is available, and it bounds $A_T^2/W_T$ from above. To reverse this bound we insert one vertex between two competing starting points. The insertion uses the directional limits, which is why differentiability of the shape is proved before the uniqueness of the contact. The proof has four parts.
+\begin{itemize}
+\item In Section~\ref{sec:segments} we bound, in one time interval of $T$ steps, the lower tail of the score of a prescribed pair~\eqref{eq:negative}, the scores and transversal displacements of all segments~\eqref{eq:path}, and the relation~\eqref{eq:width} between $W_T$ and the sublevel sets of $\psi_d$.
+\item In Section~\ref{sec:twoineq} we prove $T\leq CW_TA_T^2$ and $A_T^2\leq CW_T$.
+\item In Section~\ref{sec:insert} we prove that $f$ is differentiable and that the directional limits exist, and we prove, by inserting a vertex, the lower bound~\eqref{eq:insert} on the increments of the variance of the Busemann function, which gives $W_T\leq CA_T^2$.
+\item In Section~\ref{sec:powerbounds} we prove the power bounds in~\eqref{eq:powers} and the uniqueness of the contact, and we compare the scales at nearby slopes.
+\end{itemize}
 
-\subsection{All segments in one time interval}
-For duration $h$ denote by $U_h(i)$ and $V_h(j)$ the maxima from one start or to one terminal with the other end free. Their means are nonpositive. Indeed these means are superadditive by following a maximizing path and continuing in fresh layers, forwards for $U$ and backwards for $V$. Their limiting rate is zero by the shape theorem. For $h\leq T$ the positive parts thus have means at most $A=A_T$, by testing $c_h$. Concatenation shows $A_{T+S}\leq A_T+A_S$. Switching paths gives
+\subsection{All segments in one time interval}\label{sec:segments}
+In this subsection we bound the scores of all paths in one time interval of $T$ steps. The estimates~\eqref{eq:negative},~\eqref{eq:path} and~\eqref{eq:width} proved here are used throughout the text.
+
+For a duration $h$, let $U_h(i)$ be the largest score of a path of $h$ steps from $[i,0]$, and let $V_h(j)$ be the largest score of a path of $h$ steps to $[j,h]$. We call such maxima, with one endpoint free, \textbf{free maxima}. Their means are nonpositive. Indeed these means are superadditive in $h$, by following a maximizing path and continuing in fresh layers, forwards for $U$ and backwards for $V$, and their limiting rate is zero by the shape theorem. Since $U_h(i)\geq K_{0,h}(i,i+c_h)$, for $h\leq T$ we obtain $\E U_h^+\leq\E U_h^-\leq\E K_h(c_h)^-\leq A$, where $A=A_T$, and likewise for $V_h$. Concatenation shows that $A_{T+S}\leq A_T+A_S$. For maxima between two fixed layers, exchanging the parts of two crossing paths after a common site gives
 \begin{equation}\label{eq:monge}
- K(i,j)+K(i',j')\geq K(i,j')+K(i',j)\qquad(i<i',\ j<j')\,,
+ K(i,j)+K(i',j')\geq K(i,j')+K(i',j)\qquad(i<i',\ j<j')\,.
 \end{equation}
-between fixed cuts. Apply this to neighbors on both cuts and take expectations. It follows that $a_h$ is convex on integers, so $I_T$ is an interval.
+Applying this to neighboring stations on both layers and taking expectations shows that $a_h$ is convex on the integers, so $I_T$ is an interval.
 
-\emph{Step 1.} We bound the lower tail of the score of a prescribed pair. For $h\leq T$ and feasible $y$, if $\Prob(K_h(y)\geq-u)\geq r>0,\ u\geq0$, then
+\emph{Step 1.} We bound the lower tail of the score of a prescribed pair. For $h\leq T$ and feasible $y$, if $\Prob(K_h(y)\geq-u)\geq r$ for some $r>0$ and $u\geq0$, then
 \begin{equation}\label{eq:negative}
  \Prob(K_h(y)<-z)\leq C\exp\left(-\frac{cz}{u/r+A/r^2}\right)\qquad(z\geq0)\,.
 \end{equation}
-Here is a proof that also supplies positive scores later. In a finite layered graph let $G_s$ be the event that some path between two prescribed sets on the outer cuts has every segment scoring strictly above $-s$. If each step scores at least $-s$, then for $k\geq1$, its maximal score $K$ satisfies
+The argument also gives the bounds on positive scores in Section~\ref{sec:high}. A \textbf{segment} of a path is a subpath between two of its sites. In a finite layered graph, let $G_s$ be the event that some path between two prescribed sets on the first and last layers has every segment scoring strictly above $-s$. If each single step scores at least $-s$, then for $k\geq1$ the maximal score $K$ between the two sets satisfies
 \begin{equation}\label{eq:disjoint}
  \Prob(K\leq-2ks)\leq (1-\Prob(G_s))^k\,.
 \end{equation}
-At each reachable vertex let $D$ be minus the best score from the starting set. On every step $D$ increases by at most minus the step score, hence by at most $s$. On the indicated low event every path goes from $D=0$ to $D\geq2ks$. For each $0\leq j<k$ take the first visit to $D\geq(2j+1)s$ and the last preceding visit to $D\leq2js$. The intervening segment scores at most $-s$, with all counted arrivals in $\{2js<D\leq(2j+2)s\}$.
+Indeed, at each reachable site let $\Delta$ be minus the best score from the starting set. Along every step $\Delta$ increases by at most minus the score of the step, hence by at most $s$. On the event in~\eqref{eq:disjoint} every path goes from $\Delta=0$ to $\Delta\geq2ks$. For each $0\leq j<k$ take the first visit to $\Delta\geq(2j+1)s$ and the last preceding visit to $\Delta\leq2js$. The segment between them scores at most $-s$, and all its counted weights lie in the set $\{2js<\Delta\leq(2j+2)s\}$. For a fixed set of sites, the event that every path between the two prescribed sets has a segment scoring at most $-s$ whose counted weights lie in that set depends only on the weights in the set, and it implies $G_s^c$. Thus on the event in~\eqref{eq:disjoint} the event $G_s^c$ occurs $k$ times on disjoint sets of sites, and~\eqref{eq:disjoint} follows from the van den Berg--Kesten--Reimer inequality~\citep{BK,Reimer} in the form for product measures on $\R^n$ of~\citet*[Theorem 6, inequality (21)]{AGH}. The same inequality applies to increasing events on disjoint sets.
 
-For a fixed set of sites, the event that every path has such a low segment using only arrivals in that set is decreasing, uses only its weights and implies $G_s^c$. We have found $k$ disjoint sets witnessing these events. In the union over all choices of disjoint sets, give each of the $k$ positions its own array, one coordinate at a time. Conditional on the others, each candidate list either fails, succeeds automatically or imposes a lower interval at just one position. With a shared coordinate the union has probability the largest of the position probabilities. Independent coordinates can only increase it. After splitting, drop disjointness to obtain~\eqref{eq:disjoint}. The same reasoning works for increasing tests on disjoint sets.
-
-To handle steps of either sign, on a set of at most $CT^2$ sites and for $s\geq aT^{\nf{1}{8}}$ with $a>0$ fixed, independence and the exponential moment give
+To allow steps of either sign we control the large weights. On a set of at most $CT^2$ sites and for $s\geq aT^{\nf{1}{8}}$ with $a>0$ fixed, independence and the exponential moment of $Y$ give
 \begin{equation}\label{eq:excesssum}
  E_s^\pm=\sum_z(\pm\omega_z-s/2)_+,\qquad
- \E e^{c E_s^\pm}\leq\exp(C'T^2 e^{-c's})\leq C_a\,.
+ \E e^{c E_s^\pm}\leq\exp(C'T^2 e^{-c's})\leq C_a\,,
 \end{equation}
+where the sum is over the sites of the set.
 
-From a given start the probability that some prefix scores above $bA$ is at most $2/(b-2)$ for $b>2$. Stop at the earliest such end and append the displacement $c_l$ in the $l$ remaining layers. With conditional probability at least $\nf{1}{2}$ it loses at most $2A$. Use the bound on $\E U_h^+$. The same argument backwards uses $V_h$ for suffixes. For $b=2+8/r$, outside probability $r/2$ both upper bounds hold. A path scoring at least $-u$ then has every segment above $-s$ for $s=u+C A/r$ with $C$ large. Thus $\Prob(G_s)\geq r/2$. Clip the weights from below at $-s/2$ with $C$ large so that the plane costs at most $s/2$ per step. This helps $G_s$ and increases the maximum by at most $E_s^-$. By~\eqref{eq:disjoint} and~\eqref{eq:excesssum}, $\Prob(K_h(y)\leq-3ks)\leq(1-r/2)^k+C e^{-cks}$. This proves~\eqref{eq:negative}.
+We now prove~\eqref{eq:negative}. From a given start, the probability that some initial segment of a path scores above $bA$ is at most $2/(b-2)$ for $b>2$. Indeed, stop at the earliest such end and append a path with the preferred displacement $c_l$ in the $l$ remaining layers. With conditional probability at least $\nf{1}{2}$ it loses at most $2A$, and $\E U_h^+\leq A$. The same argument backwards, with $V_h$, bounds final segments. For $b=2+8/r$, outside probability $r/2$ both bounds hold. On this event a path scoring at least $-u$ has every segment scoring above $-s$ for $s=u+CA/r$, with $C$ large. Thus $\Prob(G_s)\geq r/2$. Clip the weights from below at $-s/2$, with $C$ large so that the plane costs at most $s/2$ per step; then each step scores at least $-s$. Clipping helps $G_s$ and increases the maximum by at most $E_s^-$. By~\eqref{eq:disjoint} and~\eqref{eq:excesssum}, $\Prob(K_h(y)\leq-3ks)\leq(1-r/2)^k+C e^{-cks}$. This proves~\eqref{eq:negative}.
 
-\emph{Step 2.} We bound the scores and the transversal displacements of all segments with an endpoint in a moving window. Write $W=W_T$ and $q=c_T/T$. Sums of up to three preferred displacements $c_l$ of combined duration $T$ lie in $I_T$. Comparing sums with a common remainder gives $|c_{r+s}-c_r-c_s|\leq W$ for $r+s\leq T$. Thus $c_r-qr$ is additive to error $2W$ modulo $T$, splitting at $T$ in case of a wrap. Averaging over the second residue gives $|c_r-qr|\leq2W$.
+\emph{Step 2.} We bound the scores and the transversal displacements of all segments with an endpoint in a moving window. Write $W=W_T$ and $q=c_T/T$. Sums of up to three preferred displacements $c_l$ of combined duration $T$ lie in $I_T$, since concatenation bounds $a_T$ at such a sum by $3A$. Comparing two such sums with a common last term gives $|c_{r+s}-c_r-c_s|\leq W$ for $r+s\leq T$. Thus $c_r-qr$ is additive up to an error $2W$ modulo $T$, splitting at $T$ in case of a wrap, and averaging over the second residue gives $|c_r-qr|\leq2W$.
 
-Let $\diam_q$ be diameter in $i-qt$. For a fixed time interval of $T$ steps and a fixed interval of width $W$ in this moving coordinate,
+We call $i-qt$ the \textbf{moving coordinate} of $[i,t]$, and for a path $\pi$ we let $\diam_q(\pi)$ be the diameter of the set of moving coordinates of its sites. For a fixed time interval of $T$ steps and a fixed interval of width $W$ in the moving coordinate,
 \begin{equation}\label{eq:path}
  \Prob\left(\sup_\pi\{R(\pi)/A+c\diam_q(\pi)/W\}>z\right)\leq Ce^{-cz}
  \qquad(z\geq1)\,,
 \end{equation}
-over all segments in the time interval with either endpoint in the moving interval.
+where the supremum is over all segments in the time interval with either endpoint in the moving interval.
 
-First, from $W$ consecutive starts the probability of a free score above $zA$ in $T$ steps is at most $8/z$ for $z\geq4(M+1)$. Prepend an independent interval of duration $T$ with one start whose translate of $I_T$ covers these starts. Conditional on the best start the incoming loss has mean at most $(M+1)A$. Apply Markov's inequality twice, using $\E U_{2T}^+\leq2A$.
+To prove~\eqref{eq:path}, we first note that from $W$ consecutive starts the probability of a free maximum above $zA$ over $T$ steps is at most $8/z$ for $z\geq4(M+1)$. Indeed, prepend an independent time interval of duration $T$ with one start whose translate of $I_T$ covers these starts. Conditional on the best of the $W$ starts, the incoming loss has mean at most $(M+1)A$. Apply Markov's inequality twice, using $\E U_{2T}^+\leq2A$.
 
-For a cell of width $DW$ let $H=\epsilon DM$. Test for a segment starting there at some time with score at least $HA$, or with absolute moving displacement at least $DW$ and score at least $-HA$. We make this probability at most $10^{-12}$. Stop at the first possible end and append the preferred displacement, then on the relaxed event ending at the last cut stop backwards at the last possible start and prepend the preferred displacement. The uncounted layers are fresh each time. Each extension loses at most $2A$ with probability at least $\nf{1}{2}$ and changes the moving displacement by at most $2W$. Thus it suffices, at factor four, to consider full paths, enlarging the starting cell by $2W$ at each end and relaxing the thresholds by $4A$ and $4W$.
+A \textbf{cell} is an interval of $DW$ sites in the moving coordinate on a layer. For a cell let $\eta=\epsilon DM$, and let the \textbf{test} of the cell be the event that some segment starting in the cell, at some time of the interval, scores at least $\eta A$, or has absolute displacement at least $DW$ in the moving coordinate and scores at least $-\eta A$. We show that the test has probability at most $10^{-12}$ for suitable $\epsilon$, $D$ and $M$. We first reduce to paths through the whole time interval. Stop at the first possible end and append a path with the preferred displacement; then, on the relaxed event for paths ending at the last layer, stop backwards at the last possible start and prepend a path with the preferred displacement. The uncounted layers are fresh each time. Each extension loses at most $2A$ with probability at least $\nf{1}{2}$ and changes the moving displacement by at most $2W$. Thus it suffices, at the cost of a factor four, to consider paths through the whole time interval, enlarging the starting cell by $2W$ at each end and relaxing the thresholds by $4A$ and $4W$.
 
-The free maximum there exceeds $HA/2$ with probability at most $CD/H$ for $\epsilon D$ large. For a large right displacement round the start up to the next grid point $i'$ of mesh $\lfloor DW/8\rfloor$. All the boundedly many preferred grid scores exceed $-HA$ except with probability $C/H$. The terminal lies at or beyond $i'+c_T+DW/2$. Switching with the preferred path from $i'$ and subtracting the free bound at the original start gives a score at least $-4HA$ from $i'$ to this terminal.
+The free maximum from the enlarged cell exceeds $\eta A/2$ with probability at most $CD/\eta$ for $\epsilon D$ large, by the bound for $W$ consecutive starts. Consider a large displacement to the right, and round the start up to the next point $i_1$ of the grid of mesh $\lfloor DW/8\rfloor$. Except with probability $C/\eta$, the scores of the paths with the preferred displacement from the boundedly many grid points of the cell all exceed $-\eta A$. The terminal lies at or beyond $i_1+c_T+DW/2$. Exchanging with the path of preferred displacement from $i_1$, as in~\eqref{eq:monge}, and subtracting the free bound at the original start gives a score at least $-4\eta A$ from $i_1$ to this terminal.
 
-Let $y=c_T+\lfloor DW/2\rfloor$, discarding $y>T$. Let $r$ be the probability of some score at least $-4HA$ from $i'$ to an end at or beyond $i'+y$. A preferred path ending at $i'+y$ scores at least $-2A$ with probability at least $\nf{1}{2}$. The intersection has probability at least $r/2$ by positive association. We use here and below the product inequality for two increasing functions, obtained by induction from the nonnegative product of their differences on two independent draws. For $r>0$ exclude a free score above $4A/r$ from the second start, at cost at most $r/4$. A second exchange gives $\Prob(K_T(y)\geq-(4H+2+4/r)A)\geq r/4$. Hence
+Let $y=c_T+\lfloor DW/2\rfloor$, discarding the case $y>T$, and let $r$ be the probability of some score at least $-4\eta A$ from $i_1$ to an end at or beyond $i_1+y$. A path with the preferred displacement ending at $i_1+y$ scores at least $-2A$ with probability at least $\nf{1}{2}$. The intersection of these two increasing events has probability at least $r/2$ by Harris's inequality, which states that two increasing functions of independent weights are nonnegatively correlated~\citep{Harris,EPW}; we use it here and below under the name positive association. For $r>0$ exclude a free maximum above $4A/r$ from the second start, at cost at most $r/4$. A second exchange gives $\Prob(K_T(y)\geq-(4\eta+2+4/r)A)\geq r/4$. Hence
 \begin{equation*}
- cDMA\leq a_T(y)\leq C(H/r+1/r^2)A\,.
+ cDMA\leq a_T(y)\leq C(\eta/r+1/r^2)A\,.
 \end{equation*}
-The lower bound is convexity from $c_T$ through the first point outside $I_T$, the upper bound follows by integrating~\eqref{eq:negative}. Thus $r\leq C(\epsilon+(DM)^{-\nf{1}{2}})$. Round down for a left displacement. Choose $\epsilon$ small, then $D$ large, then $M$ large to obtain the assertion, taking $H$ at least twice the absolute plane cost per step.
+The lower bound follows from the convexity of $a_T$ on the line from $c_T$ through the first point outside $I_T$, and the upper bound from integrating~\eqref{eq:negative}. Thus $r\leq C(\epsilon+(DM)^{-\nf{1}{2}})$. Round down for a displacement to the left. Choose $\epsilon$ small, then $D$ large, then $M$ large to bound the probability of the test by $10^{-12}$, taking $\eta$ at least twice the absolute plane cost per step.
 
-Now clip the weights from above at $HA/2$ so that each step scores at most $HA$. Each test in this array implies the original one. Cut a path every time the score since the last cut first reaches $HA$ or the absolute moving displacement reaches $DW$. A completed piece scores at most $2HA$, and below $-HA$ unless it realizes the test. The incomplete piece scores at most $HA$. For $l$ completed pieces there are at most $2\cdot5^l$ possible lists of starting cells. For a fixed list, $k$ specified tests in order with disjoint counted layers cost at most $10^{-12k}$ by stopping successively at the earliest possible end of each. Thus a path with at least $l/4$ successes costs at most $2\cdot10^l10^{-3l}$. Otherwise its score is at most $(1-l/4)HA$. Its diameter is at most $2(l+1)(DW+1)$. Taking $c\leq H/(16(D+1))$ and summing gives~\eqref{eq:path} for starts after restoring the weights by~\eqref{eq:excesssum} over the $O(T^2)$ possible sites. A half-turn exchanges the ends at cost at most twice the largest absolute weight there, bounded by $CA+2E_{CA}^++2E_{CA}^-$.
+Now clip the weights from above at $\eta A/2$, so that each step scores at most $\eta A$; a test for the clipped weights implies the original one. Divide a path into pieces, ending a piece when its score first reaches $\eta A$ or its absolute displacement in the moving coordinate first reaches $DW$. A completed piece scores at most $2\eta A$, and it scores below $-\eta A$ unless it realizes the test of its starting cell. The last, incomplete piece scores at most $\eta A$. For $l$ completed pieces there are at most $2\cdot5^l$ possible lists of starting cells. For a fixed list, $k$ specified tests in order with disjoint counted layers have probability at most $10^{-12k}$, by stopping successively at the earliest possible end of each. Thus paths with at least $l/4$ pieces realizing their tests have probability at most $2\cdot10^l10^{-3l}$. Every other path scores at most $(1-l/4)\eta A$, and its diameter is at most $2(l+1)(DW+1)$. Taking $c\leq\eta/(16(D+1))$ and summing over $l$ gives~\eqref{eq:path} for segments starting in the window, after restoring the weights by~\eqref{eq:excesssum} over the $O(T^2)$ possible sites. A half-turn exchanges the two ends, at a cost of at most twice the largest absolute weight there, which is bounded by $CA+2E_{CA}^++2E_{CA}^-$.
 
 \emph{Step 3.} We relate $W_T$ to the sublevel sets of $\psi_d$. Let $\ell_d(s)$ be the length of $\{\psi_d\leq s\}$. Then
 \begin{equation}\label{eq:width}
  |Tx-c_T|\leq CW(1+T\psi_d(x)/A),\qquad W\asymp T\ell_d(A/T)\,.
 \end{equation}
-At time $jT$ partition space into cells of width $W$ shifted by $jc_T$. The maximal score $Y_{il}$ between cells $i,l$ on consecutive cuts satisfies $\E e^{\theta Y_{il}/A}\leq Ce^{-2\delta|i-l|}$ for small fixed $\theta,\delta>0$ by~\eqref{eq:path}. Sum products over cell sequences on $n$ independent intervals, keeping half the decay for the net displacement. This gives $\E e^{\theta K_{nT}(y)/A}\leq C^n e^{-\delta|y-nc_T|/W}$. Jensen's inequality with $y=\lfloor nTx\rfloor$ and the mean limit give the first bound, hence $T\ell_d(A/T)\leq CW$. Conversely $a_T(y)\geq T\psi_d(y/T)$ and $\ell_d(Ms)\leq M\ell_d(s)$ by dilation towards a contact. The extra lattice unit is absorbed since $A\geq1$ and $f$ is uniformly Lipschitz near the contacts. Every contact $v$ satisfies $|vT-c_T|\leq CW$, so~\eqref{eq:path} holds with $v$ replacing $q$ by a bounded cover and a bounded change in normalized diameter.
+To prove the first bound, at time $jT$ partition space into intervals of width $W$ shifted by $jc_T$. The maximal score $\chi_{il}$ between intervals $i$ and $l$ on consecutive layers $jT$ and $(j+1)T$ satisfies $\E e^{\theta\chi_{il}/A}\leq Ce^{-2\delta|i-l|}$ for small fixed $\theta,\delta>0$, by~\eqref{eq:path}. Summing products over sequences of intervals on $n$ independent time intervals, keeping half of the decay for the net displacement, gives $\E e^{\theta K_{nT}(y)/A}\leq C^n e^{-\delta|y-nc_T|/W}$. Jensen's inequality with $y=\lfloor nTx\rfloor$ and the limit of the means give the first bound in~\eqref{eq:width}, hence $T\ell_d(A/T)\leq CW$. Conversely $a_T(y)\geq T\psi_d(y/T)$, and $\ell_d(Ms)\leq M\ell_d(s)$ by dilation towards a contact. The extra lattice unit is absorbed since $A\geq1$ and $f$ is uniformly Lipschitz near the contacts. Every contact $v$ satisfies $|vT-c_T|\leq CW$, so~\eqref{eq:path} holds with $v$ in place of $q$, by a bounded cover and a bounded change in the normalized diameter.
 
-\subsection{Two inequalities before differentiability}
-We now prove $T\leq CW_TA_T^2$ and $A_T^2\leq CW_T$. Together they give $W_T\geq c\sqrt T$ and $W_T^3\geq cTA_T^2$, which Section~\ref{sec:insert} uses to prove differentiability.
+\subsection{Two inequalities before differentiability}\label{sec:twoineq}
+In this subsection we prove $T\leq CW_TA_T^2$ and $A_T^2\leq CW_T$. Together they give $W_T\geq c\sqrt T$ and $W_T^3\geq cTA_T^2$, which Section~\ref{sec:insert} uses to prove differentiability. The first inequality compares a free maximum with the sum of the weights in a tube around its optimizer. The second compares a free maximum with the maximum started from the stationary row: if $A_T^2$ were much larger than $W_T$, both would have fluctuations of smaller order than $A_T$, while the free maximum loses $A_T/8$ with probability bounded below.
 
-\emph{Step 1.} We show that $T\leq CWA^2$. Indeed $V=V_T(0)$ satisfies $\|V\|_2\leq CA$ by~\eqref{eq:path} and~\eqref{eq:negative} applied to the trial $c_T$ with $u=2A,\ r=\nf{1}{2}$. These estimates confine a selected optimizer $\pi$ to a deterministic tube $\mathcal C$ of radius $CW$ with probability at least $\nf{3}{4}$. Fix $a$ strictly between the largest contact value of $f$ on the compact slope interval and $b_*$. With probability tending to one the selected path has raw sum at most $aT$. Indeed the uniform shape bound and a trial at a rounded contact give $\psi_d(w)=o_{\Prob}(1)$ at the selected velocity $w$. Compactness then puts $f(w)$ below $a$ by a fixed margin with probability tending to one. Use uniform shape convergence again.
+\emph{Step 1.} We show that $T\leq CWA^2$. The free maximum $V=V_T(0)$ satisfies $\|V\|_2\leq CA$, by~\eqref{eq:path} and by~\eqref{eq:negative} applied to the preferred displacement $c_T$ with $u=2A$ and $r=\nf{1}{2}$. These estimates confine a selected optimizer $\pi$ to a deterministic tube $\mathcal C$ of radius $CW$ with probability at least $\nf{3}{4}$. Fix $a$ strictly between $b_*$ and the largest value of $f$ at the contacts of the slopes in the compact slope interval. With probability tending to one, the selected path has raw sum at most $aT$, where the \textbf{raw sum} is the sum of the weights without subtracting the plane. Indeed the uniform convergence of passage values in Section~\ref{sec:shapefacts} and a comparison path ending at a rounded contact give $\psi_d(w)=o_{\Prob}(1)$ at the direction $w$ of the selected path. Compactness then puts $f(w)$ below $a$ by a fixed margin with probability tending to one, and the uniform convergence applies again.
 
-Let $S$ sum the centered weights in the tube and let $\Phi(y)=\E(Y-y)_+^2$. In twice the covariance with a single weight use the product of the two changes on replacing it by an independent copy. It is nonnegative. At a visited site an increase raises $V$ by at least that increase. Thus by convexity and monotonicity of $\Phi$,
+Let $\Sigma$ be the sum of the centered weights in the tube and let $\Phi(y)=\E(Y-y)_+^2$. Twice the covariance of $V$ with a single weight is the expected product of the changes of $V$ and of the weight when the weight is replaced by an independent copy. This product is nonnegative, and at a visited site an increase of the weight raises $V$ by at least that increase. Thus, by convexity and monotonicity of $\Phi$, for large $T$,
 \begin{equation}\label{eq:cov}
- CA\sqrt{TW}\geq 2\Cov(V,S)\geq\E\sum_{z\in\pi\cap\mathcal C}\Phi(\omega_z)
+ CA\sqrt{TW}\geq 2\Cov(V,\Sigma)\geq\E\sum_{z\in\pi\cap\mathcal C}\Phi(\omega_z)
  \geq T\Phi(a)/2\,,
 \end{equation}
-for large $T$, counting arrivals only. The last inequality uses confinement and the bound on the raw sum together.
+counting arrivals only. The first inequality is the Cauchy--Schwarz inequality, and the last uses the confinement and the bound on the raw sum together. Since $\Phi(a)>0$, this gives $T\leq CWA^2$.
 
-\emph{Step 2.} We show that, on some time interval, all paths with one end in a prescribed interval lose at least $A/8$ with probability bounded below. Suppose $A$ is large, $\max_{h\leq T}\E K_h(c_h)^-\geq A/2$, and for some $a_0>0$,
+\emph{Step 2.} We show that, on some time interval, all paths with one end in a prescribed interval lose at least $A/8$ with probability bounded below. Suppose that $A$ is large, that $\max_{h\leq T}\E K_h(c_h)^-\geq A/2$, and that for some $a_0>0$,
 \begin{equation}\label{eq:record}
  W_h/W_T\geq a_0(A_h/A_T)^2\qquad(1\leq h\leq T)\,.
 \end{equation}
-Figure~\ref{fig:tubes} illustrates the next two steps. There is a duration $b_T\in[1,T]$ for which all paths with one end in a prescribed interval of length at most $RW$ on either cut score at most $-A/8$ with probability at least $e^{-C_{a_0}(1+R)}$. The other end is free.
+Then there is a duration $b_T\in[1,T]$ with the following property: for every interval of length at most $RW$ on the first or the last layer of a time interval of duration $b_T$, all paths with one end in this interval and the other end free score at most $-A/8$ with probability at least $e^{-C_{a_0}(1+R)}$. Figure~\ref{fig:tubes} illustrates this step, left, and the next one, right.
 
-Take $t$ realizing the largest mean negative part in~\eqref{eq:scales}. For every pair at duration $t$ the negative part has mean at least $A/2$. Its probability of exceeding $A/4$ is bounded below by $p_0>0$. Indeed if that probability is below $\nf{1}{2}$, then~\eqref{eq:negative} bounds its second norm by $CA$ and Cauchy--Schwarz gives the lower bound. Let $u$ be the first height with $A_u\geq\epsilon A$. For small fixed $\epsilon$ and large $A$, subadditivity gives $A_u\leq2\epsilon A$ and $4u<t$. On the middle $b_T=t-2u$ steps take the best connection between two intervals of $W_u$ sites. Choose the two outer endpoints so that displacements attaching either interval belong to $I_u$. The conditional expected loss of both attachments together is at most $2(M+1)A_u$. Choose $\epsilon$ so that $32(M+1)\epsilon<p_0/2$. A score above $-A/8$ then produces a full score above $-A/4$ except with probability at most $p_0/2$. This gives probability at least $p_0/2$ for the middle upper bound, also for unreachable intervals. Now prescribe a single interval of $W$ sites. Paths ending farther than $LW$ from the moving center score at most $-A/8$ with probability at least $\nf{1}{2}$ for fixed large $L$ by~\eqref{eq:path}. For nearer endpoints use a bounded number of intervals of $W_u$ sites at each end, since $W_u\geq a_0\epsilon^2 W$. Intersect these decreasing events by positive association. This gives a fixed positive probability with the other end free, also when prescribing the terminal window. Cover the longer interval by at most $R+2$ windows and use positive association again.
+Take $t\leq T$ realizing the maximum in~\eqref{eq:scales}. Since $c_t$ minimizes the mean negative part, for every pair at duration $t$ the negative part of the score has mean at least $A/2$, and its probability of exceeding $A/4$ is bounded below by some $p_0>0$. Indeed, if this probability is below $\nf{1}{2}$, then~\eqref{eq:negative} bounds the second norm of the negative part by $CA$, and the Cauchy--Schwarz inequality gives the lower bound. Let $u$ be the first height with $A_u\geq\epsilon A$. For small fixed $\epsilon$ and large $A$, subadditivity gives $A_u\leq2\epsilon A$ and $4u<t$. On the middle $b_T=t-2u$ steps, consider the best connection between two intervals of $W_u$ sites. Choose the two outer endpoints so that the displacements attaching either interval to them belong to $I_u$. The conditional expected loss of the two attachments together is at most $2(M+1)A_u$. Choose $\epsilon$ so that $32(M+1)\epsilon<p_0/2$. A middle score above $-A/8$ then produces a full score above $-A/4$ except with probability at most $p_0/2$. Thus all middle connections between the two intervals score at most $-A/8$ with probability at least $p_0/2$, also when one interval cannot reach the other.
+
+Now prescribe a single interval of $W$ sites. Paths ending farther than $LW$ from the moving center score at most $-A/8$ with probability at least $\nf{1}{2}$ for a fixed large $L$, by~\eqref{eq:path}. For nearer endpoints use a bounded number of intervals of $W_u$ sites at each end, since $W_u\geq a_0\epsilon^2 W$ by~\eqref{eq:record}. These events are decreasing, so positive association bounds the probability of their intersection below by a fixed positive number, with the other end free; the same holds when the prescribed interval is on the last layer. Finally, cover an interval of length $RW$ by at most $R+2$ intervals of $W$ sites and use positive association again.
 
 \begin{figure}[ht]
 \centering
@@ -521,61 +530,61 @@ Take $t$ realizing the largest mean negative part in~\eqref{eq:scales}. For ever
 \caption{The two outer intervals attach a middle connection to fixed endpoints. On the right the two free maxima restricted to disjoint tubes are independent.}\label{fig:tubes}
 \end{figure}
 
-\emph{Step 3.} We prove that $A_T^2\leq CW_T$ by comparing independent and stationary maxima. Otherwise take slopes and heights with divergent ratio, replacing each height by a maximizer of the ratio up to that height. Now~\eqref{eq:record} holds with $a_0=1$ and $\sqrt W=o(A)$. By~\eqref{eq:cov}, $T\leq CA^2W=o(A^4)$, so $(1+T)^{\nf{1}{8}}=o(A)$ and the mean negative part condition holds. For $h=b_T$, a terminal $j$ and $i_0=j-c_h$, write $Z_i=H_i(0)-H_0(0)-di$ and
+\emph{Step 3.} We prove that $A_T^2\leq CW_T$ by comparing a free maximum with the maximum started from the stationary row. Suppose not. Then there are slopes and heights along which $A_T^2/W_T$ diverges; replace each height by a maximizer of this ratio up to that height. Then~\eqref{eq:record} holds with $a_0=1$, and $\sqrt W=o(A)$. By~\eqref{eq:cov}, $T\leq CA^2W=o(A^4)$, so $(1+T)^{\nf{1}{8}}=o(A)$, and the condition on the mean negative part in Step 2 holds. For $h=b_T$, a terminal $j$ and $i_0=j-c_h$, let $Z_i=H_i(0)-H_0(0)-di$ and
 \begin{equation*}
  V_j=\max_i K_{0,h}(i,j),\qquad
  J_j=\max_i\{K_{0,h}(i,j)+Z_i-Z_{i_0}\}\,.
 \end{equation*}
-By stationarity $\E J_j=0$. In shells of radius $lW$ around $i_0,\ l=1,2,4,\ldots$, the probability of a spatial error above $(z+\delta l)A$ is at most $C e^{-c(z+\delta l)/\sqrt l}$ by~\eqref{eq:oscrow}. Use $Ce^{-cz}$ at the center. Sum with $\delta$ smaller than half the penalty in~\eqref{eq:path}, recalling $|c_h-qh|\leq2W$. In fact both offers on every path $\pi$ to $j$ are bounded above by $CzA-cA\diam_q(\pi)/W$ in moving coordinates, outside probability $Ce^{-c\sqrt z}$. Indeed $|i-i_0|\leq\diam_q(\pi)+2W$ and $(z+\delta l)/\sqrt l\geq c_\delta(\sqrt z+\sqrt l)$. The trial $i_0$ and~\eqref{eq:negative} give the lower bound. Hence
+Thus $V_j$ is the free maximum to $[j,h]$, and $J_j$ is the maximum started from the stationary row, normalized at $i_0$. By stationarity $\E J_j=0$. In shells of radius $lW$ around $i_0$, for $l=1,2,4,\ldots$, the probability that $|Z_i-Z_{i_0}|$ exceeds $(z+\delta l)A$ is at most $C e^{-c(z+\delta l)/\sqrt l}$, by~\eqref{eq:oscrow}; at the center use $Ce^{-cz}$. Sum over the shells with $\delta$ smaller than half the penalty in~\eqref{eq:path}, recalling that $|c_h-qh|\leq2W$. Outside probability $Ce^{-c\sqrt z}$, the score of every path $\pi$ to $j$, with or without the term $Z_i-Z_{i_0}$ at its start $i$, is then at most $CzA-cA\diam_q(\pi)/W$. Indeed $|i-i_0|\leq\diam_q(\pi)+2W$ and $(z+\delta l)/\sqrt l\geq c_\delta(\sqrt z+\sqrt l)$. The path from $i_0$ and~\eqref{eq:negative} give the lower bound. Hence, about the line of speed $q$ through $j$,
 \begin{equation}\label{eq:confined}
  \Prob\left(|J_j|+|V_j|>zA\ \text{or an optimizer exits radius } zW\right)
- \leq C e^{-c\sqrt z}\quad(z\geq1)\,,
+ \leq C e^{-c\sqrt z}\quad(z\geq1)\,.
 \end{equation}
-about the line of speed $q$ through $j$. With radius $CzW$ this also confines every path within $zA$ of the respective maximum. This estimate needs only $\sqrt W\leq CA$.
+With radius $CzW$ the same bound confines every path that scores within $zA$ of the respective maximum. This estimate needs only $\sqrt W\leq CA$.
 
-Let $\widehat V_j$ be the free maximum confined to radius $LW$ and floored at $-LA$. By~\eqref{eq:confined}, Cauchy--Schwarz and~\eqref{eq:oscrow},
+Let $\widehat V_j$ be the free maximum over paths confined to radius $LW$, floored at $-LA$. By~\eqref{eq:confined}, the Cauchy--Schwarz inequality and~\eqref{eq:oscrow},
 \begin{equation*}
  \|V_j-\widehat V_j\|_1+\|J_j-\widehat V_j\|_1
  \leq C_L\sqrt W+C A e^{-c\sqrt L}\,.
 \end{equation*}
-Translate by $\lceil3LW\rceil+2$ to $j'$. The restricted variables are independent copies, while $\|J_j-J_{j'}\|_1\leq C_L\sqrt W$ by~\eqref{eq:oscrow} at both ends. By conditional Jensen, $\|\widehat V_j-\E\widehat V_j\|_1\leq\|\widehat V_j-\widehat V_{j'}\|_1$. Taking the sequence limit and then $L\to\infty$ gives $\E|V_j|=o(A)$. The preceding step gives $\Prob(V_j\leq-A/8)\geq c$, a contradiction.
+Translate by $\lceil3LW\rceil+2$ to a terminal $j'$. The restricted variables at $j$ and $j'$ are independent copies, while $\|J_j-J_{j'}\|_1\leq C_L\sqrt W$ by~\eqref{eq:oscrow} at both ends. By conditional Jensen, $\|\widehat V_j-\E\widehat V_j\|_1\leq\|\widehat V_j-\widehat V_{j'}\|_1$. Taking the limit along the sequence and then $L\to\infty$ gives $\E|V_j|=o(A)$. Step 2 gives $\Prob(V_j\leq-A/8)\geq c$, a contradiction.
 
 \subsection{Directional limits and a lower bound on the variance}\label{sec:insert}
-We now prove differentiability of the shape and the existence of the directional limits. Inserting a vertex between two sources then bounds the increments of the variance of the Busemann function from below, which gives the reverse inequality $W_T\leq CA_T^2$.
+In this subsection we prove that the shape is differentiable and that the directional limits exist. Inserting a vertex between two sources then bounds the increments of the variance of the Busemann function from below, which gives the reverse inequality $W_T\leq CA_T^2$.
 
-\emph{Step 1.} We prove that $f$ is differentiable on $\mathcal V$ with a derivative that is H\"older continuous of order $\nf12$. The two bounds give $W\geq c\sqrt T$ and $W^3\geq cTA^2$. By~\eqref{eq:width}, $\ell_d(s_T)\geq c s_T^{\nf{2}{3}}$ at $s_T=A_T/T$. Since $A_T\leq C\sqrt T$, the first dyadic $T$ with $s_T\leq s$ gives $s_T>s/2$ for small $s$ by monotonicity of $A_T$. Thus $\ell_d(s)\geq c s^{\nf{2}{3}}$. For supports at $x\leq y$ in a compact subinterval of $\mathcal V$, with slope difference $a>0$, the two tangents bound the middle slope's sublevel length by $y-x+4s/a$. Indeed on the two outside intervals the loss grows at rate at least $a/2$ away from $[x,y]$. The intervening slopes have a contact in $[x,y]$ by concavity, so all lie in a compact set of the allowed slopes. Taking $s$ small at $x=y$ excludes corners. At nearby distinct points take $c s^{\nf{2}{3}}=2(y-x)$ to get $a\leq C\sqrt{y-x}$.
+\emph{Step 1.} We prove that $f$ is differentiable on $\mathcal V$, with a derivative that is H\"older continuous of order $\nf12$. The two inequalities of Section~\ref{sec:twoineq} give $W\geq c\sqrt T$ and $W^3\geq cTA^2$. By~\eqref{eq:width}, $\ell_d(s_T)\geq c s_T^{\nf{2}{3}}$ at $s_T=A_T/T$. Since $A_T\leq C\sqrt T$, the first dyadic $T$ with $s_T\leq s$ has $s_T>s/2$ for small $s$, by the monotonicity of $A_T$. Thus $\ell_d(s)\geq c s^{\nf{2}{3}}$. Suppose that $x\leq y$ lie in a compact subinterval of $\mathcal V$ and that two slopes with difference $a>0$ support $f$ at $x$ and at $y$. The two supporting lines bound the length of the sublevel set at height $s$ of the middle slope by $y-x+4s/a$, since on the two outer intervals the gap $\psi$ of the middle slope grows at rate at least $a/2$ away from $[x,y]$. The intervening slopes have a contact in $[x,y]$ by concavity, so they all lie in a compact set of the allowed slopes. Taking $s$ small at $x=y$ excludes corners. At nearby distinct points, taking $c s^{\nf{2}{3}}=2(y-x)$ gives $a\leq C\sqrt{y-x}$.
 
-\emph{Step 2.} We prove that the directional limits exist. For fixed $d$ sample the stationary departure fields also at $d\pm1/n$ for every sufficiently large $n$, conditionally on the same weights. Their contact intervals are strictly ordered in reverse order by concavity and differentiability. For $y=x+e_1$ the departure difference $L(x,z)-L(y,z)$ decreases in the terminal station on each common layer by path exchange. At targets on an equality path from $x$ it dominates the field difference, and at those on one from $y$ it is bounded above by that difference. Thus the path from $x$ at $d-1/n$ supplies a lower bound and that from $y$ at $d+1/n$ an upper bound, uniformly in a neighborhood of the middle contact interval on sufficiently late layers. Both bounds contain the middle field difference by testing its two paths. For vertical edges monotonicity reverses and the slopes exchange roles. The nonnegative bracket widths have means tending to zero by continuity of $p,b$. Their infimum vanishes almost surely for every edge simultaneously. Telescoping gives convergence for every sequence approaching the contact interval. This is measurable by countability of targets and a countable sequence of neighborhoods. One fixed sequence gives the weight-measurable version, denoted $B$.
+\emph{Step 2.} We prove that the directional limits exist. For fixed $d$ and every sufficiently large $n$, sample the stationary departure fields of Section~\ref{sec:rowlimit} also at the slopes $d\pm1/n$, coupled through the same weights. By concavity and differentiability, their contact intervals are strictly ordered, in the reverse order of the slopes. For $y=x+(1,0)$, the difference $L(x,z)-L(y,z)$ of departure sums decreases in the station of the terminal $z$ on each common layer, by path exchange. At terminals on an equality path from $x$ it dominates the difference of the departure field, and at terminals on an equality path from $y$ it is bounded above by that difference. Thus the equality path from $x$ at slope $d-1/n$ gives a lower bound and the one from $y$ at slope $d+1/n$ an upper bound, uniformly in a neighborhood of the middle contact interval on sufficiently late layers. The interval between these bounds, the \textbf{bracket}, contains the difference of the middle field, by testing its two equality paths. For vertical edges the monotonicity reverses and the two slopes exchange roles. The nonnegative widths of the brackets have means tending to zero, by continuity of $p$ and $b$. Their infimum vanishes almost surely, simultaneously for every edge. Telescoping gives convergence along every sequence of terminals approaching the contact interval. The limit is measurable by countability of the terminals and of a sequence of neighborhoods. One fixed sequence gives a version measurable with respect to the weights, which we denote by $B$.
 
-For a deterministic sequence the convergence is also in first mean. Keep the two outer slopes fixed. Outside a neighborhood of their own contacts, the plane exceeds the shape by at least a fixed amount per step. The stationary increment estimates and the centered layer bound, summed over the $O(l)$ possible endpoints at distance $l$, bound the probability of an equality path ending there by $Ce^{-c\sqrt l}$. Thus the bracket applies to the given direction outside this error. Each unbracketed difference has second norm $O(l)$ by the path moment bound. Cauchy--Schwarz gives uniform integrability.
+For a deterministic sequence of terminals the convergence also holds in first mean. Keep the two outer slopes fixed. Outside a neighborhood of their own contacts, the plane exceeds the shape by at least a fixed amount per step. The stationary increment estimates and the bound~\eqref{eq:oscrow} on a layer, summed over the $O(l)$ possible endpoints at distance $l$, bound the probability that an equality path ends there by $Ce^{-c\sqrt l}$. Thus the bracket applies to the given direction outside this error. Each difference outside the bracket has second norm $O(l)$ by the moment bounds for paths, and the Cauchy--Schwarz inequality gives uniform integrability.
 
 \emph{Step 3.} We bound the increments of the variance from below by inserting a vertex. Write $q_0=b(d)$ and $V(k)=\Var B(0,(k,-k))$. For $k\geq1$ we show that
 \begin{equation}\label{eq:insert}
  V(k+1)-V(k)\geq\E(Y-p)_+^2+\E(Y-q_0)_+^2\geq c>0\,.
 \end{equation}
-The second inequality follows from $\min(p,q_0)\leq f(v)$ at a contact and the gap below the upper endpoint in~\eqref{eq:cov}.
+The second inequality follows from $\min(p,q_0)\leq f(v)$ at a contact $v$ and the gap between $f(v)$ and the upper endpoint used in~\eqref{eq:cov}.
 
-First consider a maximum $M(z)$ from finitely many fixed sources with fixed prices, using departure sums. Along a deterministic contact sequence, reversal in $\widehat\omega_x=\omega_{z-x}$ and first-mean convergence give
+We first record an approximation for maxima from finitely many sources. Let $\mathcal M(z)$ be the maximum over finitely many fixed sources of a fixed number attached to the source, its \textbf{price}, plus the departure sum from the source to $z$. Along a deterministic sequence of terminals $z$ in a contact direction, reversing the weights by $\widehat\omega_x=\omega_{z-x}$ and using the convergence in first mean give
 \begin{equation*}
- M(z)-M(z-e_2)=\widehat B(0,e_2)+\widehat\omega_{e_2}-\widehat\omega_0+o_{L^1}(1)\,.
+ \mathcal M(z)-\mathcal M(z-e_2)=\widehat B(0,e_2)+\widehat\omega_{e_2}-\widehat\omega_0+o_{L^1}(1)\,,
 \end{equation*}
-Indeed each source has the same approximation, which is preserved by taking the maximum. The main term has mean $q_0$ and fixed integrable law. After centering it has expectation tending to zero against every uniformly bounded test converging in probability to a function of the original weights. Truncate the main term, replace the test by its limit and approximate both functions in first mean by functions of finitely many weights. The two windows are eventually disjoint.
+where $e_2=(0,1)$ and $\widehat B$ is the Busemann function of the reversed weights. Indeed each source has the same approximation, which is preserved by taking the maximum. The main term has mean $q_0$ and a fixed integrable law. After centering, its expectation against every uniformly bounded test function converging in probability to a function of the original weights tends to zero. To see this, truncate the main term, replace the test by its limit, and approximate both functions in first mean by functions of finitely many weights; the two windows of weights are eventually disjoint.
 
-Let $A_0=0,\ C_0=(r,-u)$ for integers $r,u\geq1,\ m_0=-pr+q_0u,\ X_{r,u}=-B(A_0,C_0)-m_0$, and $H_{r,u}(s)=\E(s+X_{r,u})_+$. Let $\Psi(t)=\E(Y-t)_+$. We prove
+Let $A_0=0$ and $C_0=(r,-u)$ for integers $r,u\geq1$, let $m_0=-pr+q_0u$ and $X_{r,u}=-B(A_0,C_0)-m_0$, and let $\Lambda_{r,u}(s)=\E(s+X_{r,u})_+$. Let $\Psi(t)=\E(Y-t)_+$. We prove
 \begin{equation}\label{eq:source}
- H_{r,u+1}(s)-H_{r,u}(s)
+ \Lambda_{r,u+1}(s)-\Lambda_{r,u}(s)
  \geq\E\big[\ind_{\{s+X_{r,u}\leq0\}}\Psi(q_0-s-X_{r,u})\big]\,.
 \end{equation}
 
-Give the sources prices $0,\lambda_0=s-m_0$ in an array indexed by $0$. Label a reachable site left when the offer from $A_0$ is at least that from $C_0$, and right otherwise. The labels are known before its departure layer is exposed. When both sources are first present, their reachable intervals are disjoint and the second begins at station $r$. Subsequently the right sites form a final interval. Its first station stays fixed or increases by one, since only this station can receive competing labels.
+Give the sources $A_0$ and $C_0$ the prices $0$ and $\lambda_0=s-m_0$, in an array of weights indexed by $0$. Call a reachable site \textbf{left} when the departure sum from $A_0$ plus its price is at least that from $C_0$, and \textbf{right} otherwise. The label of a site is determined before the layer of its own weight is exposed, since departure sums omit the final weight. When both sources are first present, their reachable intervals are disjoint and the second begins at station $r$. Subsequently the right sites of each layer form a final interval, whose first station stays fixed or increases by one from layer to layer, since only this station can receive competing labels.
 
-Construct this array from a fresh product array indexed by $1$. Use at each left site its own weight and at each right site the weight one step below it in direction $-e_2$. The map is injective. A collision would require a left site and a right site one layer later at the same station, excluded by the boundary motion. Before both sources are present, the preceding layer either ends before station $r$ or has only right sites. The indices exposed at each step are chosen from past observations, so unused weights keep their product law.
+We construct array $0$ from a fresh product array indexed by $1$: at each left site use its own weight in array $1$, and at each right site use the weight of array $1$ one step below it, in direction $-e_2$. This map is injective, since a collision would require a left site and a right site one layer later at the same station, which the motion of the boundary excludes. Before both sources are present, the preceding layer either ends before station $r$ or has only right sites. The indices exposed at each step are chosen from past observations, so the unused weights keep their product law, and array $0$ is a product array.
 
-For a distant common target let $Y_z=\lambda_0+L^0(C_0,z)-L^0(A_0,z)$ and $G=L^0(A_0,z)+(Y_z)_+$. In array $1$ let $M$ use $A_0,C_0-e_2$ with prices $0,\lambda_0-q_0$. On $Y_z\leq0$ a maximizing path from $A_0$ stays left. One from $C_0$ changes once from right to left, since weak preference for $A_0$ persists along it by continuation. The switch is vertical from the first right site of its layer. After translation insert the missing vertex between the last shifted and first unshifted sites, as in Figure~\ref{fig:insert}. Its weight $Y'$ is fresh, since the two possible preimages are right at the earlier site and left at the later one. The choice and the event use only exposed images through the preceding departure layer. Thus
+For a distant common terminal $z$ let $Y_z=\lambda_0+L^0(C_0,z)-L^0(A_0,z)$ and $G=L^0(A_0,z)+(Y_z)_+$, where $L^0$ denotes departure sums in array $0$. In array $1$ let $\mathcal M$ use the sources $A_0$ and $C_0-e_2$ with prices $0$ and $\lambda_0-q_0$. On $\{Y_z\leq0\}$ a maximizing path from $A_0$ stays left. A maximizing path from $C_0$ changes once from right to left, since a weak preference for $A_0$ persists along it by continuation; the switch is a vertical step from the first right site of its layer. After translation, insert the missing vertex between the last shifted and the first unshifted sites, as in Figure~\ref{fig:insert}. Its weight $Y'$ is fresh, since its two possible preimages are right at the earlier site and left at the later one. The choice and the event use only exposed images through the preceding departure layer. Thus
 \begin{equation*}
- M(z)-G\geq(Y'-q_0+Y_z)_+\quad\text{on }Y_z\leq0\,.
+ \mathcal M(z)-G\geq(Y'-q_0+Y_z)_+\quad\text{on }Y_z\leq0\,.
 \end{equation*}
-On $Y_z>0$ a maximizing path from $C_0$ stays right and ends in the image at $z-e_2$, giving $M(z)-G\geq M(z)-M(z-e_2)-q_0$.
+On $\{Y_z>0\}$ a maximizing path from $C_0$ stays right and ends in the image at $z-e_2$, giving $\mathcal M(z)-G\geq\mathcal M(z)-\mathcal M(z-e_2)-q_0$.
 
 \begin{figure}[ht]
 \centering
@@ -600,53 +609,53 @@ On $Y_z>0$ a maximizing path from $C_0$ stays right and ends in the image at $z-
 \caption{For $C_0=(2,-1)$ the right path first becomes left at $(3,2)$. Its last translated site is $(3,0)$, leaving a new arrival at $(3,1)$.}\label{fig:insert}
 \end{figure}
 
-Take expectations. The contributions from $A_0$ cancel in mean. At a continuity point of the law of $-X_{r,u}$ the indicator of $Y_z>0$ converges to a function of array $1$, by the construction of array $0$ on the entire reachable set. The terminal estimate makes its contribution tend to zero. Conditional averaging of $Y'$ gives~\eqref{eq:source}. Approach exceptional $s$ from below, using $\Psi(q_0)$ as a bound. For centered $X$ with finite variance,
+Take expectations. The contributions from $A_0$ cancel in mean. At a continuity point of the law of $-X_{r,u}$, the indicator of $\{Y_z>0\}$ converges to a function of array $1$, by the construction of array $0$ on the entire reachable set. The approximation for maxima from finitely many sources then makes the contribution of this event tend to zero. Averaging over $Y'$ conditionally gives~\eqref{eq:source}. At exceptional $s$, approach from below, using $\Psi(q_0)$ as a bound. For centered $X$ with finite variance,
 \begin{equation*}
  \int_\R\big(\E(s+X)_+-s_+\big)\dd s=\tfrac12\E X^2\,,
 \end{equation*}
-as is seen by subtracting $X\ind_{\{s>0\}}$ inside the expectation to get a nonnegative triangle. Integrating the right side of~\eqref{eq:source} gives $\int_0^\infty\Psi(q_0+y)\dd y=\E(Y-q_0)_+^2/2$. Reflect the axes and exchange the sources for the increment in $r$. Add along $(k,k),(k,k+1),(k+1,k+1)$ to prove~\eqref{eq:insert}.
+as is seen by subtracting $X\ind_{\{s>0\}}$ inside the expectation to obtain a nonnegative triangle. Integrating the right side of~\eqref{eq:source} over $s$ gives $\int_0^\infty\Psi(q_0+y)\dd y=\E(Y-q_0)_+^2/2$. Reflect the axes and exchange the sources for the increment in $r$. Adding along $(k,k),(k,k+1),(k+1,k+1)$ proves~\eqref{eq:insert}.
 
-\emph{Step 4.} We prove that $W\leq CA^2$. By~\eqref{eq:insert},~\eqref{eq:oscrow} and fourth moment interpolation, $\E(Z_l)_+\geq c\sqrt l$ for $l\geq2$. Test the stationary maximum to one terminal with the two extreme displacements of $I_T$, pinning the input at one of them. The mean zero maximum is at least in expectation $\E(Z_{W-1})_+-2(M+1)A$. Hence $W\leq CA^2$. Thus $A\geq cT^{\nf{1}{4}}$, and~\eqref{eq:record} holds at all heights with one $a_0>0$. In particular $(1+T)^{\nf{1}{8}}=o(A_T)$ and the low interval estimate holds at all large heights.
+\emph{Step 4.} We prove that $W\leq CA^2$. By~\eqref{eq:insert},~\eqref{eq:oscrow} and interpolation between the second and fourth moments, $\E(Z_l)_+\geq c\sqrt l$ for $l\geq2$, where $Z_l$ is as in Step 3 of Section~\ref{sec:twoineq}. Test the maximum started from the stationary row to one terminal with the two extreme displacements of $I_T$, pinning the input at one of them. This maximum has mean zero, and its expectation is at least $\E(Z_{W-1})_+-2(M+1)A$. Hence $W\leq CA^2$. Thus $A\geq cT^{\nf{1}{4}}$, and~\eqref{eq:record} holds at all heights with one $a_0>0$. In particular $(1+T)^{\nf{1}{8}}=o(A_T)$, and the estimate of Step 2 of Section~\ref{sec:twoineq} holds at all large heights.
 
-\subsection{Power bounds in both directions}
-We now prove the power bounds on $W_T/W_h$ in~\eqref{eq:powers} and compare the scales at nearby slopes.
+\subsection{Power bounds in both directions}\label{sec:powerbounds}
+In this subsection we prove the power bounds on $W_T/W_h$ in~\eqref{eq:powers} and the uniqueness of the contact, and we compare the scales at nearby slopes.
 
-\emph{Step 1.} We show that all paths from a prescribed interval lose $RA_T$ with probability at least $e^{-CR^8}$. Write $r=T/h$ and $X=W_T/W_h$. By monotonicity of $A$,~\eqref{eq:width} and dilation,
+\emph{Step 1.} We show that all paths from a prescribed interval lose $RA_T$ with probability at least $e^{-CR^8}$. Write $r=T/h$ and $X=W_T/W_h$. By the monotonicity of $A$,~\eqref{eq:width} and dilation,
 \begin{equation}\label{eq:linearwidth}
  c\leq X\leq Cr\max(1,A_T/(rA_h))\leq C(r+\sqrt X),\quad\text{so}\quad X\leq C'r\,.
 \end{equation}
-For $R\geq2,\ T\geq CR^4$, duration $t\in[T/R,T]$ and a prescribed starting interval of length at most $RW_T$,
+For $R\geq2$, $T\geq CR^4$, a duration $t\in[T/R,T]$ and a prescribed starting interval of length at most $RW_T$, we show that
 \begin{equation}\label{eq:low}
  \Prob(\text{all paths from this interval score at most }-RA_T)\geq e^{-CR^8}\,.
 \end{equation}
-Indeed by~\eqref{eq:path} with probability at least $\nf{1}{2}$ every path leaving a wider moving window of radius $C_1RW_T$ scores at most $-RA_T$, using $O(R)$ starting cells. With probability at least $\nf{1}{2}$ every segment starting in the wider window scores at most $C_2RA_T$. Take $m=\lfloor T/(K R^4)\rfloor$ for a large fixed integer $K$, increasing the threshold on $T/R^4$ so $m$ is large enough. Require the loss $A_m/8$ across the wider window on $\lfloor T/(Rm)\rfloor$ successive intervals of duration $b_m$. These fit in $t$ steps. By~\eqref{eq:record} and positive association the joint probability including the first two conditions is at least
+By~\eqref{eq:path}, with probability at least $\nf{1}{2}$ every path leaving a wider moving window of radius $C_1RW_T$ scores at most $-RA_T$, using $O(R)$ starting cells. With probability at least $\nf{1}{2}$ every segment starting in the wider window scores at most $C_2RA_T$. Let $h_1=\lfloor T/(\Gamma R^4)\rfloor$ for a large fixed integer $\Gamma$, increasing the threshold on $T/R^4$ so that $h_1$ is large. Require the loss $A_{h_1}/8$ across the wider window on $\lfloor T/(Rh_1)\rfloor$ successive time intervals of duration $b_{h_1}$, as in Step 2 of Section~\ref{sec:twoineq}; these fit in $t$ steps. By that step, which applies by~\eqref{eq:record}, and positive association, the joint probability including the first two conditions is at least
 \begin{equation*}
- \tfrac14\exp\{-CKR^3(1+RW_T/W_m)\}\geq\exp(-C_KR^8)\,,
+ \tfrac14\exp\{-C\Gamma R^3(1+RW_T/W_{h_1})\}\geq\exp(-C_\Gamma R^8)\,,
 \end{equation*}
-by~\eqref{eq:linearwidth}. The losses total at least $c K R^3 A_m$ and $A_m/A_T\geq c/(\sqrt K R^2)$. Choose $K$ large to absorb $C_2RA_T$ and prove~\eqref{eq:low}.
+by~\eqref{eq:linearwidth}. The losses total at least $c\Gamma R^3A_{h_1}$, and $A_{h_1}/A_T\geq c/(\sqrt\Gamma R^2)$. Choosing $\Gamma$ large absorbs $C_2RA_T$ and proves~\eqref{eq:low}.
 
-\emph{Step 2.} We prove the lower power bound in~\eqref{eq:powers}. Suppose $W_T\leq2W_h$. With probability at least $\nf{1}{2}$ a geodesic from zero with displacement $c_T$ stays within $CW_T$ of the contact line and has every segment scoring at least $-CA_T$. Use Markov on the full negative part and~\eqref{eq:path} for the diameter and all prefixes and suffixes. Each of the first $\lfloor T/h\rfloor$ disjoint intervals of $h$ steps must therefore allow a path from a deterministic window of width $C W_h$ scoring at least $-C'A_h$. By~\eqref{eq:low} at a sufficiently large fixed radius, this costs at most $(1-p_0)^{\lfloor T/h\rfloor}$ for some $p_0>0$ and all large $h$. Thus $T/h$ is bounded, also for bounded $h$ by $W_T\geq c\sqrt T$. For an integer $B$ above this bound, $W_{Bh}>2W_h$. Iteration with~\eqref{eq:linearwidth} on the remainder gives lower power $\log_B2$.
+\emph{Step 2.} We prove the lower power bound in~\eqref{eq:powers}. Suppose that $W_T\leq2W_h$. With probability at least $\nf{1}{2}$, a geodesic from zero with displacement $c_T$ stays within $CW_T$ of the contact line and has every segment scoring at least $-CA_T$; use Markov's inequality for the full negative part and~\eqref{eq:path} for the diameter and for all initial and final segments. Each of the first $\lfloor T/h\rfloor$ disjoint time intervals of $h$ steps must therefore allow a path from a deterministic window of width $C W_h$ scoring at least $-C'A_h$. By~\eqref{eq:low} at a sufficiently large fixed radius, this has probability at most $(1-p_0)^{\lfloor T/h\rfloor}$ for some $p_0>0$ and all large $h$. Thus $T/h$ is bounded, also for bounded $h$ by $W_T\geq c\sqrt T$. For an integer $N_1$ above this bound, $W_{N_1h}>2W_h$. Iterating, with~\eqref{eq:linearwidth} for the remainder, gives the lower power $\log_{N_1}2$.
 
-\emph{Step 3.} We prove the upper power bound in~\eqref{eq:powers}. For $s=A/T$ and all large $T$,
+\emph{Step 3.} We prove the upper power bound in~\eqref{eq:powers}. For $s=A/T$ and all large $T$ we show that
 \begin{equation}\label{eq:tilts}
  |f'(x)-d|\leq CA/W\qquad\text{whenever }\psi_d(x)\leq2s\,.
 \end{equation}
-By compactness of the contact graph these points stay in a compact subset of $\mathcal V$ and the derivatives approach $d$ uniformly there by compactness. Let $e=(d+f'(x))/2,\ \delta=|e-d|$ and let $z$ be a contact of $e$. If $\delta>0$, then $z$ is between a contact of $d$ and $x$. By the tangent at $z$, then by bounding $\psi_d$ below by zero on the side away from $x$ and by its tangent at $x$ on the other side,
+By compactness of the set of pairs of a slope and one of its contacts, these points $x$ stay in a compact subset of $\mathcal V$, and the derivatives $f'(x)$ approach $d$ uniformly there. Let $e=(d+f'(x))/2$ and $\delta=|e-d|$, and let $z$ be a contact of $e$. If $\delta>0$, then $z$ lies between a contact of $d$ and $x$. By the tangent at $z$, then by bounding $\psi_d$ below by zero on the side away from $x$ and by its tangent at $x$ on the other side,
 \begin{equation*}
  \psi_d(z)+\delta|x-z|\leq2s,\qquad
  \psi_e(y)\geq\delta|y-z|-6s\,.
 \end{equation*}
-For $V=A_T(e)$,~\eqref{eq:width} gives $V^2\leq C(V+6A)/\delta$. If $\delta W/A$ diverges along a sequence, then $V=o(A)$. At $y=c_T(e)/T,\ T\psi_e(y)\leq V$ and changing back to slope $d$ loses at most $T(\psi_d(z)+\delta |y-z|)\leq V+8A$. The negative part at slope $e$ has mean at most $V$. Markov's inequality therefore contradicts~\eqref{eq:low} at $R=10$.
+By~\eqref{eq:width} at slope $e$, $A_T(e)^2\leq C(A_T(e)+6A)/\delta$. If $\delta W/A$ diverges along a sequence, then $A_T(e)=o(A)$. At $y=c_T(e)/T$ we have $T\psi_e(y)\leq A_T(e)$, and changing back to slope $d$ loses at most $T(\psi_d(z)+\delta |y-z|)\leq A_T(e)+8A$. The negative part at slope $e$ has mean at most $A_T(e)$. Markov's inequality therefore contradicts~\eqref{eq:low} at $R=10$.
 
-When the sublevel rises from $s$ to $2s$ each end moves at least $cW/T$ by~\eqref{eq:tilts}. Hence $\ell_d(2s)\geq(1+c_0)\ell_d(s)$ by~\eqref{eq:width}. Choose an integer $B'$ large enough that $s_{B'h}\leq s_h/2$ by~\eqref{eq:linearwidth}. Iterate the contraction for lengths, comparing with widths only at the two ends, and use~\eqref{eq:linearwidth} for the remainder. This gives upper power $1-\log_{B'}(1+c_0)$. Take $\kappa$ half the minimum of $\nf{1}{4},\log_B2,\log_{B'}(1+c_0)$. Bounded heights change only the constants. In particular $\ell_d(s_T)\to0$, so every contact is unique. This completes the proof of Proposition~\ref{prop:scales}.
+When the height of the sublevel set rises from $s$ to $2s$, each of its ends moves by at least $cW/T$, by~\eqref{eq:tilts}. Hence $\ell_d(2s)\geq(1+c_0)\ell_d(s)$ by~\eqref{eq:width}. Choose an integer $N_2$ large enough that $s_{N_2h}\leq s_h/2$, by~\eqref{eq:linearwidth}. Iterate the contraction of lengths, comparing with widths only at the two ends, and use~\eqref{eq:linearwidth} for the remainder. This gives the upper power $1-\log_{N_2}(1+c_0)$. Take $\kappa$ to be half the minimum of $\nf{1}{4}$, $\log_{N_1}2$ and $\log_{N_2}(1+c_0)$. Bounded heights change only the constants. In particular $\ell_d(s_T)\to0$, so every contact is unique. This completes the proof of Proposition~\ref{prop:scales}.
 
-The first dyadic choice with $s_T\leq s$ has $T\geq1/s$. Thus $\ell_d(s)\leq Cs^\kappa$ by dilation. The two supports give $\psi_d(v(e))\leq |e-d|\,|v(e)-v(d)|$, hence local H\"older continuity of $v$ and $b'(d)=-v(d)$.
+The first dyadic choice of $T$ with $s_T\leq s$ has $T\geq1/s$. Thus $\ell_d(s)\leq Cs^\kappa$ by dilation. The two supporting lines give $\psi_d(v(e))\leq |e-d|\,|v(e)-v(d)|$, hence local H\"older continuity of $v$ and $b'(d)=-v(d)$.
 
-\emph{Step 4.} We compare the scales at two nearby slopes. At large height $U$ the interval of radius $2aW_U/U$ about $v=v(d)$ is in $\{\psi_d\leq A_U/U\}$ for small fixed $a>0$ by~\eqref{eq:tilts}. If $v'=v\pm aW_U/U$ and $e=f'(v')$, then
+\emph{Step 4.} We compare the scales at two nearby slopes. At a large height $U$ the interval of radius $2aW_U/U$ about $v=v(d)$ lies in $\{\psi_d\leq A_U/U\}$ for small fixed $a>0$, by~\eqref{eq:tilts}. If $v_1=v\pm aW_U/U$ and $e=f'(v_1)$, then
 \begin{equation}\label{eq:neighbor}
  |e-d|\leq C A_U/W_U,\qquad W_U(e)\asymp W_U\,.
 \end{equation}
-Indeed set $s=A_U/U,\ s'=A_U(e)/U$. The two tangent lines agree somewhere between their contacts. On the old sublevel of height $s$ the new deficit is at most $Cs$ by~\eqref{eq:width}. Dilation gives $W_U(e)/W_U\geq c\min(1,s'/s)$, while this ratio is comparable to $(s'/s)^2$. For the reverse bound when $W_U(e)\geq W_U$ use the same argument with the slopes interchanged, since the old contact is within $aW_U(e)/U$ of the new one. This proof also holds for a smaller shift.
+Indeed let $s=A_U/U$ and $s_1=A_U(e)/U$. The two tangent lines agree somewhere between their contacts. On the sublevel set of $\psi_d$ at height $s$ the gap $\psi_e$ is at most $Cs$, by~\eqref{eq:width}. Dilation gives $W_U(e)/W_U\geq c\min(1,s_1/s)$, while this ratio is comparable to $(s_1/s)^2$. For the reverse bound when $W_U(e)\geq W_U$, use the same argument with the slopes interchanged, since the old contact is within $aW_U(e)/U$ of the new one. The same proof applies to a smaller shift.
 
 \section{Bounds on a time interval}\label{sec:regularity}
 
@@ -2137,6 +2146,12 @@ G.~W. Anderson, A.~Guionnet and O.~Zeitouni.
 \emph{An introduction to random matrices}.
 Cambridge Studies in Advanced Mathematics 118, Cambridge University Press, 2010.
 
+\bibitem[Arratia et~al.(2018)Arratia, Garibaldi and Hales]{AGH}
+R.~Arratia, S.~Garibaldi and A.~W. Hales.
+The van den Berg--Kesten--Reimer operator and inequality for infinite spaces.
+\emph{Bernoulli} 24 (2018), 433--448.
+\href{https://arxiv.org/abs/1508.05337v3}{arXiv 1508.05337v3}.
+
 \bibitem[Baik and Suidan(2005)]{BaikSuidan}
 J.~Baik and T.~M. Suidan.
 A GUE central limit theorem and universality of directed first and last passage site percolation.
@@ -2147,6 +2162,11 @@ A GUE central limit theorem and universality of directed first and last passage 
 Y.~Baryshnikov.
 GUEs and queues.
 \emph{Probab. Theory Related Fields} 119 (2001), 256--274.
+
+\bibitem[van~den Berg and Kesten(1985)]{BK}
+J.~van~den Berg and H.~Kesten.
+Inequalities with applications to percolation and reliability.
+\emph{J. Appl. Probab.} 22 (1985), 556--569.
 
 \bibitem[Bodineau and Martin(2005)]{BodineauMartin}
 T.~Bodineau and J.~Martin.
@@ -2169,10 +2189,20 @@ D.~Dauvergne and L.~Zhang.
 Characterization of the directed landscape from the KPZ fixed point.
 \href{https://arxiv.org/pdf/2412.13032v3}{arXiv 2412.13032v3} (2025).
 
+\bibitem[Esary et~al.(1967)Esary, Proschan and Walkup]{EPW}
+J.~D. Esary, F.~Proschan and D.~W. Walkup.
+Association of random variables, with applications.
+\emph{Ann. Math. Statist.} 38 (1967), 1466--1474.
+
 \bibitem[Gravner et~al.(2001)Gravner, Tracy and Widom]{GTW}
 J.~Gravner, C.~A. Tracy and H.~Widom.
 Limit theorems for height fluctuations in a class of discrete space and time growth models.
 \emph{J. Statist. Phys.} 102 (2001), 1085--1132.
+
+\bibitem[Harris(1960)]{Harris}
+T.~E. Harris.
+A lower bound for the critical probability in a certain percolation process.
+\emph{Proc. Cambridge Philos. Soc.} 56 (1960), 13--20.
 
 \bibitem[Johansson(2000)]{Johansson}
 K.~Johansson.
@@ -2199,6 +2229,11 @@ Brownian analogues of Burke's theorem.
 A.~Pr\'ekopa.
 On logarithmic concave measures and functions.
 \emph{Acta Sci. Math. (Szeged)} 34 (1973), 335--343.
+
+\bibitem[Reimer(2000)]{Reimer}
+D.~Reimer.
+Proof of the van den Berg--Kesten conjecture.
+\emph{Combin. Probab. Comput.} 9 (2000), 27--32.
 
 \bibitem[Saumard and Wellner(2014)]{SW}
 A.~Saumard and J.~A. Wellner.
