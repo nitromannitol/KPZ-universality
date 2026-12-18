@@ -1709,7 +1709,7 @@ In this section we prove Proposition~\ref{prop:compact}: the rescaled fields are
 \begin{equation*}
  K_tf(y)=\sup_x\{f(x)+K_t(x,y)\},\qquad K_t^\top(x,y)=K_t(y,x)\,.
 \end{equation*}
-Use the identity action at time zero. Let $B$ be an independent two-sided Brownian motion of variance rate two pinned at zero. Repinning means subtracting the value at zero.
+Use the identity action at time zero. Let $B$ be an independent two-sided Brownian motion of variance rate two pinned at zero. \textbf{Repinning} a function means subtracting its value at zero.
 
 \begin{enumerate}
 \item The law is stationary under space and time translations and invariant under reversing space and time together with interchange of endpoints. Kernels on consecutive intervals are independent and compose by~\eqref{eq:composition}.
@@ -1743,9 +1743,9 @@ Lattice translations approximate every translation. Reversal changes an arrival 
 \end{equation*}
 since $\lambda\beta^2=2\alpha$. Thus~\eqref{eq:rectangle} holds pointwise.
 
-Here is the upgrade valid also at rational time cuts. Normalize the slab to $[0,1]$ and translate and shear the two intervals to $[0,1]$. Evaluating at positions shifted by velocity $b$ and adding $2b(y-x)+b^2(t-s)$ preserves superadditivity and the pointwise bound. Approximate the two endpoints from inside at times $a_j=2^{-j-3},1-a_j$, rounding space down on mesh $a_j$. Links between successive approximations have duration $a_j/2$ and displacement at most $a_j$. There are $O(2^j)$ possible links. Outside probability $Ce^{-ca}$ all their scores exceed $-C(a+j)2^{-j/3}$, and the finitely many initial connections exceed $-Ca$. For each fixed endpoint the extra link from it to its approximation tends to zero almost surely by the pointwise bound and summability. Apply this on a countable dense set and sum the losses. Superadditivity and spatial continuity give a simultaneous lower bound. Extend the pair by one duration at both ends to fixed spatial sites and subtract these exterior lower bounds for the upper bound. This proves~\eqref{eq:rectangle} without assuming a law invariant under shear or scaling.
+We now prove~\eqref{eq:rectangle} uniformly on unit rectangles, also when only rational time cuts are available. Normalize the slab to $[0,1]$ and translate and shear the two intervals to $[0,1]$. Evaluating at positions shifted by velocity $b$ and adding $2b(y-x)+b^2(t-s)$ preserves superadditivity and the pointwise bound. Approximate the two endpoints from inside at times $a_j=2^{-j-3},1-a_j$, rounding space down on mesh $a_j$. Links between successive approximations have duration $a_j/2$ and displacement at most $a_j$. There are $O(2^j)$ possible links. Outside probability $Ce^{-ca}$ all their scores exceed $-C(a+j)2^{-j/3}$, and the finitely many initial connections exceed $-Ca$. For each fixed endpoint the extra link from it to its approximation tends to zero almost surely by the pointwise bound and summability. Apply this on a countable dense set and sum the losses. Superadditivity and spatial continuity give a simultaneous lower bound. Extend the pair by one duration at both ends to fixed spatial sites and subtract these exterior lower bounds for the upper bound. This proves~\eqref{eq:rectangle} without assuming a law invariant under shear or scaling.
 
-\emph{Step 3.} We localize maximizing starts and identify the law of a stationary input. The estimate on rectangles summed over integer pairs gives a logarithmic bound on the parabolic errors at a fixed duration. This confines maximizing starts for terminals in compact sets and inputs with a common linear upper envelope and a common lower bound at one fixed site. For $B+\phi$ with deterministic Lipschitz constant $b$ for $\phi$ in normalized units, the supremum of the absolute change on a unit interval has tail $C_b e^{-c_b a}$ at $a\geq1$. The probability of some maximizing start at distance above $r$ from its terminal is at most $C_b e^{-c_b r^2}$. Indeed on the start interval shifted by integer $j$ the cost is at least $(|j|-1)_+^2$. Use~\eqref{eq:rectangle} for it and the diagonal competitor and reflection for Brownian oscillation on their span. Thresholds a small multiple of $a+j^2$ cost $C_b e^{-c_b(a+j^2)}$ since $(a+j^2)^2/(1+|j|)\geq c(a+j^2)$. For exit use the diagonal competitor at a small multiple of $r^2$ and sum over $|j|\geq r-1$.
+\emph{Step 3.} We localize maximizing starts and identify the law of a stationary input. The estimate on rectangles summed over integer pairs gives a logarithmic bound on the parabolic errors at a fixed duration. This confines maximizing starts for terminals in compact sets and inputs with a common linear upper envelope and a common lower bound at one fixed site. For $B+\phi$ with deterministic Lipschitz constant $b$ for $\phi$ in normalized units, the supremum of the absolute change on a unit interval has tail $C_b e^{-c_b a}$ at $a\geq1$. We refer to this bound as the \textbf{change estimate}. The probability of some maximizing start at distance above $r$ from its terminal is at most $C_b e^{-c_b r^2}$. Indeed on the start interval shifted by integer $j$ the cost is at least $(|j|-1)_+^2$. Use~\eqref{eq:rectangle} for it and the diagonal competitor and reflection for Brownian oscillation on their span. Thresholds a small multiple of $a+j^2$ cost $C_b e^{-c_b(a+j^2)}$ since $(a+j^2)^2/(1+|j|)\geq c(a+j^2)$. For exit use the diagonal competitor at a small multiple of $r^2$ and sum over $|j|\geq r-1$.
 
 On the starting lattice cut take the independent stationary profile, subtract its plane and pin at the nearest site to zero. By~\eqref{eq:rowclt} and $\beta D=2\alpha^2$ this converges on compact sets to $B$ after scaling, with interpolation justified by~\eqref{eq:oscrow}. Its repinned output has the same marginal limit. The maximizing starts at each finite list of terminals are tight by~\eqref{eq:confined} and~\eqref{eq:kpz}. Restrict to compact starts, pass to the limit jointly with the input and remove the restriction. Spatial continuity gives property 3.
 
@@ -1770,6 +1770,8 @@ We compare the length of the interval of shifts placing one Brownian path above 
 
 \subsection{Drifts and boundary increments}
 
+In this subsection we extend property~3 to Brownian inputs with drift, show that the increments of an output just outside an observed interval are nearly independent of the observation, and conclude that the observed path may change from one cell to the next.
+
 \emph{Step 1.} We extend property~3 to Brownian inputs with drift. For $K=P,Q$ write $B_m(x)=B(x)+mx$. Then
 \begin{equation}\label{eq:drift}
  K_t B_m-(K_tB_m)(0)\ \overset{\rm law}=\ B_m,\qquad \E(K_tB_m)(0)=tm^2/4\,.
@@ -1783,7 +1785,7 @@ The mean is additive in $t$ by composition, repinning and independence. Complete
  U_a=Y(p)-B(p-a),\quad Z=(Y(x)-Y(p))_{p\leq x\leq q},
  \quad V_a=B(q+a)-Y(q)\,.
 \end{equation*}
-We prove that $(U_g,Z,V_g)$ differs from the product of its marginals by $O(h^\infty)$ in total variation, uniformly in $p,q$. Also $U_g^R$ and $-V_g^{R'}$ have laws agreeing to this accuracy for every two choices $R,R'$.
+We prove that $(U_g,Z,V_g)$ differs from the product of its marginals by $O(h^\infty)$ in total variation, uniformly in $p,q$. Also $U_g^{R_1}$ and $-V_g^{R_2}$ have laws agreeing to this accuracy for every two choices $R_1,R_2$.
 
 For measurable $|\phi|\leq1$ let
 \begin{equation*}
@@ -1840,7 +1842,7 @@ For each deterministic run these have product law to the stated accuracy by the 
 For random runs replace the triples by independent ones in decreasing order of possible starts. At start $p$ the decision to start and all earlier data including the previous outgoing increment use changes through $p-2g$ and Brownian increments through $p-g$. A fixed candidate triple uses changes from $p$ on and increments from $p-g$ on. Split at $p-g$. For each possible $q$ test against the indicator of this start and end times a bounded function of the record, integrating the already replaced future. Omit the past and incoming increment for the first run. Summing over $q$ implements one Brownian path until the rule ends the run, with an independent outgoing increment drawn then, since it is never used to decide the end. Only polynomially many pairs occur. The simulated jumps from $X$ to $Y$ have respective laws $U_g^S$ and $-V_g^{Q^\top}$ convolved with a centered normal of variance $2g$. In the other direction use $V_g^S$ and $-U_g^{Q^\top}$. The comparison of boundary increments proves the assertion.
 
 \subsection{Two barriers}
-We now interpolate between the two kernels one short time step at a time and show that the expected length of an interval of admissible shifts is the same for both. Recovering the law from these lengths proves Proposition~\ref{prop:transition}.
+In this subsection we interpolate between the two kernels one short time step at a time and show that the expected length of an interval of admissible shifts is the same for both. Recovering the law from these lengths proves Proposition~\ref{prop:transition}.
 
 For functions $A,U,X,Y$ write
 \begin{equation*}
