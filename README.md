@@ -8,18 +8,18 @@ The complete record of how these results were found is public in **[KPZ-universa
 
 ## The texts
 
-| Text (AI-generated, unverified) | Pages | Source | Checked by a person |
-|---|---|---|---|
-| [The directed landscape for last-passage percolation with general vertex weights](lpp-general/paper.pdf) | 85 | [LaTeX](lpp-general/paper.tex) | No |
-| [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 201 | [LaTeX](lpp/paper.tex) | No |
-| [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 248 | [LaTeX](fpp/paper.tex) | No |
-| [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 331 | [LaTeX](burgers/paper.tex) | No |
+| Text (AI-generated, unverified) | Pages | Source | Lean proof | Checked by a person |
+|---|---|---|---|---|
+| [The directed landscape for last-passage percolation with general vertex weights](lpp-general/paper.pdf) | 85 | [LaTeX](lpp-general/paper.tex) | [![Lean proof](https://github.com/nitromannitol/LPP-general-weights/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/LPP-general-weights) | No |
+| [Strong KPZ universality for last-passage percolation](lpp/paper.pdf) | 201 | [LaTeX](lpp/paper.tex) | None | No |
+| [Strong KPZ universality for planar first-passage percolation](fpp/paper.pdf) | 248 | [LaTeX](fpp/paper.tex) | None | No |
+| [Convergence from the Burgers equation to the directed landscape](burgers/paper.pdf) | 331 | [LaTeX](burgers/paper.tex) | None | No |
 
 Each PDF lists no authors. Its first page carries the notice above and says how to cite the text. Every page carries the line "AI-generated text, not verified by any person". A final section, *Provenance of this text*, says how the text was produced and what has been checked, and gives a BibTeX entry. Phrases such as "we prove" in the texts are the models' wording and are claims, not verified results.
 
 Each folder holds the LaTeX source, which compiles with `latexmk -pdf paper.tex`. These versions replaced the PDFs first posted here on 13 December, which had no LaTeX source. AI agents rebuilt each paper in LaTeX from its PDF, keeping every statement, formula, proof step and number and rewriting the prose to be plainer. Then other AI agents compared every statement, display and proof step with the original. The first versions, the comparisons and the lists of suspected errors the agents found are in the history repository, in [work/latex-rewrite](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/latex-rewrite).
 
-The general-weights text in `lpp-general` is newer and self-contained. On 17 December 2026 AI agents wrote it in six rounds, and on 18 December an AI agent rewrote its exposition, replaced its proofs of standard results by citations and added an account of the main ideas. Its only checks are comparisons among the agents that wrote it and finite numerical tests. The record of the six rounds is in [work/track-kpz-clean](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/track-kpz-clean) of the history repository.
+The general-weights text in `lpp-general` is newer and self-contained. On 17 December 2026 AI agents wrote it in six rounds, and on 18 December an AI agent rewrote its exposition, replaced its proofs of standard results by citations and added an account of the main ideas. On 20 and 21 December AI agents directed by Ahmed Bou-Rabee formalized it in Lean 4. [LPP-general-weights](https://github.com/nitromannitol/LPP-general-weights) proves Theorem 1.1, Corollary 1.2 and Proposition 18.1 using only Lean's three standard axioms. The Lean kernel checks these proofs, but no person has compared the Lean statements with the text. The record of the six rounds is in [work/track-kpz-clean](https://github.com/nitromannitol/KPZ-universality-history/tree/main/work/track-kpz-clean) of the history repository.
 
 ## Claimed results (AI-generated, unverified)
 
