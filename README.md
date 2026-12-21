@@ -45,7 +45,7 @@ We are looking for the best possible proof: the widest class of models with the 
 
 - *Random growth and the directed landscape*, a [654-page draft](https://github.com/nitromannitol/KPZ-universality-history/blob/main/unified/kpz-unified-proof.pdf) of 14 December, proposes one argument for several models: vertex last-passage percolation with weights on $[0,1]$ that have a density in $L^{1+\eta}$, without log-concavity; Bernoulli weights at every direction that is not saturated; planar first-passage percolation with a density, under the sharp tail condition for each of three boundary rules; the Burgers equation with Poisson forcing; and directed polymers with log-gamma or bounded nonconstant weights.
 - A [2,682-page draft](https://github.com/nitromannitol/KPZ-universality-history/blob/main/work/zongrui/General%20LPP%20last%20checkpoint.pdf) of 14 December treats last-passage percolation with general weights, with a finite fifth moment of the positive part, at almost every direction. It states that the field which counts the weight at the endpoint converges exactly when $x^5P(\omega<-x)\to0$.
-- An AI agent is working on one general theorem that gives convergence to the directed landscape for all of these models and for others, such as ballistic deposition. Its work is in [agents/astra-universality](https://github.com/nitromannitol/KPZ-universality-history/tree/main/agents/astra-universality).
+- From 14 to 16 December an AI agent worked on one general theorem that would give convergence to the directed landscape for all of these models and for others, such as ballistic deposition. Its work is in [agents/astra-universality](https://github.com/nitromannitol/KPZ-universality-history/tree/main/agents/astra-universality).
 
 ## History
 
